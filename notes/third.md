@@ -1818,3 +1818,15 @@ therefore admit explicit self-only answers. The repairs prove
 collapse for the specified families after rebuilding the operator,
 including arbitrary finite mixtures of both verified tests. They
 do not prove a collapse for arbitrary full syntax or settle Q001.
+
+## Sixteenth follow-up outline: a missing suffix of the application spine
+
+Forget the numeral, the selector arity and the branching program.
+Check all single-classifier versions for the shape of the final
+argument in a pending comparison. Put a fresh normal argument
+there, supplied to an unused binder after the variable that the
+stage actually needs. Generalize to a finite string of arguments.
+After the used binder is consumed, check that a pending comparison
+already has a smaller reduct. Distinguish an effectively supplied
+missing string from nonuniform existence. Test whether mere
+enumeration of more shapes removes the obstruction.
