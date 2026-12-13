@@ -22,7 +22,7 @@ In a finite counterexample, [every solution would have to generate each closed t
 
 A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
 
-Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open.
+Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open. In fact, any finite test list chosen in advance can be passed by changing the construction. [Proof and limits](research/approaches/A057.md) · [Lean hypotheses](reviews/A057.md)
 
 [Lean verifies a separation theorem](research/claims/C025.md) for list classifiers. A common bound on one side of the comparisons gives infinitely many fixed classes outside the list, even when every entry is fixed. [Exact statement](formal/FrontierResearch/Directed/Separate.lean#L88) · [Checks](reviews/C025.md)
 
@@ -31,6 +31,10 @@ A [directed comparison](research/approaches/A047.md) shows that the entire seque
 A [test using two solutions](research/approaches/A046.md) tracks selected occurrences through reduction. [Lean](formal/FrontierResearch/FixedDescent/Descent.lean#L77) also checks why generation and nonrecurrence alone cannot force smaller common reducts. [Review](reviews/A046.md)
 
 Even when just one binder is used twice, one fixed class can support arbitrarily many separate changes, while infinitely many others permit none. [Criterion and examples](research/approaches/A051.md) · [Lean test on labelled terms](formal/FrontierResearch/DuplicationGroups/Width.lean#L199) · [Review](reviews/A051.md)
+
+With two fixed points supplied, [one restricted family of guesses can still miss every third class](research/approaches/A052.md). A [second test](research/approaches/A053.md) gives a transformation preserving the count where two changes that work separately fail together on every comparison of colliding tags. Both arguments are ordinary proofs. The unrestricted selection question stays open.
+
+For the original canonical example, [Lean proves the padded solutions are pairwise inequivalent and miss both previously displayed families](research/approaches/A055.md), even with arbitrary closed tags in the second family. The count was already infinite. [Combined theorem](formal/FrontierResearch/DuplicationGroups/Distinct.lean#L128) · [Scope](reviews/A055.md)
 
 ## Check the proof
 
@@ -42,7 +46,7 @@ python3 scripts/check_formal.py
 
 To include the [finite controls](experiments/records/E001.md) and the repository tests in a clean clone, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path.
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/C025.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/94)
 
 ## Working papers
 
