@@ -404,3 +404,13 @@ family. The list B,T₁ therefore defeats this particular construction.
 No single operator with infinitely many classes can defeat every
 constant list. A full diagonal must depend on the proposed algorithm
 and still preserve distinct supplied points.
+
+## Third follow-up outline: arbitrary syntax and separation certificates
+
+Give the inner selector its own exact syntax. On a first certificate
+that some finite list contains two fixed classes, preserve an initial
+segment and link the list to A. Diverge at all sufficiently large
+indices. Extend the one-sided argument of A047 through J by exact
+exposure of outer ends. If this still gives infinity, soundness under
+that hypothesis excludes every certificate. Check why the additional
+promise A ≠β B matters.
