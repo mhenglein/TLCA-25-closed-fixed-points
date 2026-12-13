@@ -12,6 +12,7 @@ import FrontierResearch.Address
 import FrontierResearch.Injective
 import FrontierResearch.Anchors
 import FrontierResearch.Probes
+import FrontierResearch.Tail
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -506,3 +507,36 @@ import FrontierResearch.Probes
 #print axioms FrontierResearch.Probes.wrapping
 #print axioms FrontierResearch.Probes.wrapInfinite
 #print axioms FrontierResearch.Probes.noConstantTests
+#print axioms FrontierResearch.Tail.once
+#print axioms FrontierResearch.Tail.periodDeep
+#print axioms FrontierResearch.Tail.injectiveDeep
+#print axioms FrontierResearch.Tail.changeF
+#print axioms FrontierResearch.Tail.readSeedSub
+#print axioms FrontierResearch.Tail.tracked
+#print axioms FrontierResearch.Tail.truncSub
+#print axioms FrontierResearch.Tail.truncClosed
+#print axioms FrontierResearch.Tail.truncLift
+#print axioms FrontierResearch.Tail.openRight
+#print axioms FrontierResearch.Tail.openLeft
+#print axioms FrontierResearch.Tail.fillBoth
+#print axioms FrontierResearch.Tail.fixedIter
+#print axioms FrontierResearch.Tail.uniformCut
+#print axioms FrontierResearch.Tail.collisionBound
+#print axioms FrontierResearch.Tail.tailOrSequence
+#print axioms FrontierResearch.Tail.missing
+#print axioms FrontierResearch.Tail.observation
+#print axioms FrontierResearch.Tail.periodicObservation
+#print axioms FrontierResearch.Tail.direct
+#print axioms FrontierResearch.Tail.normalPoint
+#print axioms FrontierResearch.Tail.onlyDeep
+#print axioms FrontierResearch.Tail.constantFixed
+#print axioms FrontierResearch.Tail.constantUnique
+#print axioms FrontierResearch.Tail.properCycle
+#print axioms FrontierResearch.Tail.observeDeep
+#print axioms FrontierResearch.Tail.separated
+#print axioms FrontierResearch.Tail.move
+#print axioms FrontierResearch.Tail.twoSteps
+#print axioms FrontierResearch.Tail.oneStepFails
+#print axioms FrontierResearch.Tail.shiftUnique
+#print axioms FrontierResearch.Tail.swapInfinite
+#print axioms FrontierResearch.Tail.identityNotConstant
