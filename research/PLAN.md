@@ -168,3 +168,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A024 · Follow one input in a smallest common reduct
 
 13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/46) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/244795619402db1aaca14b1d4d39a7b068dfb29e/research/approaches/A024.md). [A024](approaches/A024.md) follows one input through the classifier to a smaller common reduct, provided the input is outside the list. Closing a rotation of any length produces disjoint cycles. The direct pair enumeration works for P and for L after P. Next formalize pending reductions, then test what remains of the comparison if the selected input meets a listed one.
+
+### C019 · Keep the endpoint of a reduction
+
+13 December 2026 · [issue 47](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/47) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4b224c60085c55b00e4e00d60cac778cb1ca3171/research/claims/C019.md). [C019](claims/C019.md) checks deterministic weak head factorization and the infinite count from a strict decrease of common reducts. Test it on the explicit classifier in A024. No requirement of a single fixed address for the argument.

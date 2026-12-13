@@ -176,6 +176,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Distinguish the ways that the one unused binder can be copied and applied during recursion.
 
+- [C019: A smaller common reduct separates closed fixed classes](../research/claims/C019.md) (established)
+  - Owner: unassigned
+  - Next: Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.
+
 ## Experiments
 
 No records yet.

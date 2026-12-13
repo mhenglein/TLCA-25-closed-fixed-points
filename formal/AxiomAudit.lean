@@ -24,6 +24,8 @@ import FrontierResearch.SwapLabels
 import FrontierResearch.Projection
 import FrontierResearch.Relevant
 import FrontierResearch.OneErase
+import FrontierResearch.WeakHead
+import FrontierResearch.Shorten
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -788,3 +790,44 @@ import FrontierResearch.OneErase
 #print axioms FrontierResearch.OneErase.oneExample
 #print axioms FrontierResearch.OneErase.twoExample
 #print axioms FrontierResearch.OneErase.missingLetters
+#print axioms FrontierResearch.WeakHead.zeroMass
+#print axioms FrontierResearch.WeakHead.sumMass
+#print axioms FrontierResearch.WeakHead.renMass
+#print axioms FrontierResearch.WeakHead.subMass
+#print axioms FrontierResearch.WeakHead.feeSub
+#print axioms FrontierResearch.WeakHead.plugMass
+#print axioms FrontierResearch.WeakHead.feeSum
+#print axioms FrontierResearch.WeakHead.Cost.erase
+#print axioms FrontierResearch.WeakHead.measure
+#print axioms FrontierResearch.WeakHead.Cost.rename
+#print axioms FrontierResearch.WeakHead.Cost.subst
+#print axioms FrontierResearch.WeakHead.Cost.contract
+#print axioms FrontierResearch.WeakHead.Head.det
+#print axioms FrontierResearch.WeakHead.Head.par
+#print axioms FrontierResearch.WeakHead.Path.trans
+#print axioms FrontierResearch.WeakHead.Path.red
+#print axioms FrontierResearch.WeakHead.Inside.par
+#print axioms FrontierResearch.WeakHead.Below.red
+#print axioms FrontierResearch.WeakHead.Below.refl
+#print axioms FrontierResearch.WeakHead.Inside.thenBelow
+#print axioms FrontierResearch.WeakHead.Cost.split
+#print axioms FrontierResearch.WeakHead.Cost.factor
+#print axioms FrontierResearch.WeakHead.split
+#print axioms FrontierResearch.WeakHead.Inside.merge
+#print axioms FrontierResearch.WeakHead.Inside.postpone
+#print axioms FrontierResearch.WeakHead.factor
+#print axioms FrontierResearch.WeakHead.duplicate
+#print axioms FrontierResearch.WeakHead.eraseArgument
+#print axioms FrontierResearch.Shorten.expose
+#print axioms FrontierResearch.Shorten.binder
+#print axioms FrontierResearch.Shorten.fixed
+#print axioms FrontierResearch.Shorten.lastArg
+#print axioms FrontierResearch.Shorten.casesState
+#print axioms FrontierResearch.Shorten.both
+#print axioms FrontierResearch.Shorten.separate
+#print axioms FrontierResearch.Shorten.infiniteOnStates
+#print axioms FrontierResearch.Shorten.infinite
+#print axioms FrontierResearch.Shorten.readBox
+#print axioms FrontierResearch.Shorten.boxShortens
+#print axioms FrontierResearch.Shorten.boxInfinite
+#print axioms FrontierResearch.Shorten.constantFails
