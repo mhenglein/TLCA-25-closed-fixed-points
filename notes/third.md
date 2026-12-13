@@ -3177,3 +3177,13 @@ their actual reductions, or restrict which input M is protected.
 In particular the proof gives no match to a preassigned M such
 as u₁. This is a conditional obstruction for the record method.
 It leaves the unrestricted #88 problem and Q001 open.
+
+## Twenty-fifth follow-up outline: fix the input before choosing the guesses
+
+Open one complete head block of the protected solution. Its current
+input is now the first literal end. Put all recursion inside the
+stored item. Use a bare variable at the end of the delayed item,
+checking alignment against both a stored item and the generator.
+Then repeat at a prescribed finite number of nested items and
+state exactly which observed stage inputs agree with the protected
+solution. Check the method against the whole-function repair.
