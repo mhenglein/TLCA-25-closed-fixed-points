@@ -202,3 +202,127 @@ join. Build a literal A047 join by reducing the two recursive calls to
 the two ends of one list link. Check which of these operations could
 repair failure on fixed pairs. Keep the quantifier over all choices of
 join separate from the quantifier over all pairs.
+
+## Actual C012 joins and their tables
+
+For distinct i,j with Sᵢ(F) = Sⱼ(F) = X fix two finite reductions
+from the loops to one term, with the marks transported as in C012.
+Call this history h. Write R for run, Q for the code of F, wᵢ for
+the tag, p(t) = λy.y t and A(t) = λr.p(t). The initial loop is
+rᵢ wᵢ where rᵢ is the literal seed and Sᵢ(F) = rᵢ wᵢ R Q.
+A marked rᵢ unfolds to A(Sᵢ(F)), marking the recursive seed.
+Seeds of distinct tags cannot overlap since their halves are normal.
+An occurrence newly made by unrelated code is not marked.
+
+For fixed U,V define Tₕ(U,V) by replacing all surviving first marks
+by A(U) and all second marks by A(V), then applying the result to
+R and Q. This is the actual joint value at **every** sufficiently
+large cutoff. Indeed p(U) is fixed for the packed operation since
+p(U) R Q = F U = U. Thus [nestFixed](../formal/FrontierResearch/Bohm.lean#L49)
+makes each layer substitution A(U) regardless of its depth, and
+likewise for V. This argument only removes depths on fixed inputs.
+
+Three facts distinguish choices that might otherwise look equivalent.
+
+1. Extending both paths by the same reduction does not change Tₕ.
+   Ordinary contractions carry the two replacements by substitution,
+   including copying and erasing. At an unfolding the changed right
+   side is A(A(U) wᵢ R Q) = A(U), and likewise on the other side.
+   This proves the assertion step by step, including under binders.
+2. There is a different actual history h⁺ for the **same** tags with
+   the new table equal to F composed with Tₕ. On each side first go from the loop to
+   p(Sᵢ(F)), then perform the old loop path in the subterm before
+   R Q, under p. The new endpoint is p(D R Q) for old endpoint D.
+   Reading the changed endpoint gives F(Tₕ(U,V)). Repeat any finite
+   number of times. This operation is on paths, not just contexts.
+3. For finite S(F), some history in this sequence commutes on every
+   fixed pair exactly when each entry of the original table eventually
+   reaches a fixed class. Necessity follows by evaluating the law on
+   the pair. For sufficiency take the largest of the finitely many
+   hitting times. Axes already have time zero. For injective F even
+   one step into a fixed class implies the starting class was fixed,
+   by cancelling F. Thus prefixing cannot help there.
+
+In particular if no commuting history exists and S(F) is finite,
+**each** history has an off-axis pair whose entry either visits
+infinitely many classes or eventually runs around a proper cycle.
+A repeated value forces eventual periodicity by determinism.
+Finiteness of the fixed set bounds neither alternative by itself in
+this argument. When testing finitely many prefix lengths we may even
+bring all endpoints to the same term by confluence. Fact 1 preserves
+all their tables. Consequently the endpoint alone does not record the
+choice of paths.
+
+## A literal collision with indefinitely many different tables
+
+Use F = P from A047 §4, including the padding in the compiled code.
+Keep its notation L, J, H, G, tₖ, Pₖ, Qₖ for the list construction,
+where H here denotes a stage. The normalizations of the tags and code
+there give forward reductions Pₖ →* Sₖ(F), Qₖ →* S₀(F).
+Choose any k > 0 and the pair of loops k,0. On each side reduce
+
+    loop i →* p(Sᵢ(F)) →* p(L(Sᵢ(F))).
+
+Use the [forward decoder](../formal/FrontierResearch/Generator.lean#L81)
+and discard the padding before contracting the classifier. This leaves
+exactly one marked seed inside the displayed payload. No reduction
+in that payload is needed.
+
+Within the binder of L, advance the current item at levels 0 through
+k−1, always following the old payload into the next item. One step
+of this construction puts Jₗ₊₁(M) into the hole in
+
+    Hₗ(Pₗ, (hole) (G tₗ)).
+
+Let E be the resulting surrounding context including the binder of L
+but excluding p. At level k expand only the final G tₖ on the left.
+On the right advance Jₖ(S₀(F)). The two terms in the hole are now
+
+    Hₖ(Sₖ(F), Jₖ₊₁(Qₖ) (G tₖ))
+    Hₖ(Pₖ,    Jₖ₊₁(S₀(F)) (G tₖ)).
+
+Reduce the unmarked Qₖ and Pₖ as above. This is a literal common
+endpoint. On the left the current payload is marked and on the right
+the stored one is marked. The same syntax made by evaluating a list
+end on the opposite path has no inherited mark. All the advances
+use [the two forward paths](../formal/FrontierResearch/Links.lean#L199),
+with no appeal to a converse of a conversion.
+
+Replacing marks on fixed U,V therefore gives
+
+    Z(U,V) = E[Hₖ(U, Jₖ₊₁(V) (G tₖ))]
+    Tₕ(U,V) = F(Z(U,V)).
+
+The final F matters because the join was inside p. The ordered test
+above applies at every level. Each surrounding stage contributes
+an empty letter for Pₗ and its stored item contributes the inner
+word. More explicitly the tail comparison in Links uses a list of
+items with ordinary payloads. Here the stored item may itself have
+a longer tail. Allow any finite tree of stages, with a tail either
+empty as before or a stage at the next level applied to another tail.
+Its word is the entire child stage word followed by the remaining
+tail word. The same induction works because a stage with arbitrary
+tail still cannot reach an abstraction by the eight head rows.
+In the exposed application case compare the full child stages by
+induction. Travel and a final G expansion still insert ordinary items.
+Thus the word for Z is the two letters U,V when both differ from X.
+An ordinary L(t) has length at most one. Hence Z is outside the image
+of F. This includes the repeated pair U,U with U different from X.
+
+All list ends equal X, so the one-letter test gives injectivity of F.
+Consequently the actual output F(Z) is in the image of F but outside
+the image of its square. After m prefixes the output lies in the image
+of F^(m+1) and outside that of F^(m+2). These tables are all different
+and none commutes, even after extending to a shared endpoint. The argument works for every k > 0 without a cost estimate.
+
+## Remaining quantifier
+
+A047 has infinitely many fixed classes. It refutes automatic success
+of actual replay and shows why changing only the cutoff, appending
+a common suffix, or adding matched outer unfoldings can all fail.
+It does not refute existence under finiteness. For a finite candidate
+the exact remaining question is whether some pair of colliding tags
+and some pair of paths put **every** table entry in the eventual
+fixed basin. The maximum argument then gives a single commuting
+history. Confluence joins endpoints but does not identify markings
+from different prefixes. No argument here controls all possible paths.
