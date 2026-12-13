@@ -78,3 +78,7 @@ The search included precomplete equivalences, fixed sets of endomorphisms, close
 [C008](../research/claims/C008.md) uses the open perpendicular lines theorem of Endrullis and de Vrijer cited above, in the form proved in C005. The equations leave one slot free. The proof would not follow from equations tested only at closed inputs. The example uses the generator of C007. MPSS Proposition 4.4 already implies infinitely many classes for the underlying function Ω. The example tests what can be seen after adding the generator to the solutions.
 
 The search on 13 December 2026 included closed fixed points, observers, contexts, recurrent points, universal generation, Intrigila, TLCA 25 and preprints. We found no general resolution via this test. This check does not establish priority.
+
+### Outputs that retain an inert argument
+
+For [A007](../research/approaches/A007.md), checked the MPSS author copy again on 13 December 2026 against the SHA-256 above. [Section 4.2, pp. 13–14](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=13) distinguishes never becoming an abstraction from the stronger condition for every instance under substitution. They coincide for closed terms. [Proposition 4.4, pp. 14–15](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14) explicitly covers closed solutions when the function belongs to their set Z and is closed. This is the source of the infinite count for Ω U. The abstraction in A007 has the same action on closed arguments by β.
