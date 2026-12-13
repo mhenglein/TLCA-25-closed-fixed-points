@@ -787,6 +787,27 @@
       "reviews": [
         "reviews/C018.md"
       ]
+    },
+    {
+      "id": "A022",
+      "title": "Test the explicit classifier by recovering an integer from a reduct",
+      "status": "completed",
+      "path": "research/approaches/A022.md",
+      "owner": "unassigned",
+      "next_step": "Can the weight argument exclude a closed inverse for transports whose data tags have additional links?",
+      "depends_on": [
+        "C016",
+        "A013",
+        "A019",
+        "A021"
+      ],
+      "evidence": [
+        "research/approaches/A022.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A022.md"
+      ]
     }
   ]
 }

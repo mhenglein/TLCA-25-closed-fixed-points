@@ -156,3 +156,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C018 · Count the unused binders in C007
 
 13 December 2026 · [issue 43](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/43) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ee31cab80a1a4ff6fb57dd104ea110cb74689135/research/claims/C018.md). [C018](claims/C018.md) uses a direct count on syntax. The two outer abstractions suffice to make every code argument occur. The runner has exactly one unused binder. Every attainable count survives both changes of variables, including all fixed classes outside any proposed witness list. Static counts alone leave the problem at one unused binder.
+
+### A022 · Read the integer weight at intermediate reducts
+
+13 December 2026 · [issue 44](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/44) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0e6e6b6ca1350425d5d3c81904ef4d540bda44fb/research/approaches/A022.md). [A022](approaches/A022.md) extends A013 from formal expansions to arbitrary reducts of the actual classifier, even after changing the closed hidden terms. The last pending abstraction carries its payload contribution in the smaller body. The proof works even when the enumeration includes the normal singleton tested. This rules out using this particular classifier for C016. Next test a parameter-dependent construction where data tags do have extra links.

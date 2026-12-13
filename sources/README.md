@@ -258,3 +258,13 @@ Checked 13 December 2026 for [C018](../research/claims/C018.md).
 * For zero unused binders see the [λI sources](#nonerasing-functions) and the [closed marker result](../research/claims/C017.md). The original [question, p. 1](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) recalls a result assuming a normal fixed point. The function in C018 is normal but has no normal fixed point. Every normal form is recurrent.
 
 Searches on a single vacuous binder, restricted occurrences of K, λI, combinatory bases, simply typed normal forms and fixed classes did not establish priority. The statement here concerns a fixed-set bijection. No restricted-basis theorem is assumed.
+
+### Reading a weight in the classifier
+
+Checked 13 December 2026 for [A022](../research/approaches/A022.md).
+
+* R. Statman and H. Barendregt, [Applications of Plotkin-terms](https://doi.org/10.1017/S0956796899003548), 1999. Rechecked the [author copy](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7), SHA-256 `cf917e82ece714be482053eacaf96df7c2104477bb435b2e145d2480b171ff5b`. Definition 1.1 and Theorem 1.5 on pp. 1–2 allow repeated blocks and do not require a covering. Lemma 2.1 and Definition 2.2, p. 6, use the odd part of an index to select a block. For the finite nonempty family in C016 one may enumerate each block along its own doubling chain, with a fixed diagonal block on unused chains. Equivalently enumerate the blocks with repetitions. This gives only the desired identifications. A different enumeration can also cover every remaining singleton.
+* Definition 2.3, p. 7, specifies the syntax. The letters B′, d, s and C in A022 correspond to B, T, S⁺ and H there. In particular G uses the nested application of the fixed point combinator and depends on a. Proposition 2.4 on p. 7 gives equality of images at indices k,2k. The eight head steps in Definition 2.5 and Lemma 2.6 on p. 8 and the six steps of G in Lemma 2.8 on p. 9 are used with their actual index expressions, allowing an expression convertible to the numeral. Proposition 2.9, pp. 9–10, recovers an input relation for **equal** outputs. A022 treats reducts that can still differ at marks.
+* [Head factorization](#reading-a-bit-from-a-reduct) justifies the literal endpoint comparison. The proof uses no bound on reduction lengths. For the integer weights the earlier [formal calculation](../research/approaches/A013.md) motivates the choice of offset. The new proof avoids assuming that every intermediate term can be parsed uniquely.
+
+The retraction obstruction uses this implementation. It does not follow from the existential partition theorem alone. No priority claim.

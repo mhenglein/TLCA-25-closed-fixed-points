@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a nonconstant exchange-invariant retract have a finite number of symmetric values above one?
 
+- [A022: Test the explicit classifier by recovering an integer from a reduct](../research/approaches/A022.md) (completed)
+  - Owner: unassigned
+  - Next: Can the weight argument exclude a closed inverse for transports whose data tags have additional links?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
