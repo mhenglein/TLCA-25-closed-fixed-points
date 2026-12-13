@@ -48,7 +48,8 @@ last line implies V Z(p) = c(p*) given the preceding lines.
 
 **Result of this test.** The kernel and both data equations can hold
 together with both families of open equations from issue 95.
-This answers the final test in [A062](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4595fc7d607adf03aaa7402d338b57180c827ef6/research/approaches/A062.md). In fact
+This answers the finite open-diagram compatibility test for this
+classifier in [A062](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4595fc7d607adf03aaa7402d338b57180c827ef6/research/approaches/A062.md). In fact
 one can vary an entire input in place of its two slots. For the C below,
 even changing both maps cannot give the last line. For the specified
 U,V the last line holds at X exactly when X is a datum. The corresponding
@@ -180,6 +181,51 @@ all the literal templates gives `Has` for each requested link.
 derives `Script` and `Covers` from these conditions on the same list.
 The arithmetic, enumeration and instantiation of the finite templates
 are ordinary mathematics.
+
+### Exact witnesses for the dispatch assumptions
+
+Here is the substitution check for [Builds](../formal/FrontierResearch/LiteralReturn/Dispatch.lean#L40).
+Use exactly [Stages.D and Stages.Y](../formal/FrontierResearch/Stages.lean#L111).
+The first is λr y.y (r r y), so the second is literally H H in the
+notation above. Choose the syntax of select t to be t σ r₀. Take b to
+be the body
+
+    (t σ r₀) B₀(e,t) … B₁₅(e,t) t
+
+under the two binders e,t, using the literal tags of the table.
+In each tag expand the template for J **with e as enumerator**.
+This is finite syntax. It uses the free variable e, with no occurrence
+of the term being defined at this step. Set c.e to Stages.Y applied
+to λe t.b, and c.s,c.d,c.t to s,d and the normal Church zero.
+This gives the first equality of Builds by definition, before any
+β-step.
+
+For address (k,side) put w = last c (k,side), i = 2k + side and
+j = i modulo 16. Use g = (w σ r₀) b₀ … b₁₅ with sixteen fresh
+variables, and substitute Bₕ(c.e,w) for each bₕ. This is the
+substitution called s in Builds. Substituting first for e under
+the t binder and then for t in b gives exactly this instance of g
+applied to w. In particular the copies of w in the two coordinate
+expressions have not been normalized. The claim holds under the
+fresh binders too, since c.e and w are closed and the template
+insertions shift indices. As σ sends each projection to its cyclic
+successor, g converts to bⱼ. At j the substituted branch is λz.Z
+with the unused z fresh and Z precisely the table tag at this address.
+These give the other three conditions of Builds.
+
+Finally, write k = 8q + 2l + r, where r selects reversal. For the
+four [coverage obligations](../formal/FrontierResearch/LiteralReturn/Dispatch.lean#L117)
+take r = 0. With l = 0 choose q decoding (u,u) for the diagonal.
+With l = 1 take q = 0 for the fixed transposition. With l = 2 and
+l = 3 choose q decoding (u,v) for the requested ordered pair.
+Both endpoints decode q since their numbers are 2k and 2k+1.
+The l = 3 tag uses the reversed data slots and the unreversed raw
+pair. Coordinatewise conversion now supplies the two β-equalities
+in Has in each case. Taking r = 1 supplies the reversed links in
+§4. The repetitions in the enumeration allow every new index to
+be above any finite list of earlier choices. These witnesses
+instantiate the hypotheses on paper. The Lean statements still
+take the table and link conditions as inputs.
 
 ## 3. The kernel and the test for all return maps
 

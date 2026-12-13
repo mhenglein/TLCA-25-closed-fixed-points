@@ -52,7 +52,12 @@ one argument outside the m-th image. Lean proves remaining, shiftJoint
 and shallow with the support condition Within expressed by substitution.
 This test alone leaves shallow constants uncontrolled.
 
-## Stronger obstruction for the literal lift (ordinary proof)
+## Stronger obstruction for the literal lift (proposal)
+
+**Unverified extension.** The argument from here to the end is a
+proposal from [the handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/98#issuecomment-7680246746).
+The [review](../../reviews/A069.md) records the disputed simultaneous
+slot comparison. The conditional Lean theorem above is independent.
 
 Use the exact [A053 classifier and lift](../../notes/axes.md#one-classifier-suffices),
 renaming its H to G. Write O(t) = ⟨G,t⟩. Then
@@ -204,7 +209,8 @@ closing substitution as above. This proves the claim.
 
 ## Scope and checks
 
-Thus even if a finite example with more than one class exists, its
+If the proposed slot comparison holds, then even if a finite example
+with more than one class exists, its
 literal lift has the same count and a history defeating every finite
 composition of the tracked operations, including ones chosen for that
 history. This is a restriction on the proposed construction. It gives
