@@ -542,3 +542,132 @@ composition of any prescribed positive number of factors. In the test
 on open terms expose each factor as its own symbol. Put the protecting
 classifier inside the last factor. Check every cyclic cut by tracking
 the next free head, and locate the remaining internal cut explicitly.
+
+## Every uniform rotation at every supplied cut
+
+**Stronger result with a changed operator.** For any m ≥ 2 there is a
+presentation of C as m closed factors, with distinct fixed A,B and
+infinitely many further fixed classes. At **each** cyclic rotation of
+these m factors, take **any** uniform periodic choice in the sense of
+[A029 §2](../research/approaches/A029.md#2-enumerating-all-the-open-proofs).
+Transport it back by the prefix removed in that rotation. The result is
+always A. There is no bound on the period or on the size of the choice.
+In fact the test below admits the individual factors and both anchors
+in a single open proof. This statement concerns the supplied cuts. It
+does not quantify over all possible factorizations of the closed C.
+
+### Test and coverage
+
+Take distinct free symbols f₁,…,f_m,a,b. Write w(T) for
+f₁(f₂(…(f_m T)…)). Use the preceding directed test with w in place of f,
+so a ↔ w(a) and b → w(b). Enumerate every proof
+
+    wᵈ(M) ≤ M,       d ≥ 1.
+
+Here the superscript means iteration of the whole word. For a cut
+w = uv, with the outside prefix u possibly empty, take any open
+P(g) =β gᵈ(P(g)) with no other free variable. Put G = λx.v(u(x)).
+Then M = u(P(G)) passes by pure β since u(vu)ᵈ = (uv)ᵈu as words.
+In particular for two factors this includes the V_n construction at
+the exposed reverse order: in the body of V_n replace the reversed
+composition by the single variable g applied to its recursive call.
+The same substitution covers every d-slot rotation with closed tags.
+
+Use Θ (λx.w(x)) for both a,b in T°, retaining all factor variables.
+A passing term satisfies T° =β wᵈ(T°) and never hits b at the end of
+any finite word of factor heads. Indeed if it did, the left side would
+hit with md additional letters. Tracking a marked b replaced by w(b)
+as in the earlier proof shows that going back along the proof can
+only shorten such an endpoint. Unique normal forms exclude this.
+
+For position j let wⱼ be the cyclic word starting with fⱼ. Take as
+records at j all specializations of T such that T° =β wⱼᵈ(T°) for
+some d ≥ 1 and T has no such hit. Their color is zero. The weak head
+path on open T exposes either a at position 1 or fⱼ U with U a record
+template for the next position, cyclically. To check this, T° has the
+single-argument head fⱼ. A head a or b on T would give f₁ with one
+extra argument, forcing position 1 and no original arguments. The b
+case is excluded by the hit test. For fⱼ U cancel the common free
+head in fⱼ U° =β wⱼᵈ(fⱼ U°) to get the next cyclic equation.
+Any hit by U extends to one by T. The earlier head argument excludes
+a binder, divergence or a different free head. Distinct factor symbols
+are used before specialization even if their closed values coincide.
+
+### Realization
+
+Write R for a string of m−1 literal classifiers with constant list I.
+Each is a separate factor λx.K(x), where K is the literal abstraction
+of A029 §1 with program λt.I. Write J for the old outer selector
+classifier and L for the inner one. Put
+
+    H(x) = R(J(L(x))),      C = λx.H(x),
+    A = H(u₀),              B = H(u₁).
+
+The last supplied factor is λx.J(L(x)). R denotes nested insertion of
+the literal bodies, so C is β-equivalent to the composition of the
+supplied abstractions. In the old outer selector replace the two even
+branch values by L(H(uⱼ)) for j = 0,1 as selected by its original
+residue rule. Keep the odd values L(uⱼ). Thus H(uⱼ) is fixed, since
+J identifies L(uⱼ) with L(H(uⱼ)) and applying R preserves equality.
+
+Use the inner proof decoder above with m+2 free leaves and a positive
+period field. Use Θ (λx.w(x)) as fallback. The recursive variable e
+still supplies L, O(e) supplies J with the displayed new H, and R is
+fixed syntax. Substitute the m actual factor abstractions and the
+displayed A,B for the leaves. The literal recursive bindings and the
+residue calculation are those of A029 §3 with these substitutions.
+As before L identifies each passing specialization N with u₀.
+Hence C N =β A. The directed proof specializes to Cᵈ N =β N, so
+N =β A since A is fixed. This includes every transported choice above.
+
+### Separation at the internal cut
+
+Keep one comparison column for the inputs to each literal classifier.
+The column for L contains the position-1 records, u₀,u₁,A,B with
+their previous colors, and the inner ends at zero. Use the hidden cut
+between J and L for the following witnesses, with u_r as in A029:
+
+    W = λs t.L(R(J(s s t)))
+    Y_r = W W u_r,           X_r = R(J(Y_r)).
+
+Add X_r at color 2+r in the L column. Y_r unfolds to L(X_r), so X_r
+is fixed. In the J column use L of the low-color L inputs, the outer
+ends with their original colors, and Y_r at 2+r. The other columns are
+the inputs to the successive classifiers of R. Build them from the
+inside out, placing in each column the literal outputs of the next
+classifier on its column, inheriting colors. Add that column's own
+constant ends at zero. Also add at zero the position-(j+1) records
+to the input column of the jth factor of R. Equivalently the innermost
+factor of R receives the position-m records, which expose J, and
+the outermost factor receives position 2. Each column is specified
+before testing for conflicts. Duplicate descriptions are allowed.
+
+Suppose a smallest common reduct at differing colors exists in one
+column. In the J column the application comparison is unchanged:
+outer selector numerals and the one-binder tags of Y_r cannot meet.
+At an abstraction endpoint the outer selector or Y_r exposes L of
+the correct color. Thus a conflict descends to the L column.
+
+In a column of R, every nonzero source is a literal output of the
+next classifier. A constant end reduces to I, which cannot meet such
+an output by the stage shape. Any extra open record specializes by
+its head path to that next classifier on an input of color zero.
+In the last such column this is J on L of a position-1 record.
+Exact factorization to the given abstraction endpoint therefore gives
+a conflict between outputs of the next classifier. Record comparison
+descends to its input column.
+
+Finally in the L column the only possible pending applications have
+color zero. At an abstraction conflict a normal tag cannot meet a
+classifier output. Other sources expose the first classifier of R
+with its indicated input color: a position-1 record either gives A or
+uses a position-2 record, and X_r starts the literal string ending
+at J(Y_r). The selector's proof branch gives a passing position-1
+record. Thus this case also gives a smaller conflict. All uses of
+record comparison preserve colors on list links, so minimality proves
+the required distinctions.
+
+The X_r use an extra cut within the last supplied factor. Their
+syntax is available to a program reading that factor. This locates
+the gap even when every advertised rotation and every open period
+are allowed simultaneously.
