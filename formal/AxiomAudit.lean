@@ -106,6 +106,14 @@ import FrontierResearch.DuplicationGroups.Families
 import FrontierResearch.DuplicationGroups.Selection
 import FrontierResearch.DuplicationGroups.Redirect
 import FrontierResearch.DuplicationGroups.Injection
+import FrontierResearch.LiteralReturn.Compare
+import FrontierResearch.LiteralReturn.Program
+import FrontierResearch.LiteralReturn.Descent
+import FrontierResearch.LiteralReturn.Kernel
+import FrontierResearch.LiteralReturn.Failure
+import FrontierResearch.LiteralReturn.Range
+import FrontierResearch.LiteralReturn.Escapes
+import FrontierResearch.LiteralReturn.Dispatch
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2381,3 +2389,116 @@ import FrontierResearch.DuplicationGroups.Injection
 #print axioms FrontierResearch.DuplicationGroups.Injection.identity
 #print axioms FrontierResearch.DuplicationGroups.Injection.constant
 #print axioms FrontierResearch.DuplicationGroups.Injection.proper
+#print axioms FrontierResearch.LiteralReturn.Compare.Compatible
+#print axioms FrontierResearch.LiteralReturn.Compare.StagesAgree
+#print axioms FrontierResearch.LiteralReturn.Compare.TailsAgree
+#print axioms FrontierResearch.LiteralReturn.Compare.Smaller
+#print axioms FrontierResearch.LiteralReturn.Compare.readOp
+#print axioms FrontierResearch.LiteralReturn.Compare.stages
+#print axioms FrontierResearch.LiteralReturn.Compare.incompatible
+#print axioms FrontierResearch.LiteralReturn.Compare.tails
+#print axioms FrontierResearch.LiteralReturn.Compare.compare
+#print axioms FrontierResearch.LiteralReturn.Compare.read
+#print axioms FrontierResearch.LiteralReturn.raw
+#print axioms FrontierResearch.LiteralReturn.J
+#print axioms FrontierResearch.LiteralReturn.value
+#print axioms FrontierResearch.LiteralReturn.dataAt
+#print axioms FrontierResearch.LiteralReturn.op
+#print axioms FrontierResearch.LiteralReturn.applyOp
+#print axioms FrontierResearch.LiteralReturn.labels
+#print axioms FrontierResearch.LiteralReturn.outs
+#print axioms FrontierResearch.LiteralReturn.Exposed
+#print axioms FrontierResearch.LiteralReturn.Exposed.boxed
+#print axioms FrontierResearch.LiteralReturn.Address
+#print axioms FrontierResearch.LiteralReturn.last
+#print axioms FrontierResearch.LiteralReturn.program
+#print axioms FrontierResearch.LiteralReturn.Script
+#print axioms FrontierResearch.LiteralReturn.Script.sameNumber
+#print axioms FrontierResearch.LiteralReturn.Script.noAnchor
+#print axioms FrontierResearch.LiteralReturn.Script.lastMatch
+#print axioms FrontierResearch.LiteralReturn.Script.Source
+#print axioms FrontierResearch.LiteralReturn.Script.Pending
+#print axioms FrontierResearch.LiteralReturn.Script.casesRed
+#print axioms FrontierResearch.LiteralReturn.Script.sourceUnique
+#print axioms FrontierResearch.LiteralReturn.Test
+#print axioms FrontierResearch.LiteralReturn.Below
+#print axioms FrontierResearch.LiteralReturn.valueNotI
+#print axioms FrontierResearch.LiteralReturn.slots
+#print axioms FrontierResearch.LiteralReturn.tagged
+#print axioms FrontierResearch.LiteralReturn.Score
+#print axioms FrontierResearch.LiteralReturn.Smaller
+#print axioms FrontierResearch.LiteralReturn.exposed
+#print axioms FrontierResearch.LiteralReturn.Script.pendingNo
+#print axioms FrontierResearch.LiteralReturn.Script.sameScore
+#print axioms FrontierResearch.LiteralReturn.Script.assign
+#print axioms FrontierResearch.LiteralReturn.Script.score
+#print axioms FrontierResearch.LiteralReturn.Script.scoreAt
+#print axioms FrontierResearch.LiteralReturn.Script.listed
+#print axioms FrontierResearch.LiteralReturn.Script.scorePair
+#print axioms FrontierResearch.LiteralReturn.Script.step
+#print axioms FrontierResearch.LiteralReturn.Script.weights
+#print axioms FrontierResearch.LiteralReturn.Script.descend
+#print axioms FrontierResearch.LiteralReturn.Script.compareValues
+#print axioms FrontierResearch.LiteralReturn.transportSwap
+#print axioms FrontierResearch.LiteralReturn.notDiagonal
+#print axioms FrontierResearch.LiteralReturn.flipE
+#print axioms FrontierResearch.LiteralReturn.transE
+#print axioms FrontierResearch.LiteralReturn.classSame
+#print axioms FrontierResearch.LiteralReturn.countClass
+#print axioms FrontierResearch.LiteralReturn.reflects
+#print axioms FrontierResearch.LiteralReturn.Link
+#print axioms FrontierResearch.LiteralReturn.Covers
+#print axioms FrontierResearch.LiteralReturn.linked
+#print axioms FrontierResearch.LiteralReturn.congrValue
+#print axioms FrontierResearch.LiteralReturn.swapValue
+#print axioms FrontierResearch.LiteralReturn.preserves
+#print axioms FrontierResearch.LiteralReturn.kernel
+#print axioms FrontierResearch.LiteralReturn.dataEquations
+#print axioms FrontierResearch.LiteralReturn.singleton
+#print axioms FrontierResearch.LiteralReturn.probeMove
+#print axioms FrontierResearch.LiteralReturn.countProbe
+#print axioms FrontierResearch.LiteralReturn.forced
+#print axioms FrontierResearch.LiteralReturn.ReturnsAt
+#print axioms FrontierResearch.LiteralReturn.noThird
+#print axioms FrontierResearch.LiteralReturn.noLaws
+#print axioms FrontierResearch.LiteralReturn.noRetraction
+#print axioms FrontierResearch.LiteralReturn.control
+#print axioms FrontierResearch.LiteralReturn.separateBox
+#print axioms FrontierResearch.LiteralReturn.joinBox
+#print axioms FrontierResearch.LiteralReturn.leave
+#print axioms FrontierResearch.LiteralReturn.weaken
+#print axioms FrontierResearch.LiteralReturn.listedJoin
+#print axioms FrontierResearch.LiteralReturn.readTag
+#print axioms FrontierResearch.LiteralReturn.offImage
+#print axioms FrontierResearch.LiteralReturn.succeeds
+#print axioms FrontierResearch.LiteralReturn.recovers
+#print axioms FrontierResearch.LiteralReturn.candidate
+#print axioms FrontierResearch.LiteralReturn.next
+#print axioms FrontierResearch.LiteralReturn.candidateApply
+#print axioms FrontierResearch.LiteralReturn.onData
+#print axioms FrontierResearch.LiteralReturn.dataCount
+#print axioms FrontierResearch.LiteralReturn.template
+#print axioms FrontierResearch.LiteralReturn.payload
+#print axioms FrontierResearch.LiteralReturn.escape
+#print axioms FrontierResearch.LiteralReturn.plugTemplate
+#print axioms FrontierResearch.LiteralReturn.plugPayload
+#print axioms FrontierResearch.LiteralReturn.fixedEscape
+#print axioms FrontierResearch.LiteralReturn.stopsEscape
+#print axioms FrontierResearch.LiteralReturn.noWitness
+#print axioms FrontierResearch.LiteralReturn.pendingImpossible
+#print axioms FrontierResearch.LiteralReturn.noDatum
+#print axioms FrontierResearch.LiteralReturn.outside
+#print axioms FrontierResearch.LiteralReturn.distinctEscapes
+#print axioms FrontierResearch.LiteralReturn.infiniteOutside
+#print axioms FrontierResearch.LiteralReturn.Dispatch.headSub
+#print axioms FrontierResearch.LiteralReturn.Dispatch.select
+#print axioms FrontierResearch.LiteralReturn.Dispatch.consume
+#print axioms FrontierResearch.LiteralReturn.Dispatch.Builds
+#print axioms FrontierResearch.LiteralReturn.Dispatch.start
+#print axioms FrontierResearch.LiteralReturn.Dispatch.reaches
+#print axioms FrontierResearch.LiteralReturn.Dispatch.stops
+#print axioms FrontierResearch.LiteralReturn.Dispatch.Table
+#print axioms FrontierResearch.LiteralReturn.Dispatch.script
+#print axioms FrontierResearch.LiteralReturn.Dispatch.Has
+#print axioms FrontierResearch.LiteralReturn.Dispatch.toLink
+#print axioms FrontierResearch.LiteralReturn.Dispatch.covers
