@@ -20,6 +20,8 @@ In a finite counterexample, [every solution would have to generate each closed t
 
 A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
 
+A [test using two solutions](research/approaches/A046.md) tracks selected occurrences through reduction. [Lean](formal/FrontierResearch/FixedDescent/Descent.lean#L77) also checks why generation and nonrecurrence alone cannot force smaller common reducts. [Review](reviews/A046.md)
+
 ## Check the proof
 
 From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker. The command checks the formal results, audits theorem axioms and replays the kernel. No external Lean packages are required.
@@ -28,7 +30,9 @@ From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker
 python3 scripts/check_formal.py
 ```
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A045.md)
+To include the [finite controls](experiments/records/E001.md) and the repository tests in a clean clone, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path.
+
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A046.md)
 
 ## Working papers
 

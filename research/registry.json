@@ -1507,6 +1507,56 @@
       "reviews": [
         "reviews/A045.md"
       ]
+    },
+    {
+      "id": "A046",
+      "title": "A test with two solutions and surviving marks",
+      "status": "completed",
+      "path": "research/approaches/A046.md",
+      "owner": "unassigned",
+      "next_step": "Can two distinct classes bound the number of disjoint groups with a uniform replacement at every depth?",
+      "depends_on": [
+        "A037",
+        "C004",
+        "C006",
+        "C007",
+        "C012",
+        "C014",
+        "C019",
+        "C022",
+        "C023"
+      ],
+      "evidence": [
+        "notes/fixed-descent.md",
+        "formal/FrontierResearch/FixedDescent/Bridge.lean",
+        "formal/FrontierResearch/FixedDescent/CanonicalSeeds.lean",
+        "formal/FrontierResearch/FixedDescent/Descent.lean",
+        "formal/FrontierResearch/FixedDescent/Live.lean",
+        "formal/FrontierResearch/FixedDescent/Saturation.lean",
+        "results/fixed-descent/axioms.txt",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A046.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Finite controls on marked occurrences",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "unassigned",
+      "next_step": "Retain these controls when testing stronger uniform replacement conditions.",
+      "depends_on": [
+        "A046"
+      ],
+      "evidence": [
+        "experiments/fixed-descent/control.py",
+        "results/fixed-descent/control.json"
+      ],
+      "reviews": [
+        "reviews/A046.md"
+      ]
     }
   ]
 }

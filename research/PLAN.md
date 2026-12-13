@@ -286,3 +286,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A045 · A recursive return and an upper bound that fails
 
 13 December 2026 · [original handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/70) · [issue 77](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/77) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e04e5ff07fe958ae5f44c20c45522b694f2f6a6a/research/approaches/A045.md). [A045](approaches/A045.md) gives two fixed classes on the selected data and infinitely many outside. The next test is whether a different noninjective first coordinate permits a retraction onto the data themselves.
+
+### A046 · Use both given fixed classes
+
+13 December 2026 · [worker handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/71) · [issue 78](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/78) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/93018a3559481acb4668af74f76f01c5f4e602cb/research/approaches/A046.md). [A046](approaches/A046.md) gives a two-class test and rules out deducing strict size descent from generation and nonrecurrence. [E001](../experiments/records/E001.md) checks finite examples. Test whether a second class can bound the number of groups of marked sites when a replacement must be the same at every depth. The canonical example rules out assuming such a bound for replacements chosen separately at each depth.

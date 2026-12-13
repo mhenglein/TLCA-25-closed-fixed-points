@@ -186,6 +186,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does a noninjective first coordinate allow a closed retraction onto the controlled data?
 
+- [A046: A test with two solutions and surviving marks](../research/approaches/A046.md) (completed)
+  - Owner: unassigned
+  - Next: Can two distinct classes bound the number of disjoint groups with a uniform replacement at every depth?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -286,7 +290,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Experiments
 
-No records yet.
+- [E001: Finite controls on marked occurrences](../experiments/records/E001.md) (completed)
+  - Owner: unassigned
+  - Next: Retain these controls when testing stronger uniform replacement conditions.
 
 ## Questions
 

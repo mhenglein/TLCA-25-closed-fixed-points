@@ -329,3 +329,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A failed two-class construction
 
 [Issue 70](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/70) · TLCA25 / two-classes · released 356d64f. [Issue 77](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/77) · TLCA25 / returning · base 41f372c with b302d28 integrated. [A045](research/approaches/A045.md) proves that the return has a countably infinite set of fixed classes despite two on the controlled data. The construction of the partitions and the general obstruction are ordinary. [Review](reviews/A045.md) covers exact Lean hypotheses, 84 added theorems and the clean run at 2835a1d. Q001 stays open. All issue 77 paths released at handoff.
+
+## Two changes to a common value
+
+[Issue 71](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/71) · TLCA25 / fixed-descent · released 7d54198. [Issue 78](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/78) · TLCA25 / bridge · base 9dd373b with db579d7 integrated. [A046](research/approaches/A046.md) gives a two-solution test. [C022](research/claims/C022.md) refutes a proposed inference of size descent. [Review](reviews/A046.md) distinguishes depth-dependent and uniform replacements. [E001](experiments/records/E001.md) is diagnostic. [Q001](research/questions/Q001.md) remains open. All issue 78 paths released at handoff.
