@@ -17637,6 +17637,171 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.Split",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Flexible.splitSearch",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.loop",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Flexible.steps",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.avoidPair",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.cuts",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.OnlyOneAt",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Flexible.FlexibleAt",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Flexible.finite",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.infinite",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.later",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.settle",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.pull",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.onto",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.change",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Flexible.applyInput",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.outside",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.twoSlots",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.fromPair",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.constant",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.identity",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Flexible.omegaControl",
+      "module": "FrontierResearch.Flexible",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

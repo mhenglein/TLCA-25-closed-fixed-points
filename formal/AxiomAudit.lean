@@ -111,6 +111,7 @@ import FrontierResearch.LiteralReturn.Compare
 import FrontierResearch.LiteralReturn.Dispatch
 import FrontierResearch.Pointwise
 import FrontierResearch.Rigid
+import FrontierResearch.Flexible
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2551,3 +2552,25 @@ import FrontierResearch.Rigid
 #print axioms FrontierResearch.Rigid.Return.lastArgument
 #print axioms FrontierResearch.Rigid.Return.trailing
 #print axioms FrontierResearch.Rigid.Return.listFailure
+#print axioms FrontierResearch.Flexible.Split
+#print axioms FrontierResearch.Flexible.splitSearch
+#print axioms FrontierResearch.Flexible.loop
+#print axioms FrontierResearch.Flexible.steps
+#print axioms FrontierResearch.Flexible.avoidPair
+#print axioms FrontierResearch.Flexible.cuts
+#print axioms FrontierResearch.Flexible.OnlyOneAt
+#print axioms FrontierResearch.Flexible.FlexibleAt
+#print axioms FrontierResearch.Flexible.finite
+#print axioms FrontierResearch.Flexible.infinite
+#print axioms FrontierResearch.Flexible.later
+#print axioms FrontierResearch.Flexible.settle
+#print axioms FrontierResearch.Flexible.pull
+#print axioms FrontierResearch.Flexible.onto
+#print axioms FrontierResearch.Flexible.change
+#print axioms FrontierResearch.Flexible.applyInput
+#print axioms FrontierResearch.Flexible.outside
+#print axioms FrontierResearch.Flexible.twoSlots
+#print axioms FrontierResearch.Flexible.fromPair
+#print axioms FrontierResearch.Flexible.constant
+#print axioms FrontierResearch.Flexible.identity
+#print axioms FrontierResearch.Flexible.omegaControl
