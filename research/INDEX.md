@@ -68,7 +68,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A016: An invariant range with a prescribed number of fixed classes](../research/approaches/A016.md) (blocked)
   - Owner: unassigned
-  - Next: Can a closed retraction realize the restricted count on all inputs? Check the two argument positions under binders first.
+  - Next: C016 resolves recovery under binders. Can a single closed map retract onto this range?
 
 ## Claims
 
@@ -132,9 +132,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Force a new orbit to reach a fixed point outside an arbitrary finite list, or explain why none need do so.
 
-- [C016: A criterion for a closed retraction onto the invariant range](../research/claims/C016.md) (conjectured)
-  - Owner: Codex TLCA25 / slots (#35)
-  - Next: Check the two laws and the exact count, with the partition property explicit.
+- [C016: A criterion for a closed retraction onto the invariant range](../research/claims/C016.md) (established)
+  - Owner: unassigned
+  - Next: Can the partition premise and the two laws hold together for n = 1?
 
 ## Experiments
 

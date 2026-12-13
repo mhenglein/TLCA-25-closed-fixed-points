@@ -595,7 +595,7 @@
       "status": "blocked",
       "path": "research/approaches/A016.md",
       "owner": "unassigned",
-      "next_step": "Can a closed retraction realize the restricted count on all inputs? Check the two argument positions under binders first.",
+      "next_step": "C016 resolves recovery under binders. Can a single closed map retract onto this range?",
       "depends_on": [
         "A003",
         "A006",
@@ -616,18 +616,28 @@
     {
       "id": "C016",
       "title": "A criterion for a closed retraction onto the invariant range",
-      "status": "conjectured",
+      "status": "established",
       "path": "research/claims/C016.md",
-      "owner": "Codex TLCA25 / slots (#35)",
-      "next_step": "Check the two laws and the exact count, with the partition property explicit.",
+      "owner": "unassigned",
+      "next_step": "Can the partition premise and the two laws hold together for n = 1?",
       "depends_on": [
         "A016",
         "C001",
         "C010",
         "C014"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "paper/slots.tex",
+        "output/pdf/slots.pdf",
+        "formal/FrontierResearch/Slots.lean",
+        "formal/FrontierResearch/SwapLabels.lean",
+        "formal/FrontierResearch/Projection.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C016.md"
+      ]
     }
   ]
 }

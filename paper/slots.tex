@@ -25,9 +25,9 @@ Swapping two entries fixes every diagonal pair. To get exactly two fixed values,
 \sect{1\quad What can be done}
 Use finite untyped $\lambda$-terms modulo $\beta$-conversion alone. All classes being counted have closed representatives. Write $B(t)=\lambda z.z\,t$ with $z$ fresh, and $L=\lambda x.B(x)$.
 
-\textbf{Theorem.} For every integer $n\ge 0$ there is a closed $P$ such that on its range $D$ of closed classes, $L$ acts as an involution with exactly $n+1$ fixed classes and infinitely many proper two-cycles. A closed retraction onto this $D$ exists exactly when two closed terms satisfy the laws on page 4. If it exists, some closed $F$ has exactly $n+1$ fixed classes on \emph{all} closed inputs and satisfies $F^3=F$ pointwise.
+\textbf{Theorem.} For every integer $n\ge 0$ there is a closed $P$ such that on its range $D$ of closed classes, $L$ acts as an involution with exactly $n+1$ fixed classes and infinitely many proper two-cycles. A closed retraction onto this $D$ exists exactly when two closed terms satisfy the laws on page 4. If it exists, some closed $F$ has exactly $n+1$ fixed classes on \emph{all} closed inputs and satisfies $F^3=F$ on every closed input.
 
-A retraction maps every input into $D$ and fixes every member of $D$. Its existence for this construction is open. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's problem} concerns all closed inputs. In fact $L$ itself has infinitely many fixed classes.
+A closed retraction is a closed term mapping every closed class into $D$ and fixing each class in $D$. Its existence for this construction is open. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's problem} concerns all closed inputs. In fact $L$ itself has infinitely many fixed classes.
 
 \sect{2\quad How one layer exchanges two arguments}
 Set
@@ -37,10 +37,10 @@ Set
 Three contractions give $T(a,b)\many B(T(b,a))$. Thus $L\,T(a,b)\beq T(b,a)$. We need two facts about this encoding.
 \begin{align}
  T(a,b)\beq T(c,d)&\iff a\beq c\ \text{and}\ b\beq d. \tag{1}\\
- R\,\Omega\beq T(a,b)&\implies R\,x\beq T(U\,x,V\,x)
-   \text{ for some closed }U,V . \tag{2}
+ R\,\Omega\beq T(a,b)&\implies R\,x\beq T(u,v)
+   \text{ for some }u,v\text{ open only in }x . \tag{2}
 \end{align}
-In (2), $R$ is closed, $x$ is free and $\Omega=(\lambda w.w\,w)(\lambda w.w\,w)$. By (1) the terms $T(a,a)$ already give infinitely many fixed classes for $L$, using distinct closed normal forms for $a$.
+In (2), $R,a,b$ are closed, $x$ is free and $\Omega=(\lambda w.w\,w)(\lambda w.w\,w)$. By (1) the terms $T(a,a)$ already give infinitely many fixed classes for $L$, using distinct closed normal forms for $a$. We count fixed points of $L$ on the range of $P$. We make no assertion about how many fixed points $P$ itself has.
 
 {\small Lean checks \slot{40}{unroll}, \slot{51}{swap}, \slot{181}{recover}, \slot{310}{openSlots} and \slot{323}{uniform}.}
 
@@ -77,22 +77,27 @@ Suppose $R\,\Omega\beq T(a,b)$. Take a common reduct and continue to a ready ter
 \[
  R\,x\many N,\qquad N[x:=\Omega]=S
 \]
-with literal equality up to bound names. Indeed, substituting $\Omega$ cannot create a redex across a variable boundary, since $\Omega$ is an application. A contraction within the inserted term returns $\Omega$. Omit that step. All other contractions lift, since substitution commutes with contraction after renaming fresh binders. Induct along the path, tracking copies by substitution, even when a surrounding step duplicates or discards them.
+with literal equality up to bound names. Indeed, substituting $\Omega$ cannot create a redex across a variable boundary, since $\Omega$ is an application. A contraction within the inserted term returns $\Omega$. Omit that step. Any other redex has an application and an abstraction already present before substitution. Write $\sigma=[x:=\Omega]$ and rename its binder $y$ fresh. Then
+\[
+  (\lambda y.A\sigma)(D'\sigma)\ \to_\beta\
+  A\sigma[y:=D'\sigma]=(A[y:=D'])\sigma .
+\]
+Thus the step lifts even when it duplicates or discards occurrences of $x$. Reduction in a subterm lifts by the same argument in its context. Induct along the path. This tracks occurrences by substitution, without matching positions across the two paths.
 
 \textbf{Readiness lifts as well.} If $S=B(S')$, the outer abstraction, the application headed by its bound variable, and that variable must already be present in $N$. None can be a substituted copy of $\Omega$. The argument remains independent of that binder, since replacing a free variable by a closed term cannot erase an occurrence of the bound variable. Thus $N=B(N')$ with $N'[x:=\Omega]=S'$. Strip layers by induction.
 
 At $S=W\,W\,p\,q$, none of the three applications along the spine is $\Omega$. In particular $W\ne\lambda w.w\,w$. Both copies of $W$ are normal, so neither contains $\Omega$. Consequently $N$ at this depth is $W\,W\,p_0\,q_0$, with the changes confined to its arguments. This reasoning uses the final syntax only.
 
-Each layer can now be absorbed by reversing the arguments, up to $\beta$. Thus $R\,x\beq T(u,v)$ with at most $x$ free. Take $U=\lambda x.u$ and $V=\lambda x.v$. This proves (2) without an extensionality rule.
+Each layer can now be absorbed by reversing the arguments, up to $\beta$. Thus $R\,x\beq T(u,v)$ with at most $x$ free. This proves (2) without an extensionality rule. Take the closed $U=\lambda x.u$ and $V=\lambda x.v$. Substitution gives $R X\beq T(U X,V X)$ for every closed $X$.
 
-{\small See \slot{198}{Shape.finish}, \lean{Probes}{79}{pullRed}, \slot{226}{reflectRen}, \slot{259}{liftWrap}, \slot{284}{liftEnc} and \slot{299}{Ready.lift}. The free-variable result precedes substitution of an arbitrary closed input.}
+{\small See \slot{198}{Shape.finish}, \lean{Probes}{79}{pullRed}, \slot{226}{reflectRen}, \slot{259}{liftWrap}, \slot{284}{liftEnc} and \slot{299}{Ready.lift}. The result (2) uses \slot{310}{openSlots} with $R x$ as the open term. The theorem \slot{323}{uniform} packages the closed functions after substitution.}
 
 \newpage
 \topline{Counting the fixed classes \quad 4}
 \sect{5\quad A closed term giving the range}
 Let $e_j=\lambda x.x(x(\cdots x))$ with $j+1$ occurrences of $x$ associated to the right. These are distinct normal forms. Write $\pair{u}{v}=\lambda s.s\,u\,v$ with $s$ fresh. Its projections $\pi_1,\pi_2$ apply it to $\lambda a\,b.a$ and $\lambda a\,b.b$.
 
-Use one block of all diagonal pairs and one block for each pair $(e_0,e_j)$ together with its reverse, $1\le j\le n$. More precisely, take all closed terms convertible to the indicated Church pairs. Each block is computably enumerable by listing the pairs and finite conversions. Projections show disjointness. The finite family is uniform and need not cover.
+Use one block of all diagonal pairs and one block for each pair $(e_0,e_j)$ together with its reverse, $1\le j\le n$. More precisely, take all closed terms convertible to the indicated Church pairs. For the diagonal enumerate closed $u$ and conversions from $\pair{u}{u}$. For a selected pair start from its two orientations. Interleave all finite searches. The sets are closed under $\beta$ and uniformly computably enumerable. Projections and distinctness of the $e_j$ give disjointness. The family need not cover.
 
 By \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Statman and Barendregt, \emph{Applications of Plotkin-terms} (1999), Definition 1.1 and Theorem 1.5(i)}, some closed $C$ has $C\,M\beq C\,N$ exactly for convertible inputs or members of a common block. This external existence theorem supplies the \lean{SwapLabels}{28}{Realizes} premise on pairs in Lean. Put
 \[
@@ -102,13 +107,14 @@ By \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Statman and Bare
 Every output is a $Z(u,v)$ and every $Z(u,v)$ occurs by projection. $L$ reverses the pair. By (1) a point is fixed exactly when the labels agree. This gives precisely one class for each block, represented by $Z(e_0,e_j)$ for $0\le j\le n$. For $j>n$ these representatives belong to disjoint proper two-cycles. When $n=1$, the diagonal and the pair of $I$ with $\lambda x.x\,x$ give the two fixed classes.
 
 \sect{6\quad The two laws}
-A retraction $R$ gives closed $U,V$ by (2). By (1) its range and identity requirements imply, respectively, for closed inputs,
+A retraction $R$ gives closed $U,V$ by (2). By (1) its range and identity requirements imply, respectively, the following laws. All $X,u,v$ range over closed terms.
 \[
- \forall X\ \exists u,v:\quad U X\beq c(u,v),\quad V X\beq c(v,u),
- \qquad
- \forall u,v:\quad U Z(u,v)\beq c(u,v).
+ \begin{aligned}
+ &\forall X\ \exists u,v\quad (U X\beq c(u,v)\ \land\ V X\beq c(v,u)),\\
+ &\forall u,v\qquad U\,Z(u,v)\beq c(u,v).
+ \end{aligned}
 \]
-Conversely take $R=\lambda x.T(U x,V x)$. The first law puts its image in $D$. Equality of labels persists under reversal, so the two laws force $V Z(u,v)\beq c(v,u)$ too. Thus $R$ fixes $D$. Now $F=\lambda x.L(R x)$ maps into $D$ and agrees there with $L$. Hence its fixed classes are exactly those counted above, $F^2=R$ and $F^3=F$ pointwise. \hfill$\square$
+Conversely take $R=\lambda x.T(U x,V x)$. The first law puts its image in $D$. Each selected block and the diagonal are stable under reversal, as is equality of pairs. Thus $c(a,b)\beq c(u,v)$ implies $c(b,a)\beq c(v,u)$. Apply the first law at $Z(u,v)$ and use the second to obtain $V\,Z(u,v)\beq c(v,u)$. Thus $R$ fixes $D$. Now $F=\lambda x.L(R x)$ maps into $D$ and agrees there with $L$. Hence its fixed classes are exactly those counted above, $F^2=R$ and $F^3=F$ on every closed input. \hfill$\square$
 
 {\small See \proj{25}{rangeIff}, \proj{79}{restricted}, \proj{190}{properFamily}, \proj{130}{criterion} and \proj{170}{fromLaws}. The partition theorem alone provides no $U,V$ satisfying both laws.}
 \end{document}

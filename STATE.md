@@ -17,6 +17,7 @@
 * [C013](research/claims/C013.md) proves a uniform bound under the normal-point hypothesis in the finite case. It applies more generally to observations on periodic points.
 * [C014](research/claims/C014.md) extends the generation condition to every sufficiently late iterate at Ω with one threshold for all observations that vary at every depth.
 * [C015](research/claims/C015.md) proves that two fixed classes force infinitely many disjoint complete orbits. Under a finite count greater than one, infinitely many such components contain no fixed point.
+* [C016](research/claims/C016.md) proves the exact finite count on an invariant range and the two laws needed to extend it. Only the restricted count has the required existence proof.
 
 ## Remaining scope
 
@@ -157,4 +158,10 @@ This leaves the key problem in [Q001](research/questions/Q001.md). A finite coun
 
 [Issue 34](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/34) · Codex TLCA25 / involution · base e3eaec9 with 8231ca8 integrated. For any positive n, [A016](research/approaches/A016.md) gives a closed P whose range is invariant under L = λx z.z x and has exactly n L-fixed classes. All other classes there have period two. This uses the published partition theorem. The range restriction is essential. A computable retraction on codes works, but the construction does not produce a closed retraction. Neither commutation with L for n > 1 nor a computable choice of preimages is possible. See the [review](reviews/A016.md). All issue 34 paths released at handoff.
 
-A closed retraction would give exactly n fixed classes on all closed terms. The proposed reduction to two laws for U and V needs a machine check of the reverse implication, including the two argument positions under binders. Existence of U and V is open.
+The earlier review requested a check of the two argument positions under pending binders. C016 below resolves that proof obligation.
+
+## Closed retraction criterion
+
+[Issue 35](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/35) and [issue 36](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/36) · Codex TLCA25 / slots and swaps · base da50424. [C016](research/claims/C016.md) uses one diagonal and n selected transpositions for n+1 fixed classes. The [proof](output/pdf/slots.pdf) needs the published kernel theorem for existence of C. The [Lean proof](formal/FrontierResearch/Projection.lean#L130) separates this premise from existence of a retraction. [Two independent readings and fresh replay](reviews/C016.md) checked the result, including 725 axiom inventories at bc0186c. All issue 35 and 36 paths released at handoff.
+
+The missing step is to realize the partition and the two laws simultaneously, already for n = 1. That would give exactly two closed fixed classes. Ruling out that step would exclude only this construction.
