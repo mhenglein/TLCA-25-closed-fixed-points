@@ -24,28 +24,28 @@ For closed $X,Y$, a common reduct of $\lambda z.z\,X$ and $\lambda z.z\,Y$ must 
 \sect{1\quad A sufficient condition}
 Use finite untyped terms up to renaming bound variables. All substitutions avoid capture. The relation $\red$ permits any finite number of $\beta$-steps, including under binders. Count each variable occurrence, application and abstraction as one node. A common reduct is a \emph{single term} reached from both sides by $\red$.
 
-Let $H(x)$ be a term with at most $x$ free, beginning with an abstraction. Put $F=\lambda x.H(x)$. Say $X$ is fixed when it is closed and $F\,X\beq X$. We count its class modulo $\beta$ alone.
+Let $H(x)$ begin with an abstraction, with $\operatorname{FV}(H)\subseteq\{x\}$. Put $F=\lambda x.H(x)$. Say $X$ is fixed when it is closed and $F\,X\beq X$. We count its class modulo $\beta$ alone.
 
 \textbf{Theorem.} Suppose that for any fixed $X,Y$ and every common reduct $R$ of $H(X),H(Y)$ there exists a common reduct $S$ of $X,Y$ with fewer nodes than $R$. Then $F$ has countably infinitely many fixed classes.
 
-\textbf{Proof.} Use distinct closed normal tags $e_0=\lambda u.u$, $e_1=\lambda u.u\,u$, and in general $e_i$ with $i+1$ copies of $u$, associated to the right. Put
+\textbf{Proof.} Use distinct closed normal tags $e_0=\lambda u.u$, $e_1=\lambda u.u\,u$, and in general $e_i$ with $i+1$ copies of $u$, associated to the right. For fresh $r,t$ put
 \[
   V=\lambda r\,t.H(r\,r\,t),\qquad X_i=V\,V\,e_i .
 \]
 Two head steps give $H(X_i)$. Thus $F\,X_i\beq X_i$ for every $i$.
 
-If two different indices gave the same class, confluence would give a common reduct. Fix those indices $i,j$ and choose a common reduct of least size. By the factorization on page 2 we can reach that very reduct by first taking head steps until we stop at some point on the two-step path, then reducing within the body and arguments. Before the second step the term is an application with last argument $e_i$. This normal argument survives the remaining internal steps. After that step the term stays an abstraction. Thus the two computations must both have taken the second step, or their tags would agree.
+If two different indices gave the same class, confluence would give a common reduct. Fix those indices $i,j$ and choose a common reduct of least size. By the factorization on page 2 we can reach that very reduct by first taking head steps until we stop at some point on the two-step path, then reducing within the body and arguments. After zero or one head step the term is an application with last argument $e_i$. Internal steps can only reduce that argument in place. It is normal, so it survives unchanged. After that step the term stays an abstraction. Thus the two computations must both have taken the second step, or their tags would agree.
 
 Our reduct is therefore a common reduct of $H(X_i),H(X_j)$. The hypothesis contradicts minimality. There are only countably many closed terms. \hfill$\square$
 
-\textbf{Example.} With $H(x)=\lambda z.z\,x$ we get $V=\lambda r\,t\,z.z\,(r\,r\,t)$. For $X_0=V\,V\,e_0$ and $X_1=V\,V\,e_1$ any proposed common reduct would have to be $\lambda z.z\,S$ with $S$ a smaller common reduct of those same two terms. Removing successive layers would give an impossible infinite descent.
+\textbf{Example.} With $H(x)=\lambda z.z\,x$ we get $V=\lambda r\,t\,z.z\,(r\,r\,t)$. For $X_0=V\,V\,e_0$ and $X_1=V\,V\,e_1$ a least common reduct by size would also be a common reduct of $H(X_0),H(X_1)$ by factorization. Thus it would be $\lambda z.z\,S$ with $S$ a smaller common reduct of those same two states. Removing successive layers would give an impossible infinite descent.
 
 {\small\color{ink}Lean\quad \lean{36}{fixed}\quad \lean{46}{casesState}\quad \lean{64}{both}\quad \lean{82}{separate}\quad \lean{102}{infinite}}
 
 \newpage
 \topline{Exact endpoints and checks}
 \sect{2\quad Why the endpoint is preserved}
-A weak head step contracts the first redex on the left spine and never descends under a binder. An internal step can reduce the head abstraction's body and the arguments, leaving the spine intact. Every reduction factors into weak head steps and then internal reductions to the \emph{given} endpoint. Here are details of the adaptation of \href{https://arxiv.org/pdf/1908.11289\#page=10}{Accattoli, Faggian and Guerrieri, Lemma 9 and Proposition 10}.
+Write a term as $A\,M_1\ldots M_k$ with $A$ a variable or an abstraction. A weak head step contracts $A\,M_1$ if $A$ is an abstraction and $k>0$. Otherwise none is possible. Internal reductions act only in the $M_i$ and the body of $A$ if present. Every reduction factors into weak head steps and then internal reductions to the \emph{given} endpoint. We adapt the full head proof of \href{https://arxiv.org/pdf/1908.11289\#page=10}{Accattoli, Faggian and Guerrieri, Lemma 9 and Proposition 10}.
 
 One parallel step selects any subset of existing redexes. Reduce inside first, then contract the selected roots. Such steps include ordinary steps and expand into ordinary reductions. Give a variable step cost zero, add costs for an application kept intact and keep the body cost for an abstraction. For a contracted root with $P\Rightarrow_i P'$ and $Q\Rightarrow_j Q'$ use
 \[
