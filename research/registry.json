@@ -1297,6 +1297,45 @@
       "reviews": [
         "reviews/A037.md"
       ]
+    },
+    {
+      "id": "A038",
+      "title": "One or infinitely many fixed classes for an affine body with one input occurrence",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "unassigned",
+      "next_step": "Check the criterion for decidability and the dichotomy in Lean separately.",
+      "depends_on": [
+        "C014",
+        "C023",
+        "A036",
+        "A037"
+      ],
+      "evidence": [
+        "research/approaches/A038.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A038.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "No algorithm for the count even with one binder used twice",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "unassigned",
+      "next_step": "Test how few duplicating binders inside the body suffice for arbitrary counts.",
+      "depends_on": [
+        "A038"
+      ],
+      "evidence": [
+        "research/approaches/A039.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A039.md"
+      ]
     }
   ]
 }
