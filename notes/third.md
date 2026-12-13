@@ -1830,3 +1830,141 @@ After the used binder is consumed, check that a pending comparison
 already has a smaller reduct. Distinguish an effectively supplied
 missing string from nonuniform existence. Test whether mere
 enumeration of more shapes removes the obstruction.
+
+## A common obstruction independent of the selector
+
+**Ordinary theorem.** The numerical escape was using more information
+than needed. One construction works against every single-classifier
+version above, from 930297c through fb3f3e5. It reads neither the
+selector arity nor its tests. It embeds **all closed β-classes**
+injectively into fixed classes with only themselves as preimages.
+Three fixed choices of its parameter give a finite answer even if
+the two supplied points are arbitrary fixed classes of this operator.
+
+Here is the construction for those versions. Extract the body
+B_z(x) from the literal C = λx z.B_z(x), with fresh names. Set
+
+    W = λr t z d.B_z(λc.r r t c (c c c))
+    X(T) = λc.W W T c (c c c).
+
+The last binder d is unused. Arguments associate to the left.
+Four contractions under the binder reduce X(T) to H(X(T)) where
+H(M) = λz.B_z(M). The last argument of a pending call in the old
+records was c or c c. The new one is c c c. More generally a
+single missing string of last arguments suffices, even if every
+individual argument occurs.
+
+### Precise hypotheses on the comparison
+
+Use a single classifier with the stage, item and tail calculation of
+[the one-classifier construction](#one-classifier-with-no-additional-layer).
+Keep a collection of input records, possibly open in auxiliary names,
+including the literal ends. Forget their colors. At any abstraction
+endpoint of a record, open the binder at a fresh c. Require one
+of the following descriptions of the **given endpoint**.
+
+* A tag, with a body c v for closed v.
+* An exposed stage as in H(U), with U a record, or the corresponding
+  raw stage with penultimate argument P. For the latter require that
+  a reduction of P to c V gives V as a reduct of a record in the
+  enlarged context. Use the stage with the same initial tail G_c t₁.
+* A pending body. It cannot be a reduct of an exposed ordinary stage.
+  In the applications here its final argument is variable-headed at c,
+  which suffices: a stage tail never reaches a variable head. More
+  generally it suffices to check this incompatibility for a common
+  endpoint with B_c(X(T)).
+
+One may use the descriptions proved by head factorization, without
+deciding among them. Fix a nonempty finite string P₁(c),…,Pₖ(c)
+of β-normal terms open only in c, each actually containing c.
+Require the last to have head c.
+Require that no pending body in these descriptions ends in the
+literal application suffix
+
+    L U c P₁(c) … Pₖ(c)
+
+with L,U closed. Here L may itself be an application. The final
+arguments are inspected in order on the left spine, not by searching
+for subterms anywhere. One may weaken the exclusion to endpoints
+having no size-decreasing β-step. For the displayed example k = 1
+and P₁(c) = c c c.
+
+### Proof with a string of arguments
+
+Define with all dᵢ unused
+
+    W = λr t z d₁ … dₖ.B_z(λc.r r t c P₁(c) … Pₖ(c))
+    X(T) = λc.W W T c P₁(c) … Pₖ(c).
+
+Only the occurrence inside the inserted recursive call binds c.
+Closed T may contain redexes. The k+3 steps under the outer binder
+give H(X(T)) by first restoring W, then supplying T and c, then
+discarding the k arguments.
+
+Consider failures of either assertion:
+
+1. No X(T) meets any record up to β.
+2. If X(T) meets X(U) up to β, then T =β U.
+
+Use confluence and minimize the node count of a common reduct across
+both kinds of failure and all contexts. In particular the endpoint
+admits no strictly size-decreasing contraction, since any such step
+leaves both original sources unchanged.
+
+Factor the path inside the binder of X(T) into a weak head prefix
+and its restricted suffix. Before supplying t, every endpoint still
+ends in T′ c P₁(c) … Pₖ(c) where T →* T′. The operator preceding T′
+is a reduct of W W, hence closed. This is the early case. After t
+has been supplied, the stop before supplying z has an abstraction
+applied to c. Even after reductions under that abstraction, replacing
+a variable by a variable preserves body size. Contracting the redex
+strictly decreases total size. After supplying z, any stop before
+finishing the dᵢ likewise has an unused binder applied to an argument.
+Reduction under that binder cannot introduce a use of it. These stops
+are impossible at the chosen endpoint. All later paths pass through
+the exposed H(X(T)) after factorization.
+
+Two early descriptions force a common reduct of T,U at the position
+before c. An early description cannot meet a tag because Pₖ(c) is
+open. Its head c also excludes stage tails.
+Indeed the item at the front of a nonempty tail cannot expose a
+variable head, and G_c t₁ has the same property by the six-step
+split. An early description cannot meet a pending record by the
+missing suffix. These exclusions also handle an early description
+against an exposed X(U).
+
+In the exposed case a tag is impossible by the stage shape and a
+pending record was excluded by hypothesis. Apply the ordered
+comparison starting at the ordinary argument c X(T). If the path
+uses any list link, its first join gives a smaller comparison of
+X(T) with a literal end. With no link it gives a smaller comparison
+against X(U) or the opposite input record. For a raw argument use
+the [penultimate-argument calculation](#the-selected-argument) to
+recover a record at the same argument endpoint. Thus every remaining
+case contradicts minimality. This proves both assertions.
+
+Since X(T) is outside the list, a join of C X(T) and C Z cannot
+use a link either. Hence Z =β X(T), and induction gives the same
+result for every positive iterate. Congruence supplies the converse
+to assertion 2 when T =β U. No η rule or reduction bound was used.
+
+### Application to the previous attempts
+
+The records already checked there meet these requirements. The
+single-argument ends and the calls λc.Y c have pending last
+argument c. The two-argument ends, pairs, numerical calls and
+either type of mixed test all have pending last argument c c.
+When the last argument has been consumed their stated exact
+head paths give a tag or an exposed stage. The open-operation
+and word tests use the raw-stage alternative. Thus c c c works
+simultaneously. An unlimited change in the numerical test, the
+number of cases or the time taken inside Y does not affect this
+argument if these contracts remain valid.
+
+A program can parse the literal two outer binders of C and construct
+X(T) by substitution and abstraction alone. With the prescribed
+tagged anchors, the list B,X(I) succeeds. Even without knowing
+whether the supplied points are tagged, use X at Church zero, one
+and two. Pairwise inequivalence leaves at least one third class.
+For a fixed missing string this is one program for the whole family,
+including classifiers simulating that program on their own syntax.
