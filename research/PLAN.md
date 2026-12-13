@@ -238,3 +238,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A035 · What happens at small type orders?
 
 13 December 2026 · [issue 63](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/63) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/9658749be2f6f0a230becd5642ca757afaf38efe/research/approaches/A035.md). [A035](approaches/A035.md) gives an occurrence test up to order two and a fixed-class bijection at order three. [Issue 64](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/64) checks both in Lean. At order three an unused binder can occur inside a closed argument of x. Can its effect be controlled when the family has fewer choices of input argument?
+
+### C023 · Count by the first binder
+
+13 December 2026 · [issue 64](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/64) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a26ada3751cca7fe3ffbaada17a903680159f1ce/research/claims/C023.md). [C023](claims/C023.md) checks the test for normal functions up to order two and the representation at order three. In this new family erasure outside the principal variable first becomes possible in the selectors. Test whether a single fixed choice of such an argument suffices to retain the full difficulty of the problem.

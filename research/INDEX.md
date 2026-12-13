@@ -236,6 +236,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Which noncanonical classes can be reached by changing the order of the factors of a given closed function?
 
+- [C023: The count for normal functions up to order two and the full problem at order three](../research/claims/C023.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a single repeated projection as the only abstraction inside the application tree suffices at order three.
+
 ## Experiments
 
 No records yet.
