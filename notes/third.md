@@ -6,20 +6,26 @@
 
 ## Current answer for issue 88
 
-**Partial result.** A point with only itself as a preimage can survive.
-There are infinitely many even on the [single classifier](#one-classifier-with-no-additional-layer)
-built for the program that returns B beside the first example.
-See the [direct counterexample](#a-genuine-self-only-answer-on-the-previous-construction).
-Every use of “self-only” here refers to β-classes of closed terms.
+**Uniform obstruction for this method.** One program produces
+three pairwise inequivalent fixed points on every single-classifier
+version in this note. At least one differs from any two supplied
+classes. Read [the stage-tail construction](#the-obstruction-to-testing-the-final-arguments-alone)
+first. It also defeats comparison methods that exclude a simultaneous
+match of the five arguments of the initial protected stage. It does
+not defeat every possible test of the operator together with its
+arguments. The unrestricted #88 question remains open.
 
-Changing the classifier [collapses that family](#a-repair-for-arbitrary-mixtures-of-the-two-recursive-calls)
-while keeping A and B distinct. The [pair test](#simultaneous-repair-by-finite-cycles-of-pairs)
-and [mixed tests](#mixed-finite-tests-collapse-the-identity-mediated-answers)
-handle further escapes. The [final numerical example](#a-numerical-escape-from-both-forms)
-still works on the mixed version. A program that reads these literal
-templates can produce the example. No selector on arbitrary syntax
-has been established or excluded. The sections below retain the
-sequence of attempts. Each changed operator has its own A and B.
+The [missing-string theorem](#a-common-obstruction-independent-of-the-selector)
+explains the proof by a smallest common reduct. The
+[shape count](#a-necessary-application-shape-for-any-further-repair)
+and [effective test](#unbounded-sets-of-tags-an-effective-obstruction)
+give additional obstructions. A [single unbounded repair](#one-repair-for-every-length-of-both-families)
+shows why the shape count alone cannot suffice. The stage-tail
+construction survives that repair.
+
+Earlier attempts are retained below. Every changed operator has
+its own A and B. “Self-only” means the only closed preimage class
+of a fixed class is that class itself, at every positive iterate.
 
 ## Question and approach
 
@@ -1818,3 +1824,682 @@ therefore admit explicit self-only answers. The repairs prove
 collapse for the specified families after rebuilding the operator,
 including arbitrary finite mixtures of both verified tests. They
 do not prove a collapse for arbitrary full syntax or settle Q001.
+
+## Sixteenth follow-up outline: a missing suffix of the application spine
+
+Forget the numeral, the selector arity and the branching program.
+Check all single-classifier versions for the shape of the final
+argument in a pending comparison. Put a fresh normal argument
+there, supplied to an unused binder after the variable that the
+stage actually needs. Generalize to a finite string of arguments.
+After the used binder is consumed, check that a pending comparison
+already has a smaller reduct. Distinguish an effectively supplied
+missing string from nonuniform existence. Test whether mere
+enumeration of more shapes removes the obstruction.
+
+## A common obstruction independent of the selector
+
+**Ordinary theorem.** The numerical escape was using more information
+than needed. One construction works against every single-classifier
+version above, from 930297c through fb3f3e5. It reads neither the
+selector arity nor its tests. It embeds **all closed β-classes**
+injectively into fixed classes with only themselves as preimages.
+Three fixed choices of its parameter give a finite answer even if
+the two supplied points are arbitrary fixed classes of this operator.
+
+Here is the construction for those versions. Extract the body
+B_z(x) from the literal C = λx z.B_z(x), with fresh names. Set
+
+    W = λr t z d.B_z(λc.r r t c (c c c))
+    X(T) = λc.W W T c (c c c).
+
+The last binder d is unused. Arguments associate to the left.
+Four contractions under the binder reduce X(T) to H(X(T)) where
+H(M) = λz.B_z(M). The last argument of a pending call in the old
+records was c or c c. The new one is c c c. More generally a
+single missing string of last arguments suffices, even if every
+individual argument occurs.
+
+### Precise hypotheses on the comparison
+
+Use a single classifier with the stage, item and tail calculation of
+[the one-classifier construction](#one-classifier-with-no-additional-layer).
+Keep a collection of input records, possibly open in auxiliary names,
+including the literal ends. Forget their colors. At any abstraction
+endpoint of a record, open the binder at a fresh c. Require one
+of the following descriptions of the **given endpoint**.
+
+* A tag, with a body c v for closed v.
+* An exposed stage as in H(U), with U a record, or the corresponding
+  raw stage with penultimate argument P. For the latter require that
+  a reduction of P to c V gives V as a reduct of a record in the
+  enlarged context. Use the stage with the same initial tail G_c t₁.
+* A pending body. It cannot be a reduct of an exposed ordinary stage.
+  In the applications here its final argument is variable-headed at c,
+  which suffices: a stage tail never reaches a variable head. More
+  generally it suffices to check this incompatibility for a common
+  endpoint with B_c(X(T)).
+
+One may use the descriptions proved by head factorization, without
+deciding among them. Fix a nonempty finite string P₁(c),…,Pₖ(c)
+of β-normal terms open only in c, each actually containing c.
+Require the last to have head c.
+Require that no pending body in these descriptions ends in the
+literal application suffix
+
+    L U c P₁(c) … Pₖ(c)
+
+with L,U closed. Here L may itself be an application. The final
+arguments are inspected in order on the left spine, not by searching
+for subterms anywhere. One may weaken the exclusion to endpoints
+having no size-decreasing β-step. For the displayed example k = 1
+and P₁(c) = c c c.
+
+### Proof with a string of arguments
+
+Define with all dᵢ unused
+
+    W = λr t z d₁ … dₖ.B_z(λc.r r t c P₁(c) … Pₖ(c))
+    X(T) = λc.W W T c P₁(c) … Pₖ(c).
+
+Only the occurrence inside the inserted recursive call binds c.
+Closed T may contain redexes. The k+3 steps under the outer binder
+give H(X(T)) by first restoring W, then supplying T and c, then
+discarding the k arguments.
+
+Consider failures of either assertion:
+
+1. No X(T) meets any record up to β.
+2. If X(T) meets X(U) up to β, then T =β U.
+
+Use confluence and minimize the node count of a common reduct across
+both kinds of failure and all contexts. In particular the endpoint
+admits no strictly size-decreasing contraction, since any such step
+leaves both original sources unchanged.
+
+Factor the path inside the binder of X(T) into a weak head prefix
+and its restricted suffix. Before supplying t, every endpoint still
+ends in T′ c P₁(c) … Pₖ(c) where T →* T′. The operator preceding T′
+is a reduct of W W, hence closed. This is the early case. After t
+has been supplied, the stop before supplying z has an abstraction
+applied to c. Even after reductions under that abstraction, replacing
+a variable by a variable preserves body size. Contracting the redex
+strictly decreases total size. After supplying z, any stop before
+finishing the dᵢ likewise has an unused binder applied to an argument.
+Reduction under that binder cannot introduce a use of it. These stops
+are impossible at the chosen endpoint. All later paths pass through
+the exposed H(X(T)) after factorization.
+
+Two early descriptions force a common reduct of T,U at the position
+before c. An early description cannot meet a tag because Pₖ(c) is
+open. Its head c also excludes stage tails.
+Indeed the item at the front of a nonempty tail cannot expose a
+variable head, and G_c t₁ has the same property by the six-step
+split. An early description cannot meet a pending record by the
+missing suffix. These exclusions also handle an early description
+against an exposed X(U).
+
+In the exposed case a tag is impossible by the stage shape and a
+pending record was excluded by hypothesis. Apply the ordered
+comparison starting at the ordinary argument c X(T). If the path
+uses any list link, its first join gives a smaller comparison of
+X(T) with a literal end. With no link it gives a smaller comparison
+against X(U) or the opposite input record. For a raw argument use
+the [penultimate-argument calculation](#the-selected-argument) to
+recover a record at the same argument endpoint. Thus every remaining
+case contradicts minimality. This proves both assertions.
+
+Since X(T) is outside the list, a join of C X(T) and C Z cannot
+use a link either. Hence Z =β X(T), and induction gives the same
+result for every positive iterate. Congruence supplies the converse
+to assertion 2 when T =β U. No η rule or reduction bound was used.
+
+### Application to the previous attempts
+
+The records already checked there meet these requirements. The
+single-argument ends and the calls λc.Y c have pending last
+argument c. The two-argument ends, pairs, numerical calls and
+either type of mixed test all have pending last argument c c.
+When the last argument has been consumed their stated exact
+head paths give a tag or an exposed stage. The open-operation
+and word tests use the raw-stage alternative. Thus c c c works
+simultaneously. An unlimited change in the numerical test, the
+number of cases or the time taken inside Y does not affect this
+argument if these contracts remain valid.
+
+A program can parse the literal two outer binders of C and construct
+X(T) by substitution and abstraction alone. With the prescribed
+tagged anchors, the list B,X(I) succeeds. Even without knowing
+whether the supplied points are tagged, use X at Church zero, one
+and two. Pairwise inequivalence leaves at least one third class.
+For a fixed missing string this is one program for the whole family,
+including classifiers simulating that program on their own syntax.
+
+## Seventeenth follow-up outline: overlapping tests and unbounded markers
+
+Strengthen the test by putting the parameter in an ignored argument
+and supplying the stage variable immediately after self-application.
+Check the two surviving head abstractions, the positions of the free
+variable, and the possibility of nonnormal inputs. Count how many
+different suffixes the comparison method must cover at each length.
+Check exactly what information the selecting program needs.
+
+## A necessary application shape for any further repair
+
+There is a stronger test than an absent final argument. It applies
+even when the set of pending records is infinite, the program can
+inspect arbitrary syntax, and no bound is placed on the number of
+arguments used across all records. It requires the same stage
+projection and incompatibility with pending bodies as above.
+
+### Construction
+
+Fix k ≥ 1 and j in {1,…,k}. At every position other than j choose
+one of c and c c. At position j put c T, where T is an arbitrary
+closed term. Write Pᵢ(c,T) for these arguments. Now use
+
+    W_T = λr z d₁ … dₖ.B_z(λc.r r c P₁(c,T) … Pₖ(c,T))
+    X_T = λc.W_T W_T c P₁(c,T) … Pₖ(c,T).
+
+All dᵢ are unused. The parameter is supplied in the displayed
+syntax, not as an extra argument of W_T. These are finite closed
+terms. The same formula with T free defines an effective family.
+X_T reduces to H(X_T) for every T.
+
+Call a tag class [T] **seen** for these k,j and choices if some
+pending record endpoint under its opened binder has body
+
+    D E c P₁(c,T′) … Pₖ(c,T′),                 T′ =β T,
+
+where T′ is closed and D,E are closed, each starting with exactly
+k+2 lambdas, with the last k binders unused. Require the two
+abstractions to be convertible. Count only endpoints of the record
+itself with no size-decreasing step, including steps inside the body.
+These requirements concern the actual pending endpoints in the given
+comparison argument. A tag may be seen without the new point meeting
+that record. No decision procedure for this condition is used.
+
+**Theorem.** Every unseen tag gives a fixed point outside all records,
+with only itself as a preimage at every positive iterate. Its point is
+different from the point of **every** inequivalent tag in the same
+family, even a seen one.
+
+### Exact endpoint proof
+
+Fix one unseen T. Minimize the size of a join of X_T with a record
+or with any X_U for U not convertible to T. As before, after a
+complete head prefix the stage comparison would give a smaller join
+starting at X_T. A pending endpoint opposite an exposed stage is
+excluded by hypothesis. After the self-application W_T W_T has
+contracted, the next step substitutes c for z and strictly decreases
+size. This is still true if the binder body has reduced first.
+All subsequent pending dᵢ steps strictly decrease size too. The
+restricted suffix of head factorization preserves each such redex
+at a stop before its contraction. Thus the only possible unexposed
+endpoint on the X_T side uses **zero** head steps after opening c.
+
+At that stop both copies of W_T reduce separately, giving D and E.
+The k+2 binders remain, and there cannot be another binder because
+the body is a stage. Unused binders stay unused and D =β E.
+The argument c is a variable. Each Pᵢ keeps head c and only T can
+reduce inside c T. Thus the exact body has the displayed form. It
+cannot meet a tag body or an exposed stage. A pending record there
+would see [T]. For a second early X_U the same position would give
+a common reduct of T and U. This proves the theorem. It also shows
+how coarse the necessary test is: one could demand actual reducts
+of the same W_T at D,E instead of merely convertible abstractions.
+
+The preimage conclusion again uses absence from the literal ends,
+not just separation from the supplied points. If no tags are seen
+for one choice, this gives another injection of all closed β-classes.
+
+### Quantitative consequences
+
+* For each k there are k times 2^(k−1) mutually incompatible shapes
+  of the displayed kind. The number of initial lambdas of D fixes k.
+  Among the k arguments exactly one is c applied to a **closed**
+  child. This distinguishes j from occurrences of c c. The other
+  positions determine the word. Distinct tag classes cannot share
+  one displayed endpoint. Thus coverage of every X_T by the old
+  records requires every shape and every tag class at each shape.
+  This counts endpoints, not programs. One program may have many
+  endpoints.
+* If at one shape at most b tag classes are seen, try b+3 distinct
+  Church numerals as T. At least three are unseen, so at least one
+  point differs from both supplied points. Even the weaker bound
+  that at most b of these numeral classes are seen suffices.
+* There is no need to find the good shape within a known finite
+  menu. Return the union of the lists for the entire menu. In
+  particular, if a computable positive k on the given syntax has
+  fewer than k times 2^(k−1) shapes represented, one algorithm
+  suffices: use three numerals at every shape of that length.
+  The bound can also be a fixed constant for a proposed method.
+* A bound on the lengths of consecutive final arguments containing
+  the opened c suffices by taking k larger. This allows the arguments
+  themselves to be arbitrarily complicated. Independently, a bound
+  on the initial binder counts of the leftmost operator at pending
+  endpoints suffices by taking k+2 larger. The latter test allows
+  unbounded numbers of arguments. Merely allowing all final
+  arguments or all head arities separately does not guarantee
+  coverage of their simultaneous positions.
+
+For each finite menu the selecting program simply parses the
+literal classifier body, constructs all the indicated terms and
+halts. Its behavior elsewhere is immaterial to this obstruction.
+The required bound or menu must hold for the construction on that
+very program, including any response to its output. It would be
+invalid to inspect the resulting operator, enlarge the menu, and
+assume the operator stays unchanged. Nor does the counting argument
+prove that a finite lambda program cannot generate every shape.
+
+## Eighteenth follow-up outline: no finite bound on the number of tags
+
+Use self-reference on the tag parameter, not on the selector code.
+Check whether a partial program that changes every seen tag can
+supply an unseen one. Use the fixed family again to avoid two
+arbitrary anchors without recognizing their tags. Keep track of
+which guarantees must remain true on a self-referential input.
+
+## Unbounded sets of tags: an effective obstruction
+
+There is a further obstruction even if a pending shape occurs at
+infinitely many inequivalent parameters. Fix one of the k,j,word
+choices of the preceding theorem. Suppose a partial computable
+operation D on closed syntax satisfies
+
+    if [T] is seen, D(T) halts on a closed term different from T modulo β.
+
+No condition is imposed on other inputs. D may inspect all the
+syntax of T and the current classifier. In particular this is not
+a test of whether a tag is seen.
+
+**Theorem.** From D and the indicated shape one can uniformly give
+a list of three fixed points containing a third class for arbitrary
+inequivalent supplied fixed points A,B. With the original tagged
+anchors one point suffices. No bound on when D halts is needed.
+
+We use the [closed syntax construction of A018](../research/approaches/A018.md).
+For a partial program depending on the text of its own resulting
+term T, one effectively obtains a closed T that is β-equal to the
+returned term if the program halts. Equivalently use the finite
+template and numeral of A048: from a code b for U form the syntax
+of U applied to the numeral for b, run the program on that syntax,
+then decode its result. Apply the resulting template to its own
+code. The text of T is available without waiting for the program.
+
+Apply this construction to D. If [T] were seen, D(T) would have to
+return something both equal and unequal to T. Thus [T] is unseen.
+In particular X_T misses every tagged class, which proves the claim
+for the original anchors. For arbitrary A,B at least two of the
+three images with parameters T, I and λx y.x differ: T cannot equal
+both normal forms and the unseen parameter comparison applies.
+This gives the hypothesis for the following general conversion.
+
+**From variation to a third answer.** Let U ↦ X_U be any total
+computable construction on closed terms such that all X_U are
+fixed and β-equal parameters give β-equal results. Suppose a
+finite displayed cycle of parameters U₁,…,Uₘ has at least two
+different image classes. The differing positions need not be
+known. For each edge i → i+1 (cyclically) form a fresh parameter
+Zᵢ by the same self-reference:
+
+* Search in parallel for X_{Zᵢ} =β A and X_{Zᵢ} =β B.
+* On the first equality return Uᵢ. On the second return Uᵢ₊₁.
+
+Return all X_{Zᵢ} immediately as syntax. A hit in class A forces
+X_{Uᵢ} =β A by compatibility. A hit in class B forces X_{Uᵢ₊₁} =β B.
+If all outputs were in the supplied pair, every edge would start
+at A or end at B. Starting at any vertex different from A forces
+the next to be B and hence different from A. Going round the cycle
+forces all vertices to be B. If there is no such vertex all are A.
+Both conclusions contradict variation. This proves the conversion
+with no promise about the equality searches outside the two classes.
+The displayed three-parameter cycle therefore suffices.
+
+For example D exists when the seen classes lie in two disjoint
+computably enumerable β-closed sets of closed terms with known
+members, one in each. Search for membership, then return the known
+member of the opposite set. The sets need not consist only of seen
+classes. More generally if a partial algorithm on fixedness proofs
+separates the parameter classes occurring at this shape, it can be
+used here only after specifying a computable change of the **parameter**
+on every seen input. A label on the output classes alone does not
+give that guarantee.
+
+Consequently a uniform diagonalizer against every p that keeps the
+stage comparison cannot supply even a single such effective shape
+and changing operation on all its outputs. Compose that supplier
+with the finite-list algorithm just proved. Even if the supplier
+takes p's index as an extra input, specialize this composition to
+its own index by the recursion theorem as in A018. For precision,
+on index e and the supplied triple the compiled program calls the
+supplier on e and the triple and returns the resulting finite-list
+construction. The fixed index runs this behavior with its own index
+in that argument. The supplier only needs to work on the triple the
+diagonalizer actually gives for this index. On that triple there
+is now a third answer. The guarantee must concern the exact index
+used, not an extensionally similar classifier built for another
+program.
+
+This does not prove the existence of D for every possible repair.
+If every parameter class is seen, applying the first self-reference
+shows that no such D exists. The argument does not infer that a
+missing class, without an effective witness or an effective change
+on the seen classes, can always be found.
+
+## Nineteenth follow-up outline: generate the missing strings
+
+Test the boundary of the obstruction by changing a proof row.
+Use one finite program for every length. Unroll applications and
+unused binders by numerical recursion. Leave the last three
+applications explicit when comparing with a nonzero end, and use
+minimality to forbid stops after the first of these contracts.
+Check lengths one and two separately. This would absorb the new
+families without a preset bound on their lengths or parameters.
+
+## One repair for every length of both families
+
+**Ordinary theorem.** The missing-string condition is material.
+On a modified mixed-test classifier all points in both new families
+can be collapsed to A simultaneously, at every positive length and
+every closed parameter. This includes the whole family used in the
+application-shape count. Both anchors stay distinct and infinitely
+many tags remain. This change does not cover arbitrary guesses.
+
+Here are the precise templates, with either presence or absence of
+the optional argument in brackets. Take a positive k and terms
+Pᵢ(c) over c alone such that
+
+* Pₖ(c) has a reduct headed by the free variable c,
+* if k ≥ 3, P_{k−2}(c) cannot become closed, witnessed by a
+  reduction to a normal form containing c or a reduct headed by c.
+
+All other arguments are arbitrary, and closed constants may occur.
+In particular Pᵢ can contain any chosen closed parameter. Use
+
+    W = λr [t] z d₁ … dₖ.B_z(λc.r r [t] c P₁(c) … Pₖ(c))
+    X = λc.W W [T] c P₁(c) … Pₖ(c).
+
+The dᵢ are unused. With t present, it is passed to the next call
+and the Pᵢ are independent of this binder. With t absent, the
+second family above is obtained by putting c T at position j.
+The argument conditions refer to ordinary reduction in the open
+syntax before inserting the binder. They are enumerable by finite
+scripts and persist under β by confluence. They include all the
+normal strings in the first theorem. No restriction is imposed
+on the computation of T.
+
+### Exact implementation
+
+Split the proof row once more. In the new option decode the mode,
+k, the arguments and their required scripts, and the optional T.
+Use a preceding valid fallback on invalid certificates. The same
+application-tree compiler allows the free leaf c. Its unevaluated
+Read expressions are convertible to the prescribed Pᵢ(c). Thus the
+two argument conditions hold on the actual expressions. The
+optional T decodes to a closed term. In the following construction
+the numerical data are the same in the outer call and the call
+under the binders. Select the mode and the three cases k = 1,
+k = 2, k ≥ 3 before exposing the branch as in the selector proof.
+
+For lengths one and two insert the displayed templates literally,
+with those Read calls. For k ≥ 3 put l = k−3. Use two fixed
+recursive programs with these head equations, where the P data
+are implicit:
+
+    Push(0,j,U,c)       →* U
+    Push(n+1,j,U,c)     →* Push(n,j+1,U Read(j,c),c)
+    Delay(0,V)          →* V
+    Delay(n+1,V)        →* λd.Delay(n,V).
+
+Here d is unused. These are Θ recursions selecting between two
+branches by the zero test, using predecessor at a successor.
+Use a fresh-variable branch test before substitution to obtain
+the exact right sides by weak head steps. The accumulator and V
+are passed unchanged except for the displayed applications. In
+particular Delay does not evaluate its payload to build a lambda.
+
+Write Calls(r,[t],c) for the literal concatenation
+
+    Push(l,1,r r [t] c,c) Read(k−2,c) Read(k−1,c) Read(k,c).
+
+Use the following literal templates in place of variable-length syntax:
+
+    W′ = λr [t] z.Delay(l, λd e f.B_z(λc.Calls(r,[t],c)))
+    X′ = λc.Calls(W′,[T],c).
+
+There is no extra binder for l or for the argument list here.
+The step data are inserted as expressions in this finite template.
+As in the earlier selector, the recursive substitution restores the
+actual stage operators under all binders. The names d,e,f are fresh
+and unused. The Read operations in the prefix may receive sums
+rather than the same numerical text as in the displayed W. Those
+arguments will be discarded. In the recursive call under B_z the
+original expressions are restored literally.
+
+By induction on l, the prefix Push first produces W′ W′ [T] c
+with l pending arguments attached. After the substitutions for r,
+optional t and z, Delay consumes those l arguments and exposes the
+**literal three binders** before the last three applications. They
+consume those arguments and expose B_c(X′). This is an exact head
+prefix, giving X′ →* H(X′). Separately, fully unrolling Push and
+Delay under the binders and decoding the finite data gives W′ =β W
+and X′ =β X. This conversion is used for coverage only. The color
+proof uses the actual head prefix of X′. For k = 1,2 take X′ to
+mean the corresponding direct template with the Read expressions.
+
+### Comparison against the protected ends
+
+Use X′ as the new N in the second row and give both X′ and H(X′)
+color zero. C(H(X′)) =β A by the link, so X =β X′ =β A by
+fixedness. The checks still needed are against nonzero records:
+tags, stages on tags, and D(t) = λc.i t c (c c) at nonzero indices.
+
+At a smallest conflict, a D(t) body either is exposed or still has
+the last two arguments c and c c. The intermediate stop with
+(λd.R) (c c) has a strictly decreasing step and is excluded.
+Before X′ exposes its stage, its last argument still has a reduct
+headed by c. No reduct of that argument can meet a stage tail.
+For k ≥ 2 there are at least three final arguments at every
+remaining unexposed stop, excluding a tag body. More precisely:
+
+* For k ≥ 3, before consuming any of the last three applications
+  these three arguments are preserved up to reduction. After the
+  first such contraction every remaining stop has a strictly
+  decreasing unused-binder step. At an earlier comparison against
+  the pending D(t), strip the last two applications. The new side
+  is an application ending in a reduct of Read(k−2,c). This argument
+  cannot become closed. The other side descends from i t. It either
+  is an abstraction or still has a closed last index. Both are
+  impossible. This check ignores **all** intermediate computations
+  of the prefix.
+* For k = 2 the same three final arguments are c and the two Read
+  expressions. Consuming c is strictly decreasing and every later
+  pending stop has an unused binder. The third argument from the
+  right is the free variable c itself.
+* For k = 1 before c is consumed, the final arguments are c and
+  the Read expression. This excludes the one-argument tag body.
+  After consuming c there is only the unused-binder stop before
+  stage exposure. To compare with a pending end, strip the last
+  two applications. With no optional parameter the result descends
+  from W′ W′. The root cannot already have contracted since the
+  next step on c would strictly decrease size. Its last argument
+  W′ has three binders before the stage, unlike a numeral.
+  With the optional parameter the result descends from W′ W′ T.
+  The T application likewise remains because applying to c would
+  be next. Its operator exposes λt z d with a stage body, whereas
+  i exposes a variable head inside the first binder. Thus no
+  application reduct of i t can match, and an abstraction cannot
+  match either.
+
+These exclusions leave the original smaller stage comparison.
+The tests do not require distinct zero records to be separated.
+All response and tag arguments therefore survive. In particular
+this is a finite-program example where **every parameter at every
+shape** in the counting test must be seen: if one were unseen the
+proved separation would contradict its actual equality to A. This
+also prevents applying the changing-operation test indiscriminately.
+
+## Twentieth follow-up outline: use the stage's own arguments
+
+Instead of seeking an unused normal marker, supply the very same
+tail as the stage, or even every argument of an actual stage.
+Count the spine length at all eight stops. Make the unexposed
+recursive call longer than any stage. Check the residual list in
+the unbounded repair and state the exact general limitation on
+using just a suffix to separate pending bodies from exposed stages.
+
+## The obstruction to testing the final arguments alone
+
+**Main result of this follow-up.** One program selects three
+pairwise inequivalent fixed points on every single-classifier version
+here, **including the unbounded repair**. It needs no bound on the
+selector, no search for a missing signature and no test of whether
+a guess is B. It also works on a wider family. In the comparison
+argument it suffices that pending bodies cannot end in a reduct of
+the initial stage tail. There is a second version that only needs
+exclusion of a simultaneous match to all five initial arguments.
+
+These are restrictions on which comparisons a construction admits.
+They are not hypotheses of #88. In particular they give an obstruction
+to the common proof method, not a selector for arbitrary closed F.
+
+### Exact family and the three-point program
+
+Use the one-classifier comparison hypotheses above: the input records
+include the literal ends, and their abstraction endpoints have tag,
+exposed or pending descriptions. The raw exposed case must project
+a selected argument to a record as specified above. A pending body
+cannot also be an endpoint of an ordinary exposed stage. The records
+and the selector may be infinite in number of cases and depend on
+the whole proposed guessing program. Put
+
+    L(c) = G_c t₁,        B_c(M) = F_c t₁ (c M) L(c),
+    W = λr t z d.B_z(λc.r r t c L(c)),
+    X(T) = λc.W W T c L(c).
+
+The only new assumption for this version is that a pending body
+cannot end in an argument reached from L(c). Unlike a variable-headed
+marker, L(c) itself is a legal stage tail. Use X at the three Church
+numerals zero, one and two. The syntax of L(c) is the last argument
+of the body of C opened at c. The term B_z is obtained by opening
+the same body with the indicated renaming and substituting for its
+input. Neither extraction needs to reduce C.
+
+**Proof.** Under the binder X(T) reduces to H(X(T)) in four steps.
+Minimize a failed comparison with any record or a comparison at
+inequivalent parameters, as in the missing-string proof. The same
+variable-substitution and unused-argument steps exclude all stops
+between supplying t and full exposure. The remaining early body is
+
+    P T′ c L′,             W W →* P,   T →* T′,   L(c) →* L′.
+
+It cannot meet a pending body by assumption. It cannot meet the
+one-argument tag. To exclude an exposed stage **look one argument
+earlier**. At rows 0 through 6 the penultimate argument of a stage
+descends from c M, hence is still c applied to an argument. At row 7
+there is only one argument with an abstraction as operator. Neither
+matches the bare c preceded by the application P T′.
+
+For a raw stage its penultimate argument can initially be Q rather
+than c M. Here use the additional fact satisfied by all the raw
+stages above: Q has a reduct with head c and one argument. Hence Q
+cannot reduce to bare c by confluence. After a complete block the
+new current argument is again c applied to an end. Alternatively use
+the five-argument construction below, which does not need this
+additional fact.
+
+Two early bodies at the same endpoint give T =β U from their
+respective arguments before c. At two exposed bodies the first
+join of the ordered path gives the smaller conflict already proved.
+This completes the proof. Thus X(T) misses the entire record set,
+has only itself as a preimage under every positive iterate, and
+
+    X(T) =β X(U)    if and only if    T =β U.
+
+For all earlier single-classifier versions, pending last arguments
+are c, c c or, in the unbounded repair, terms reducing to head c.
+No reduct of L(c) can meet any of these by the six-step tail
+calculation and confluence. The raw-stage check follows from the
+open head calculations with Q c or D T c. In the generated prefixes
+of the unbounded repair the last Read call remains until the final
+contraction. The fixed last binders ensure that this contraction
+already gives the stage. Thus this choice works even though every
+shape in the preceding count can occur. The list B,X(I) works for
+the tagged anchors. Three numerals work for any two supplied anchors.
+
+### Copy every argument of an actual stage
+
+One can drop the extra raw-stage fact and weaken the last-argument
+exclusion to exclusion of one joint suffix. Fix a reference input
+N, for example the protected tag u₁. With the definitions expanded
+and applications associated to the left, write
+
+    B_c(N) = D A₁(c) A₂(c) A₃(c) A₄(c) A₅(c).
+
+Here D = λx y.y (x x y) is the first half of Θ. The arguments are
+the second D, the functional supplied to Θ in F_c, t₁, c N and
+L(c), in that order. They are actual finite syntax; each may
+contain arbitrary program text. Suppose no pending body ends in
+five arguments respectively reachable from these five terms, with
+the same opened c. Only the simultaneous match is excluded. A
+pending body may match any four of the five.
+
+Replace the last L(c) of each recursive call in the displayed
+construction by the five arguments in order, and replace d by
+five unused binders. The proof only changes at the early endpoint.
+It has at least seven arguments on the left spine. T′, c and the
+five copied arguments already give seven, even when W W has
+reduced to an abstraction. The five final arguments are independent reducts
+of the copied arguments. No pending endpoint matches by hypothesis.
+
+No exposed stage can have more than five arguments. From the start
+of a block the eight possible numbers are
+
+    5, 4, 4, 5, 4, 3, 2, 1.
+
+Indeed the first three head steps of Θ applied to its functional
+give that functional applied to F_c, then the five-binder generator
+applied to F_c and G_c with the three stage arguments. Its next
+five steps consume one binder apiece and restart the block. The
+restricted suffix preserves the spine count. This applies unchanged
+to raw payloads. It proves the exclusion even though all the right
+arguments of an initial stage have been copied. The other cases
+of the proof are unchanged.
+
+More generally place **any** chosen nonempty finite string of open
+arguments last, with only c free. Add unused arguments before the
+string if necessary so that the string plus padding has length at
+least four. For each supplied argument include its own unused
+binder. The early endpoint then has at least six arguments. The
+same proof works whenever that simultaneous suffix is missing
+among pending bodies. The copied terms need not normalize, be
+closed, retain c, or even differ from each other. The six-argument
+lower bound is what replaces all those tests.
+
+### What this rules out
+
+A method which keeps these record and projection hypotheses and
+rules out pending versus exposed stages by a mismatch among the
+right arguments of the initial protected stage cannot defeat the
+five-argument program. This includes an arbitrary choice of which
+right argument to inspect, even one depending on the two histories,
+provided a simultaneous match of all five is excluded. The method
+would have to allow some pending body with **all five** compatible
+arguments and use the operator or another fact for that comparison.
+Allowing all five is necessary against this test, not sufficient.
+
+For instance, any rule keeping a computably specified finite suffix
+out of pending bodies is susceptible to the padded version. A finite
+menu with at least one absent suffix suffices as well. If there is
+no omitted suffix at all, every finite string of normal closed terms
+must occur literally at the end of some pending endpoint. These
+are necessary conditions on the descriptions actually used, not
+a claim that optional enlarged descriptions are unique.
+
+This proof does not prohibit protection based on the whole operator
+together with its arguments. Nor does it show that all possible
+classifiers have records of this form. A program producing all
+finite suffixes could evade the missing-suffix premise. Finding an
+effective escape without any such premise, or a uniform collapse
+that includes the self-only classes, is still open here.
