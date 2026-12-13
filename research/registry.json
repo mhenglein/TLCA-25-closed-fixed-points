@@ -1336,6 +1336,32 @@
       "reviews": [
         "reviews/A039.md"
       ]
+    },
+    {
+      "id": "C024",
+      "title": "Closed fixed counts and erasure with at most one use of the input in an affine body",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "unassigned",
+      "next_step": "Test whether deciding the count in this fragment remains undecidable at order three.",
+      "depends_on": [
+        "A038",
+        "C001",
+        "C014",
+        "C017",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Affine.lean",
+        "formal/FrontierResearch/AffineIterates.lean",
+        "formal/audit.json",
+        "paper/affine.tex",
+        "output/pdf/affine.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C024.md"
+      ]
     }
   ]
 }

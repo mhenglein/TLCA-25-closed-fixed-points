@@ -4,7 +4,9 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**New result.** For a β-normal function of simple type of order at most two, its first variable decides the count. If it occurs in the body, the count is infinite. Otherwise it is one. A single type of order three already realizes every attainable count. All solutions remain untyped. [Paper](output/pdf/order.pdf) · [LaTeX](paper/order.tex) · [Lean test](formal/FrontierResearch/Order.lean#L121) · [Order-three theorem](formal/FrontierResearch/Dispatch.lean#L281) · [Checks](reviews/C023.md)
+**New result.** For `F = λx y₁…yₘ.T`, suppose `x` occurs at most once in `T` and each binder inside `T` binds at most one occurrence. The other outer parameters may repeat. The count is **one** if some iterate erases a fresh input and **infinite** otherwise. Lean checks this criterion. A separate proof shows that no algorithm can always choose the case. [Paper](output/pdf/affine.pdf) · [LaTeX](paper/affine.tex) · [Lean](formal/FrontierResearch/AffineIterates.lean#L341) · [Checks](reviews/C024.md)
+
+For a β-normal function of simple type of order at most two, its first variable decides the count. If it occurs in the body, the count is infinite. Otherwise it is one. A single type of order three already realizes every attainable count. All solutions remain untyped. [Paper](output/pdf/order.pdf) · [LaTeX](paper/order.tex) · [Lean test](formal/FrontierResearch/Order.lean#L121) · [Order-three theorem](formal/FrontierResearch/Dispatch.lean#L281) · [Checks](reviews/C023.md)
 
 ## What the paper proves
 
@@ -22,17 +24,18 @@ From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker
 python3 scripts/check_formal.py
 ```
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/C023.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/C024.md)
 
 ## Working papers
 
 Each PDF is built from the linked LaTeX. The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 22 working papers, editable sources and Lean coverage</summary>
+<summary>All 23 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [When an iterate forgets its input](research/claims/C024.md) | [TeX](paper/affine.tex) | [PDF](output/pdf/affine.pdf) | [Erasure criterion](formal/FrontierResearch/AffineIterates.lean). The undecidability proof is outside Lean. |
 | [Counting closed fixed points at orders two and three](research/claims/C023.md) | [TeX](paper/order.tex) | [PDF](output/pdf/order.pdf) | [Decision](formal/FrontierResearch/Order.lean) and [bijection](formal/FrontierResearch/Dispatch.lean) |
 | [One canonical class and infinitely many other fixed classes](research/claims/C022.md) | [TeX](paper/canonical.tex) | [PDF](output/pdf/canonical.pdf) | [All closed generators](formal/FrontierResearch/Canonical.lean) |
 | [Which inputs does a Plotkin term identify?](research/claims/C021.md) | [TeX](paper/links.tex) | [PDF](output/pdf/links.pdf) | [Exact equivalence](formal/FrontierResearch/Links.lean) |
@@ -75,7 +78,7 @@ mkdir -p work/TLCA-25-papers
 tectonic --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-Or build all 22 papers in sequence with
+Or build all 23 papers in sequence with
 
 ```sh
 mkdir -p work/TLCA-25-papers
@@ -84,6 +87,6 @@ for source in paper/*.tex; do
 done
 ```
 
-[Original 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Catalogue checks](reviews/catalog.md)
+[Original 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Catalogue checks](reviews/catalog.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.

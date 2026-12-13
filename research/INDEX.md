@@ -256,6 +256,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether a single repeated projection as the only abstraction inside the application tree suffices at order three.
 
+- [C024: Closed fixed counts and erasure with at most one use of the input in an affine body](../research/claims/C024.md) (established)
+  - Owner: unassigned
+  - Next: Test whether deciding the count in this fragment remains undecidable at order three.
+
 ## Experiments
 
 No records yet.

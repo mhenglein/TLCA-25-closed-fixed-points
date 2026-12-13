@@ -35,6 +35,8 @@ import FrontierResearch.Canonical
 import FrontierResearch.Guard
 import FrontierResearch.Order
 import FrontierResearch.Dispatch
+import FrontierResearch.Affine
+import FrontierResearch.AffineIterates
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1037,3 +1039,47 @@ import FrontierResearch.Dispatch
 #print axioms FrontierResearch.Dispatch.identityCase
 #print axioms FrontierResearch.Dispatch.constantCase
 #print axioms FrontierResearch.Dispatch.outside
+
+#print axioms FrontierResearch.Affine.zero
+#print axioms FrontierResearch.Affine.countRen
+#print axioms FrontierResearch.Affine.fresh
+#print axioms FrontierResearch.Affine.countSub
+#print axioms FrontierResearch.Affine.Body.rename
+#print axioms FrontierResearch.Affine.Body.subst
+#print axioms FrontierResearch.Affine.countBound
+#print axioms FrontierResearch.Affine.sizeSub
+#print axioms FrontierResearch.Affine.decrease
+#print axioms FrontierResearch.Affine.inspect
+#print axioms FrontierResearch.Affine.normalize
+#print axioms FrontierResearch.AffineIterates.Accepts.now
+#print axioms FrontierResearch.AffineIterates.Accepts.next
+#print axioms FrontierResearch.AffineIterates.Resolves.back
+#print axioms FrontierResearch.AffineIterates.Resolves.under
+#print axioms FrontierResearch.AffineIterates.applyBeta
+#print axioms FrontierResearch.AffineIterates.rigidPair
+#print axioms FrontierResearch.AffineIterates.neutral
+#print axioms FrontierResearch.AffineIterates.omegaAccepts
+#print axioms FrontierResearch.AffineIterates.liftClosed
+#print axioms FrontierResearch.AffineIterates.Mark.upward
+#print axioms FrontierResearch.AffineIterates.unchanged
+#print axioms FrontierResearch.AffineIterates.fillNormal
+#print axioms FrontierResearch.AffineIterates.fillBody
+#print axioms FrontierResearch.AffineIterates.pass
+#print axioms FrontierResearch.AffineIterates.fillOuter
+#print axioms FrontierResearch.AffineIterates.advance
+#print axioms FrontierResearch.AffineIterates.iterate
+#print axioms FrontierResearch.AffineIterates.classify
+#print axioms FrontierResearch.AffineIterates.specialize
+#print axioms FrontierResearch.AffineIterates.erasureUnique
+#print axioms FrontierResearch.AffineIterates.fits
+#print axioms FrontierResearch.AffineIterates.largeProbe
+#print axioms FrontierResearch.AffineIterates.separated
+#print axioms FrontierResearch.AffineIterates.survivalInfinite
+#print axioms FrontierResearch.AffineIterates.exclusive
+#print axioms FrontierResearch.AffineIterates.uniqueIff
+#print axioms FrontierResearch.AffineIterates.infiniteIff
+#print axioms FrontierResearch.AffineIterates.identityTest
+#print axioms FrontierResearch.AffineIterates.constantTest
+#print axioms FrontierResearch.AffineIterates.delayTest
+#print axioms FrontierResearch.AffineIterates.repeatedTest
+#print axioms FrontierResearch.AffineIterates.outside
