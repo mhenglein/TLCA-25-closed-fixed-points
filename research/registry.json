@@ -1755,7 +1755,7 @@
       "status": "completed",
       "path": "research/approaches/A053.md",
       "owner": "unassigned",
-      "next_step": "Test whether any actual history has a fixed table in the finite case.",
+      "next_step": "Test whether a change of representation can guarantee a fixed table in the finite case.",
       "depends_on": [
         "C010",
         "C012",

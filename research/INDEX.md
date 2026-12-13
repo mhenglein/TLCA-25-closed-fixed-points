@@ -216,7 +216,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A053: Are the two equations enough for simultaneous changes?](../research/approaches/A053.md) (completed)
   - Owner: unassigned
-  - Next: Test whether any actual history has a fixed table in the finite case.
+  - Next: Test whether a change of representation can guarantee a fixed table in the finite case.
 
 ## Claims
 
