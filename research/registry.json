@@ -1077,6 +1077,36 @@
       "reviews": [
         "reviews/A030.md"
       ]
+    },
+    {
+      "id": "C022",
+      "title": "All canonical choices can agree while missing infinitely many closed fixed classes",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "unassigned",
+      "next_step": "Which noncanonical classes can be reached by changing the order of the factors of a given closed function?",
+      "depends_on": [
+        "A012",
+        "A025",
+        "A029",
+        "C001",
+        "C003",
+        "C015",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Interpret.lean",
+        "formal/FrontierResearch/Choices.lean",
+        "formal/FrontierResearch/Canonical.lean",
+        "formal/audit.json",
+        "output/pdf/canonical.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C022.md"
+      ]
     }
   ]
 }

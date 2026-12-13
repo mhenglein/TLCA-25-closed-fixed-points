@@ -1,0 +1,127 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One canonical class and infinitely many other fixed points}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\red}{\longrightarrow^{*}}
+\newcommand{\wh}{\longrightarrow_{\!h}^{*}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{be10ec23c2541ac69ecc85f118698238a9f68013}
+\newcommand{\file}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\lean}[2]{\file{Canonical}{#1}{#2}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\sz}[1]{\lvert#1\rvert}
+\newcommand{\lst}{\href{\repo/blob/\rev/output/pdf/links.pdf}{list lemma}}
+\newcommand{\mpss}{\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=7}{Manzonetto, Polonsky, Saurin and Simonsen}}
+\begin{document}
+\topline{Closed terms under $\beta$ \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}One canonical class and infinitely many other fixed points\par}
+
+Can we count the closed fixed points of a function by trying all fixed point combinators? Even a single answer can hide infinitely many other solutions.
+
+\sect{1\quad The result}
+Use finite untyped $\lambda$-terms up to renaming bound variables. Write $\beq$ for conversion by $\beta$ alone, with capture avoided, including under binders. For closed $C$ we count classes of closed terms $X$ with $C\,X\beq X$. A fixed point combinator $Y$ satisfies $Y\,f\beq f\,(Y\,f)$ at a fresh variable $f$. A class represented by $Y\,C$ is called canonical, following \mpss, pp.\ 7--8, Definitions 2.2, 2.5 and 2.6.
+
+\medskip
+\textbf{Theorem.} There is a closed $C$ with exactly one canonical closed fixed class and countably infinitely many other closed fixed classes.
+
+\textbf{Idea.} Write $W(M)=\lambda z.z\,M$. Make an abstraction $L(X)$ that identifies a prescribed list of pairs. Take
+\[
+                          C=\lambda x.W(L(x)).
+\]
+List all the $Y\,C$ and pair them with one common value. The references to $C$ can be tied by ordinary self-application. This forces agreement. For new solutions reverse the order of $W$ and $L$. Keep a different normal argument pending on each recursive call. If two solutions merge, the first place where the list must identify them supplies a strictly smaller collision.
+
+\textbf{Example.} Put $D=\lambda x\,y.y\,(x\,x\,y)$ and $\Theta=D\,D$. Then $\Theta\,f$ reduces in two steps to $f\,(\Theta\,f)$. Also $Y_c=\lambda f.(\lambda x.f\,(x\,x))\,(\lambda x.f\,(x\,x))$ satisfies the equation by one unfolding. Here $\Theta\,C\beq Y_c\,C$. Page 4 gives two more solutions using the arguments $\lambda x.x$ and $\lambda x.x\,x$. Those solutions differ from each other and from this class.
+
+The \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{original question} asks what counts are possible for arbitrary $C$. This example rules out inferring a unique fixed class from a unique canonical class. It leaves finite counts above one open. By the \href{https://doi.org/10.1017/S0960129500003091}{theorem of Intrigila and Biasone}, such an example would have to lack a normal fixed point.
+
+\sect{How to read the proof}
+A list of all uniform choices is possible because each one has a finite certificate. The main difficulty is that a single function must act on a list which itself mentions the function. Page 3 builds the list and the function together. Page 4 measures the size of the term where two reductions meet.
+
+\vfill
+{\small\color{ink}Lean\quad \file{Choices}{14}{Fpc}\quad \lean{314}{collapse}\quad \lean{324}{controls}}
+
+\newpage
+\topline{Enumerating all the choices}
+\sect{2\quad The enumeration}
+\textbf{Certificate lemma.} There are closed $p,s,t_0$ such that, with $t_{k+1}=s\,t_k$, every $p\,t_k$ is a fixed point combinator and every closed fixed point combinator occurs up to $\beta$. The checker accepts only valid equations. Each closed fixed point combinator has an accepted representative.
+
+\textbf{Proof.} Use binary trees with one leaf $\iota=\lambda x.x\,S\,K$, where $S=\lambda a\,b\,x.a\,x\,(b\,x)$ and $K=\lambda a\,b.a$. Interpret a node by application. Direct reduction gives $I=\lambda x.x\beq\iota\,\iota$, $K\beq\iota\,(\iota\,(\iota\,\iota))$ and $S\beq\iota\,K$. These are the \href{https://www.lix.polytechnique.fr/Labo/Samuel.Mimram/teaching/pp/course.pdf\#page=174}{iota equations}. Ordinary bracket abstraction uses $I$ on the bound variable, $K$ on constants and $S$ on applications. Substitution checks each rule. Thus every closed term has a tree representative.
+
+Enumerate trees describing a triple consisting of a candidate tree $A$ and two finite reduction scripts. Interpret $A$ as $Y$. Compute the two syntax trees
+\[
+       \lambda f.Y\,f \qquad\text{and}\qquad \lambda f.f\,(Y\,f)
+\]
+using binder indices. Apply the scripts separately. Each instruction marks redexes already present, processes children first and contracts the selected original redexes. Ignore invalid marks. Induct on the syntax. At a marked redex reduce the children by induction, then contract. At any other node use congruence. Thus every script gives a reduct, and single contractions are among the choices. Return $Y$ if the resulting trees are equal and $\Theta$ otherwise. Equal trees certify the equation, since the two binders persist and can be removed. Conversely, for any representative of a fixed point combinator Church--Rosser supplies scripts reaching a common reduct. For $I$ no scripts succeed, since $f$ and $f\,f$ are distinct normal forms.
+
+For implementation, take $t_0$ to encode the empty word. Append bits $0,1$ to word $n$ to get words $2n+1,2n+2$. Successor changes a final $0$ to $1$ or carries left over a final $1$, starting with $0$ after the empty word. Decode by a stack, pushing a leaf on $0$ and pairing the last two trees on $1$, with missing data read as a leaf. Postfix tree codes give every triple. Comparisons, substitution, script execution and interpretation recurse on finite trees or lists. Encode a leaf and a pair by their two case selectors. Explicitly, use $\lambda u\,v.u$ and $\lambda u\,v.v\,a\,b$ for a leaf and a node with child codes $a,b$.
+
+If a tree operation has leaf result $h$ and combines child results by $g$, then
+\[
+          \Theta\,(\lambda r\,w.w\,h\,(\lambda a\,b.g\,(r\,a)\,(r\,b)))
+\]
+implements it by induction on $w$. Additional arguments can pass a stack or binder depth to the child calls. Lists use the same recursion with just one recursive child. This produces the closed selector $p$ and word successor $s$. \hfill$\square$
+
+\vfill
+{\small\color{ink}Lean\quad \file{Interpret}{69}{covers}\quad \file{Scripts}{130}{runSound}\quad \file{Scripts}{139}{runComplete}\quad \file{Choices}{112}{rejected}\quad \file{Choices}{124}{enumerate}}
+
+\newpage
+\topline{Why all the canonical choices agree}
+\sect{3\quad Linking the choices}
+Use the \lst{} for the construction of \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=7}{Statman and Barendregt}. Here is the precise input we need. For arbitrary closed $E,s,d,t_0$, the literal abstraction $L_E(M)$ below identifies $P_k=E\,t_k$ with $Q_k=E\,(d\,t_k)$ for each $k$. If $L_E(M),L_E(N)$ have common reduct $R$, there is a finite path from $M$ to $N$ on these two inputs and the literal $P_k,Q_k$. Edges are links $P_k,Q_k$ or joins with common reduct of size strictly below $\sz R$. Count one node for each variable, application and binder.
+
+Expand the following templates with fresh names before binding $a$.
+\[
+\begin{aligned}
+ A&=\lambda f\,g\,x\,y\,z.f\,x\,(a\,(E\,x))\,(f\,(s\,x)\,y\,(g\,(s\,x))\,z),\\
+ B&=\lambda f\,g\,x.f\,(s\,x)\,(a\,(E\,(d\,x)))\,(g\,(s\,x))\,(g\,x),\\
+ G&=\Theta\,(\lambda u.B\,(\Theta\,(\lambda v.A\,v\,u))\,u),\qquad F=\Theta\,(\lambda u.A\,u\,G),\\
+ L_E(M)&=\lambda a.F\,t_0\,(a\,M)\,(G\,t_0).
+\end{aligned}
+\]
+Fix $d=\lambda t.t_0$, so that $Q_k\beq P_0$. Expand the following definitions from left to right.
+\[
+   C_e=\lambda x.W(L_e(x)),\quad V=\lambda e\,t.p\,t\,C_e,\quad E=\Theta\,V,\quad C=C_E.
+\]
+Here $e$ is a free parameter in $C_e$. Bind it in $V$. In particular $C_E$ is a literal abstraction, with no application to $E$ left to evaluate for this substitution. Write $L=L_E$. Write $\wh$ for any finite prefix, possibly empty, of deterministic weak head reduction. A prefix can stop before another step. The full computation contracts the head redex in the left spine until reaching an abstraction or a variable head, if ever. Unfold $\Theta\,V$ to $V\,(\Theta\,V)$, then substitute first for $e$ and then for $t$. This gives the first path below. The second takes just one step.
+\[
+               E\,t\wh p\,t\,C,\qquad C\,X\wh W(L(X)).
+\]
+Thus $P_k,Q_k$ reach applications of fixed point combinators to $C$, since $p\,(d\,t_k)\beq p\,t_0$. Both are fixed by $C$ modulo $\beta$. The list lemma gives $L(P_k)\beq L(Q_k)$, so
+\[
+          P_k\beq C\,P_k\beq C\,Q_k\beq Q_k\beq P_0 .
+\]
+Coverage now gives $Y\,C\beq P_0$ for every closed fixed point combinator. If an open one yields a class represented by a closed term, substitute $I$ for all its free variables in the equation and the conversion. This preserves both the fresh-variable law and the resulting class. Lean uses closed $Y$.
+
+\vfill
+{\small\color{ink}Lean\quad \file{Links}{188}{extract}\quad \file{Links}{226}{realize}\quad \lean{121}{expose}\quad \lean{137}{run}\quad \lean{178}{same}}
+
+\newpage
+\topline{Why the other solutions stay distinct}
+\sect{4\quad Reverse the two operations}
+\textbf{Exact factorization.} Every finite reduction can be factored, with the same endpoints, into a weak head prefix followed by steps under the binder or in the spine arguments. Thus for a reduction to an abstraction this prefix ends at the unique first exposed abstraction. See the \href{\repo/blob/\rev/output/pdf/shorten.pdf}{factorization proof}.
+
+Call $Z$ generic if $Z\wh P[C/f]$ for some $P$ with only $f$ allowed free and $P\beq f\,P$. This includes every $Y\,C$ for closed $Y$ as above and both ends of every link. Any such $Z$ has a generic successor $Z'$ with
+\[
+                   Z\wh C\,Z'\wh W(L(Z')).
+\]
+Indeed, take a common reduct of $P$ and $f\,P$. Write $\red$ for any finite reduction. The common term is $f\,U$ with $P\red U$. Factor the reduction from $P$. Its head prefix ends at $f\,Q$ with $Q\red U$, since the suffix preserves the variable head and arity. Thus $Q\beq P$ by the common reduct $U$. This is cancellation at a variable head. Hence $Q\beq f\,Q$. Every head contraction with its left spine remains such a contraction after substitution. Put $C$ for $f$ in that path to get $Z'=Q[C/f]$. In particular $Z$ cannot itself be an abstraction. Every abstraction reduct of $Z$ is a reduct of this very $W(L(Z'))$. Indeed this is its first exposed abstraction, so apply exact factorization.
+
+Put $a_0=x$, $a_{i+1}=x\,a_i$, $b_i=\lambda x.a_i$, and
+\[
+          R=\lambda r\,t.L(W(r\,r\,t)),\qquad T_i=R\,R\,b_i,\qquad X_i=W(T_i).
+\]
+Then $T_i\wh L(X_i)$ in two steps, so $C\,X_i\beq X_i$. Every reduct of $T_i$ either ends in the unchanged last argument $b_i$ or is a reduct of $L(X_i)$. Indeed, before the second head step the last application is present and the suffix of a factorization can only reduce $b_i$ internally. It is normal.
+
+Fix $i$. Suppose $X_i$ has a common reduct of least size $n$ with a competitor, meaning a generic term or $X_j$ for $j\ne i$. This endpoint is an abstraction. The two sides must reduce through their displayed wrappers. Inside $\lambda z.z\,\square$ only the hole can reduce, since $z$ cannot contract. Removing the binder, application and variable gives a join of size $n-3$ of $T_i$ with $L(Z')$ or $T_j$. A pending argument cannot match an abstraction, and two pending arguments would give $b_i=b_j$. Thus we have a smaller join of $L(X_i)$ and $L(U)$ for a competitor $U$.
+
+Apply the list lemma. No competitor is literally $X_i$, by the head calculation and the distinct arguments. Along the path take the first step away from $X_i$. Neither end of a list link can be $X_i$. Hence this step joins $X_i$ to a competitor at size below $n-3$, a contradiction. Church--Rosser gives the claimed inequivalences. Finite closed syntax gives countability. \hfill$\square$
+
+\vfill
+{\small\color{ink}Lean\quad \lean{52}{peel}\quad \lean{69}{next}\quad \file{Shorten}{46}{casesState}\quad \lean{235}{smaller}\quad \lean{284}{disjoint}\quad \lean{306}{outside}}
+\end{document}

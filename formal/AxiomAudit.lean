@@ -29,6 +29,9 @@ import FrontierResearch.Shorten
 import FrontierResearch.Stages
 import FrontierResearch.Payload
 import FrontierResearch.Links
+import FrontierResearch.Interpret
+import FrontierResearch.Choices
+import FrontierResearch.Canonical
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -910,3 +913,56 @@ import FrontierResearch.Links
 #print axioms FrontierResearch.Links.injectiveIff
 #print axioms FrontierResearch.Links.separated
 #print axioms FrontierResearch.Links.connected
+#print axioms FrontierResearch.Interpret.useIota
+#print axioms FrontierResearch.Interpret.getI
+#print axioms FrontierResearch.Interpret.getK
+#print axioms FrontierResearch.Interpret.getS
+#print axioms FrontierResearch.Interpret.encodeSound
+#print axioms FrontierResearch.Interpret.covers
+#print axioms FrontierResearch.Interpret.codeBuild
+#print axioms FrontierResearch.Interpret.readSound
+#print axioms FrontierResearch.Choices.turing
+#print axioms FrontierResearch.Choices.notIdent
+#print axioms FrontierResearch.Choices.transfer
+#print axioms FrontierResearch.Choices.fpcIff
+#print axioms FrontierResearch.Choices.probeCode
+#print axioms FrontierResearch.Choices.checkBuild
+#print axioms FrontierResearch.Choices.checks
+#print axioms FrontierResearch.Choices.sound
+#print axioms FrontierResearch.Choices.complete
+#print axioms FrontierResearch.Choices.success
+#print axioms FrontierResearch.Choices.total
+#print axioms FrontierResearch.Choices.rejected
+#print axioms FrontierResearch.Choices.enumerate
+#print axioms FrontierResearch.Canonical.headSub
+#print axioms FrontierResearch.Canonical.pathSub
+#print axioms FrontierResearch.Canonical.through
+#print axioms FrontierResearch.Canonical.called
+#print axioms FrontierResearch.Canonical.Generic.fixed
+#print axioms FrontierResearch.Canonical.peel
+#print axioms FrontierResearch.Canonical.next
+#print axioms FrontierResearch.Canonical.noBinder
+#print axioms FrontierResearch.Canonical.subF
+#print axioms FrontierResearch.Canonical.subG
+#print axioms FrontierResearch.Canonical.subMatrix
+#print axioms FrontierResearch.Canonical.subBox
+#print axioms FrontierResearch.Canonical.subForm
+#print axioms FrontierResearch.Canonical.expose
+#print axioms FrontierResearch.Canonical.run
+#print axioms FrontierResearch.Canonical.dualOut
+#print axioms FrontierResearch.Canonical.numeral
+#print axioms FrontierResearch.Canonical.leftChoice
+#print axioms FrontierResearch.Canonical.rightChoice
+#print axioms FrontierResearch.Canonical.same
+#print axioms FrontierResearch.Canonical.escapeFixed
+#print axioms FrontierResearch.Canonical.boxJoin
+#print axioms FrontierResearch.Canonical.apart
+#print axioms FrontierResearch.Canonical.smaller
+#print axioms FrontierResearch.Canonical.classify
+#print axioms FrontierResearch.Canonical.cross
+#print axioms FrontierResearch.Canonical.disjoint
+#print axioms FrontierResearch.Canonical.unequal
+#print axioms FrontierResearch.Canonical.distinct
+#print axioms FrontierResearch.Canonical.outside
+#print axioms FrontierResearch.Canonical.collapse
+#print axioms FrontierResearch.Canonical.controls
