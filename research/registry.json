@@ -1318,6 +1318,24 @@
       "reviews": [
         "reviews/A038.md"
       ]
+    },
+    {
+      "id": "A039",
+      "title": "No algorithm for the count even with one binder used twice",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "unassigned",
+      "next_step": "Test how few duplicating binders inside the body suffice for arbitrary counts.",
+      "depends_on": [
+        "A038"
+      ],
+      "evidence": [
+        "research/approaches/A039.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A039.md"
+      ]
     }
   ]
 }

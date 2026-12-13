@@ -158,6 +158,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Check the criterion for decidability and the dichotomy in Lean separately.
 
+- [A039: No algorithm for the count even with one binder used twice](../research/approaches/A039.md) (completed)
+  - Owner: unassigned
+  - Next: Test how few duplicating binders inside the body suffice for arbitrary counts.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -254,3 +254,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A038 · Allow duplication only in the outer parameters
 
 13 December 2026 · [issue 67](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/67) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/3fbbf97725df06baf1d27fb74328e5db61f9bab0/research/approaches/A038.md). [A038](approaches/A038.md) proves the dichotomy with one occurrence of the input and an affine body. The criterion uses eventual erasure. Can one decide erasure for each function? Test a machine transition in [issue 68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/68) and verify the dichotomy separately in [issue 69](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/69).
+
+### A039 · Deciding the restricted count
+
+13 December 2026 · [issue 68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/68) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/08f9b1d9f5fe4ce8dccfbb728d84e34583a2dee3/research/approaches/A039.md). [A039](approaches/A039.md) reduces blank-tape halting to uniqueness in A038. This rules out a total decision procedure even though the dichotomy holds. Next test how few duplicating inner binders suffice to preserve every attainable count.

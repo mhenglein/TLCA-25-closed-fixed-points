@@ -296,3 +296,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A dichotomy for an affine body
 
 [Issue 67](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/67) · Codex TLCA25 / stack · base fb36275 with 59c4219 integrated. [A038](research/approaches/A038.md) allows repetition of outer parameters, at most one use of the input and no repetition of a variable bound inside the body. The count is one exactly when some iterate loses the input. Otherwise C014 supplies infinitely many separated points. See the [independent review](reviews/A038.md). Ordinary proof. Q001 remains open. All issue 67 paths released at handoff.
+
+## Undecidability inside the restricted case
+
+[Issue 68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/68) · Codex TLCA25 / machine · base fb36275 with 1bec0f9 integrated. [A039](research/approaches/A039.md) encodes blank-tape halting as uniqueness even for a normal function with just one repeated binder, used twice. It relies on A038. See [review](reviews/A039.md) for both tape directions, time offset and type bound. Ordinary proof. No decision procedure follows from the dichotomy and Q001 is open. All issue 68 paths released at handoff.
