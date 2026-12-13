@@ -385,3 +385,13 @@ For the translation use [the bracket abstraction references](#a-normal-combinato
 ### One inner projection
 
 Checked 13 December 2026 for [A036](../research/approaches/A036.md). Use the [bracket abstraction references](#a-normal-combinator-can-carry-any-fixed-set) and [C003](../research/claims/C003.md) for compilation, and [C023](../research/claims/C023.md) for the earlier typed construction. See [the order paper, pp. 3–4](../output/pdf/order.pdf#page=3). The restriction here concerns literals after the initial binders of the normal function. It says nothing about the syntax of its untyped arguments. This is a direct calculation with a single repeated K. It uses no basis completeness theorem for permutations or projections. The search limits in [the preceding note](#type-order-and-closed-counts) apply. No claim of priority.
+
+### One use of the input
+
+Checked 13 December 2026 for [A037](../research/approaches/A037.md). See [the compilation notes](#a-normal-combinator-can-carry-any-fixed-set), [C018](../research/claims/C018.md) and [C023](../research/claims/C023.md). The first construction already kept one unused binder at higher order. The second reached order three with more input uses. Here the substitution used to run the program need not preserve simple types. [C014](../research/claims/C014.md) supplies only the test for iteration by Ω. The four equations and the correction for cycles are direct calculations here. No priority claim.
+
+### Affine bodies
+
+Checked 13 December 2026 for [A038](../research/approaches/A038.md). U. Dal Lago and G. Vanoni, [On Randomised Strategies in the λ-Calculus, p. 4](https://ceur-ws.org/Vol-2243/paper9.pdf#page=4), 2018, recall the affine definition and size bound. See also P. Lescanne, [Quantitative aspects of linear and affine closed lambda terms, p. 1](https://perso.ens-lyon.fr/pierre.lescanne/PUBLICATIONS/counting_affine.pdf#page=1). We apply this elementary fact to an open body. Repeated occurrences of variables bound further out are permitted. Neither source is used for the iterate lemma.
+
+For the inference from a missing subtree see [C014](../research/claims/C014.md), especially [the unconditional alternative](../formal/FrontierResearch/FiniteIterates.lean#L175). The ordinary proof of A038 checks the required varying observation. A fresh search for affine combinators, Intrigila, closed fixed counts and β returned the earlier work and affine normalization references. It did not establish priority or settle the unrestricted case.

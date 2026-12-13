@@ -1275,6 +1275,49 @@
       "reviews": [
         "reviews/A036.md"
       ]
+    },
+    {
+      "id": "A037",
+      "title": "Every attainable count at order three with one use of the input and one unused binder",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "unassigned",
+      "next_step": "Restrict duplication inside the body while keeping the first argument single-use.",
+      "depends_on": [
+        "C003",
+        "C014",
+        "C018",
+        "C023",
+        "A036"
+      ],
+      "evidence": [
+        "research/approaches/A037.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A037.md"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "One or infinitely many fixed classes for an affine body with one input occurrence",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "unassigned",
+      "next_step": "Check the criterion for decidability and the dichotomy in Lean separately.",
+      "depends_on": [
+        "C014",
+        "C023",
+        "A036",
+        "A037"
+      ],
+      "evidence": [
+        "research/approaches/A038.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A038.md"
+      ]
     }
   ]
 }
