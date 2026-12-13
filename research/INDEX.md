@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Check whether a finite search can force stabilization outside an earlier list of components.
 
+- [A013: Reading a label through directed reductions](../research/approaches/A013.md) (blocked)
+  - Owner: unassigned
+  - Next: Test whether labels can depend only on proofs of fixedness, with invariance under changing the representative.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

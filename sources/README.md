@@ -146,3 +146,15 @@ Checked 13 December 2026 for [C015](../research/claims/C015.md).
 * [Intrigila and Statman, On Henk Barendregt's Favorite Open Problem](https://www.cs.ru.nl/barendregt60/essays/intrigila_statman/art14_intrigila_statman.pdf#page=6), Definition 1 on PDF p. 6, concerns periodic application to a list of sequences in the study of a range problem. It is different from repetition of forward iterates in pure β.
 
 Further searches covered closed fixed points of combinators, complete and backward orbits, periodic points, precomplete numberings, the names in the initial sources, arXiv, Hexagon and GitHub. The retrieved records did not resolve the closed β question. This does not establish priority. See the access limitations in the initial source review.
+
+### Labels on directed reducts
+
+Checked 13 December 2026 for [A013](../research/approaches/A013.md).
+
+* A. Visser, *Numerations, λ-calculus and arithmetic* (1980), Theorem 2.5, as cited and stated in C. Berline, G. Manzonetto and A. Salibra, [The Visser topology of lambda calculus, p. 5](https://www.irif.fr/~gmanzone/papers/bms.pdf#page=5), Definition 3.1 and Proposition 3.2, reference 29 on the last page. The definition includes closed terms. Two nonempty β-closed complements of computably enumerable sets must intersect. This is the published theorem used in the argument about two maps on a quotient. I checked the later statement, not the original 1980 chapter. SHA-256 of the author PDF `a7a401aa0b00c2ef6c677f5705f168f2a4f67ef28e21a5da94618c0140d67f25`.
+* R. Statman and H. Barendregt, [pp. 6–8](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=6), Definitions 2.2–2.3 and Proposition 2.4, and [pp. 9–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=9), Lemmas 2.7–2.8 and Proposition 2.9. The two expansions are from the paper. The formal sum in A013 concerns only the displayed expansion rules. The published converse at a fixed stage decodes the input up to a relation already containing β. SHA-256 `cf917e82ece714be482053eacaf96df7c2104477bb435b2e145d2480b171ff5b`.
+* B. Intrigila and R. Statman, [The Omega Rule is Π¹₁-Complete in the λβ-Calculus](https://lmcs.episciences.org/1147/pdf#page=7) (2009), Definition 2.5 and Proposition 2.6 in §2. The canonical proofs there concern the theory with the ω-rule and use βη confluence terms in a specified set. They do not supply a decreasing rank for the raw β label assignments considered here. SHA-256 `2a9842a31dd0ec1fbfb5ee94610aa7c5134ba30ea4a52a2331c5f2dd1ca9e82c`.
+
+Searches included Plotkin terms, kernels, canonical proofs, Visser topology, finite fixed sets and the closed β question. No priority conclusion.
+
+**Notation check for A013.** On p. 7 the paper writes Hₖ[ ] = Fₖ[ ]Gₖ. Our Bₖ(M) means Hₖ[a M] in that notation. The proof on p. 10 uses residuals Dₖᵠ[M] whose initial form in Definition 2.5 already includes the marker a. To avoid switching conventions, the fixed-stage argument in A013 puts both reducts back in the common prefix of the closed combinator on p. 7, and invokes the kernel conclusion for that combinator on closed inputs.
