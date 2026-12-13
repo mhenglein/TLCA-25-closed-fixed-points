@@ -1283,3 +1283,12 @@ H(Z(vₙ)) uses Z(vₙ) at its own color. Thus minimality again gives
 distinct fixed classes outside all tags. The same preimage conclusion
 follows because the only changes to the ends retained conversion
 to tags or tagged points. The list B,Z(v₁) escapes this version.
+
+## Eleventh follow-up outline: pass the operator and argument separately
+
+Give the selector a different head at a fresh index. For the new
+recursive calls use a pair of open expressions, an operator and
+its argument. Check finite cycles of these pairs, with the operator
+exposing an abstract constructor. Verify the test both for Z and for
+a recursive call in which the last argument supplies the operator.
+Probe the test with a call inspecting its last argument first.
