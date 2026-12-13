@@ -2502,3 +2502,17 @@ would still leave open a bounded family which can choose its own
 joins. Can one rule out a family which admits the necessary
 alignments but excludes every join with a constant cross row
 between maximal copies when its matrix is nonconstant?
+
+## XOR and OR · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 2950dc7516475dfee4d3e278dd4fc701c65f01ec.
+
+Test the universal table by feeding the same formal fixed point
+to both inputs and by holding the second input at Y. Compare the
+resulting unary maps at the two closed points with their action
+in the calculus with a formal fixed constant. Check whether
+erasure at the collision anchor can hide an essential argument.
+Keep equality at the two fixed classes separate from formal
+conversion. Test the consequences of any gap by iteration and
+by changing the fixed input to a complete orbit.
