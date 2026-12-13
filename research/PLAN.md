@@ -148,3 +148,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A021 · Return without using a classifier
 
 13 December 2026 · [issue 41](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/41) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/81fc2853945bb0b475d3d574c4ef0c02371c5754/research/approaches/A021.md). [A021](approaches/A021.md) uses the equation Qₛ(X) =β Q₁₋ₛ(f(X)). Count complete blocks of head steps and recover a bit even from the open body of an unfinished block. This supplies proper swaps. The function also has infinitely many fixed classes. In any nonconstant retraction of this kind each slot must reproduce both slots in a common shape. Test whether this condition can hold together with a finite number of fixed classes greater than one.
+
+### C017 · Force a recognizable unused binder to survive
+
+13 December 2026 · [issue 42](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/42) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/f1877c70ab93b716f18eef07fc33814e98a9d8aa/research/claims/C017.md). [C017](claims/C017.md) uses an open λI term with one free variable. Reductions preserve both the λI property and the occurrence of that variable. Fill it with a rigid argument containing a single unused binder. Lift reductions and read the index from the binder in any common reduct. Next check whether the normal encoding of C007 needs even two unused binders.

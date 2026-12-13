@@ -745,6 +745,26 @@
       "reviews": [
         "reviews/A021.md"
       ]
+    },
+    {
+      "id": "C017",
+      "title": "Infinitely many closed fixed points for each λI combinator",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "unassigned",
+      "next_step": "Can the infinitely many witnesses be extended to a function with an unused binder in every representative?",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Relevant.lean",
+        "output/pdf/relevant.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C017.md"
+      ]
     }
   ]
 }
