@@ -33,9 +33,9 @@ Use $C$ defined on page 2. Write $\app X$ for the literal abstraction after its 
   P_k\longleftrightarrow Q_k,\qquad
   U\red S\leftarrow^{*}V\quad\text{with}\quad\sz S<\sz R.
 \]
-Conversely any such path, even without the size bound, gives $C\,X\beq C\,Y$. Hence equality of outputs is exactly the least equivalence containing $\beta$ and the listed pairs. No arithmetic on the parameters is assumed.
+Conversely any such path, even without the size bound, gives $C\,X\beq C\,Y$. By \href{\repo/blob/\rev/formal/FrontierResearch.lean\#L244}{Church--Rosser}, $C\,X\beq C\,Y$ gives a common reduct of the literal abstractions. Thus output equality is exactly the least equivalence containing $\beta$ and the listed pairs.
 
-\textbf{Idea.} Give a source term weight one if it is reachable from $X$ by the allowed steps, zero otherwise. A stage moves the current term into its tail and introduces a listed one. Subtracting the latter's weight at the new position preserves the sum. At the given endpoint we can compare two visible terms by a smaller common reduct. We never need to decide reachability.
+\textbf{Idea.} Give each source vertex integer weight $1$ if reachable from $X$ by the allowed steps, $0$ otherwise. A stage moves the current term into its tail and introduces a listed one. Subtracting the latter's weight at the new position preserves the sum. At the given endpoint we can compare two visible terms by a smaller common reduct. We never need to decide reachability.
 
 \textbf{Example.} Let $e_i=\lambda x.x(x(\ldots x))$ with $i+1$ copies. Take $E=t_0=e_0$, $s=\lambda z.e_2$ and $d=\lambda z.e_1$. The list starts, up to conversion, with $(e_0,e_1)$ and $(e_2,e_1)$. The distinct normal forms $e_0,e_2$ have equal outputs by walking one link forward and the other backward.
 
@@ -64,7 +64,11 @@ In weak head reduction contract the first head redex, stopping at an exposed abs
  G\,t_k&\red J_{k+1}(Q_k)\,(G\,t_k).
 \end{aligned}
 \]
-Expanding the tail in $J_k(P_k)$ gives exactly the result of expanding the stage in $J_k(Q_k)$. Equality of $J_{k+1}(U)$ and $J_{k+1}(V)$ also gives equality at level $k$ by one stage expansion on each side. Descend to zero to realize every link. Congruence handles the other edges, proving the converse.
+Expand the left tail and the right stage to obtain
+\[
+J_k(P_k)\red H_k(P_k,J_{k+1}(Q_k)\,(G\,t_k))\leftarrow^{*}J_k(Q_k).
+\]
+If $J_{k+1}(U)\beq J_{k+1}(V)$, expand each stage at $k$ once. Both terms put those items in the same context, so $J_k(U)\beq J_k(V)$. Descend to zero for every link. Congruence handles the other edges.
 
 \sect{3\quad The weight}
 Let $w$ be the weight on page 1. In particular $w(P_k)=w(Q_k)$. Give a variable or $G\,t_k$ value zero. A stage has value
@@ -80,11 +84,11 @@ For a nonempty tail add the values of its first stage and the rest. Both expansi
 \sect{4\quad Why the two values agree}
 Take two stages or two tails at the same level with a common reduct $Z$ smaller than $R$. We prove equality of their source values by simultaneous induction on $\sz Z$. The statement includes open terms and any level. The source records keep the original inputs even when their reducts have changed.
 
-Use \href{\repo/blob/\rev/output/pdf/shorten.pdf}{exact weak head factorization}. A path to the specified $Z$ can take a weak head prefix followed by reductions only in the arguments and the body of the head abstraction. For a variable head only the arguments reduce. Each smaller comparison starts from a source, so we may factor its path again.
+Use \href{\repo/blob/\rev/output/pdf/shorten.pdf}{exact weak head factorization}, valid for open terms too. A path to $Z$ can begin with weak head steps, never under a binder. The remaining steps preserve the head constructor and argument count. Only arguments and the body of a head abstraction may reduce. Factor each smaller comparison afresh.
 
 \textbf{Stages.} Discard any complete blocks of eight steps on either side. The remaining outside level is still $k$. The stage endpoint has form $V\,T'$. By induction on the common last argument $T'$ the current tails have equal values.
 
-After zero to six steps of the next block the operator $V$ is an application with last argument $a\,S$. After seven it is an abstraction. These cases cannot mix. In the first case the two current inputs reduce to the same $S$ since the head $a$ cannot contract. This $S$ is closed and smaller than $R$. Hence these inputs are joined by an allowed edge and have equal weights.
+After zero to six steps of the next block the operator $V$ is an application with last argument $a\,S$. After seven it is an abstraction. These cases cannot mix. In the first case the two current inputs reduce to the same $S$ since the head $a$ cannot contract. This witness $S$ is closed and smaller than $R$. It adds no vertex. Hence these inputs are joined by an allowed edge and have equal weights.
 
 In the other case the operator before internal steps is
 \[
