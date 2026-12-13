@@ -81,6 +81,11 @@ import FrontierResearch.DuplicationGroups.Views
 import FrontierResearch.DuplicationGroups.Across
 import FrontierResearch.DuplicationGroups.Bilateral
 import FrontierResearch.DuplicationGroups.Distinct
+import FrontierResearch.GeneralReturn.Anchors
+import FrontierResearch.GeneralReturn.Isolation
+import FrontierResearch.GeneralReturn.Local
+import FrontierResearch.GeneralReturn.Probes
+import FrontierResearch.GeneralReturn.Tests
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1856,3 +1861,72 @@ import FrontierResearch.DuplicationGroups.Distinct
 #print axioms FrontierResearch.DuplicationGroups.Distinct.projectedSharp
 #print axioms FrontierResearch.DuplicationGroups.Distinct.further
 #print axioms FrontierResearch.DuplicationGroups.Distinct.control
+#print axioms FrontierResearch.GeneralReturn.Anchors.tagEq
+#print axioms FrontierResearch.GeneralReturn.Anchors.Inert
+#print axioms FrontierResearch.GeneralReturn.Anchors.keep
+#print axioms FrontierResearch.GeneralReturn.Anchors.noSlot
+#print axioms FrontierResearch.GeneralReturn.Anchors.selector
+#print axioms FrontierResearch.GeneralReturn.Anchors.outsideBoth
+#print axioms FrontierResearch.GeneralReturn.Anchors.omegaControlBoth
+#print axioms FrontierResearch.GeneralReturn.Anchors.both
+#print axioms FrontierResearch.GeneralReturn.Anchors.wrongPair
+#print axioms FrontierResearch.GeneralReturn.Isolation.stableLast
+#print axioms FrontierResearch.GeneralReturn.Isolation.cross
+#print axioms FrontierResearch.GeneralReturn.Isolation.crossReturn
+#print axioms FrontierResearch.GeneralReturn.Isolation.Stamp
+#print axioms FrontierResearch.GeneralReturn.Isolation.Seen
+#print axioms FrontierResearch.GeneralReturn.Isolation.unique
+#print axioms FrontierResearch.GeneralReturn.Isolation.eventually
+#print axioms FrontierResearch.GeneralReturn.Isolation.avoid
+#print axioms FrontierResearch.GeneralReturn.Isolation.noAbstraction
+#print axioms FrontierResearch.GeneralReturn.Isolation.noId
+#print axioms FrontierResearch.GeneralReturn.Isolation.crossIff
+#print axioms FrontierResearch.GeneralReturn.Local.Avoids
+#print axioms FrontierResearch.GeneralReturn.Local.ReadsHere
+#print axioms FrontierResearch.GeneralReturn.Local.readSlot
+#print axioms FrontierResearch.GeneralReturn.Local.readHere
+#print axioms FrontierResearch.GeneralReturn.Local.fromPair
+#print axioms FrontierResearch.GeneralReturn.Local.descendHere
+#print axioms FrontierResearch.GeneralReturn.Local.relatedHere
+#print axioms FrontierResearch.GeneralReturn.Local.freshIff
+#print axioms FrontierResearch.GeneralReturn.Local.symmetricHere
+#print axioms FrontierResearch.GeneralReturn.Local.allHere
+#print axioms FrontierResearch.GeneralReturn.Local.outsideReflect
+#print axioms FrontierResearch.GeneralReturn.Local.manyHere
+#print axioms FrontierResearch.GeneralReturn.Probes.dataTag
+#print axioms FrontierResearch.GeneralReturn.Probes.makeKey
+#print axioms FrontierResearch.GeneralReturn.Probes.key
+#print axioms FrontierResearch.GeneralReturn.Probes.code
+#print axioms FrontierResearch.GeneralReturn.Probes.pick
+#print axioms FrontierResearch.GeneralReturn.Probes.leftMap
+#print axioms FrontierResearch.GeneralReturn.Probes.rightMap
+#print axioms FrontierResearch.GeneralReturn.Probes.applyCode
+#print axioms FrontierResearch.GeneralReturn.Probes.outCode
+#print axioms FrontierResearch.GeneralReturn.Probes.applyPick
+#print axioms FrontierResearch.GeneralReturn.Probes.combine
+#print axioms FrontierResearch.GeneralReturn.Probes.On
+#print axioms FrontierResearch.GeneralReturn.Probes.onIff
+#print axioms FrontierResearch.GeneralReturn.Probes.onData
+#print axioms FrontierResearch.GeneralReturn.Probes.onProbe
+#print axioms FrontierResearch.GeneralReturn.Probes.Kernel
+#print axioms FrontierResearch.GeneralReturn.Probes.Separate
+#print axioms FrontierResearch.GeneralReturn.Probes.exactKernel
+#print axioms FrontierResearch.GeneralReturn.Probes.exactlyTwo
+#print axioms FrontierResearch.GeneralReturn.Probes.outsideRange
+#print axioms FrontierResearch.GeneralReturn.Probes.failRange
+#print axioms FrontierResearch.GeneralReturn.Probes.fullCount
+#print axioms FrontierResearch.GeneralReturn.Tests.tagged
+#print axioms FrontierResearch.GeneralReturn.Tests.tagApply
+#print axioms FrontierResearch.GeneralReturn.Tests.stamped
+#print axioms FrontierResearch.GeneralReturn.Tests.Safe
+#print axioms FrontierResearch.GeneralReturn.Tests.findTag
+#print axioms FrontierResearch.GeneralReturn.Tests.First
+#print axioms FrontierResearch.GeneralReturn.Tests.Second
+#print axioms FrontierResearch.GeneralReturn.Tests.localOff
+#print axioms FrontierResearch.GeneralReturn.Tests.separate
+#print axioms FrontierResearch.GeneralReturn.Tests.taggedIff
+#print axioms FrontierResearch.GeneralReturn.Tests.keyKernel
+#print axioms FrontierResearch.GeneralReturn.Tests.turnLinks
+#print axioms FrontierResearch.GeneralReturn.Tests.tests
+#print axioms FrontierResearch.GeneralReturn.Tests.combined
+#print axioms FrontierResearch.GeneralReturn.Tests.noncommuting

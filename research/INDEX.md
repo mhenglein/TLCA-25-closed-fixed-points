@@ -230,6 +230,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.
 
+- [A057: Finite versus adaptive tests for a return to the data](../research/approaches/A057.md) (completed)
+  - Owner: unassigned
+  - Next: Test a different label implementation without the list decomposition.
+
+- [A058: What a syntax-dependent guess can still reach](../research/approaches/A058.md) (completed)
+  - Owner: unassigned
+  - Next: Test the common selector syntax against arbitrary untagged solutions.
+
+- [A059: Transporting the failure of replay](../research/approaches/A059.md) (completed)
+  - Owner: unassigned
+  - Next: Decide whether any bounded family exists after a change of representation by fixed-class maps alone.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

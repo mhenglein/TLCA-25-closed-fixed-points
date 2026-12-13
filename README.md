@@ -22,7 +22,7 @@ In a finite counterexample, [every solution would have to generate each closed t
 
 A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
 
-Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open.
+Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open. In fact, any finite test list chosen in advance can be passed by changing the construction. [Proof and limits](research/approaches/A057.md) · [Lean hypotheses](reviews/A057.md)
 
 [Lean verifies a separation theorem](research/claims/C025.md) for list classifiers. A common bound on one side of the comparisons gives infinitely many fixed classes outside the list, even when every entry is fixed. [Exact statement](formal/FrontierResearch/Directed/Separate.lean#L88) · [Checks](reviews/C025.md)
 
@@ -46,7 +46,7 @@ python3 scripts/check_formal.py
 
 To include the [finite controls](experiments/records/E001.md) and the repository tests in a clean clone, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path.
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/C025.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/94)
 
 ## Working papers
 

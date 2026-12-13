@@ -1869,6 +1869,79 @@
       "reviews": [
         "reviews/A055.md"
       ]
+    },
+    {
+      "id": "A057",
+      "title": "Finite versus adaptive tests for a return to the data",
+      "status": "completed",
+      "path": "research/approaches/A057.md",
+      "owner": "unassigned",
+      "next_step": "Test a different label implementation without the list decomposition.",
+      "depends_on": [
+        "A045",
+        "A050",
+        "C016",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A057.md",
+        "notes/general-return.md",
+        "formal/FrontierResearch/GeneralReturn/Anchors.lean",
+        "formal/FrontierResearch/GeneralReturn/Tests.lean",
+        "formal/FrontierResearch/GeneralReturn/Probes.lean",
+        "formal/FrontierResearch/GeneralReturn/Local.lean",
+        "formal/FrontierResearch/GeneralReturn/Isolation.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A057.md"
+      ]
+    },
+    {
+      "id": "A058",
+      "title": "What a syntax-dependent guess can still reach",
+      "status": "completed",
+      "path": "research/approaches/A058.md",
+      "owner": "unassigned",
+      "next_step": "Test the common selector syntax against arbitrary untagged solutions.",
+      "depends_on": [
+        "A052",
+        "A047",
+        "A029",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A058.md",
+        "notes/third.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A058.md"
+      ]
+    },
+    {
+      "id": "A059",
+      "title": "Transporting the failure of replay",
+      "status": "completed",
+      "path": "research/approaches/A059.md",
+      "owner": "unassigned",
+      "next_step": "Decide whether any bounded family exists after a change of representation by fixed-class maps alone.",
+      "depends_on": [
+        "A053",
+        "C010",
+        "C012",
+        "A048",
+        "A043"
+      ],
+      "evidence": [
+        "research/approaches/A059.md",
+        "notes/axes.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A059.md"
+      ]
     }
   ]
 }
