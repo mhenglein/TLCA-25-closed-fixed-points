@@ -230,6 +230,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.
 
+- [A057: Finite versus adaptive tests for a return to the data](../research/approaches/A057.md) (completed)
+  - Owner: unassigned
+  - Next: Test a different label implementation without the list decomposition.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

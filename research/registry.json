@@ -1869,6 +1869,34 @@
       "reviews": [
         "reviews/A055.md"
       ]
+    },
+    {
+      "id": "A057",
+      "title": "Finite versus adaptive tests for a return to the data",
+      "status": "completed",
+      "path": "research/approaches/A057.md",
+      "owner": "unassigned",
+      "next_step": "Test a different label implementation without the list decomposition.",
+      "depends_on": [
+        "A045",
+        "A050",
+        "C016",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A057.md",
+        "notes/general-return.md",
+        "formal/FrontierResearch/GeneralReturn/Anchors.lean",
+        "formal/FrontierResearch/GeneralReturn/Tests.lean",
+        "formal/FrontierResearch/GeneralReturn/Probes.lean",
+        "formal/FrontierResearch/GeneralReturn/Local.lean",
+        "formal/FrontierResearch/GeneralReturn/Isolation.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A057.md"
+      ]
     }
   ]
 }
