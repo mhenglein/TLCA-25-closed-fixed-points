@@ -612,6 +612,22 @@
       "reviews": [
         "reviews/A016.md"
       ]
+    },
+    {
+      "id": "C016",
+      "title": "A criterion for a closed retraction onto the invariant range",
+      "status": "conjectured",
+      "path": "research/claims/C016.md",
+      "owner": "Codex TLCA25 / slots (#35)",
+      "next_step": "Check the two laws and the exact count, with the partition property explicit.",
+      "depends_on": [
+        "A016",
+        "C001",
+        "C010",
+        "C014"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

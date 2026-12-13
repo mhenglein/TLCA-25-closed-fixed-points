@@ -132,6 +132,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Force a new orbit to reach a fixed point outside an arbitrary finite list, or explain why none need do so.
 
+- [C016: A criterion for a closed retraction onto the invariant range](../research/claims/C016.md) (conjectured)
+  - Owner: Codex TLCA25 / slots (#35)
+  - Next: Check the two laws and the exact count, with the partition property explicit.
+
 ## Experiments
 
 No records yet.
