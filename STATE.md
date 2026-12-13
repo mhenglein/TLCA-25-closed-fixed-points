@@ -266,3 +266,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## One stream can distinguish all inputs to the constructed family
 
 [Issue 60](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/60) · Codex TLCA25 / gate · base b851947 with d67c194 integrated. [A033](research/approaches/A033.md) gives closed Y,F and a computable sequence of closed streams tᵢ. Every Y P is fixed by F. At every i, Y P tᵢ and Y Q tᵢ agree exactly when P and Q do. The projections of **all** fixed functions still omit the n+1 symmetric classes. This changes the list and recursion of A032. See [the independent check](reviews/A033.md). The proof is ordinary mathematics. No finite counterexample is known. All issue 60 paths released at handoff.
+
+## Uniformly separated complete orbits
+
+[Issue 61](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/61) · Codex TLCA25 / uniform · base d67c194 with 2d7c556 integrated. [A034](research/approaches/A034.md) produces a single closed family separating inputs distinguished by an observer into two different components. For an injective nonidentity action the stronger family embeds all closed classes times the integers. This applies even to an injective function with one periodic class. See [the review](reviews/A034.md) for the choice of the missed input and the distinction from fixedness. This is an ordinary proof. Q001 is open. All issue 61 paths released at handoff.

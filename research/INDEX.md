@@ -138,6 +138,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test the first failed comparison on a family of maps into the complete orbits of an arbitrary combinator. Keep equality of all fixed functions separate from the stated parametrization.
 
+- [A034: Uniform complete orbits and the integer shift for an injective action](../research/approaches/A034.md) (completed)
+  - Owner: unassigned
+  - Next: Find a constraint on complete orbits using two fixed classes which fails for the injective lift of a constant. Embedding the shift alone cannot suffice.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

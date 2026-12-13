@@ -226,3 +226,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A033 · Change the requests on inactive parameters
 
 13 December 2026 · [issue 60](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/60) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e6eeebb1ce06a65fec0c0cfa44d8fec6cbb7480e/research/approaches/A033.md). [A033](approaches/A033.md) restricts list entries, places the argument last, and keeps every earlier obligation at each subsequent stage. The family now separates all closed inputs at a single position. Try using the same first-failure argument on maps of entire complete orbits for general F. A projection that misses a symmetric label still does not count all fixed classes.
+
+### A034 · Uniform orbits
+
+13 December 2026 · [issue 61](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/61) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0e82d1335a5bc2762662156c80e350bb25bb3ac3/research/approaches/A034.md). [A034](approaches/A034.md) enforces tests on whole families of maps by choosing the appropriate terminal function from one finite witness. For an injective nonidentity action, distinct times have disjoint images. The next question is whether the presence of a second fixed point gives a return to the same time by some different operation. The embedding alone holds with just one periodic class.

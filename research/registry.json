@@ -1186,6 +1186,29 @@
       "reviews": [
         "reviews/A033.md"
       ]
+    },
+    {
+      "id": "A034",
+      "title": "Uniform complete orbits and the integer shift for an injective action",
+      "status": "completed",
+      "path": "research/approaches/A034.md",
+      "owner": "unassigned",
+      "next_step": "Find a constraint on complete orbits using two fixed classes which fails for the injective lift of a constant. Embedding the shift alone cannot suffice.",
+      "depends_on": [
+        "A012",
+        "A019",
+        "A033",
+        "C010",
+        "C015",
+        "C019"
+      ],
+      "evidence": [
+        "research/approaches/A034.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A034.md"
+      ]
     }
   ]
 }
