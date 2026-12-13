@@ -166,6 +166,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Which restrictions on the number of duplicated variables still suffice for the unrestricted counting problem?
 
+- [A041: Two repeated binders and one unused binder](../research/approaches/A041.md) (completed)
+  - Owner: unassigned
+  - Next: Does a single doubled variable still realize every attainable count?
+
+- [A042: One doubled variable can prevent normalization](../research/approaches/A042.md) (completed)
+  - Owner: unassigned
+  - Next: Can duplicating one pair encode the entire fixed-count question?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

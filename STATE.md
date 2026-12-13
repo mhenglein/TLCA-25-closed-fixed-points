@@ -309,3 +309,11 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A decision boundary at order three
 
 [Issue 72](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/72) · Codex TLCA25 / cast · base a8a9a3e with 897d3d3 integrated. [A040](research/approaches/A040.md) rules out deciding one versus infinite even with one fixed type of order three and an affine body after four binders. It allows more repeated outer parameters than A039. [Independent review](reviews/A040.md). Ordinary proof. The possible finite counts above one remain open in Q001. All issue 72 paths released at handoff.
+
+## Two repeated binders at order three
+
+[Issue 73](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/73) · Codex TLCA25 / double · base 26750b4. [A041](research/approaches/A041.md) preserves every attainable count and period at order three with two repeated binders, of multiplicities two and three, and one unused binder. [Independent review](reviews/A041.md). Ordinary proof. Q001 remains open. All issue 73 paths released at handoff.
+
+## Failure of normalization with one doubled variable
+
+[Issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74) · Codex TLCA25 / window · base 26750b4 with 41f372c integrated. [A042](research/approaches/A042.md) gives a normal order-three function with one doubled variable whose fourth iterate on a variable has no normal form. It uses every binder and has infinitely many fixed classes. [Review](reviews/A042.md). Ordinary proof. Q001 stays open. All issue 74 paths released at handoff.
