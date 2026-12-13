@@ -1299,3 +1299,20 @@ a hypothetical count with better histories. Nor does it concern
 rules that discard one copy's comparisons on alignment, which
 would not support the previous counting proof. No finite example
 or exclusion of a finite count has been obtained.
+
+## Changing the injective representation · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· continuation from 661a640b31c0059148d08b7bdf45bc08f4138081.
+
+Test changing the representation by factoring an iterate in the
+opposite order, allowing open β-conversions. The two connecting
+terms need not be passive or invertible. Directly putting an observer
+around the old bracket fails because the observer can consume its
+operator. Instead, after the given join, advance both colors to a
+common generation. At that generation only, use a block of unfoldings
+and change the factorization **inside** the inherited seed. Place
+the protected bracket around the observed call. Check both the mixed
+value and the two decorated conversions before resuming ordinary
+reduction. Look for a finite image-depth bound. Distinguish this
+from maps inducing inverse bijections only on fixed classes.
