@@ -1696,6 +1696,36 @@
       "reviews": [
         "reviews/A051.md"
       ]
+    },
+    {
+      "id": "C025",
+      "title": "Directed comparisons of classifier outputs",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "unassigned",
+      "next_step": "Can a nonuniform bound on the fixed ends suffice when two inequivalent fixed points are known?",
+      "depends_on": [
+        "A047",
+        "C001",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Directed/Budget.lean",
+        "formal/FrontierResearch/Directed/Project.lean",
+        "formal/FrontierResearch/Directed/Delay.lean",
+        "formal/FrontierResearch/Directed/Separate.lean",
+        "formal/FrontierResearch/Directed/Criteria.lean",
+        "formal/FrontierResearch/Directed/Control.lean",
+        "formal/audit.json",
+        "paper/selection.tex",
+        "output/pdf/selection.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C025.md"
+      ]
     }
   ]
 }

@@ -308,6 +308,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether deciding the count in this fragment remains undecidable at order three.
 
+- [C025: Directed comparisons of classifier outputs](../research/claims/C025.md) (established)
+  - Owner: unassigned
+  - Next: Can a nonuniform bound on the fixed ends suffice when two inequivalent fixed points are known?
+
 ## Experiments
 
 - [E001: Finite controls on marked occurrences](../experiments/records/E001.md) (completed)
