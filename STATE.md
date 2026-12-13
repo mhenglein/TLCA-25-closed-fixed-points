@@ -250,3 +250,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A verified obstruction to counting only canonical choices
 
 [Issue 56](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/56) · Codex TLCA25 / canonical · base 6a1fef3 with 34b1336 integrated. [C022](research/claims/C022.md) gives a closed C where all choices Y C agree and infinitely many other closed classes satisfy the same equation. The [four-page paper](output/pdf/canonical.pdf) treats the extension to an open choice with a closed output class by substitution. [Lean](formal/FrontierResearch/Canonical.lean#L314) and the [reviews](reviews/C022.md) address every closed generator. The exact finite gap in Q001 is unchanged. All issue 56 paths released at handoff.
+
+## Public working papers
+
+[Issue 59](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/59) · Codex TLCA25 / publication · base 3fda347. The [catalogue](README.md#working-papers) pairs each of 21 editable articles with its PDF and identifies Lean coverage. All 69 pages matched on [clean rebuild](reviews/latex.md). The [standing requirement](research/PLAN.md#standing-publication-requirement) applies to every paper revision. The issue records final GitHub verification. No mathematical status changed. All issue 59 paths released at handoff.
