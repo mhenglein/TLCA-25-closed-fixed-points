@@ -2093,3 +2093,90 @@ Check whether a partial program that changes every seen tag can
 supply an unseen one. Use the fixed family again to avoid two
 arbitrary anchors without recognizing their tags. Keep track of
 which guarantees must remain true on a self-referential input.
+
+## Unbounded sets of tags: an effective obstruction
+
+There is a further obstruction even if a pending shape occurs at
+infinitely many inequivalent parameters. Fix one of the k,j,word
+choices of the preceding theorem. Suppose a partial computable
+operation D on closed syntax satisfies
+
+    if [T] is seen, D(T) halts on a closed term different from T modulo β.
+
+No condition is imposed on other inputs. D may inspect all the
+syntax of T and the current classifier. In particular this is not
+a test of whether a tag is seen.
+
+**Theorem.** From D and the indicated shape one can uniformly give
+a list of three fixed points containing a third class for arbitrary
+inequivalent supplied fixed points A,B. With the original tagged
+anchors one point suffices. No bound on when D halts is needed.
+
+We use the [closed syntax construction of A018](../research/approaches/A018.md).
+For a partial program depending on the text of its own resulting
+term T, one effectively obtains a closed T that is β-equal to the
+returned term if the program halts. Equivalently use the finite
+template and numeral of A048: from a code b for U form the syntax
+of U applied to the numeral for b, run the program on that syntax,
+then decode its result. Apply the resulting template to its own
+code. The text of T is available without waiting for the program.
+
+Apply this construction to D. If [T] were seen, D(T) would have to
+return something both equal and unequal to T. Thus [T] is unseen.
+In particular X_T misses every tagged class, which proves the claim
+for the original anchors. For arbitrary A,B at least two of the
+three images with parameters T, I and λx y.x differ: T cannot equal
+both normal forms and the unseen parameter comparison applies.
+This gives the hypothesis for the following general conversion.
+
+**From variation to a third answer.** Let U ↦ X_U be any total
+computable construction on closed terms such that all X_U are
+fixed and β-equal parameters give β-equal results. Suppose a
+finite displayed cycle of parameters U₁,…,Uₘ has at least two
+different image classes. The differing positions need not be
+known. For each edge i → i+1 (cyclically) form a fresh parameter
+Zᵢ by the same self-reference:
+
+* Search in parallel for X_{Zᵢ} =β A and X_{Zᵢ} =β B.
+* On the first equality return Uᵢ. On the second return Uᵢ₊₁.
+
+Return all X_{Zᵢ} immediately as syntax. A hit in class A forces
+X_{Uᵢ} =β A by compatibility. A hit in class B forces X_{Uᵢ₊₁} =β B.
+If all outputs were in the supplied pair, every edge would start
+at A or end at B. Starting at any vertex different from A forces
+the next to be B and hence different from A. Going round the cycle
+forces all vertices to be B. If there is no such vertex all are A.
+Both conclusions contradict variation. This proves the conversion
+with no promise about the equality searches outside the two classes.
+The displayed three-parameter cycle therefore suffices.
+
+For example D exists when the seen classes lie in two disjoint
+computably enumerable β-closed sets of closed terms with known
+members, one in each. Search for membership, then return the known
+member of the opposite set. The sets need not consist only of seen
+classes. More generally if a partial algorithm on fixedness proofs
+separates the parameter classes occurring at this shape, it can be
+used here only after specifying a computable change of the **parameter**
+on every seen input. A label on the output classes alone does not
+give that guarantee.
+
+Consequently a uniform diagonalizer against every p that keeps the
+stage comparison cannot supply even a single such effective shape
+and changing operation on all its outputs. Compose that supplier
+with the finite-list algorithm just proved. Even if the supplier
+takes p's index as an extra input, specialize this composition to
+its own index by the recursion theorem as in A018. For precision,
+on index e and the supplied triple the compiled program calls the
+supplier on e and the triple and returns the resulting finite-list
+construction. The fixed index runs this behavior with its own index
+in that argument. The supplier only needs to work on the triple the
+diagonalizer actually gives for this index. On that triple there
+is now a third answer. The guarantee must concern the exact index
+used, not an extensionally similar classifier built for another
+program.
+
+This does not prove the existence of D for every possible repair.
+If every parameter class is seen, applying the first self-reference
+shows that no such D exists. The argument does not infer that a
+missing class, without an effective witness or an effective change
+on the seen classes, can always be found.
