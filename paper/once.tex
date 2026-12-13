@@ -1,0 +1,141 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One doubled variable suffices}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.03}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\red}{\longrightarrow_{\beta}^{*}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{9dd373ba84eecf848c3fb3a97212ab715bb8bf96}
+\newcommand{\file}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\begin{document}
+\topline{Working paper \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}One doubled variable suffices\par}
+{\large A reduction for counting closed fixed points\par}
+
+For a closed $\lambda$-term $F$, count the closed solutions of $F X\beq X$, once per $\beta$-class. Can a finite number above one occur? We show how little repetition is needed to represent the entire question.
+
+\sect{1\quad The reduction}
+\textbf{Theorem.} For every closed $F$ there is a closed $\beta$-normal $G$ with the same number of closed fixed classes. Its first variable occurs once. In the whole syntax of $G$, one binder has two uses, one has none and all others have one. Moreover $G$ has a simple type of order three. The type can depend on $F$. The construction preserves the number of classes of every least positive period.
+
+We use finite terms up to renaming bound variables. Closed means no free variables. Application associates left. A $\beta$-step replaces $(\lambda x.M)N$ by the capture-avoiding substitution $M[N/x]$ anywhere, including under binders. Write $\red$ for zero or more steps and $\beq$ for conversion. All solutions are untyped. We use no $\eta$-rule. All maps below are term constructions on closed representatives. They preserve conversion by congruence. Only $G$ needs a typing. For $m\ge1$ write $\operatorname{Fix}_m(F)=\{[Z]_\beta\mid Z\text{ closed},\, F^m Z\beq Z\}$. The least period is the smallest such $m$, if it exists.
+
+\textbf{Idea.} A single variable can carry a pair. Copy the pair once to get two independent copies of each component. To obtain an arbitrary finite supply, use a solution that hands back both copies whenever it supplies a new value. We must account for every solution of this new equation.
+
+\textbf{Image argument.} Work on closed $\beta$-classes. Suppose $J$ has a closed left inverse $R$ with $R(J(Z))\beq Z$, the image of $H$ lies in that of $J$, and $H(J(Z))\beq J(FZ)$. If $H^m Y\beq Y$ with $m\ge1$, then $Y$ lies in the image of $J$. Writing $Y\beq J(Z)$ and cancelling $J$ gives $F^m Z\beq Z$. Conversely each such $Z$ gives such a $Y$. The bijection $J\colon \operatorname{Fix}_m(F)\to\operatorname{Fix}_m(H)$ commutes with taking one step, so it preserves least periods. Here $F^0 Z=Z$ and $F^{m+1}Z=F(F^m Z)$.
+
+\textbf{Why these two exceptions matter.} Two simpler cases are known in this project. If every binder is used, there are infinitely many classes. If no binder repeats in a closed normal operator, the count is one or infinite. The theorem says that allowing one exception of each kind recovers the full question. It does not imply that the list of possible counts gets longer.
+
+{\small\color{ink}Lean for these cases\quad \file{Relevant}{273}{infiniteOfLambdaI}\quad \file{AffineIterates}{254}{classify}}
+
+\vfill
+{\small \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} proved the dichotomy given a normal \emph{solution}. Here the new \emph{operator} is normal. \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=12}{Manzonetto, Polonsky, Saurin and Simonsen, Theorem 3.6}, allow free variables in solutions. The proof here is ordinary mathematics.}
+
+\newpage
+\topline{Two images \quad 2}
+\sect{2\quad Get a copy of $S$ from a solution}
+Use $I=\lambda u.u$, $K=\lambda u\,v.u$, $L=\lambda u\,v.v$ and $S=\lambda a\,b\,c.a\,c\,(b\,c)$. First write $F\beq T(S,K)$ for a binary application tree with these two kinds of leaves.
+
+For completeness, eliminate abstractions from inside out. On trees with variables and constants $S,K,I$ put
+\[
+ [x]x=I,\qquad [x]a=K\,a\quad(a\text{ any other leaf}),\qquad
+ [x](U\,V)=S\,([x]U)\,([x]V).
+\]
+These expressions are convertible to the corresponding abstractions. In the last case reduce to $\lambda w.([x]U)\,w\,(([x]V)\,w)$ for fresh $w$ and use the two induction hypotheses under the binder. This eliminates exactly $x$ from the free variables. The final tree is closed. Replace $I$ by $S\,K\,K$.
+
+Write $T(y\,K,K)$ for the same tree with every $S$ replaced by $y\,K$. Set
+\[
+\begin{aligned}
+ A(Z)&=\lambda t\,a\,b\,c.t\,(a\,c\,(b\,c))\,Z,\\
+ H&=\lambda y\,t\,a\,b\,c.\underbrace{t\,(a\,c\,(b\,c))\,
+       \bigl(T(y\,K,K)\,(y\,(K\,I)\,I\,I\,I)\bigr)}_{M}.
+\end{aligned}
+\]
+Now $A(Z)\,K\red S$ and $R(A(Z))\red Z$ for $R(X)=X\,L\,I\,I\,I$. Also $K\,I\red\lambda v.I$, which is $L$ up to renaming. Thus $H(A(Z))\beq A(F Z)$. Every $H Y$ is in the image of $A$, so the image argument applies. In $M$ only the identities and copies of $K$ have binders. The variables $t,a,b$ occur once each, $c$ twice, and $y$ can occur many times.
+
+\sect{3\quad Get another value without losing the pair}
+Set $B(Y)=\lambda u\,k.k\,u\,u\,K\,Y$. This has a left inverse sending $X$ to $X\,I\,(\lambda a\,b\,c\,d.d)$. Its useful property is
+\[
+ B(Y)\,B(Y)\,C\red C\,B(Y)\,B(Y)\,K\,Y.
+\]
+Each call supplies $K$ and $Y$ and returns both copies of $B(Y)$. We next build $E(p,q)$ so that $E(B(Y),B(Y))\beq H Y$. In the expanded expression $p,q$ each occur once and each internal binder has one use.
+
+\vfill
+{\small\color{ink}Background in Lean\quad \file{Factor}{30}{bracket}\quad \file{Factor}{82}{compileSound}\quad
+\href{\repo/blob/\rev/sources/README.md\#a-normal-combinator-can-carry-any-fixed-set}{Bracket abstraction references}}
+
+\newpage
+\topline{Accounting for every occurrence \quad 3}
+\sect{4\quad The finite construction}
+Let $r,s$ count the leaves $y,K$ in $M$, treating $K$ as one leaf. Put $n=\max(1,r,s+1)$. Choose all bound names fresh. With nested scopes write
+\[
+\begin{aligned}
+ E(p,q)&=\lambda t\,a\,b\,c.p\,(\lambda j.j\,q\,c)\\
+   &\qquad(\lambda l\,d\,e_1\,y_1.l\,(\lambda p_1\,c_1.d\,(\lambda q_1\,c_2.W_1))),\\
+ W_i&=p_i\,q_i\,(\lambda p_{i+1}\,q_{i+1}\,e_{i+1}\,y_{i+1}.W_{i+1})\qquad(i<n).
+\end{aligned}
+\]
+In all of $M$, including its head $t$ and first argument, use $c_1,c_2$ for the two occurrences of $c$, a different $y_i$ for each $y$ and a different $e_i$ for each $K$. Call the result $M'$. At least one $e_j$ remains. Set $W_n=e_j\,M'\,Z$, taking $e_j$ first among the leftovers. Apply $p_n$ to $q_n$, then the remaining $e_i$ and then $y_i$, to form $Z$. Use increasing indices within each group. All these names are in scope. Every binder has one use, including the binders inside the identities.
+
+With $p=q=B(Y)$ the first block gives $l,d$ the same pair $\lambda j.j\,B(Y)\,c$. Unpacking it twice gives $p_1=q_1=B(Y)$ and $c_1=c_2=c$. Also $e_1=K$ and $y_1=Y$. By the call on page 2, each further block restores the two copies and supplies another $K,Y$. At the end $e_j$ drops $Z$, leaving exactly $M$ with $Y$ for $y$ under its four binders. This proves the contract for $E$.
+
+\textbf{Example.} For $F=I$ take $T=S\,K\,K$. The tree in $M$ becomes $(y\,K)\,K\,K$. Including $y\,(K\,I)\,I\,I\,I$ gives $r=2$, $s=4$, hence five blocks. Assign the leaves from left to right. Then
+\[
+\begin{aligned}
+ M' &= t\,(a\,c_1\,(b\,c_2))\,\bigl((y_1\,e_1)\,e_2\,e_3\,\bigl(y_2\,(e_4\,I)\,I\,I\,I\bigr)\bigr),\\
+ W_5&=e_5\,M'\,(p_5\,q_5\,y_3\,y_4\,y_5).
+\end{aligned}
+\]
+\sect{The only duplication}
+For general $F$, use the same pair trick on the two variables $x,u$. Define
+\[
+ Q=\lambda x\,u\,k.(\lambda h.h\,(\lambda p\,i.h\,(\lambda q\,j.k\,i\,j\,K\,(E(p,q)))))\,(\lambda l.l\,x\,u).
+\]
+The two occurrences of $h$ get $\lambda l.l\,X\,u$. Opening the pair first binds $p,i$ to $X,u$, then $q,j$ to the same two terms. Therefore
+\[
+ Q X\red\lambda u\,k.k\,u\,u\,K\,(E(X,X))=B(E(X,X)).
+\]
+In particular $Q(B(Y))\beq B(H Y)$. The image argument applies again. For the example $F=I$ every closed class $[Z]$ gives a distinct fixed class of $Q$ represented by $B(A(Z))$, and these exhaust the solutions.
+
+Count binders before reduction, expanding $E$ inside $Q$. Only $h$ occurs twice. Only the second binder of the literal $K$ is unused.
+
+\newpage
+\topline{A normal operator \quad 4}
+\sect{5\quad Keep the counts while making the syntax normal}
+At each application and abstraction of $Q$ introduce a separate fresh parameter. Use the following recursion, where no two nodes use the same $a$ or $b$.
+\[
+ J(v)=v,\qquad J(U\,W)=a\,J(U)\,J(W),\qquad
+ J(\lambda v.U)=b\,(\lambda v.J(U)).
+\]
+Write $V$ for the ordered parameter list, $P(V)=J(Q)$, and $\vec I$ for a list of as many identities. Induction under binders gives $P(\vec I)\red Q$, since $I\,U\,W\red U\,W$ and $I\,(\lambda v.U)\red\lambda v.U$. Define
+\[
+\begin{aligned}
+ G&=\lambda x\,t\,V.t\,(x\,P(V)\,\vec I),\\
+ D(X)&=X\,Q\,\vec I,\qquad C(Y)=\lambda t\,V.t\,(P(V)\,Y).
+\end{aligned}
+\]
+Lists denote successive arguments or binders. Every application in $G$ has a variable head, so $G$ is normal. All new binders are used once. Old binders in $P(V)$ retain their multiplicities.
+
+Give the ground type $o$ order zero. The order of $U\to W$ is the maximum of $1+\ord(U)$ and $\ord(W)$. Give every original variable in $Q$ ground type, each $a$ type $o\to o\to o$ and each $b$ type $(o\to o)\to o$. Thus every $J(U)$ is ground. Give $t$ type $o\to o$. Let $x$ take a ground argument, then one argument of type $o\to o$ per parameter, and return ground. Hence $x$ has order two and $G$ has order three. Substitution of identities for $V$ and the maps $C,D$ are untyped.
+
+For all closed $X,Y$ we have
+\[
+\begin{aligned}
+ D(G X)&\beq Q(D(X)), &G(C(Y))&\beq C(Q Y),\\
+ C(D(X))&\beq G^2 X, &D(C(Y))&\beq Q^2 Y.
+\end{aligned}
+\]
+Indeed the inner $G$ in $G^2 X$ takes $P(V)$ for $t$ and identities for its parameters. This leaves the outer $P(V)$ applied to $X\,P(\vec I)\,\vec I$. In $D(C(Y))$ we get $Q(P(\vec I)\,Y)$. The first line follows by the same substitutions.
+
+For $m\ge1$ use $D$ and $Y\mapsto C(Q^{2m-2}Y)$. Both commute with one step. The composites advance $2m$ steps, so on classes fixed by the $m$-th iterates they are identities. This gives the final bijection and preserves least periods. For fixed points the full forward map is $Z\mapsto C(B(A(Z)))$.\hfill$\square$
+
+\vfill
+{\small\color{ink}The single-duplication theorem is outside Lean. See the \href{\repo/blob/\rev/research/approaches/A043.md}{proof record} and \href{\repo/blob/\rev/reviews/A043.md}{review}.}
+\end{document}
