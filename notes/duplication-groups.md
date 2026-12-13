@@ -24,6 +24,8 @@ There is another G under the same restrictions with countably infinitely many cl
 
 **Both maps are unique on fixed classes.** [Section 16](#16-changing-the-inverse-maps) proves that every pair of closed inverse maps gives the same answer at each index, and indeed on every closed fixed input. The reason is specific to C022. Any closed term that reaches every C022 fixed class from fixed inputs acts as identity on those inputs. [Section 20](#20-exact-seeds-and-controls) gives the exact criterion across programs and an injective counterexample when coverage is dropped.
 
+**An injective closed self-map cannot fix one direct padded class and move another.** In fact, [§23](#23-one-padded-output-forces-identity) shows that reaching even one direct or projected padded class from any fixed input forces identity on the entire fixed set. This includes the canonical class. Without injectivity a constant map gives the requested split.
+
 Sections 1 and 2 give a general test and the sharp bound for the identity example. Sections 3 and 4 construct the unbounded example. Section 5 tests C022 itself. Proofs use pure β, capture-free substitution, fresh bound names and finite terms up to renaming. Application associates left. Arrows →* allow zero or more steps anywhere. Write ≃ for β-conversion.
 
 ## 1. Which sites count together?
@@ -226,7 +228,7 @@ From a clean committed checkout with Python 3.12.5 and Lean 4.33.1 run
     LEAN_NUM_THREADS=1 python3.12 experiments/duplication-groups/check_formal.py
     LEAN_NUM_THREADS=1 python3.12 scripts/reproduce.py --formal --output "$out/base"
 
-The last command checks the existing shared inventory in a new checkout and records source hashes. The two finite tests and the scoped Lean check cover the new paths separately. Sections 10, 14 and 21 give the inventories at the later handoffs. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the revision and handoff.
+The last command checks the existing shared inventory in a new checkout and records source hashes. The two finite tests and the scoped Lean check cover the new paths separately. Sections 10, 14, 21 and 26 give the inventories at the later handoffs. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the revision and handoff.
 
 **Question from the first handoff.** Does any actual padded solution of the unchanged A043 image of C022 project into C022's canonical class? See §§7–9 for the answer. The general finite case of [Q001](../research/questions/Q001.md) remains open.
 
@@ -680,6 +682,109 @@ Thus H [moves every projected padded point](../formal/FrontierResearch/Duplicati
 
 **Lean.** The seven new modules prove (9)–(14) and the controls for direct C and for H. They use the actual [menu](../formal/FrontierResearch/Choices.lean#L117) and [fixed-class inverse laws](../formal/FrontierResearch/DuplicationGroups/Transfer.lean#L11). The statements quantify over all such menus and closed maps. The [enumeration theorem](../formal/FrontierResearch/Choices.lean#L124) supplies a menu. The use of the unchanged A043 construction to supply a pair in §8, and the explicit distinction of its two pairs off the fixed sets in §20, are ordinary proofs. The Lean result requires no normality, order bound or assumption about site histories.
 
-**Checks.** The [scoped inventory](../results/duplication-groups/declarations.txt) now covers 451 declarations in 27 modules, including 355 theorems. All 339 prior declarations keep their types and axiom reports. The 112 additions include 85 theorems, 24 definitions and three inductive types. Of these, 41 use no axioms, four use only `propext`, 32 use it with `Quot.sound` and 35 also use `Classical.choice`. Use §6's two fixture comparisons and scoped check, with one Lean worker and fresh build outputs. The clean repository check for this handoff uses `python3.12 scripts/reproduce.py --output "$out/base"` as in §14. The lead owns the combined audit and integration. The bounded tests contribute no premise to the proof. A bounded failure remains UNKNOWN.
+**Checks.** The [scoped inventory at 6ff9de8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/6ff9de8f052a715a750d1b6642a6dd3447b90f8f/results/duplication-groups/declarations.txt) covers 451 declarations in 27 modules, including 355 theorems. All 339 prior declarations keep their types and axiom reports. The 112 additions include 85 theorems, 24 definitions and three inductive types. Of these, 41 use no axioms, four use only `propext`, 32 use it with `Quot.sound` and 35 also use `Classical.choice`. Use §6's two fixture comparisons and scoped check, with one Lean worker and fresh build outputs. The clean repository check for this handoff uses `python3.12 scripts/reproduce.py --output "$out/base"` as in §14. The lead owns the combined audit and integration. The bounded tests contribute no premise to the proof. A bounded failure remains UNKNOWN.
 
-**Remaining scope.** This settles the same-index question on all fixed inputs. It does not enumerate all fixed classes or decide [Q001](../research/questions/Q001.md). For a narrower remaining question, can an injective closed self-map of Fix(C) fix one direct padded class and move another? By (11) such a map would have to miss some classes. The example D misses every direct padded class.
+**Remaining scope.** This settles the same-index question on all fixed inputs. It does not enumerate all fixed classes or decide [Q001](../research/questions/Q001.md). For a narrower remaining question, can an injective closed self-map of Fix(C) fix one direct padded class and move another? By (11) such a map would have to miss some classes. The example D misses every direct padded class. Sections 22–26 settle the narrower question.
+
+## 22. Route for injective self-maps
+
+13 December 2026 · [claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80#issuecomment-7679982851) · base 6ff9de8f052a715a750d1b6642a6dd3447b90f8f over main b94b602770e1a0a99e622b57e4bf9c70ebaae293.
+
+Try to force agreement when a closed map K fixes one direct Tᵢ. Compare K Tᵢ and Tᵢ at an ordinary common reduct. Redirect the first history to any noncanonical fixed Y and the second to a delayed point chosen after the output K Y. The two selections can overlap. Account for each of the four membership patterns at a seed. Instead of assuming edits preserve the original stage of an input, use the fact that both sides of a changed position are equivalent to the same wrapper around a fixed point. Try the §19 comparison with several possible hidden inputs on each side. Test the result on constants, identity and the proper injection of §20. Check the exact use of injectivity at the canonical class.
+
+## 23. One padded output forces identity
+
+**No.** Let C be C022 for any menu. A closed K induces an injective self-map of the closed β-fixed classes if
+
+1. whenever Y is C-fixed, K Y is C-fixed, and
+2. whenever X,Y are C-fixed and K X ≃ K Y, we have X ≃ Y.
+
+Application gives the forward congruence. For every such K we have
+
+    If K X ≃ Tᵢ(C) for any C-fixed X and any i,
+    then K Y ≃ Y for every C-fixed Y.                             (15)
+
+In particular take X = Tᵢ(C) and Y = Tⱼ(C). See [Injection.direct](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L81) and [Injection.noSplit with both assumptions expanded](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L88).
+
+The proof also covers any B = P Tᵢ(G), with closed inverse maps P,Q as in §16 between C and any closed G. This includes the unchanged A043 image. In the direct case use G = C and both maps I. By §8, B is fixed and differs from the canonical point O. By [Injection.projected](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L72), an injection that moves even one class misses **every** such B.
+
+### The two possible outputs
+
+The key [selection result](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L31) requires neither injectivity nor any assumption about other outputs. Let X,Y be C-fixed and K closed. If
+
+    K X ≃ B,      K Y ≃ S,      S is C-fixed,      Y ≄ O,
+
+then
+
+    S ≃ Y    or    S ≃ B.                                         (16)
+
+To deduce (15), first set Y = B and S = K B. Both alternatives give K B ≃ B. For any Y ≄ O, injectivity now rules out K Y ≃ B unless Y ≃ B. Thus K fixes all noncanonical classes. If K O were noncanonical, it too would be fixed by K. Then K(K O) ≃ K O implies K O ≃ O by injectivity. This proves [identity on the whole set](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L56). In particular X itself had to represent B.
+
+Two consequences of (16) clarify the role of the assumptions.
+
+- If a closed self-map reaches two distinct classes of the form B, it fixes every noncanonical class. Apply (16) with each output. This deduction leaves K O open.
+- If the only such class in its range is a direct Tᵢ(C), it sends every direct Tⱼ(C) to Tᵢ(C). Otherwise some different Tⱼ(C) would also be in its range by (16).
+
+These deductions are ordinary consequences of the checked statement. We prove (16) next.
+
+## 24. Redirecting one side of a comparison
+
+In the special case K Tᵢ(C) ≃ Tᵢ(C), two histories meet at one reduct. At each seed the two selections could coincide, differ in either direction, or both be absent. Changing one history to a delayed point and the other to Y would require comparing several kinds of input at once. Treating the two selections as disjoint would lose the case K = I.
+
+A stronger argument needs only the history on the output B. It also works when X in K X ≃ B has no known padding. Use §18 to obtain reducts p of B and q of S paired outside marked bodies from X and Y. This is [Together.start](../formal/FrontierResearch/DuplicationGroups/Together.lean#L129) applied to K. We will change p alone.
+
+### The enlarged relation
+
+Let H be a set of closed inputs. Pair matching variables, applications and abstractions. Also pair **any hidden term on the left** with **any marked body on the right from an input in H**. As in §18 a marked body from Z is any reduct of item 0 Z after any substitution for a. A hidden term cannot reduce to a λ or a variable head after any substitution. In particular every marked body is hidden.
+
+Call two terms linked for H if they have β-equivalent representatives paired in this way. The relation is compatible with application, abstraction and renaming. If U,V are C-fixed and V belongs to H then U and V are linked. Indeed expand both to box(L(–)) and mark the bodies. This uses only the right membership. See [Families.Mark and Pair](../formal/FrontierResearch/DuplicationGroups/Families.lean#L14) and [Linked and inputs](../formal/FrontierResearch/DuplicationGroups/Families.lean#L154).
+
+### The change
+
+Fix **any** C-fixed D. Take H = {Y,B}. We claim
+
+    D and S are linked for H.                                    (17)
+
+By §1 applied to P Tᵢ(G) →* p, a set of literal seed sites Rᵢ(G) in p can be changed to A(Q D), giving p′ ≃ P(Q D) ≃ D. Here Q D is G-fixed. This uses just [advance and simple](../formal/FrontierResearch/FixedDescent/Live.lean#L22). Show that p′ and q are linked. Traverse the paired trees from the root.
+
+1. **Inside a marked body.** At a pair of marked bodies, keep the right one from Y. All selected changes inside the left one together preserve every finite view under every substitution, by §8. This uses agreement of Tᵢ(G) and Q D, which follows by [observation through the maps](../formal/FrontierResearch/DuplicationGroups/Exclusion.lean#L75). A λ or a variable head with any given finite number of arguments would be visible. Thus the changed left term is [still hidden](../formal/FrontierResearch/DuplicationGroups/Redirect.lean#L20). We need no claim that it is still a marked body from X.
+2. **At a selected seed outside those bodies.** A whole seed reduces to a λ, so cannot itself be hidden. The pairing splits over its two normal halves. Each corresponding half on the right is β-equivalent to the same normal form by the full finite observation. Thus the [right subterm](../formal/FrontierResearch/DuplicationGroups/Redirect.lean#L40) is equivalent to Rᵢ(G), hence to A(Tᵢ(G)). The new left subterm is A(Q D). Since D and B are linked, so are Q D and Q B. Use Q B ≃ Tᵢ(G) and apply the wrapper A. This gives exactly the required link, also under binders.
+3. At all other nodes use the matching constructors and recurse.
+
+This proves the [simultaneous comparison](../formal/FrontierResearch/DuplicationGroups/Redirect.lean#L75). The derivation of (17) is [Injection.link](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L14). No edit on q was needed. In particular we never transported a history through Q.
+
+## 25. Why the right input must be selected
+
+Assume S differs from both Y and B. Then each member of H is C-fixed and differs from O and S. We will contradict (17) at one D.
+
+### Paying for the right unfolding
+
+Use the §18 comparison U ~ᵢ V with the enlarged pairing of §24. Its parallel simulation works in both directions. At a marked pair a step inside one term can be matched by doing nothing in the other. Neither term can supply a λ across the boundary. Substitution and reduction preserve each side's own condition. In particular the right source stays in H. This gives [simulation](../formal/FrontierResearch/DuplicationGroups/Families.lean#L79) and the same [two changes of representatives](../formal/FrontierResearch/DuplicationGroups/Families.lean#L124) with the same costs as before. If U and V are linked, [confluence and simulation](../formal/FrontierResearch/DuplicationGroups/Families.lean#L175) give U ~ᵢ V for some i.
+
+Choose b from a comparison of S with box(L(S)), counting parallel rounds on the S side. Take the delayed Dᵦ from §19 as D. By (17) there is a least i with Dᵦ ~ᵢ R for R equal to S or a generic call. As in §19, [unfold on the right](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L184) at cost at most b, using the forced prefix for a generic call. Strip both boxes. The right exposes a λ, so the delayed state on the left must spend b+1 rounds. [Restarting](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L196) leaves
+
+    L(Dᵦ) ~ⱼ L(N),      j < i,
+
+where N is S or generic. If i = 0 the required rounds were already impossible.
+
+### Following the selected payload with less information on the left
+
+We must obtain Dᵦ ~ⱼ N′ for N′ equal to N or a literal list end. The §18 proof needs one repair. The left mark is only known to be hidden. A nonempty stack can itself be hidden, so we cannot use the earlier argument about the operator of a whole **left** mark.
+
+At a stage, the comparison cannot stop at a marked pair. By [contact](../formal/FrontierResearch/DuplicationGroups/CompareRows.lean#L131) its right input in H would agree with N or a literal end. All generic calls and literal ends represent O. Both alternatives are excluded. The stage operator can reach a λ, so cannot be hidden. A visible current argument with head a cannot be hidden either. Thus [the current case](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L49) gives paired payloads or a comparison at the smaller opened pending body.
+
+At a stored input, exclude a mark on the **right** instead. A terminal variable is visible. A nonempty stack cannot reduce to a marked body by [Reader.noStack](../formal/FrontierResearch/DuplicationGroups/Reader.lean#L227). Even a pending final gₖ cannot reduce to one. Indeed gₖ also reduces in six head steps to a nonempty stack. Join those two reductions. The common reduct would still be marked, contradicting the stack exclusion. See [Selection.notFinal](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L84).
+
+The pair therefore splits over the applications. An early right stop with an operator reaching a λ would imply the same for the left item by simulation, which is impossible. For the remaining stops follow the selected item or the rest of the stack. This [descent](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L90) decreases left endpoint size and uses at most j left rounds on each child as in §18.
+
+Consequently [the selected payload](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L146) gives the required smaller comparison. Every literal end is generic. This contradicts the minimality of i and proves [the exclusion](../formal/FrontierResearch/DuplicationGroups/Selection.lean#L223), hence (16).
+
+## 26. Checks and scope for injective self-maps
+
+**Lean.** Equations (15) and (16) hold for every C022 menu. [Choices.enumerate](../formal/FrontierResearch/Choices.lean#L124) supplies one. The direct result uses the checked identity maps. The extension to projected points assumes exactly [Transfer.Maps](../formal/FrontierResearch/DuplicationGroups/Transfer.lean#L11) for P,Q. As before, applying it to the concrete A043 compilation uses §8's ordinary verification of those laws. The self-map K itself needs no inverse. All points and maps are closed untyped terms in pure β. No conclusion about equality of K as a term with I follows.
+
+**Controls.** [Identity](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L98) satisfies both assumptions and fixes all the padded classes. For any distinct i,j, the [constant map](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L109) to Tᵢ(C) preserves fixedness, fixes Tᵢ(C) and moves Tⱼ(C). It fails injectivity. The [escape injection](../formal/FrontierResearch/DuplicationGroups/Injection.lean#L121) satisfies both assumptions yet misses every direct padded class. Thus both behaviors allowed by (15) occur.
+
+**Reproduction.** The [scoped inventory](../results/duplication-groups/declarations.txt) has 514 declarations in 31 modules, including 406 theorems. All 451 earlier type and axiom reports remain unchanged. The four new modules add 51 theorems, ten definitions and two inductive types. Of these declarations, 21 use no axioms, ten use only `propext` and `Quot.sound`, and 32 also use `Classical.choice`. Use §6's two fixture comparisons and one-worker scoped check with fresh build outputs, and §21's clean repository command. The bounded fixtures supply no premise. Any bounded failure remains UNKNOWN. The lead owns the shared audit and combined replay.
+
+**Next question.** Does a closed injective self-map that reaches O have to be identity? The argument above redirects a direct padded seed to any fixed target. The canonical calls in §5 have a different replacement law. This question and [Q001](../research/questions/Q001.md) are outside the conclusion.
