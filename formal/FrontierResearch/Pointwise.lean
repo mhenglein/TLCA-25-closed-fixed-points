@@ -121,4 +121,24 @@ theorem twoNotEnough (d : ¬ Beta A B) :
   have v := u h ((one _ _).mpr p) ((one _ _).mpr q)
   exact ⟨fun t => v.1 ((one _ _).mpr t),fun t => v.2 ((one _ _).mpr t)⟩
 
+/-- Distinct fixed anchors suffice under the pointwise hypothesis.
+    Their membership in the padded family plays no role. -/
+theorem infinite (a : Fixed F A) (b : Fixed F B) (d : ¬ Beta A B)
+    (r : Returns F A B) : Infinite F := by
+  apply StreamGap.infinite a b
+  intro x t
+  obtain ⟨h,p,q,e⟩ := toStart r x t
+  exact ⟨0,h,transport p.symm a,transport q.symm b,
+    fun k => d (p.symm.trans (k.trans q)),e⟩
+
+/-- No two disjoint searchable sets of classes containing the respective
+    anchors can cover the fixed set under the return hypothesis. -/
+theorem escape {P Q : Closed → Prop} (p : Search P) (q : Search Q)
+    (cp : ClosedUnder P) (cq : ClosedUnder Q) (d : ∀ z, P z → ¬ Q z)
+    (a : P A) (b : Q B) (r : Returns F A B) :
+    ∃ z, Fixed F z ∧ ¬ P z ∧ ¬ Q z := by
+  obtain ⟨x,_,g⟩ := diagonal (identFixed A) (identFixed B) p q cp cq d
+  obtain ⟨h,u,v,t⟩ := r (x 0)
+  exact ⟨_,t,g h (cp u.symm a) (cq v.symm b)⟩
+
 end FrontierResearch.Pointwise
