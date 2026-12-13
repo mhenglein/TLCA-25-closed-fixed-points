@@ -158,3 +158,13 @@ Checked 13 December 2026 for [A013](../research/approaches/A013.md).
 Searches included Plotkin terms, kernels, canonical proofs, Visser topology, finite fixed sets and the closed β question. No priority conclusion.
 
 **Notation check for A013.** On p. 7 the paper writes Hₖ[ ] = Fₖ[ ]Gₖ. Our Bₖ(M) means Hₖ[a M] in that notation. The proof on p. 10 uses residuals Dₖᵠ[M] whose initial form in Definition 2.5 already includes the marker a. To avoid switching conventions, the fixed-stage argument in A013 puts both reducts back in the common prefix of the closed combinator on p. 7, and invokes the kernel conclusion for that combinator on closed inputs.
+
+### Words on conversions
+
+Checked 13 December 2026 for [A014](../research/approaches/A014.md).
+
+* M. B. Nathanson, [Arithmetic functions and fixed points of powers of permutations](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2023-208.pdf#page=2), published online 29 April 2023, §1, PDF p. 2. Conjugacy on a countable set is determined by cycle counts, including infinite multiplicities. The permutations used here have no infinite cycles. A014 gives an explicit matching for the powers and proves its effectiveness. Author PDF SHA-256 `4503239e7188d4497361d5e53c979eddcfcbe9f716dc28724a02d9db14b29d56`.
+* M. Cavaleri and A. Donno, [On cospectrality of gain graphs](https://www.degruyterbrill.com/document/doi/10.1515/spma-2022-0169/html), *Special Matrices* 10 (2022), Theorem 3.3 and equation (3.2). Compare the standard change of vertex values and simultaneous conjugation of products along closed walks. The argument in A014 proves the needed update directly for a growing graph with loops, reverse edges and several edges between two vertices. The additional requirement is to keep every previously issued word valid even when a different period is discovered later.
+* The [Visser theorem](#labels-on-directed-reducts) rules out nonconstant total computable numerical functions on syntax invariant under closed β. The [representation theorem](#complete-orbits) supplies the bounded computations in the stronger argument about partial algorithms. That argument tests codes of all history positions up to the current depth. [C015](../research/claims/C015.md) tests the start. The additional tests and word arguments of A014 are mathematical and have not been formalized here.
+
+The searches included computable cocycles, equivalence relations, precomplete numberings, group words on reductions, permutations, group-labelled graphs and fixed points of closed λ-terms. They did not establish a priority claim.
