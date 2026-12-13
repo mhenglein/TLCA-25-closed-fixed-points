@@ -1,0 +1,101 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Preserving cycles under an injective map}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{f48354473aef0d56baa662f611d2c62784bfb73d}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Injective.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\per}{\mathrm{Per}}
+\newcommand{\fp}{\mathrm{fix}}
+\begin{document}
+\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}Preserving cycles under an injective map\par}
+\medskip
+A constant function sends every input to a single value. Can we distinguish \emph{all} inputs and still have just one fixed point? Yes. In fact one construction preserves the exact cycles of any combinator.
+
+\sect{1\quad Result}
+Use finite untyped terms and ordinary $\beta$-conversion, including under binders. No $\eta$ rule is used. All inputs and outputs below are closed. Count classes up to $\beta$. Write $F^d X$ for $d$ successive applications of $F$, starting at $X$. A point is \emph{periodic} if $F^d X\beq X$ for some $d\ge1$. Call such a $d$ a return time. The smallest one is the least period.
+
+\textbf{Theorem.} There is one closed term $U$ such that for every closed $F$ the combinator $H=U F$ is injective on closed $\beta$-classes. First projection $L$ bijects the periodic classes of $H$ with those of $F$. It commutes with the two actions and preserves least periods. In particular $H$ and $F$ have equally many closed fixed classes.
+
+Thus \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA~25} is equivalent to its restriction to injective combinators. This does not yet decide whether a finite count above one is possible.
+
+\sect{2\quad Idea}
+Write $\pair{a}{b}=\lambda s.s\,a\,b$ with $s$ fresh. Put $L t=t\,(\lambda a\,b.a)$ and $R t=t\,(\lambda a\,b.b)$. The two projections recover the components by $\beta$. We will arrange
+\[
+                H X\beq\pair{F(L X)}{C\pair{H}{X}}.               \tag{1}
+\]
+The first component runs $F$. The second distinguishes inputs, with one possible exception. It must identify periodic inputs that project to the same point. For these inputs the first components agree too, so their images under $H$ agree. But any function is injective on its periodic points. Consequently these inputs were already equal.
+
+The subtle step is picking $C$ before we have $H$. We specify how $C$ compares pairs $\pair{G}{X}$ for \emph{every} $G$ at once. We then use ordinary self-application to obtain (1).
+
+{\small Lean proves \lean{257}{representation} and \lean{262}{dichotomyIff} given \lean{109}{Realizes}. The existence of $C$ uses a published theorem outside Lean, detailed on page 2.}
+\newpage
+\topline{Proof \quad One partition for all functions}
+\sect{3\quad Specifying equality of the second components}
+Use \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=2}{Statman and Barendregt, \emph{Applications of Plotkin-terms}, Definition 1.1 and Theorem 1.5(i), pp.~1--2}. Suppose we can effectively list a family of computably enumerable sets of closed terms. Each set must contain every closed term convertible to any of its members. Two sets must be equal or disjoint. Their theorem gives a combinator $C$ with $C M\beq C N$ exactly when $M\beq N$ or some set contains both. The sets need not cover all inputs.
+
+For every two closed terms $G,Z$ take the set
+\[
+ W_{G,Z}=\{t:\exists X,\ d\ge1,\quad
+ t\beq\pair{G}{X},\quad G^d X\beq X,\quad L X\beq Z\}.
+\]
+Use syntax codes as indices. Enumerate finite terms, positive integers and finite conversion proofs in parallel, checking the three equations. This gives the required uniform enumeration. Closure under conversion follows from the first equation.
+
+If $t$ lies in two sets, project its pair in both ways. This gives equal $G$-classes and equal $X$-classes, hence equal $Z$-classes. Conversion respects application, so the same witnesses work throughout both sets. Thus intersecting sets coincide. Empty sets do no harm. For $G=I=\lambda x.x$, each $X=\pair{Z}{w}$ works.
+
+Apply the theorem to these sets. In particular for the same $G$ on both sides,
+\[
+\begin{aligned}
+ C\pair{G}{X}\beq C\pair{G}{Y}
+ \ \Longleftrightarrow\ & X\beq Y\quad\text{or}\\
+ & X,Y\in\per(G)\ \text{ and }\ L X\beq L Y .
+\end{aligned}                                                      \tag{2}
+\]
+Here $\per(G)$ denotes the periodic terms. The backward implication uses $W_{G,L X}$ in the second case. The forward implication uses both projections and invariance of periodicity under conversion.
+
+\sect{4\quad Applying the construction to itself}
+For a term $A$, write $\fp(A)=(\lambda u.A(u\,u))(\lambda u.A(u\,u))$ with $u$ fresh. Then $\fp(A)\beq A(\fp(A))$. Set
+\[
+ U=\lambda f.\fp\bigl(\lambda g\,x.\pair{f(L x)}{C\pair{g}{x}}\bigr).
+\]
+Taking $H=U F$ gives (1). The sets were defined independently of $C$ and $U$.
+
+{\small See \lean{82}{Block}, \lean{85}{saturated}, \lean{105}{equalOrDisjoint}, \lean{112}{kernel}, \lean{143}{uniformApply} and \lean{148}{unfoldLift}.}
+\newpage
+\topline{Proof \quad Uniqueness and existence of lifts}
+\sect{5\quad Distinguishing inputs}
+Suppose $H X\beq H Y$. By the second projection and (2), either $X\beq Y$ already or both inputs are periodic. In the latter case take a common positive multiple $m$ of their periods. Apply $H$ a further $m-1$ times. This gives
+\[
+           X\beq H^m X\beq H^m Y\beq Y.
+\]
+This proves injectivity on all closed classes, even for inputs with no pair shape.
+
+Now suppose $X,Y$ are periodic for $H$ and $L X\beq L Y$. Equation (2) identifies the second components in (1), and the first components agree by congruence. Thus $H X\beq H Y$, so $X\beq Y$. First projection is injective on the periodic classes.
+
+\sect{6\quad Lifting every cycle}
+By (1), $L(H X)\beq F(L X)$, so each return time of $X$ works for $L X$. Conversely take $F^d Z\beq Z$ with $d\ge1$. Form the closed terms
+\[
+ w=\fp\bigl(\lambda t.R(H^d\pair{Z}{t})\bigr),
+ \qquad X=\pair{Z}{w}.
+\]
+We have $L(H^d X)\beq F^d Z\beq Z$ and $R(H^d X)\beq w$ by the defining equation for $w$. Since $d$ is positive, (1) gives $H^d X$ the shape of a pair. Its two projections therefore determine it and $H^d X\beq X$. This reasoning would be invalid for an arbitrary term without the pair shape.
+
+This proves surjectivity. Uniqueness on periodic classes makes the lift independent of the chosen $d$. Every positive return time of a projected point is therefore a return time of its periodic lift. The least periods agree. \hfill$\square$
+
+\sect{7\quad Two checks}
+For $F=\lambda x.I$ every positive iterate has value $I$. Thus $U F$ is injective with exactly one periodic class, which is fixed. For $F=\lambda x.\pair{R x}{L x}$ the distinct pairs $\pair{I}{D}$ and $\pair{D}{I}$ alternate, where $D=\lambda t.t\,t$. Their lifts form a genuine two-cycle. This example does not give exactly two fixed points.
+
+{\small For uniqueness see \lean{68}{cancelPeriodic}, \lean{165}{reflects} and \lean{173}{injective}. For the lifts see \lean{220}{liftPeriod}, \lean{226}{samePeriods}, \lean{244}{fixedIso} and \lean{315}{twoCycleLift}. Lean uses the second component of (1) directly to construct $w$.}
+\end{document}
