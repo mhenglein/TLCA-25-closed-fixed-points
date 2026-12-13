@@ -36,9 +36,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide whether two inequivalent solutions in this family imply infinitely many.
 
-- [C004: Different finite head observations force infinitely many classes](../research/claims/C004.md) (supported)
-  - Owner: Codex TLCA25 / bohm
-  - Next: Check independent readings of the finite observation theorem and controls.
+- [C004: Different finite head observations force infinitely many classes](../research/claims/C004.md) (established)
+  - Owner: unassigned
+  - Next: Test the exact open equations for solutions with the same views.
 
 ## Experiments
 

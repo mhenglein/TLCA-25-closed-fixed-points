@@ -22,6 +22,6 @@ All points of a finite counterexample must have the same finite observations. In
 
 The handoffs for issues 6 and 7 release the attempt paths. No general solution or priority claim.
 
-## In progress
+## Finite observation result
 
-[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) passed the clean reproduction on f7ff14d with 212 audited declarations. Independent readings are pending.
+[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) passed the clean reproduction on f7ff14d with 212 audited declarations. The [independent readings](reviews/C004.md) resolved the paper objections. All issue 8 paths are released at handoff. [Issue 9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/9) tests exact open equations for recurrent solutions separately.
