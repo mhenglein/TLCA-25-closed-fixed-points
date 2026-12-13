@@ -13348,6 +13348,1109 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.freeze",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.delay",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.thaw",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.force",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.E",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.body",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.wrap",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.H",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.D",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Reset",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.unbox",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.project",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.reset",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.extract",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.runWrap",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.runD",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.simulate",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.image",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.inverse",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Slice",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.iso",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.misses",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Clean",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.frozen",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.move",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.uses",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.renameUses",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.deed",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.single",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.code",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.mandatory",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.variesOfPair",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.Retained",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.retain",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.Collapse",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.allSeeds",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.Table",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.collapse",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.missed",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.simultaneously",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.finiteBatch",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.obstruction",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Collision.constantControl",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.observer",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.boxed",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.sameSlice",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.constant",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.identity",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.padded",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.inside",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.transfer",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.decodedMisses",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.outsider",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.third",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.outsideRun",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.outsideFixed",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.outsideMisses",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.outsideNormal",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.outsideDistinct",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.root",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.count",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.width",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.widthLe",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.clean",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.cover",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.Repeated",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.Cofinal",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.batch",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.budget",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.many",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.IsolatedTail",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.tailInfinite",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.alternative",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.growth",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.isolate",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.Test",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.positive",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.equivalent",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.normalZero",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.one",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.dupBody",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.dup",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.bush",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.Tree",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.noBinder",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.stepTree",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.countMono",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.grow",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DeedBox.Redex.control",
+      "module": "FrontierResearch.DeedBox",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.lift",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.Fills",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.renClosed",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.rename",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.subst",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.contract",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.binder",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.pullStep",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.pushStep",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.pull",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.push",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.plain",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.pair",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.opened",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.initial",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.joinFamily",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Fill.labels",
+      "module": "FrontierResearch.OpenLabels.Fill",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.appPart",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.lamPart",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.normalPart",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.closedHead",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.nonnormal",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.controllerPart",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.noCore",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.hasCore",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.erase",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.controllerZero",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.rawPart",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.innerPart",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.layers",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Parts.cleanZero",
+      "module": "FrontierResearch.OpenLabels.Parts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.sameOrCore",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.transfer",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.compare",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.changeInput",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.Returns",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.persists",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.noNormal",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Retention.noSelector",
+      "module": "FrontierResearch.OpenLabels.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.body",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.driver",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.code",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.state",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.start",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.Zero",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.fresh",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.alternatives",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.beginStep",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.unpack",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.Continues",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.nextState",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.cofinalFrom",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.cofinal",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.zero",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.finalArg",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.slotZero",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.distinguish",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.slotCofinal",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.repeatState",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.repeats",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.stop",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.stops",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OpenLabels.Wait.stopFails",
+      "module": "FrontierResearch.OpenLabels.Wait",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ObservedCut.cutView",
+      "module": "FrontierResearch.ObservedCut",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ObservedCut.transfer",
+      "module": "FrontierResearch.ObservedCut",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ObservedCut.collision",
+      "module": "FrontierResearch.ObservedCut",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ObservedCut.constantControl",
+      "module": "FrontierResearch.ObservedCut",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
