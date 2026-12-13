@@ -92,6 +92,13 @@ import FrontierResearch.OpenLabels.Parts
 import FrontierResearch.OpenLabels.Retention
 import FrontierResearch.OpenLabels.Wait
 import FrontierResearch.ObservedCut
+import FrontierResearch.DuplicationGroups.Chooser
+import FrontierResearch.DuplicationGroups.CompareRows
+import FrontierResearch.DuplicationGroups.Controls
+import FrontierResearch.DuplicationGroups.Reader
+import FrontierResearch.DuplicationGroups.Rigidity
+import FrontierResearch.DuplicationGroups.Slow
+import FrontierResearch.DuplicationGroups.Together
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2092,3 +2099,115 @@ import FrontierResearch.ObservedCut
 #print axioms FrontierResearch.ObservedCut.transfer
 #print axioms FrontierResearch.ObservedCut.collision
 #print axioms FrontierResearch.ObservedCut.constantControl
+#print axioms FrontierResearch.DuplicationGroups.Chooser.half
+#print axioms FrontierResearch.DuplicationGroups.Chooser.loop
+#print axioms FrontierResearch.DuplicationGroups.Chooser.curry
+#print axioms FrontierResearch.DuplicationGroups.Chooser.chain
+#print axioms FrontierResearch.DuplicationGroups.Chooser.applied
+#print axioms FrontierResearch.DuplicationGroups.Chooser.law
+#print axioms FrontierResearch.DuplicationGroups.Chooser.rigid
+#print axioms FrontierResearch.DuplicationGroups.Chooser.step
+#print axioms FrontierResearch.DuplicationGroups.Chooser.shape
+#print axioms FrontierResearch.DuplicationGroups.Chooser.chainApp
+#print axioms FrontierResearch.DuplicationGroups.Chooser.other
+#print axioms FrontierResearch.DuplicationGroups.Chooser.distinct
+#print axioms FrontierResearch.DuplicationGroups.Chooser.Hits
+#print axioms FrontierResearch.DuplicationGroups.Chooser.back
+#print axioms FrontierResearch.DuplicationGroups.Chooser.hit
+#print axioms FrontierResearch.DuplicationGroups.Chooser.wrap
+#print axioms FrontierResearch.DuplicationGroups.Chooser.exposeHalf
+#print axioms FrontierResearch.DuplicationGroups.Chooser.openChain
+#print axioms FrontierResearch.DuplicationGroups.Chooser.word
+#print axioms FrontierResearch.DuplicationGroups.Chooser.reaches
+#print axioms FrontierResearch.DuplicationGroups.Chooser.range
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.Blocked
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.Found
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.Search
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.Result
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.operands
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.guardOp
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.readNow
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.storedStep
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.step
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.find
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.contact
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.project
+#print axioms FrontierResearch.DuplicationGroups.CompareRows.boxes
+#print axioms FrontierResearch.DuplicationGroups.Controls.selfMap
+#print axioms FrontierResearch.DuplicationGroups.Controls.positive
+#print axioms FrontierResearch.DuplicationGroups.Controls.unlisted
+#print axioms FrontierResearch.DuplicationGroups.Controls.ends
+#print axioms FrontierResearch.DuplicationGroups.Controls.recover
+#print axioms FrontierResearch.DuplicationGroups.Controls.send
+#print axioms FrontierResearch.DuplicationGroups.Controls.applySend
+#print axioms FrontierResearch.DuplicationGroups.Controls.negative
+#print axioms FrontierResearch.DuplicationGroups.Controls.moves
+#print axioms FrontierResearch.DuplicationGroups.Reader.leftF
+#print axioms FrontierResearch.DuplicationGroups.Reader.rightG
+#print axioms FrontierResearch.DuplicationGroups.Reader.recF
+#print axioms FrontierResearch.DuplicationGroups.Reader.arg
+#print axioms FrontierResearch.DuplicationGroups.Reader.tail
+#print axioms FrontierResearch.DuplicationGroups.Reader.wait
+#print axioms FrontierResearch.DuplicationGroups.Reader.six
+#print axioms FrontierResearch.DuplicationGroups.Reader.seven
+#print axioms FrontierResearch.DuplicationGroups.Reader.eight
+#print axioms FrontierResearch.DuplicationGroups.Reader.block
+#print axioms FrontierResearch.DuplicationGroups.Reader.Front
+#print axioms FrontierResearch.DuplicationGroups.Reader.asPath
+#print axioms FrontierResearch.DuplicationGroups.Reader.stopAt
+#print axioms FrontierResearch.DuplicationGroups.Reader.operator
+#print axioms FrontierResearch.DuplicationGroups.Reader.seeAt
+#print axioms FrontierResearch.DuplicationGroups.Reader.ready
+#print axioms FrontierResearch.DuplicationGroups.Reader.five
+#print axioms FrontierResearch.DuplicationGroups.Reader.flatten
+#print axioms FrontierResearch.DuplicationGroups.Reader.close2
+#print axioms FrontierResearch.DuplicationGroups.Reader.splitAt
+#print axioms FrontierResearch.DuplicationGroups.Reader.recover
+#print axioms FrontierResearch.DuplicationGroups.Reader.read
+#print axioms FrontierResearch.DuplicationGroups.Reader.Atom
+#print axioms FrontierResearch.DuplicationGroups.Reader.dark
+#print axioms FrontierResearch.DuplicationGroups.Reader.applyAtom
+#print axioms FrontierResearch.DuplicationGroups.Reader.shape
+#print axioms FrontierResearch.DuplicationGroups.Reader.noStack
+#print axioms FrontierResearch.DuplicationGroups.Reader.ordinary
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.Covers
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.away
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.preimage
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.rigid
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.compose
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.value
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.inverse
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.unique
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.down
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.up
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.both
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.sameIndex
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.indices
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.sameCandidate
+#print axioms FrontierResearch.DuplicationGroups.Rigidity.exactSeed
+#print axioms FrontierResearch.DuplicationGroups.Slow.state
+#print axioms FrontierResearch.DuplicationGroups.Slow.point
+#print axioms FrontierResearch.DuplicationGroups.Slow.fixed
+#print axioms FrontierResearch.DuplicationGroups.Slow.anchor
+#print axioms FrontierResearch.DuplicationGroups.Slow.Other
+#print axioms FrontierResearch.DuplicationGroups.Slow.keep
+#print axioms FrontierResearch.DuplicationGroups.Slow.blocked
+#print axioms FrontierResearch.DuplicationGroups.Slow.prepare
+#print axioms FrontierResearch.DuplicationGroups.Slow.pay
+#print axioms FrontierResearch.DuplicationGroups.Slow.descend
+#print axioms FrontierResearch.DuplicationGroups.Slow.forced
+#print axioms FrontierResearch.DuplicationGroups.Together.Pair
+#print axioms FrontierResearch.DuplicationGroups.Together.self
+#print axioms FrontierResearch.DuplicationGroups.Together.plain
+#print axioms FrontierResearch.DuplicationGroups.Together.flip
+#print axioms FrontierResearch.DuplicationGroups.Together.rename
+#print axioms FrontierResearch.DuplicationGroups.Together.subst
+#print axioms FrontierResearch.DuplicationGroups.Together.next
+#print axioms FrontierResearch.DuplicationGroups.Together.play
+#print axioms FrontierResearch.DuplicationGroups.Together.move
+#print axioms FrontierResearch.DuplicationGroups.Together.Meet
+#print axioms FrontierResearch.DuplicationGroups.Together.onLeft
+#print axioms FrontierResearch.DuplicationGroups.Together.onRight
+#print axioms FrontierResearch.DuplicationGroups.Together.start
+#print axioms FrontierResearch.DuplicationGroups.Together.abs
+#print axioms FrontierResearch.DuplicationGroups.Together.inert
