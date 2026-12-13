@@ -2516,3 +2516,327 @@ erasure at the collision anchor can hide an essential argument.
 Keep equality at the two fixed classes separate from formal
 conversion. Test the consequences of any gap by iteration and
 by changing the fixed input to a complete orbit.
+
+## Constant on the fixed classes, essential on a formal input
+
+**Ordinary necessary conditions.** Keep the injective two-class
+hypothesis and the matching anchors. Work downstairs at X. Under
+universal constancy let b be the common off-axis value. Choose any
+closed binary P with the open equations
+
+    P(t,X) = F^d t = P(X,t)
+
+for a positive d. Such a P exists by the preceding construction.
+We use X as zero and Y as one.
+
+* **XOR**, b = X. The diagonal h(t) = P(t,t) sends both fixed
+  classes to X. For every n the open h(F^n z) still needs z.
+  The map t ↦ P(t,Y) interchanges X and Y.
+* **OR**, b = Y. Both h₁(t) = P(t,Y) and h₂(t) = P(Y,t) send
+  both fixed classes to Y. At least one of these maps still needs
+  z in hᵢ(F^n z) for **every** n, with one choice of i for all n.
+  If either map loses z at some depth then no closed map can
+  interchange X and Y. In that case Y cannot even be a single
+  tagged solution for F.
+
+Here an open term needs z if no reduct omits z. Equivalently it
+is not convertible to any term without z, by confluence. For the
+chosen h in either case we will get arbitrary numbers of separate
+essential inputs at b. We also describe what is lost when testing
+only closed substitutions.
+
+### Erasing a variable and cutting the tagged recursion
+
+Use x as a formal constant with x → F x, as in the description
+calculus. For closed h the following are equivalent.
+
+1. h(x) converts in this calculus to an ordinary closed term.
+2. For some n, h(F^n z) has an ordinary reduct without the free
+   variable z.
+3. For every sufficiently large n it has such a reduct.
+
+For 1 implies 2, confluence gives a finite path from h(x) to an
+x-free term. Track each copy of x by the number j of its previous
+expansions. Fill that copy by F^(n−j) z with n larger than all
+depths used. An expansion becomes an equality of terms, and all
+β-steps are preserved. The final term has no z. For 2 implies 3
+substitute further iterates for z. For 2 implies 1 substitute x
+and use F^n x = x. If h(X) = b, any closed result in 1 represents
+b, by interpreting x as X. In particular, 1 says more than
+agreement on the two ordinary fixed classes.
+
+A second fact concerns an arbitrary term T(z,u), with the displayed
+free variables distinct. If T(z,X) has a reduct without z, then
+for some k the open term T(z,F^k v) has a reduct without z, for
+fresh v. Indeed replace X by a tagged solution representing it.
+Confluence still gives an erasing path. Mark the supplied seed
+in each copy of the tagged call, lifting the path as in the
+one-color argument. On translating the seed to λr.p(x), the
+supplied call becomes F x = x. The resulting expression has
+lost z, though formal x's can remain. Use confluence in the
+formal calculus to get a forward reduction of T(z,x) to a term
+without z. Cut at k as above. Surviving formal constants are
+filled by iterates on v, which introduces no z.
+
+Consequently any closed U with predecessors of every finite
+depth may replace X in this erasure test. For the chosen k take
+U = F^k V and substitute V for v. In particular the transfer
+works to Y. The same proof works from **any** tagged solution
+as starting class, even if there is no second tag for it. It
+also works with further unchanged free parameters.
+
+### The two proofs
+
+In the XOR case the closed table gives h(X) = h(Y) = X.
+Suppose h(F^n z) can lose z. Lift the erasing reduction along
+the identification of distinct free variables u,v with z.
+Identification of variables cannot create a β-redex. Each
+contraction lifts with the same position, using fresh binders.
+Thus P(F^n u,F^n v) has a reduct free of both u and v.
+But setting v to X gives F^(n+d) u. Substitution of X and Y
+for u gives different classes, a contradiction. This diagonal
+argument needs no taggedness of Y.
+
+In the OR case the table gives h₁(X) = h₁(Y) = h₂(X) = h₂(Y) = Y.
+If each side can lose z, take a common sufficiently large n.
+The term P(F^n u,F^n v) then gives an open constant Y on setting
+either u or v to Y. By the open perpendicular argument of
+[C005](../research/claims/C005.md) it is constant on all closed
+pairs. Evaluation at X,X contradicts this. Hence the required
+choice of h exists.
+
+For the stronger consequence suppose, after transposition if
+necessary, P(F^n z,Y) can lose z. It cannot lose z with X in
+place of Y, because F^(n+d) z distinguishes X and Y. This already
+rules out Y as a tagged solution by the second erasure fact.
+More generally take any closed g with g(X) = Y. Then
+
+    T(z,u) = P(F^n z,g(u))
+
+loses z at u = X. Therefore it loses z at every U with predecessors
+of every depth. In particular g(U) cannot be X, proving the
+assertion about an interchange. If any closed map does interchange
+the two classes, **both** orientations in the OR case retain their
+variable at every depth. In the XOR case such a map is supplied by
+the table. It also transfers arbitrary erasure tests in the
+reverse direction between Y and X by precomposition.
+
+The use of all predecessor depths is important here. We have
+not shown that the value of P(F^n z,g(U)) is Y for general U.
+Only independence from z follows from the argument.
+
+### A free tag and the closed range
+
+There is a more direct test than constructing a separate complete
+orbit. Let S(t) be the C012 solution with its tag replaced by t,
+with exact syntax
+
+    V(t) = λv r y.y (v v t R Q),
+    S(t) = V(t) V(t) t R Q.
+
+Here t can be an open parameter. The decoder and code are the
+original R,Q for F. Unfolding gives S(t) = F(S(t)) even openly.
+Under the two-class hypothesis
+
+    S(t) = X                 for every closed t.
+
+For completeness, suppose two closed arguments a,b give X,Y in
+that order. Search on the syntax of a closed input T for finite
+β-conversion certificates S(T) = X or S(T) = Y. This always
+terminates and exactly one answer is possible. Build a closed
+term T which performs this search on the code of its own syntax
+and returns b on the first answer and a on the second. Explicitly
+take T = B ⟦B⟧ where B on input a numeral e forms the code of
+the application of the term coded by e to the numeral for e.
+It then makes the test and chooses the indicated branch.
+These are finite syntax operations and a search over finite
+scripts as in [A012](../research/approaches/A012.md). The test
+does not evaluate T to get its code. Either answer contradicts
+congruence. Since some normal tag gives X, all closed tags do.
+This argument also explains why the exclusion of Y as a tag in
+the one-sided OR case alone gives no contradiction.
+
+In contrast, for h as chosen above, h(S(z)) needs z. Suppose
+there were a z-free reduct. Substitute a literal normal tag wᵢ
+representing X in the whole reduction. Track the supplied seed.
+No tracked seed can remain at the endpoint. Indeed before the
+substitution each surviving marked seed contains the free z in
+its normal halves. To check this directly, one can track using
+the variable tag itself. Its halves are normal, the root step
+reproduces the marked seed, and β outside it only copies or
+discards that entire occurrence. The free tag is protected from
+capture. After specialization, translate the tracked path back
+to the formal calculus. The source becomes h(x) up to conversion
+and the endpoint has no formal x. This contradicts the first
+erasure fact.
+
+Thus h(S(z)) is constant b on **all closed substitutions** and
+still has no z-free reduct. This is an explicit failure of the
+inference from all closed substitutions to an open equation
+under the hypotheses. In this construction the open input to h
+itself satisfies the fixed equation, so passing to complete
+orbits does not remove the distinction.
+
+### In XOR the other target works too
+
+There is a second choice in the XOR case. Put
+
+    h′(t) = P(P(t,Y),t).
+
+This gives Y at both X and Y. If h′(F^n z) could lose z, the
+identification argument would make
+
+    P(P(F^n u,Y),F^n v)
+
+constant on all closed pairs. But at X,X this gives Y and at
+X,Y it gives X. Thus h′ also needs its input at every depth.
+Everything below works at both targets in XOR. In OR it is proved
+at Y.
+
+### Arbitrarily many surviving groups invisible on the fixed classes
+
+Choose h as above, writing B for its common value on X,Y. For any
+positive m take a binary tree on m separate inputs using P at
+its internal nodes. Let D be the resulting term, using the lone
+input for m = 1. Put
+
+    W(t₁,…,tₘ) = h(D(t₁,…,tₘ)).
+
+This is B at **every** tuple of fixed classes. Indeed D stays
+inside the two classes by the assumed table. But when all inputs
+except the jth are X, the open expression reduces up to conversion
+to h(F^e tⱼ), with e equal to d times the path length from that
+leaf to the root. This follows from the open axes. In particular
+the corresponding formal input cannot disappear.
+
+Supply the jth argument by S(wⱼ), for any prescribed list of closed
+β-normal tags wⱼ, allowing repetitions. Mark the supplied seeds
+by the respective leaf numbers. Colors here record ancestry.
+Separate copies are used even for identical tags. Then the following
+hold at **every** ordinary reduct of this closed representative
+of B.
+
+1. Each color has a surviving seed. Thus a list of m identical
+   tags forces m disjoint literal occurrences of the same seed.
+2. Replace the surviving seeds of any colors by λr.p(Uⱼ) with a
+   fixed input Uⱼ of one's choice per color. The resulting term
+   still represents B, for every combination of choices.
+3. Replacing all seeds of just one color by λr.p(x) with a formal
+   fixed x cannot give a term convertible to an ordinary closed
+   term. Thus item 2 is a statement about closed fixed inputs.
+
+For proof, ordinary paths lift to the colored syntax since the
+halves for every tag are normal. An unfolding retains the color
+on the child seed. At an ordinary substitution copy or discard the
+whole marked site. The marks start disjoint and remain so. Interpret
+each chosen color by λr.p(Uⱼ), leaving the other colors at their
+ordinary seeds. This interpretation respects unfolding by fixedness.
+The jth source call now represents Uⱼ, or X when unchanged. This
+proves 2. Interpret just one color by λr.p(x) instead. The source
+becomes h(F^e x), which cannot convert to an ordinary closed term
+by the erasure calculation. This proves 3 and forces 1. No
+decidability of the color history from the final syntax is claimed.
+
+As a result, from **any** representative of B one can reach a
+reduct with these properties continuing on every further
+reduction. Join it with the displayed representative by confluence
+and retain that representative's marks along the joining path.
+The reduct can depend on the finite list of tags.
+
+There is also a version using only ordinary open terms. Put
+S(zⱼ) at each input with a distinct fresh free variable per leaf.
+Every closed substitution yields B. Yet after any subset of the
+variables has been replaced by arbitrary closed tags, every
+remaining variable is needed. Indeed if the jth could disappear,
+specialize all other remaining variables to closed tags. This
+would leave an erasing path at j, although the term converts to
+h(F^e S(zⱼ)) = h(S(zⱼ)). This contradicts the free-tag test.
+Binding all m variables in a fixed order, with any chosen subset
+replaced first by normal tags, gives 2^m different closed classes
+which agree after application to every m-tuple of closed terms.
+Different surviving subsets are distinguished by opening the
+common list of binders at fresh variables and using confluence.
+These classes have not been shown to solve the original equation.
+
+### Which operations could change the table?
+
+The following restrictions start with one P obeying its table.
+They test ways of finding a second value before one assumes the
+table is universal.
+
+**OR without a swap.** For any closed operation on any number of
+inputs compare two fixed tuples in increasing coordinate order
+X < Y. The outputs cannot be Y on the smaller tuple and X on
+the larger. Indeed hold the unchanged coordinates constant and
+put a single variable in **every** changed coordinate. This would
+be a closed unary interchange. Even the values on intermediate
+tuples need not be fixed for this argument. Consequently, a
+second open-axes operation cannot give XOR. To differ from OR it
+must leave the fixed pair at (Y,Y). This applies in particular
+in the one-sided erasure case above.
+
+**XOR.** Compose P, projections, fixed constants and arbitrary
+closed unary maps sending the pair into itself, allowing copying.
+Every resulting truth function on the pair is affine over the
+field of two elements. Indeed each unary truth function has the
+form a + b t and P adds its two inputs. A binary affine function
+with the two unit equations has constant coefficient zero and
+both other coefficients one, so is XOR again. This also covers
+any additional operations already affine on the pair. To get a
+different table by such compositions needs a nonaffine operation
+or a calculation outside the pair.
+
+One might try adding a correction by P in the XOR case. A term
+A(u,v) giving X on both formal axes and Y at (Y,Y) would work
+in P(P(u,v),A(u,v)). But there is no such A. To see this, suppose
+A(x,X) and A(X,y) both convert to X with independent formal
+fixed constants x and y. By confluence the first has a reduct
+without x. Replace the ordinary X by a literal tagged solution
+and join again, retaining a reduct without x. Lift that path
+with a marked seed for the supplied solution, leaving the x
+rule unchanged. Translating that mark to λr.p(y) shows that
+A(x,y) converts to a term without x. Setting x to X now shows
+that this very term converts to X by the second assumption.
+Thus A(x,y) itself converts to X. The lifting is valid with
+the extra x rule because F is closed and introduces no marks.
+This argument requires only taggedness of X. It rules out the
+proposed two inactive axes even when formal conversion is allowed
+instead of an open β-equation.
+
+**OR with a swap.** At the level of the two closed classes a
+swap gives negation and P gives disjunction. Applying negation
+to the disjunction of two negated inputs gives conjunction.
+Taking the conjunction of the disjunction and the negation of
+the conjunction gives XOR. This produces a second table with
+the unit equations on the two closed classes only. None of
+these truth function calculations proves the required formal
+unit equations. In particular the conjunction just constructed
+cannot have both formal axes equal to X by the preceding proof.
+
+The surviving groups above also differ from the identity tests
+of the earlier [independent-group control](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/f1e61fa44c17686ef17bde210dd8c3498167f3b5/notes/duplication-groups.md).
+The outside observer h is constant on the fixed pair. Its closed
+test alone would even allow empty groups. Formal dependence is
+what proves that every one of these particular groups survives.
+
+### Scope and obstruction
+
+The above proofs are ordinary β arguments. The open free-tag test
+uses a closed program template already present in C012. Its
+application to each closed tag is a solution, while an expression
+with a free tag is outside the count. The infinite classifier
+control of the previous section has two different off-axis entries
+and fails the universal-table hypothesis. With only one fixed
+class the diagonal distinction proof has no two test inputs.
+The use of injectivity here is through the previous transfer from
+universal projected constancy to the open table downstairs.
+
+The argument needs only **one** P with the given open axes and
+the stated table. Universal constancy would impose it on every
+such P. The free-tag argument shows why one cannot infer erasure
+from testing even all closed tags. Survival of the recorded groups
+does not imply that changing some group must change its closed
+value. No contradiction to XOR or OR, or proof of a two-class
+example, follows. Can the universal quantifier over P convert
+one of these surviving groups into a different off-axis test
+while keeping both formal one-name equations?
