@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one read labels along all the intervening vertices without combining a path to a single join?
 
+- [A027: Ordered list links with disjoint joining terms](../research/approaches/A027.md) (completed)
+  - Owner: unassigned
+  - Next: Can the joins at successive turns be kept separate while retaining enough syntax to read the next two labels?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
