@@ -2048,6 +2048,280 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.throughPart",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.throughTerm",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.producesSelf",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.producesStep",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.wNormal",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.unfoldU",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AllPoints.applyU",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AllPoints.joinRightRed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.joinLeftRed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.joinRen",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.plant",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.universalU",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.openedTrail",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AllPoints.trailStep",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.trailRed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.trailUnique",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AllPoints.trailAdvance",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AllPoints.noReturn",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.trailGenerates",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.allReducts",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.takePut",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.putTake",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.putCongr",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.takeCongr",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AllPoints.putFixed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.takeFixed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.duoStep",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.duoRed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.duoReflect",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.putRed",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.fromReducts",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.transformRestricted",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.packReflect",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.compileRestricted",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.representation",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.dichotomyBack",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AllPoints.restrictedIff",
+      "module": "FrontierResearch.AllPoints",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

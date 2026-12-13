@@ -6,6 +6,7 @@ import FrontierResearch.BohmSeed
 import FrontierResearch.Bohm
 import FrontierResearch.Recurrence
 import FrontierResearch.Generator
+import FrontierResearch.AllPoints
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -292,3 +293,40 @@ import FrontierResearch.Generator
 #print axioms FrontierResearch.Generator.growMisses
 #print axioms FrontierResearch.Generator.growthControl
 #print axioms FrontierResearch.Generator.divergenceControl
+#print axioms FrontierResearch.AllPoints.throughPart
+#print axioms FrontierResearch.AllPoints.throughTerm
+#print axioms FrontierResearch.AllPoints.producesSelf
+#print axioms FrontierResearch.AllPoints.producesStep
+#print axioms FrontierResearch.AllPoints.wNormal
+#print axioms FrontierResearch.AllPoints.unfoldU
+#print axioms FrontierResearch.AllPoints.applyU
+#print axioms FrontierResearch.AllPoints.joinRightRed
+#print axioms FrontierResearch.AllPoints.joinLeftRed
+#print axioms FrontierResearch.AllPoints.joinRen
+#print axioms FrontierResearch.AllPoints.plant
+#print axioms FrontierResearch.AllPoints.universalU
+#print axioms FrontierResearch.AllPoints.openedTrail
+#print axioms FrontierResearch.AllPoints.trailStep
+#print axioms FrontierResearch.AllPoints.trailRed
+#print axioms FrontierResearch.AllPoints.trailUnique
+#print axioms FrontierResearch.AllPoints.trailAdvance
+#print axioms FrontierResearch.AllPoints.noReturn
+#print axioms FrontierResearch.AllPoints.trailGenerates
+#print axioms FrontierResearch.AllPoints.allReducts
+#print axioms FrontierResearch.AllPoints.takePut
+#print axioms FrontierResearch.AllPoints.putTake
+#print axioms FrontierResearch.AllPoints.putCongr
+#print axioms FrontierResearch.AllPoints.takeCongr
+#print axioms FrontierResearch.AllPoints.putFixed
+#print axioms FrontierResearch.AllPoints.takeFixed
+#print axioms FrontierResearch.AllPoints.duoStep
+#print axioms FrontierResearch.AllPoints.duoRed
+#print axioms FrontierResearch.AllPoints.duoReflect
+#print axioms FrontierResearch.AllPoints.putRed
+#print axioms FrontierResearch.AllPoints.fromReducts
+#print axioms FrontierResearch.AllPoints.transformRestricted
+#print axioms FrontierResearch.AllPoints.packReflect
+#print axioms FrontierResearch.AllPoints.compileRestricted
+#print axioms FrontierResearch.AllPoints.representation
+#print axioms FrontierResearch.AllPoints.dichotomyBack
+#print axioms FrontierResearch.AllPoints.restrictedIff
