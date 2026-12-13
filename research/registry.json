@@ -638,6 +638,23 @@
       "reviews": [
         "reviews/C016.md"
       ]
+    },
+    {
+      "id": "A017",
+      "title": "Build the range map and the labels at the same time",
+      "status": "active",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex TLCA25 / joint (#37)",
+      "next_step": "Prove both laws before separation, then test the exact relation on the data tags.",
+      "depends_on": [
+        "A006",
+        "A011",
+        "A013",
+        "A016",
+        "C016"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
