@@ -3343,6 +3343,272 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Probes.inertUp",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.inertRigid",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.inertOp",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.pullPar",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.pullRed",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.normalUnchanged",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.omegaNotI",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.subRed",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.openProbe",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.headRed",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.uniqueHead",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.forcedHead",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.closedNotVar",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.noAxes",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.noClosedAxes",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.byDepth",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.solFixed",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.packSol",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.nestCongr",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.seedBack",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.nestIter",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.histories",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.jointSub",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.axes",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.recover",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.oneTest",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.shorter",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.powers",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probes.longTests",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.testSeparation",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.separation",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.leftInverse",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.twoProbes",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.wrapping",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.wrapInfinite",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probes.noConstantTests",
+      "module": "FrontierResearch.Probes",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

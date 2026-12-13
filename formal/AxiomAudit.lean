@@ -11,6 +11,7 @@ import FrontierResearch.Contexts
 import FrontierResearch.Address
 import FrontierResearch.Injective
 import FrontierResearch.Anchors
+import FrontierResearch.Probes
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -469,3 +470,39 @@ import FrontierResearch.Anchors
 #print axioms FrontierResearch.Anchors.singleton
 #print axioms FrontierResearch.Anchors.swapSurvives
 #print axioms FrontierResearch.Anchors.noConstRealizer
+#print axioms FrontierResearch.Probes.inertUp
+#print axioms FrontierResearch.Probes.inertRigid
+#print axioms FrontierResearch.Probes.inertOp
+#print axioms FrontierResearch.Probes.pullPar
+#print axioms FrontierResearch.Probes.pullRed
+#print axioms FrontierResearch.Probes.normalUnchanged
+#print axioms FrontierResearch.Probes.omegaNotI
+#print axioms FrontierResearch.Probes.subRed
+#print axioms FrontierResearch.Probes.openProbe
+#print axioms FrontierResearch.Probes.headRed
+#print axioms FrontierResearch.Probes.uniqueHead
+#print axioms FrontierResearch.Probes.forcedHead
+#print axioms FrontierResearch.Probes.closedNotVar
+#print axioms FrontierResearch.Probes.noAxes
+#print axioms FrontierResearch.Probes.noClosedAxes
+#print axioms FrontierResearch.Probes.byDepth
+#print axioms FrontierResearch.Probes.solFixed
+#print axioms FrontierResearch.Probes.packSol
+#print axioms FrontierResearch.Probes.nestCongr
+#print axioms FrontierResearch.Probes.seedBack
+#print axioms FrontierResearch.Probes.nestIter
+#print axioms FrontierResearch.Probes.histories
+#print axioms FrontierResearch.Probes.jointSub
+#print axioms FrontierResearch.Probes.axes
+#print axioms FrontierResearch.Probes.recover
+#print axioms FrontierResearch.Probes.oneTest
+#print axioms FrontierResearch.Probes.shorter
+#print axioms FrontierResearch.Probes.powers
+#print axioms FrontierResearch.Probes.longTests
+#print axioms FrontierResearch.Probes.testSeparation
+#print axioms FrontierResearch.Probes.separation
+#print axioms FrontierResearch.Probes.leftInverse
+#print axioms FrontierResearch.Probes.twoProbes
+#print axioms FrontierResearch.Probes.wrapping
+#print axioms FrontierResearch.Probes.wrapInfinite
+#print axioms FrontierResearch.Probes.noConstantTests
