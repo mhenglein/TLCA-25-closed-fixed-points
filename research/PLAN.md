@@ -96,3 +96,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C013 · Test arbitrary inputs at a common depth
 
 13 December 2026 · [issue 23](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/23) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/af583904b2895c056177ddaf0e28ec3f02864d1b/research/claims/C013.md). [C013](claims/C013.md) uses C012 at one depth, C005 at a later depth, then chooses a predecessor. For periodic points both predecessor requirements hold. A normal fixed point now yields either an infinite family or one iterate constant on all closed inputs.
+
+### C014 · Observe finite iterates at Ω
+
+13 December 2026 · [issue 24](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/24) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/12fa617cdb02b2705e1cef7e88bf0d56390a42f3/research/claims/C014.md). [C014](claims/C014.md) uses one padding for all missing subterms. A reduction through Ω keeps an input free while a finite cut removes the other recursion. Comparing the two results gives a single threshold, independent of the observation.

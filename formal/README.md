@@ -135,3 +135,11 @@ The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest 
 * `deep F X` asks for a predecessor of X at every finite depth. `twiceDeep F Z` requires such an X as a predecessor of Z at each depth. `periodDeep` handles periodic points, `injectiveDeep` handles cancellation. `settles F H W` puts the depth **before** the quantifier over inputs.
 * `truncClosed` checks the cut on arbitrary closed inputs. `truncLift` lets a term be substituted under binders. `openLeft` and `openRight` leave one variable genuinely free. `uniformCut` plugs the two cut expressions into a single context and applies `perpendicular`. `collisionBound` uses `Probes.axes` at an earlier, independent depth.
 * `observation`, `direct`, `normalPoint` and `properCycle` prove the general statement and three consequences. The existential natural number may be zero. Once the equation holds at one depth, it holds at every larger depth by precomposition. `twoSteps`, `oneStepFails`, `shiftUnique`, `swapInfinite` and `identityNotConstant` check the boundaries. The [review](../reviews/C013.md) covers the 33 new declarations.
+
+## Finite iterates at Ω
+
+[FiniteIterates.lean](FrontierResearch/FiniteIterates.lean) works in FrontierResearch.FiniteIterates. It uses the observations and truncations from earlier modules.
+
+* `varies` is nonconstancy at each depth. `full` covers every closed representative and `eventual` binds the threshold before the observer.
+* `transfer` lifts a reduction through Ω while tracking a different family of marked seeds. `rightCut` and `leftCut` give statements uniform in both fillings. `collapse` compares their values at one pair. `collision` proves the threshold from a single collision of padded solutions.
+* `fixedCandidate` and `separate` give an explicit sequence. `alternatives`, `unbounded` and `necessary` give the counting results. `rawUniversal`, `lostAfterObservation` and `byObservation` check a case where a projection is useful. `identityControl` and `constantControl` test the two endpoints. See [the 26 new audits and independent readings](../reviews/C014.md).

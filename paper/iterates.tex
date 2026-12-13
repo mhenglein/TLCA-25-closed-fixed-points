@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={What finite iterates at Omega must generate}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{2d0c9ccdce19218e73b2ad1660d3f6a0ffd07472}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/FiniteIterates.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\per}{\mathrm{Per}}
+\newcommand{\fp}{\mathrm{fix}}
+\newcommand{\dep}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\prior}[2]{\href{\repo/blob/\rev/output/pdf/#1.pdf}{#2}}
+\newcommand{\toB}{\mathrel{=_{\beta}}}
+\begin{document}
+\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}What finite iterates at $\Omega$ must generate\par}
+\medskip
+Let $F$ be a closed untyped $\lambda$-term. Count the closed solutions of $F X\beq X$ modulo $\beta$ alone. We write $F^0 X=X$ and $F^{n+1}X=F(F^n X)$. The starting point
+\[
+  \Omega=(\lambda x.x\,x)(\lambda x.x\,x)
+\]
+reduces only to itself. A term \emph{generates} $D$ if a finite reduction, possibly empty, produces a term containing $D$ as an exact subtree, up to bound names. We count occurrences under binders too.
+
+\sect{1\quad A necessary condition for a finite counterexample}
+\textbf{Theorem.} Suppose $F$ has a finite number of closed fixed classes greater than one. Then, from some $n$ onwards, \emph{every} closed representative of $F^n\Omega$ generates \emph{every} closed term.
+
+This tests finite iterates. We do not need to know a single fixed point in advance, or assume that an iterate ever reaches one.
+
+\textbf{Stronger version.} Say a closed observation $H$ \emph{varies} if
+\[
+ \forall k\ \exists X,Y\text{ closed}\qquad H(F^k X)\ne_\beta H(F^k Y).
+\]
+If $F$ has finitely many fixed classes, there is a single $b$ such that
+\[
+ \forall n\ge b\ \ \forall H\text{ varying}\ \ \forall W\beq H(F^n\Omega)\ \ \forall D
+ \quad W\text{ generates }D. \tag{1}
+\]
+Here $W,D$ are closed. We can choose $H$ after seeing $n$. For two distinct fixed classes the identity varies, which gives the theorem.
+
+In fact, if (1) fails for every $b$, one particular sequence of fixed points has pairwise different $\beta$-classes. This proves a sufficient condition for countable infinity in \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25}. It leaves the general question open.
+
+{\small Lean \enspace \lean{13}{varies}, \lean{16}{full}, \lean{134}{eventual}, \lean{175}{alternatives}, \lean{180}{unbounded} and \lean{198}{necessary}.}
+
+\newpage
+\topline{One family for all tests \quad 2}
+\sect{2\quad Starting with a collision}
+Choose the closed term $U$ in the \prior{allpoints}{universal generator construction}, pp.~1--2. It generates every closed $D$. Briefly, its reducts contain a continuation applied to any finite application tree over $S,K,I$. An identity continuation and forward bracket abstraction then expose $D$ itself.
+
+Put $G=(\lambda z.F)U$ with $z$ fresh. Thus $G\beq F$. Compile this displayed syntax to closed normal $P,Q$ as in the \prior{generator}{missing subterm proof}, p.~2. With fresh binders write
+\[
+ B(a)=\lambda y.y\,a,\qquad L(t)=t\,P\,Q,\qquad L(B(a))\many G a.
+\]
+The forward direction matters. Take distinct normal tags $w_i=\lambda t.d_i$ with $d_0=t$, $d_{i+1}=t\,d_i$. Following the \prior{probes}{two histories construction}, pp.~3--4, put
+\[
+ V_i=\lambda u p y.y(u\,u\,w_i\,P\,Q),\qquad R_i=V_i V_i,\qquad
+ S_i=L(R_i w_i).
+\]
+The seed $R_i$ unfolds to $\lambda p.B(S_i)$ in one step. Thus $S_i\many L(B(S_i))\many G S_i$, so every $S_i$ is fixed for $F$. Also every $R_i$ generates $U$. Unfold the $S_i$ in its body to $G S_i$ and stop before erasing $U$. Hence every seed generates every closed $D$.
+
+If no two $S_i$ coincide up to $\beta$, we have our infinite sequence. Otherwise choose $i\ne j$ with $S_i\beq S_j$. There is a bound $b$ independent of $n,H,W,D$. For each $n\ge b$ one term $M_n$ in two variables satisfies
+\[
+ M_n[X,S_j]\beq G^n X\beq M_n[S_i,X]\qquad(X\text{ closed}). \tag{2}
+\]
+Indeed, join $R_i w_i$ and $R_j w_j$, which are convertible to $B(S_i)$ and $B(S_j)$. At the join their tracked seeds are disjoint, since the seeds differ and their proper subterms are normal. In each history replace the seeds by the remaining layers up to a common depth. Use separate variables. Restoring one solution restores its layers up to $\beta$ and leaves the other iteration. The linked proof gives (2) after applying $L$.
+
+{\small \dep{AllPoints}{99}{universalU}, \dep{Generator}{158}{seedGenerates}, \dep{Probes}{344}{axes}, \lean{165}{candidate} and \lean{167}{fixedCandidate}.}
+
+\newpage
+\topline{Keeping a variable free \quad 3}
+\sect{3\quad Why start at $\Omega$?}
+Fix $n\ge b$, $H$ and a closed $W\beq H(F^n\Omega)$. Suppose $W$ fails to generate some closed term $D$. Put $V[x,y]=H(M_n[x,y])$. By (2)
+\[
+ V[\Omega,S_j]\beq W\beq V[S_i,\Omega].
+\]
+Join $V[\Omega,S_j]$ and $W$ by confluence. The first path lifts to a reduction of the open term
+\[
+ V[x,S_j]\many q(x), \qquad W\many q(\Omega). \tag{3}
+\]
+Here $q$ has at most $x$ free and $q(\Omega)$ means literal substitution up to bound names. Induct along the first path. Initially use $V[x,S_j]$. If the current term is $r[\Omega/x]$, a step inside a substituted copy reproduces it, so retain $r$. Otherwise the redex already occurs in $r$, since a substituted copy cannot expose a binder at its root. Contract it there too. Rename binders away from $x$ before descending or substituting. The result $r'$ has at most $x$ free, and $r'[\Omega/x]$ is the next term, since substitution copies and erases whole occurrences in the same places.
+
+There can be no literal $R_j$ in $q(x)$. It is closed, so substituting $\Omega$ would preserve it in $q(\Omega)$ and allow a further reduction generating $D$.
+
+\sect{4\quad Cut only the marked seed}
+In (3) mark only the $R_j$ of each inserted $S_j=L(R_j w_j)$ at depth zero. A step outside marks copies or erases them with the syntax. No proper subterm of a seed can step, by normality of $P,Q,w_j$ and the variable heads in $V_j$. Thus an internal step unfolds the whole seed. Mark only its successor in the body, one level deeper. No mark survives in $q(x)$.
+
+Choose $m$ at least every depth reached, including those of erased copies. Write $A(t)=B(L(t))$ and $K a=\lambda p.a$ with fresh $p$. In a second reading of the path replace each marked seed at depth $d$ by
+\[
+ K(A^{m-d} B(Y)),\qquad Y\text{ any closed term}.
+\]
+A marked seed is an application, so it cannot be the abstraction head of an outside redex. That step still works with closed replacements. Ignore any newly created redexes. An unfolding is respected up to conversion, since $K(A(t))\beq\lambda p.B(L((K t)w_j))$ for closed $t$. This gives a conversion, possibly with backward steps, to the same $q(x)$ with $x$ arbitrary.
+
+{\small Lean \enspace \dep{Probes}{79}{pullRed}, \lean{20}{partSub}, \lean{27}{generatesSub}, \lean{39}{markedSol} and \lean{48}{transfer}.}
+
+\newpage
+\topline{Comparing the two cuts \quad 4}
+\sect{5\quad Constancy at a later depth}
+The initial replacement inside $S_j$ gives $L((K(A^m B(Y)))w_j)\beq G^{m+1}Y$ by $m+1$ uses of $L(B(a))\many G a$. Now fill $x$ by $X$. This proves the first line below. Repeat with $V[S_i,y]$ for the second. After fixing both paths take one $m$ large enough for both, and put $t=m+1$. These can depend on $n,H,W,D$. For all closed $X,Y$,
+\begin{align*}
+ V[X,G^t Y]&\beq V[X,S_j]\beq H(G^n X),\\
+ V[G^t X,Y]&\beq V[S_i,Y]\beq H(G^n Y).
+\end{align*}
+Filling both slots at once therefore gives
+\[
+ H(G^{n+t}X)\beq V[G^t X,G^t Y]\beq H(G^{n+t}Y).
+\]
+As $G\beq F$, the observation does not vary. Thus a collision forces (1). If (1) has no bound, the entire sequence on page 2 separates. There are at most countably many finite closed terms. \hfill$\square$
+
+\sect{6\quad When an observation matters}
+Let $\pair{a}{b}=\lambda s.s\,a\,b$, $I=\lambda z.z$, $J=\lambda u.I$. Use the same $U$ and put
+\[
+ F X=\pair{U}{X J},\qquad H X=X J.
+\]
+For $n\ge1$ every representative of $F^n\Omega$ generates every closed term. Indeed every reduct of the displayed pair keeps a reduct of $U$ as its first component. Every such reduct still generates all terms, by the \prior{allpoints}{generator proof}, p.~2. Confluence transfers this to any representative.
+
+But $H(F X)\beq H X$ and $H\pair{U}{a}\beq a$, so $H$ varies by taking $a=I,K$ (distinct normal forms). At every depth the observed value on $\Omega$ has representative $\Omega J$. This reduces only to itself and lacks $K$. We obtain infinitely many fixed classes. Directly, every $\pair{U}{a}$ is fixed and $H$ recovers $a$. For a constant $F$ no $H$ varies. The test then gives no infinite family.
+
+{\small \raggedright Lean \enspace \dep{Tail}{76}{truncClosed}, \lean{72}{rightCut}, \lean{105}{leftCut}, \lean{115}{collapse}, \lean{136}{collision}, \lean{205}{rawUniversal}, \lean{237}{extractVaries}, \lean{251}{lostAfterObservation}, \lean{254}{byObservation} and \lean{267}{constantControl}.\par}
+\end{document}

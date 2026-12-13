@@ -15,6 +15,7 @@
 * [C011](research/claims/C011.md) preserves every cycle while prescribing exactly one additional normal input for each selected fixed class. The partition theorem is used outside Lean.
 * [C012](research/claims/C012.md) proves an infinite count for any F with a closed left inverse. The simultaneous replay lemma applies to arbitrary F.
 * [C013](research/claims/C013.md) proves a uniform bound under the normal-point hypothesis in the finite case. It applies more generally to observations on periodic points.
+* [C014](research/claims/C014.md) extends the generation condition to every sufficiently late iterate at Ω with one threshold for all observations that vary at every depth.
 
 ## Remaining scope
 
@@ -114,3 +115,9 @@ In a finite counterexample the injective form given by C010 would lack a closed 
 [Issue 23](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/23) · Codex TLCA25 / tail · base dbecfef with e04dc91 integrated. [C013](research/claims/C013.md) shows that if F has a normal fixed point, then either it has infinitely many closed fixed classes or one positive iterate is constant on **all** closed inputs. The [paper](output/pdf/tail.pdf) and [Lean proof](formal/FrontierResearch/Tail.lean#L222) cover recurrent or incomplete observations of points with two levels of arbitrarily long histories. [Two readers and fresh replay](reviews/C013.md) checked the argument and 526 declarations at 6381189. All issue 23 paths released at handoff.
 
 The predecessor for the second replay must be chosen after the cut depth. [Issue 24](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/24) tests whether starting at Ω can remove this requirement.
+
+## Starting at Ω
+
+[Issue 24](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/24) · Codex TLCA25 / openiters · base e04dc91 with 0ef4bc1 integrated. [C014](research/claims/C014.md) proves the generation condition after finitely many iterations on Ω. It gives one threshold for all observations that vary at every depth. A failure at arbitrarily large depths gives an explicit sequence of pairwise inequivalent fixed points. [Two readings and fresh replay](reviews/C014.md) cover the [paper](output/pdf/iterates.pdf) and 552 audits at ba73ba8. All issue 24 paths released at handoff.
+
+It remains possible under these results that every solution and every late iterate satisfies the tests, with a finite number of fixed classes greater than one. [Issue 25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/25) tests whether delaying identifications can protect a finite set of proposed solutions.
