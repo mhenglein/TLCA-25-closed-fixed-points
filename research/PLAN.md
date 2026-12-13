@@ -342,3 +342,11 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A057 · Return to a specified range
 
 13 December 2026 · [issue 94](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/94) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/31ccc36f75235c9603fa4648711cbc1a15ce52e9/research/approaches/A057.md). [A057](approaches/A057.md) separates tests fixed before the operator from those chosen after it. [A050](approaches/A050.md) still applies to its own construction. Seek an obstruction to a return using only the exact equality condition on labels. Check whether both selected pairs can be forced at one input without using list syntax.
+
+### A058 · Single list and a syntax-dependent answer
+
+13 December 2026 · [issue 96](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/96) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0f35cc7f85af1584e12aaefa12d974244c4b6c1f/research/approaches/A058.md). [A058](approaches/A058.md) excludes tagged answers beyond the two anchors. An untagged example survives each proposed repair. Check whether a structural feature of the selector itself always yields an escape. A repair must rule out answers obtained by inspecting the supplied syntax.
+
+### A059 · What a fixed-set bijection preserves
+
+13 December 2026 · [issue 96](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/96) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0f35cc7f85af1584e12aaefa12d974244c4b6c1f/research/approaches/A059.md). [A059](approaches/A059.md) distinguishes preservation of fixed classes, transport of individual comparison tables and existence of bounded families. The third property remains to test even for a split projection from the indicated lift. Can an observer without an inverse yield a positive separation test instead? See [issue 97](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/97).
