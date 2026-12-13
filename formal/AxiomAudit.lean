@@ -13,6 +13,7 @@ import FrontierResearch.Injective
 import FrontierResearch.Anchors
 import FrontierResearch.Probes
 import FrontierResearch.Tail
+import FrontierResearch.FiniteIterates
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -540,3 +541,29 @@ import FrontierResearch.Tail
 #print axioms FrontierResearch.Tail.shiftUnique
 #print axioms FrontierResearch.Tail.swapInfinite
 #print axioms FrontierResearch.Tail.identityNotConstant
+#print axioms FrontierResearch.FiniteIterates.partSub
+#print axioms FrontierResearch.FiniteIterates.generatesSub
+#print axioms FrontierResearch.FiniteIterates.markedSol
+#print axioms FrontierResearch.FiniteIterates.transfer
+#print axioms FrontierResearch.FiniteIterates.rightCut
+#print axioms FrontierResearch.FiniteIterates.revSub
+#print axioms FrontierResearch.FiniteIterates.leftCut
+#print axioms FrontierResearch.FiniteIterates.collapse
+#print axioms FrontierResearch.FiniteIterates.collision
+#print axioms FrontierResearch.FiniteIterates.fixedCandidate
+#print axioms FrontierResearch.FiniteIterates.separate
+#print axioms FrontierResearch.FiniteIterates.alternatives
+#print axioms FrontierResearch.FiniteIterates.unbounded
+#print axioms FrontierResearch.FiniteIterates.identityVaries
+#print axioms FrontierResearch.FiniteIterates.necessary
+#print axioms FrontierResearch.FiniteIterates.rawUniversal
+#print axioms FrontierResearch.FiniteIterates.sizePart
+#print axioms FrontierResearch.FiniteIterates.notFullRigid
+#print axioms FrontierResearch.FiniteIterates.extractApply
+#print axioms FrontierResearch.FiniteIterates.skipAll
+#print axioms FrontierResearch.FiniteIterates.extractVaries
+#print axioms FrontierResearch.FiniteIterates.observedRigid
+#print axioms FrontierResearch.FiniteIterates.lostAfterObservation
+#print axioms FrontierResearch.FiniteIterates.byObservation
+#print axioms FrontierResearch.FiniteIterates.identityControl
+#print axioms FrontierResearch.FiniteIterates.constantControl
