@@ -1772,6 +1772,28 @@
       "reviews": [
         "reviews/A053.md"
       ]
+    },
+    {
+      "id": "A054",
+      "title": "The exact equivalence on nonempty lists of payloads",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "unassigned",
+      "next_step": "Test whether spacing the selected positions separates different simultaneous changes.",
+      "depends_on": [
+        "A027",
+        "C021",
+        "C022",
+        "A047",
+        "A053"
+      ],
+      "evidence": [
+        "research/approaches/A054.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A054.md"
+      ]
     }
   ]
 }

@@ -324,3 +324,7 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A053 · Combine two changes
 
 13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89) · [review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/90) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/65f8eb65e3893f7912e70814b92293ebd96b44b6/research/approaches/A053.md). [A053](approaches/A053.md) tests mixed values of actual histories and counts how many different interactions must occur if all fail. For the specific period-preserving lift even one successful history is impossible when a second fixed class exists. Check whether choosing another representation can avoid this. [Issue 91](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/91) tests the full word invariant independently.
+
+### A054 · Test an entire list of changes
+
+13 December 2026 · [issue 91](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/91) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0ce3261d1a3f2a67db876256251896ce36e63198/research/approaches/A054.md). [A054](approaches/A054.md) recovers the exact equivalence on finite lists and nested children. [Issue 93](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/93) asks whether distances between changed positions let one read more than their order.

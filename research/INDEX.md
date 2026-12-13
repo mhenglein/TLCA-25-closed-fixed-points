@@ -218,6 +218,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether a change of representation can guarantee a fixed table in the finite case.
 
+- [A054: The exact equivalence on nonempty lists of payloads](../research/approaches/A054.md) (completed)
+  - Owner: unassigned
+  - Next: Test whether spacing the selected positions separates different simultaneous changes.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
