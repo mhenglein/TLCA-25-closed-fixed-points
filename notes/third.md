@@ -826,3 +826,12 @@ out on its own. Thus there is no proper intermediate subtree depending
 only on x other than x itself. This eliminates the previous literal
 internal composition. It does not rule out factorization after
 conversion, continuation passing, or other uses of the program text.
+
+## Sixth follow-up outline: rotation through the variable argument
+
+The absence of a literal split does not forbid writing a x as
+D (V x) a up to β. Enumerate all proofs of this open equation and
+all periodic choices at the reversed composition. Pass an unevaluated
+argument through the classifier stage. At the selected comparison
+use the fresh operator r in V ∘ r to recover the next input at the
+same endpoint. Check that no new layer is used.
