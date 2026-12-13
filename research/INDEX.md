@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Construct a label rule from the syntax alone or prove that every such rule gives a single label.
 
+- [A015: Reading a label from the time to expose successive layers](../research/approaches/A015.md) (active)
+  - Owner: Codex TLCA25 / clocks (#33)
+  - Next: Test whether a finite fixedness proof determines a nonconstant invariant of parallel exposure times.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

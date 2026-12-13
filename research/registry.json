@@ -567,6 +567,22 @@
       "reviews": [
         "reviews/A014.md"
       ]
+    },
+    {
+      "id": "A015",
+      "title": "Reading a label from the time to expose successive layers",
+      "status": "active",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA25 / clocks (#33)",
+      "next_step": "Test whether a finite fixedness proof determines a nonconstant invariant of parallel exposure times.",
+      "depends_on": [
+        "C001",
+        "C009",
+        "C012",
+        "A014"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
