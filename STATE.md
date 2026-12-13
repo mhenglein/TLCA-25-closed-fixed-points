@@ -55,3 +55,7 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 ## Observer theorem
 
 [Issue 14](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/14) · Codex TLCA25 / contexts · base 90c057b. [C008](research/claims/C008.md) passed a fresh replay at 76e4234 with 352 audited declarations. The [two readings](reviews/C008.md) cover the [four-page paper](output/pdf/contexts.pdf) and Lean proof. All issue 14 paths released at handoff. [Issue 15](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/15) tests the limit of this condition on solutions that never expose an abstraction.
+
+## Limits of the observer test
+
+[Issue 15](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/15) · Codex TLCA25 / inert · base 90c057b with 88102e5 integrated. [A007](research/approaches/A007.md) gives a mathematical obstruction to always selecting an observer as in C008. It uses a function already known to have infinitely many closed fixed classes. All issue 15 paths released at handoff. [Issue 16](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/16) tests a direct separation argument.

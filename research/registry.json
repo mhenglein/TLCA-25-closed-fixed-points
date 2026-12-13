@@ -247,7 +247,7 @@
       "status": "established",
       "path": "research/claims/C008.md",
       "owner": "unassigned",
-      "next_step": "Test the limit of the observer criterion on points that cannot reduce to an abstraction.",
+      "next_step": "See A007 for the limit of this test on solutions that cannot expose an abstraction.",
       "depends_on": [
         "C004",
         "C005",
@@ -262,6 +262,23 @@
       "reviews": [
         "reviews/C008.md"
       ]
+    },
+    {
+      "id": "A007",
+      "title": "Can an observer always simplify some output?",
+      "status": "completed",
+      "path": "research/approaches/A007.md",
+      "owner": "unassigned",
+      "next_step": "Use the syntax of an argument position directly, as proposed in issue 16.",
+      "depends_on": [
+        "C007",
+        "C008"
+      ],
+      "evidence": [
+        "research/approaches/A007.md",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }

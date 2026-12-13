@@ -60,3 +60,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C008 · Look at an output of the solutions
 
 13 December 2026 · [issue 14](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/14) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/94c53419ce43d1eeccf12e11472489e4d779ef82/research/claims/C008.md). Observe after decoding and before following marks. [C008](claims/C008.md) tests any single representative of an output. The example takes two different solutions for Ω and adds a copy of the generator in C007. The direct tests fail on every solution of the new function, yet a projection reveals a missing term.
+
+### A007 · Test the limits of application
+
+13 December 2026 · [issue 15](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/15) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d26879b3346bfba3821d8a282fcc2e029c0415b4/research/approaches/A007.md). Test C008 with Ω U as operator. [A007](approaches/A007.md) tracks every remaining input and advances the generator in every input before comparing sizes. The fixed classes are infinite by MPSS, but every distinguishing observer fails both output tests. This motivates following a fixed position in the syntax in issue 16.

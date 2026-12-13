@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test for a well-founded proof of compatibility for tags, or a different way to realize the code map.
 
+- [A007: Can an observer always simplify some output?](../research/approaches/A007.md) (completed)
+  - Owner: unassigned
+  - Next: Use the syntax of an argument position directly, as proposed in issue 16.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -62,7 +66,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C008: Testing the images of solutions under a closed observer](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: Test the limit of the observer criterion on points that cannot reduce to an abstraction.
+  - Next: See A007 for the limit of this test on solutions that cannot expose an abstraction.
 
 ## Experiments
 
