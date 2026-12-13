@@ -179,8 +179,7 @@ Indeed $E\,t_j\beq M_j$ for $1\le j\le m$, while $E\,(d\,t_j)\beq E\,t_0\beq A_E
 \end{proof}
 
 \section{Lean verification}
-This is an ordinary proof. The \href{\repo/blob/d27299a50db56f95efed086c67b18f8845517803/research/approaches/A047.md}{comparison argument} and \href{\repo/blob/3b91e69c5d463611e499a1ab08be1a05e253dff8/research/approaches/A048.md}{selection theorem} are outside Lean.
-The linked proofs in Lean 4.33.1 check parallel diamond, the one-round factorization and postponement, the list links, the stage and tail cases, and forward decoding. The round bound, delay argument and simulation of the program are mathematical proofs here.
+Lean 4.33.1 checks the \href{\repo/blob/d27299a50db56f95efed086c67b18f8845517803/research/approaches/A047.md}{comparison argument} in \href{\repo/blob/9f9fb4881730fa439dc320f4cd19532ba05ece9f/formal/FrontierResearch/Directed/Project.lean\#L145}{\texttt{Project.project}} and Proposition~\ref{prop:delay} in \href{\repo/blob/9f9fb4881730fa439dc320f4cd19532ba05ece9f/formal/FrontierResearch/Directed/Separate.lean\#L88}{\texttt{Separate.escape}}. Its \href{\repo/blob/9f9fb4881730fa439dc320f4cd19532ba05ece9f/formal/FrontierResearch/Directed/Delay.lean\#L146}{delay} uses $h$ unused binders and $h$ identities. It also checks the \href{\repo/blob/9f9fb4881730fa439dc320f4cd19532ba05ece9f/formal/FrontierResearch/Directed/Criteria.lean\#L45}{finite-list criterion}. The machine simulation, self-description and \href{\repo/blob/3b91e69c5d463611e499a1ab08be1a05e253dff8/research/approaches/A048.md}{selection theorem} remain ordinary proofs.
 
 \begin{thebibliography}{9}
 \bibitem{tlca}

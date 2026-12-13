@@ -9,6 +9,15 @@
       ],
       "mode": "diagnostic",
       "timeout_seconds": 120
+    },
+    {
+      "id": "E002",
+      "command": [
+        "{python}",
+        "experiments/run_e002.py"
+      ],
+      "mode": "diagnostic",
+      "timeout_seconds": 120
     }
   ]
 }
