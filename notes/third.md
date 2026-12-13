@@ -1134,3 +1134,13 @@ This includes the case of the actual program which reads the literal
 H from λx.H(x) and returns B and X₁. On this family that program
 succeeds even though its run is simulated in the classifier. The
 join search never tags X₁. This is not an algorithm for arbitrary F.
+
+## Ninth follow-up outline: absorb the recursion under a binder
+
+Change the list-end shape, keeping a single classifier. Give its
+pending application a variable-headed last argument with one argument
+of its own. Use an independent open symbol for the insertion λc.Y c.
+Enumerate periodic proofs for words with and without this insertion.
+Check that any pending comparison still goes to a smaller endpoint or
+to matching colors. Test the repair against a program using the new
+list-end syntax itself.
