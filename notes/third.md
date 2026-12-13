@@ -6,7 +6,14 @@
 
 ## Current answer for issue 88
 
-**Partial answer.** The [whole-function repair](#a-whole-function-repair-for-arbitrary-last-arguments)
+**Main result.** A [three-step construction](#matching-the-entire-function-up-to-beta)
+matches the **entire function** before the last argument up to β
+and copies the exact tail. It defeats the new repair below, and
+any version of the same comparison method excluding such a joint
+match for every closed reference input. It does not prescribe
+which input the function matches.
+
+The [whole-function repair](#a-whole-function-repair-for-arbitrary-last-arguments)
 and its [extension](#passing-the-last-argument-to-the-next-call)
 use the difference between operators to collapse whole families
 of guesses to A while preserving B and infinitely many fixed
@@ -2360,8 +2367,8 @@ using just a suffix to separate pending bodies from exposed stages.
 ## The obstruction to testing the final arguments alone
 
 **Main result of this follow-up.** One program selects three
-pairwise inequivalent fixed points on every single-classifier version
-here, **including the unbounded repair**. It needs no bound on the
+pairwise inequivalent fixed points on every earlier single-classifier
+version **through the unbounded repair**. It needs no bound on the
 selector, no search for a missing signature and no test of whether
 a guess is B. It also works on a wider family. In the comparison
 argument it suffices that pending bodies cannot end in a reduct of
@@ -3087,3 +3094,86 @@ last binder by preservation of one occurrence. Compare the whole
 function with the stage function by β using its last binder.
 Check the extended repair on this example and isolate the exact
 operator comparison defeated.
+
+## Matching the entire function up to beta
+
+**Main obstruction.** For the one-classifier record method it
+suffices to exclude pending descriptions with **both** of the
+following properties at the same last application J W.
+
+* For some closed M, J =β F_c t₁ (c M).
+* L(c) →* W.
+
+The first comparison is of the **whole function** before the last
+argument, not just the head or the result of applying it to some
+test data. The reference input ranges over all closed terms.
+The assumption does not follow merely from incompatibility with
+a protected tag or from syntactic disjointness at stage endpoints.
+
+Use the [three record descriptions](#precise-hypotheses-on-the-comparison)
+and the earlier condition that initial raw arguments can reach
+c applied to one argument. Under the stated exclusion the following
+single program produces an injective family of fixed classes
+missing every record, each with only itself as preimage.
+
+    V = λr t z.F_z t₁ (z (λb.r r t b L(b)))
+    Y(T) = λc.V V T c L(c).
+
+Here T is any closed term. There is no need for a binder consuming
+the tail. Three head steps give the literal reduction
+
+    V V T c →* F_c t₁ (c Y(T)).
+
+The untouched final argument is already L(c). This proves fixedness
+and matches the function directly, without η.
+
+**Proof of separation.** Minimize the same two kinds of conflicts
+as in the [stage-tail proof](#exact-family-and-the-three-point-program).
+The stop before supplying c after t is impossible by the
+size-decreasing variable substitution. After supplying c the
+stage is exposed. Every earlier endpoint has the form
+
+    P T′ c W,        V V →* P,   T →* T′,   L(c) →* W.
+
+It cannot meet a pending body. Indeed its whole function P T′ c
+is a reduct of V V T c and hence convertible to the displayed
+stage function with M = Y(T). This is exactly where allowing
+arbitrary closed reference inputs matters. Tags are excluded by
+arity. At stage rows 0 through 6 the penultimate argument cannot
+be bare c, including in the raw case by confluence. Row 7 has
+only one argument. Two early forms meeting give a common reduct
+of their parameters. The exposed case gives the same smaller
+comparison by the ordered path. This proves separation and
+injectivity, with the converse by congruence. A comparison with
+C Z cannot use any link from Y(T), proving the preimage claim
+as before.
+
+### Counterexample to the whole-function repair
+
+The [dependent repair](#passing-the-last-argument-to-the-next-call)
+satisfies the exclusion. At a pending call of its new test,
+J v for a fresh v is convertible to a stage with the usual
+tail G_c t₁. But F_c t₁ (c M) v is a stage with tail v.
+The right-child calculation just proved separates them for
+**every** closed M. At a pending literal end or a pending direct
+row 3 call the last argument is c, which L(c) cannot reach.
+The retained original directed proof choices have no additional
+pending abstraction cases. Thus the repaired operator still
+has the three witnesses Y(0), Y(1), Y(2), using Church numerals.
+This also works on the earlier single-classifier variants whose
+pending last arguments all reach variable heads.
+
+For the tagged anchors even the list B,Y(0) works, since the
+anchors have records. For arbitrary supplied anchors at least
+one of the three witnesses differs from both, including when
+another equals B. The proof is independent of the response of
+the simulated program. In particular the nonhalting case cannot
+remove these witnesses.
+
+**Boundary.** To defeat this test within these hypotheses, a
+method must admit a pending match to the stage tail and a whole
+function convertible to a stage function. It could still distinguish
+their actual reductions, or restrict which input M is protected.
+In particular the proof gives no match to a preassigned M such
+as u₁. This is a conditional obstruction for the record method.
+It leaves the unrestricted #88 problem and Q001 open.
