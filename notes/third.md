@@ -2342,3 +2342,158 @@ Count the spine length at all eight stops. Make the unexposed
 recursive call longer than any stage. Check the residual list in
 the unbounded repair and state the exact general limitation on
 using just a suffix to separate pending bodies from exposed stages.
+
+## The obstruction to testing the final arguments alone
+
+**Main result of this follow-up.** One program selects three
+pairwise inequivalent fixed points on every single-classifier version
+here, **including the unbounded repair**. It needs no bound on the
+selector, no search for a missing signature and no test of whether
+a guess is B. It also works on a wider family. In the comparison
+argument it suffices that pending bodies cannot end in a reduct of
+the initial stage tail. There is a second version that only needs
+exclusion of a simultaneous match to all five initial arguments.
+
+These are restrictions on which comparisons a construction admits.
+They are not hypotheses of #88. In particular they give an obstruction
+to the common proof method, not a selector for arbitrary closed F.
+
+### Exact family and the three-point program
+
+Use the one-classifier comparison hypotheses above: the input records
+include the literal ends, and their abstraction endpoints have tag,
+exposed or pending descriptions. The raw exposed case must project
+a selected argument to a record as specified above. A pending body
+cannot also be an endpoint of an ordinary exposed stage. The records
+and the selector may be infinite in number of cases and depend on
+the whole proposed guessing program. Put
+
+    L(c) = G_c t₁,        B_c(M) = F_c t₁ (c M) L(c),
+    W = λr t z d.B_z(λc.r r t c L(c)),
+    X(T) = λc.W W T c L(c).
+
+The only new assumption for this version is that a pending body
+cannot end in an argument reached from L(c). Unlike a variable-headed
+marker, L(c) itself is a legal stage tail. Use X at the three Church
+numerals zero, one and two. The syntax of L(c) is the last argument
+of the body of C opened at c. The term B_z is obtained by opening
+the same body with the indicated renaming and substituting for its
+input. Neither extraction needs to reduce C.
+
+**Proof.** Under the binder X(T) reduces to H(X(T)) in four steps.
+Minimize a failed comparison with any record or a comparison at
+inequivalent parameters, as in the missing-string proof. The same
+variable-substitution and unused-argument steps exclude all stops
+between supplying t and full exposure. The remaining early body is
+
+    P T′ c L′,             W W →* P,   T →* T′,   L(c) →* L′.
+
+It cannot meet a pending body by assumption. It cannot meet the
+one-argument tag. To exclude an exposed stage **look one argument
+earlier**. At rows 0 through 6 the penultimate argument of a stage
+descends from c M, hence is still c applied to an argument. At row 7
+there is only one argument with an abstraction as operator. Neither
+matches the bare c preceded by the application P T′.
+
+For a raw stage its penultimate argument can initially be Q rather
+than c M. Here use the additional fact satisfied by all the raw
+stages above: Q has a reduct with head c and one argument. Hence Q
+cannot reduce to bare c by confluence. After a complete block the
+new current argument is again c applied to an end. Alternatively use
+the five-argument construction below, which does not need this
+additional fact.
+
+Two early bodies at the same endpoint give T =β U from their
+respective arguments before c. At two exposed bodies the first
+join of the ordered path gives the smaller conflict already proved.
+This completes the proof. Thus X(T) misses the entire record set,
+has only itself as a preimage under every positive iterate, and
+
+    X(T) =β X(U)    if and only if    T =β U.
+
+For all earlier single-classifier versions, pending last arguments
+are c, c c or, in the unbounded repair, terms reducing to head c.
+No reduct of L(c) can meet any of these by the six-step tail
+calculation and confluence. The raw-stage check follows from the
+open head calculations with Q c or D T c. In the generated prefixes
+of the unbounded repair the last Read call remains until the final
+contraction. The fixed last binders ensure that this contraction
+already gives the stage. Thus this choice works even though every
+shape in the preceding count can occur. The list B,X(I) works for
+the tagged anchors. Three numerals work for any two supplied anchors.
+
+### Copy every argument of an actual stage
+
+One can drop the extra raw-stage fact and weaken the last-argument
+exclusion to exclusion of one joint suffix. Fix a reference input
+N, for example the protected tag u₁. With the definitions expanded
+and applications associated to the left, write
+
+    B_c(N) = D A₁(c) A₂(c) A₃(c) A₄(c) A₅(c).
+
+Here D = λx y.y (x x y) is the first half of Θ. The arguments are
+the second D, the functional supplied to Θ in F_c, t₁, c N and
+L(c), in that order. They are actual finite syntax; each may
+contain arbitrary program text. Suppose no pending body ends in
+five arguments respectively reachable from these five terms, with
+the same opened c. Only the simultaneous match is excluded. A
+pending body may match any four of the five.
+
+Replace the last L(c) of each recursive call in the displayed
+construction by the five arguments in order, and replace d by
+five unused binders. The proof only changes at the early endpoint.
+It has at least seven arguments on the left spine. T′, c and the
+five copied arguments already give seven, even when W W has
+reduced to an abstraction. The five final arguments are independent reducts
+of the copied arguments. No pending endpoint matches by hypothesis.
+
+No exposed stage can have more than five arguments. From the start
+of a block the eight possible numbers are
+
+    5, 4, 4, 5, 4, 3, 2, 1.
+
+Indeed the first three head steps of Θ applied to its functional
+give that functional applied to F_c, then the five-binder generator
+applied to F_c and G_c with the three stage arguments. Its next
+five steps consume one binder apiece and restart the block. The
+restricted suffix preserves the spine count. This applies unchanged
+to raw payloads. It proves the exclusion even though all the right
+arguments of an initial stage have been copied. The other cases
+of the proof are unchanged.
+
+More generally place **any** chosen nonempty finite string of open
+arguments last, with only c free. Add unused arguments before the
+string if necessary so that the string plus padding has length at
+least four. For each supplied argument include its own unused
+binder. The early endpoint then has at least six arguments. The
+same proof works whenever that simultaneous suffix is missing
+among pending bodies. The copied terms need not normalize, be
+closed, retain c, or even differ from each other. The six-argument
+lower bound is what replaces all those tests.
+
+### What this rules out
+
+A method which keeps these record and projection hypotheses and
+rules out pending versus exposed stages by a mismatch among the
+right arguments of the initial protected stage cannot defeat the
+five-argument program. This includes an arbitrary choice of which
+right argument to inspect, even one depending on the two histories,
+provided a simultaneous match of all five is excluded. The method
+would have to allow some pending body with **all five** compatible
+arguments and use the operator or another fact for that comparison.
+Allowing all five is necessary against this test, not sufficient.
+
+For instance, any rule keeping a computably specified finite suffix
+out of pending bodies is susceptible to the padded version. A finite
+menu with at least one absent suffix suffices as well. If there is
+no omitted suffix at all, every finite string of normal closed terms
+must occur literally at the end of some pending endpoint. These
+are necessary conditions on the descriptions actually used, not
+a claim that optional enlarged descriptions are unique.
+
+This proof does not prohibit protection based on the whole operator
+together with its arguments. Nor does it show that all possible
+classifiers have records of this form. A program producing all
+finite suffixes could evade the missing-suffix premise. Finding an
+effective escape without any such premise, or a uniform collapse
+that includes the self-only classes, is still open here.
