@@ -2802,6 +2802,294 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Injective.subBox",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.boxCongr",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.fstBox",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.sndBox",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.project",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.itCongr",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.periodicCongr",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.itAdd",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.times",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.cancelPeriodic",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.saturated",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.inBlock",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.contained",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.equalOrDisjoint",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.kernel",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.cellSub",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.bodySub",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.uniformApply",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.unfoldLift",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.mapped",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.reflects",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.injective",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.itSub",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.feedbackEq",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.forth",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.backPeriod",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.backFst",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.liftPeriod",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.samePeriods",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.backCongr",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.representation",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.dichotomyIff",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.idPeriod",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Injective.blockTest",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.noIdentity",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.noConstant",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.swapBox",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.twoCycle",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Injective.twoCycleLift",
+      "module": "FrontierResearch.Injective",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

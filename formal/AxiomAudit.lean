@@ -9,6 +9,7 @@ import FrontierResearch.Generator
 import FrontierResearch.AllPoints
 import FrontierResearch.Contexts
 import FrontierResearch.Address
+import FrontierResearch.Injective
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -395,3 +396,42 @@ import FrontierResearch.Address
 #print axioms FrontierResearch.Address.twiceProtected
 #print axioms FrontierResearch.Address.twiceInfinite
 #print axioms FrontierResearch.Address.erasedControl
+#print axioms FrontierResearch.Injective.subBox
+#print axioms FrontierResearch.Injective.boxCongr
+#print axioms FrontierResearch.Injective.fstBox
+#print axioms FrontierResearch.Injective.sndBox
+#print axioms FrontierResearch.Injective.project
+#print axioms FrontierResearch.Injective.itCongr
+#print axioms FrontierResearch.Injective.periodicCongr
+#print axioms FrontierResearch.Injective.itAdd
+#print axioms FrontierResearch.Injective.times
+#print axioms FrontierResearch.Injective.cancelPeriodic
+#print axioms FrontierResearch.Injective.saturated
+#print axioms FrontierResearch.Injective.inBlock
+#print axioms FrontierResearch.Injective.contained
+#print axioms FrontierResearch.Injective.equalOrDisjoint
+#print axioms FrontierResearch.Injective.kernel
+#print axioms FrontierResearch.Injective.cellSub
+#print axioms FrontierResearch.Injective.bodySub
+#print axioms FrontierResearch.Injective.uniformApply
+#print axioms FrontierResearch.Injective.unfoldLift
+#print axioms FrontierResearch.Injective.mapped
+#print axioms FrontierResearch.Injective.reflects
+#print axioms FrontierResearch.Injective.injective
+#print axioms FrontierResearch.Injective.itSub
+#print axioms FrontierResearch.Injective.feedbackEq
+#print axioms FrontierResearch.Injective.forth
+#print axioms FrontierResearch.Injective.backPeriod
+#print axioms FrontierResearch.Injective.backFst
+#print axioms FrontierResearch.Injective.liftPeriod
+#print axioms FrontierResearch.Injective.samePeriods
+#print axioms FrontierResearch.Injective.backCongr
+#print axioms FrontierResearch.Injective.representation
+#print axioms FrontierResearch.Injective.dichotomyIff
+#print axioms FrontierResearch.Injective.idPeriod
+#print axioms FrontierResearch.Injective.blockTest
+#print axioms FrontierResearch.Injective.noIdentity
+#print axioms FrontierResearch.Injective.noConstant
+#print axioms FrontierResearch.Injective.swapBox
+#print axioms FrontierResearch.Injective.twoCycle
+#print axioms FrontierResearch.Injective.twoCycleLift
