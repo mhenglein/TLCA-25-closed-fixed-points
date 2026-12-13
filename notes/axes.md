@@ -599,3 +599,321 @@ gives an actual good history. Thus in the absence of any good
 history (1) holds even for these coarser rows. For injective F this
 quotient changes nothing. This comparison does not transport
 histories through the periodic-class bijection of C010.
+
+## Two fixed classes · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 79ab0fd47da8ad54a391fece7786ced04d5bfd8c.
+
+Start with the periodic-class lift of C010. Insert a second, injective
+classifier in its right coordinate. Give this outer classifier all
+closed inputs as list ends, each linked only to itself. For any two
+colliding C012 loops, follow both into the same pair shape. Join the
+left components separately. In the right components use the two
+different paths through the list position for their common label.
+Test whether changing both marked payloads can produce an outer
+classifier value. Use the stage weights of C021 for that test. If the
+mixed output has finite image depth, prefix and align the actual
+paths to get arbitrarily many rows even with just one partner tag.
+Check what this would imply about a bound conditional on exactly two
+fixed classes, without assuming such a count occurs.
+
+## Any attainable nonsingleton count allows unbounded rows
+
+**Ordinary theorem.** For every closed F there is a closed H injective
+on all closed β-classes, with first projection giving a bijection of
+periodic classes preserving all return times, as in
+[C010](../research/claims/C010.md). If H has at least two fixed
+classes, the following holds for **every** i ≠ j with
+Sᵢ(H) = Sⱼ(H) = X and **every** fixed Y ≠ X.
+
+For any positive m, one actual C012 common endpoint admits m paths
+for i and one path for j giving m different mixed outputs on (Y,Y).
+It can simultaneously have m rows for each of the two tags, and
+indeed for each tag in any finite collision family of size at least
+two. All comparisons use pure β and the original untyped closed
+solutions. Here and below a lower bound of m allows additional rows.
+
+Consequently the following statements are equivalent.
+
+1. No closed combinator has exactly two closed fixed classes.
+2. Every injective closed combinator with exactly two such classes
+   has **some** pair of distinct colliding tags for which the row
+   count of the first tag is bounded over all configurations of
+   just that pair. The bound may depend on both the program and
+   the pair.
+
+Indeed 1 implies 2 vacuously. If 1 fails, apply the theorem to any
+witness. Among even the first three tags of H some two collide.
+Every colliding pair fails the proposed bound. The same argument
+works at each finite count greater than one, replacing three by one
+more than that count. This does not exhibit an attainable finite
+count above one. It identifies how strong even a nonuniform bound
+would be. It does not say that a suitable choice of representation
+could never have bounded rows.
+
+### One classifier suffices
+
+The outline used a second classifier for diagonal links. We can
+put those links directly in the classifier that implements C010.
+This makes the selected reductions explicit.
+
+Write ⟨u,v⟩ = λs.s u v with s fresh and L and R₂ for its two
+projections. In the rest of this proof R still means the C012
+decoder. On closed inputs use the equivalence ∼ that keeps equality
+and, in addition, relates
+
+    ⟨G,u⟩ ∼ ⟨G,v⟩
+
+when u and v are periodic for G and L u = L v. Take this description
+up to β on both sides. Equal pairs have equal components by projection.
+Thus two nonequality links sharing a middle class use the same G
+and agree on the projection class, proving transitivity. All tests
+here are positive finite certificates, including choices of positive
+periods and conversion proofs.
+
+Take the literal [C021](../research/claims/C021.md) classifier K
+with list ends Pₖ,Qₖ enumerating these links and also **every**
+diagonal pair M,M. Then
+
+    K M = K N   iff   M ∼ N.
+
+Indeed the least equivalence in C021 contains every required link
+and is contained in ∼. In particular the extra diagonals do not
+change the kernel. The enumeration is independent of F and H.
+
+For detail, use a natural index for either a closed syntax M or
+a tuple G,u,v with the finite certificates just described. In
+the first case output M,M. In the second valid case output
+⟨G,u⟩,⟨G,v⟩. On invalid codes output I,I for I = λx.x. There is
+no wait for a proof. Use the [list parameters](../formal/FrontierResearch/Stages.lean#L134)
+t₀ = ⟨zero,true⟩, s t = ⟨succ(L t),true⟩ and
+d t = ⟨L t,false⟩ with Church numerals and Boolean selectors.
+The closed E reads the indicated side of the output at L t.
+For a concrete implementation by representability, finite syntax
+trees, substitution, finite path checks and the program constructors
+are calculations on naturals by bounded iteration or recursion on
+smaller codes as in [A047 §4](../research/approaches/A047.md#4-make-the-entire-padded-sequence-agree).
+Produce the normal Church tree of the compiled selected term.
+Apply it to the four closed combinators J,S,K₀,I of that decoder
+(K₀ here is the constant combinator). The [forward compilation](../formal/FrontierResearch/Generator.lean#L52)
+and decoding give the selected term. Thus Pₖ = E tₖ and
+Qₖ = E (d tₖ) have exactly the required classes. This works for
+unsolvables too. Only the syntax computation evaluates a code.
+
+### The lift and its actual paths
+
+Expand the template
+
+    D = λh t.⟨F(L t), K ⟨h h,t⟩⟩       H = D D
+    A(t) = ⟨H,t⟩.
+
+Here A is a pair constructor local to this proof. Two head steps
+give H t →* ⟨F(L t), K A(t)⟩. The proof of C010 now applies directly.
+Equal images imply either equal inputs or two periodic inputs.
+In the latter case take a common multiple q of their periods and
+apply H another q−1 times. Thus H is injective. Periodic inputs with equal
+first projection have equal images by the list, hence coincide.
+For F^p z = z with p positive, choose w fixed for
+λr.R₂(H^p ⟨z,r⟩) by self-application. The positive iterate is a
+pair with components z,w. Hence ⟨z,w⟩ is periodic. Projection
+intertwines H with F, so the bijection respects all return times.
+
+Fix i,j,X as in the theorem. Write Sᵤ for Sᵤ(H) and Q for the
+compiled code of this exact H. In each loop, u = i or j, use
+
+    loop u →* p(Sᵤ) →* p(H Sᵤ) →* p(⟨F(L Sᵤ), K A(Sᵤ)⟩).
+
+Here p(z) = λy.y z. As in the earlier A047 join, the second path
+unfolds the recursive call once and uses
+[readPackRed](../formal/FrontierResearch/Generator.lean#L81)
+without touching the new recursive argument. The last path copies
+the marked argument into the two displayed components. There are
+no inherited marks in H itself. Join the first components by
+confluence since Sᵢ = Sⱼ. Keep this join separate from the second
+components, which are under the same rigid pair binder.
+
+Choose a diagonal position k with Pₖ = Qₖ = A(X). Equality here is β-conversion.
+For the second components reduce K to its literal abstraction on each payload.
+Use the stage notation
+
+    gₗ = G tₗ,     Jₗ(M) = stageₗ(M,gₗ)
+
+from [A047 §2](../research/approaches/A047.md#2-follow-one-input-of-a-list-classifier).
+Here G denotes the classifier's tail program. At each level l < k
+advance on both sides, following the old payload into J at the next
+level. This places the next item into the hole of
+
+    stageₗ(Pₗ, (hole) gₗ).
+
+At k expand only gₖ on the i side and advance on the j side.
+By [the two head paths](../formal/FrontierResearch/Links.lean#L199)
+the two subterms now read
+
+    stageₖ(A(Sᵢ), Jₖ₊₁(Qₖ) gₖ)
+    stageₖ(Pₖ,    Jₖ₊₁(A(Sⱼ)) gₖ).
+
+For k = 0 there are no surrounding stages. Join A(Sᵢ) with Pₖ
+and separately Qₖ with A(Sⱼ) by confluence. These reductions take
+place at disjoint positions. Together with the first-component join
+they give actual forward paths from the two loops to one endpoint.
+The copies arising from list entries have no inherited marks, even
+if they become syntactically identical to a marked term.
+
+On replacing the i marks with λr.p(U) and the j marks with λr.p(V)
+for any fixed U,V of H, the two joined payloads have values A(U)
+and A(V). Indeed the marked Sᵢ becomes (λr.p(U)) wᵢ R Q = H U = U,
+and the common suffix transport for one color applies to its path
+inside A(Sᵢ). The other side uses V. No opposite color entered
+either payload position. Write Z(U,V) for the changed **pair**
+inside p. The actual readout is
+
+    T(U,V) = p(Z(U,V)) R Q = H(Z(U,V)).
+
+In particular the first component need satisfy no mixed equation.
+
+### Reading the changed right component
+
+Assign w(M) = 0 if K M = K A(X), and 1 otherwise. This is a
+mathematical weight, not a decision procedure. It respects β and
+all links. For each fixed U ≠ X, w(A(U)) = 1. Otherwise the kernel
+would give equal projections of U and X and the periodic bijection
+would identify them.
+
+The [C021 stage comparison](../formal/FrontierResearch/Links.lean#L132)
+works for the following finite descriptions, which allow the stored
+stage itself to have a tail. Give a stage at l with payload M and
+tail B weight w(M) + weight(B). At level l the final gₗ or a fresh
+tail variable has weight zero. If a stage D at level l+1 is applied
+to a level-l tail B, the resulting level-l tail has weight
+
+    weight(D) − w(Pₗ) + weight(B).
+
+These are weights of source descriptions. For two stages at the same
+level having a common reduct, the weights agree, and likewise for
+two tails at the same level. Here are the induction checks for the
+extension, using the head rows in A047 §2. Induct simultaneously on
+the node count of the common reduct.
+
+* A complete stage block pushes its payload into an ordinary next
+  item and puts Pₗ at the front. The subtraction cancels this addition.
+  A pending operator at row seven has, under its binder, exactly the
+  pushed stage with a fresh final variable in place of the old tail.
+  Its body thus has weight w(M) for current payload M. Two such
+  operators compare on smaller bodies. In the visible rows compare
+  the payloads by their common reduct under the head variable.
+  Pending and visible operators have different outer constructors.
+  Compare the separate last arguments as smaller tails in both cases.
+* A final gₗ exposes Jₗ₊₁(Qₗ) gₗ at zero cost in weight since
+  w(Qₗ) = w(Pₗ). An early stop before this exposure has an operator
+  that can reach a binder. It cannot match a stage applied to a tail,
+  since the stage head rows preclude a binder reduct for **every**
+  supplied tail. A final variable also cannot match that application.
+  Two early empty stops both have weight zero. For two exposed
+  applications compare the smaller left stages and right tails,
+  subtracting the same w(Pₗ) on each side. This is where induction
+  uses the whole stored stage, even when it is not an ordinary item.
+
+The abstraction in the changed right component of Z(U,V) now has
+body weight
+
+    w(A(U)) + w(A(V)) − w(Pₖ).
+
+Indeed each surrounding stage contributes w(Pₗ) and subtracts
+exactly that amount. The chosen Pₖ has weight zero. If both U and V
+differ from X, the displayed value is two. Every K M has a literal
+abstraction with body weight at most one. Confluence and stripping
+the binder exclude equality. Thus Z(U,V) lies outside the entire
+image of H, as the right projection of an H output always lies in
+the image of K.
+
+It follows by injectivity that after m matched prefixes the actual
+mixed value lies in the image of H^(m+1) and outside the image of
+H^(m+2). In particular these values are pairwise different, even
+using only U = V = Y. They never reach a fixed class. If either
+argument is X, replay instead gives the other fixed input, as required.
+
+Take the first m choices of prefix length starting at zero. Align
+their j paths one at a time by the one-color confluence proof above,
+extending every earlier path by its common suffix. One j marking
+now distinguishes all m i rows. Reverse the roles for the other
+bound. To combine finitely many such constructions for tags at the
+same anchor, join their uncolored endpoints by confluence and carry
+all paths forward. Each comparison keeps its two marks and its
+value. This establishes the theorem.
+
+In fact start from **any** prescribed finite configuration of those
+tags. For each of its paths b of tag j and each other tag i, attach
+the m prefixed joins for i,j by aligning their j paths to the current
+continuation of b. Each attachment extends the entire current
+configuration by one common suffix on its side. At the end, against
+each prescribed b there are m distinct effects for i. The original
+endpoint has moved by a single common suffix. Thus requiring an
+arbitrarily long specified initial history on the partner cannot
+by itself bound the rows. This does not claim a bound fails at every
+fixed endpoint, which has only finitely many subsets of sites.
+
+### A nonvacuous infinite test of the lift
+
+We can also force every tag to collide in an unconditional example
+with infinitely many fixed classes. This checks the path construction
+without requiring an example at a new count.
+
+Use the notation of [A047 §§3–4](../research/approaches/A047.md)
+for a **different** classifier F = C_E, with Church indices,
+successor and constant-zero partner. Let H(F) mean the literal
+D D template above with this F inserted. The classifier K in that
+template is already fixed independently of E. Use the A047 templates
+w(t) and T(u,Q) for the tag and the decoded tagged solution,
+respectively. In this paragraph w is the tag constructor, not the
+weight. Write q(M) for the normal tree of the compiled syntax of M.
+
+Make the following change to A047's code generator. On a code of a
+closed B return the normal tree
+
+    g ⟦B⟧ →* q(H(C_{B ⟦B⟧})).
+
+This only replaces one fixed outer syntax template in the finite
+calculation of A047 §4. Use its same fallback on malformed input.
+Set
+
+    B₀ = λb t.L (T(w(t),g b))        E = B₀ ⟦B₀⟧
+    F = C_E                          H = H(F)
+    U(t) = L (T(w(t),q(H))).
+
+The projection L is the first Church projection throughout.
+Expand the templates before binding. The code substitution uses
+the syntax of B₀ as data and does not call g to build that syntax.
+The path E t →* U(t) has bounded cost independent of t because the
+code input to g is fixed and t need not be reduced. Also
+
+    U(t) →* L (H T(w(t),q(H))) →* F U(t) → L_E(U(t)),
+
+where L_E is the literal output abstraction of F. The first path
+is the forward decoder on the recursive call. The second unfolds
+D D and projects the first component, ignoring the other one.
+Again they have a single bound independent of t. In particular
+no evaluation of w(t) or of K is needed. Use E t and U(t) for t
+among the indices and their literal partner expressions as the
+competitors in A047 §3. They include every end and the displayed
+paths give the required uniform comparison to L_E of a competitor.
+The separation theorem yields infinitely many fixed classes of F,
+hence of H.
+
+On the other hand E tₖ = L Sₖ(H) by normalization of the tag,
+and E (d tₖ) = L S₀(H). These projections are fixed by F. Since
+F identifies the two ends, their fixedness makes the projections
+equal. Uniqueness of the periodic lift gives Sₖ(H) = S₀(H) for
+every k. Thus the row conclusion applies at every tag pair here.
+On the singleton control there is no second Y, and every row is
+identical on the only fixed pair.
+
+### What is still open
+
+No new finite count follows. A universal row bound for the two-class
+case would already exclude that count. The construction does not
+exclude good histories even for the very same tags that have
+arbitrarily many distinguishable bad ones. The next question is
+whether one can select a restricted family of paths with small row
+counts while retaining the prefix and alignment operations used in
+the counting proof.
