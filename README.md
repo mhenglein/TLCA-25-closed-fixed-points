@@ -1,6 +1,6 @@
 # TLCA 25 · Closed fixed points
 
-[Three-page paper](output/pdf/head.pdf) · [Lean proof](formal/FrontierResearch/Head.lean) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Four-page paper](output/pdf/head.pdf) · [Lean proof](formal/FrontierResearch/Head.lean) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
 **A closed function has infinitely many closed fixed points if it has a head normal form beginning with its first argument**, as in λx y. x (y x). This includes arbitrary arguments, even ones that never normalize. We count β-equivalence classes throughout.
 

@@ -49,51 +49,85 @@ The second copy can evolve independently. Even before supplying $P$, reduction m
 
 {\small Lean declarations: \lean{279}{taggedFixed}, \lean{295}{duplication} and \lean{289}{firstArgument}.}
 \newpage
-\topline{Proof \quad Preservation}
-\sect{3\quad A grammar for reducts}
-For a term $h$, write $W(h)$ for the least set containing $h$ and closed under
+\topline{Proof \quad Syntax and substitution}
+\sect{3\quad Two inductive definitions}
+All terms in the proof may be open. A judgment holds if it has a finite derivation by the displayed rules, up to consistent renaming of bound variables. We choose every binder fresh for the surrounding free variables, except those it is to bind. For a term $h$ define $W(h)$ by
 \[
- A\longmapsto A\,U,\qquad A\longmapsto\lambda y.A
+ \frac{}{h\in W(h)}\qquad
+ \frac{A\in W(h)}{A\,U\in W(h)}\qquad
+ \frac{A\in W(h)\quad y\notin\mathrm{FV}(h)}{\lambda y.A\in W(h)} .
 \]
-where $U$ is arbitrary and $y$ is fresh for $h$. In the second rule $y$ may occur in the added arguments. Work up to renaming throughout. In particular $B\in W(x)$. Call $G$ a guard if
+Thus $U$ is arbitrary and an added abstraction may bind occurrences in earlier right arguments. Reading the body $B$ on page 1 from $x$ outwards gives $B\in W(x)$. Call $G$ a guard if
 \[
- G=\lambda u\,p.C,\qquad C\in W(u\,u\,p).
+ G=\lambda u\,p.C,\qquad u\ne p,\qquad C\in W(u\,u\,p).
 \]
-The construction on page 1 gives such a $D$. We permit free variables elsewhere in a guard, so that the grammar also works inside binders.
+Define $H(t)$ simultaneously for all terms $t$ by four rules. In order these are seed, transfer, application and abstraction.
+\[
+ \frac{G,G'\ \text{guards}}{G\,G'\,t\in H(t)}
+ \qquad
+ \frac{A\in H(p)\quad p\notin\mathrm{FV}(t)}{(\lambda p.A)t\in H(t)}
+\]
+\[
+ \frac{A\in H(t)}{A\,U\in H(t)}\qquad
+ \frac{A\in H(t)\quad y\notin\mathrm{FV}(t)}{\lambda y.A\in H(t)} .
+\]
+We say a term is marked when it belongs to some $H(t)$. If $L\in H(t)$, then $t$ occurs as a subterm without capture of its free variables. This follows directly by the four rules. Thus $W(L)\subseteq H(t)$, by induction on the three rules for $W$.
 
-For any term $t$, define $H(t)$ simultaneously by the four rules below. All side arguments are arbitrary. In the transfer rule $p$ is fresh for $t$.
-\[
-\begin{array}{lll}
-  G\,G'\,t\in H(t)&G,G'\text{ guards}&\text{seed}\\
-  (\lambda p.A)t\in H(t)&A\in H(p)&\text{transfer}\\
-  A\,U\in H(t)&A\in H(t)&\text{application}\\
-  \lambda y.A\in H(t)&A\in H(t),\quad y\notin\mathrm{FV}(t)&\text{abstraction}
-\end{array}
-\]
-\textbf{Substitution.} A simultaneous substitution $\sigma$ maps $W(h)$ into $W(h\sigma)$, guards to guards and $H(t)$ into $H(t\sigma)$. Induct on the rules, first renaming binders away from the substitution. In particular the transfer binder still binds the local parameter. Also, $A\in H(t)$ implies $W(A)\subseteq H(t)$ when the added binders avoid $t$.
+\sect{4\quad Substitution}
+Use simultaneous, capture-avoiding substitution $\sigma$ of finite support. Before descending under a binder, rename it consistently in the premise to avoid the domain and the free variables of all images of $\sigma$, as well as the free variables of the outside parameter. This is possible by the infinite supply of names. The rules are invariant under permutations of names, by induction.
 
-\textbf{Preservation.} Each guard stays a guard under a step. Indeed $u\,u\,p$ has no redex. In a surrounding application a contraction at its root substitutes into the body of an added abstraction. Its binder is fresh for $u\,u\,p$, so substitution preserves the required head. All other steps follow by induction on the surrounding rules.
+If $A\in W(h)$ then $A\sigma\in W(h\sigma)$. The base is immediate, application adds $U\sigma$, and the fresh binder is still absent from $h\sigma$. Applying this fact under both guard binders preserves a guard since $\sigma$ now fixes $u,u,p$. In particular $D$ is a guard by substituting $u\,u\,p$ for $x$ in $B$.
 
-For $t$ a variable or a $P_i$, a step from $H(t)$ stays in $H(t)$. Induct on the rule. In a seed the two guards can reduce separately and $t$ cannot reduce. Contracting $G\,G'$ gives
+If $A\in H(t)$ then $A\sigma\in H(t\sigma)$. Induct on the four rules. Seeds use preservation of guards. For a transfer, rename its binder to $q$ as above. The premise becomes a body in $H(q)$ and stays there since $q\sigma=q$. Now $q$ is fresh for $t\sigma$, so transfer applies. Application and abstraction follow as for $W$.
+\newpage
+\topline{Proof \quad Reduction}
+\sect{5\quad Preserving the parameter}
+\textbf{Lemma 1.} For variables $u,p$, a step from $W(u\,u\,p)$ stays in that set.
+
+Write $h=u\,u\,p$. Induct on the derivation of $L\in W(h)$. The base $h$ has no redex. Under an abstraction the claim follows by induction on its body. In an application $A\,U$, a step in $U$ changes only an arbitrary right argument, and a step in $A$ uses induction. A root contraction requires $A=\lambda y.C$. The only rule yielding that shape in $W(h)$ is abstraction, since $h$ is an application. Hence $C\in W(h)$ and $y$ is absent from $h$. Section 4 gives $C[y:=U]\in W(h)$. This exhausts all positions. It follows that every step in a guard preserves its two outer binders and its guard property. We do not assert preservation for an arbitrary reducible $h$.
+
+\textbf{Lemma 2.} For $t$ a variable or one of the $P_i$, a step from $H(t)$ stays in $H(t)$.
+
+Induct on the last rule, allowing either kind of parameter throughout. In both cases the parameter is normal.
+
+\textit{Seed.} Either guard may reduce by Lemma 1. The only remaining redex is $G\,G'$. Contracting it inside the seed gives
 \[
- (\lambda p.C[u:=G'])\,t,\qquad C[u:=G']\in W(G'\,G'\,p).
+ (\lambda p.C[u:=G'])\,t,\qquad C[u:=G']\in W(G'\,G'\,p)
 \]
-Here $p$ is chosen fresh for $G'$ and $t$. The body lies in $H(p)$ by the seed and surrounding rules. This gives precisely the transfer case.
+by Section 4, taking $p$ fresh for $G'$ and $t$. Now $G'\,G'\,p\in H(p)$ by seed. Its surroundings preserve membership by Section 3. Thus the result is a transfer.
+
+\textit{Transfer.} A step in the body preserves $H(p)$ by induction with a variable parameter. A root step gives $A[p:=t]\in H(t)$ by substitution.
+
+\textit{Application.} For $A\,U$ a step in $U$ is unrestricted and a step in $A$ uses induction. A root step requires $A=\lambda y.C$. Only the abstraction rule of $H$ yields that shape, so $C\in H(t)$ and $y$ is fresh for $t$. Thus $C[y:=U]\in H(t)$.
+
+\textit{Abstraction.} The step lies in the body and the freshness condition is unchanged. This finishes the induction.
+
+In particular every reduct of $X_{P_i}$ is in $H(P_i)$. Each is closed since contraction introduces no new free variables. The open judgments above allow us to reason inside the reduct, where pieces need not be closed.
+
+{\small Lean checks the stronger parallel step statements \lean{30}{Wrap.preserve} and \lean{131}{Mark.preserve}.}
 \newpage
 \topline{Proof \quad Separation and scope}
-For a transfer, a step in the body preserves $H(p)$ by induction. Contracting the transfer gives $A[p:=t]\in H(t)$. In an ordinary application, a root step requires an abstraction on the left. Only the abstraction rule produces one, with binder fresh for $t$, so substitution again preserves $H(t)$. Steps in side arguments are unrestricted. The remaining steps follow by induction. This proves preservation for any finite reduction.
+\sect{6\quad Recovering the parameter}
+Follow abstraction bodies and left application children until reaching a variable. Record that variable if it is free in the term being examined, and a blank otherwise. This test is invariant under renaming bound variables.
 
-\sect{4\quad Recovering the parameter}
-Follow abstraction bodies and left application children until reaching a variable. Call it the free head if it is free in the term being examined. A guard has no free head, but removing its first binder exposes $u$ as free head. A member of $H(t)$ has no free head by induction on its derivation. In the transfer case even the body $A$ lacks one.
+\textbf{Lemma 3.} No guard and no application $G\,G'$ of two guards is marked.
 
-Consequently no guard belongs to any $H(t)$. Neither does $G\,G'$ for guards $G,G'$. A seed would require $G$ to be an application, a transfer would require its body to have no free head after removing its first binder, and ordinary application would require $G$ itself to be marked.
+Every $C\in W(u\,u\,p)$ records $u$. The base does, a right argument has no effect, and an added binder cannot bind $u$. Thus a guard records a blank, but opening its first abstraction with a fresh variable $a$ gives a body recording $a$.
 
-\textbf{Uniqueness.} If $L\in H(t)\cap H(s)$ then $t=s$ up to renaming. Induct on the size of $L$. Two seed readings or two transfer readings give the same last argument. A seed and transfer have differently shaped left children. A seed and ordinary application would require $G\,G'$ to be marked. For a transfer $(\lambda p.A)t$ read also as ordinary application, $A$ would belong both to $H(p)$ and to $H(s)$ with $p$ fresh for $s$. Induction gives $p=s$, impossible. For two applications apply induction to their left children. For two abstractions compare the bodies using a common fresh binder.
+Every marked term records a blank. For a seed the path reaches its left guard. For transfer the body already records a blank by induction. Application and abstraction preserve a blank. If a guard were marked, the last rule would be abstraction, making its opened body marked. This contradicts its record $a$.
 
-By Church--Rosser, convertible $X_{P_i}$ and $X_{P_j}$ have a common reduct. Preservation and uniqueness give $P_i=P_j$, hence $i=j$. Finite syntax gives the countable upper bound. \hfill$\square$
+For $G\,G'$ the seed rule would make $G$ an application. Transfer would make the opened body of $G$ marked, again impossible. Application would make $G$ marked, and abstraction has the wrong shape. This proves both exclusions.
 
-{\small Lean handles parallel steps in \lean{131}{Mark.preserve}, followed by \lean{217}{Mark.unique} and \lean{248}{separate}. See also the \href{\repo/blob/08c1079690da58949580dc3a2ab66c8dbea7be59/formal/FrontierResearch.lean}{confluence and countability proofs}.}
+\textbf{Lemma 4.} If $L\in H(t)\cap H(s)$, then $t=s$ up to bound renaming.
 
-\sect{5\quad What remains}
-\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open here. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} cover a normal fixed point. \href{https://doi.org/10.1093/logcom/exz013}{Manzonetto et al.}, Example 2.7 and Sections 3--4, use parameterized fixed point combinators, prove the open dichotomy and treat several closed cases. Our proof needs the first argument at the head. It leaves, for example, a later bound head variable with recursion inside its arguments. We claim no priority.
+Induct on the size of $L$. Two seeds or two transfers give the same last argument. A seed and transfer have differently shaped left children. A seed and ordinary application would make a pair of guards marked, contrary to Lemma 3.
+
+For a transfer and an ordinary application, open their common left abstraction using a single variable $a$ fresh for both parameters and both derivations. The opened body lies in $H(a)$ by transfer and in $H(s)$ by inversion of the ordinary reading, since only abstraction produces a lambda. Induction gives $a=s$, impossible by freshness. The reversed cases follow by symmetry. Two ordinary applications agree by induction on their left children. Two abstractions agree by induction on the bodies opened with a common fresh variable, leaving both outside parameters unchanged. No other shapes overlap.
+
+By Church--Rosser, convertible $X_{P_i}$ and $X_{P_j}$ have a common reduct. Lemmas 2 and 4 give $P_i=P_j$, hence $i=j$. Finite syntax gives the countable upper bound. \hfill$\square$
+
+{\small See \lean{217}{Mark.unique}, \lean{248}{separate} and the \href{\repo/blob/08c1079690da58949580dc3a2ab66c8dbea7be59/formal/FrontierResearch.lean}{confluence and countability proofs}.}
+
+\sect{7\quad What remains}
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open here. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} cover a normal fixed point. \href{https://doi.org/10.1093/logcom/exz013}{Manzonetto et al.}, Example 2.7 and Sections 3--4, use parameterized fixed point combinators, prove the open dichotomy and treat several closed cases. The proof here leaves later head variables and bodies without a head normal form. We claim no priority.
 \end{document}
