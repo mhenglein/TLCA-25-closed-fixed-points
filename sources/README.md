@@ -249,3 +249,12 @@ Checked 13 December 2026 for [C017](../research/claims/C017.md).
 * Rémy Cerda, Giulio Manzonetto and Alexis Saurin, [Ohana Trees and Taylor Expansion for the λI-Calculus](https://doi.org/10.4230/LIPIcs.FSCD.2025.12), FSCD 2025. [PDF](https://drops.dagstuhl.de/storage/00lipics/lipics-vol337-fscd2025/LIPIcs.FSCD.2025.12/LIPIcs.FSCD.2025.12.pdf#page=5), SHA-256 `922db015395da1df2555722d30a606606c5758a69dd67ff8b423c44f7c51ff1d`. Definition 3 and (1), pp. 12:4–5, discuss combinators with a passive parameter. See §2.2, Definition 6 and Remark 7 on pp. 12:5–6 for the λI convention and free variables. We use forward preservation for λI-terms. In the full calculus an inverse step from I to (λu.I) I introduces an unused binder.
 
 The solution terms in C017 may use the full calculus. The proof specializes the recursion to the given function before adding a rigid closed marker with a vacuous abstraction inside it. The Lean proof includes the preservation and separation arguments. The searches on closed fixed classes, the λI calculus and parameterized fixed point combinators did not establish priority for this particular formulation.
+
+### One unused binder
+
+Checked 13 December 2026 for [C018](../research/claims/C018.md).
+
+* The [bracket abstraction and opposite composition references](#a-normal-combinator-can-carry-any-fixed-set) concern two steps in [C003](../research/claims/C003.md). Here the exact clauses matter, especially [the application clause](../formal/FrontierResearch/Factor.lean#L30) for subtrees independent of the variable. Optimizing an entire constant subtree to one application of K could change the syntax. We specialize the literal compiler to [the input of C007](../formal/FrontierResearch/AllPoints.lean#L189).
+* For zero unused binders see the [λI sources](#nonerasing-functions) and the [closed marker result](../research/claims/C017.md). The original [question, p. 1](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) recalls a result assuming a normal fixed point. The function in C018 is normal but has no normal fixed point. Every normal form is recurrent.
+
+Searches on a single vacuous binder, restricted occurrences of K, λI, combinatory bases, simply typed normal forms and fixed classes did not establish priority. The statement here concerns a fixed-set bijection. No restricted-basis theorem is assumed.

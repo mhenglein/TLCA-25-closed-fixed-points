@@ -152,3 +152,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C017 · Force a recognizable unused binder to survive
 
 13 December 2026 · [issue 42](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/42) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/f1877c70ab93b716f18eef07fc33814e98a9d8aa/research/claims/C017.md). [C017](claims/C017.md) uses an open λI term with one free variable. Reductions preserve both the λI property and the occurrence of that variable. Fill it with a rigid argument containing a single unused binder. Lift reductions and read the index from the binder in any common reduct. Next check whether the normal encoding of C007 needs even two unused binders.
+
+### C018 · Count the unused binders in C007
+
+13 December 2026 · [issue 43](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/43) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ee31cab80a1a4ff6fb57dd104ea110cb74689135/research/claims/C018.md). [C018](claims/C018.md) uses a direct count on syntax. The two outer abstractions suffice to make every code argument occur. The runner has exactly one unused binder. Every attainable count survives both changes of variables, including all fixed classes outside any proposed witness list. Static counts alone leave the problem at one unused binder.
