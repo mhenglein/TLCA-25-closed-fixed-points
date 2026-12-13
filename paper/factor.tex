@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One simple type suffices for every closed fixed-point count}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\lean}[2]{\href{\repo/blob/e7940e2f5c9c4f0df3e5930f08a3e24dcec9a076/formal/FrontierResearch/Factor.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\begin{document}
+\topline{Equivalence \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}One simple type suffices for every\\[3pt]closed fixed-point count\par}
+\medskip
+\textbf{Theorem.} For every closed untyped $\lambda$-term $F$ we can construct a closed
+$\beta$-normal term
+\[
+             G=\lambda x\,y.\ y\,(x\,P\,Q)
+\]
+whose set of closed fixed points modulo $\beta$ is in bijection with that of $F$.
+Only $Q$ varies. All these $G$ have the same simple type. The variable $x$ occurs once.
+
+The type describes $G$ alone. In the equation $G\,X\beq X$, the solution $X$ is any closed untyped term. We use finite syntax up to bound renaming, capture-avoiding $\beta$-conversion under all contexts and no $\eta$ rule.
+
+\sect{1\quad The two maps}
+Choose closed $P,Q$ such that $P\,Z\,Q\beq F\,Z$ for every closed $Z$. Page 2 gives the construction. Define
+\[
+     B(Z)=\lambda y.y\,Z,\qquad R(X)=X\,P\,Q .
+\]
+Both maps respect $\beta$-conversion by congruence. Two calculations give
+\[
+ \begin{aligned}
+   R(B(Z))&=(\lambda y.y\,Z)\,P\,Q\many P\,Z\,Q\beq F\,Z,\\
+   B(R(X))&=\lambda y.y\,(X\,P\,Q)\beq G\,X.
+ \end{aligned}
+\]
+If $F\,Z\beq Z$ then $R(B(Z))\beq Z$. Applying $B$ gives $G(B(Z))\beq B(Z)$. Conversely, if $G\,X\beq X$ then $B(R(X))\beq X$. Applying $R$ gives $F(R(X))\beq R(X)$. Thus each map sends fixed points to fixed points, and the same two calculations show that they are inverse on the classes. In particular every solution of the new equation is accounted for.
+
+\sect{2\quad Two examples}
+For $F=I=\lambda z.z$, take $Q=\lambda a\,s\,k\,i.i$. With the $P$ below, $P\,Z\,Q$ reduces to $I\,Z$. Every $B(Z)$ is fixed by $G$. Start with $s_0=u$ and set $s_{n+1}=u\,s_n$. The terms $Z_n=\lambda u.s_n$ are distinct closed normal forms, hence inequivalent by Church--Rosser. So the $B(Z_n)$ are pairwise inequivalent since $R$ recovers each $Z_n$.
+
+For $F=\lambda z.I$, take $Q=\lambda a\,s\,k\,i.a\,k\,i$. Now $P\,Z\,Q$ reduces to $K\,I\,Z$ and then to $I$. All solutions of $G$ belong to the single class of $B(I)$. Here $R(B(Z))$ need not equal $Z$ outside the fixed set.
+
+{\small Lean: \lean{197}{fixedIso}, \lean{307}{identityCase}, \lean{314}{constantCase}, \lean{321}{outside}.}
+
+\newpage
+\topline{Proof \quad Construction and typing}
+\sect{3\quad Carry the application tree as data}
+Put $I=\lambda u.u$, $K=\lambda u\,v.u$, $S=\lambda f\,g\,u.f\,u\,(g\,u)$ and $J=\lambda f\,u.f\,u$.
+Translate $F$ to a finite tree $e$ of applications with leaves $S,K,I$. To see this explicitly, keep variables and applications and translate each abstraction $\lambda x.M$ by applying the following rules to the translated body:
+\[
+ [x]x=I,\qquad [x]c=K\,c\quad(c\text{ any other leaf}),\qquad
+ [x](L\,N)=S\,([x]L)\,([x]N).
+\]
+Interpret the tree by ordinary application. Its interpretation, written $|e|$, is $\beta$-convertible to $F$. Indeed $|[x]M|\beq\lambda x.|M|$ by induction. Both leaf cases are immediate. For the node case, put $U=|[x]L|$ and $V=|[x]N|$. For fresh $z$,
+\[
+ S\,U\,V\many\lambda z.U\,z\,(V\,z)
+ \beq\lambda z.|L|[x:=z]\,(|N|[x:=z]).
+\]
+This is the required abstraction up to renaming. Induction on the original term completes the translation. No free variable remains since $F$ is closed.
+
+Write $E$ for $e$ with leaves replaced by $s,k,i$ and every node with children $A,B$ written $a\,A\,B$. Define
+\[
+  Q=\lambda a\,s\,k\,i.E,\qquad P=\lambda z\,q.q\,J\,S\,K\,I\,z .
+\]
+Then $Q\,J\,S\,K\,I\beq |e|$ by induction, since $J\,A\,B\many A\,B$.
+So
+\[
+ P\,Z\,Q\many Q\,J\,S\,K\,I\,Z\beq F\,Z .
+\]
+All applications in $P$, $Q$ and the displayed $G$ have variable heads, including those inside the four constants.
+
+\sect{4\quad One type}
+Let $o$ be a base type. Arrows associate right. Put
+\[
+\begin{aligned}
+ i'&=o\to o,& k'&=o\to o\to o,&
+ s'&=k'\to i'\to o\to o,& j'&=i'\to o\to o .
+\end{aligned}
+\]
+These type $I,K,S,J$, respectively. Each subtree of $E$ has type $o$ when $a:k'$ and $s,k,i:o$. Directly,
+\[
+\begin{aligned}
+ Q &: D=k'\to o\to o\to o\to o,\\
+ P &: C=o\to (j'\to s'\to k'\to i'\to o\to o)\to o,\\
+ G &: (C\to D\to o)\to i'\to o .
+\end{aligned}
+\]
+The family therefore realizes every count that occurs. It remains open here whether any finite count above one occurs. \hfill$\square$
+
+{\small \lean{281}{representation} and \lean{299}{dichotomyIff}. See \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25},
+\href{https://plato.stanford.edu/entries/logic-combinatory/\#ExisFixePoinCombComp}{bracket abstraction} and \href{https://www.cip.ifi.lmu.de/~grinberg/t/20f/mps.pdf\#page=762}{Grinberg, Ex.~7.7.1}.}
+\end{document}
