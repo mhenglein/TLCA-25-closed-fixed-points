@@ -67,9 +67,9 @@ The forward direction matters. Take distinct normal tags $w_i=\lambda t.d_i$ wit
 \]
 The seed $R_i$ unfolds to $\lambda p.B(S_i)$ in one step. Thus $S_i\many L(B(S_i))\many G S_i$, so every $S_i$ is fixed for $F$. Also every $R_i$ generates $U$. Unfold the $S_i$ in its body to $G S_i$ and stop before erasing $U$. Hence every seed generates every closed $D$.
 
-If no two $S_i$ coincide up to $\beta$, we have our infinite sequence. Otherwise choose $i\ne j$ with $S_i\beq S_j$. There is a bound $b$ such that for each $n\ge b$ a single term $M$ in two variables satisfies
+If no two $S_i$ coincide up to $\beta$, we have our infinite sequence. Otherwise choose $i\ne j$ with $S_i\beq S_j$. There is a bound $b$ independent of $n,H,W,D$. For each $n\ge b$ one term $M_n$ in two variables satisfies
 \[
- M[X,S_j]\beq G^n X\beq M[S_i,X]\qquad(X\text{ closed}). \tag{2}
+ M_n[X,S_j]\beq G^n X\beq M_n[S_i,X]\qquad(X\text{ closed}). \tag{2}
 \]
 Indeed, join $R_i w_i$ and $R_j w_j$, which are convertible to $B(S_i)$ and $B(S_j)$. At the join their tracked seeds are disjoint, since the seeds differ and their proper subterms are normal. In each history replace the seeds by the remaining layers up to a common depth. Use separate variables. Restoring one solution restores its layers up to $\beta$ and leaves the other iteration. The linked proof gives (2) after applying $L$.
 
@@ -78,7 +78,7 @@ Indeed, join $R_i w_i$ and $R_j w_j$, which are convertible to $B(S_i)$ and $B(S
 \newpage
 \topline{Keeping a variable free \quad 3}
 \sect{3\quad Why start at $\Omega$?}
-Fix $n\ge b$, $H$ and a closed $W\beq H(F^n\Omega)$. Suppose $W$ fails to generate some closed term $D$. Put $V[x,y]=H(M[x,y])$. By (2)
+Fix $n\ge b$, $H$ and a closed $W\beq H(F^n\Omega)$. Suppose $W$ fails to generate some closed term $D$. Put $V[x,y]=H(M_n[x,y])$. By (2)
 \[
  V[\Omega,S_j]\beq W\beq V[S_i,\Omega].
 \]
@@ -86,25 +86,25 @@ Join $V[\Omega,S_j]$ and $W$ by confluence. The first path lifts to a reduction 
 \[
  V[x,S_j]\many q(x), \qquad W\many q(\Omega). \tag{3}
 \]
-To see this, follow the displayed copies of $\Omega$. A contraction inside one of them reproduces it. A contraction outside them also works with $x$ in their place, since no such copy can become an abstraction. The outside step can duplicate or erase the copies. All substitutions avoid capture. This induction also covers reduction under binders.
+Here $q$ has at most $x$ free and $q(\Omega)$ means literal substitution up to bound names. Induct along the first path. Initially use $V[x,S_j]$. If the current term is $r[\Omega/x]$, a step inside a substituted copy reproduces it, so retain $r$. Otherwise the redex already occurs in $r$, since a substituted copy cannot expose a binder at its root. Contract it there too. Rename binders away from $x$ before descending or substituting. The result $r'$ has at most $x$ free, and $r'[\Omega/x]$ is the next term, since substitution copies and erases whole occurrences in the same places.
 
 There can be no literal $R_j$ in $q(x)$. It is closed, so substituting $\Omega$ would preserve it in $q(\Omega)$ and allow a further reduction generating $D$.
 
 \sect{4\quad Cut only the marked seed}
-In the open reduction in (3), initially mark only the $R_j$ in each inserted $S_j=L(R_j w_j)$. Track copies through steps. At an unfolding mark the new seed in the body and increase its depth by one, starting at zero. The proper subterms of a seed are normal. No mark survives at the end.
+In (3) mark only the $R_j$ of each inserted $S_j=L(R_j w_j)$ at depth zero. A step outside marks copies or erases them with the syntax. No proper subterm of a seed can step, by normality of $P,Q,w_j$ and the variable heads in $V_j$. Thus an internal step unfolds the whole seed. Mark only its successor in the body, one level deeper. No mark survives in $q(x)$.
 
 Choose $m$ at least every depth reached, including those of erased copies. Write $A(t)=B(L(t))$ and $K a=\lambda p.a$ with fresh $p$. In a second reading of the path replace each marked seed at depth $d$ by
 \[
  K(A^{m-d} B(Y)),\qquad Y\text{ any closed term}.
 \]
-All outside steps still work. An unfolding is respected up to conversion, since $K(A(t))\beq\lambda p.B(L((K t)w_j))$ for closed $t$. Both readings finish at the same $q(x)$. The free $x$ is still arbitrary.
+A marked seed is an application, so it cannot be the abstraction head of an outside redex. That step still works with closed replacements. Ignore any newly created redexes. An unfolding is respected up to conversion, since $K(A(t))\beq\lambda p.B(L((K t)w_j))$ for closed $t$. This gives a conversion, possibly with backward steps, to the same $q(x)$ with $x$ arbitrary.
 
 {\small Lean \enspace \dep{Probes}{79}{pullRed}, \lean{20}{partSub}, \lean{27}{generatesSub}, \lean{39}{markedSol} and \lean{48}{transfer}.}
 
 \newpage
 \topline{Comparing the two cuts \quad 4}
 \sect{5\quad Constancy at a later depth}
-The initial replacement inside $S_j$ gives $L((K(A^m B(Y)))w_j)\beq G^{m+1}Y$ by $m+1$ uses of $L(B(a))\many G a$. Now fill $x$ by $X$. This proves the first line below. Repeat with $V[S_i,y]$ for the second. Take $m$ large enough for both paths, and put $t=m+1$. For all closed $X,Y$,
+The initial replacement inside $S_j$ gives $L((K(A^m B(Y)))w_j)\beq G^{m+1}Y$ by $m+1$ uses of $L(B(a))\many G a$. Now fill $x$ by $X$. This proves the first line below. Repeat with $V[S_i,y]$ for the second. After fixing both paths take one $m$ large enough for both, and put $t=m+1$. These can depend on $n,H,W,D$. For all closed $X,Y$,
 \begin{align*}
  V[X,G^t Y]&\beq V[X,S_j]\beq H(G^n X),\\
  V[G^t X,Y]&\beq V[S_i,Y]\beq H(G^n Y).
@@ -122,7 +122,7 @@ Let $\pair{a}{b}=\lambda s.s\,a\,b$, $I=\lambda z.z$, $J=\lambda u.I$. Use the s
 \]
 For $n\ge1$ every representative of $F^n\Omega$ generates every closed term. Indeed every reduct of the displayed pair keeps a reduct of $U$ as its first component. Every such reduct still generates all terms, by the \prior{allpoints}{generator proof}, p.~2. Confluence transfers this to any representative.
 
-But $H(F X)\beq H X$ and $H\pair{U}{a}\beq a$, so $H$ varies. At every depth the observed value on $\Omega$ has representative $\Omega J$. This reduces only to itself and cannot generate a larger term. We obtain infinitely many fixed classes. Directly, every $\pair{U}{a}$ is fixed and $H$ recovers $a$. For a constant $F$ no $H$ varies. The test then gives no infinite family.
+But $H(F X)\beq H X$ and $H\pair{U}{a}\beq a$, so $H$ varies by taking $a=I,K$ (distinct normal forms). At every depth the observed value on $\Omega$ has representative $\Omega J$. This reduces only to itself and lacks $K$. We obtain infinitely many fixed classes. Directly, every $\pair{U}{a}$ is fixed and $H$ recovers $a$. For a constant $F$ no $H$ varies. The test then gives no infinite family.
 
 {\small \raggedright Lean \enspace \dep{Tail}{76}{truncClosed}, \lean{72}{rightCut}, \lean{105}{leftCut}, \lean{115}{collapse}, \lean{136}{collision}, \lean{205}{rawUniversal}, \lean{237}{extractVaries}, \lean{251}{lostAfterObservation}, \lean{254}{byObservation} and \lean{267}{constantControl}.\par}
 \end{document}

@@ -100,6 +100,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test an arbitrary late iterate at an inert input without assuming any predecessors.
 
+- [C014: Universal generation after finitely many applications to Ω](../research/claims/C014.md) (established)
+  - Owner: unassigned
+  - Next: Check whether a nonperiodic backwards orbit can be used to distinguish two fixed classes.
+
 ## Experiments
 
 No records yet.

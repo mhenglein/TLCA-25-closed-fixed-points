@@ -440,6 +440,29 @@
       "reviews": [
         "reviews/C013.md"
       ]
+    },
+    {
+      "id": "C014",
+      "title": "Universal generation after finitely many applications to Ω",
+      "status": "established",
+      "path": "research/claims/C014.md",
+      "owner": "unassigned",
+      "next_step": "Check whether a nonperiodic backwards orbit can be used to distinguish two fixed classes.",
+      "depends_on": [
+        "C001",
+        "C006",
+        "C007",
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "output/pdf/iterates.pdf",
+        "formal/FrontierResearch/FiniteIterates.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C014.md"
+      ]
     }
   ]
 }
