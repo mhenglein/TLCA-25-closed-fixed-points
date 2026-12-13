@@ -2333,3 +2333,12 @@ this is a finite-program example where **every parameter at every
 shape** in the counting test must be seen: if one were unseen the
 proved separation would contradict its actual equality to A. This
 also prevents applying the changing-operation test indiscriminately.
+
+## Twentieth follow-up outline: use the stage's own arguments
+
+Instead of seeking an unused normal marker, supply the very same
+tail as the stage, or even every argument of an actual stage.
+Count the spine length at all eight stops. Make the unexposed
+recursive call longer than any stage. Check the residual list in
+the unbounded repair and state the exact general limitation on
+using just a suffix to separate pending bodies from exposed stages.
