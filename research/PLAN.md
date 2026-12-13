@@ -332,3 +332,9 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A056 · Recover all the changed inputs
 
 13 December 2026 · [issue 93](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/93) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/30fc6c6f4273c659f7d82e73b0a8fffd1982df0d/research/approaches/A056.md). [A056](approaches/A056.md) spaces positions at powers of two. After trimming, two or more changed positions determine their original interval. This leaves the need to produce fixed classes themselves.
+
+### A055 · Test the projected padded solutions
+
+13 December 2026 · [issue 92](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/92) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a55d96659303d958070eb36028bd8b2f715a5e20/research/approaches/A055.md). [A055](approaches/A055.md) compares the projection with the whole canonical family and every displayed escape, with arbitrary tags. [E003](../experiments/records/E003.md) tests a seed assembled on two sides of a redex. The initial exclusion leaves comparison between padded indices open.
+
+13 December 2026 · [Second release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/83f937993a046dbae768b83463b63d0b2abaf5ea). The [bilateral proof](approaches/A055.md#different-indices-and-different-programs) separates every two different indices. A further test would keep the index and program fixed and change the two maps. Also ask whether hitting two chosen targets alone forces infinitude.

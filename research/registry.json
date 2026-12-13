@@ -1658,7 +1658,7 @@
       "status": "completed",
       "path": "research/approaches/A051.md",
       "owner": "unassigned",
-      "next_step": "Test projection of the padded tags for the unchanged C022 example.",
+      "next_step": "Test the effect of changing the observer while holding the seed fixed.",
       "depends_on": [
         "A046",
         "A047",
@@ -1813,6 +1813,61 @@
       ],
       "reviews": [
         "reviews/A056.md"
+      ]
+    },
+    {
+      "id": "A055",
+      "title": "Where the padded solutions of the unchanged construction can land",
+      "status": "completed",
+      "path": "research/approaches/A055.md",
+      "owner": "unassigned",
+      "next_step": "Can one dispense with inverse maps if the observer reaches just two selected targets?",
+      "depends_on": [
+        "C022",
+        "A043",
+        "A046",
+        "A051"
+      ],
+      "evidence": [
+        "research/approaches/A055.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Membership.lean",
+        "formal/FrontierResearch/DuplicationGroups/Escapes.lean",
+        "formal/FrontierResearch/DuplicationGroups/Jump.lean",
+        "formal/FrontierResearch/DuplicationGroups/Unary.lean",
+        "formal/FrontierResearch/DuplicationGroups/Mixed.lean",
+        "formal/FrontierResearch/DuplicationGroups/Rows.lean",
+        "formal/FrontierResearch/DuplicationGroups/Exclusion.lean",
+        "formal/FrontierResearch/DuplicationGroups/Views.lean",
+        "formal/FrontierResearch/DuplicationGroups/Normal.lean",
+        "formal/FrontierResearch/DuplicationGroups/Across.lean",
+        "formal/FrontierResearch/DuplicationGroups/Bilateral.lean",
+        "formal/FrontierResearch/DuplicationGroups/Distinct.lean",
+        "formal/audit.json",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A055.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Can two internal reductions assemble a new seed?",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "unassigned",
+      "next_step": "Retain both step orders as a control on claims about literal seed sites.",
+      "depends_on": [
+        "A055",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/run_e003.py",
+        "experiments/duplication-groups/operands.py",
+        "results/duplication-groups/operands.json"
+      ],
+      "reviews": [
+        "reviews/A055.md"
       ]
     }
   ]
