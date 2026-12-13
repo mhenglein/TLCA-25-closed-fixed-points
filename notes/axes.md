@@ -2250,3 +2250,18 @@ have neither a proof of Bad(F) nor a two-class counterexample.
 Can the formal one-name restrictions rule out a bounded collection
 of compatible F descriptions with these finite orbit matrices?
 The proof using right labels supplies no growth estimate after L.
+
+## Forcing projected rows · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 719f9528f3a6a0fa91f1aacab022f93aeebefe26.
+
+At a matching anchor use the exact description result. Try to put
+independent two-name descriptions at the nodes of a binary tree.
+On keeping one name the inner terms must become formal fixed points,
+but on keeping two they need not be fixed. Test a depth cutoff on
+the branches above each pair so that the other input disappears
+and the result is an actual iterate. Use many names of the same
+two tags. Compare the full collection with families free to choose
+their own joins. In the bounded case check the remaining two
+possible fixed tables against repetition and identification of names.
