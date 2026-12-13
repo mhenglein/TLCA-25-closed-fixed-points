@@ -13,3 +13,6 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ## Follow-up
 
 [A002](approaches/A002.md) records why simple disjointness is insufficient. The next test restricts the head variable of F, while leaving arbitrary computations in its arguments.
+### First-argument case
+
+13 December 2026, Codex TLCA25, base ec42a11, issue 4. Given closed F =β λx.B with x on the path through λ and left application children, build D = λu p.B[x := u u p]. Derive D D P =β F (D D P) by substitution. Track the tag in every reduct by allowing arbitrary side arguments, separate reducts of D, lambdas and transfers (λp.H(p)) P. Prove stability before unique decoding. Test application to an abstraction and contractions under the transfer binder. Use confluence for the final separation. A variable bound on the way down invalidates the hypothesis. Seek a fresh reconstruction and a separate Lean reading.

@@ -1,3 +1,4 @@
+import FrontierResearch.Head
 import FrontierResearch
 
 #print axioms FrontierResearch.renRen
@@ -43,3 +44,34 @@ import FrontierResearch
 #print axioms FrontierResearch.oneClass
 #print axioms FrontierResearch.classInjection
 #print axioms FrontierResearch.endpoints
+#print axioms FrontierResearch.Head.shift
+#print axioms FrontierResearch.Head.Wrap.subst
+#print axioms FrontierResearch.Head.Wrap.preserve
+#print axioms FrontierResearch.Head.Guard.preserve
+#print axioms FrontierResearch.Head.Guard.subst
+#print axioms FrontierResearch.Head.Mark.subst
+#print axioms FrontierResearch.Head.subSome
+#print axioms FrontierResearch.Head.Mark.wrap
+#print axioms FrontierResearch.Head.Guard.lift
+#print axioms FrontierResearch.Head.Tag.rigid
+#print axioms FrontierResearch.Head.Tag.lift
+#print axioms FrontierResearch.Head.unfoldGuard
+#print axioms FrontierResearch.Head.Mark.preserve
+#print axioms FrontierResearch.Head.leadRen
+#print axioms FrontierResearch.Head.Wrap.leadEq
+#print axioms FrontierResearch.Head.Guard.body
+#print axioms FrontierResearch.Head.Guard.closedHead
+#print axioms FrontierResearch.Head.Mark.closedHead
+#print axioms FrontierResearch.Head.Mark.notGuard
+#print axioms FrontierResearch.Head.Mark.notPair
+#print axioms FrontierResearch.Head.fresh
+#print axioms FrontierResearch.Head.Mark.unique
+#print axioms FrontierResearch.Head.Mark.reduct
+#print axioms FrontierResearch.Head.separate
+#print axioms FrontierResearch.Head.loopGuard
+#print axioms FrontierResearch.Head.compose
+#print axioms FrontierResearch.Head.taggedFixed
+#print axioms FrontierResearch.Head.firstArgument
+#print axioms FrontierResearch.Head.duplication
+#print axioms FrontierResearch.Head.underBinder
+#print axioms FrontierResearch.Head.excluded
