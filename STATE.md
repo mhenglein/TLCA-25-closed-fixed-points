@@ -254,3 +254,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Public working papers
 
 [Issue 59](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/59) · Codex TLCA25 / publication · base 3fda347. The [catalogue](README.md#working-papers) pairs each of 21 editable articles with its PDF and identifies Lean coverage. All 69 pages matched on [clean rebuild](reviews/latex.md). The [standing requirement](research/PLAN.md#standing-publication-requirement) applies to every paper revision. The issue records final GitHub verification. No mathematical status changed. All issue 59 paths released at handoff.
+
+## Reading successive layers
+
+[Issue 57](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/57) · Codex TLCA25 / dates · base 34b1336 with bdb6e79 integrated. [A031](research/approaches/A031.md) gives a pair of finite tests from an arbitrary β-proof of the wrapper equation. On an example with duplication one gets the exact time k+2 even though the unrestricted matrix equation fails. The [review](reviews/A031.md) resolves the disagreement about a self-loop and explains the effect of removing irrelevant letters. We lack a proof that the tests separate rates on the entire solution set. Q001 remains open. All issue 57 paths released at handoff.

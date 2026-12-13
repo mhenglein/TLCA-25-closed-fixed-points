@@ -214,3 +214,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### C022 · Check the whole canonical family
 
 13 December 2026 · [issue 56](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/56) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/32bbc96a3e8e6426fef736c0a9c741e92cf9c829/research/claims/C022.md). [C022](claims/C022.md) checks the coverage of all closed fixed point combinators and separates infinitely many additional classes after reversing two operations. A proof for arbitrary F would need to reach beyond the classes provided directly by those combinators. Test what can be obtained by changing the order of factors.
+
+### A031 · Compare two paths to a common tail
+
+13 December 2026 · [issue 57](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/57) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/27833089aecbb6b897ce0483e0cb88d70c71c611/research/approaches/A031.md). [A031](approaches/A031.md) compares the two paths for any certified wrapper solution, even without a literal unfolding. One finite test excludes letters that cannot contribute. Test next whether using blocks of several layers and changing representatives makes the lower and upper bounds cover every solution at a common separating threshold. The free-variable calculation does not settle the question for closed substitutions.

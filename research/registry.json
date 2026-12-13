@@ -1107,6 +1107,29 @@
       "reviews": [
         "reviews/C022.md"
       ]
+    },
+    {
+      "id": "A031",
+      "title": "Tests for successive layer times from both arms of a common reduct",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "unassigned",
+      "next_step": "Try tests on longer blocks after changing representatives. Prove coverage for a separating threshold or give a fixed class where no block suffices.",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A014",
+        "A015",
+        "C019",
+        "C022"
+      ],
+      "evidence": [
+        "research/approaches/A031.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A031.md"
+      ]
     }
   ]
 }
