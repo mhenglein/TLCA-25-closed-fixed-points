@@ -238,3 +238,14 @@ The [paper](../output/pdf/affine.pdf) proves the same result using normal forms 
 ### Finite probes for C016
 
 [Tests](FrontierResearch/GeneralReturn/Tests.lean#L30) finds an unused tag for any finite probe list, using [Isolation](FrontierResearch/GeneralReturn/Isolation.lean#L18). Its return equations assume the two list conditions. [Probes](FrontierResearch/GeneralReturn/Probes.lean#L83) distinguishes the count on the intended data from the full count, using [Local](FrontierResearch/GeneralReturn/Local.lean#L65). [Anchors](FrontierResearch/GeneralReturn/Anchors.lean#L45) tests the two outcomes of the search. The construction of the two lists and the adaptive impossibility proof are outside Lean. [Scope](../reviews/A057.md) · [full argument](../research/approaches/A057.md).
+
+## A single test at all positions
+
+The [simultaneous history argument](../research/approaches/A067.md) builds on [Missed](FrontierResearch/DeedBox/Missed.lean) and [Histories](FrontierResearch/Histories.lean). Under finiteness, [finiteGap](FrontierResearch/StreamGap.lean#L99) lets one operator generate the history while another tests the outputs. In [everyIndex](FrontierResearch/StreamGap.lean#L154) one history works for every index and every closed operation with distinct fixed outputs at the anchors. The return assumptions in [infinite and more](FrontierResearch/StreamGap.lean#L174) remain hypotheses. The identity admits a reader, a constant fails the separation test. [Independent readings](../reviews/A067.md).
+
+Other additions and their precise limits are in [the integration record](../reviews/supporting-work.md).
+
+* [ObservedCut](FrontierResearch/ObservedCut.lean) handles closed observers at a collision. The full two-target extension is ordinary.
+* [DeedBox](FrontierResearch/DeedBox.lean) includes the reset and collision tests. [Redex](FrontierResearch/DeedBox/Redex.lean) assumes a cofinal bound where used. [Missed](FrontierResearch/DeedBox/Missed.lean#L348) deals with the start of a history.
+* [Retention](FrontierResearch/OpenLabels/Retention.lean) proves survival for the specified equations. The general open equations require the separate mathematical argument. [Rigidity](FrontierResearch/DuplicationGroups/Rigidity.lean) assumes coverage. [Controls](FrontierResearch/DuplicationGroups/Controls.lean) tests how an injection can miss the padded classes.
+* [The restricted selector](../reviews/A063.md) and [the projected path argument](../reviews/A064.md) are ordinary proofs with the stated qualifications. Neither is a Lean dependency.

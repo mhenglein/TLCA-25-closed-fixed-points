@@ -2,6 +2,16 @@
 
 [Q001](research/questions/Q001.md) remains open. The verified sizes are 1 and ℵ₀. We have no finite example above one and no proof that such an example is impossible.
 
+## Latest supporting results
+
+13 December 2026 · [Scope, owners, pinned releases and reviews](reviews/supporting-work.md) · [integration record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99)
+
+* Under finiteness [all padded candidates agree](research/approaches/A066.md). If there is another class, [one backward history](research/approaches/A067.md) defeats all closed operations separating the anchors by fixed outputs, even at all positions. The missing step is to produce one successful operation per history. A fixed result reached after finitely many iterations suffices.
+* [The deed test](research/approaches/A061.md) identifies the exact subset representing the original solutions. [The observation result](research/approaches/A060.md) requires a collision. In the stronger two-target argument the image hypothesis is essential and an independent reader has not approved the entire ordinary extension.
+* [Open labels](research/approaches/A062.md) require laws on every closed input in the specified domain. [The selector](research/approaches/A063.md) works on the tested family. [The projection comparison](research/approaches/A064.md) requires matching collision anchors. Neither the selector correction nor the distinction between all and retained paths changes the observation, seed or history proofs. [Rigidity](research/approaches/A065.md) applies to closed maps covering all the target fixed classes.
+
+## Earlier results
+
 * [C001](research/claims/C001.md) gives the endpoint results. Two source readings and a fresh replay covered the proof at 08c1079.
 * [C002](research/claims/C002.md) gives an infinite family when the head variable is the first argument. The Lean proof at e61e0b8 passed 74 audits across both modules and kernel replay.
 * [C003](research/claims/C003.md) reduces the entire classification to normal functions of one simple type. Only an application tree changes. The quotient bijection is explicit.

@@ -354,3 +354,13 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A060 · An observer need only reach two classes
 
 13 December 2026 · [issue 97](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/97) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d8b93e76168e2ccc8fb77288fd389031929a4a47/research/approaches/A060.md). [A060](approaches/A060.md) puts an arbitrary observer before the finite cut in C004 and then uses the comparison of A055. There are no inverse-map hypotheses for this test of the original, unprojected sequence. [A047](approaches/A047.md) has all padded candidates equal despite infinitely many fixed points. In particular some pairs do not admit these observers. Can the argument instead separate a different sequence for such pairs?
+
+### A061–A067 · Test the consequences of one missed class
+
+13 December 2026 · [pinned intake](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680162858) · [one owner per next question](../reviews/supporting-work.md)
+
+1. Separate the [deed image](approaches/A061.md) from the many other solutions. Preserve the [observer premise](approaches/A060.md). Check the [open-label restrictions](approaches/A062.md) and [rigidity](approaches/A065.md) only for the specified maps. Neither the [selector test](approaches/A063.md) nor growth for [all paths](approaches/A064.md) supplies the required universal map.
+2. Assume a finite example above one. Use [A066](approaches/A066.md) to get a hit A and a missed class B. The disjoint-search diagonal works at the initial point of a backward history. [A067](approaches/A067.md) stores successive points using pairs and tests all positions at once. Both proof steps are checked in Lean.
+3. The lead's next test is to use the entire stored sequence to reach an F-fixed class after finitely many steps while taking the two constant streams to distinct fixed classes. It suffices to succeed separately on each history. A coordinate projection alone is not known to work. Test compositions of the collision equations in [#98](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/98) separately from unrestricted closed observers. Any argument using only the range of a particular classifier must retain its full-domain hypothesis.
+
+The [25 working papers](../README.md#working-papers) keep their editable LaTeX sources and matching PDFs. This intake adds verified notes and proof files. It does not extend the claims in those papers.

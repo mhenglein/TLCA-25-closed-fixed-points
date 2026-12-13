@@ -2341,8 +2341,10 @@ its one-name equation. So every cross entry is
 
     F q.
 
-The last F reads the outer pack. It matters when q is periodic
-and moved by F. This join makes no alignment demand.
+The old readout is the new body. In detail, C already applies
+R,Q to the old marked endpoint, so C(Y,Y) is q. Reading the new
+pack p(C(M,N)) contributes one more F. This matters when q is
+periodic and moved by F. This join makes no alignment demand.
 
 The same choice is possible directly on **any** two H configurations.
 For H descriptions B,D use the ordinary two-argument term C′ from
@@ -2520,7 +2522,9 @@ by changing the fixed input to a complete orbit.
 ## Constant on the fixed classes, essential on a formal input
 
 **Ordinary necessary conditions.** Keep the injective two-class
-hypothesis and the matching anchors. Work downstairs at X. Under
+hypothesis and the matching anchors. Work downstairs at the
+collision anchor X, represented by a literal C012 solution with a
+normal tag. An arbitrary fixed point need not have such a tag. Under
 universal constancy let b be the common off-axis value. Choose any
 closed binary P with the open equations
 
@@ -2536,8 +2540,9 @@ We use X as zero and Y as one.
   both fixed classes to Y. At least one of these maps still needs
   z in hᵢ(F^n z) for **every** n, with one choice of i for all n.
   If either map loses z at some depth then no closed map can
-  interchange X and Y. In that case Y cannot even be a single
-  tagged solution for F.
+  interchange X and Y. The erasure transfer also excludes normal
+  tags for Y. The separate closed-range argument below treats
+  arbitrary closed tags.
 
 Here an open term needs z if no reduct omits z. Equivalently it
 is not convertible to any term without z, by confluence. For the
@@ -2568,7 +2573,8 @@ agreement on the two ordinary fixed classes.
 A second fact concerns an arbitrary term T(z,u), with the displayed
 free variables distinct. If T(z,X) has a reduct without z, then
 for some k the open term T(z,F^k v) has a reduct without z, for
-fresh v. Indeed replace X by a tagged solution representing it.
+fresh v. Here X must have a representative with a normal tag.
+Use the supplied tagged representative of the collision anchor.
 Confluence still gives an erasing path. Mark the supplied seed
 in each copy of the tagged call, lifting the path as in the
 one-color argument. On translating the seed to λr.p(x), the
@@ -2581,8 +2587,8 @@ filled by iterates on v, which introduces no z.
 Consequently any closed U with predecessors of every finite
 depth may replace X in this erasure test. For the chosen k take
 U = F^k V and substitute V for v. In particular the transfer
-works to Y. The same proof works from **any** tagged solution
-as starting class, even if there is no second tag for it. It
+works to Y. The proof works from **any** solution with a normal
+C012 tag as starting class, even if it has just one such tag. It
 also works with further unchanged free parameters.
 
 ### The two proofs
@@ -2608,7 +2614,9 @@ choice of h exists.
 For the stronger consequence suppose, after transposition if
 necessary, P(F^n z,Y) can lose z. It cannot lose z with X in
 place of Y, because F^(n+d) z distinguishes X and Y. This already
-rules out Y as a tagged solution by the second erasure fact.
+rules out a normal tag for Y by applying the second erasure fact
+with Y as starting class and X as the replacement. This is a
+separate use of erasure, independent of the no-swap consequence.
 More generally take any closed g with g(X) = Y. Then
 
     T(z,u) = P(F^n z,g(u))
@@ -2659,14 +2667,29 @@ the one-sided OR case alone gives no contradiction.
 In contrast, for h as chosen above, h(S(z)) needs z. Suppose
 there were a z-free reduct. Substitute a literal normal tag wᵢ
 representing X in the whole reduction. Track the supplied seed.
-No tracked seed can remain at the endpoint. Indeed before the
-substitution each surviving marked seed contains the free z in
-its normal halves. To check this directly, one can track using
-the variable tag itself. Its halves are normal, the root step
-reproduces the marked seed, and β outside it only copies or
-discards that entire occurrence. The free tag is protected from
-capture. After specialization, translate the tracked path back
-to the formal calculus. The source becomes h(x) up to conversion
+To see exactly which sites to mark, first work on the **open**
+path. Mark just V(z) V(z) in S(z). Maintain disjoint marked
+subterms, each still V(z) V(z) up to renaming. The only free
+variable there is z. Rename all surrounding binders away from z.
+Both halves are normal, by the same syntax check as
+[halfNormal](../formal/FrontierResearch/BohmSeed.lean#L111) with
+a variable in the tag position. A step at a mark replaces it by
+
+    λr y.y ((V(z) V(z)) z R Q)
+
+with the unique child seed marked. A step strictly inside is
+impossible. A step above the mark cannot use the mark itself
+as the λ of its redex, since the mark is an application. When
+the mark occurs in the body it contains no bound variable of
+that redex. When it occurs in the operand the step copies it
+once per use, possibly zero times. Disjoint steps do nothing
+to it. This proves the invariant for every finite prefix, also
+with separate colors and repeated normal tags.
+
+A z-free endpoint has no marks. Substitute the normal tag along
+these same steps only. No assertion about lifting a new redex
+created by substitution is needed. Translate the tracked path
+back to the formal calculus. The source becomes h(x) up to conversion
 and the endpoint has no formal x. This contradicts the first
 erasure fact.
 

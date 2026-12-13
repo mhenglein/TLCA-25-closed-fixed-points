@@ -491,3 +491,11 @@ The mixed lift invokes [Statman and Barendregt, Theorem 1.5(i), p. 2](https://ww
 ### Observers that meet two specific target classes
 
 13 December 2026 · [A060](../research/approaches/A060.md). Compare the [finite cut of C004](../formal/FrontierResearch/Bohm.lean#L100), [C008](../research/claims/C008.md) on closed observers, the [A046 bridge](../formal/FrontierResearch/FixedDescent/Bridge.lean#L83) and [A055](../research/approaches/A055.md) on inverse maps. The proof with a closing context uses only the [properties listed in the review](../reviews/A060.md), without assuming that equality of views implies β-conversion. The [C022 targets](../research/claims/C022.md) use the project's specific syntax. The two-target result is an ordinary deduction made here. It is separate from the earlier Lean-checked transfer, with no priority claim.
+
+## Closed histories and the supporting arguments
+
+13 December 2026 · [Review and pinned sources](../reviews/supporting-work.md) · [joint checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99)
+
+[The original question](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) and the MPSS distinction above continue to govern [A061–A067](../research/INDEX.md). The closed interpretation excludes fresh free parameters as counted answers. Intrigila and Biasone's normal-point result remains prior work. These records concern the remaining case or the limits of particular methods.
+
+[The deed note](../notes/deed-box.md) identifies the construction borrowed from problem 24 and the additional closed image test. The [seed argument](../research/approaches/A061.md) uses the existing compiled tagged terms. The [range test](../notes/open-labels.md) and [rigidity proof](../notes/duplication-groups.md#16-changing-the-inverse-maps) concern different classifiers. The [selector examples](../reviews/A063.md) and [collision paths](../reviews/A064.md) include corrections and are ordinary arguments. The [missed-class proof](../results/deed-box/missed.md) and [stream proof](../research/approaches/A067.md) use the earlier [history diagonal](../research/claims/C015.md) and finite β certificates. These are project results at the referenced revisions. No external solution or priority claim is inferred from these tests.

@@ -246,6 +246,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test an alternative family in examples where A047 rules out this particular observer.
 
+- [A061: The deed image and width after a padded collision](../research/approaches/A061.md) (completed)
+  - Owner: unassigned
+  - Next: Study the arrangement of the surviving seeds when no cofinal bound is available.
+
+- [A062: What returning a slot forces inside an open label](../research/approaches/A062.md) (completed)
+  - Owner: unassigned
+  - Next: Test both open families against the range law on arbitrary closed inputs.
+
+- [A063: A selector on the tested single-classifier family](../research/approaches/A063.md) (completed)
+  - Owner: unassigned
+  - Next: Allow a test to follow the stored item to arbitrary depth and check whether it can defeat three guesses.
+
+- [A064: Comparing bounded families under a split projection](../research/approaches/A064.md) (completed)
+  - Owner: unassigned
+  - Next: Test whether splitting descendants can violate either constant table, keeping the distinction between all paths and a chosen family.
+
+- [A065: Rigidity on all fixed inputs](../research/approaches/A065.md) (completed)
+  - Owner: unassigned
+  - Next: Test which conclusions survive for injections that do not cover all classes.
+
+- [A066: A history defeating every preserving map at the first position](../research/approaches/A066.md) (completed)
+  - Owner: unassigned
+  - Next: Find the necessary mixed call for a successful composition of collision witnesses.
+
+- [A067: A simultaneous test at every position of a backward history](../research/approaches/A067.md) (completed)
+  - Owner: unassigned
+  - Next: Construct a closed observer for each coded history, separating the two constant streams by distinct fixed outputs and eventually reaching a fixed class on that history.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

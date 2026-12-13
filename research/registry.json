@@ -1963,10 +1963,172 @@
         "formal/FrontierResearch/Bohm.lean",
         "formal/FrontierResearch/FixedDescent/Bridge.lean",
         "notes/duplication-groups.md",
-        "sources/README.md"
+        "sources/README.md",
+        "formal/FrontierResearch/ObservedCut.lean"
       ],
       "reviews": [
         "reviews/A060.md"
+      ]
+    },
+    {
+      "id": "A061",
+      "title": "The deed image and width after a padded collision",
+      "status": "completed",
+      "path": "research/approaches/A061.md",
+      "owner": "unassigned",
+      "next_step": "Study the arrangement of the surviving seeds when no cofinal bound is available.",
+      "depends_on": [
+        "C003",
+        "C012",
+        "C025",
+        "A047",
+        "A060"
+      ],
+      "evidence": [
+        "research/approaches/A061.md",
+        "notes/deed-box.md",
+        "formal/FrontierResearch/DeedBox.lean",
+        "formal/FrontierResearch/DeedBox/Basic.lean",
+        "formal/FrontierResearch/DeedBox/Controls.lean",
+        "formal/FrontierResearch/DeedBox/Escape.lean",
+        "formal/FrontierResearch/DeedBox/Collision.lean",
+        "formal/FrontierResearch/DeedBox/Redex.lean",
+        "results/deed-box/redex.md"
+      ],
+      "reviews": [
+        "reviews/A061.md"
+      ]
+    },
+    {
+      "id": "A062",
+      "title": "What returning a slot forces inside an open label",
+      "status": "completed",
+      "path": "research/approaches/A062.md",
+      "owner": "unassigned",
+      "next_step": "Test both open families against the range law on arbitrary closed inputs.",
+      "depends_on": [
+        "C016",
+        "A050",
+        "A057"
+      ],
+      "evidence": [
+        "research/approaches/A062.md",
+        "notes/open-labels.md",
+        "formal/FrontierResearch/OpenLabels/Wait.lean",
+        "formal/FrontierResearch/OpenLabels/Fill.lean",
+        "formal/FrontierResearch/OpenLabels/Parts.lean",
+        "formal/FrontierResearch/OpenLabels/Retention.lean"
+      ],
+      "reviews": [
+        "reviews/A062.md"
+      ]
+    },
+    {
+      "id": "A063",
+      "title": "A selector on the tested single-classifier family",
+      "status": "completed",
+      "path": "research/approaches/A063.md",
+      "owner": "unassigned",
+      "next_step": "Allow a test to follow the stored item to arbitrary depth and check whether it can defeat three guesses.",
+      "depends_on": [
+        "C021",
+        "A027",
+        "A058"
+      ],
+      "evidence": [
+        "research/approaches/A063.md",
+        "notes/third.md"
+      ],
+      "reviews": [
+        "reviews/A063.md"
+      ]
+    },
+    {
+      "id": "A064",
+      "title": "Comparing bounded families under a split projection",
+      "status": "completed",
+      "path": "research/approaches/A064.md",
+      "owner": "unassigned",
+      "next_step": "Test whether splitting descendants can violate either constant table, keeping the distinction between all paths and a chosen family.",
+      "depends_on": [
+        "C012",
+        "A053",
+        "A059"
+      ],
+      "evidence": [
+        "research/approaches/A064.md",
+        "notes/axes.md"
+      ],
+      "reviews": [
+        "reviews/A064.md"
+      ]
+    },
+    {
+      "id": "A065",
+      "title": "Rigidity on all fixed inputs",
+      "status": "completed",
+      "path": "research/approaches/A065.md",
+      "owner": "unassigned",
+      "next_step": "Test which conclusions survive for injections that do not cover all classes.",
+      "depends_on": [
+        "C022",
+        "A055",
+        "C025",
+        "A043"
+      ],
+      "evidence": [
+        "research/approaches/A065.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Chooser.lean",
+        "formal/FrontierResearch/DuplicationGroups/Reader.lean",
+        "formal/FrontierResearch/DuplicationGroups/Together.lean",
+        "formal/FrontierResearch/DuplicationGroups/CompareRows.lean",
+        "formal/FrontierResearch/DuplicationGroups/Slow.lean",
+        "formal/FrontierResearch/DuplicationGroups/Rigidity.lean",
+        "formal/FrontierResearch/DuplicationGroups/Controls.lean",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A065.md"
+      ]
+    },
+    {
+      "id": "A066",
+      "title": "A history defeating every preserving map at the first position",
+      "status": "completed",
+      "path": "research/approaches/A066.md",
+      "owner": "unassigned",
+      "next_step": "Find the necessary mixed call for a successful composition of collision witnesses.",
+      "depends_on": [
+        "C015",
+        "A061"
+      ],
+      "evidence": [
+        "research/approaches/A066.md",
+        "formal/FrontierResearch/DeedBox/Missed.lean",
+        "results/deed-box/missed.md"
+      ],
+      "reviews": [
+        "reviews/A066.md"
+      ]
+    },
+    {
+      "id": "A067",
+      "title": "A simultaneous test at every position of a backward history",
+      "status": "completed",
+      "path": "research/approaches/A067.md",
+      "owner": "unassigned",
+      "next_step": "Construct a closed observer for each coded history, separating the two constant streams by distinct fixed outputs and eventually reaching a fixed class on that history.",
+      "depends_on": [
+        "C015",
+        "A066"
+      ],
+      "evidence": [
+        "research/approaches/A067.md",
+        "formal/FrontierResearch/StreamGap.lean"
+      ],
+      "reviews": [
+        "reviews/A067.md"
       ]
     }
   ]
