@@ -298,3 +298,7 @@ Checked 13 December 2026 for [C019](../research/claims/C019.md).
 * The [original sheet](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) and [MPSS](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=1) ask about solutions up to conversion. A choice of tags that survives a few reductions alone is insufficient. The argument here excludes any common reduct at distinct indices.
 
 Searches for weak head factorization, standardization in Lean, the indexed parallel proof and recent solutions did not verify a prior solution to the unrestricted count. No novelty claim about standardization or formalizing it.
+
+### Fixed classes outside the list
+
+Checked 13 December 2026 for [C020](../research/claims/C020.md). Statman and Barendregt, [Applications of Plotkin-terms](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7), Definition 2.3 and Proposition 2.4 on pp. 7–8. See [the previous reading](#reading-a-weight-in-the-classifier) for provenance. C020 uses the displayed syntax and the forward expansions. Its parameters may be arbitrary closed terms and its first index is numbered zero. The negative control checks the first link by expanding the two bodies forward. No appeal to the converse or any enumeration theorem is part of the Lean proof. The fixed-point test in C020 is a separate consequence of the [exact factorization](#exact-weak-head-factorization) and the comparison in [A024](../research/approaches/A024.md).

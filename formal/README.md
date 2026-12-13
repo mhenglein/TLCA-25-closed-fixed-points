@@ -174,3 +174,9 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 [WeakHead](FrontierResearch/WeakHead.lean) splits each finite reduction into deterministic weak head contractions and a suffix preserving the head constructor and number of supplied arguments. This is an exact endpoint statement. The proof uses a parallel step indexed by a cost. The contraction clause counts copies of the argument in the reduced body. The theorem `Cost.subst` allows different costs for the replacements of different variables.
 
 [Shorten](FrontierResearch/Shorten.lean) uses the tagged states from Head on a body that starts with an abstraction. A common reduct for different indices descends into both substituted bodies. `Shortens` asks for a strictly smaller actual common reduct of the original fixed inputs. The condition implies `Infinite` and is checked on one positive and one negative example. The version `infiniteOnStates` needs the condition only for distinct indices. No claim that two different fixed classes imply this condition.
+
+## Listed inputs of the explicit classifier
+
+[Stages](FrontierResearch/Stages.lean) and [Payload](FrontierResearch/Payload.lean) prove [C020](../research/claims/C020.md). The four parameters are arbitrary closed terms. The generated list begins at index 0 in Lean. To get the published indexing set the starting term to the numeral one. No choice of numbering or classifier theorem is assumed.
+
+`Payload.shorten` requires the first input to be outside the list. `Payload.infinite` applies it when no listed input is fixed. `Payload.pairList` and `Payload.exampleInfinite` give sufficient conditions. `Payload.listedFailure` exhibits distinct listed inputs with coincident outputs. See the [paper](../output/pdf/payload.pdf) and [54 additional audits and reviews](../reviews/C020.md).

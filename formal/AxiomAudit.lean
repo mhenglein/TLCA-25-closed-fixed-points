@@ -26,6 +26,8 @@ import FrontierResearch.Relevant
 import FrontierResearch.OneErase
 import FrontierResearch.WeakHead
 import FrontierResearch.Shorten
+import FrontierResearch.Stages
+import FrontierResearch.Payload
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -831,3 +833,57 @@ import FrontierResearch.Shorten
 #print axioms FrontierResearch.Shorten.boxShortens
 #print axioms FrontierResearch.Shorten.boxInfinite
 #print axioms FrontierResearch.Shorten.constantFails
+#print axioms FrontierResearch.Stages.fire
+#print axioms FrontierResearch.Stages.left
+#print axioms FrontierResearch.Stages.count
+#print axioms FrontierResearch.Stages.cut
+#print axioms FrontierResearch.Stages.stop
+#print axioms FrontierResearch.Stages.a3Sub
+#print axioms FrontierResearch.Stages.b2Sub
+#print axioms FrontierResearch.Stages.pathA
+#print axioms FrontierResearch.Stages.pathB
+#print axioms FrontierResearch.Stages.fixedUnroll
+#print axioms FrontierResearch.Stages.pathF
+#print axioms FrontierResearch.Stages.pathG
+#print axioms FrontierResearch.Stages.dropOuter
+#print axioms FrontierResearch.Stages.outBody
+#print axioms FrontierResearch.Stages.fill
+#print axioms FrontierResearch.Stages.closeW
+#print axioms FrontierResearch.Stages.openRow
+#print axioms FrontierResearch.Stages.reachRow
+#print axioms FrontierResearch.Stages.reachG
+#print axioms FrontierResearch.Stages.finalG
+#print axioms FrontierResearch.Stages.already
+#print axioms FrontierResearch.Stages.block
+#print axioms FrontierResearch.Stages.stopped
+#print axioms FrontierResearch.Stages.visible
+#print axioms FrontierResearch.Stages.stageCases
+#print axioms FrontierResearch.Stages.noLam
+#print axioms FrontierResearch.Stages.nonempty
+#print axioms FrontierResearch.Stages.gCases
+#print axioms FrontierResearch.Payload.entryOK
+#print axioms FrontierResearch.Payload.twiceOK
+#print axioms FrontierResearch.Payload.onLeft
+#print axioms FrontierResearch.Payload.onRight
+#print axioms FrontierResearch.Payload.grow
+#print axioms FrontierResearch.Payload.readVisible
+#print axioms FrontierResearch.Payload.readOp
+#print axioms FrontierResearch.Payload.stages
+#print axioms FrontierResearch.Payload.rightItem
+#print axioms FrontierResearch.Payload.matchItems
+#print axioms FrontierResearch.Payload.tails
+#print axioms FrontierResearch.Payload.compare
+#print axioms FrontierResearch.Payload.shorten
+#print axioms FrontierResearch.Payload.fixedOfBeta
+#print axioms FrontierResearch.Payload.outside
+#print axioms FrontierResearch.Payload.criterion
+#print axioms FrontierResearch.Payload.infinite
+#print axioms FrontierResearch.Payload.notId
+#print axioms FrontierResearch.Payload.constantList
+#print axioms FrontierResearch.Payload.exampleInfinite
+#print axioms FrontierResearch.Payload.aRed
+#print axioms FrontierResearch.Payload.notShift
+#print axioms FrontierResearch.Payload.notPair
+#print axioms FrontierResearch.Payload.pairList
+#print axioms FrontierResearch.Payload.listedJoin
+#print axioms FrontierResearch.Payload.listedFailure

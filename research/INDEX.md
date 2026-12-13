@@ -180,6 +180,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.
 
+- [C020: Unlisted inputs and infinitely many fixed classes of a Plotkin term](../research/claims/C020.md) (established)
+  - Owner: unassigned
+  - Next: Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.
+
 ## Experiments
 
 No records yet.
