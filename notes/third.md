@@ -2523,3 +2523,260 @@ Supply h separately after supplying the recursion variable. Check
 that the new early stops have the same two heads, with extra
 arguments, and prove the initial functional mismatch by applying
 both candidates to fresh variables.
+
+## Matching the head operator as well
+
+**Ordinary result.** The obstruction extends to two kinds of
+operator tests. One may inspect the exact head and argument count
+together with two of the three stage data arguments. Or one may
+inspect the head and **all three** data arguments if one allows
+extra arguments in the middle at two further stops. In the second
+case even the protected input can be fixed once and for all. Three
+guesses then work for any two supplied classes.
+
+Here the head of a left-associated application is its leftmost
+non-application. This distinction matters. The whole function to
+which the last argument is supplied contains much more information.
+
+### Common calculation
+
+Use the [record hypotheses](#precise-hypotheses-on-the-comparison)
+through the three descriptions, without their missing-string
+assumption. Write the initial stage as
+
+    B_c(M) = Θ Φ_c t₁ (c M) L(c),       L(c) = G_c t₁,
+    Θ = D D,     D = λx y.y (x x y),    E = λy.y (D D y).
+
+Here Φ_c = λu.A_c u G_c uses the five-binder generator A_c of
+[A047 §2](../research/approaches/A047.md#2-follow-one-input-of-a-list-classifier)
+with the payloads of this note. For any triple R write [R] for
+three separate arguments. The first two stops of Θ U [R] give
+
+    D D U′ [R′]        or        E′ U′ [R′]
+
+after a restricted suffix. A prime allows any reduct independently
+in each position. In particular E′ need not be E. Both heads are
+actual heads of the initial stage at those stops. Its first form
+also has exactly that second D. The next head step gives U (Θ U) [R]
+on the literal path.
+
+We will use two size facts. At a smallest conflicting endpoint, an
+application of an abstraction using its parameter at most once is
+impossible. Contracting it would decrease the node count. The same
+holds at any multiplicity when the supplied argument is a variable.
+
+Also, if a fresh r occurs exactly once in **every** reduct of P,
+it occurs exactly once in every reduct of B_z(P), with z distinct
+and the stage machinery free of r. To check this, track P in the
+current input or one item of the tail. Each complete block moves the
+old input once and keeps the old tail once. At stops 0 through 6
+the input z P and the tail are separate arguments, with no other
+copy. At stop 7 the old input has moved into one item under the
+last binder and the old tail is still separate. Use induction on
+endpoint size as in [A027 §2](../research/approaches/A027.md#2-a-record-of-the-positions).
+For a visible input, z cannot contract. Under a pending binder,
+recurse on its body with a fresh tail variable. In a tail with the
+selected occurrence the front item cannot contract against the
+rest, so recurse on the selected child. In all these cases the
+other parts stay free of r. This proves the assertion even with
+arbitrary reductions inside the head abstraction.
+
+### Exact head and exact argument count
+
+For any closed T choose a row of this table. All binders except r
+and z are unused. In the middle row take T to be a literal positive
+index tₖ and use its corresponding stage tail.
+
+    row    R_T(c)                 binders of U_T
+    1      c,  c T, L(c)          λr z b d.
+    2      T,  c,   G_c T         λr a z d.
+    3      t₁, c T, c             λr a b z.
+
+    U_T = (binders above) B_z(λc.r [R_T(c)])
+    X_T = λc.Θ U_T [R_T(c)].
+
+Assume no pending description can have either of the two first
+stop forms above with U = U_T and R = R_T(c), for the choices used.
+For row 2 require also that each initial raw argument has a reduct
+c V, as in the earlier stage-tail proof. Then every chosen X_T
+misses the records. Distinct rows give distinct classes and within
+each row inequivalent T give distinct classes.
+
+Indeed six head steps under the binder give B_c(X_T). After the
+first two, the application of U_T to Θ U_T still has exactly one
+use of r even after the restricted suffix. Apply the size facts
+to the variable-headed call under λc. The next three arguments are
+either unused or the variable c. Thus at a smallest conflict only
+the first two stops or an exposed stage need consideration.
+
+The early forms have five or four arguments. They exclude a tag
+by arity and pending descriptions by hypothesis. They exclude
+ordinary and raw stages for the following reasons.
+
+* In row 1 the third argument from the right is c. In a stage with
+  four or five arguments it is a reduct of a closed index.
+* In row 2 the penultimate argument is c. At those stage stops it
+  is c applied to an input, or comes from a raw argument that can
+  reach c V. Confluence rules out bare c.
+* In row 3 the last argument is c. A stage tail cannot reach c.
+
+The same positions distinguish different rows. Within a row, two
+early forms meeting give a common reduct of T and the other
+parameter from c T or from the index position. At exposed stages
+the [smaller comparison](#proof-with-a-string-of-arguments)
+applies without change. This proves the claims.
+
+In particular, for the **same** reference stage B_c(N) take T = N
+in rows 1 and 3 and T = t₁ in row 2. Each early form matches the
+head, count and two final data slots of the reference at the
+corresponding stop. For any given reduct of E in the early form,
+the stage can make exactly those reductions inside E. A test that
+rules out a pending match on just those fields therefore gives
+the required exclusion for that row. One row suffices to miss
+anchors represented among the records. All three rows suffice for
+arbitrary anchors. One can also vary T within a row if its
+exclusions are available for three distinct parameters.
+
+### Same head and all three data arguments
+
+Fix **one** closed N, for instance the protected u₁. Put
+
+    R(c)   = t₁, c N, L(c)
+    V_T    = λq h p z s n y d.B_z(λb.h (q Θ T b) [R(b)])
+    U_T(c) = Θ V_T Θ T c
+    X_T    = λc.Θ (U_T(c)) [R(c)].
+
+Here T is any closed term. The binders p,s,n,y,d are unused.
+The template has finite syntax. It reads the literal stage and
+uses no test of T, of the proposed program or of its output.
+
+**Exact extra hypothesis.** For the T used, a pending body cannot
+have any of the following four forms at the opened c. Write U for
+U_T(c). Allow independent reducts at each prime as before.
+
+    D D U′                            [R′(c)]
+    E′  U′                            [R′(c)]
+    D D V_T′ Θ′ T′ c (Θ U)′           [R′(c)]
+    E′  V_T′ Θ′ T′ c (Θ U)′           [R′(c)]
+
+It suffices, for example, to exclude a pending match to the
+stage head and its last three arguments with total count 5 or 9
+for D and 4 or 8 for a reduct of E. In the D cases even the first
+argument D can be required. For the two longer forms it is enough
+to have a separate bound of seven on pending arities. The exact
+hypothesis only concerns these four patterns.
+
+**Conclusion.** Each X_T is fixed and misses every record. On the
+parameters covered by the hypothesis,
+
+    X_T =β X_S   if and only if   T =β S.
+
+Every such class is its only preimage under every positive iterate.
+Thus if the exclusions hold at three different Church numerals,
+the corresponding three-term list works for any two supplied fixed
+classes. It does not matter if one of the three equals B.
+
+**Proof of the head calculation.** The first two steps give
+U (Θ U) [R(c)]. The next two start the inner Θ and give
+
+    V_T (Θ V_T) Θ T c (Θ U) [R(c)].
+
+The next four substitute for q,h,p,z. In particular the literal
+prefix for U alone ends at
+
+    λs n y d.B_c(X_T).
+
+The four remaining steps discard the four supplied arguments.
+Thus X_T reduces under its binder to H(X_T), as required.
+
+In the application of V_T to Θ V_T the first parameter q occurs
+exactly once even after any restricted suffix. In the recursive
+payload the head h is still a variable and q is the variable head
+of its sole occurrence q Θ T b. Apply the common calculation.
+After substitution for q, the same argument works for h, since
+the recursive payload still has head h under λb and its arguments
+are free of h. The next two steps discard T and substitute c for
+z. All subsequent data binders are unused. The size facts therefore
+exclude every stop from the application of V_T up to exposure.
+This is why h is supplied separately. Writing Θ directly in place
+of the head h would allow a contraction duplicating q Θ T b before
+substitution for q.
+
+**Proof of separation.** Minimize a common endpoint of a failed
+comparison against a record or between two inequivalent parameters.
+At an early stop the preceding calculation leaves just the four
+displayed forms. They exclude pending bodies by hypothesis and
+tags by arity. The last two have too many arguments for any stage.
+
+The first two cannot meet a stage either. The five-argument stage
+rows are 0 and 3. At row 3 the head A_c has five initial binders,
+whereas D has just two followed by a variable-headed body. The
+four-argument rows are 1, 2 and 4. At rows 2 and 4 the head can
+reach at least four initial binders, by exposing A_c u G_c under
+λu at row 2, or directly at row 4. No reduct of E can do that.
+Confluence excludes those rows. This leaves rows 0 and 1, where
+a match would require
+
+    U_T(c) =β Φ_c.
+
+Apply both sides to four fresh variables f,x,y,w. The left reduces
+to B_c(X_T), which cannot reach a variable head by the stage
+calculation. On the right Φ_c f x y w reduces to an application
+headed by f, by the literal five-binder formula. Confluence gives
+a contradiction. This comparison does not inspect the raw input.
+
+Two early forms with the same endpoint must be in the same row
+by arity. In a longer row the arguments before c immediately
+give T =β S. In a shorter row look at the common subterm reached
+from U_T(c) and U_S(c). Factor these two paths in turn. Before
+their first abstraction the only possible stops at this minimal
+endpoint are
+
+    D D V_T′ Θ′ T′ c       or       E′ V_T′ Θ′ T′ c
+
+and the corresponding forms for S. Indeed the size argument for
+q,h,p,z applies also at this proper subterm. An application cannot
+match an abstraction, and in two applications the arguments before
+c again give T =β S. If both reached abstractions, strip the four
+unused binders. This gives a common reduct of B_c(X_T) and B_c(X_S)
+strictly inside the chosen endpoint.
+
+Now all remaining comparisons are between exposed stages, either
+here or at the original body. Use the ordered path as in the
+[missing-string proof](#proof-with-a-string-of-arguments). A link
+gives a smaller comparison with a literal end. Without a link we
+obtain a smaller comparison with the opposite record or with X_S,
+using raw projection when necessary. An exposed body cannot meet
+a tag or pending description by the common hypotheses. This
+contradicts minimality in every case. Congruence in T gives the
+reverse implication. The same no-link argument for C X_T and C Z
+forces Z =β X_T, proving the preimage claim by iteration.
+
+### Scope of the operator test
+
+The earlier single-classifier repairs satisfy the four exclusions
+by the final argument alone. Their pending arguments reach a
+variable head, while L(c) never does. The new calculation also
+covers methods allowing that tail in pending descriptions, if
+they exclude the four simultaneous matches. All guesses are fixed
+independently of which list links the selector requests. This
+includes the case of a simulated program that never halts.
+
+There is a precise gap. A method may admit the first two patterns
+and separate them from stages by inspecting Φ_c itself. In fact
+the proof just showed how to distinguish U_T(c) from Φ_c. It may
+also admit the longer patterns and count their arguments. The
+first construction keeps exact counts but changes one data slot.
+The second keeps all the data but requires two additional checks.
+Neither excludes a method inspecting the entire function and all
+arguments together. No uniform collapse of arbitrary full-syntax
+guesses, or selector for arbitrary F, follows here.
+
+## Twenty-second follow-up outline: inspect the function before the tail
+
+Test a whole function with an unused last argument against the
+whole function at any exposed stage stop. Apply both to a fresh
+variable. Check whether the stage preserves that variable in
+every reduct. Use an open equation with a constructor that
+exposes a literal stage on consuming the last argument. Check the
+old and new counterexamples and the obstruction to arbitrary guesses.
