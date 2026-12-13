@@ -160,3 +160,7 @@ The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest 
 * [Projection](FrontierResearch/Projection.lean) defines `Exactly` by distinct representatives and an equivalence for every closed term. `restricted` counts just the solutions in the range of P. `properFamily` gives disjoint two-cycles. `criterion` equates the existence of a retraction with the two laws. `fromLaws` gives the unrestricted count **assuming both the kernel and the two laws**. `zeroBlocks` uses no selected transposition. `constantLaws` and `noConstant` separate the two hypotheses.
 
 See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](../reviews/C016.md). No theorem supplies the missing retraction.
+
+## Nonerasing representatives
+
+[Relevant.lean](FrontierResearch/Relevant.lean) proves [C017](../research/claims/C017.md) using only the core. `Uses` tracks free occurrences. `LambdaI` requires each binder to bind at least one occurrence. `Filling.pull` lifts a reduction through the closed marker. `compare` and `separate` recover the index even after duplication. [infiniteOfLambdaI](FrontierResearch/Relevant.lean#L273) transports the family to any convertible closed function. Only the representative of the function has the λI hypothesis. The controls include Ω, I and the constant returning I. See the [paper](../output/pdf/relevant.pdf) and [26 additional audits and reviews](../reviews/C017.md).

@@ -22,6 +22,7 @@ import FrontierResearch.Histories
 import FrontierResearch.Slots
 import FrontierResearch.SwapLabels
 import FrontierResearch.Projection
+import FrontierResearch.Relevant
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -748,3 +749,29 @@ import FrontierResearch.Projection
 #print axioms FrontierResearch.Projection.properFamily
 #print axioms FrontierResearch.Projection.constantLaws
 #print axioms FrontierResearch.Projection.noConstant
+#print axioms FrontierResearch.Relevant.Uses.rename
+#print axioms FrontierResearch.Relevant.LambdaI.rename
+#print axioms FrontierResearch.Relevant.Uses.subst
+#print axioms FrontierResearch.Relevant.LambdaI.subst
+#print axioms FrontierResearch.Relevant.preserve
+#print axioms FrontierResearch.Relevant.retained
+#print axioms FrontierResearch.Relevant.renSpine
+#print axioms FrontierResearch.Relevant.markRen
+#print axioms FrontierResearch.Relevant.markRigid
+#print axioms FrontierResearch.Relevant.Filling.lift
+#print axioms FrontierResearch.Relevant.Filling.rigid
+#print axioms FrontierResearch.Relevant.Filling.head
+#print axioms FrontierResearch.Relevant.Filling.step
+#print axioms FrontierResearch.Relevant.Filling.pull
+#print axioms FrontierResearch.Relevant.noOuter
+#print axioms FrontierResearch.Relevant.Filling.noVacuous
+#print axioms FrontierResearch.Relevant.Filling.read
+#print axioms FrontierResearch.Relevant.compare
+#print axioms FrontierResearch.Relevant.separate
+#print axioms FrontierResearch.Relevant.solutionFixed
+#print axioms FrontierResearch.Relevant.seedI
+#print axioms FrontierResearch.Relevant.solutionInj
+#print axioms FrontierResearch.Relevant.infiniteOfLambdaI
+#print axioms FrontierResearch.Relevant.omegaExample
+#print axioms FrontierResearch.Relevant.identityExample
+#print axioms FrontierResearch.Relevant.noErasingExample

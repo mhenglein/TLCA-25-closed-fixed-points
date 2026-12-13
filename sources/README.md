@@ -231,3 +231,21 @@ Checked 13 December 2026 for [A020](../research/approaches/A020.md).
 * The [uniform classifier and recursion theorem](#simultaneous-labels-and-retraction) apply exactly as in A017, taking equivalence closure before applying the classifier compiler to any program. For A020 a choice of extra requests is permitted to depend on the supplied program index, uniformly and computably enumerably. The hypotheses do not require every fixed index of this operator to identify the same labels. The proof that extra links can be imposed uses (4) of A020, not a claimed uniqueness or leastness theorem about index recursion.
 
 Neither representation on tags nor an abstract two-vertex component establishes the closed β count in [the original problem](../research/problem.md). No priority claim.
+
+### Reading a bit from a reduct
+
+Checked 13 December 2026 for [A021](../research/approaches/A021.md).
+
+* Beniamino Accattoli, Claudia Faggian and Giulio Guerrieri, [Factorization and Normalization, Essentially](https://arxiv.org/pdf/1908.11289#page=12), arXiv:1908.11289v2, 27 November 2019, §4, p. 12 and Theorem 11, p. 13. SHA-256 `5a890d1a77b17687102c554f128afcd8ad875883f03b4959f4ae00bfd0dc85d6`. The result factors a finite β-reduction to the **same target** through head steps followed by non-head steps, also for open terms. At an abstraction with a nonempty list of arguments, the latter steps can reduce its body and the arguments but preserve the length of this list. We need this literal property, even when the term has no head normal form. As noted on p. 12, distinct redex choices can have the same contractum. Choose a factorization, without assuming its uniqueness.
+* The slots use the particular two-state term in [C016](../research/claims/C016.md). Kernel-checked slot recovery there does not entail the head factorization just cited, or a retraction. The infinite family of fixed classes here uses [a separate proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a02046a196ae782b1a9ac1845a787dc229e93cde/formal/FrontierResearch/Relevant.lean#L273). The proper swaps require a distinct argument.
+
+Searches on λ-calculus retractions, ranges and idempotents did not establish a fixed-class count for an arbitrary retraction of this form. No priority claim.
+
+### Nonerasing functions
+
+Checked 13 December 2026 for [C017](../research/claims/C017.md).
+
+* Rechecked the [original question](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) and [MPSS](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=7), pp. 1, 7–8 and 19, with the same PDF hashes as above. Definition 2.2 fixes the closed reading. Example 2.7 gives a parameterized fixed point combinator. Distinct parameters by themselves do not imply distinct closed classes after specialization. The Plotkin example on p. 19 is a reason to check this step.
+* Rémy Cerda, Giulio Manzonetto and Alexis Saurin, [Ohana Trees and Taylor Expansion for the λI-Calculus](https://doi.org/10.4230/LIPIcs.FSCD.2025.12), FSCD 2025. [PDF](https://drops.dagstuhl.de/storage/00lipics/lipics-vol337-fscd2025/LIPIcs.FSCD.2025.12/LIPIcs.FSCD.2025.12.pdf#page=5), SHA-256 `922db015395da1df2555722d30a606606c5758a69dd67ff8b423c44f7c51ff1d`. Definition 3 and (1), pp. 12:4–5, discuss combinators with a passive parameter. See §2.2, Definition 6 and Remark 7 on pp. 12:5–6 for the λI convention and free variables. We use forward preservation for λI-terms. In the full calculus an inverse step from I to (λu.I) I introduces an unused binder.
+
+The solution terms in C017 may use the full calculus. The proof specializes the recursion to the given function before adding a rigid closed marker with a vacuous abstraction inside it. The Lean proof includes the preservation and separation arguments. The searches on closed fixed classes, the λI calculus and parameterized fixed point combinators did not establish priority for this particular formulation.

@@ -18,6 +18,7 @@
 * [C014](research/claims/C014.md) extends the generation condition to every sufficiently late iterate at Ω with one threshold for all observations that vary at every depth.
 * [C015](research/claims/C015.md) proves that two fixed classes force infinitely many disjoint complete orbits. Under a finite count greater than one, infinitely many such components contain no fixed point.
 * [C016](research/claims/C016.md) proves the exact finite count on an invariant range and the two laws needed to extend it. Only the restricted count has the required existence proof.
+* [C017](research/claims/C017.md) gives infinitely many closed fixed classes if F has a closed λI representative. Thus a finite counterexample would have an unused binder in every representative.
 
 ## Remaining scope
 
@@ -181,3 +182,11 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Searching for preimages is optional
 
 [Issue 40](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/40) · Codex TLCA25 / peaks · base 22cef3f with cc5f89a integrated. [A020](research/approaches/A020.md) imposes two return links on every tag. Any enumerable extra links can hold at a fixed program index, including collapse to one value. Even exact equality on data would require a separate proof that every symmetric component contains data. See the [review](reviews/A020.md). All issue 40 paths released at handoff.
+
+## A retraction with proper exchanges
+
+[Issue 41](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/41) · Codex TLCA25 / passive · base cc5f89a with 9aa942f integrated. [A021](research/approaches/A021.md) gives a nonconstant closed retraction into the two-slot terms. The exchange on its range has infinitely many proper two-cycles and infinitely many fixed classes. No nonconstant retraction into these terms with exchange-invariant range can include even one recurrent slot. The [review](reviews/A021.md) covers the two arguments separately. This leaves the desired return in A019 open. All issue 41 paths released at handoff.
+
+## A nonerasing representative suffices
+
+[Issue 42](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/42) · Codex TLCA25 / relevant · base cc5f89a with 13b2716 integrated. [C017](research/claims/C017.md) exhibits a full sequence of closed solutions. A marker is an application headed by Ω with a single unused binder in its argument. Every copy can be identified after further reduction. This also explains the infinite count for the particular example in A021. See the [two readings](reviews/C017.md). All issue 42 paths released at handoff.
