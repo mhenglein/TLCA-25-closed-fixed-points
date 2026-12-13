@@ -217,3 +217,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Reading a closed input in a Plotkin term
 
 [Issue 48](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/48) · Codex TLCA25 / payload · base 724fea7 with 56b5dab integrated. [C020](research/claims/C020.md) covers arbitrary closed list parameters, including a constant list and lists of Church pairs. [The paper](output/pdf/payload.pdf) and [two readings](reviews/C020.md) explain why unrestricted recovery fails on two listed inputs. This does not give two fixed classes with finite total count. All issue 48 paths released at handoff.
+
+## A list with exactly n fixed classes
+
+[Issue 49](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/49) · Codex TLCA25 / numeral · base afa9ec1 with d7af56e integrated. For every n ≥ 1 the explicit classifier of [A025](research/approaches/A025.md) has exactly n pairs of inputs with a shared output. These outputs are the n listed fixed classes. The same map has infinitely many other fixed classes and infinitely many cycles of every positive period. This settles the seed test in A003 for this particular list. Its coverage fails. See the [two reviews](reviews/A025.md). All issue 49 paths released at handoff.

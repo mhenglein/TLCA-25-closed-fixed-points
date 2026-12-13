@@ -176,3 +176,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C020 · Read an unlisted argument in Lean
 
 13 December 2026 · [issue 48](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/48) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0c60ebf78872b1adefc226646a6d38a574d0e791/research/claims/C020.md). [C020](claims/C020.md) checks the comparison for one unlisted closed input, then obtains infinitely many solutions when all fixed inputs are unlisted. Two different listed inputs can have a common output. Test lists containing fixed classes, where the status of the tagged states now matters.
+
+### A025 · Separate a list that contains its own fixed images
+
+13 December 2026 · [issue 49](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/49) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/febe8fb318a626ed959d7c358f159c120994f09b/research/approaches/A025.md). [A025](approaches/A025.md) builds n disjoint pairs of prescribed inputs and fixed outputs inside the same list and checks every other inverse image. Countably many unlisted cycles of each period still occur. To get an exact finite count one needs a further reason why arbitrary fixed terms would be assigned to these classes.
