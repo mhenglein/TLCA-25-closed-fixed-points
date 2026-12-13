@@ -1,12 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Two hidden arguments and a finite count on a range}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode slots.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Two hidden arguments and a finite count on a range},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
@@ -14,22 +23,26 @@
 \newcommand{\lean}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\slot}[2]{\lean{Slots}{#1}{#2}}
 \newcommand{\proj}[2]{\lean{Projection}{#1}{#2}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title{Two hidden arguments and a finite count on a range}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}Two hidden arguments and a finite count on a range\par}
-\medskip
+\maketitle
+
 Swapping two entries fixes every diagonal pair. To get exactly two fixed values, identify all diagonal pairs with each other. Also identify one pair of distinct entries with its reverse. Leave every other pair alone. Can a closed term implement this action?
 
-\sect{1\quad What can be done}
+\section{What can be done}
 Use finite untyped $\lambda$-terms modulo $\beta$-conversion alone. All classes being counted have closed representatives. Write $B(t)=\lambda z.z\,t$ with $z$ fresh, and $L=\lambda x.B(x)$.
 
-\textbf{Theorem.} For every integer $n\ge 0$ there is a closed $P$ such that on its range $D$ of closed classes, $L$ acts as an involution with exactly $n+1$ fixed classes and infinitely many proper two-cycles. A closed retraction onto this $D$ exists exactly when two closed terms satisfy the laws on page 4. If it exists, some closed $F$ has exactly $n+1$ fixed classes on \emph{all} closed inputs and satisfies $F^3=F$ on every closed input.
+\begin{theorem}
+For every integer $n\ge 0$ there is a closed $P$ such that on its range $D$ of closed classes, $L$ acts as an involution with exactly $n+1$ fixed classes and infinitely many proper two-cycles. A closed retraction onto this $D$ exists exactly when two closed terms satisfy the laws in Section~6. If it exists, some closed $F$ has exactly $n+1$ fixed classes on \emph{all} closed inputs and satisfies $F^3=F$ on every closed input.
+\end{theorem}
 
 A closed retraction is a closed term mapping every closed class into $D$ and fixing each class in $D$. Its existence for this construction is open. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's problem} concerns all closed inputs. In fact $L$ itself has infinitely many fixed classes.
 
-\sect{2\quad How one layer exchanges two arguments}
+\section{How one layer exchanges two arguments}
 Set
 \[
  W=\lambda u\,a\,b.B(u\,u\,b\,a), \qquad T(a,b)=W\,W\,a\,b .
@@ -42,11 +55,7 @@ Three contractions give $T(a,b)\many B(T(b,a))$. Thus $L\,T(a,b)\beq T(b,a)$. We
 \end{align}
 In (2), $R,a,b$ are closed, $x$ is free and $\Omega=(\lambda w.w\,w)(\lambda w.w\,w)$. By (1) the terms $T(a,a)$ already give infinitely many fixed classes for $L$, using distinct closed normal forms for $a$. We count fixed points of $L$ on the range of $P$. We make no assertion about how many fixed points $P$ itself has.
 
-{\small Lean checks \slot{40}{unroll}, \slot{51}{swap}, \slot{181}{recover}, \slot{310}{openSlots} and \slot{323}{uniform}.}
-
-\newpage
-\topline{Reductions under binders \quad 2}
-\sect{3\quad Recovering both arguments}
+\section{Recovering both arguments}
 Allow open terms. Write $S\in H(a,b)$ for the least family given by these four rows. Use fresh binders throughout. The indices are the \emph{current} arguments, without any implicit reduction.
 \[
 \begin{array}{ll}
@@ -66,11 +75,7 @@ The row is determined by syntax. The first three have respectively three, two an
 
 By Church--Rosser two convertible encodings have a common reduct. Its unique indices give common reducts for the corresponding arguments. Congruence gives the converse of (1).
 
-{\small The proof uses \slot{56}{Shape}, \slot{64}{Shape.subst}, \slot{80}{Shape.move}, \slot{145}{Shape.follow} and \slot{157}{Shape.det}. The \href{\repo/blob/\rev/formal/FrontierResearch.lean\#L244}{confluence proof} uses finite sequences of parallel steps.}
-
-\newpage
-\topline{The open equation \quad 3}
-\sect{4\quad Testing just one divergent input}
+\section{Testing just one divergent input}
 Call a term ready if it is literally $B^k(T(p,q))$ for some $k\ge 0$. Here $p,q$ may be open, and no surrounding $B$ binds a variable in them. Substitution preserves readiness. Every term of $H(a,b)$ has a ready reduct. In the first row take $k=0$. In rows two and three finish the pending applications and use the substituted reduction of $M$ given by induction. In row four reduce inside the layer. This extra reduction removes the need to follow two arguments through pending binders in the next step.
 
 Suppose $R\,\Omega\beq T(a,b)$. Take a common reduct and continue to a ready term $S$ by the preceding paragraph. The whole path from $R\,\Omega$ lifts to
@@ -90,11 +95,7 @@ At $S=W\,W\,p\,q$, none of the three applications along the spine is $\Omega$. I
 
 Each layer can now be absorbed by reversing the arguments, up to $\beta$. Thus $R\,x\beq T(u,v)$ with at most $x$ free. This proves (2) without an extensionality rule. Take the closed $U=\lambda x.u$ and $V=\lambda x.v$. Substitution gives $R X\beq T(U X,V X)$ for every closed $X$.
 
-{\small See \slot{198}{Shape.finish}, \lean{Probes}{79}{pullRed}, \slot{226}{reflectRen}, \slot{259}{liftWrap}, \slot{284}{liftEnc} and \slot{299}{Ready.lift}. The result (2) uses \slot{310}{openSlots} with $R x$ as the open term. The theorem \slot{323}{uniform} packages the closed functions after substitution.}
-
-\newpage
-\topline{Counting the fixed classes \quad 4}
-\sect{5\quad A closed term giving the range}
+\section{A closed term giving the range}
 Let $e_j=\lambda x.x(x(\cdots x))$ with $j+1$ occurrences of $x$ associated to the right. These are distinct normal forms. Write $\pair{u}{v}=\lambda s.s\,u\,v$ with $s$ fresh. Its projections $\pi_1,\pi_2$ apply it to $\lambda a\,b.a$ and $\lambda a\,b.b$.
 
 Use one block of all diagonal pairs and one block for each pair $(e_0,e_j)$ together with its reverse, $1\le j\le n$. More precisely, take all closed terms convertible to the indicated Church pairs. For the diagonal enumerate closed $u$ and conversions from $\pair{u}{u}$. For a selected pair start from its two orientations. Interleave all finite searches. The sets are closed under $\beta$ and uniformly computably enumerable. Projections and distinctness of the $e_j$ give disjointness. The family need not cover.
@@ -106,7 +107,9 @@ By \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Statman and Bare
 \]
 Every output is a $Z(u,v)$ and every $Z(u,v)$ occurs by projection. $L$ reverses the pair. By (1) a point is fixed exactly when the labels agree. This gives precisely one class for each block, represented by $Z(e_0,e_j)$ for $0\le j\le n$. For $j>n$ these representatives belong to disjoint proper two-cycles. When $n=1$, the diagonal and the pair of $I$ with $\lambda x.x\,x$ give the two fixed classes.
 
-\sect{6\quad The two laws}
+\section{The two laws}
+
+\begin{proof}[Proof of Theorem~1]
 A retraction $R$ gives closed $U,V$ by (2). By (1) its range and identity requirements imply, respectively, the following laws. All $X,u,v$ range over closed terms.
 \[
  \begin{aligned}
@@ -114,7 +117,32 @@ A retraction $R$ gives closed $U,V$ by (2). By (1) its range and identity requir
  &\forall u,v\qquad U\,Z(u,v)\beq c(u,v).
  \end{aligned}
 \]
-Conversely take $R=\lambda x.T(U x,V x)$. The first law puts its image in $D$. Each selected block and the diagonal are stable under reversal, as is equality of pairs. Thus $c(a,b)\beq c(u,v)$ implies $c(b,a)\beq c(v,u)$. Apply the first law at $Z(u,v)$ and use the second to obtain $V\,Z(u,v)\beq c(v,u)$. Thus $R$ fixes $D$. Now $F=\lambda x.L(R x)$ maps into $D$ and agrees there with $L$. Hence its fixed classes are exactly those counted above, $F^2=R$ and $F^3=F$ on every closed input. \hfill$\square$
+Conversely take $R=\lambda x.T(U x,V x)$. The first law puts its image in $D$. Each selected block and the diagonal are stable under reversal, as is equality of pairs. Thus $c(a,b)\beq c(u,v)$ implies $c(b,a)\beq c(v,u)$. Apply the first law at $Z(u,v)$ and use the second to obtain $V\,Z(u,v)\beq c(v,u)$. Thus $R$ fixes $D$. Now $F=\lambda x.L(R x)$ maps into $D$ and agrees there with $L$. Hence its fixed classes are exactly those counted above, $F^2=R$ and $F^3=F$ on every closed input.
+\end{proof}
 
-{\small See \proj{25}{rangeIff}, \proj{79}{restricted}, \proj{190}{properFamily}, \proj{130}{criterion} and \proj{170}{fromLaws}. The partition theorem alone provides no $U,V$ satisfying both laws.}
+\section{Lean verification}
+\begin{itemize}
+\item Lean checks \slot{40}{unroll}, \slot{51}{swap}, \slot{181}{recover}, \slot{310}{openSlots} and \slot{323}{uniform}.
+\item The proof uses \slot{56}{Shape}, \slot{64}{Shape.subst}, \slot{80}{Shape.move}, \slot{145}{Shape.follow} and \slot{157}{Shape.det}. The \href{\repo/blob/\rev/formal/FrontierResearch.lean\#L244}{confluence proof} uses finite sequences of parallel steps.
+\item See \slot{198}{Shape.finish}, \lean{Probes}{79}{pullRed}, \slot{226}{reflectRen}, \slot{259}{liftWrap}, \slot{284}{liftEnc} and \slot{299}{Ready.lift}. The result (2) uses \slot{310}{openSlots} with $R x$ as the open term. The theorem \slot{323}{uniform} packages the closed functions after substitution.
+\item See \proj{25}{rangeIff}, \proj{79}{restricted}, \proj{190}{properFamily}, \proj{130}{criterion} and \proj{170}{fromLaws}. The partition theorem alone provides no $U,V$ satisfying both laws.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. For the underlying partition construction see Statman and Barendregt~\cite{sb}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\bibitem{sb}
+R. Statman and H. Barendregt. Applications of Plotkin-terms: partitions and morphisms for closed terms.
+\emph{Journal of Functional Programming} 9 (1999), 565--575.
+
+\end{thebibliography}
 \end{document}
