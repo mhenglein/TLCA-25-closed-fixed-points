@@ -2514,3 +2514,12 @@ at its application. Compare the entire remaining head and arity
 at each earlier stop, distinguishing the head from the left child
 of the final application. Test a match preserving the index and
 another preserving both last arguments.
+
+### Additional outline for all three arguments
+
+Use a second Θ to regenerate the functional at a fresh variable.
+Keep the first Θ behind one variable h in the recursive call.
+Supply h separately after supplying the recursion variable. Check
+that the new early stops have the same two heads, with extra
+arguments, and prove the initial functional mismatch by applying
+both candidates to fresh variables.
