@@ -305,3 +305,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Lean criterion for erasure and a limit on algorithms
 
 [Issue 69](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/69) · Codex TLCA25 / affine · base 59c4219 with a8a9a3e integrated. [C024](research/claims/C024.md) checks both directions of the erasure criterion. [The paper](output/pdf/affine.pdf) and [editable LaTeX](paper/affine.tex) also present the undecidability proof of A039, outside Lean. [Two independent readers and clean verification](reviews/C024.md) cover scope and evidence. Clean proof source 8c75c59 passed 1,044 exact audits and kernel replay. Q001 remains open. All issue 69 paths released at handoff.
+
+## A decision boundary at order three
+
+[Issue 72](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/72) · Codex TLCA25 / cast · base a8a9a3e with 897d3d3 integrated. [A040](research/approaches/A040.md) rules out deciding one versus infinite even with one fixed type of order three and an affine body after four binders. It allows more repeated outer parameters than A039. [Independent review](reviews/A040.md). Ordinary proof. The possible finite counts above one remain open in Q001. All issue 72 paths released at handoff.

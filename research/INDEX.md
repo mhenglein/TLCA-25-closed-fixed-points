@@ -162,6 +162,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test how few duplicating binders inside the body suffice for arbitrary counts.
 
+- [A040: No decision procedure at one fixed type of order three](../research/approaches/A040.md) (completed)
+  - Owner: unassigned
+  - Next: Which restrictions on the number of duplicated variables still suffice for the unrestricted counting problem?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

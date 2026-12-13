@@ -1362,6 +1362,28 @@
       "reviews": [
         "reviews/C024.md"
       ]
+    },
+    {
+      "id": "A040",
+      "title": "No decision procedure at one fixed type of order three",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "unassigned",
+      "next_step": "Which restrictions on the number of duplicated variables still suffice for the unrestricted counting problem?",
+      "depends_on": [
+        "A037",
+        "A038",
+        "A039",
+        "C023",
+        "C024"
+      ],
+      "evidence": [
+        "research/approaches/A040.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A040.md"
+      ]
     }
   ]
 }

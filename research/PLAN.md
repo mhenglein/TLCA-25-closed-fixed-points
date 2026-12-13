@@ -262,3 +262,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### C024 · Characterize both answers by erasure
 
 13 December 2026 · [issue 69](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/69) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/57d3a6d2e0d562a615e1159df82a5b0bcf024be8/research/claims/C024.md). [C024](claims/C024.md) proves the erasure criterion in Lean. The corresponding [LaTeX paper](../paper/affine.tex) and [PDF](../output/pdf/affine.pdf) also give the ordinary undecidability proof of A039. Keep the catalogue and both files current at each paper change. How far down in type order does undecidability persist? See [issue 72](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/72).
+
+### A040 · Lower the order bound
+
+13 December 2026 · [issue 72](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/72) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/b0c8d048be1fe65935d83fe6d0e5d24807051541/research/approaches/A040.md). [A040](approaches/A040.md) proves undecidability for normal functions at a single type of order three with an affine body and one use of the input. It allows several repeated outer parameters. Can a bound on the total number of repeated binders reduce the unrestricted fixed-count question?
