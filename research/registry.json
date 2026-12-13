@@ -588,6 +588,27 @@
       "reviews": [
         "reviews/A015.md"
       ]
+    },
+    {
+      "id": "A016",
+      "title": "An invariant range with a prescribed number of fixed classes",
+      "status": "active",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA25 / involution (#34)",
+      "next_step": "Test the two laws for a retraction and distinguish a construction on codes from a closed term.",
+      "depends_on": [
+        "A003",
+        "A006",
+        "A010",
+        "A013",
+        "C012",
+        "C014",
+        "A015"
+      ],
+      "evidence": [
+        "research/approaches/A016.md"
+      ],
+      "reviews": []
     }
   ]
 }
