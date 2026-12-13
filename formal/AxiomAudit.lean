@@ -7,6 +7,7 @@ import FrontierResearch.Bohm
 import FrontierResearch.Recurrence
 import FrontierResearch.Generator
 import FrontierResearch.AllPoints
+import FrontierResearch.Contexts
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -330,3 +331,33 @@ import FrontierResearch.AllPoints
 #print axioms FrontierResearch.AllPoints.representation
 #print axioms FrontierResearch.AllPoints.dichotomyBack
 #print axioms FrontierResearch.AllPoints.restrictedIff
+#print axioms FrontierResearch.Contexts.observeSub
+#print axioms FrontierResearch.Contexts.rightAxis
+#print axioms FrontierResearch.Contexts.leftAxis
+#print axioms FrontierResearch.Contexts.observeCut
+#print axioms FrontierResearch.Contexts.collapse
+#print axioms FrontierResearch.Contexts.alongSequence
+#print axioms FrontierResearch.Contexts.recurrentImage
+#print axioms FrontierResearch.Contexts.missingImage
+#print axioms FrontierResearch.Contexts.imageRestriction
+#print axioms FrontierResearch.Contexts.observer
+#print axioms FrontierResearch.Contexts.constantControl
+#print axioms FrontierResearch.Contexts.sectionAtBeta
+#print axioms FrontierResearch.Contexts.tupleConstant
+#print axioms FrontierResearch.Contexts.secondFixed
+#print axioms FrontierResearch.Contexts.renamedRigid
+#print axioms FrontierResearch.Contexts.omegaRigidApp
+#print axioms FrontierResearch.Contexts.switchRigid
+#print axioms FrontierResearch.Contexts.backRigid
+#print axioms FrontierResearch.Contexts.pathStep
+#print axioms FrontierResearch.Contexts.pathRed
+#print axioms FrontierResearch.Contexts.pathShape
+#print axioms FrontierResearch.Contexts.twoPaths
+#print axioms FrontierResearch.Contexts.firstMisses
+#print axioms FrontierResearch.Contexts.omegaPrefix
+#print axioms FrontierResearch.Contexts.sameDecoration
+#print axioms FrontierResearch.Contexts.shapeOfImage
+#print axioms FrontierResearch.Contexts.sameImages
+#print axioms FrontierResearch.Contexts.restore
+#print axioms FrontierResearch.Contexts.projectionSeparates
+#print axioms FrontierResearch.Contexts.strictExample
