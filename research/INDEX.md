@@ -222,6 +222,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether spacing the selected positions separates different simultaneous changes.
 
+- [A056: Distinguishing all simultaneous changes of two or more inputs](../research/approaches/A056.md) (completed)
+  - Owner: unassigned
+  - Next: Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

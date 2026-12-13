@@ -328,3 +328,7 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A054 · Test an entire list of changes
 
 13 December 2026 · [issue 91](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/91) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0ce3261d1a3f2a67db876256251896ce36e63198/research/approaches/A054.md). [A054](approaches/A054.md) recovers the exact equivalence on finite lists and nested children. [Issue 93](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/93) asks whether distances between changed positions let one read more than their order.
+
+### A056 · Recover all the changed inputs
+
+13 December 2026 · [issue 93](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/93) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/30fc6c6f4273c659f7d82e73b0a8fffd1982df0d/research/approaches/A056.md). [A056](approaches/A056.md) spaces positions at powers of two. After trimming, two or more changed positions determine their original interval. This leaves the need to produce fixed classes themselves.

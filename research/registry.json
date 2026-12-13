@@ -1794,6 +1794,26 @@
       "reviews": [
         "reviews/A054.md"
       ]
+    },
+    {
+      "id": "A056",
+      "title": "Distinguishing all simultaneous changes of two or more inputs",
+      "status": "completed",
+      "path": "research/approaches/A056.md",
+      "owner": "unassigned",
+      "next_step": "Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.",
+      "depends_on": [
+        "A053",
+        "A054",
+        "C012"
+      ],
+      "evidence": [
+        "research/approaches/A056.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A056.md"
+      ]
     }
   ]
 }

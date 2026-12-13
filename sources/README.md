@@ -467,3 +467,7 @@ The mixed lift invokes [Statman and Barendregt, Theorem 1.5(i), p. 2](https://ww
 ### Comparing finite lists
 
 13 December 2026 · [A054](../research/approaches/A054.md) uses [the ordered positions](../research/approaches/A027.md#2-a-record-of-the-positions) and [the one-input theorem](../research/claims/C021.md). Compare [the earlier ordered test](../notes/axes.md#a-direct-test-on-the-canonical-example). The extension to arbitrary finite children and the membership criterion are ordinary proofs here. The application at a diagonal index uses lowering and the periodic bijection, without deciding equality of β-classes. [Review](../reviews/A054.md).
+
+### Recovering changes at one endpoint
+
+13 December 2026 · [A056](../research/approaches/A056.md) uses [A054](../research/approaches/A054.md) and the [chosen finite joins](../notes/axes.md#the-lift-and-its-actual-paths). It does not use the argument for every history. The distance calculation and the comparison under one-child parents are given in full. For a separate result about orbits given two fixed points, see [C015](../research/claims/C015.md). [Review](../reviews/A056.md).
