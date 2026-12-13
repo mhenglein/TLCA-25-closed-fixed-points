@@ -1490,3 +1490,12 @@ version the displayed terms refer to that version's own classifier.
 Changing an implementation cannot alter the preimages of the old
 closed terms under the old operator. The examples show why a rule
 for all unknown pending computations is still needed for #88.
+
+## Thirteenth follow-up outline: verify a computation instead of counting arguments
+
+Replace the numerical repair by one test for open combinator programs
+acting on closed combinator data. Check a free-head calculation and
+an exact stopping state at I. Use an interpreter whose head steps
+implement these checks on the actual data. Compare the open operator
+to the selector even when the tag itself is a numeral. Verify coverage
+of both the numerical family and the two-binder counterexample.
