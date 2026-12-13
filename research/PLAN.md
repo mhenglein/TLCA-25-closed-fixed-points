@@ -100,3 +100,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C014 · Observe finite iterates at Ω
 
 13 December 2026 · [issue 24](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/24) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/12fa617cdb02b2705e1cef7e88bf0d56390a42f3/research/claims/C014.md). [C014](claims/C014.md) uses one padding for all missing subterms. A reduction through Ω keeps an input free while a finite cut removes the other recursion. Comparing the two results gives a single threshold, independent of the observation.
+
+### A011 · Delay requests until after checking the current diagram
+
+13 December 2026 · [issue 25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/25) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4ac1b6f25bf3bb91c62e42b7451edd6f93e59a51/research/approaches/A011.md). [A011](approaches/A011.md) distinguishes a decrease in a single inversion from the decision of when to assign a permanent label. Even granting a strict cost decrease for each inversion, a newly proved equality of an untagged name can merge previously separate blocks.

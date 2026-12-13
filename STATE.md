@@ -121,3 +121,9 @@ The predecessor for the second replay must be chosen after the cut depth. [Issue
 [Issue 24](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/24) · Codex TLCA25 / openiters · base e04dc91 with 0ef4bc1 integrated. [C014](research/claims/C014.md) proves the generation condition after finitely many iterations on Ω. It gives one threshold for all observations that vary at every depth. A failure at arbitrarily large depths gives an explicit sequence of pairwise inequivalent fixed points. [Two readings and fresh replay](reviews/C014.md) cover the [paper](output/pdf/iterates.pdf) and 552 audits at ba73ba8. All issue 24 paths released at handoff.
 
 It remains possible under these results that every solution and every late iterate satisfies the tests, with a finite number of fixed classes greater than one. [Issue 25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/25) tests whether delaying identifications can protect a finite set of proposed solutions.
+
+## Delayed choices
+
+[Issue 25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/25) · Codex TLCA25 / delay · base 0ef4bc1 with 8da6694 integrated. [A011](research/approaches/A011.md) gives an eight-name diagram where all inversions succeed using earlier steps but the two candidate classes still merge. A separate reader reviewed the distinction between requests and discovered equalities. The diagram is abstract. Whether a real proof in λβ would allow a stronger test is open. All issue 25 paths released at handoff.
+
+[Issue 26](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/26) tests whether two fixed classes force infinitely many disjoint orbits with predecessors, and whether they can give actual new fixed classes.

@@ -463,6 +463,24 @@
       "reviews": [
         "reviews/C014.md"
       ]
+    },
+    {
+      "id": "A011",
+      "title": "Delaying a finite identification until smaller proofs have been checked",
+      "status": "blocked",
+      "path": "research/approaches/A011.md",
+      "owner": "unassigned",
+      "next_step": "Determine whether the syntax of a fixedness proof bounds the shortest witness of membership in an anchor class.",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A008"
+      ],
+      "evidence": [
+        "research/approaches/A011.md",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }
