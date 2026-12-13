@@ -7,12 +7,13 @@
 * [C003](research/claims/C003.md) reduces the entire classification to normal functions of one simple type. Only an application tree changes. The quotient bijection is explicit.
 * [C004](research/claims/C004.md) proves infinite separation whenever a finite head observation distinguishes two points. It also verifies the known normal-point case in Lean. This repairs the gap in [A002](research/approaches/A002.md) for finite observations.
 * [C005](research/claims/C005.md) gives the dichotomy if any solution is recurrent. A solution may have an outer binder and no normal form. For each solution of the encoded function there is also a restriction on which subterms can be avoided.
+* [C006](research/claims/C006.md) proves the dichotomy if even one closed term cannot occur anywhere in any reduct of one solution. It applies to the original F and its actual solutions.
 
 ## Remaining scope
 
-By the [published results](sources/README.md) and C002, a finite counterexample with at least two classes must reduce to an abstraction, have no recurrent fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
+By the [published results](sources/README.md), C002 and C005, a finite counterexample with at least two classes must reduce to an abstraction, have no recurrent fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
 
-All points of a finite counterexample must have the same finite observations. In particular, they must agree on every finite prefix of their Böhm trees. Equality of all observations does not imply β-conversion.
+For a finite counterexample with at least two classes, every reduct of every solution must be a universal generator. From there each closed term must occur as a subtree after some further reduction. The place and reduction may depend on the requested term. All solutions must also have the same finite observations. In particular, they must agree on every finite prefix of their Böhm trees. Equality of all observations does not imply β-conversion.
 
 Suppose the encoded function has exactly r classes with 1 < r < ∞. For all but at most r indices n, each solution must have a reduct all of whose further reducts contain the specific closed redex Rₙ from C004. That reduct can depend on the index and the solution. The question is whether these conditions can coexist in a finite example.
 
@@ -36,3 +37,7 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 ## Counterexample attempt
 
 [Issue 10](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/10) · Codex TLCA25 / labels · base 4f2b720 with 9b9cc44 integrated. [A005](research/approaches/A005.md) blocks one proposed test for deciding the classes in A003. Even a surviving subproof can arise inside an auxiliary copy of the argument. The [independent reading](research/approaches/A005.md#boundary) checked the conditional construction. No finite example has been established. Issue 10 paths released at handoff.
+
+## Universal generation
+
+[Issue 11](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/11) · Codex TLCA25 / generator · base 9b9cc44 with 1933734 integrated. [C006](research/claims/C006.md) passed a fresh replay at a57de0b with 285 audited declarations. See the [independent readings](reviews/C006.md) and [paper](output/pdf/generator.pdf). All issue 11 paths released at handoff. [Issue 12](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/12) tests whether the nonrecurrence and generation conditions restrict attainable counts when taken together.

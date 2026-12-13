@@ -44,3 +44,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A005 · Test a proposed class label
 
 13 December 2026 · [issue 10](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/10) · base 4f2b720. The [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ca2447c225021d408ec5077e141505eea5202076/research/approaches/A005.md) proposed reading the class from a finite join. The [example](approaches/A005.md) puts the same distinguished subproof inside a surviving auxiliary argument. Any repair must distinguish that occurrence from a genuine comparison of the original inputs.
+
+### C006 · Produce an arbitrary subterm
+
+13 December 2026 · [issue 11](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/11) · [proof outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4e7a8047471e8e01ed1b66542ef37a27a544e735/research/claims/C006.md). Insert any missing closed term as an unused argument before compiling the function. Stop the decoder before erasing that argument. This proves [C006](claims/C006.md) via C005, with a test on a nonrecurrent class. The remaining case must permit every closed subtree in some reduct, beginning at every fixed representative.

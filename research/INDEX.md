@@ -48,6 +48,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether two classes can coexist with the forced occurrence of almost all seeds in a finite example.
 
+- [C006: Every solution of a finite counterexample must generate every closed term](../research/claims/C006.md) (established)
+  - Owner: unassigned
+  - Next: Test whether the generator and nonrecurrence conditions together restrict the possible counts.
+
 ## Experiments
 
 No records yet.

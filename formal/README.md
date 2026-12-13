@@ -56,3 +56,15 @@ Three files, three corresponding namespaces under FrontierResearch.
 * `availableIff` and `exceptionalInjection` give the bound on indices that fail `Forced`. The existential reduct in `Forced` depends on both the index and the solution. No single finite reduct is required to contain infinitely many subterms.
 
 Both headline theorems use propext, Quot.sound and Classical.choice. The exact list for every declaration is in the [inventory](audit.json).
+
+## Universal generation
+
+[Generator.lean](FrontierResearch/Generator.lean) is in FrontierResearch.Generator.
+
+* `Part D m` places the closed D itself in a subtree of m. The root case lifts D through any surrounding binders. `Generates` permits a finite forward reduction before looking for the subtree. `Universal` quantifies over all finite closed targets.
+* `bracketRed`, `compileRed`, `decodeRed` and `readPackRed` follow the C003 construction with forward reduction throughout. A symmetric proof would not establish that the target occurs.
+* `seedGenerates` unfolds a seed, then its recursive application, then the decoder. It stops before erasing the argument. `lacksFromMissing` reasons under binders. `packAvoids` rules out a new occurrence in the wrapper.
+* `missingPoint` takes a fixed point and a single target it cannot generate. `universalReduct` uses both negative size hypotheses. `nonGenerator` gives the alternative formulation. The nonempty countable quotient and the meanings of `Unique` and `Infinite` are unchanged.
+* `growStep` and `growRed` classify every finite reduct of the growing example. `growClass` rules out recurrence anywhere in that class. `growthControl` verifies the constant-function example. `divergenceControl` tests a non-normal target.
+
+The forward exposure theorem uses propext and Quot.sound. The dichotomy and its contrapositive also use Classical.choice. See the [exact inventory](audit.json).
