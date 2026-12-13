@@ -835,3 +835,109 @@ all periodic choices at the reversed composition. Pass an unevaluated
 argument through the classifier stage. At the selected comparison
 use the fresh operator r in V ∘ r to recover the next input at the
 same endpoint. Check that no new layer is used.
+
+## Simultaneous closure under input encodings
+
+The same single classifier can also absorb rotations through **every
+closed encoding of its variable argument** in the following sense.
+Use fresh x,c and any closed D,V satisfying the open β-equation
+
+    D (V x) c =β c x.
+
+Here D names a decoder, distinct from the earlier list-end notation.
+Write
+
+    R(y) = λc.F_c t₁ (D y c) (G_c t₁),      R = λy.R(y),
+
+where F_c,G_c are the same stage operators using c in place of a.
+Then R(V x) =β H(x). For example V = λx c.c x and D = λy c.y c
+give a continuation encoding. The equation allows arbitrary code,
+including terms containing C, and proofs by conversion rather than a
+specified head path.
+
+For every P(g) =β gᵈ(P(g)) with d ≥ 1 and only g possibly free,
+the construction can make
+
+    R(P[λz.V (R z)/g]) =β A.
+
+Here the outer R denotes literal insertion or equivalently application.
+The same statement holds for operators β-convertible to R. Both
+anchors stay distinct, and the response to p still covers every
+tag hit. No additional classifier is needed.
+
+### New records
+
+Split the second row's j into two cases by parity. Use the old test
+on one half. On the other half enumerate closed combinator trees for
+D,V, an open tree for P, the positive d and the two finite conversion
+proofs. These are syntactic checks as before. Fall back to the old
+choice Θ f on invalid data. The displayed R template is built literally
+with the recursive program, with the decoder expression in its D slot.
+Decoding D,V,P up to β suffices because the two open equations persist.
+Use the displayed transported choice for Nⱼ in this half. It satisfies
+Cᵈ Nⱼ =β Nⱼ by R V = C on an open argument and the periodic law.
+The link gives C² Nⱼ =β A, hence Nⱼ =β A by iterating to 2d.
+
+To prove separation, keep the actual closed D,V used by the template.
+For a fresh symbol r write g_r = λz.V (r z). Include at color zero
+every literal R(T[R/r]) where
+
+    T =β g_rᵈ T
+
+for some d ≥ 1. Here T may contain other free variables. The first
+choice T = P[g_r/g] satisfies the equation. If the syntax of Nⱼ uses
+an application R T′, use its head step to the literal insertion at any
+abstraction endpoint. Also include at zero the terms N[R/r] whenever
+N =β r T for such a T. These latter forms may be open. Minimize the
+conflict size over all finite variable contexts. Closed records retain
+their colors in every context. Open the compared binders at fresh
+names. This permits the c of a projected argument to remain free in
+the next comparison.
+
+At any abstraction endpoint N[R/r] exposes R(T′[R/r]) for some T′ =β T.
+Indeed N weak head reduces to r T′ with exactly one argument, by
+confluence and head factorization. Substitute R, preserving those head
+steps, and contract once. This reaches the first abstraction. The
+periodic equation still holds for T′.
+
+### The selected argument
+
+At a literal R(T[R/r]) the raw argument in the stage is D (T[R/r]) c.
+Before substituting for r, put Q = g_r^(d−1) T. Then
+
+    D T c =β D (V (r Q)) c =β c (r Q).
+
+Thus D T c weak head reduces to c N with N =β r Q. This prefix also
+survives substitution for r. The head c is free in the opened body.
+At any endpoint of the substituted raw argument with head c and one
+argument, exact factorization gives the argument as a reduct of N[R/r].
+Since Q =β g_rᵈ Q this is one of the zero records just specified.
+
+For precision, apply the ordered comparison of
+[A027 §1](../research/approaches/A027.md#1-the-ordered-certificate)
+before stripping c from payloads. In the stage and item calculations
+keep the entire penultimate argument y instead of writing it as c M.
+One block puts y into the next item without applying it. At rows 0–6
+the raw penultimate arguments reduce to the same term. At row 7
+the last item before the opened tail variable contains that same y.
+The final-tail and alignment tests do not examine y. Thus the path
+starts with the raw argument, has literal links with endpoints c D(t)
+in the old list-end notation, and ends at the other raw argument.
+Its joins are proper subterms. All these statements allow the common
+free variable c, with fresh names for the other binders.
+
+In a different-color comparison at most one starting argument is of
+the new kind. The other is an ordinary c M, as are the arguments at
+all links. The join incident to the new argument must therefore have
+head c with one argument. The preceding factorization gives a smaller
+join of a zero record with the opposite payload there. If the colors
+there agree, another join on the path must change color, and stripping
+the c from that join gives a smaller conflict. The stage still has a
+nonvariable last argument and no variable head, so pending list ends
+and tags cannot meet it. This finishes the extended descent.
+
+This covers arbitrary V, including further compositions inside V,
+**when the outside operator is the displayed stage template up to β**.
+It does not show that every factorization U(V x) =β H(x) has U of
+this form on arbitrary inputs. Equality only on the image of V is
+insufficient to substitute R for U inside an arbitrary choice term.
