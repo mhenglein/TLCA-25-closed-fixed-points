@@ -246,3 +246,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A036 · One inner projection
 
 13 December 2026 · [issue 65](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/65) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/87bb33d935e82d4f783afbe4b0457f890bd8b9a5/research/approaches/A036.md). [A036](approaches/A036.md) uses only K as a literal abstraction in the application tree at order three. It calls the first argument repeatedly. What if the first argument occurs once? Check this separately with and without the restriction to projections.
+
+### A037 · A single occurrence at order three
+
+13 December 2026 · [issue 66](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/66) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/45c4a03133278229e8f45690aa26275220add107/research/approaches/A037.md). [A037](approaches/A037.md) uses one occurrence of x and preserves every period. In the inner abstraction for S it repeats one local argument. Can eliminating inner duplication force the dichotomy? Test even when the outer parameters still repeat.

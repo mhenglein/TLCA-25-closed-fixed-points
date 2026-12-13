@@ -150,6 +150,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine what changes with just one occurrence of the input.
 
+- [A037: Every attainable count at order three with one use of the input and one unused binder](../research/approaches/A037.md) (completed)
+  - Owner: unassigned
+  - Next: Restrict duplication inside the body while keeping the first argument single-use.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
