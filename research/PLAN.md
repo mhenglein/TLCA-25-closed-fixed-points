@@ -180,3 +180,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A025 · Separate a list that contains its own fixed images
 
 13 December 2026 · [issue 49](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/49) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/febe8fb318a626ed959d7c358f159c120994f09b/research/approaches/A025.md). [A025](approaches/A025.md) builds n disjoint pairs of prescribed inputs and fixed outputs inside the same list and checks every other inverse image. Countably many unlisted cycles of each period still occur. To get an exact finite count one needs a further reason why arbitrary fixed terms would be assigned to these classes.
+
+### A026 · Separate a finite component from a single join
+
+13 December 2026 · [issue 50](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/50) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/77d5a778a64522da0bb739299891de8bd7c5b947/research/approaches/A026.md). [A026](approaches/A026.md) proves a finite assignment property and gives a path with nearly maximal growth in its parallel cost. Next read the individual joins at a common classifier endpoint without assuming they compose at the same cost.

@@ -221,3 +221,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A list with exactly n fixed classes
 
 [Issue 49](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/49) · Codex TLCA25 / numeral · base afa9ec1 with d7af56e integrated. For every n ≥ 1 the explicit classifier of [A025](research/approaches/A025.md) has exactly n pairs of inputs with a shared output. These outputs are the n listed fixed classes. The same map has infinitely many other fixed classes and infinitely many cycles of every positive period. This settles the seed test in A003 for this particular list. Its coverage fails. See the [two reviews](reviews/A025.md). All issue 49 paths released at handoff.
+
+## When a component first contains two literal outputs
+
+[Issue 50](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/50) · Codex TLCA25 / rounds · base 56b5dab with 41831bb integrated. [A026](research/approaches/A026.md) makes the earlier pointers in A017 precise and gives an equivalent condition for keeping the desired equality relation. An upper bound on each individual join cannot be reused on a whole connecting path. The [review](reviews/A026.md) distinguishes finite graph stages from the running time of a program. The condition is unproved for the needed index. All issue 50 paths released at handoff.
