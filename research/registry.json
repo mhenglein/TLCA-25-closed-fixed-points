@@ -1023,6 +1023,32 @@
       "reviews": [
         "reviews/A028.md"
       ]
+    },
+    {
+      "id": "A029",
+      "title": "One canonical class and infinitely many other closed fixed classes",
+      "status": "completed",
+      "path": "research/approaches/A029.md",
+      "owner": "unassigned",
+      "next_step": "Can the canonical instance be checked directly in Lean? What forces solutions beyond such uniform choices for an arbitrary function?",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A024",
+        "A025",
+        "A027",
+        "A028",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A029.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A029.md"
+      ]
     }
   ]
 }

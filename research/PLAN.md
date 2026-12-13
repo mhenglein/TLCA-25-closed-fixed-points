@@ -196,3 +196,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A028 · Force a whole family to agree
 
 13 December 2026 · [issue 53](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/53) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/895fa5ca30ed82ffd8cb7aa9c1e074a5690fef99/research/approaches/A028.md). [A028](approaches/A028.md) uses two classifiers. It identifies rotations of any chosen bounded set of lengths, for all closed arguments at once, while another family with a dummy argument escapes. Test whether one can cover all uniform choices at a free function variable simultaneously.
+
+### A029 · Enumerate the open equation itself
+
+13 December 2026 · [issue 54](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/54) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/92490d1e710338ab236c073d8d07838a0ff7f2e2/research/approaches/A029.md). [A029](approaches/A029.md) links all open periodic choices to one anchor, then exchanges the two classifiers to exhibit infinitely many other classes. Next check the canonical case in Lean with an ordinary wrapper in place of the outer classifier. For Q001 one needs an argument reaching beyond all canonical choices.
