@@ -46,7 +46,7 @@ For $F=I=\lambda z.z$, take $Q=\lambda a\,s\,k\,i.i$. With the $P$ below, $P\,Z\
 
 For $F=\lambda z.I$, take $Q=\lambda a\,s\,k\,i.a\,k\,i$. Now $P\,Z\,Q$ reduces to $K\,I\,Z$ and then to $I$. All solutions of $G$ belong to the single class of $B(I)$. Here $R(B(Z))$ need not equal $Z$ outside the fixed set.
 
-Finally take $F=\lambda z.\Omega$, where $\Omega=(\lambda u.u\,u)(\lambda u.u\,u)$. The only class is that of $B(\Omega)$. Its sole redex reproduces the same term, so Church--Rosser excludes a normal representative. Thus normality of $G$ does not imply a normal fixed point.
+Finally take $F=\lambda z.\Omega$, where $\Omega=(\lambda u.u\,u)(\lambda u.u\,u)$. The only class is that of $B(\Omega)$. The sole redex in $B(\Omega)$ reproduces the same term, so Church--Rosser excludes a normal representative. Thus normality of $G$ does not imply a normal fixed point.
 
 {\small Lean proofs include \lean{197}{fixedIso}, \lean{307}{identityCase}, \lean{314}{constantCase}, \lean{321}{outside} and \lean{401}{noNormalPoint}.}
 

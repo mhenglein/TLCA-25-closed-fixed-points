@@ -24,9 +24,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: See C003 for the later head variable case.
 
-- [C003: One normal form at one simple type realizes every attainable cardinality](../research/claims/C003.md) (supported)
+- [C003: One normal form at one simple type realizes every attainable cardinality](../research/claims/C003.md) (established)
   - Owner: unassigned
-  - Next: Check the two independent readings.
+  - Next: Decide whether two inequivalent solutions in this family imply infinitely many.
 
 ## Experiments
 

@@ -29,6 +29,7 @@ Mark.preserve handles one parallel step. Mark.unique recurses on the size of the
 
 * `bracketSound` compares the interpretation of a bracket abstraction with an actual abstraction, avoiding an η principle. `decode` interprets a finite application tree.
 * `fixedIso` constructs a bijection on the two quotient types using their fixed-point evidence. Both composites reduce to the relevant function up to β. There is no equality test on terms or assumed enumeration of solutions.
-* `normal` checks for syntactic redexes everywhere. The older `Rigid` property alone would be too weak because Ω can reduce only to itself. `omegaControl` tests that distinction.
+* `normalIff` proves that `normal` rules out a redex at any position, including under λ. `normalRigid` gives a one-way implication. Ω is rigid but contains a redex, as `omegaControl` shows.
+* `noNormalPoint` encodes the constant Ω. The resulting normal combinator has exactly one fixed class and no normal fixed representative.
 * `Typed` uses variable lookup, application and abstraction for simple arrows. `typedLater` fixes one type for every encoded combinator. The decoder can apply the data tree to values of incompatible types during an **untyped** fixed-point calculation. No typing rule is added to `Fixed`.
 * `representation` and `dichotomyIff` state the cardinality transfer and the exact remaining problem. The latter has an equivalence as its conclusion. Neither side is asserted in general.

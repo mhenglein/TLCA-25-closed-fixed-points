@@ -80,10 +80,10 @@
     {
       "id": "C003",
       "title": "One normal form at one simple type realizes every attainable cardinality",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
       "owner": "unassigned",
-      "next_step": "Check the two independent readings.",
+      "next_step": "Decide whether two inequivalent solutions in this family imply infinitely many.",
       "depends_on": [
         "C001"
       ],
@@ -92,7 +92,9 @@
         "output/pdf/factor.pdf",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/C003.md"
+      ]
     }
   ]
 }
