@@ -22,7 +22,7 @@
  F \beq \lambda x\,y_1\ldots y_k.\, x\,M_1\ldots M_n,\qquad k,n\geq 0.
 \]
 Then $F$ has countably infinitely many closed fixed points modulo $\beta$.
-The arguments $M_j$ may use any of the displayed variables and need not normalize.
+The displayed abstraction is closed. Its binders are distinct. The arguments $M_j$ may use any displayed variable and need not normalize.
 
 \textbf{Idea.} Pass a closed term $P$ through every recursive call. Reduction can copy it, move it under a binder, or create unrelated copies elsewhere. We prove that the left side of every reduct still determines $P$ uniquely.
 
