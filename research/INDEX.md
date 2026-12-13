@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether labels can depend only on proofs of fixedness, with invariance under changing the representative.
 
+- [A014: Assigning group words to individual conversions](../research/approaches/A014.md) (blocked)
+  - Owner: unassigned
+  - Next: Construct a label rule from the syntax alone or prove that every such rule gives a single label.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

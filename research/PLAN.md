@@ -112,3 +112,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A013 · Look for a label preserved by directed reduction
 
 13 December 2026 · [issue 31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/31) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ec5041f389052127260f14efcab54d2a6cf15159/research/approaches/A013.md). [A013](approaches/A013.md) checks the two formal expansion rules, decodes the argument at a fixed stage, and shows why the extra label equation is needed. A quotient of the wrapping function has any prescribed positive finite count, but Visser's theorem forbids a closed realization that identifies all equally labelled inputs and respects the proposed action.
+
+### A014 · Move a fixedness label onto the individual β-steps
+
+13 December 2026 · [issue 32](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/32) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/9349102a221a6537545d293edbeff31729e46c1d/research/approaches/A014.md). [A014](approaches/A014.md) encodes any correct finite labelling by products of group words. It treats proper cycles without needing to recognize their least periods. A rule limited to a bounded amount of enclosing syntax cannot separate two fixed labels. It remains to construct a separating rule without already knowing the labels, or to exclude such rules.

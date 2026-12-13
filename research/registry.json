@@ -545,6 +545,28 @@
       "reviews": [
         "reviews/A013.md"
       ]
+    },
+    {
+      "id": "A014",
+      "title": "Assigning group words to individual conversions",
+      "status": "blocked",
+      "path": "research/approaches/A014.md",
+      "owner": "unassigned",
+      "next_step": "Construct a label rule from the syntax alone or prove that every such rule gives a single label.",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A011",
+        "A013",
+        "C015"
+      ],
+      "evidence": [
+        "research/approaches/A014.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A014.md"
+      ]
     }
   ]
 }

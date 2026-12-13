@@ -140,3 +140,9 @@ It remains to force a component outside any proposed finite list to contain a ne
 [Issue 31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/31) · Codex TLCA25 / decoder · base 1f88c62. [A013](research/approaches/A013.md) tests whether the two expansion rules and recognition at a fixed stage can make the labels of A006 coherent. They give no successor law for the output. An example quotient of λx z.z x has exactly n fixed values for any n ≥ 1. Visser's theorem excludes a proposed realization on closed terms for this entire family. The [review](reviews/A013.md) covers the scope of the obstruction. All issue 31 paths released at handoff.
 
 The unresolved case is still a finite fixed count above one for β alone. A narrower test for the counterexample route would assign labels to proofs of fixedness, requiring invariance under changing the representative. The label must survive even if an equality joining two previously separate groups is discovered later.
+
+## Proof labels
+
+[Issue 32](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/32) · Codex TLCA25 / words · base 1f88c62 with 2686d2b integrated. [A014](research/approaches/A014.md) turns a given labelling of fixedness proofs into group words on single contractions and recovers the labels from their products. If the labels differ, the rule must sometimes depend on arbitrarily distant enclosing applications. Even a partial classifier correct on the fixed terms must fail to halt anywhere on infinitely many disjoint complete orbits. See the [review](reviews/A014.md). All issue 32 paths released at handoff.
+
+This leaves the key problem in [Q001](research/questions/Q001.md). A finite count above one would give a separating algorithm by searching for conversions to a finite list. Proving that every effective invariant on proofs is constant would suffice to exclude it. A nonconstant invariant alone would not give an upper bound.
