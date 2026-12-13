@@ -26,6 +26,22 @@
         "research/problem.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "Existence, upper bound and attainable endpoints",
+      "status": "supported",
+      "path": "research/claims/C001.md",
+      "owner": "unassigned",
+      "next_step": "Verify the quotient packaging in a second reading.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C001.md"
+      ]
     }
   ]
 }

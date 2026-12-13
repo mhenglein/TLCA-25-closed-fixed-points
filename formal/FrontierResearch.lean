@@ -421,4 +421,29 @@ theorem countable (F : Closed) : ∃ f : Classes F → Nat, ∀ x y, f x = f y �
   exact (Classical.choose_spec (Quotient.exists_rep x)).symm.trans
     ((congrArg (Quotient.mk _) eq).trans (Classical.choose_spec (Quotient.exists_rep y)))
 
+theorem identFixed (X : Closed) : Fixed ident X := Beta.root
+
+def cls (F X : Closed) (h : Fixed F X) : Classes F := Quotient.mk _ ⟨X,h⟩
+
+theorem oneClass (M : Closed) : ∃ x : Classes (const M), ∀ y, y = x := by
+  refine ⟨cls _ M (constApply M M), ?_⟩
+  intro y
+  obtain ⟨⟨Y,h⟩,rfl⟩ := Quotient.exists_rep y
+  exact Quotient.sound (show Beta Y M from (Beta.symm h).trans (constApply M Y))
+
+theorem classInjection (F : Closed) (hi : Infinite F) :
+    ∃ f : Nat → Classes F, ∀ i j, f i = f j → i = j := by
+  obtain ⟨u, hu, sep⟩ := hi
+  refine ⟨fun i => cls F _ (hu i), ?_⟩
+  intro i j e
+  exact sep i j (Quotient.exact e)
+
+theorem endpoints :
+    (∀ F : Closed, Nonempty (Classes F) ∧
+      ∃ f : Classes F → Nat, ∀ x y, f x = f y → x = y) ∧
+    (∀ M : Closed, ∃ x : Classes (const M), ∀ y, y = x) ∧
+    (∃ f : Nat → Classes ident, ∀ i j, f i = f j → i = j) :=
+  ⟨fun F => ⟨⟨cls F _ (pointFixed F)⟩, countable F⟩, oneClass,
+   classInjection ident identityInfinite⟩
+
 end FrontierResearch

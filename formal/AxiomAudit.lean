@@ -39,3 +39,7 @@ import FrontierResearch
 #print axioms FrontierResearch.pairInj
 #print axioms FrontierResearch.codeInj
 #print axioms FrontierResearch.countable
+#print axioms FrontierResearch.identFixed
+#print axioms FrontierResearch.oneClass
+#print axioms FrontierResearch.classInjection
+#print axioms FrontierResearch.endpoints

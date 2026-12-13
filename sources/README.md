@@ -13,3 +13,10 @@ Checked 13 December 2026. Page numbers for MPSS refer to the linked author PDF. 
 * B. Intrigila and R. Statman, [Lambda theories allowing terms with a finite number of fixed points](https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/lambda-theories-allowing-terms-with-a-finite-number-of-fixed-points/A0A2C202F8EB9D6AD67C7A97FB30AE9E), online 2015. Other theories need separate analysis.
 
 Initial discovery used the titles, author names, closed fixed points, TLCA 25, and combinations with Lean, arXiv, Hexagon and GitHub. Empty repository searches and the [OpenTCS listing](https://opentcs.cc/problems/the-number-of-fixed-points-of-a-combinator/) are discovery aids only. No priority inference.
+
+### Later work checked for scope
+
+* A. Polonsky, [Fixed point combinators as fixed points of higher-order fixed point generators](https://doi.org/10.23638/LMCS-16(3:7)2020), 2020. The objects are generators acting on fixed point combinators.
+* G. Manzonetto, [A Lambda Calculus Satellite](https://doi.org/10.4230/LIPIcs.FSCD.2023.3), 2023, p. 3:6, chapter 10 synopsis. Separates the range theorem for β from the fixed point counterexample for sensible theories.
+* [Ohana Trees](https://doi.org/10.4230/LIPIcs.FSCD.2025.12), 2025, and [Lambda Galore](https://doi.org/10.1007/978-3-032-22730-0_13), 2026, were flagged in the independent search. Their scope is λI semantics and models, respectively. No result here relies on either paper.
+* X. Peng, [Double Fixed Points and Uniform Universal Generators](https://hexagonmath.org/pdf/2612.01327v1), v1, 12 December 2026, pp. 1–2, Theorems 1.1–1.3, [repository](https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators). Claims separation for specific generator sequences starting from one fixed point combinator and a recurrent uniform generator. Distinct generators need not remain distinct after application to an arbitrary F. Read for scope only. Its Lean proofs have not been replayed here.

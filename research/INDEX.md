@@ -12,7 +12,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-No records yet.
+- [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (supported)
+  - Owner: unassigned
+  - Next: Verify the quotient packaging in a second reading.
 
 ## Experiments
 

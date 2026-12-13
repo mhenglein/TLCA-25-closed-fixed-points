@@ -1,5 +1,8 @@
 # Current state
 
-[Q001](research/questions/Q001.md) is unresolved here. The unclassified case has no normalizing fixed point. A fresh variable can separate open solutions even when all closed substitutions coincide.
+[Q001](research/questions/Q001.md) remains open. [C001](research/claims/C001.md) proves nonemptiness, countability and the examples of sizes 1 and ℵ₀. The target declaration is a proposition, with no proof of the general dichotomy.
 
-[Source audit](sources/README.md) by Codex TLCA25, [issue 1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/1), base 671250c. No new theorem claimed. Template formal checks still test infrastructure only. Next investigate whether closed canonical points can collapse when a second class exists. See the [plan](research/PLAN.md).
+* [Issue 1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/1) integrated at f9ada67. See the [literature](sources/README.md).
+* [Issue 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/2), Codex TLCA25, base f9ada67. Lean 4.33.1 replay and 39 exact theorem audits passed at 8beff67.
+
+Next test whether distinct fixed points can be separated by following one head computation. The unresolved case has no normalizing point.
