@@ -120,9 +120,10 @@ They represent all closed terms by bracket abstraction, since
 $\iota\iota\eqb I$, $\iota(\iota I)\eqb\mathsf K$ and
 $\iota\,\mathsf K\eqb\mathsf S$. Equivalent replacements of $H,W$
 preserve the two tests. On success return the interpretation of the tree
-for $W$. Recursively use $E\,\overline o\eqb\iota$ and
-$E\,\overline{(a,b)}\eqb(E\,\overline a)(E\,\overline b)$, implemented
-by $V=\lambda e t.t\,\iota\,(\lambda a b.(e\,a)(e\,b))$ as above.
+for $W$. Take $V=\lambda e t.t\,\iota\,(\lambda a b.(e\,a)(e\,b))$
+and $E=P P$ with $P=\lambda p.V(p p)$ as above. Then
+$E\,\overline o\eqb\iota$ and
+$E\,\overline{(a,b)}\eqb(E\,\overline a)(E\,\overline b)$.
 
 Now let $d$ be the code of $M$ and set $Z=M\,\overline{(d,0)}$.
 Every state tests the syntax of this very $Z$. After $i$ consecutive
@@ -170,7 +171,7 @@ $\Omega^{k+1}T=\Omega(\Omega^k T)$.
 The first term unfolds to $\Omega A$. With $E=\lambda u.L$ the second
 unfolds to $\Omega(E I E)$ and then $\Omega B$. Thus $A,B\in S(\Omega)$. Every reduct of $A$
 is $\Omega^k A$. Every reduct of $B$ is $\Omega^k B$ or
-$\Omega^k(E I E)$. These descriptions follow by one-step inspection,
+$\Omega^k(E I E)$ with $k\geq 1$ in the latter case. These descriptions follow by one-step inspection,
 since $\Omega$ only reproduces itself. The second path always contains
 an abstraction whose body is an abstraction, and the first never does.
 Confluence gives $A\neqb B$.
@@ -200,8 +201,9 @@ binder renamed fresh for $N$ and $x$. Copies enter at disjoint variable
 leaves outside the old marks. This gives disjoint marks again and one
 step on the replaced side, proving the invariant.
 
-Each mark is at least as large as $A$. At the endpoint it cannot fit
-inside a left $\Omega$ or in either half $D$. Thus at each unmarked
+Each mark is $\Omega^j A$, hence at least as large as $A$.
+Both $D$ and $\Omega$ are proper subterms of $A$, hence smaller.
+No mark can fit inside a left $\Omega$ or either final $D$. Thus at each unmarked
 prefix node only the right child can carry a mark. At an unmarked
 final $A$ neither child can. The only possible sites are nested
 suffixes $\Omega^j A$, so at most one mark remains. With none,
