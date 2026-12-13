@@ -2,7 +2,7 @@
 
 [Finite observations](output/pdf/bohm.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
-**Two closed fixed points that differ on a finite observation force countably infinitely many β-classes.** An observation may expose a binder, a variable with its arguments, or any finite part obtained by repeating those steps. It can stop at any point. The [four-page proof](output/pdf/bohm.pdf) gives an explicit sequence of pairwise inequivalent solutions. It also proves the published normal-point case.
+**Two closed fixed points that differ on a finite observation force countably infinitely many β-classes.** An observation may expose a binder, a variable with its arguments, or any finite part obtained by repeating those steps. It can stop at any point. The [five-page proof](output/pdf/bohm.pdf) gives an explicit sequence of pairwise inequivalent solutions. It also proves the published normal-point case.
 
 Can a finite set have two or more classes? The remaining case has all solutions agreeing on every finite observation. The terms Ω and Ω Ω show why this is a real distinction. They reduce only to themselves, differ under β and reveal the same observations. The identity fixes both and has infinitely many other solutions.
 
