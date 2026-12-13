@@ -37,6 +37,11 @@ import FrontierResearch.Order
 import FrontierResearch.Dispatch
 import FrontierResearch.Affine
 import FrontierResearch.AffineIterates
+import FrontierResearch.TwoClasses.Return
+import FrontierResearch.TwoClasses.Range
+import FrontierResearch.TwoClasses.Gate
+import FrontierResearch.TwoClasses.Data
+import FrontierResearch.TwoClasses.Selectors
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1083,3 +1088,88 @@ import FrontierResearch.AffineIterates
 #print axioms FrontierResearch.AffineIterates.delayTest
 #print axioms FrontierResearch.AffineIterates.repeatedTest
 #print axioms FrontierResearch.AffineIterates.outside
+
+#print axioms FrontierResearch.TwoClasses.Return.turnSub
+#print axioms FrontierResearch.TwoClasses.Return.nextSub
+#print axioms FrontierResearch.TwoClasses.Return.blockSub
+#print axioms FrontierResearch.TwoClasses.Return.first
+#print axioms FrontierResearch.TwoClasses.Return.second
+#print axioms FrontierResearch.TwoClasses.Return.advance
+#print axioms FrontierResearch.TwoClasses.Return.turnBox
+#print axioms FrontierResearch.TwoClasses.Return.turnCongr
+#print axioms FrontierResearch.TwoClasses.Return.turnTwice
+#print axioms FrontierResearch.TwoClasses.Return.stepCongr
+#print axioms FrontierResearch.TwoClasses.Return.turnStep
+#print axioms FrontierResearch.TwoClasses.Return.turnedAdvance
+#print axioms FrontierResearch.TwoClasses.Return.idempotent
+#print axioms FrontierResearch.TwoClasses.Return.traceLast
+#print axioms FrontierResearch.TwoClasses.Return.last
+#print axioms FrontierResearch.TwoClasses.Return.shapeSize
+#print axioms FrontierResearch.TwoClasses.Return.encSmaller
+#print axioms FrontierResearch.TwoClasses.Return.boxSmaller
+#print axioms FrontierResearch.TwoClasses.Return.stepSmaller
+#print axioms FrontierResearch.TwoClasses.Return.descend
+#print axioms FrontierResearch.TwoClasses.Return.kernel
+#print axioms FrontierResearch.TwoClasses.Range.showEq
+#print axioms FrontierResearch.TwoClasses.Range.showCongr
+#print axioms FrontierResearch.TwoClasses.Range.exchange
+#print axioms FrontierResearch.TwoClasses.Range.flipStep
+#print axioms FrontierResearch.TwoClasses.Range.returnSlot
+#print axioms FrontierResearch.TwoClasses.Range.returnPair
+#print axioms FrontierResearch.TwoClasses.Range.showIff
+#print axioms FrontierResearch.TwoClasses.Range.symmetricIff
+#print axioms FrontierResearch.TwoClasses.Range.retractApply
+#print axioms FrontierResearch.TwoClasses.Range.retractFix
+#print axioms FrontierResearch.TwoClasses.Range.act
+#print axioms FrontierResearch.TwoClasses.Range.allFixed
+#print axioms FrontierResearch.TwoClasses.Range.roots
+#print axioms FrontierResearch.TwoClasses.Range.twoNotBox
+#print axioms FrontierResearch.TwoClasses.Range.freshTwo
+#print axioms FrontierResearch.TwoClasses.Range.outsideIff
+#print axioms FrontierResearch.TwoClasses.Range.many
+#print axioms FrontierResearch.TwoClasses.Gate.imageSub
+#print axioms FrontierResearch.TwoClasses.Gate.bodySub
+#print axioms FrontierResearch.TwoClasses.Gate.headOne
+#print axioms FrontierResearch.TwoClasses.Gate.headTwo
+#print axioms FrontierResearch.TwoClasses.Gate.gateApply
+#print axioms FrontierResearch.TwoClasses.Gate.gateBoxed
+#print axioms FrontierResearch.TwoClasses.Gate.companionApply
+#print axioms FrontierResearch.TwoClasses.Gate.returnsGate
+#print axioms FrontierResearch.TwoClasses.Gate.pending
+#print axioms FrontierResearch.TwoClasses.Gate.pendingSmaller
+#print axioms FrontierResearch.TwoClasses.Gate.mixed
+#print axioms FrontierResearch.TwoClasses.Gate.classifierCases
+#print axioms FrontierResearch.TwoClasses.Gate.classifierSmaller
+#print axioms FrontierResearch.TwoClasses.Gate.gateCases
+#print axioms FrontierResearch.TwoClasses.Gate.gateReads
+#print axioms FrontierResearch.TwoClasses.Gate.gateInfinite
+#print axioms FrontierResearch.TwoClasses.Gate.gateFixed
+#print axioms FrontierResearch.TwoClasses.Gate.controlOff
+#print axioms FrontierResearch.TwoClasses.Gate.controlInfinite
+#print axioms FrontierResearch.TwoClasses.Gate.constantFails
+#print axioms FrontierResearch.TwoClasses.Data.pairNotWitness
+#print axioms FrontierResearch.TwoClasses.Data.tagRecover
+#print axioms FrontierResearch.TwoClasses.Data.gateInj
+#print axioms FrontierResearch.TwoClasses.Data.rowNotStep
+#print axioms FrontierResearch.TwoClasses.Data.keyIff
+#print axioms FrontierResearch.TwoClasses.Data.dataKernel
+#print axioms FrontierResearch.TwoClasses.Data.dataFixed
+#print axioms FrontierResearch.TwoClasses.Data.separated
+#print axioms FrontierResearch.TwoClasses.Data.outsideMissing
+#print axioms FrontierResearch.TwoClasses.Selectors.left
+#print axioms FrontierResearch.TwoClasses.Selectors.right
+#print axioms FrontierResearch.TwoClasses.Selectors.bitZero
+#print axioms FrontierResearch.TwoClasses.Selectors.bitOne
+#print axioms FrontierResearch.TwoClasses.Selectors.readZero
+#print axioms FrontierResearch.TwoClasses.Selectors.readOne
+#print axioms FrontierResearch.TwoClasses.Selectors.supply
+#print axioms FrontierResearch.TwoClasses.Selectors.programBit
+#print axioms FrontierResearch.TwoClasses.Selectors.programRead
+#print axioms FrontierResearch.TwoClasses.Selectors.pickApply
+#print axioms FrontierResearch.TwoClasses.Selectors.bitCongr
+#print axioms FrontierResearch.TwoClasses.Selectors.cellLeft
+#print axioms FrontierResearch.TwoClasses.Selectors.cellRight
+#print axioms FrontierResearch.TwoClasses.Selectors.readColumns
+#print axioms FrontierResearch.TwoClasses.Selectors.fourInputs
+#print axioms FrontierResearch.TwoClasses.Selectors.rawAnchors
+#print axioms FrontierResearch.TwoClasses.Selectors.anyInput
