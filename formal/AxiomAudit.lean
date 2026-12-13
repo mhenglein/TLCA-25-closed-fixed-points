@@ -109,6 +109,7 @@ import FrontierResearch.DuplicationGroups.Injection
 import FrontierResearch.LiteralReturn
 import FrontierResearch.LiteralReturn.Compare
 import FrontierResearch.LiteralReturn.Dispatch
+import FrontierResearch.Pointwise
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2497,3 +2498,21 @@ import FrontierResearch.LiteralReturn.Dispatch
 #print axioms FrontierResearch.LiteralReturn.Dispatch.Has
 #print axioms FrontierResearch.LiteralReturn.Dispatch.toLink
 #print axioms FrontierResearch.LiteralReturn.Dispatch.covers
+#print axioms FrontierResearch.Pointwise.Returns
+#print axioms FrontierResearch.Pointwise.encode
+#print axioms FrontierResearch.Pointwise.encodeRun
+#print axioms FrontierResearch.Pointwise.one
+#print axioms FrontierResearch.Pointwise.endsClosed
+#print axioms FrontierResearch.Pointwise.settle
+#print axioms FrontierResearch.Pointwise.pull
+#print axioms FrontierResearch.Pointwise.fromStream
+#print axioms FrontierResearch.Pointwise.toStart
+#print axioms FrontierResearch.Pointwise.toStream
+#print axioms FrontierResearch.Pointwise.streamIff
+#print axioms FrontierResearch.Pointwise.startIff
+#print axioms FrontierResearch.Pointwise.misses
+#print axioms FrontierResearch.Pointwise.identity
+#print axioms FrontierResearch.Pointwise.constant
+#print axioms FrontierResearch.Pointwise.twoNotEnough
+#print axioms FrontierResearch.Pointwise.infinite
+#print axioms FrontierResearch.Pointwise.escape

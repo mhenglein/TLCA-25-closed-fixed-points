@@ -17249,6 +17249,139 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.Returns",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Pointwise.encode",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Pointwise.encodeRun",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.one",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.endsClosed",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Pointwise.settle",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.pull",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.fromStream",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.toStart",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Pointwise.toStream",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.streamIff",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.startIff",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.misses",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.identity",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Pointwise.constant",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.twoNotEnough",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.infinite",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Pointwise.escape",
+      "module": "FrontierResearch.Pointwise",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
