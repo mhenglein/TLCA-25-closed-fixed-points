@@ -181,3 +181,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Searching for preimages is optional
 
 [Issue 40](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/40) · Codex TLCA25 / peaks · base 22cef3f with cc5f89a integrated. [A020](research/approaches/A020.md) imposes two return links on every tag. Any enumerable extra links can hold at a fixed program index, including collapse to one value. Even exact equality on data would require a separate proof that every symmetric component contains data. See the [review](reviews/A020.md). All issue 40 paths released at handoff.
+
+## A retraction with proper exchanges
+
+[Issue 41](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/41) · Codex TLCA25 / passive · base cc5f89a with 9aa942f integrated. [A021](research/approaches/A021.md) gives a nonconstant closed retraction into the two-slot terms. The exchange on its range has infinitely many proper two-cycles and infinitely many fixed classes. No nonconstant retraction into these terms with exchange-invariant range can include even one recurrent slot. The [review](reviews/A021.md) covers the two arguments separately. This leaves the desired return in A019 open. All issue 41 paths released at handoff.

@@ -86,6 +86,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Show that some choice preserves the data and that every symmetric component meets them. A shorter path between data tags alone cannot give coverage.
 
+- [A021: Return to a two-slot range with proper exchanges](../research/approaches/A021.md) (completed)
+  - Owner: unassigned
+  - Next: Can a nonconstant exchange-invariant retract have a finite number of symmetric values above one?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -144,3 +144,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A020 · Impose the two return links directly
 
 13 December 2026 · [issue 40](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/40) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/84059701cd9b8cb4f618304886741abd67203b5c/research/approaches/A020.md). [A020](approaches/A020.md) extends reversal to the two kinds of input tag. The return no longer needs a preimage search. Every enumerable family of extra tag links can hold at a fixed index of the very same program. Comparing upward paths between data tags would still leave the symmetric components with no data tag to account for.
+
+### A021 · Return without using a classifier
+
+13 December 2026 · [issue 41](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/41) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/81fc2853945bb0b475d3d574c4ef0c02371c5754/research/approaches/A021.md). [A021](approaches/A021.md) uses the equation Qₛ(X) =β Q₁₋ₛ(f(X)). Count complete blocks of head steps and recover a bit even from the open body of an unfinished block. This supplies proper swaps. The function also has infinitely many fixed classes. In any nonconstant retraction of this kind each slot must reproduce both slots in a common shape. Test whether this condition can hold together with a finite number of fixed classes greater than one.

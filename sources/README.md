@@ -231,3 +231,12 @@ Checked 13 December 2026 for [A020](../research/approaches/A020.md).
 * The [uniform classifier and recursion theorem](#simultaneous-labels-and-retraction) apply exactly as in A017, taking equivalence closure before applying the classifier compiler to any program. For A020 a choice of extra requests is permitted to depend on the supplied program index, uniformly and computably enumerably. The hypotheses do not require every fixed index of this operator to identify the same labels. The proof that extra links can be imposed uses (4) of A020, not a claimed uniqueness or leastness theorem about index recursion.
 
 Neither representation on tags nor an abstract two-vertex component establishes the closed β count in [the original problem](../research/problem.md). No priority claim.
+
+### Reading a bit from a reduct
+
+Checked 13 December 2026 for [A021](../research/approaches/A021.md).
+
+* Beniamino Accattoli, Claudia Faggian and Giulio Guerrieri, [Factorization and Normalization, Essentially](https://arxiv.org/pdf/1908.11289#page=12), arXiv:1908.11289v2, 27 November 2019, §4, p. 12 and Theorem 11, p. 13. SHA-256 `5a890d1a77b17687102c554f128afcd8ad875883f03b4959f4ae00bfd0dc85d6`. The result factors a finite β-reduction to the **same target** through head steps followed by non-head steps, also for open terms. At an abstraction with a nonempty list of arguments, the latter steps can reduce its body and the arguments but preserve the length of this list. We need this literal property, even when the term has no head normal form. As noted on p. 12, distinct redex choices can have the same contractum. Choose a factorization, without assuming its uniqueness.
+* The slots use the particular two-state term in [C016](../research/claims/C016.md). Kernel-checked slot recovery there does not entail the head factorization just cited, or a retraction. The infinite family of fixed classes here uses [a separate proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a02046a196ae782b1a9ac1845a787dc229e93cde/formal/FrontierResearch/Relevant.lean#L273). The proper swaps require a distinct argument.
+
+Searches on λ-calculus retractions, ranges and idempotents did not establish a fixed-class count for an arbitrary retraction of this form. No priority claim.
