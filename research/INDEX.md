@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a retraction be constructed without reversing the transports of this particular chain?
 
+- [A024: Separate exact cycles on unlisted inputs of the explicit classifier](../research/approaches/A024.md) (completed)
+  - Owner: unassigned
+  - Next: Can the smaller-reduct comparison survive a collision with a listed fixed class?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

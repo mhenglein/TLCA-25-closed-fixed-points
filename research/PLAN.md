@@ -164,3 +164,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A023 · Obstruct a return along the two-sided chain
 
 13 December 2026 · [issue 45](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/45) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/300aec0285cba26724711f3d147e85f2e54b8863/research/approaches/A023.md). [A023](approaches/A023.md) uses a congruence identifying every value at one level. The calculation of A022 still reads labels modulo that congruence. Distinct codes on waiting inputs prevent the new links from joining the two protected labels at any higher level. A closed inverse is impossible here. Next consider the unrestricted equations directly, or construct a return that changes how the labels are represented.
+
+### A024 · Follow one input in a smallest common reduct
+
+13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/46) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/244795619402db1aaca14b1d4d39a7b068dfb29e/research/approaches/A024.md). [A024](approaches/A024.md) follows one input through the classifier to a smaller common reduct, provided the input is outside the list. Closing a rotation of any length produces disjoint cycles. The direct pair enumeration works for P and for L after P. Next formalize pending reductions, then test what remains of the comparison if the selected input meets a listed one.

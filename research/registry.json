@@ -830,6 +830,28 @@
       "reviews": [
         "reviews/A023.md"
       ]
+    },
+    {
+      "id": "A024",
+      "title": "Separate exact cycles on unlisted inputs of the explicit classifier",
+      "status": "completed",
+      "path": "research/approaches/A024.md",
+      "owner": "unassigned",
+      "next_step": "Can the smaller-reduct comparison survive a collision with a listed fixed class?",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A013",
+        "C016",
+        "A022"
+      ],
+      "evidence": [
+        "research/approaches/A024.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A024.md"
+      ]
     }
   ]
 }

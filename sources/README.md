@@ -278,3 +278,13 @@ Checked 13 December 2026 for [A023](../research/approaches/A023.md).
 * [C016](../research/claims/C016.md) supplies the β-properties of the two slots. The proof for the larger congruence and the directed graph of groups of outside inputs are ordinary mathematics. Neither the Lean proof of the slot properties nor a set bijection between levels gives a closed inverse.
 
 This tests only the stated construction of the chain. No priority or general impossibility claim.
+
+### Closed cycles for the explicit classifier
+
+Checked 13 December 2026 for [A024](../research/approaches/A024.md).
+
+* Read [Statman and Barendregt, pp. 6–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7) with the [earlier notes](#reading-a-weight-in-the-classifier). The two rules for F and G are those of Definition 2.3 with the reductions of Lemmas 2.6 and 2.8. Proposition 2.9 concerns equality up to the input relation. Our induction requires an actual strictly smaller reduct. It uses the [exact-target theorem](#reading-a-bit-from-a-reduct), including under a binder, and the syntax of F,G. The sparse enumeration used here is the one in [A016](../research/approaches/A016.md#giving-the-labels-by-a-closed-term). Each of its terms converts to a Church pair in the stated blocks. There is no normalizability requirement on the two components.
+* For the finite-range implication see the [range theorem](https://hdl.handle.net/2066/17244) and [MPSS, p. 2](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=2). The d-tuples are represented by a single closed input, and every projection from every closed input gives a closed argument. The inference concerns the image of this parameterization alone.
+* [C016](../research/claims/C016.md) counts the fixed classes of the restriction. The two unrestricted maps and the projection at a T-value need separate calculations. The [slot derivations](../formal/FrontierResearch/Slots.lean#L56) give the indices of the two current coordinates. The additional node comparison is given in Section 4 of A024.
+
+Searches for closed fixed points of Plotkin terms, exact periods, Statman and Barendregt classifiers, and the Intrigila problem gave no verified full resolution. No priority claim.

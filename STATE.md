@@ -203,3 +203,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Transport without a closed inverse
 
 [Issue 45](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/45) · Codex TLCA25 / barrier · base feecb79 with ffaea00 integrated. [A023](research/approaches/A023.md) constructs a two-sided chain as in A019 for which no nonempty composition of its transports can be reversed by a closed term. Two labels already witness the obstruction. This does not exclude a periodic parameter for another construction or a different retraction. See the [independent checks](reviews/A023.md). All issue 45 paths released at handoff.
+
+## The explicit sparse classifier
+
+[Issue 46](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/46) · Codex TLCA25 / offblock · base ffaea00 with 5835ae2 integrated. [A024](research/approaches/A024.md) gives infinitely many exact d-cycles at every d ≥ 1 for the explicit C016 maps P and L after P with the direct sparse enumeration. For C itself it suffices that no Cᵈ-fixed class is listed. This still leaves the listed case in A003. See the [independent readings](reviews/A024.md). All issue 46 paths released at handoff.
