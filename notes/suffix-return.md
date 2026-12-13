@@ -186,7 +186,10 @@ This gives an actual incoming map for delayed data into the new D.
 No closed H can turn two distinct new data into inputs accepted
 with their own answers by this suffix rule, by (2). This includes
 attempts to change the prefix by an arbitrary closed computation
-depending on the entire new datum.
+depending on the entire new datum. In particular an open identity
+with raw variables x,y that sends Z(x,y) by a closed H to the two
+specified streams would give these hits just by substitution at
+(I,I) and (I,δ). Thus no such open identity holds here.
 
 ## 3. The list and the self-reference
 
@@ -309,6 +312,24 @@ Different addresses have distinct normal Church numerals. None
 can be a label since J reaches one binder and its body has no
 abstraction reduct by [the stage cases](../formal/FrontierResearch/Stages.lean).
 
+For clarity about the formal witnesses, at address i take the
+variable application (selectₑ t) b₀ … b₁₅ for the open selector
+in `Dispatch.Builds`. Substitute the sixteen branches with w set
+to Eₑ and t set to the original expression at this address. This
+is literal substitution under fresh binders. The selected branch
+is an unused abstraction on the printed tag, giving `builds`.
+Take `atSide` on a K tag from the certified graph pair in the
+requested orientation. The decoded inner payload converts to
+⟨eⱼ,Y⟩. A K tag is paired with its own D₀ endpoint, never with
+the K tag for the opposite orientation. The other assignments
+are in §4. In a coupling each end is a decoded D₀ whose coordinates
+convert to the requested ones, as permitted by `Admitted`.
+Test 6 supplies `Requests` separately from test 7 supplying `Close`.
+These are positive statements of coverage. On each request use
+the conversion to the printed tags and
+[`Maps.toLink`](../formal/FrontierResearch/SuffixReturn/Maps.lean)
+to get the actual link.
+
 ### Why the new links are safe
 
 Only positive expansions are needed here. A coupling gives
@@ -376,6 +397,17 @@ a witness for fⱼ. It gives the exact kernel. In particular
 X(p,q) cannot belong to D when p and q differ modulo E. Indeed
 if it equals Z(t), recovery gives p E t and q* E t*, hence p E q.
 For equivalent p,q it equals both data, as a positive control.
+
+The [finite open equations](literal-return.md#4-all-finite-open-diagrams)
+also persist. For either map choose strictly increasing levels of
+the required links 3 or 4, in the required order. Repetition covers
+duplicate requests. Use the same finite stage expansion up to
+the last chosen level, retaining all other endpoints unchanged.
+With all variables at their defaults it contracts backwards to the
+initial label. With one input free at its designated raw pair, the
+second expansion at that level gives the map on that free input.
+Exchanging the link order gives the converse diagram. No equality
+at infinitely many inputs is promoted to an open equation.
 
 ## 5. All replacements fail at a mixed input
 
@@ -666,3 +698,83 @@ the two properties cannot hold together for any distinct pair
 of data with the same mixed test, since every such test passes.
 Can a different third input be found for every C, with a
 corresponding proof of both properties?
+
+## 10. Evidence and checks
+
+The [scoped Lean files](../formal/FrontierResearch/SuffixReturn/)
+at [40e9091](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/40e90915705c027d9c73beafacd815615b97405b)
+use Lean 4.33.1. The two list constructions, computability and
+totalization arguments, and packing for the simultaneous existence
+proof are ordinary mathematics. In particular Lean does not construct
+a `ListData`, `Schedule`, or recursion theorem index.
+
+* [Rules](../formal/FrontierResearch/SuffixReturn/Rules.lean) checks
+  `safe` under `Requests` for test 6 and `walkE` under `Close`
+  for test 7. Neither needs the new kernel. Both use `Family.agrees`
+  for the given graph. `mixedOutside` works for any exact classifier.
+* [Table](../formal/FrontierResearch/SuffixReturn/Table.lean)
+  checks `exactKernel` under `ListData`, `Close`, `Requests` and
+  `Covers`. `ListData` has the printed tags, the dispatch premises,
+  stop alternatives, address uniqueness and the three permitted
+  reasons for an assigned pair of endpoints. The companion link
+  requirements in `Close` and `Requests` concern **different** tests.
+* [Maps](../formal/FrontierResearch/SuffixReturn/Maps.lean)
+  checks `joint` with `Incoming` and `Total`. `chosen` supplies
+  `Follows` for the displayed closed composition. `unique` checks
+  the single-output count under `Follows` and the four kernel
+  hypotheses above. [Tail](../formal/FrontierResearch/SuffixReturn/Tail.lean)
+  verifies suffix compatibility under `Stream`, the one-entry
+  prefix control, sending accepted inputs under the stated row
+  extension and coverage, and `noTwo` for such an extension.
+* [Mark](../formal/FrontierResearch/SuffixReturn/Mark.lean),
+  [Read](../formal/FrontierResearch/SuffixReturn/Read.lean)
+  and [Compare](../formal/FrontierResearch/SuffixReturn/Compare.lean)
+  adapt the indicated PairedReturn and LiteralReturn proofs to
+  the new marks. [Bridge](../formal/FrontierResearch/SuffixReturn/Bridge.lean)
+  checks `changed`, `hit` and `input`.
+  [Descent](../formal/FrontierResearch/SuffixReturn/Descent.lean)
+  and [Conflict](../formal/FrontierResearch/SuffixReturn/Conflict.lean)
+  check the indicator proof and `mixedTest`, `noLaws` and
+  `noRetraction`. In addition to the kernel hypotheses they use
+  `Numbers` for normality and separation of address markers from
+  labels. No hypothesis lists the proposed H in the family.
+* [Controls](../formal/FrontierResearch/SuffixReturn/Controls.lean)
+  checks `onImage` under the kernel hypotheses, `succeeds`
+  under `ListData` and `Covers`, and `infiniteOutside` under
+  `ListData` alone.
+* [First](../formal/FrontierResearch/SuffixReturn/First.lean)
+  checks `visible` from `Wide` for the **second list**.
+  `kernel` needs `Schedule` and `Covers`, while `forced` and
+  `noLaws` only need `Schedule`. The exact success set and count
+  for that list use the ordinary argument of §8.
+
+All twelve modules passed a fresh one-worker build and individual
+kernel replay. The 123 theorem names matched the type and axiom
+reports. Thirteen used no axioms, five only `propext`, 69 only
+`propext` and `Quot.sound`, and 36 those two with `Classical.choice`.
+The files also have 44 definitions, three abbreviations, seven
+structures and five inductive declarations. No shared imports
+or audit entries were changed.
+
+Repeat the scoped check in `formal/` of a clean checkout.
+
+```sh
+set -e
+export LEAN_NUM_THREADS=1
+lake env lean --version
+lake build +FrontierResearch.SuffixReturn.First
+for unit in Rules Table Maps Mark Read Compare Bridge Descent Conflict Controls Tail First
+do
+  mod="FrontierResearch.SuffixReturn.$unit"
+  lake env leanchecker "$mod"
+  {
+    printf 'import %s\n' "$mod"
+    awk -v m="$mod" '/^theorem / {print "#check " m "." $2; print "#print axioms " m "." $2}' "FrontierResearch/SuffixReturn/$unit.lean"
+  } | lake env lean --stdin
+  printf 'Verified %s\n' "$unit"
+done
+```
+
+See the [issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108)
+for the final branch SHA and clean source reproduction. Bounded
+search failures are UNKNOWN. No exclusion in this note relies on one.
