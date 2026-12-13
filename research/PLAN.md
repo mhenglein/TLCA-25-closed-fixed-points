@@ -392,3 +392,9 @@ The [raw change proof](approaches/A074.md) obstructs the indicated method even i
 1. [The single equation test](../formal/FrontierResearch/Equations.lean#L261) now includes arbitrary finite chains. Under finiteness one Z protects every fixed pair against every Z = W. Its contrapositive requires a collapse at each Z, permitting the pair to vary.
 2. [The simultaneous test](../formal/FrontierResearch/EquationHistories.lean#L249) uses any array of pairwise disjoint histories. For each such array, seek an assignment constant on each row with values from the fixed set that forces two different fixed classes equal. The pair may depend on the array. A prescribed finite list cannot suffice.
 3. The remaining test for the lead is whether a nonfixed history whose terms generate every closed term allows a substitution with this property. Check the exact generation hypothesis first. [C006](claims/C006.md) gives generation for fixed points only. [C008](claims/C008.md) needs an observation varying on fixed inputs. Neither makes arbitrary terms along a history universal. No promotion of the extended fixed points to β is justified.
+
+### A076 · Delayed return through later labels
+
+13 December 2026 · [Issue 108](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108) · [Results and limits](approaches/A076.md)
+
+Accepting inputs by searching an entire later suffix gives incoming maps to the new data. It does not provide the desired return from those data to the old ones. A mixed input defeats every replacement for the first constructed classifier. A second classifier passes all those mixed tests and fails elsewhere. For [C016](claims/C016.md) at n = 1, the next question is to find a third input depending on the classifier, with a proof valid for any exact kernel, or construct a classifier satisfying both laws. The rule family in this proof must already respect β up to E. Do not use the proposed new inverse to verify that premise.

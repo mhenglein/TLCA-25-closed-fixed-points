@@ -4,6 +4,8 @@
 
 ## Latest supporting results
 
+[A076](research/approaches/A076.md) tests a separate route to exactly two classes. The first classifier defeats every replacement at a mixed input. A second one passes all those mixed tests and fails at another input. Each direct proposal has infinitely many fixed classes outside its intended range. [Independent checks and the limits of Lean coverage](reviews/A076.md) · [Release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108)
+
 13 December 2026 · [Orbit assignments](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Proof and reviews](reviews/A075.md) · [Release record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/109)
 
 [C026](research/claims/C026.md) gives a sequence of disjoint complete β-orbits for every pair of different fixed points. Assigning one fixed value to each whole orbit, simultaneously and arbitrarily, never identifies that pair in the generated congruence. Under finiteness we can protect every original pair. The proof uses one additional equation to make the orbits fixed in the extension. With a finite set above one the chosen orbits cannot even meet an original fixed point under β.

@@ -306,6 +306,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can each closed Z be assigned a W that forces equality of some two old fixed classes when two exist?
 
+- [A076: Returning through later labels of earlier classifiers](../research/approaches/A076.md) (completed)
+  - Owner: unassigned
+  - Next: Does every exact classifier at n = 1 admit a third input obstructing any replacement, even when all mixed tests pass?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

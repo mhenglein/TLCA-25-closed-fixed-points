@@ -30,6 +30,8 @@ A [two-class construction](research/approaches/A045.md) has exactly two fixed cl
 
 Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open. In fact, any finite test list chosen in advance can be passed by changing the construction. [Proof and limits](research/approaches/A057.md) · [Lean hypotheses](reviews/A057.md)
 
+[Two variants](research/approaches/A076.md) show why one mixed input test cannot cover every classifier. The second passes all those tests and still fails elsewhere. Each direct proposal fixes infinitely many classes outside its intended subset. [Proof](notes/suffix-return.md) · [Lean hypotheses and review](reviews/A076.md)
+
 [Lean verifies a separation theorem](research/claims/C025.md) for list classifiers. A common bound on one side of the comparisons gives infinitely many fixed classes outside the list, even when every entry is fixed. [Exact statement](formal/FrontierResearch/Directed/Separate.lean#L88) · [Checks](reviews/C025.md)
 
 A [directed comparison](research/approaches/A047.md) shows that the entire sequence of tagged solutions used for the test below can agree even when infinitely many other classes exist. [Proof checks](reviews/A047.md)

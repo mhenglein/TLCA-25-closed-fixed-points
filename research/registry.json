@@ -2353,6 +2353,40 @@
       "reviews": [
         "reviews/A075.md"
       ]
+    },
+    {
+      "id": "A076",
+      "title": "Returning through later labels of earlier classifiers",
+      "status": "completed",
+      "path": "research/approaches/A076.md",
+      "owner": "unassigned",
+      "next_step": "Does every exact classifier at n = 1 admit a third input obstructing any replacement, even when all mixed tests pass?",
+      "depends_on": [
+        "C016",
+        "A017",
+        "A019",
+        "A071",
+        "A074"
+      ],
+      "evidence": [
+        "notes/suffix-return.md",
+        "formal/FrontierResearch/SuffixReturn/Bridge.lean",
+        "formal/FrontierResearch/SuffixReturn/Compare.lean",
+        "formal/FrontierResearch/SuffixReturn/Conflict.lean",
+        "formal/FrontierResearch/SuffixReturn/Controls.lean",
+        "formal/FrontierResearch/SuffixReturn/Descent.lean",
+        "formal/FrontierResearch/SuffixReturn/First.lean",
+        "formal/FrontierResearch/SuffixReturn/Maps.lean",
+        "formal/FrontierResearch/SuffixReturn/Mark.lean",
+        "formal/FrontierResearch/SuffixReturn/Read.lean",
+        "formal/FrontierResearch/SuffixReturn/Rules.lean",
+        "formal/FrontierResearch/SuffixReturn/Table.lean",
+        "formal/FrontierResearch/SuffixReturn/Tail.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A076.md"
+      ]
     }
   ]
 }
