@@ -352,6 +352,21 @@ given code equals R Xᵢ. Output the code of Xᵢ at a hit. Uniqueness
 on this domain follows from §6. Thus a search on codes cannot be
 used as the missing closed observer.
 
+A related syntactic check needs just one input, with evidence about
+origin. In H (U T(a,b)) (V T(a,b)), mark only the two displayed input
+encodings. Follow them by the [single-history rule](open-labels.md#3-two-histories)
+through finite reduction. A surviving marked slot shape cannot be the
+whole endpoint. Otherwise replay with any T(s,t) in both places gives
+an endpoint converting to that slot term or its reverse, with the same
+choice of orientation for every s,t. Internal reductions do not affect
+the replacement. Each consumption of a wrapper exchanges the slots.
+After composing with L if necessary, H would recover all Xᵢ, contrary
+to the two-input result. This argument also excludes recovery up to
+a fixed number of wrappers on the marked endpoint, by applying L to
+adjust parity. A constant H can of course reproduce a term equal to
+one given input. Its occurrence need not descend from either marked
+site.
+
 ## 8. Controls and limits
 
 * At ordinary boxed inputs the raw change can succeed. Take
@@ -366,10 +381,11 @@ used as the missing closed observer.
   orientation at every index changes the kernel at every index.
 * The coloring conclusion by itself is too weak. One can repeat
   it on **data** by taking Xᵢ = Z(qᵢ) from the outset, using a
-  waiting term for the raw coordinates. Use only the four colors in step 3,
-  omitting the mixed test. Return the raw pairs of the assigned colors. Test raw separation under P by
-  assigning distinct eⱼ as in step 5. Test absence of an abstraction
-  in the waiting term as in step 1. No U,V are needed to prove
+  waiting term for the raw coordinates. Keep step 1 and only the
+  four colors from step 3. Return the raw pairs of the assigned
+  colors. Test raw separation under P directly on the raw coordinates
+  by assigning distinct eⱼ as in step 5. Omit steps 2 and 4 and the
+  mixed test. No U,V are needed to prove
   separation of those data or first labels in the coloring argument.
   The labels are congruent under assignment of the raw arguments.
   For the assertion that the data equations imply the label equations
@@ -383,7 +399,65 @@ used as the missing closed observer.
   there. No choice of representative, proof on codes or extension
   above supplies the required maps.
 
-The next question is whether an exact classifier admitting the open
-diagrams can retain kernel reflection at even one of the single
-equations of §5, or whether a different constraint on its responses
-is needed.
+Can a classifier satisfying the data equations hide **every** retained
+input mark from all closed observers as in §7, while still failing
+reflection at all the single equations of §5? Proving these two
+necessary properties incompatible would rule out the return.
+
+## 9. Evidence
+
+The [six modules](../formal/FrontierResearch/RawChange/) at
+[1c9b2f9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/1c9b2f98900286eedc0c6c8530b9013934d9988f)
+passed a fresh one-worker build and individual kernel replay in Lean
+4.33.1. All 76 theorem names matched their types and axiom reports.
+Twenty use no axioms, three only `propext`, 40 only `propext` and
+`Quot.sound`, and 13 those two plus `Classical.choice`. These scoped
+modules are outside the base revision's shared audit.
+
+* [Ground](../formal/FrontierResearch/RawChange/Ground.lean)
+  checks the least congruence, application and pair contexts, and
+  preservation of every eⱼ under all slot equations.
+* [Action](../formal/FrontierResearch/RawChange/Action.lean)
+  checks the forward change given `Faces`, the obstruction for
+  `Moves` given `Both`, and the boxed positive control.
+* [Colors](../formal/FrontierResearch/RawChange/Colors.lean)
+  checks the colors in β, the two specializations, and `exactData`
+  for a retraction given `Free` and the response equations.
+* [Patterns](../formal/FrontierResearch/RawChange/Patterns.lean)
+  proves `exactLabels` with the laws, the comparison of generators,
+  `rawKernel` given `Separate`, and the infinite family and failure
+  of original fixedness given the indicated response hypotheses.
+* [Single](../formal/FrontierResearch/RawChange/Single.lean)
+  checks the mixed and constant controls. Its `obstruction` only
+  needs the displayed equations at the probe and the test input
+  with a zero first coordinate, plus the congruence assumptions.
+* [Inputs](../formal/FrontierResearch/RawChange/Inputs.lean)
+  checks both partitions and the outside condition. In
+  `twoLabels` the additional hypothesis beyond the kernel, laws
+  and two recovery equations is `Mix` from the mixed test.
+
+The derivation of `Faces` from A062, the waiting argument supplying
+`Free`, `Mix` and the separation and zero conclusions, the search
+on syntax, and the last marked-origin test in §7 are ordinary
+proofs. There is no bounded inference about a missing return.
+From `formal/` repeat the scoped checks with
+
+```sh
+set -e
+export LEAN_NUM_THREADS=1
+lake env lean --version
+lake build +FrontierResearch.RawChange.Inputs
+for unit in Ground Action Colors Patterns Single Inputs
+do
+  mod="FrontierResearch.RawChange.$unit"
+  lake env leanchecker "$mod"
+  {
+    printf 'import %s\n' "$mod"
+    awk -v m="$mod" '/^theorem / {print "#check " m "." $2; print "#print axioms " m "." $2}' "FrontierResearch/RawChange/$unit.lean"
+  } | lake env lean --stdin
+  printf 'Verified %s\n' "$unit"
+done
+```
+
+See [issue 104](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/104)
+for the branch revision, clean source reproduction and limits.
