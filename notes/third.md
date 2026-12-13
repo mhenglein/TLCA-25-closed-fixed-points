@@ -1418,3 +1418,75 @@ last application. The one-argument pending forms have last argument
 c rather than c c. As before the fully exposed stages give smaller
 conflicts. Thus these are distinct self-only fixed classes, and the
 program returning B and the case q = n = 1 succeeds on this family.
+
+## Repair for unbounded lengths of the argument test
+
+Add a proof-row option for every pair of positive integers q,n using
+a finite numerical decoder. This is one modified classifier for all
+lengths. Two auxiliary expressions, written as recursive equations
+implemented with Θ, suffice:
+
+    R(0,t) = t,                  R(j+1,t) = R(j,t I),
+    V(0,x) = x,                  V(j+1,x) = V(j,x) x.
+
+Use tests of zero and predecessor on the numerical argument, selecting
+the displayed branch before evaluating the other arguments. At every
+actual representative of the number, the choice reaches that branch
+by weak head steps. This follows by the same fresh-variable test as
+for the selector. Thus R(q,t) =β t I^q even at fresh t. Put
+v = λx.V(n,x). Then v =β vₙ and R(q,v) reaches literally I by weak
+head steps: the first q choices build the pending arguments, v I
+supplies I for x and the V recursion leaves a spine of identities.
+There is no claim that merely being convertible to I would suffice.
+
+Use W′ given by replacing t I^q in W_q by R(q,t), with the actual
+numerical expression for q, and return the literal X using W′ and v
+as the extra Nⱼ. As before the selector consumes its last index
+before returning the two binders with H(Nⱼ) inside. Add X and H(X)
+at zero. The prefix calculation shows X reduces to H(X) at the
+actual indices. The link therefore makes X equal to A. Congruence
+under the binders of W′ and the tag gives the same conclusion for
+the displayed W_q and vₙ using the new H.
+
+To check separation only the opposite nonzero ends need the pending
+test. At an early Y stop the last argument v cannot meet the numeral
+of i t. At a later application stop the operator reduces to I, so
+cannot meet i. The comparison of the other pending positions and
+the fully exposed case are unchanged. No comparison among the
+different zero records is required. This preserves A ≠β B and all
+the unmerged tags. Each guess from the three displayed families is
+now A even when it appears beside B.
+
+### A limit that survives all three repairs
+
+The restriction on the pair test remains real. A separate guard
+already suffices. Put K₀ = λx y.x, take the closed normal tags
+
+    tₙ = λx y.x y vₙ,
+
+and in the last counterexample replace t I^q by t K₀ I and vₙ at
+the initial call by tₙ. At those tags tₙ K₀ I reduces by weak head
+steps to K₀ I vₙ and then literally I. These tags are mutually
+different and none is a Church numeral: the sole argument of a
+positive Church numeral's head variable is replaced here by two
+arguments. The early operator still exposes λt with variable head t,
+so it cannot meet a pair-test operator. At a late stop the operator
+reduces to I and the final argument is the two-binder branch.
+
+For a comparison against a zero record from the numerical repair,
+early tags tₙ cannot meet its one-binder v. Nor can they meet a
+late branch, whose body after the two binders is a stage. A late
+branch cannot meet a one-binder v either. At two late stops the
+branches again give a smaller conflict of H records after dropping
+the unused binder. This also separates different n of the new
+family. The old comparisons with i t and the pending one-argument
+forms apply unchanged. Hence the new family survives even the
+unbounded numerical repair. Its terms are fixed with only their
+own preimage because the additional list ends still represent
+only tags or tagged points.
+
+All these examples use explicit applications and β only. In each
+version the displayed terms refer to that version's own classifier.
+Changing an implementation cannot alter the preimages of the old
+closed terms under the old operator. The examples show why a rule
+for all unknown pending computations is still needed for #88.
