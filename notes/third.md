@@ -1709,3 +1709,11 @@ the previous descent. Thus the X_m are distinct and untagged and
 have only themselves as preimages, even under all positive iterates.
 The list B,X₀ is an explicit escape. This resolves the existence
 question left open in the preceding section for that version.
+
+## Fifteenth follow-up outline: two forms of a finite test
+
+Allow either direct application to the remaining computation or
+submission of that computation to a fresh variable followed by I.
+Check all mixed lists by the last-argument comparison. Then test
+the limit of using just those pending shapes with a numerical
+last argument and an unused binder.
