@@ -108,3 +108,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C015 · Construct complete orbits by avoiding two searches
 
 13 December 2026 · [issue 26](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/26) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/b13255e343af35cd03e35f2f2ba214206419360e/research/claims/C015.md). A first hit would force the very starting point tested to be an iterate where that hit is impossible. [A012](approaches/A012.md) builds both finite certificate checks and the self-reference inside the calculus. [C015](claims/C015.md) gives disjoint complete orbits. A component can avoid all the fixed points. It remains to force a new fixed component if there are already two.
+
+### A013 · Look for a label preserved by directed reduction
+
+13 December 2026 · [issue 31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/31) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ec5041f389052127260f14efcab54d2a6cf15159/research/approaches/A013.md). [A013](approaches/A013.md) checks the two formal expansion rules, decodes the argument at a fixed stage, and shows why the extra label equation is needed. A quotient of the wrapping function has any prescribed positive finite count, but Visser's theorem forbids a closed realization that identifies all equally labelled inputs and respects the proposed action.

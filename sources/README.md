@@ -156,3 +156,5 @@ Checked 13 December 2026 for [A013](../research/approaches/A013.md).
 * B. Intrigila and R. Statman, [The Omega Rule is Π¹₁-Complete in the λβ-Calculus](https://lmcs.episciences.org/1147/pdf#page=7) (2009), Definition 2.5 and Proposition 2.6 in §2. The canonical proofs there concern the theory with the ω-rule and use βη confluence terms in a specified set. They do not supply a decreasing rank for the raw β label assignments considered here. SHA-256 `2a9842a31dd0ec1fbfb5ee94610aa7c5134ba30ea4a52a2331c5f2dd1ca9e82c`.
 
 Searches included Plotkin terms, kernels, canonical proofs, Visser topology, finite fixed sets and the closed β question. No priority conclusion.
+
+**Notation check for A013.** On p. 7 the paper writes Hₖ[ ] = Fₖ[ ]Gₖ. Our Bₖ(M) means Hₖ[a M] in that notation. The proof on p. 10 uses residuals Dₖᵠ[M] whose initial form in Definition 2.5 already includes the marker a. To avoid switching conventions, the fixed-stage argument in A013 puts both reducts back in the common prefix of the closed combinator on p. 7, and invokes the kernel conclusion for that combinator on closed inputs.

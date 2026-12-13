@@ -523,6 +523,28 @@
       "reviews": [
         "reviews/C015.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Reading a label through directed reductions",
+      "status": "blocked",
+      "path": "research/approaches/A013.md",
+      "owner": "unassigned",
+      "next_step": "Test whether labels can depend only on proofs of fixedness, with invariance under changing the representative.",
+      "depends_on": [
+        "A003",
+        "A006",
+        "A008",
+        "A011",
+        "C012"
+      ],
+      "evidence": [
+        "research/approaches/A013.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A013.md"
+      ]
     }
   ]
 }
