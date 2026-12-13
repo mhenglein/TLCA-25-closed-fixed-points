@@ -66,12 +66,16 @@ class FormalCheckTests(unittest.TestCase):
         for name in (
             "AxiomAudit.lean",
             "FrontierResearch.lean",
-            "audit.json",
             "lakefile.toml",
             "lake-manifest.json",
             "lean-toolchain",
         ):
             shutil.copy2(ROOT / "formal" / name, root / "formal" / name)
+        # The mock toolchain reports this synthetic theorem in every project.
+        mock = {"name": "FrontierResearch.infrastructure_smoke",
+                "module": "FrontierResearch", "allowed_axioms": []}
+        (root / "formal" / "audit.json").write_text(
+            json.dumps({"version": 1, "declarations": [mock]}), encoding="utf-8")
         fake_bin = root / "fake-bin"
         fake_bin.mkdir()
         lake = fake_bin / "lake"

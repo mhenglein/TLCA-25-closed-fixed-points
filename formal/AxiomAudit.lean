@@ -1,4 +1,41 @@
 import FrontierResearch
 
-/- This output is consumed by scripts/check_formal.py. -/
-#print axioms FrontierResearch.infrastructure_smoke
+#print axioms FrontierResearch.renRen
+#print axioms FrontierResearch.subRen
+#print axioms FrontierResearch.renSub
+#print axioms FrontierResearch.subSub
+#print axioms FrontierResearch.subId
+#print axioms FrontierResearch.contractRen
+#print axioms FrontierResearch.contractSub
+#print axioms FrontierResearch.Par.refl
+#print axioms FrontierResearch.Par.rename
+#print axioms FrontierResearch.upPar
+#print axioms FrontierResearch.Par.subst
+#print axioms FrontierResearch.Par.contract
+#print axioms FrontierResearch.Par.sound
+#print axioms FrontierResearch.Par.diamond
+#print axioms FrontierResearch.Red.trans
+#print axioms FrontierResearch.Red.map
+#print axioms FrontierResearch.Red.app
+#print axioms FrontierResearch.Red.lam
+#print axioms FrontierResearch.Red.strip
+#print axioms FrontierResearch.Red.confluent
+#print axioms FrontierResearch.Red.sound
+#print axioms FrontierResearch.churchRosser
+#print axioms FrontierResearch.cancel
+#print axioms FrontierResearch.pointFixed
+#print axioms FrontierResearch.constApply
+#print axioms FrontierResearch.singleton
+#print axioms FrontierResearch.rigidLam
+#print axioms FrontierResearch.rigidSpine
+#print axioms FrontierResearch.Rigid.eq
+#print axioms FrontierResearch.rigidBeta
+#print axioms FrontierResearch.spineInj
+#print axioms FrontierResearch.witnessDistinct
+#print axioms FrontierResearch.identityInfinite
+#print axioms FrontierResearch.negativeControl
+#print axioms FrontierResearch.noEta
+#print axioms FrontierResearch.captureTest
+#print axioms FrontierResearch.pairInj
+#print axioms FrontierResearch.codeInj
+#print axioms FrontierResearch.countable
