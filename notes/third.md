@@ -1633,3 +1633,79 @@ Test the finite sequence repair with a call that sends the branch
 to a fresh variable and supplies I. List every application stop.
 At an overlap under a free index, substitute the actual guard tag
 only after checking that the common endpoint is closed in that index.
+
+## Self-only answers even after the finite sequence repair
+
+**Ordinary result at 8d7a46f.** There are still infinitely many.
+For each m ≥ 0 define
+
+    R(r,t) = λb d.B_b(λc.r r t c (c c))
+    W_m = λr t.t I^m (λy.y R(r,t)) I
+    Y_m = W_m W_m I,        X_m = λc.Y_m c (c c).
+
+Here y,d are fresh and t I^0 means t. Write R_m for R(W_m,I).
+After consuming I, the computation of Y_m removes the m copies
+of I and reaches
+
+    I (λy.y R_m) I → (λy.y R_m) I → I R_m → R_m.
+
+Thus X_m reduces under its binder to H(X_m), because the first
+binder of R_m accepts c and the second ignores c c.
+
+**Check the pending operators.** Assign separate new colors to
+the X_m. The earlier two-binder comparison still applies. When
+comparing Y_m at an application endpoint, all stops before R_m
+are covered by three cases. The operators below may be reduced
+further, including under their binders.
+
+* Before the last argument I of W_m W_m I is supplied, the operator
+  exposes λt.t I^m (λy.y R(W_m,t)) I. Its body has m+2 arguments
+  and ends in I.
+* From that substitution up to (λy.y R_m) I inclusive the last
+  argument is I and the operator exposes λy.y R_m.
+* At I R_m the operator is I and the last argument comes from R_m.
+
+These cases distinguish different m at two early stops by the
+number of arguments. An early and a middle operator have different
+arities at the free head. Two middle operators give a comparison
+of R_m and R_n at a proper position by opening the binder and
+stripping the free head. At a last stop R_m cannot meet I. Two
+last stops compare the branches directly. At each branch comparison
+drop the unused d to obtain a smaller comparison of H(X_m) and
+H(X_n). This covers all different new colors.
+
+Against i t no last argument can meet the index numeral. Against
+the pair test the operator cannot expose the required two further
+binders under its first binder. Against the finite sequence test,
+a late stop in that test has last argument reaching its two-binder
+branch by the exact head computation of the remaining fold. This
+cannot meet I. If it meets R_m, factor to the branch at the same
+abstraction endpoint and drop d as before.
+
+It remains to check an **early** stop of the finite sequence test.
+Its operator has a variable head with at least one argument under
+the first binder. The last argument either reaches a two-binder
+branch or has a variable head with at least one argument from a
+further test. Thus it cannot meet I, ruling out an early X_m stop.
+The last X_m stop has operator I with no arguments at its bound
+head. Only the middle case λy.y R_m remains.
+
+Open both operators at a fresh y. A comparison forces just one
+argument at head y. The remaining fold must be empty, since a
+nonempty one has head y with an argument and cannot meet the
+abstraction R_m. At that empty fold, exact factorization gives a
+common reduct of R_m and the literal branch R′(y) of the other
+program with y for its tag. To see that this is a comparison with
+the actual tag, let v be the actual closed interpreter call of
+that program. The endpoint reduces from R_m, so y is absent there.
+Substitute v for y along the path from R′(y). The endpoint is
+**unchanged**, hence has the very same size. R′(v) is the two-binder
+branch with the actual zero record in its body. Dropping d gives
+a smaller conflict. This argument never needs a trace for a free
+tag to pass the closed test.
+
+The other records and the fully exposed stages were checked in
+the previous descent. Thus the X_m are distinct and untagged and
+have only themselves as preimages, even under all positive iterates.
+The list B,X₀ is an explicit escape. This resolves the existence
+question left open in the preceding section for that version.
