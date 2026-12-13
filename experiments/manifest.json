@@ -14,7 +14,7 @@
       "id": "E002",
       "command": [
         "{python}",
-        "experiments/duplication-groups/control.py"
+        "experiments/run_e002.py"
       ],
       "mode": "diagnostic",
       "timeout_seconds": 120

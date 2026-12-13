@@ -1689,6 +1689,7 @@
         "E001"
       ],
       "evidence": [
+        "experiments/run_e002.py",
         "experiments/duplication-groups/control.py",
         "results/duplication-groups/control.json"
       ],
