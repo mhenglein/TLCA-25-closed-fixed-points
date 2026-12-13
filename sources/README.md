@@ -298,3 +298,11 @@ Checked 13 December 2026 for [C019](../research/claims/C019.md).
 * The [original sheet](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) and [MPSS](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=1) ask about solutions up to conversion. A choice of tags that survives a few reductions alone is insufficient. The argument here excludes any common reduct at distinct indices.
 
 Searches for weak head factorization, standardization in Lean, the indexed parallel proof and recent solutions did not verify a prior solution to the unrestricted count. No novelty claim about standardization or formalizing it.
+
+### Fixed classes outside the list
+
+Checked 13 December 2026 for [C020](../research/claims/C020.md). Statman and Barendregt, [Applications of Plotkin-terms](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7), Definition 2.3 and Proposition 2.4 on pp. 7–8. See [the previous reading](#reading-a-weight-in-the-classifier) for provenance. C020 uses the displayed syntax and the forward expansions. Its parameters may be arbitrary closed terms and its first index is numbered zero. The negative control checks the first link by expanding the two bodies forward. No appeal to the converse or any enumeration theorem is part of the Lean proof. The fixed-point test in C020 is a separate consequence of the [exact factorization](#exact-weak-head-factorization) and the comparison in [A024](../research/approaches/A024.md).
+
+### A list containing its own images
+
+Checked 13 December 2026 for [A025](../research/approaches/A025.md). Use the same [Statman and Barendregt source](#reading-a-weight-in-the-classifier), [pp. 6–8](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7), Lemma 2.1, Definitions 2.2 and 2.3 and Proposition 2.4. Only the forward calculation at indices k and 2k is needed. The open enumerator template, the modular selector and the use of an unchanged last argument to distinguish two kinds of pending terms are described explicitly in A025. No appeal to the partition theorem with assumed disjoint classes. The [factorization proof](#exact-weak-head-factorization) and [the special case of C020](#fixed-classes-outside-the-list) address arbitrary endpoints. The enumeration of exceptional pairs gives no upper bound on the full fixed set in [the original question](https://tlca.di.unito.it/opltlca/problem25.pdf).

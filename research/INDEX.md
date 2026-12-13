@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the smaller-reduct comparison survive a collision with a listed fixed class?
 
+- [A025: A self-referential list with n fixed classes and infinitely many unlisted cycles](../research/approaches/A025.md) (completed)
+  - Owner: unassigned
+  - Next: Test how a link from an arbitrary fixed term can be added without merging two listed classes.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -179,6 +183,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C019: A smaller common reduct separates closed fixed classes](../research/claims/C019.md) (established)
   - Owner: unassigned
   - Next: Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.
+
+- [C020: Unlisted inputs and infinitely many fixed classes of a Plotkin term](../research/claims/C020.md) (established)
+  - Owner: unassigned
+  - Next: Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.
 
 ## Experiments
 

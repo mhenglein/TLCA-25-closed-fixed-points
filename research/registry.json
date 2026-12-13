@@ -876,6 +876,54 @@
       "reviews": [
         "reviews/C019.md"
       ]
+    },
+    {
+      "id": "C020",
+      "title": "Unlisted inputs and infinitely many fixed classes of a Plotkin term",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "unassigned",
+      "next_step": "Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.",
+      "depends_on": [
+        "C019",
+        "A022",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Payload.lean",
+        "output/pdf/payload.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C020.md"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "A self-referential list with n fixed classes and infinitely many unlisted cycles",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "unassigned",
+      "next_step": "Test how a link from an arbitrary fixed term can be added without merging two listed classes.",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A022",
+        "A024",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "research/approaches/A025.md",
+        "sources/README.md",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Payload.lean"
+      ],
+      "reviews": [
+        "reviews/A025.md"
+      ]
     }
   ]
 }
