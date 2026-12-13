@@ -80,7 +80,7 @@ theorem stepIn (k : Theory r) (hit : r w s) (h : Step s t w x y) : r x y := by
   obtain ⟨f,i,_,u⟩ := h
   exact along k (context k f (k.flip hit)) i u
 
-theorem stepIn' (k : Theory r) (hit : r w t) (h : Step s t w x y) : r x y := by
+theorem stepInSecond (k : Theory r) (hit : r w t) (h : Step s t w x y) : r x y := by
   obtain ⟨f,_,i,u⟩ := h
   exact along k (context k f (k.flip hit)) i u
 
@@ -115,8 +115,8 @@ theorem preserve (c : Realizes 1 C) (k : Both C s t w r l)
   | raw _ e f i =>
     have a := least k.first (stepIn k.first k.toFirst (t := t)) e
     have b := least k.first (stepIn k.first k.toFirst (t := t)) f
-    have u := least k.second (stepIn' k.second k.toSecond (s := s)) e
-    have v := least k.second (stepIn' k.second k.toSecond (s := s)) f
+    have u := least k.second (stepInSecond k.second k.toSecond (s := s)) e
+    have v := least k.second (stepInSecond k.second k.toSecond (s := s)) f
     exact ⟨k.first.chain (k.first.flip (rawIn k.first a b)) i.1,
       k.second.chain (k.second.flip (rawIn k.second u v)) i.2⟩
 
