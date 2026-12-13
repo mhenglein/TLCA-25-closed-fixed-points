@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can assignments use only delays chosen after the relevant comparison has been certified, with enough coverage for every solution?
 
+- [A031: Tests for successive layer times from both arms of a common reduct](../research/approaches/A031.md) (completed)
+  - Owner: unassigned
+  - Next: Try tests on longer blocks after changing representatives. Prove coverage for a separating threshold or give a fixed class where no block suffices.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
