@@ -109,3 +109,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Factor.outside
 #print axioms FrontierResearch.Factor.omegaControl
 #print axioms FrontierResearch.Factor.fixedIso
+#print axioms FrontierResearch.Factor.noRedex
+#print axioms FrontierResearch.Factor.normalIff
+#print axioms FrontierResearch.Factor.normalRigid
+#print axioms FrontierResearch.Factor.packOmegaRigid
+#print axioms FrontierResearch.Factor.noNormalPoint

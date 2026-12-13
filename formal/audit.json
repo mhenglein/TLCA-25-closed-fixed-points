@@ -759,6 +759,40 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Factor.noRedex",
+      "module": "FrontierResearch.Factor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Factor.normalIff",
+      "module": "FrontierResearch.Factor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Factor.normalRigid",
+      "module": "FrontierResearch.Factor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Factor.packOmegaRigid",
+      "module": "FrontierResearch.Factor",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Factor.noNormalPoint",
+      "module": "FrontierResearch.Factor",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

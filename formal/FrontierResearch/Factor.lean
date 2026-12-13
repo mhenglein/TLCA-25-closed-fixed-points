@@ -340,4 +340,74 @@ theorem omegaControl :
       rfl
   exact ⟨rfl, fun _ h => w.eq h, laterNormal _⟩
 
+/-- Witness the position of a β-redex, even if the contraction would
+    reproduce exactly the same syntax. -/
+inductive HasRedex : {A : Type} → T A → Prop where
+  | root {A : Type} (m : T (Option A)) (n : T A) : HasRedex (app (lam m) n)
+  | left {A : Type} {m n : T A} : HasRedex m → HasRedex (app m n)
+  | right {A : Type} {m n : T A} : HasRedex n → HasRedex (app m n)
+  | body {A : Type} {b : T (Option A)} : HasRedex b → HasRedex (lam b)
+
+theorem noRedex {m : T A} (h : normal m = true) : ¬ HasRedex m := by
+  intro d
+  induction d with
+  | root _ _ => contradiction
+  | left _ ih => exact ih (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp h).1).2
+  | right _ ih => exact ih (Bool.and_eq_true_iff.mp h).2
+  | body _ ih => exact ih h
+
+theorem normalIff (m : T A) : normal m = true ↔ ¬ HasRedex m := by
+  refine ⟨noRedex, ?_⟩
+  induction m with
+  | var _ => intro; rfl
+  | lam _ ih => exact fun h => ih fun d => h (.body d)
+  | app a b l r =>
+    intro h
+    have f : absHead a = false := by
+      cases a with
+      | lam u => exact (h (.root u b)).elim
+      | _ => rfl
+    rw [normal, f, l (fun d => h (.left d)), r (fun d => h (.right d))]
+    rfl
+
+theorem normalRigid {m : T A} (h : normal m = true) : Rigid m := by
+  intro n p
+  induction p with
+  | var _ => rfl
+  | lam _ ih => exact congrArg lam (ih h)
+  | app _ _ l r =>
+    obtain ⟨hl,hr⟩ := Bool.and_eq_true_iff.mp h
+    rw [l (Bool.and_eq_true_iff.mp hl).2, r hr]
+  | root _ _ => exact (noRedex h (.root _ _)).elim
+
+/-- Packing Ω leaves a redex under the binder, with no way to remove it. -/
+theorem packOmegaRigid : Rigid (pack omegaTerm) := by
+  apply rigidLam
+  intro _ k
+  cases k with
+  | app a b =>
+    cases a
+    have d : Rigid (ren (some : Empty → Option Empty) self) :=
+      rigidLam (rigidSpine none 1)
+    cases b with
+    | app l r => rw [d l, d r]; rfl
+    | root l r =>
+      cases d r
+      cases rigidSpine none 1 l
+      rfl
+
+/-- The normal combinator encoding the constant Ω has exactly one fixed
+    class. Even that class has no representative in normal form. -/
+theorem noNormalPoint :
+    let G := later (compile (const omegaTerm))
+    normal G = true ∧ Unique G ∧ ∀ x, Fixed G x → normal x ≠ true := by
+  refine ⟨laterNormal _, constantCase _, ?_⟩
+  intro x hx hn
+  have hb := packFixed (constApply omegaTerm omegaTerm)
+  obtain ⟨_, _, only⟩ := constantCase omegaTerm
+  have eq := rigidBeta (normalRigid hn) packOmegaRigid
+    ((only _ hx).trans (only _ hb).symm)
+  rw [eq] at hn
+  contradiction
+
 end FrontierResearch.Factor
