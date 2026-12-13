@@ -268,3 +268,13 @@ Checked 13 December 2026 for [A022](../research/approaches/A022.md).
 * [Head factorization](#reading-a-bit-from-a-reduct) justifies the literal endpoint comparison. The proof uses no bound on reduction lengths. For the integer weights the earlier [formal calculation](../research/approaches/A013.md) motivates the choice of offset. The new proof avoids assuming that every intermediate term can be parsed uniquely.
 
 The retraction obstruction uses this implementation. It does not follow from the existential partition theorem alone. No priority claim.
+
+### Obstructing the return along a chain
+
+Checked 13 December 2026 for [A023](../research/approaches/A023.md).
+
+* The [explicit classifier](#reading-a-weight-in-the-classifier) uses Statman and Barendregt, Definition 2.3, p. 7. Here its kernel includes β and the data and input requests of Section 4 of A023. It is a computably enumerable **equivalence**, so its classes indexed by all closed terms satisfy Definition 1.1. The source does not assert cancellation after adding a range equation. That is the application of [A022](../research/approaches/A022.md) in Section 2.
+* Use [Kleene's recursion theorem](#simultaneous-labels-and-retraction) and [totalization on codes](#computable-maps-of-β-classes) as in [A019](../research/approaches/A019.md). The extra search for an abstraction and the final numeral of a waiting term ensure distinct codes on permanent waits. No behavior of the totalizer on divergence is assumed.
+* [C016](../research/claims/C016.md) supplies the β-properties of the two slots. The proof for the larger congruence and the directed graph of groups of outside inputs are ordinary mathematics. Neither the Lean proof of the slot properties nor a set bijection between levels gives a closed inverse.
+
+This tests only the stated construction of the chain. No priority or general impossibility claim.
