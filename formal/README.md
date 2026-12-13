@@ -258,4 +258,12 @@ For two specified fixed inputs, [streamIff and startIff](FrontierResearch/Pointw
 * [Routes](FrontierResearch/DeedBox/Routes.lean#L153) excludes the given expressions under an off-axis image condition. The disputed concrete application is not used.
 * [LiteralReturn](FrontierResearch/LiteralReturn.lean) imports all eight modules. [Kernel](FrontierResearch/LiteralReturn/Kernel.lean#L97) assumes Script and Covers. [Failure](FrontierResearch/LiteralReturn/Failure.lean#L54) needs only Script. [Escapes](FrontierResearch/LiteralReturn/Escapes.lean#L130) gives infinitely many fixed classes outside the data under Script. The table supplying those hypotheses is an [ordinary construction](../notes/literal-return.md#exact-witnesses-for-the-dispatch-assumptions).
 
-The joint inventory has 2,402 declarations. [Scope, review and check receipts](../reviews/supporting-work.md#integrated-follow-ups).
+At the preceding integration the inventory had 2,402 declarations. [Scope, review and check receipts](../reviews/supporting-work.md#integrated-follow-ups).
+
+### Two fixed outputs at one input
+
+[Rigid](FrontierResearch/Rigid.lean#L171) follows one marked input through a common reduct. For Ω, preserving a certain pair forces one power of Ω on every input. [exactTest](FrontierResearch/Rigid.lean#L228) then says the output is fixed exactly when the input is fixed. [manyGood](FrontierResearch/Rigid.lean#L266) supplies an infinite family for which the preserving test succeeds. The ordinary divergent search in [A072](../research/approaches/A072.md) is separate from the checked implication [listFailure](FrontierResearch/Rigid.lean#L339).
+
+[Flexible.finite](FrontierResearch/Flexible.lean#L145) obtains one closed Z under finiteness. Every H sending Z to a fixed class has at most one fixed class in its range. [Flexible.infinite](FrontierResearch/Flexible.lean#L163) deduces a β-separated sequence when there is a violation for each Z. [omegaControl](FrontierResearch/Flexible.lean#L261) checks both results on Ω. Existence of a violation from two fixed classes alone is open.
+
+The combined inventory covers 2,458 declarations in 114 modules. [Rigid review](../reviews/A072.md) · [Flexible review](../reviews/A073.md) · [Checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/105)
