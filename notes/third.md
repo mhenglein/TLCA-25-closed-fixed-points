@@ -2780,3 +2780,177 @@ variable. Check whether the stage preserves that variable in
 every reduct. Use an open equation with a constructor that
 exposes a literal stage on consuming the last argument. Check the
 old and new counterexamples and the obstruction to arbitrary guesses.
+
+## A whole-function repair for arbitrary last arguments
+
+**Ordinary theorem.** Return to the
+[one-classifier version](#one-classifier-with-no-additional-layer)
+with literal ends λc.i t c. Modify its proof row. The new version
+absorbs a family with **no restriction at all on the last
+argument** and no bound on the computation of the preceding
+function. In particular it absorbs all the new four-pattern
+guesses above and the earlier guesses copying a stage suffix,
+for all closed parameters at once. The supplied A and B stay
+distinct. This also shows why matching just the head and the
+final arguments cannot settle the problem.
+
+### Test and realization
+
+Write h for a free variable. Use any finite nonempty cyclic list
+of pairs of terms Oⱼ,Rⱼ open only in h. Require finite proofs at
+a fresh variable c, with subscripts taken cyclically, of
+
+    Oⱼ c =β h c Oⱼ₊₁ Rⱼ₊₁.
+
+Use * for the substitution
+
+    h := λz p q d.B_z(λb.p b (q b)).
+
+The binder d is unused. For each position take the literal choice
+
+    Xⱼ = λc.Oⱼ* c (Rⱼ* c).
+
+Then Xⱼ =β H(Xⱼ₊₁). This holds even when Rⱼ* c diverges. In
+particular a cycle of length m gives Cᵐ Xⱼ =β Xⱼ.
+
+Split the proof requests by parity, retaining the earlier option.
+In the new option enumerate finite lists, conversion scripts and
+a marked position. Use the existing fallback on invalid data.
+Use the [pair-test decoder](#construction-and-test) for the two
+open terms with the new substitution for h. Keep λc, the two
+applications to c and their outer application literal. The actual
+open expressions before substitution may be β-equivalent versions
+of Oⱼ,Rⱼ. This preserves the displayed open equations by congruence.
+Use the actual recursive i in the displayed substitution, restored
+as in the original proof row. The construction does not ask the
+machine to verify an equation about its own final output. It checks
+finite open proofs. Enumeration includes terms containing any
+closed program text, even the eventual classifier. All finite
+simulations of the proposed guesser use the changed texts.
+
+For a requested Xⱼ the zero link gives C² Xⱼ =β A. Since A is
+fixed, iteration to 2m yields Xⱼ =β A. Thus the list equations
+give the collapse. We still have to show they preserve B.
+
+### Separation using a fresh variable
+
+Include all literal Xⱼ and their H images at color zero, allowing
+all β-equivalent versions of the two **open components**. Use the
+usual smallest conflict of different colors. Nonzero records are
+the protected tags, stages on tags and literal ends at nonzero
+requests. All previous comparisons carry over once the new
+choices have been checked against these records.
+
+By confluence and head factorization the open term Oⱼ c weak head
+reduces to h c P Q with P =β Oⱼ₊₁ and Q =β Rⱼ₊₁. The occurrence of
+c in the first argument is literal since c has no proper reduct.
+The other two arguments may still contain c. Allow auxiliary free
+names in the records and require the equations at a fresh binder,
+as in the [raw input proof](#the-selected-argument). In particular
+P and Q, even with the old c free, still satisfy the next equation
+at a fresh b by congruence. The open head steps survive substitution
+for h. They then expose the literal abstraction
+
+    λd.B_c(λb.P* b (Q* b)).
+
+The next contraction gives a stage on an allowed zero record.
+Rebuilding the recursive input from two components is important.
+A single arbitrary term merely convertible to Xⱼ₊₁ would have no
+such guarantee at a given endpoint.
+
+Until this last contraction the opened body has form J W, where
+J is a reduct of Oⱼ* c. For a fresh variable v, J v is convertible
+to a term free of v by the unused binder d. Compare this with the
+other side at the **same last application**.
+
+* At a tag the function is c, so c v retains v.
+* At any exposed stage the function K before its final argument
+  satisfies that **every** reduct of K v contains v. Indeed the
+  final stop follows full blocks and is one of rows 0 through 7.
+  Replace the last tail at that stop by v. Its operator reduces
+  to K independently by the restricted suffix. The stop so
+  modified is reached from the current stage with tail v by
+  taking that same partial block. Every reduct of this stage
+  keeps v once. Each complete block stores the old tail once.
+  At every partial stop the tail stays a separate last argument.
+  In a nonempty stored tail the front item cannot contract
+  against the rest, so v survives all internal reductions too.
+* At an unexposed nonzero end the body is K c with i t →* K.
+  Here i t reaches either a tag abstraction or a stage abstraction
+  on a tag. Applying that abstraction to v gives a term retaining
+  v in every reduct. For the stage, the current input starts as
+  v applied to the tag. The stage and item calculation above
+  preserves this input under its variable head, even when it
+  moves into the tail. Additional occurrences of v do not hurt.
+
+In each case equality of the two functions would contradict
+confluence after application to v. The argument makes no comparison
+of W with the other last argument. If the new point already exposed
+a stage, use the original color descent. Its recursive input has
+the prescribed zero description, including in the enlarged context.
+This completes separation. The bounded simulation still emits no
+indices on divergence and only finitely many on a finite list.
+Consequently the tagged anchors stay distinct and infinitely many
+classes survive in both cases.
+
+### Checks on the escaping families
+
+For the suffix construction with any fixed k ≥ 1 write
+
+    W_h = λr t z d₁ … dₖ₋₁.
+            h z (λb.r r t b P₁(b) … Pₖ₋₁(b)) (λb.Pₖ(b))
+    O = λc.W_h W_h T c P₁(c) … Pₖ₋₁(c)
+    R = λc.Pₖ(c).
+
+Then O c reduces to h c O R up to bound names. Specialization
+restores the missing last binder and the exact old W up to β.
+This includes the single stage tail, the copied five arguments
+and any padding. It does not require being able to recognize the
+components as stage syntax.
+
+For the four-pattern point write
+
+    V = λq j p z s n y.
+          h z (λb.j (q Θ T b) t₁ (b N)) (λb.L(b))
+    O = λc.Θ (Θ V Θ T c) t₁ (c N)
+    R = λc.L(c).
+
+Again O c reduces to h c O R. Two outer Θ steps, the expansion
+of Θ V, and substitution for q,j,p,z,s,n,y give that expression.
+Specialization restores V_T up to β. Thus the new method absorbs
+even the entire parameter family with a fixed protected input.
+All occurrences of L can use the actual stage text as a constant
+template in the open proof. Neither example uses η.
+
+For the exact-count table the same test covers rows 1 and 2.
+Write a(c),b(c),d(c) for their data. With the first three binders
+of U_T unchanged, replace its final binder and body by
+
+    h z (λc.r a(c) b(c)) (λc.d(c)).
+
+Call the resulting term U. Use O = λc.Θ U a(c) b(c) and
+R = λc.d(c). The open equation follows by the same substitutions.
+Row 3 uses its last argument, so this calculation does not cover
+it. It can be added separately to the same proof requests by
+decoding closed T in its literal template and using the row 3
+size calculation. At its two early stops the function before the
+last c ends in c T′ and is open in c, whereas the pending i t
+is closed. Stage and tag exclusions were proved above. The
+remaining comparisons and the zero link are unchanged.
+
+**Limit.** This repair starts from the specified single-argument
+ends. It does not assert compatibility with every intervening
+variant. In particular the test requires an open proof producing
+the next two components under h. A proof that one closed guess
+is fixed after specializing h does not supply this. The next
+question is whether one can treat guesses whose final argument
+is used essentially, without assuming a particular head shape.
+The unrestricted finite-list question and Q001 remain open.
+
+## Twenty-third follow-up outline: let the last argument affect the input
+
+Pass the last argument to both components of the next call. At a
+fresh variable compare the end of the stage tail with the tail of
+the exposed test. Check separately that the opened stage variable
+cannot disappear when compared with the selector function. Require
+the component equations only at the actual last argument.
