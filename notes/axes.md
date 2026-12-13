@@ -1631,3 +1631,17 @@ is whether an injective representation outside these comparisons
 can carry a bounded family. I have neither constructed one nor
 proved impossibility for every representation. These are ordinary
 proofs with no new formal verification.
+
+## A bijection on the fixed classes alone · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 89209da9024e7bde2520aca2397d8ca979a73e62.
+
+Keep the very same H on both sides. Inspect the right component of
+an actual mixed output even after it has left the image of H on
+the way backwards. Try to follow a predecessor using only the
+classifier label. Compare with the section J composed with first
+projection, which fixes every fixed class. Check arbitrary shifts
+on both sides and passage to periodic inputs. Distinguish failure
+to transport actual values from the separate existence question
+for bounded families on two different programs.
