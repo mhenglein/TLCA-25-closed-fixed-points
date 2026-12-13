@@ -1,3 +1,145 @@
+FrontierResearch.DuplicationGroups.Across.commute {A : Type} {a b c : FrontierResearch.T A} {i j : Nat}
+  {F G X Y : FrontierResearch.Closed}
+  (ne :
+    FrontierResearch.BohmSeed.seed (FrontierResearch.Factor.compile F) i ≠
+      FrontierResearch.BohmSeed.seed (FrontierResearch.Factor.compile G) j)
+  (u : FrontierResearch.FixedDescent.Bridge.Change F i X a b)
+  (v : FrontierResearch.FixedDescent.Bridge.Change G j Y a c) :
+  ∃ d, FrontierResearch.FixedDescent.Bridge.Change G j Y b d ∧ FrontierResearch.FixedDescent.Bridge.Change F i X c d
+'FrontierResearch.DuplicationGroups.Across.commute' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Across.changeFrom {i : Nat} {F X M N Z : FrontierResearch.Closed}
+  (d :
+    FrontierResearch.FixedDescent.Bridge.Change (FrontierResearch.Generator.pad F FrontierResearch.AllPoints.U) i X M N)
+  (e : FrontierResearch.Beta M Z) (x : FrontierResearch.Fixed F X)
+  (u : FrontierResearch.DuplicationGroups.Views.Agree (FrontierResearch.FiniteIterates.candidate F i) X) :
+  ∃ V,
+    FrontierResearch.DuplicationGroups.Jump.Many (FrontierResearch.DuplicationGroups.Exclusion.rule F X i u) Z V ∧
+      FrontierResearch.Beta V N
+'FrontierResearch.DuplicationGroups.Across.changeFrom' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Across.token {i j : Nat} {F G P Q R S : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (u :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (v :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) G (fun a => FrontierResearch.T.app R a)
+      fun a => FrontierResearch.T.app S a)
+  (h :
+    FrontierResearch.Beta (FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate F i))
+      (FrontierResearch.T.app R (FrontierResearch.FiniteIterates.candidate G j))) :
+  FrontierResearch.DuplicationGroups.Width.token F i = FrontierResearch.DuplicationGroups.Width.token G j
+'FrontierResearch.DuplicationGroups.Across.token' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Across.readToken {i j : Nat} {F G : FrontierResearch.Closed}
+  (h : FrontierResearch.DuplicationGroups.Width.token F i = FrontierResearch.DuplicationGroups.Width.token G j) :
+  i = j ∧
+    FrontierResearch.Factor.dataTerm
+        (FrontierResearch.Factor.compile (FrontierResearch.Generator.pad F FrontierResearch.AllPoints.U)) =
+      FrontierResearch.Factor.dataTerm
+        (FrontierResearch.Factor.compile (FrontierResearch.Generator.pad G FrontierResearch.AllPoints.U))
+'FrontierResearch.DuplicationGroups.Across.readToken' depends on axioms: [propext]
+FrontierResearch.DuplicationGroups.Across.sameProgram {i j : Nat} {F G : FrontierResearch.Closed}
+  (h : FrontierResearch.DuplicationGroups.Width.token F i = FrontierResearch.DuplicationGroups.Width.token G j) :
+  FrontierResearch.Beta F G
+'FrontierResearch.DuplicationGroups.Across.sameProgram' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Across.missesDirect {G P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) G (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (nf : FrontierResearch.Factor.normal G = true) (i j : Nat) :
+  ¬FrontierResearch.Beta (FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate G i))
+      (FrontierResearch.FiniteIterates.candidate (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m))
+        j)
+'FrontierResearch.DuplicationGroups.Across.missesDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.fixedOne {A : Type} {m n : FrontierResearch.T A}
+  {r : FrontierResearch.DuplicationGroups.Jump.Rule} {i : Nat} (h : FrontierResearch.DuplicationGroups.Jump.One r m n i)
+  (s : A → FrontierResearch.T A) (e : FrontierResearch.sub s m = m) : FrontierResearch.sub s n = n
+'FrontierResearch.DuplicationGroups.Bilateral.fixedOne' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.fixedSub {A : Type} {m n : FrontierResearch.T A}
+  {r : FrontierResearch.DuplicationGroups.Jump.Rule} (h : FrontierResearch.DuplicationGroups.Jump.Many r m n)
+  (s : A → FrontierResearch.T A) (e : FrontierResearch.sub s m = m) : FrontierResearch.sub s n = n
+'FrontierResearch.DuplicationGroups.Bilateral.fixedSub' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.closed {r : FrontierResearch.DuplicationGroups.Jump.Rule}
+  {X : FrontierResearch.Closed} {Z : FrontierResearch.Stages.Body}
+  (h : FrontierResearch.DuplicationGroups.Jump.Many r (FrontierResearch.Stages.w X) Z) :
+  ∃ U, Z = FrontierResearch.Stages.w U ∧ FrontierResearch.DuplicationGroups.Jump.Many r X U
+'FrontierResearch.DuplicationGroups.Bilateral.closed' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.boxes {l r : FrontierResearch.DuplicationGroups.Jump.Rule}
+  {X Y P : FrontierResearch.Closed}
+  (a : FrontierResearch.DuplicationGroups.Jump.Many l (FrontierResearch.Canonical.box X) P)
+  (b : FrontierResearch.DuplicationGroups.Jump.Many r (FrontierResearch.Canonical.box Y) P) :
+  ∃ U,
+    FrontierResearch.DuplicationGroups.Jump.Many l X U ∧
+      FrontierResearch.DuplicationGroups.Jump.Many r Y U ∧
+        FrontierResearch.Recurrence.nodes U < FrontierResearch.Recurrence.nodes P
+'FrontierResearch.DuplicationGroups.Bilateral.boxes' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.rightItem {l r : FrontierResearch.DuplicationGroups.Jump.Rule} {k : Nat}
+  {c : FrontierResearch.Stages.Data} {g : FrontierResearch.Closed → Prop} {S : FrontierResearch.Stages.Body}
+  (rows : FrontierResearch.DuplicationGroups.Mixed.Rows r c) (list : FrontierResearch.DuplicationGroups.Mixed.Lists c g)
+  {M : FrontierResearch.Closed} {v u : FrontierResearch.Stages.Body}
+  (a : FrontierResearch.DuplicationGroups.Jump.Many l (FrontierResearch.Stages.item c (k + 1) M) v)
+  (s : FrontierResearch.DuplicationGroups.Mixed.Stack c g k S)
+  (b : FrontierResearch.DuplicationGroups.Jump.Many r S (FrontierResearch.T.app v u)) :
+  ∃ N T,
+    g N ∧
+      FrontierResearch.DuplicationGroups.Mixed.Stack c g k T ∧
+        FrontierResearch.DuplicationGroups.Jump.Many r ((FrontierResearch.Stages.item c (k + 1) N).app T)
+          (FrontierResearch.T.app v u)
+'FrontierResearch.DuplicationGroups.Bilateral.rightItem' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.Compared (l r : FrontierResearch.DuplicationGroups.Jump.Rule)
+  (c : FrontierResearch.Stages.Data) (g : FrontierResearch.Closed → Prop) (X : FrontierResearch.Closed) :
+  FrontierResearch.Stages.Body → Prop
+'FrontierResearch.DuplicationGroups.Bilateral.Compared' depends on axioms: [propext]
+FrontierResearch.DuplicationGroups.Bilateral.descend {l r : FrontierResearch.DuplicationGroups.Jump.Rule}
+  {c : FrontierResearch.Stages.Data} {g : FrontierResearch.Closed → Prop} {X : FrontierResearch.Closed}
+  {Z : FrontierResearch.Stages.Body} (left : FrontierResearch.DuplicationGroups.Mixed.Rows l c)
+  (right : FrontierResearch.DuplicationGroups.Mixed.Rows r c)
+  (list : FrontierResearch.DuplicationGroups.Mixed.Lists c g)
+  (h : FrontierResearch.DuplicationGroups.Bilateral.Compared l r c g X Z) :
+  (∃ N U,
+      g N ∧
+        FrontierResearch.DuplicationGroups.Jump.Many l X U ∧
+          FrontierResearch.DuplicationGroups.Jump.Many r N U ∧
+            FrontierResearch.Recurrence.nodes U ≤ FrontierResearch.Recurrence.nodes Z) ∨
+    ∃ V,
+      FrontierResearch.Recurrence.nodes V < FrontierResearch.Recurrence.nodes Z ∧
+        FrontierResearch.DuplicationGroups.Bilateral.Compared l r c g X V
+'FrontierResearch.DuplicationGroups.Bilateral.descend' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.find {l r : FrontierResearch.DuplicationGroups.Jump.Rule}
+  {c : FrontierResearch.Stages.Data} {g : FrontierResearch.Closed → Prop} {X : FrontierResearch.Closed}
+  (left : FrontierResearch.DuplicationGroups.Mixed.Rows l c) (right : FrontierResearch.DuplicationGroups.Mixed.Rows r c)
+  (list : FrontierResearch.DuplicationGroups.Mixed.Lists c g) {Z : FrontierResearch.Stages.Body}
+  (h : FrontierResearch.DuplicationGroups.Bilateral.Compared l r c g X Z) :
+  ∃ N U,
+    g N ∧
+      FrontierResearch.DuplicationGroups.Jump.Many l X U ∧
+        FrontierResearch.DuplicationGroups.Jump.Many r N U ∧
+          FrontierResearch.Recurrence.nodes U ≤ FrontierResearch.Recurrence.nodes Z
+'FrontierResearch.DuplicationGroups.Bilateral.find' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.shorten {l r : FrontierResearch.DuplicationGroups.Jump.Rule}
+  {c : FrontierResearch.Stages.Data} {g : FrontierResearch.Closed → Prop} {X Y P : FrontierResearch.Closed}
+  (left : FrontierResearch.DuplicationGroups.Mixed.Rows l c) (right : FrontierResearch.DuplicationGroups.Mixed.Rows r c)
+  (list : FrontierResearch.DuplicationGroups.Mixed.Lists c g) (h : g Y)
+  (a : FrontierResearch.DuplicationGroups.Jump.Many l (FrontierResearch.Canonical.inner c X) P)
+  (b : FrontierResearch.DuplicationGroups.Jump.Many r (FrontierResearch.Canonical.inner c Y) P) :
+  ∃ N U,
+    g N ∧
+      FrontierResearch.DuplicationGroups.Jump.Many l X U ∧
+        FrontierResearch.DuplicationGroups.Jump.Many r N U ∧
+          FrontierResearch.Recurrence.nodes U < FrontierResearch.Recurrence.nodes P
+'FrontierResearch.DuplicationGroups.Bilateral.shorten' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Bilateral.disjoint {l r : FrontierResearch.DuplicationGroups.Jump.Rule}
+  (m : FrontierResearch.Choices.Menu) (a : FrontierResearch.DuplicationGroups.Rows.Triple l)
+  (b : FrontierResearch.DuplicationGroups.Rows.Triple r) (t : FrontierResearch.Closed) {Y P : FrontierResearch.Closed}
+  (g : FrontierResearch.DuplicationGroups.Membership.Good (FrontierResearch.Canonical.data m) Y)
+  (p :
+    FrontierResearch.DuplicationGroups.Jump.Many l
+      (FrontierResearch.DuplicationGroups.Escapes.point (FrontierResearch.Canonical.data m) t) P)
+  (q : FrontierResearch.DuplicationGroups.Jump.Many r Y P) : False
+'FrontierResearch.DuplicationGroups.Bilateral.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 FrontierResearch.DuplicationGroups.Calls.call {A : Type} (F : FrontierResearch.Closed) (i : Nat)
   (x : FrontierResearch.T A) : FrontierResearch.T A
 'FrontierResearch.DuplicationGroups.Calls.call' does not depend on any axioms
@@ -252,6 +394,138 @@ FrontierResearch.DuplicationGroups.Copies.follow {B : Type} {e : FrontierResearc
         FrontierResearch.DuplicationGroups.Copies.Law e (fun k => some (j k)) u →
           FrontierResearch.Beta (FrontierResearch.sub u a) (FrontierResearch.sub u b)
 'FrontierResearch.DuplicationGroups.Copies.follow' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.triple {F X : FrontierResearch.Closed} {i : Nat}
+  (h : FrontierResearch.DuplicationGroups.Views.Agree (FrontierResearch.FiniteIterates.candidate F i) X) :
+  FrontierResearch.DuplicationGroups.Rows.Triple (FrontierResearch.DuplicationGroups.Exclusion.rule F X i h)
+'FrontierResearch.DuplicationGroups.Distinct.triple' depends on axioms: [propext, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.exclude {F X Y Z : FrontierResearch.Closed} {i j : Nat}
+  (m : FrontierResearch.Choices.Menu) (t : FrontierResearch.Closed)
+  (g : FrontierResearch.DuplicationGroups.Membership.Good (FrontierResearch.Canonical.data m) Z)
+  (x : FrontierResearch.Fixed F X) (y : FrontierResearch.Fixed F Y)
+  (u : FrontierResearch.DuplicationGroups.Views.Agree (FrontierResearch.FiniteIterates.candidate F i) X)
+  (v : FrontierResearch.DuplicationGroups.Views.Agree (FrontierResearch.FiniteIterates.candidate F j) Y) :
+  ¬FrontierResearch.FixedDescent.Bridge.Bridge (FrontierResearch.Generator.pad F FrontierResearch.AllPoints.U) i j X Y
+      (FrontierResearch.DuplicationGroups.Escapes.point (FrontierResearch.Canonical.data m) t) Z
+'FrontierResearch.DuplicationGroups.Distinct.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.noBridge {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (i j : Nat) (t : FrontierResearch.Closed) :
+  ¬FrontierResearch.FixedDescent.Bridge.Bridge (FrontierResearch.Generator.pad F FrontierResearch.AllPoints.U) i j
+      (FrontierResearch.T.app Q
+        (FrontierResearch.DuplicationGroups.Escapes.point (FrontierResearch.Canonical.data m) t))
+      (FrontierResearch.T.app Q (FrontierResearch.Stages.entry (FrontierResearch.Canonical.data m) 0))
+      (FrontierResearch.DuplicationGroups.Escapes.point (FrontierResearch.Canonical.data m) t)
+      (FrontierResearch.Stages.entry (FrontierResearch.Canonical.data m) 0)
+'FrontierResearch.DuplicationGroups.Distinct.noBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.distinct {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (i j : Nat)
+  (h :
+    FrontierResearch.Beta (FrontierResearch.FiniteIterates.candidate F i)
+      (FrontierResearch.FiniteIterates.candidate F j)) :
+  i = j
+'FrontierResearch.DuplicationGroups.Distinct.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.projected {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a) :
+  (∀ (i : Nat),
+      FrontierResearch.Fixed (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m))
+        (FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate F i))) ∧
+    ∀ (i j : Nat),
+      FrontierResearch.Beta (FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate F i))
+          (FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate F j)) ↔
+        i = j
+'FrontierResearch.DuplicationGroups.Distinct.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.direct (m : FrontierResearch.Choices.Menu) (i j : Nat) :
+  FrontierResearch.Beta
+      (FrontierResearch.FiniteIterates.candidate (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m))
+        i)
+      (FrontierResearch.FiniteIterates.candidate (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m))
+        j) ↔
+    i = j
+'FrontierResearch.DuplicationGroups.Distinct.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.noAxes {F P Q : FrontierResearch.Closed} (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (i : Nat) (b : FrontierResearch.T Bool) :
+  ¬FrontierResearch.DuplicationGroups.Width.Axes F (FrontierResearch.FiniteIterates.candidate F i) b
+'FrontierResearch.DuplicationGroups.Distinct.noAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.atMostOne {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (j : Nat → Nat) (n : Nat) (W : FrontierResearch.Closed) :
+  ¬FrontierResearch.DuplicationGroups.Width.Groups F FrontierResearch.ident j (n + 1) W
+'FrontierResearch.DuplicationGroups.Distinct.atMostOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.sharp {F P Q : FrontierResearch.Closed} (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a) :
+  (∀ (i : Nat),
+      FrontierResearch.DuplicationGroups.Width.Groups F FrontierResearch.ident (fun x => i) 0
+        (FrontierResearch.T.app FrontierResearch.ident (FrontierResearch.FiniteIterates.candidate F i))) ∧
+    ∀ (j : Nat → Nat) (n : Nat) (W : FrontierResearch.Closed),
+      ¬FrontierResearch.DuplicationGroups.Width.Groups F FrontierResearch.ident j (n + 1) W
+'FrontierResearch.DuplicationGroups.Distinct.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.projectedSharp {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a) :
+  (∀ (i : Nat),
+      FrontierResearch.DuplicationGroups.Width.Groups F P (fun x => i) 0
+        (FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate F i))) ∧
+    ∀ (j : Nat → Nat) (n : Nat) (W : FrontierResearch.Closed),
+      ¬FrontierResearch.DuplicationGroups.Width.Groups F P j (n + 1) W
+'FrontierResearch.DuplicationGroups.Distinct.projectedSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.further {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a) :
+  have C := FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m);
+  have s := fun i => FrontierResearch.T.app P (FrontierResearch.FiniteIterates.candidate F i);
+  (∀ (i : Nat), FrontierResearch.Fixed C (s i)) ∧
+    (∀ (i j : Nat), FrontierResearch.Beta (s i) (s j) ↔ i = j) ∧
+      (∀ (i : Nat) (H : FrontierResearch.Closed),
+          FrontierResearch.Choices.Fpc H → ¬FrontierResearch.Beta (s i) (FrontierResearch.T.app H C)) ∧
+        ∀ (i : Nat) (t : FrontierResearch.Closed),
+          ¬FrontierResearch.Beta (s i)
+              (FrontierResearch.DuplicationGroups.Escapes.point (FrontierResearch.Canonical.data m) t)
+'FrontierResearch.DuplicationGroups.Distinct.further' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.DuplicationGroups.Distinct.control {F P Q : FrontierResearch.Closed}
+  (m : FrontierResearch.Choices.Menu)
+  (iso :
+    FrontierResearch.DuplicationGroups.Transfer.Maps
+      (FrontierResearch.Canonical.outer (FrontierResearch.Canonical.data m)) F (fun a => FrontierResearch.T.app P a)
+      fun a => FrontierResearch.T.app Q a)
+  (i j : Nat) (ne : i ≠ j) :
+  have X := FrontierResearch.FiniteIterates.candidate F j;
+  have Y := FrontierResearch.FiniteIterates.candidate F i;
+  FrontierResearch.Fixed F X ∧
+    FrontierResearch.Fixed F Y ∧
+      ¬FrontierResearch.Beta X Y ∧
+        FrontierResearch.FixedDescent.Bridge.Bridge (FrontierResearch.Generator.pad F FrontierResearch.AllPoints.U) i j
+          X Y X Y
+'FrontierResearch.DuplicationGroups.Distinct.control' depends on axioms: [propext, Classical.choice, Quot.sound]
 FrontierResearch.DuplicationGroups.Escapes.arm (c : FrontierResearch.Stages.Data) : FrontierResearch.Closed
 'FrontierResearch.DuplicationGroups.Escapes.arm' does not depend on any axioms
 FrontierResearch.DuplicationGroups.Escapes.run (c : FrontierResearch.Stages.Data) (t : FrontierResearch.Closed) :
