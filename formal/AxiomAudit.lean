@@ -1,3 +1,4 @@
+import FrontierResearch.Factor
 import FrontierResearch.Head
 import FrontierResearch
 
@@ -75,3 +76,36 @@ import FrontierResearch
 #print axioms FrontierResearch.Head.duplication
 #print axioms FrontierResearch.Head.underBinder
 #print axioms FrontierResearch.Head.excluded
+#print axioms FrontierResearch.Factor.weaken
+#print axioms FrontierResearch.Factor.openBinder
+#print axioms FrontierResearch.Factor.applyS
+#print axioms FrontierResearch.Factor.bracketSound
+#print axioms FrontierResearch.Factor.compileSound
+#print axioms FrontierResearch.Factor.subFold
+#print axioms FrontierResearch.Factor.foldEval
+#print axioms FrontierResearch.Factor.decode
+#print axioms FrontierResearch.Factor.packCongr
+#print axioms FrontierResearch.Factor.readCongr
+#print axioms FrontierResearch.Factor.renFold
+#print axioms FrontierResearch.Factor.packRead
+#print axioms FrontierResearch.Factor.readPack
+#print axioms FrontierResearch.Factor.packFixed
+#print axioms FrontierResearch.Factor.readFixed
+#print axioms FrontierResearch.Factor.foldNormal
+#print axioms FrontierResearch.Factor.laterNormal
+#print axioms FrontierResearch.Factor.typedI
+#print axioms FrontierResearch.Factor.typedK
+#print axioms FrontierResearch.Factor.typedS
+#print axioms FrontierResearch.Factor.typedJ
+#print axioms FrontierResearch.Factor.typedData
+#print axioms FrontierResearch.Factor.typedRun
+#print axioms FrontierResearch.Factor.typedLater
+#print axioms FrontierResearch.Factor.representation
+#print axioms FrontierResearch.Factor.uniqueBack
+#print axioms FrontierResearch.Factor.infiniteBack
+#print axioms FrontierResearch.Factor.dichotomyIff
+#print axioms FrontierResearch.Factor.identityCase
+#print axioms FrontierResearch.Factor.constantCase
+#print axioms FrontierResearch.Factor.outside
+#print axioms FrontierResearch.Factor.omegaControl
+#print axioms FrontierResearch.Factor.fixedIso

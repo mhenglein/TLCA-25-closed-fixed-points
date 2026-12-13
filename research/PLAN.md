@@ -16,3 +16,12 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### First-argument case
 
 13 December 2026, Codex TLCA25, base ec42a11, issue 4. Given closed F =β λx.B with x on the path through λ and left application children, build D = λu p.B[x := u u p]. Derive D D P =β F (D D P) by substitution. Track the tag in every reduct by allowing arbitrary side arguments, separate reducts of D, lambdas and transfers (λp.H(p)) P. Prove stability before unique decoding. Test application to an abstraction and contractions under the transfer binder. Use confluence for the final separation. A variable bound on the way down invalidates the hypothesis. Seek a fresh reconstruction and a separate Lean reading.
+
+### Later head and arbitrary fixed sets
+
+13 December 2026 · Codex TLCA25 · C003 · base 38fc20c · exploratory outline
+
+1. Given closed F, eliminate binders by ordinary S,K,I abstraction, with no η shortcut. Encode the resulting finite tree by a closed normal Q with handlers for application and the three leaves. Decode by feeding Q the application combinator J = λu v.u v and S,K,I. Check abstraction on variables, constants and nested binders by explicit β-equations.
+2. Fix P = λz q.q J S K I z. Compare F with G = λx y.y (x P Q). Send Z to λy.y Z and X to X P Q. Verify each composite agrees with its original function under β. The inverse laws on fixed-point classes must hold for every solution. Test the attempted extension to arbitrary inputs against a constant function.
+3. Prove G has no β-redex and can always receive one fixed simple type, with no typing condition on fixed points. For Q check the whole binary tree, including deep and unbalanced applications. Check Ω, the identity and constant examples. Use the quotient isomorphism to transfer both the cardinalities and the exact dichotomy.
+4. Seek independent readers of the mathematical proof and Lean. If this succeeds, any uniform argument for these normal functions answers Q001. This is a reduction of scope, not the dichotomy itself.
