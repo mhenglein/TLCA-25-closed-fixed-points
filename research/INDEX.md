@@ -212,6 +212,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the joining subterms be made disjoint, and can their ordering be recovered?
 
+- [C022: All canonical choices can agree while missing infinitely many closed fixed classes](../research/claims/C022.md) (established)
+  - Owner: unassigned
+  - Next: Which noncanonical classes can be reached by changing the order of the factors of a given closed function?
+
 ## Experiments
 
 No records yet.

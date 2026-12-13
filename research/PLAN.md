@@ -204,3 +204,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A030 · A request at each depth
 
 13 December 2026 · [issue 55](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/55) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/72917593bf9bdda402064042b17217b9bc6bd9ee/research/approaches/A030.md). [A030](approaches/A030.md) reads a finite part of the list from each endpoint and separately reserves parallel rounds for known joins. A fixed computable schedule for all old inputs failed by Ershov's theorem. Can a safe assignment require delays only after some smaller comparison has been certified?
+
+### C022 · Check the whole canonical family
+
+13 December 2026 · [issue 56](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/56) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/32bbc96a3e8e6426fef736c0a9c741e92cf9c829/research/claims/C022.md). [C022](claims/C022.md) checks the coverage of all closed fixed point combinators and separates infinitely many additional classes after reversing two operations. A proof for arbitrary F would need to reach beyond the classes provided directly by those combinators. Test what can be obtained by changing the order of factors.

@@ -184,3 +184,7 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 ## Exact kernel of the four-parameter classifier
 
 [Links](FrontierResearch/Links.lean) proves [C021](../research/claims/C021.md). `Vertex` restricts the allowed expressions to the two original inputs and literal programs. `Chain` has list links, bounded common reducts and the equivalence rules. `read` works with any integer weight on the permitted syntax respecting the given bound. `extract` uses the classical indicator of reachability. `kernel`, `least` and `injectiveIff` have no hypotheses about arithmetic, enumerators or fixed points. See [the proof](../output/pdf/links.pdf) and [22 additional audits](../reviews/C021.md).
+
+## One canonical class
+
+[Interpret](FrontierResearch/Interpret.lean) interprets trees and computes the code of each interpretation. [Choices](FrontierResearch/Choices.lean) enumerates all fixed point combinators on the one-fresh-variable test. A failed certificate returns Turing's combinator. [Canonical.collapse](FrontierResearch/Canonical.lean#L314) constructs one closed function on which all those choices agree and an infinite sequence of other closed fixed points outside all those choices. [Canonical.controls](FrontierResearch/Canonical.lean#L324) uses the first two tags. The [four-page proof](../output/pdf/canonical.pdf) and [review](../reviews/C022.md) distinguish this closed theorem from the ordinary substitution argument about open choices. The check at the top of this file includes all three modules and their 53 theorems.

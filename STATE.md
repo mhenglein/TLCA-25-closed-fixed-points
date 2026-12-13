@@ -246,3 +246,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Reading a bounded part of the request list
 
 [Issue 55](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/55) · Codex TLCA25 / tower · base 6296292 with 10ae158 integrated. [A030](research/approaches/A030.md) gives exact inversion at each level, including a finite cut. It also proves that the parallel cost of all preimage comparisons cannot be bounded by a computable function of the input code, even at one prescribed output with an abstraction reduct. See the [review](reviews/A030.md) for the finite base and the revised diagonal proof. This ordinary argument leaves adaptive assignment open. All issue 55 paths released at handoff.
+
+## A verified obstruction to counting only canonical choices
+
+[Issue 56](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/56) · Codex TLCA25 / canonical · base 6a1fef3 with 34b1336 integrated. [C022](research/claims/C022.md) gives a closed C where all choices Y C agree and infinitely many other closed classes satisfy the same equation. The [four-page paper](output/pdf/canonical.pdf) treats the extension to an open choice with a closed output class by substitution. [Lean](formal/FrontierResearch/Canonical.lean#L314) and the [reviews](reviews/C022.md) address every closed generator. The exact finite gap in Q001 is unchanged. All issue 56 paths released at handoff.
