@@ -82,11 +82,11 @@ Let $r,s$ count the leaves $y,K$ in $M$, treating $K$ as one leaf. Put $n=\max(1
  W_i&=p_i\,q_i\,(\lambda p_{i+1}\,q_{i+1}\,e_{i+1}\,y_{i+1}.W_{i+1})\qquad(i<n).
 \end{aligned}
 \]
-In all of $M$, including its head $t$ and first argument, use $c_1,c_2$ for the two occurrences of $c$, a different $y_i$ for each $y$ and a different $e_i$ for each $K$. Call the result $M'$. At least one $e_j$ remains. Set $W_n=e_j\,M'\,Z$, taking $e_j$ first among the leftovers. Apply $p_n$ to $q_n$, then the remaining $e_i$ and then $y_i$, to form $Z$. Use increasing indices within each group. All these names are in scope. Every binder has one use, including the binders inside the identities.
+In all of $M$, including its head $t$ and first argument, use $c_1,c_2$ for the two occurrences of $c$, a different $y_i$ for each $y$ and a different $e_i$ for each $K$. Assign indices from left to right. Call the result $M'$. At least one $e_j$ remains. Set $W_n=e_j\,M'\,Z$, taking $e_j$ first among the leftovers. Apply $p_n$ to $q_n$, then all spare $e_i$ except $e_j$, then all spare $y_i$, to form $Z$. Use increasing indices within each group. All these names are in scope. Every binder has one use, including the binders inside the identities.
 
 With $p=q=B(Y)$ the first block gives $l,d$ the same pair $\lambda j.j\,B(Y)\,c$. Unpacking it twice gives $p_1=q_1=B(Y)$ and $c_1=c_2=c$. Also $e_1=K$ and $y_1=Y$. By the call on page 2, each further block restores the two copies and supplies another $K,Y$. At the end $e_j$ drops $Z$, leaving exactly $M$ with $Y$ for $y$ under its four binders. This proves the contract for $E$.
 
-\textbf{Example.} For $F=I$ take $T=S\,K\,K$. The tree in $M$ becomes $(y\,K)\,K\,K$. Including $y\,(K\,I)\,I\,I\,I$ gives $r=2$, $s=4$, hence five blocks. Assign the leaves from left to right. Then
+\textbf{Example.} For $F=I$ take $T=S\,K\,K$. The tree in $M$ becomes $(y\,K)\,K\,K$. Including $y\,(K\,I)\,I\,I\,I$ gives $r=2$, $s=4$, hence five blocks. This gives
 \[
 \begin{aligned}
  M' &= t\,(a\,c_1\,(b\,c_2))\,\bigl((y_1\,e_1)\,e_2\,e_3\,\bigl(y_2\,(e_4\,I)\,I\,I\,I\bigr)\bigr),\\
