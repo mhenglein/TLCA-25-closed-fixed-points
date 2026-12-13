@@ -129,3 +129,140 @@ here can keep adding ends of unbounded cost. The supplied points then
 always coincide. This is **failure of the full diagonal**, not a
 counterexample to p. The next question is whether one can preserve an
 inequivalent pair while still neutralizing every correct guess.
+
+## Follow-up outline: protect B by a directed open equation
+
+Start from [A029](../research/approaches/A029.md) with two prescribed
+points. In open syntax allow f a = a but only b ≤ f b. Test f M ≤ M.
+Prove this prevents any finite chain of f heads ending at b. Enumerate
+the proofs inside the inner classifier. Extend the two-column descent to
+all tails, including those ending at a. Check B itself, a changing argument
+and the limits for arbitrary closed guesses.
+
+## Two distinct points with a common answer for directed proofs
+
+**Ordinary theorem.** There are closed C,A,B with infinitely many closed
+β-fixed classes of C, including distinct A and B, with the following
+property. Take any open term M over free symbols f,a,b satisfying
+
+    f M ≤ M.
+
+Here ≤ is finite contextual rewriting with β in both directions,
+f a ↔ a and **b → f b only**. The three symbols are constants in this
+test. Rename bound variables away from them. No substitution rule changes
+the constants. Then M[C,A,B] =β A. The directed rule belongs only to a
+test on templates. All conclusions about closed terms use pure β.
+
+Thus a list may contain B in any disguise, any number of wrong entries
+and any number of these templates. No such entry supplies a third point.
+The single C works simultaneously for every passing template, including
+templates selected after inspecting C,A,B. This does not cover all
+possible fixed entries of a syntax algorithm.
+
+### Why the direction matters
+
+Say T hits b at depth k when T =β fᵏ b with the symbols still free.
+If X ≤ Y and Y hits b at k, then X hits b at some j ≤ k.
+
+To check one contextual step b → f b, replace the selected occurrence
+by a fresh variable z to get a context D[z]. If D[f b] reduces to fᵏ b,
+lift the reduction to D[z]. More precisely, follow it step by step with
+all residual copies of the insertion marked. The insertion is normal
+and cannot become the operator abstraction of a redex. Each contraction
+is therefore outside the marks and copies or erases marks by ordinary
+substitution. At the endpoint at most one mark remains, necessarily at
+the last f b. Filling instead with b keeps the reduction and removes
+zero or one f. The identical argument for either direction of the a
+rule leaves no mark since the endpoint contains no a. Confluence gives
+the reduction to the normal form in each case. Pure β steps preserve
+the depth. Compose along the finite proof.
+
+Consequently a passing M cannot hit b. Otherwise f M would hit at
+depth at most k and at k+1, impossible by uniqueness of normal forms.
+Also put T° = T[f,Θ f,Θ f], using A048's Θ. Every test step becomes
+a β-equality under this substitution, so M° =β f M°.
+
+Call T safe here if T° =β f T° and T never hits b. Safety need not
+be decidable. The deterministic weak head path of a safe T ends at
+a or f U with U safe. Indeed T° has weak head form f V with exactly
+one argument by confluence and weak head factorization. An infinite
+head path of T would survive the substitution. A binder would persist.
+A head a or b with m arguments would expose f with m+1 arguments by
+unfolding Θ, so m must be zero and b is excluded. A head f must have
+one argument. In that case f U° =β f T°, whence U° =β T° by confluence
+at a free head. A hit by U would give a hit by T.
+
+### Construction and separation
+
+Use [A029 §§1–5](../research/approaches/A029.md) with n = 2 and the
+following change to its inner decoder. Keep its literal H = J ∘ L,
+C = λx.H(x), A = p₀ = H(u₀), B = p₁ = H(u₁). In the residue-2 branch
+enumerate finite proofs of the test above instead of periodic proofs.
+Return the open term M of that proof, specialized at C,A,B. For invalid
+codes use Θ f before specialization.
+
+Here are details to fix the syntax and the timing of this change.
+Use the same tree decoder with three free leaves f,a,b. A code supplies
+a tree M and a sequence of finite terms with positions and directions
+from f M to M. Verify each step by contraction in the indicated direction
+for β, or by literal replacement for the other rules. Intermediate terms
+may use bound indices. Any extra free variables in an existing proof can
+first be replaced by I. Bracket abstraction of an arbitrary M gives a
+tree convertible to M and hence a proof for the tree by adding β paths
+at both ends. These checks are finite numerical operations as in A029
+§2. For any representative t of the numeral 4q+2 the open decoder is
+β-convertible to the tree selected by q or the fallback. Hence it too
+passes. In A029 §3 replace B₂(e) by the abstraction in t′ of this decoder
+with free leaves supplied literally by
+
+    C_e, H_{e,O(e)}(u₀), H_{e,O(e)}(u₁).
+
+The recursive substitution restores exactly C,A,B. No program needs its
+own quotation. The outer links still give C A =β A and C B =β B.
+The inner link at 2q+1 identifies L(u₀) with L(M[C,A,B]) for the
+encoded proof. Since every test step specializes to β-equality at
+these actual fixed points, M[C,A,B] =β C(M[C,A,B]) =β A.
+
+For clarity, separation requires more than these positive equations.
+In the two columns of [A029 §5](../research/approaches/A029.md#5-minimum-conflicting-comparison)
+use d = 1. Replace periodic records by **all** T[C,A,B] for safe T,
+of color zero. Include their L outputs in the outer column as before.
+Every inner list end has color zero, and the outer pairs retain their
+respective colors 0 and 1. The additional rotated points Xᵣ = J(Yᵣ)
+have colors 2+r, with Yᵣ unfolding to L(Xᵣ).
+
+At an abstraction endpoint a safe record exposes either H(u₀) or
+H(U[C,A,B]) with U safe. The open head path survives substitution up
+to a or f U, then A is already the stated abstraction or C contracts
+once. Exact weak head factorization gives the same endpoint from that
+abstraction. This also handles a decoder with an unreduced numeral.
+An inner program first reaches u₀ or a safe record by the unchanged
+selector. Thus every possible application stop in the inner column
+still has color zero. At an abstraction conflict the normal tags cannot
+meet each other at different indices or meet a J output. Two J outputs
+give a smaller outer conflict by the record comparison lemma of A029 §1.
+In the outer column the application stops still distinguish numeral
+arguments from the distinct rotation tags. At an abstraction conflict
+both sides expose L of their respective inner colors, giving a smaller
+inner conflict by the same lemma. A smallest conflict across both columns
+is therefore impossible. This proves A ≠β B and infinitely many further
+distinct fixed classes without first assuming that a safe specialization
+differs from B.
+
+### Tests and remaining obstruction
+
+* M = b fails by the depth test. Every closed guess equal to B is harmless
+  even if its equality is unknown. No link is added on the basis of its
+  appearance in a list.
+* M = a passes. For a changing argument take W = λr t.f (r r (f t))
+  and M = W W b. Then f M ≤ f (W W (f b)) =β M. The rule is used
+  inside a recursive argument. With free symbols M unfolds to successive
+  tails W W (fᵏ b), so this test does not require literal repetition.
+* A guess equal to neither point cannot pass up to specialization.
+  For example the rotated X₀ is fixed and survives. Taking its closed
+  syntax as a constant template does not prove f X₀ ≤ X₀.
+
+Thus the construction protects both points for this restricted family.
+It gives no way to turn a proof **after** specialization into a directed
+open proof. A program that uses the internal factorization can escape
+on this example. The unrestricted question in #88 remains open.
