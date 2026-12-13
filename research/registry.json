@@ -1229,6 +1229,32 @@
       "reviews": [
         "reviews/A035.md"
       ]
+    },
+    {
+      "id": "C023",
+      "title": "The count for normal functions up to order two and the full problem at order three",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "unassigned",
+      "next_step": "Test whether a single repeated projection as the only abstraction inside the application tree suffices at order three.",
+      "depends_on": [
+        "A035",
+        "C001",
+        "C003",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/Order.lean",
+        "formal/FrontierResearch/Dispatch.lean",
+        "formal/audit.json",
+        "paper/order.tex",
+        "output/pdf/order.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C023.md"
+      ]
     }
   ]
 }

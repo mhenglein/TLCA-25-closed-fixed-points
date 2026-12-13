@@ -188,3 +188,13 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 ## One canonical class
 
 [Interpret](FrontierResearch/Interpret.lean) interprets trees and computes the code of each interpretation. [Choices](FrontierResearch/Choices.lean) enumerates all fixed point combinators on the one-fresh-variable test. A failed certificate returns Turing's combinator. [Canonical.collapse](FrontierResearch/Canonical.lean#L314) constructs one closed function on which all those choices agree and an infinite sequence of other closed fixed points outside all those choices. [Canonical.controls](FrontierResearch/Canonical.lean#L324) uses the first two tags. The [four-page proof](../output/pdf/canonical.pdf) and [review](../reviews/C022.md) distinguish this closed theorem from the ordinary substitution argument about open choices. The check at the top of this file includes all three modules and their 53 theorems.
+
+## The order of the normal function
+
+[C023](../research/claims/C023.md) uses the one-ground-type judgement [Typed](FrontierResearch/Factor.lean#L243). All solutions still have type `Closed` in Lean, the syntax of arbitrary untyped closed terms.
+
+* [Guard.infinite](FrontierResearch/Guard.lean#L198) applies to λx.M when x occurs in M and every unused binder inside M encloses a free x. The proof uses the marker and substitution lifting of C017. [Guard.preserve](FrontierResearch/Guard.lean#L38) permits erasure.
+* [Order.classify](FrontierResearch/Order.lean#L121) tests whether the first variable occurs. Its hypotheses are closedness, normality, a typing derivation and order at most two. [Order.controls](FrontierResearch/Order.lean#L139) includes an eraser outside the condition.
+* [Dispatch.representation](FrontierResearch/Dispatch.lean#L281) constructs a normal term at one type of order three with the same fixed set up to bijection. [Dispatch.fixedIso](FrontierResearch/Dispatch.lean#L209) maps both quotients. [Dispatch.dichotomyIff](FrontierResearch/Dispatch.lean#L295) gives the reduction for the unproved dichotomy. [Dispatch.outside](FrontierResearch/Dispatch.lean#L309) checks the need to restrict the selector laws.
+
+See the [four-page paper](../output/pdf/order.pdf) and the [audit and reviews](../reviews/C023.md).

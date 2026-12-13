@@ -32,6 +32,9 @@ import FrontierResearch.Links
 import FrontierResearch.Interpret
 import FrontierResearch.Choices
 import FrontierResearch.Canonical
+import FrontierResearch.Guard
+import FrontierResearch.Order
+import FrontierResearch.Dispatch
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -966,3 +969,71 @@ import FrontierResearch.Canonical
 #print axioms FrontierResearch.Canonical.outside
 #print axioms FrontierResearch.Canonical.collapse
 #print axioms FrontierResearch.Canonical.controls
+#print axioms FrontierResearch.Guard.Safe.rename
+#print axioms FrontierResearch.Guard.Safe.subst
+#print axioms FrontierResearch.Guard.preserve
+#print axioms FrontierResearch.Guard.retained
+#print axioms FrontierResearch.Guard.notNormal
+#print axioms FrontierResearch.Guard.numeralNormal
+#print axioms FrontierResearch.Guard.noVacuous
+#print axioms FrontierResearch.Guard.readMark
+#print axioms FrontierResearch.Guard.compare
+#print axioms FrontierResearch.Guard.separate
+#print axioms FrontierResearch.Guard.safeSeed
+#print axioms FrontierResearch.Guard.unpack
+#print axioms FrontierResearch.Guard.fixed
+#print axioms FrontierResearch.Guard.infinite
+#print axioms FrontierResearch.Order.treeSafe
+#print axioms FrontierResearch.Order.prefixSafe
+#print axioms FrontierResearch.Order.groundHead
+#print axioms FrontierResearch.Order.shape
+#print axioms FrontierResearch.Order.outer
+#print axioms FrontierResearch.Order.occursIff
+#print axioms FrontierResearch.Order.subAgree
+#print axioms FrontierResearch.Order.unused
+#print axioms FrontierResearch.Order.classify
+#print axioms FrontierResearch.Order.lowOrder
+#print axioms FrontierResearch.Order.controls
+#print axioms FrontierResearch.Dispatch.shift
+#print axioms FrontierResearch.Dispatch.select
+#print axioms FrontierResearch.Dispatch.boxCongr
+#print axioms FrontierResearch.Dispatch.decCongr
+#print axioms FrontierResearch.Dispatch.runFrame
+#print axioms FrontierResearch.Dispatch.decBox
+#print axioms FrontierResearch.Dispatch.Framed.lifted
+#print axioms FrontierResearch.Dispatch.Framed.data
+#print axioms FrontierResearch.Dispatch.Framed.selectS
+#print axioms FrontierResearch.Dispatch.Framed.ap
+#print axioms FrontierResearch.Dispatch.Framed.qCorrect
+#print axioms FrontierResearch.Dispatch.Framed.sCorrect
+#print axioms FrontierResearch.Dispatch.Framed.kCorrect
+#print axioms FrontierResearch.Dispatch.Framed.zCorrect
+#print axioms FrontierResearch.Dispatch.skk
+#print axioms FrontierResearch.Dispatch.Framed.evalCode
+#print axioms FrontierResearch.Dispatch.subCode
+#print axioms FrontierResearch.Dispatch.step
+#print axioms FrontierResearch.Dispatch.output
+#print axioms FrontierResearch.Dispatch.frameCongr
+#print axioms FrontierResearch.Dispatch.liftRen
+#print axioms FrontierResearch.Dispatch.run
+#print axioms FrontierResearch.Dispatch.boxFixed
+#print axioms FrontierResearch.Dispatch.fixedImage
+#print axioms FrontierResearch.Dispatch.readFixed
+#print axioms FrontierResearch.Dispatch.recover
+#print axioms FrontierResearch.Dispatch.normalAp
+#print axioms FrontierResearch.Dispatch.normalCode
+#print axioms FrontierResearch.Dispatch.normalMachine
+#print axioms FrontierResearch.Dispatch.typedQ
+#print axioms FrontierResearch.Dispatch.typedQCall
+#print axioms FrontierResearch.Dispatch.typedSCall
+#print axioms FrontierResearch.Dispatch.typedAp
+#print axioms FrontierResearch.Dispatch.typedZ
+#print axioms FrontierResearch.Dispatch.typedCode
+#print axioms FrontierResearch.Dispatch.typedMachine
+#print axioms FrontierResearch.Dispatch.representation
+#print axioms FrontierResearch.Dispatch.uniqueBack
+#print axioms FrontierResearch.Dispatch.infiniteBack
+#print axioms FrontierResearch.Dispatch.dichotomyIff
+#print axioms FrontierResearch.Dispatch.identityCase
+#print axioms FrontierResearch.Dispatch.constantCase
+#print axioms FrontierResearch.Dispatch.outside

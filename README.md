@@ -4,13 +4,15 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
+**New result.** For a β-normal function of simple type of order at most two, its first variable decides the count. If it occurs in the body, the count is infinite. Otherwise it is one. A single type of order three already realizes every attainable count. All solutions remain untyped. [Paper](output/pdf/order.pdf) · [LaTeX](paper/order.tex) · [Lean test](formal/FrontierResearch/Order.lean#L121) · [Order-three theorem](formal/FrontierResearch/Dispatch.lean#L281) · [Checks](reviews/C023.md)
+
 ## What the paper proves
 
 A fixed point combinator Y makes a uniform choice for each F, satisfying `Y f =β f (Y f)` at a fresh variable f. We construct one closed C where **all choices Y C agree, yet infinitely many other closed fixed classes exist**. Counting these choices alone can miss infinitely many solutions. [C022](research/claims/C022.md) checks all closed Y in Lean. The paper handles open Y with a closed output class by substitution.
 
 Intrigila and Biasone proved the one-or-infinite alternative when a normal fixed point exists. Manzonetto, Polonsky, Saurin and Simonsen separated the open and closed questions. Their finite examples use sensible theories, which identify all unsolvable terms. They leave pure β open. Our construction uses a classifier based on Statman and Barendregt’s work on Plotkin terms. [Sources and scope](sources/README.md)
 
-In a finite counterexample, [every solution would have to generate each closed term as a subterm of some reduct](research/claims/C006.md). The latest [stream](research/approaches/A033.md) and [orbit](research/approaches/A034.md) arguments explain why restricted counts and infinite orbits still leave the question open. These are reviewed mathematical arguments outside Lean. [Current state](STATE.md) · [Research index](research/INDEX.md) · [Open question](research/questions/Q001.md) · [Plan](research/PLAN.md)
+In a finite counterexample, [every solution would have to generate each closed term as a subterm of some reduct](research/claims/C006.md). The [stream](research/approaches/A033.md) and [orbit](research/approaches/A034.md) arguments explain why restricted counts and infinite orbits still leave the question open. These are reviewed mathematical arguments outside Lean. [Current state](STATE.md) · [Research index](research/INDEX.md) · [Open question](research/questions/Q001.md) · [Plan](research/PLAN.md)
 
 ## Check the proof
 
@@ -20,17 +22,18 @@ From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker
 python3 scripts/check_formal.py
 ```
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Verification record](reviews/catalog.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/C023.md)
 
 ## Working papers
 
 Each PDF is built from the linked LaTeX. The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 21 working papers, editable sources and Lean coverage</summary>
+<summary>All 22 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [Counting closed fixed points at orders two and three](research/claims/C023.md) | [TeX](paper/order.tex) | [PDF](output/pdf/order.pdf) | [Decision](formal/FrontierResearch/Order.lean) and [bijection](formal/FrontierResearch/Dispatch.lean) |
 | [One canonical class and infinitely many other fixed classes](research/claims/C022.md) | [TeX](paper/canonical.tex) | [PDF](output/pdf/canonical.pdf) | [All closed generators](formal/FrontierResearch/Canonical.lean) |
 | [Which inputs does a Plotkin term identify?](research/claims/C021.md) | [TeX](paper/links.tex) | [PDF](output/pdf/links.pdf) | [Exact equivalence](formal/FrontierResearch/Links.lean) |
 | [A Plotkin term with no fixed list entry](research/claims/C020.md) | [TeX](paper/payload.tex) | [PDF](output/pdf/payload.pdf) | [Descent and infinitude](formal/FrontierResearch/Payload.lean) |
@@ -72,7 +75,7 @@ mkdir -p work/TLCA-25-papers
 tectonic --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-Or build all 21 papers in sequence with
+Or build all 22 papers in sequence with
 
 ```sh
 mkdir -p work/TLCA-25-papers
@@ -81,6 +84,6 @@ for source in paper/*.tex; do
 done
 ```
 
-[Clean build of all 69 pages](reviews/latex.md) · [Release checks](reviews/catalog.md)
+[Original 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Catalogue checks](reviews/catalog.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.
