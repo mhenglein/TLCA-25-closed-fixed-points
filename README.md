@@ -1,8 +1,8 @@
 # TLCA 25 · Closed fixed points
 
-[Canonical choices](output/pdf/canonical.pdf) · [One unused binder](output/pdf/oneerase.pdf) · [Nonerasing functions](output/pdf/relevant.pdf) · [Counts on an invariant range](output/pdf/slots.pdf) · [Complete orbits](output/pdf/histories.pdf) · [Finite iterates at Ω](output/pdf/iterates.pdf) · [Constant iterates](output/pdf/tail.pdf) · [Left inverses](output/pdf/probes.pdf) · [Injective combinators](output/pdf/injective.pdf) · [Normal preimages](output/pdf/anchors.pdf) · [Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Latest paper (LaTeX)](paper/canonical.tex) · [Latest paper (PDF)](output/pdf/canonical.pdf) · [All working papers](#working-papers) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
-**The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
+**TLCA 25 remains open. The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
 
 **All fixed point combinators can agree and still miss infinitely many solutions.** For a single closed C, every canonical choice Y C gives the same β-class. There are infinitely many pairwise inequivalent closed fixed points outside that class. See the [four-page proof](output/pdf/canonical.pdf) and [Lean theorem](formal/FrontierResearch/Canonical.lean#L314).
 
@@ -52,18 +52,50 @@ So D D P is fixed. Why are the answers different? For the tags λz.z, λz.z z, �
 
 Every closed F has a fixed point and at most countably many classes. Constants attain one and the identity attains countably many.
 
-| Result | Mathematics | Lean |
-| --- | --- | --- |
-| Existence, countability and examples | [Endpoint proof](research/claims/C001.md) | [endpoints](formal/FrontierResearch.lean) |
-| First argument at the head | [Scope and proof](research/claims/C002.md) | [firstArgument](formal/FrontierResearch/Head.lean) |
-| Later head, one fixed simple type | [Equivalence](research/claims/C003.md) | [fixedIso and dichotomyIff](formal/FrontierResearch/Factor.lean) |
-| Finite observations and the normal-point theorem | [Proof and scope](research/claims/C004.md) | [distinctViews and normalizablePoint](formal/FrontierResearch/Bohm.lean) |
-| Recurrent points and unavoidable subterms | [Proof and scope](research/claims/C005.md) | [recurrentPoint and exceptionalInjection](formal/FrontierResearch/Recurrence.lean) |
-| Universal generation in every finite counterexample | [Proof and scope](research/claims/C006.md) | [missingPoint and universalReduct](formal/FrontierResearch/Generator.lean) |
-| All attainable counts with only nonrecurrent universal generators | [Proof and scope](research/claims/C007.md) | [representation and restrictedIff](formal/FrontierResearch/AllPoints.lean) |
-| Closed observers and several arguments | [Proof and scope](research/claims/C008.md) | [observer, tupleConstant and strictExample](formal/FrontierResearch/Contexts.lean) |
-| A stable occurrence of the argument | [Proof and scope](research/claims/C009.md) | [infinite, applied and zeroFunction](formal/FrontierResearch/Address.lean) |
-| An injective combinator with the same cycles | [Proof and scope](research/claims/C010.md) | [Conditional representation and dichotomyIff](formal/FrontierResearch/Injective.lean) |
+See the [endpoint proof](research/claims/C001.md) and [Lean definitions and examples](formal/FrontierResearch.lean).
+
+## Working papers
+
+These papers prove partial results for closed terms under β alone. Each result links to its exact statement, assumptions and review. The [source notes](sources/README.md) give attribution and page references, including the normal-point result of Intrigila and Biasone and the work of Manzonetto, Polonsky, Saurin and Simonsen.
+
+The injective, extra-preimage and invariant-range proofs use the partition theorem of Statman and Barendregt. Lean takes the required partition properties as hypotheses in those proofs. A finite count on the invariant range would extend to all closed terms **if** the stated retraction exists. Its existence remains open. In the latest paper, extending the result to open generators with a closed output class uses an ordinary substitution argument.
+
+| Result and scope | Source | Paper | Lean coverage |
+| --- | --- | --- | --- |
+| [One canonical class and infinitely many other fixed classes](research/claims/C022.md) | [LaTeX](paper/canonical.tex) | [PDF](output/pdf/canonical.pdf) | [All closed generators](formal/FrontierResearch/Canonical.lean) |
+| [Which inputs does a Plotkin term identify?](research/claims/C021.md) | [LaTeX](paper/links.tex) | [PDF](output/pdf/links.pdf) | [Exact equivalence](formal/FrontierResearch/Links.lean) |
+| [A Plotkin term with no fixed list entry](research/claims/C020.md) | [LaTeX](paper/payload.tex) | [PDF](output/pdf/payload.pdf) | [Descent and infinitude](formal/FrontierResearch/Payload.lean) |
+| [A test using smaller common reducts](research/claims/C019.md) | [LaTeX](paper/shorten.tex) | [PDF](output/pdf/shorten.pdf) | [Descent criterion](formal/FrontierResearch/Shorten.lean) |
+| [One unused binder preserves every attainable count](research/claims/C018.md) | [LaTeX](paper/oneerase.tex) | [PDF](output/pdf/oneerase.pdf) | [Representation](formal/FrontierResearch/OneErase.lean) |
+| [Nonerasing combinators](research/claims/C017.md) | [LaTeX](paper/relevant.tex) | [PDF](output/pdf/relevant.pdf) | [Infinitude](formal/FrontierResearch/Relevant.lean) |
+| [Finite counts on an invariant range](research/claims/C016.md) | [LaTeX](paper/slots.tex) | [PDF](output/pdf/slots.pdf) | [Conditional retraction criterion](formal/FrontierResearch/Projection.lean) |
+| [Two fixed classes give infinitely many disjoint orbits](research/claims/C015.md) | [LaTeX](paper/histories.tex) | [PDF](output/pdf/histories.pdf) | [Complete orbits](formal/FrontierResearch/Histories.lean) |
+| [What late iterates at Ω generate](research/claims/C014.md) | [LaTeX](paper/iterates.tex) | [PDF](output/pdf/iterates.pdf) | [Iterates and observers](formal/FrontierResearch/FiniteIterates.lean) |
+| [When an iterate must be constant](research/claims/C013.md) | [LaTeX](paper/tail.tex) | [PDF](output/pdf/tail.pdf) | [Uniform bound](formal/FrontierResearch/Tail.lean) |
+| [A closed left inverse, tested on two inputs](research/claims/C012.md) | [LaTeX](paper/probes.tex) | [PDF](output/pdf/probes.pdf) | [Two probes](formal/FrontierResearch/Probes.lean) |
+| [An extra preimage at chosen fixed classes](research/claims/C011.md) | [LaTeX](paper/anchors.tex) | [PDF](output/pdf/anchors.pdf) | [Assumes `Realizes`](formal/FrontierResearch/Anchors.lean) |
+| [An injective combinator with the same cycles](research/claims/C010.md) | [LaTeX](paper/injective.tex) | [PDF](output/pdf/injective.pdf) | [Conditional representation and dichotomyIff](formal/FrontierResearch/Injective.lean) |
+| [A stable occurrence of the argument](research/claims/C009.md) | [LaTeX](paper/address.tex) | [PDF](output/pdf/address.pdf) | [infinite, applied and zeroFunction](formal/FrontierResearch/Address.lean) |
+| [Closed observers and several arguments](research/claims/C008.md) | [LaTeX](paper/contexts.tex) | [PDF](output/pdf/contexts.pdf) | [observer, tupleConstant and strictExample](formal/FrontierResearch/Contexts.lean) |
+| [All attainable counts with only nonrecurrent universal generators](research/claims/C007.md) | [LaTeX](paper/allpoints.tex) | [PDF](output/pdf/allpoints.pdf) | [representation and restrictedIff](formal/FrontierResearch/AllPoints.lean) |
+| [Universal generation in every finite counterexample](research/claims/C006.md) | [LaTeX](paper/generator.tex) | [PDF](output/pdf/generator.pdf) | [missingPoint and universalReduct](formal/FrontierResearch/Generator.lean) |
+| [Recurrent points and unavoidable subterms](research/claims/C005.md) | [LaTeX](paper/recurrence.tex) | [PDF](output/pdf/recurrence.pdf) | [recurrentPoint and exceptionalInjection](formal/FrontierResearch/Recurrence.lean) |
+| [Finite observations and the normal-point theorem](research/claims/C004.md) | [LaTeX](paper/bohm.tex) | [PDF](output/pdf/bohm.pdf) | [distinctViews and normalizablePoint](formal/FrontierResearch/Bohm.lean) |
+| [Later head, one fixed simple type](research/claims/C003.md) | [LaTeX](paper/factor.tex) | [PDF](output/pdf/factor.pdf) | [fixedIso and dichotomyIff](formal/FrontierResearch/Factor.lean) |
+| [First argument at the head](research/claims/C002.md) | [LaTeX](paper/head.tex) | [PDF](output/pdf/head.pdf) | [firstArgument](formal/FrontierResearch/Head.lean) |
+
+### Build the papers
+
+Each source is a standalone article with its references in the text. From the repository root, use Tectonic 0.17.0. The first build may fetch standard TeX packages. This command writes fresh PDFs to a separate directory, one paper at a time.
+
+```sh
+mkdir -p work/TLCA-25-papers
+for source in paper/*.tex; do
+  tectonic --outdir work/TLCA-25-papers "$source" || exit 1
+done
+```
+
+See the [collection check](reviews/latex.md) for the comparison with the published papers.
 
 ## Check the proof
 
@@ -73,6 +105,4 @@ Use Lean 4.33.1 with Lake and leanchecker, plus Python 3.12. No external Lean pa
 python3 scripts/check_formal.py
 ```
 
-[Reproduction guide](formal/README.md) · [Injective construction source](paper/injective.tex) · [Stable position source](paper/address.tex) · [Observer source](paper/contexts.tex) · [Restriction source](paper/allpoints.tex) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
-
-Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/injective.tex`, `paper/address.tex`, `paper/contexts.tex`, `paper/allpoints.tex`, `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.
+[Reproduction guide](formal/README.md) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
