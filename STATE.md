@@ -325,3 +325,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Working paper on a single doubled variable
 
 [Issue 76](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/76) · Codex TLCA25 / once · base 41f372c with 9dd373b integrated. [A044](research/approaches/A044.md) gives the [paper](output/pdf/once.pdf), [LaTeX](paper/once.tex) and [independent reconstruction](reviews/A044.md). All 24 papers have matching editable sources. The new result is an ordinary reduction of Q001, which remains open. All issue 76 paths released at handoff.
+
+## A failed two-class construction
+
+[Issue 70](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/70) · TLCA25 / two-classes · released 356d64f. [Issue 77](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/77) · TLCA25 / returning · base 41f372c with b302d28 integrated. [A045](research/approaches/A045.md) proves that the return has a countably infinite set of fixed classes despite two on the controlled data. The construction of the partitions and the general obstruction are ordinary. [Review](reviews/A045.md) covers exact Lean hypotheses, 84 added theorems and the clean run at 2835a1d. Q001 stays open. All issue 77 paths released at handoff.

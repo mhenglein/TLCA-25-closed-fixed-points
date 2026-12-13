@@ -18,6 +18,8 @@ Intrigila and Biasone proved the one-or-infinite alternative when a normal fixed
 
 In a finite counterexample, [every solution would have to generate each closed term as a subterm of some reduct](research/claims/C006.md). The [stream](research/approaches/A033.md) and [orbit](research/approaches/A034.md) arguments explain why restricted counts and infinite orbits still leave the question open. These are reviewed mathematical arguments outside Lean. [Current state](STATE.md) · [Research index](research/INDEX.md) · [Open question](research/questions/Q001.md) · [Plan](research/PLAN.md)
 
+A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
+
 ## Check the proof
 
 From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker. The command checks the formal results, audits theorem axioms and replays the kernel. No external Lean packages are required.
@@ -26,7 +28,7 @@ From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker
 python3 scripts/check_formal.py
 ```
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/C024.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A045.md)
 
 ## Working papers
 

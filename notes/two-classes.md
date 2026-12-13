@@ -192,10 +192,10 @@ The five modules in [TwoClasses](../formal/FrontierResearch/TwoClasses/) use the
 | Module | Checked statement and scope |
 | --- | --- |
 | [Return](../formal/FrontierResearch/TwoClasses/Return.lean) | Head calculations, size descent and (4) for d, assuming Reads. |
-| [Range](../formal/FrontierResearch/TwoClasses/Range.lean) | Kernel for Y, (5), (6) and the embedding (7) under the displayed assumptions. |
+| [Range](../formal/FrontierResearch/TwoClasses/Range.lean) | Kernel for Y, (5), (6) and the representative-level equivalence in (7) via `outsideIff`. `act` proves fixedness. `many` supplies the infinite family. For the countable upper bound use [C001](../research/claims/C001.md). |
 | [Gate](../formal/FrontierResearch/TwoClasses/Gate.lean) | Reads for H from the unlisted-tag condition Off. The return uses only Links, the positive part of (8) at H. Fixed classes on every closed input and infinitude follow. |
 | [Data](../formal/FrontierResearch/TwoClasses/Data.lean) | With the first pair kernel Realizes 1, the second preserving E, Off and Links, the designated points are distinct, exhaustive on D and fixed. The whole family (7) misses D. |
-| [Selectors](../formal/FrontierResearch/TwoClasses/Selectors.lean) | Original anchor calculations, arbitrary four inputs to the two classifiers, and realization of H X and G X in order for every X. |
+| [Selectors](../formal/FrontierResearch/TwoClasses/Selectors.lean) | `rawAnchors` checks (0,0), (0,1) and (1,0). The (1,1) calculation is ordinary. `fourInputs` covers arbitrary four-column data. `anyInput` realizes H X and G X in order for every X. |
 
 The existence and choice of the enumerators, the full kernel of J₁, the noncommutation test, the assembly of the raw C016 laws from these calculations and the obstruction (10) remain ordinary mathematics. The positive Lean control uses a different constant list and constant second classifier. It checks an actual instance of infinitude without partition premises. The negative control proves an erasing constant does not satisfy Reads. No bounded search or claim of decidability is involved.
 
@@ -211,4 +211,4 @@ do
 done
 ```
 
-The shared import and audit files are outside this branch's scope. The [issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/70) records the separate checks on the committed sources.
+The [issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/70) records separate checks on the original branch. [Integration review](../reviews/A045.md) covers the shared audit and the ordinary assumptions.
