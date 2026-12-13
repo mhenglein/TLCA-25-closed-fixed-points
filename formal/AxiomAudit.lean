@@ -19,6 +19,9 @@ import FrontierResearch.EnumData
 import FrontierResearch.Moves
 import FrontierResearch.Scripts
 import FrontierResearch.Histories
+import FrontierResearch.Slots
+import FrontierResearch.SwapLabels
+import FrontierResearch.Projection
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -683,3 +686,65 @@ import FrontierResearch.Histories
 #print axioms FrontierResearch.Histories.properInjection
 #print axioms FrontierResearch.Histories.liftControl
 #print axioms FrontierResearch.Histories.identityControl
+#print axioms FrontierResearch.Slots.wrapSub
+#print axioms FrontierResearch.Slots.encSub
+#print axioms FrontierResearch.Slots.encCongr
+#print axioms FrontierResearch.Slots.wrapStep
+#print axioms FrontierResearch.Slots.wrapRed
+#print axioms FrontierResearch.Slots.unroll
+#print axioms FrontierResearch.Slots.swap
+#print axioms FrontierResearch.Slots.Shape.subst
+#print axioms FrontierResearch.Slots.Shape.move
+#print axioms FrontierResearch.Slots.Shape.follow
+#print axioms FrontierResearch.Slots.wrapInj
+#print axioms FrontierResearch.Slots.Shape.det
+#print axioms FrontierResearch.Slots.recover
+#print axioms FrontierResearch.Slots.Ready.subst
+#print axioms FrontierResearch.Slots.Shape.finish
+#print axioms FrontierResearch.Slots.Ready.convert
+#print axioms FrontierResearch.Slots.reflectRen
+#print axioms FrontierResearch.Slots.liftWrap
+#print axioms FrontierResearch.Slots.liftW
+#print axioms FrontierResearch.Slots.liftEnc
+#print axioms FrontierResearch.Slots.Ready.lift
+#print axioms FrontierResearch.Slots.openSlots
+#print axioms FrontierResearch.Slots.instantiate
+#print axioms FrontierResearch.Slots.uniform
+#print axioms FrontierResearch.Slots.properControl
+#print axioms FrontierResearch.Slots.fixedControl
+#print axioms FrontierResearch.SwapLabels.witnessNe
+#print axioms FrontierResearch.SwapLabels.swapPairReverse
+#print axioms FrontierResearch.SwapLabels.pairRelReverse
+#print axioms FrontierResearch.SwapLabels.reverse
+#print axioms FrontierResearch.SwapLabels.pairRelSwapSelf
+#print axioms FrontierResearch.SwapLabels.occurs
+#print axioms FrontierResearch.SwapLabels.distinct
+#print axioms FrontierResearch.SwapLabels.symmIff
+#print axioms FrontierResearch.SwapLabels.proper
+#print axioms FrontierResearch.Projection.applyP
+#print axioms FrontierResearch.Projection.rangeIff
+#print axioms FrontierResearch.Projection.InRange.transport
+#print axioms FrontierResearch.Projection.onRange
+#print axioms FrontierResearch.Projection.exchange
+#print axioms FrontierResearch.Projection.involution
+#print axioms FrontierResearch.Projection.fixedIff
+#print axioms FrontierResearch.Projection.pointAtDistinct
+#print axioms FrontierResearch.Projection.restrictedIff
+#print axioms FrontierResearch.Projection.restricted
+#print axioms FrontierResearch.Projection.zeroBlocks
+#print axioms FrontierResearch.Projection.properCycle
+#print axioms FrontierResearch.Projection.necessary
+#print axioms FrontierResearch.Projection.assembleApply
+#print axioms FrontierResearch.Projection.sufficient
+#print axioms FrontierResearch.Projection.criterion
+#print axioms FrontierResearch.Projection.afterApply
+#print axioms FrontierResearch.Projection.afterRange
+#print axioms FrontierResearch.Projection.afterIff
+#print axioms FrontierResearch.Projection.square
+#print axioms FrontierResearch.Projection.cube
+#print axioms FrontierResearch.Projection.unrestricted
+#print axioms FrontierResearch.Projection.fromLaws
+#print axioms FrontierResearch.Projection.tailEq
+#print axioms FrontierResearch.Projection.properFamily
+#print axioms FrontierResearch.Projection.constantLaws
+#print axioms FrontierResearch.Projection.noConstant

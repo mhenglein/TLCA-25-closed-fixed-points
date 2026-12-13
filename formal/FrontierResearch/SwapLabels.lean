@@ -12,7 +12,7 @@ open Injective
 
 local infixl:70 " ·ₗ " => T.app
 
-variable {n : Nat} {C a b c d e f : Closed}
+variable {n : Nat} {C a b d e : Closed}
 
 def label (C u v : Closed) : Closed := C ·ₗ box u v
 
@@ -28,13 +28,7 @@ def PairRel (n : Nat) (u v x y : Closed) : Prop :=
 def Realizes (n : Nat) (C : Closed) : Prop :=
   ∀ u v x y : Closed, Beta (label C u v) (label C x y) ↔ PairRel n u v x y
 
-def first (i : Fin (n + 1)) : Closed :=
-  Fin.cases (witness 0) (fun _ => witness 0) i
-
-def second (i : Fin (n + 1)) : Closed :=
-  Fin.cases (witness 0) (fun j => witness (j.1 + 1)) i
-
-def rep (C : Closed) (i : Fin (n + 1)) : Closed := label C (first i) (second i)
+def rep (C : Closed) (i : Fin (n + 1)) : Closed := label C (witness 0) (witness i.val)
 
 theorem witnessNe {i j : Nat} (h : i ≠ j) : ¬ Beta (witness i) (witness j) := by
   intro e
@@ -53,20 +47,13 @@ theorem pairRelReverse {u v x y : Closed} (h : PairRel n u v x y) :
   · exact Or.inr (Or.inl ⟨h.1.symm, h.2.symm⟩)
   · exact Or.inr (Or.inr ⟨i, swapPairReverse h, swapPairReverse k⟩)
 
-theorem pairRelComm {u v x y : Closed} (h : PairRel n u v x y) :
-    PairRel n x y u v := by
-  rcases h with h | h | ⟨i, h, k⟩
-  · exact Or.inl ⟨h.1.symm, h.2.symm⟩
-  · exact Or.inr (Or.inl ⟨h.2, h.1⟩)
-  · exact Or.inr (Or.inr ⟨i, k, h⟩)
-
 theorem reverse (r : Realizes n C)
     (h : Beta (label C a b) (label C d e)) :
     Beta (label C b a) (label C e d) := by
   exact (r b a e d).mpr (pairRelReverse ((r a b d e).mp h))
 
 theorem pairRelSwapSelf (i : Fin (n + 1)) :
-    PairRel n (first i) (second i) (second i) (first i) := by
+    PairRel n (witness 0) (witness i.val) (witness i.val) (witness 0) := by
   cases i using Fin.cases with
   | zero => exact Or.inr (Or.inl ⟨.refl, .refl⟩)
   | succ j =>
@@ -76,70 +63,21 @@ theorem pairRelSwapSelf (i : Fin (n + 1)) :
 theorem occurs (r : Realizes n C) (i : Fin (n + 1)) :
     ∃ u v, Beta (label C u v) (rep C i) ∧
       Beta (label C v u) (rep C i) := by
-  refine ⟨first i, second i, .refl, ?_⟩
+  refine ⟨witness 0, witness i.val, .refl, ?_⟩
   exact (r _ _ _ _).mpr (pairRelReverse (pairRelSwapSelf i))
-
-theorem betaWitnessSuccNe (i : Fin n) :
-    ¬ Beta (witness 0) (witness (i.1 + 1)) := by
-  apply witnessNe
-  omega
-
-theorem betaWitnessSuccZeroNe (i : Fin n) :
-    ¬ Beta (witness (i.1 + 1)) (witness 0) := by
-  intro h
-  exact betaWitnessSuccNe i h.symm
-
-theorem pairRelZeroSuccNe (j : Fin n) :
-    ¬ PairRel n (first (0 : Fin (n + 1)))
-      (second (0 : Fin (n + 1)))
-      (first j.succ)
-      (second j.succ) := by
-  simp only [first, second, Fin.cases_zero, Fin.cases_succ]
-  intro h
-  rcases h with h | h | ⟨i, h, k⟩
-  · exact betaWitnessSuccNe j h.2
-  · exact betaWitnessSuccNe j h.2
-  · rcases h with h | h
-    · exact betaWitnessSuccNe i h.2
-    · exact betaWitnessSuccNe i h.1
-
-theorem pairRelSuccZeroNe (j : Fin n) :
-    ¬ PairRel n (first j.succ) (second j.succ)
-      (first (0 : Fin (n + 1)))
-      (second (0 : Fin (n + 1))) := by
-  intro h
-  exact pairRelZeroSuccNe j (pairRelComm h)
-
-theorem pairRelSuccSuccIndex
-    {i j : Fin n} (h : PairRel n (witness 0) (witness (i.1 + 1))
-      (witness 0) (witness (j.1 + 1))) : i = j := by
-  rcases h with h | h | ⟨k, h, l⟩
-  · have q := witnessDistinct (i.1 + 1) (j.1 + 1) h.2
-    apply Fin.ext
-    omega
-  · exact (betaWitnessSuccNe i h.1).elim
-  · rcases h with h | h
-    · rcases l with l | l
-      · have q := witnessDistinct (i.1 + 1) (j.1 + 1) (h.2.trans l.2.symm)
-        apply Fin.ext
-        omega
-      · exact (betaWitnessSuccNe k l.1).elim
-    · exact (betaWitnessSuccNe k h.1).elim
 
 theorem distinct (r : Realizes n C) {i j : Fin (n + 1)}
     (h : Beta (rep C i) (rep C j)) : i = j := by
-  cases i using Fin.cases with
-  | zero =>
-    cases j using Fin.cases with
-    | zero => rfl
-    | succ j =>
-      exact (pairRelZeroSuccNe j ((r _ _ _ _).mp h)).elim
-  | succ i =>
-    cases j using Fin.cases with
-    | zero =>
-      exact (pairRelSuccZeroNe i ((r _ _ _ _).mp h)).elim
-    | succ j =>
-      exact congrArg Fin.succ (pairRelSuccSuccIndex ((r _ _ _ _).mp h))
+  apply Fin.ext
+  rcases (r _ _ _ _).mp h with p | p | ⟨k,p,q⟩
+  · exact witnessDistinct _ _ p.2
+  · exact witnessDistinct _ _ (p.1.symm.trans p.2)
+  · have ne : ¬ Beta (witness 0) (witness (k.val + 1)) := witnessNe (by omega)
+    rcases p with p | p
+    · rcases q with q | q
+      · exact witnessDistinct _ _ (p.2.trans q.2.symm)
+      · exact (ne q.1).elim
+    · exact (ne p.1).elim
 
 theorem symmIff (r : Realizes n C) (a b : Closed) :
     Beta (label C a b) (label C b a) ↔
