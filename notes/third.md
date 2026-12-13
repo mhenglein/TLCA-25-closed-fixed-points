@@ -1717,3 +1717,87 @@ submission of that computation to a fresh variable followed by I.
 Check all mixed lists by the last-argument comparison. Then test
 the limit of using just those pending shapes with a numerical
 last argument and an unused binder.
+
+## Mixed finite tests collapse the identity-mediated answers
+
+Give every accepted test in the nonempty sequence one additional
+bit. For the two bit values use, respectively,
+
+    g(t) R,                 g(t) (λy.y R) I,
+
+where R denotes the remaining fold on the same tag and the same
+branch. Put this choice **inside** the selected lambda on the
+last argument of Fold. In particular no numerical control step
+takes place between consuming that last argument and exposing the
+indicated application. Test the bit while selecting the branch
+binder as in the index selector. Keep the empty case unchanged.
+
+The second form reduces by the exact trace to I (λy.y R) I,
+then (λy.y R) I, then I R and R. The new application stops have
+last argument I or an expression convertible to the two-binder
+branch. Neither can meet the last numeral of a nonzero selector.
+Under a fresh index the last argument for the second form is I,
+which is different from that index. If a first form is followed
+by a second form, its last argument still exposes a variable head
+with at least one argument. This verifies the two comparisons
+needed in the proof for finite sequences. All these tests have
+color zero, so no separation between their own results is needed.
+
+The single second-form test g(t) = t I^m with tag I is accepted
+for every m ≥ 0. After reduction of the tree interpreter and empty
+fold under the binders it gives precisely the W_m of the preceding
+escape. Thus every X_m for the new operator collapses to A along
+with the earlier tested calls.
+
+## A numerical escape from both forms
+
+**Ordinary counterexample.** The mixed tests do not settle #88.
+For n ≥ 0 take the actual Church numeral cₙ and put
+
+    W = λr t.t I I (λu b d.B_b(λc.r r t c (c c))) t
+    Yₙ = W W cₙ
+    Xₙ = λc.Yₙ c (c c).
+
+The fresh binder u is unused. Put Rₙ = λb d.B_b(Xₙ).
+The term cₙ I I reaches literally I by weak head steps. Hence
+Yₙ exposes Rₙ and Xₙ reduces to H(Xₙ). In particular the program
+returning B and X₀ needs no tests of unknown equality.
+
+Give Xₙ fresh colors. At every application stop before exposing
+Rₙ the final argument of Yₙ is cₙ. The pending operator either
+exposes λt with head t applied to **four** arguments ending in
+bare t, or reduces to λu.Rₙ. The second case begins immediately
+after consuming the original tag. Check the comparisons of this
+operator as follows.
+
+* Different n have different final numerals. Against i the early
+  operator has four arguments at its free head instead of three.
+  The late one has a binder as body instead of a variable head.
+* A late mixed test ends in I or a term convertible to a two-binder
+  branch with stage body, neither a Church numeral. An early mixed
+  operator exposes a variable head whose last argument cannot meet
+  the bare index, as proved above. This excludes both the early
+  numerical operator and the late one with a binder as body.
+* A pair-test operator O* first exposes λt b d with a stage body.
+  This excludes the early numerical operator. Against the late
+  operator, open at fresh u. The specified common endpoint of the
+  bodies descends from Rₙ, so u is absent. Substitute the actual
+  argument T* of the pair record for u on the opposite path.
+  The endpoint remains unchanged. The two-binder comparison is now
+  against the actual successor Z of the pair, and dropping d gives
+  a strictly smaller conflict. The substitution is legitimate even
+  if the pair's transition uses its argument many times.
+
+Comparisons after reaching the two binders give smaller conflicts
+as before. Pending calls with last argument c cannot meet c c,
+and exposed stages use their respective input colors. Thus the
+new Xₙ are pairwise distinct, outside all tags and fixed with
+only themselves as preimages. This counterexample uses the
+specific three-argument selector. It does not assert that every
+possible choice of list program admits the same escape.
+
+The starting version and each repaired version considered here
+therefore admit explicit self-only answers. The repairs prove
+collapse for the specified families after rebuilding the operator,
+including arbitrary finite mixtures of both verified tests. They
+do not prove a collapse for arbitrary full syntax or settle Q001.
