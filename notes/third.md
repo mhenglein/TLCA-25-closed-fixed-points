@@ -671,3 +671,15 @@ The X_r use an extra cut within the last supplied factor. Their
 syntax is available to a program reading that factor. This locates
 the gap even when every advertised rotation and every open period
 are allowed simultaneously.
+
+## Fifth follow-up outline: one classifier and a finite response
+
+Return to a single A029 list classifier. Put an abstraction on each
+list end inside the stage definition. Force the end program to select
+a tag or a literal classifier output before consuming its last index.
+Separate pending end comparisons from exposed stages by the last
+argument. Put infinitely many tags into this same classifier. In
+response to an arbitrary program, add at most one extra identification
+per guess on evidence of a tag hit other than B. Check nontermination,
+the B guess, an unlisted guess and the difference between literal cuts
+and arbitrary open β factorizations.
