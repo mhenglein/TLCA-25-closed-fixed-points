@@ -178,6 +178,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can two distinct classes force an infinite family with one doubled variable and one unused binder?
 
+- [A044: Working paper on a single doubled variable](../research/approaches/A044.md) (completed)
+  - Owner: unassigned
+  - Next: Can the two-class tests use the location of the unique doubled variable?
+
+- [A045: A recursive return admits infinitely many extra classes](../research/approaches/A045.md) (completed)
+  - Owner: unassigned
+  - Next: Does a noninjective first coordinate allow a closed retraction onto the controlled data?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

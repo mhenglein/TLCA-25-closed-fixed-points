@@ -1453,6 +1453,60 @@
       "reviews": [
         "reviews/A043.md"
       ]
+    },
+    {
+      "id": "A044",
+      "title": "Working paper on a single doubled variable",
+      "status": "completed",
+      "path": "research/approaches/A044.md",
+      "owner": "unassigned",
+      "next_step": "Can the two-class tests use the location of the unique doubled variable?",
+      "depends_on": [
+        "A041",
+        "A042",
+        "A043",
+        "C003",
+        "C017",
+        "C024"
+      ],
+      "evidence": [
+        "paper/once.tex",
+        "output/pdf/once.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A044.md"
+      ]
+    },
+    {
+      "id": "A045",
+      "title": "A recursive return admits infinitely many extra classes",
+      "status": "completed",
+      "path": "research/approaches/A045.md",
+      "owner": "unassigned",
+      "next_step": "Does a noninjective first coordinate allow a closed retraction onto the controlled data?",
+      "depends_on": [
+        "A016",
+        "A022",
+        "C001",
+        "C016",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "notes/two-classes.md",
+        "formal/FrontierResearch/TwoClasses/Return.lean",
+        "formal/FrontierResearch/TwoClasses/Range.lean",
+        "formal/FrontierResearch/TwoClasses/Gate.lean",
+        "formal/FrontierResearch/TwoClasses/Data.lean",
+        "formal/FrontierResearch/TwoClasses/Selectors.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A045.md"
+      ]
     }
   ]
 }

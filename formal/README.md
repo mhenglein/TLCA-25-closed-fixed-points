@@ -208,3 +208,7 @@ See the [four-page paper](../output/pdf/order.pdf) and the [audit and reviews](.
 * [uniqueIff and infiniteIff](FrontierResearch/AffineIterates.lean#L341) use the [original quantifiers](FrontierResearch.lean#L269). The sequence is [C014's candidate](FrontierResearch/FiniteIterates.lean#L165).
 
 The [paper](../output/pdf/affine.pdf) proves the same result using normal forms of open iterates. Its second theorem on undecidability is an ordinary proof outside Lean. See [reviews and verification](../reviews/C024.md).
+
+## A recursive return with extra fixed classes
+
+[TwoClasses](FrontierResearch/TwoClasses/) concerns [A045](../research/approaches/A045.md). [Return](FrontierResearch/TwoClasses/Return.lean#L136) uses strict descent on a specified endpoint. [Range](FrontierResearch/TwoClasses/Range.lean#L143) proves equivalence reflection for the extra family. [Gate](FrontierResearch/TwoClasses/Gate.lean#L123) assumes unlisted tags and the indicated classifier links. [Data](FrontierResearch/TwoClasses/Data.lean) uses the further kernel hypotheses. [Selectors](FrontierResearch/TwoClasses/Selectors.lean#L91) handles three anchors and arbitrary input columns. See the [coverage table](../notes/two-classes.md#9-verification-and-limits) and [review](../reviews/A045.md).
