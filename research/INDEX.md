@@ -134,6 +134,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Try an alternative list with only parameters that have an abstraction reduct. Can a single closed stream then distinguish infinitely many fixed functions?
 
+- [A033: A single closed stream separates an injective family of fixed functions](../research/approaches/A033.md) (completed)
+  - Owner: unassigned
+  - Next: Test the first failed comparison on a family of maps into the complete orbits of an arbitrary combinator. Keep equality of all fixed functions separate from the stated parametrization.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

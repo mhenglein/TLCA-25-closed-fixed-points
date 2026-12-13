@@ -222,3 +222,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A032 · Move a fixed function along the sequence
 
 13 December 2026 · [issue 58](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/58) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/5fe8ae697d0722e5987a0ea4dc430e5719850805/research/approaches/A032.md). [A032](approaches/A032.md) excludes all symmetric projections on a suitable computable stream, even though closed functions can realize them pointwise. The literal open equation has infinitely many inequivalent closed solutions. Can a single closed stream distinguish infinitely many of those functions? Equality after every closed application would still require separate treatment at a free variable.
+
+### A033 · Change the requests on inactive parameters
+
+13 December 2026 · [issue 60](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/60) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e6eeebb1ce06a65fec0c0cfa44d8fec6cbb7480e/research/approaches/A033.md). [A033](approaches/A033.md) restricts list entries, places the argument last, and keeps every earlier obligation at each subsequent stage. The family now separates all closed inputs at a single position. Try using the same first-failure argument on maps of entire complete orbits for general F. A projection that misses a symmetric label still does not count all fixed classes.

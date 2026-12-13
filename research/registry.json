@@ -1158,6 +1158,34 @@
       "reviews": [
         "reviews/A032.md"
       ]
+    },
+    {
+      "id": "A033",
+      "title": "A single closed stream separates an injective family of fixed functions",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "unassigned",
+      "next_step": "Test the first failed comparison on a family of maps into the complete orbits of an arbitrary combinator. Keep equality of all fixed functions separate from the stated parametrization.",
+      "depends_on": [
+        "A019",
+        "A021",
+        "A023",
+        "A024",
+        "A027",
+        "A029",
+        "A032",
+        "C016",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A033.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A033.md"
+      ]
     }
   ]
 }
