@@ -1942,6 +1942,32 @@
       "reviews": [
         "reviews/A059.md"
       ]
+    },
+    {
+      "id": "A060",
+      "title": "Observing two classes without inverse maps",
+      "status": "completed",
+      "path": "research/approaches/A060.md",
+      "owner": "unassigned",
+      "next_step": "Test an alternative family in examples where A047 rules out this particular observer.",
+      "depends_on": [
+        "C004",
+        "C008",
+        "C022",
+        "A046",
+        "A047",
+        "A055"
+      ],
+      "evidence": [
+        "research/approaches/A060.md",
+        "formal/FrontierResearch/Bohm.lean",
+        "formal/FrontierResearch/FixedDescent/Bridge.lean",
+        "notes/duplication-groups.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A060.md"
+      ]
     }
   ]
 }

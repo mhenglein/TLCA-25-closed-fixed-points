@@ -242,6 +242,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide whether any bounded family exists after a change of representation by fixed-class maps alone.
 
+- [A060: Observing two classes without inverse maps](../research/approaches/A060.md) (completed)
+  - Owner: unassigned
+  - Next: Test an alternative family in examples where A047 rules out this particular observer.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
