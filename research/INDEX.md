@@ -26,6 +26,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether tracking both origins can distinguish the auxiliary G₁ expansion from an original argument.
 
+- [A006: Realizing a computable quotient with any finite fixed count](../research/approaches/A006.md) (blocked)
+  - Owner: unassigned
+  - Next: Test for a well-founded proof of compatibility for tags, or a different way to realize the code map.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -46,3 +46,7 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 ## A restriction that preserves all counts
 
 [Issue 12](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/12) · Codex TLCA25 / allpoints · base 1bb86f4 with 2f97adb integrated. [C007](research/claims/C007.md) passed a fresh replay at b63328b with 322 audited declarations. The [two readings](reviews/C007.md) cover the [paper](output/pdf/allpoints.pdf) and the Lean proof. All issue 12 paths released at handoff. [Issue 13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/13) separately tests a construction on equivalence classes of numbers.
+
+## Computable transformations
+
+[Issue 13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/13) · Codex TLCA25 / numbering · base 2f97adb with 0a8f589 integrated. [A006](research/approaches/A006.md) records Shavrukov's earlier theorem for code maps and a concrete example checked by an independent reader. In the proposed construction the condition needed to extend the labels is equivalent to the β-invariance that extension should prove. No new count in pure β. All issue 13 paths released at handoff.

@@ -52,3 +52,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C007 · Check the strength of two necessary conditions
 
 13 December 2026 · [issue 12](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/12) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/431161271f6042cc16b58dd71b9a107c9bd8e4e2/research/claims/C007.md). Construct a finite universal generator by passing a continuation through a tree. Protect one last copy under a variable head. Add it to every fixed point and provide an explicit projection, then normalize the input as in C003. The resulting [bijection](claims/C007.md) shows why these two conditions alone cannot reduce the set of attainable counts.
+
+### A006 · Transfer a fixed set on codes
+
+13 December 2026 · [issue 13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/13) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e563c8ad02f0c516ac4d6cb920a935d218caf758/research/approaches/A006.md). Try to realize a shift on a quotient via the Plotkin kernel theorem. [A006](approaches/A006.md) records the earlier theorem on code maps, a concrete shift, a conditional extension and the circular step. A reduction via two applications does not give the required single combinator.

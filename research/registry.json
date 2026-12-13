@@ -223,6 +223,23 @@
       "reviews": [
         "reviews/C007.md"
       ]
+    },
+    {
+      "id": "A006",
+      "title": "Realizing a computable quotient with any finite fixed count",
+      "status": "blocked",
+      "path": "research/approaches/A006.md",
+      "owner": "unassigned",
+      "next_step": "Test for a well-founded proof of compatibility for tags, or a different way to realize the code map.",
+      "depends_on": [
+        "A003",
+        "C004"
+      ],
+      "evidence": [
+        "research/approaches/A006.md",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }
