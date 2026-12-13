@@ -47,7 +47,8 @@ Here p,q range over all closed pairs and X over all closed terms. The
 last line implies V Z(p) = c(p*) given the preceding lines.
 
 **Result of this test.** The kernel and both data equations can hold
-together with both families of open equations from issue 95. In fact
+together with both families of open equations from issue 95.
+This answers the final test in [A062](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4595fc7d607adf03aaa7402d338b57180c827ef6/research/approaches/A062.md). In fact
 one can vary an entire input in place of its two slots. For the C below,
 even changing both maps cannot give the last line. For the specified
 U,V the last line holds at X exactly when X is a datum. The corresponding
@@ -97,9 +98,10 @@ The two associated pairs of a link are E-related.
 ### Why the list has the required literal reductions
 
 For a Church input numbered i, use the quotient k by two to select the
-link, then its parity to select the side. Write k modulo eight as 2l+r with l from zero through three
-and r a bit. Use line l+1 above and reverse it exactly when r is one. Choose a pair (u,v) by an enumeration on the quotient by
-eight. For example take the first projection of a primitive recursive
+link, then use the parity of i to select the side. Write k modulo
+eight as 2l+r with l from zero through three and r a bit. Use
+line l+1 above and reverse it exactly when r is one. Choose a pair
+(u,v) by an enumeration on the quotient of k by eight. For example take the first projection of a primitive recursive
 pairing of two naturals to repeat each code infinitely often. Enumerate
 pairs of closed bracketed S,K,I expressions, using I at malformed
 codes. Decode the [normal application trees](../formal/FrontierResearch/Generator.lean)
@@ -297,7 +299,8 @@ back to level zero by the item expansion. Hence λa.S₀ is U Xᵢ or
 V Xᵢ, respectively, as an open equality.
 
 For the converse diagram choose new increasing levels with
-Pₖᵢ = d(pᵢ) and Qₖᵢ = R(r(pᵢ)). Start at Sₕ = itemₕ(R(X)), and use Yₖᵢ = d(xᵢ,yᵢ). At all defaults
+Pₖᵢ = d(pᵢ) and Qₖᵢ = R(r(pᵢ)). Start at Sₕ = itemₕ(R(X)), and
+use Yₖᵢ = d(xᵢ,yᵢ). At all defaults
 (xᵢ,yᵢ) = pᵢ the term is U X or V X. At X = r(pᵢ) varying just
 (xᵢ,yᵢ) gives J(d(xᵢ,yᵢ)). Substituting disjoint raw T blocks for
 the input variables proves precisely the families of issue 95.
@@ -329,8 +332,9 @@ fixed classes in §3. For arbitrary X its fixed equation is
 
 For every closed X the right side reduces to a wrapper λz.z t, a
 head normal form. Hence unsolvable terms cannot be fixed. This does
-not require the slots or any raw coordinates to have a head normal form. Define literal
-terms with the J templates expanded under fresh binders.
+not require the slots or any raw coordinates to have a head normal
+form. Define literal terms with the J templates expanded under fresh
+binders.
 
     K = λd z.T(J(B(d d z)),J(A(d d z))),
     Xᵢ = K K eᵢ,    i ≥ 0.
@@ -395,8 +399,8 @@ known to be outside the data to a fixed pair away from the two probes.
 
 **Conclusion.** Again no M can take the required values at the two
 probes and always land among the labels, even if M need only do so
-on slot inputs. The test input can depend on the enlarged program. The extra endpoints are
-listed with their kind, argument and weight assignment. For their
+on slot inputs. The test input can depend on the enlarged program. The extra
+endpoints are listed with their kind, argument and assigned pair. For their
 exposures use the actual argument expression inside each tag.
 
 Use the [two adaptive matches](general-return.md#choosing-the-two-hidden-arguments).
@@ -441,6 +445,23 @@ are precisely the two probe coordinates. Projecting the tag gives
 exactly the excluded event 1. Thus every comparison preserves this
 indicator. Since M Y ≈ⱼ M Z(pⱼ) for both j, any label returned at Y
 would have to belong to both probe classes. This is impossible.
+
+### A version with different answers on the extra inputs
+
+Alternatively suppose all extra arguments are outside **all** data,
+and within each kind equal extra arguments have E-related assigned
+pairs. For example this consistency follows from the exact kernel
+when each extra is linked to its assigned D. Allow every pair as a
+possible answer. Suppose only that on the enumerated extra endpoints
+the two indicator values are computable. Then the same conclusion
+holds. In event 1 search for X ≈ⱼ Z(q) for **any** q. Also search
+for two extra endpoints of the same kind with different j-indicators
+and X ≈ⱼ X′. In both searches return the forward slots of Z(pⱼ).
+A win would give an extra argument in the data or equal extra
+arguments with unequal indicators. In the remaining induction there
+can be no extra versus original exposure in A or B, and two extras
+of the same kind that match have equal j-indicators. No decision
+about the indicators of unrestricted closed pairs is needed.
 
 ### A concrete enlarged test
 
@@ -490,3 +511,81 @@ merely by treating it as a list of syntactically different terms.
 An arbitrary application may compute a probe and have other pending
 stops that do not satisfy §2. The induction does not permit replacing
 such an application by any convenient convertible representative.
+
+## 7. Evidence and remaining question
+
+The eight [scoped modules](../formal/FrontierResearch/LiteralReturn/)
+at [323328c](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/323328cf2e30a056ebb6fdbc4e718623621bbeb5)
+passed a fresh single-worker build, individual kernel replay and
+statement and axiom checks with Lean 4.33.1. Of 77 theorems, four
+use no axioms, three use only `propext`, 41 use `propext` and
+`Quot.sound`, and 29 also use `Classical.choice`. There are 30
+definitions, four structures and one inductive predicate.
+
+* [Dispatch](../formal/FrontierResearch/LiteralReturn/Dispatch.lean)
+  proves the stop and coverage implications for a table with the
+  stated arithmetic, selector syntax and tag entries. Constructing
+  that table is the ordinary proof in §2. Lean does not assert
+  existence of a table.
+* [Compare](../formal/FrontierResearch/LiteralReturn/Compare.lean),
+  [Program](../formal/FrontierResearch/LiteralReturn/Program.lean) and
+  [Descent](../formal/FrontierResearch/LiteralReturn/Descent.lean)
+  check the marked and equality comparisons. In
+  [Kernel](../formal/FrontierResearch/LiteralReturn/Kernel.lean)
+  `reflects` uses `Script` and `preserves` uses `Covers`. Both are
+  needed by `kernel`. The positive control `dataEquations` only
+  needs `Covers`. In
+  [Failure](../formal/FrontierResearch/LiteralReturn/Failure.lean)
+  `noThird`, `noLaws` and `noRetraction` need only `Script`.
+* [Range](../formal/FrontierResearch/LiteralReturn/Range.lean)
+  proves the first-edge assertion, the exact success set and
+  injectivity of U. In
+  [Escapes](../formal/FrontierResearch/LiteralReturn/Escapes.lean),
+  `dataCount` uses both hypotheses. `fixedEscape` needs neither.
+  `outside` and `distinctEscapes` use only `Script`. Countability
+  follows from finite syntax as in the
+  [base development](../formal/FrontierResearch.lean).
+* The open diagrams in §4 and **all of §6** are ordinary proofs.
+  The enlarged program does not meet the original `Script` restriction.
+  No conclusion here uses failure of a bounded search.
+
+To repeat the scoped checks from a clean checkout, in `formal/` run
+
+```sh
+set -e
+export LEAN_NUM_THREADS=1
+lake env lean --version
+lake build +FrontierResearch.LiteralReturn.Dispatch
+for unit in Compare Program Descent Kernel Failure Range Escapes Dispatch
+do
+  mod="FrontierResearch.LiteralReturn.$unit"
+  lake env leanchecker "$mod"
+  {
+    printf 'import %s\n' "$mod"
+    awk '
+      /^namespace FrontierResearch/ {ns=$2; subns=""}
+      /^namespace Script$/ {subns="Script."}
+      /^end Script$/ {subns=""}
+      /^theorem / {
+        name=ns "." subns $2
+        print "#check " name
+        print "#print axioms " name
+      }
+    ' "FrontierResearch/LiteralReturn/$unit.lean"
+  } | lake env lean --stdin
+  printf 'Verified %s\n' "$unit"
+done
+```
+
+The [handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/101)
+records the clean-source checks. The shared audit and import list
+are outside this branch.
+
+**What remains.** In a direct list construction, an arbitrary raw
+input can compute a datum very late. A pair chosen by a waiting
+program can also become a probe after that computation. The tests
+of §6 do not classify such an input. The missing step is an
+argument for all such assignments, or an independent way to realize
+the range law while preserving E. The result leaves C016 at n = 1
+open for general C and leaves [Q001](../research/questions/Q001.md)
+open.
