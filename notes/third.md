@@ -414,3 +414,122 @@ indices. Extend the one-sided argument of A047 through J by exact
 exposure of outer ends. If this still gives infinity, soundness under
 that hypothesis excludes every certificate. Check why the additional
 promise A ≠β B matters.
+
+## What an unrestricted list can certify
+
+**Ordinary theorem.** Fix any computably enumerable relation S on
+quadruples (F,P,Q,list), with closed terms and finite lists of closed
+terms. Suppose that whenever F has infinitely many fixed classes and
+P,Q are fixed, each listed quadruple contains representatives of at
+least two different fixed classes in its list. The guarantee is required
+even when P =β Q. No termination or coverage is required. For example
+the list can include P,Q and any guesses. Then one can arrange **all**
+conclusions of the rotation theorem while S contains no quadruple
+(C,A,B,list) at all. There is no restriction on the syntax, proof
+method or size of the lists. C depends on S and D.
+
+In particular, for any chosen sound enumerable system for proving
+inequality of closed β-classes, one such operator has no two fixed
+representatives provably different in that system. To see this, emit
+a two-entry list when both fixedness joins and an inequality proof have
+been found. The mathematical separation argument for the resulting C
+uses the assumed soundness of the system.
+
+### The delayed change
+
+Run a deterministic machine searching for the first S output at the
+actual (C,A,B), comparing finite syntax, using a fixed convention for
+renaming. At the residue-2 branch of the inner selector the numerical
+parameter is 4q+2. Before choosing a body, simulate this search for q
+steps.
+
+* If there is no hit yet, use exactly the proof or rotation template
+  described above for q.
+* If the first hit occurred at step s with list M₀,…,M_{m−1}, use the
+  closed syntax decoder of A048 for M_{q−s} when q−s < m. Otherwise
+  use Ω = (λx.x x)(λx.x x).
+
+All other residues still give u₀. In particular the partner at index
+2q+1 always gives u₀. The outer selector is unchanged. An empty list
+gives only Ω from s onward in the changed branch.
+
+To obtain exact syntax, first write the whole inner program template
+I(b), including its Θ recursion, with one free numerical placeholder b.
+In its bounded simulation, interpret b as the code of a template with
+one such placeholder. Form the syntax obtained by inserting the numeral
+for b in that template, without adding an application. Use that syntax
+as i to build O(i), C, A and B by the fixed constructors of A029.
+This is a total syntax calculation, with a default for invalid codes.
+The simulation instructions themselves refer only to b, the constructors
+and the given enumerator. Now set b to the code of I and form i by
+that literal insertion. Thus the inputs computed inside are the actual
+texts. The Θ recursion still substitutes exactly i at its recursive
+occurrences. As in A048, evaluating the bounded test with fresh branch
+variables shows that the selected branch is reached by weak head steps
+without changing its syntax. No claim of this kind is needed about
+the decoded guesses after a hit.
+
+### Infinity even after a hit
+
+Suppose there is a hit. Among the literal inner ends i tₖ and i (Δ tₖ)
+only finitely many can be fixed. Indeed only finitely many numerical
+indices 4q+2 have q < s+m, each with at most two literal occurrences
+in the two sequences. The others give Ω or u₀. Neither can be fixed:
+H outputs an abstraction whose body is a stage with no variable-headed
+reduct. The same shape also excludes u₁.
+
+Here is the needed two-classifier version of
+[A047 §§1–3](../research/approaches/A047.md). Use as competitors all
+literal inner ends together with u₀,u₁,A,B. For every fixed competitor
+Z choose a join with H(Z). There are only finitely many such Z, so
+let b bound their costs on the Z side in parallel rounds. No effective
+choice of b is needed. Use A047's delayed self-application X for C with
+h = b+1. Its first h nonidle rounds are compulsory before an abstraction.
+The state after them reduces to H(X).
+
+If X meets any competitor, take a join minimizing the X-side cost n
+over all competitors. The other source Z is fixed. Complete the fork
+at Z with the chosen join against H(Z). By the parallel rectangle this
+gives a comparison of X with H(Z) at cost at most n+b. The endpoint
+is an abstraction. Discard the h compulsory rounds, then force the
+remaining left source to H(X) at no increase by the other rectangle
+estimate. We have a comparison of J(L(X)) and J(L(Z)) at cost < n.
+
+Apply directed comparison at J. It gives L(X) against L(Z) or a literal
+outer end o t at the same or lower left cost. In the second case the
+endpoint is already an abstraction since L(X) is one. By A029 §3 and
+exact weak head factorization, the right path to that very endpoint
+passes, after refactoring, through L(U) for U one of u₀,u₁,A,B.
+There is no charge for evaluating a large numeral on the right and
+no need to extend the left path. Apply directed comparison at L.
+Now X meets Z, U or an inner end at cost < n, a contradiction.
+The directed lemma applies at starting index 1 by taking A047's initial
+term to be the Church one and its successor and partner maps to be
+those of A029. Add X to the competitors and repeat, increasing the
+finite bound as needed. This proves infinity.
+
+### Consequences for the promise
+
+With a hit, C therefore still has infinitely many fixed classes.
+A and B are fixed by the unchanged outer links. For every entry Mⱼ
+the link at 2(s+j)+1 gives L(Mⱼ) =β L(u₀). If fixed, Mⱼ equals A
+by applying J. This contradicts the stated soundness of S. Hence there
+is no hit. Every inner branch takes the original route. The preceding
+two-column proof applies verbatim, including the tests of the pending
+operators. This proves the theorem.
+
+**Control with the actual algorithm.** Instead trigger on a halt of
+p(C,A,B), appending A and B to its filtered output before dispatch.
+If p solves #88 there must be a halt: otherwise the unchanged rotations
+construction gives a promised input. The same infinity proof applies
+after a halt. Every returned fixed guess then equals A, but so does B.
+This forces a bad run on an infinite operator with equal supplied points.
+It is not a contradiction to #88. Even omitting B from the appended
+entries cannot fix this argument: p may itself supply B, and for a
+successful p the collapse follows from success on distinct inputs and
+the absence of any surviving third guess.
+
+Thus the soundness condition above cannot simply be weakened to the
+original promise in this proof. What remains is to handle lists with
+no independently sound separation certificate, without linking the
+two supplied classes. No conclusion about Q001 follows.
