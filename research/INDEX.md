@@ -18,6 +18,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find a label on fixed proofs that respects conversion and separates the seeds.
 
+- [A004: Testing a descent through a normal solution](../research/approaches/A004.md) (blocked)
+  - Owner: unassigned
+  - Next: Distinguish regeneration from strict descent along the complete head computation.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

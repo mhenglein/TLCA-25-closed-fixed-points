@@ -110,6 +110,22 @@
         "research/approaches/A003.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A004",
+      "title": "Testing a descent through a normal solution",
+      "status": "blocked",
+      "path": "research/approaches/A004.md",
+      "owner": "unassigned",
+      "next_step": "Distinguish regeneration from strict descent along the complete head computation.",
+      "depends_on": [
+        "A002",
+        "C002"
+      ],
+      "evidence": [
+        "research/approaches/A004.md"
+      ],
+      "reviews": []
     }
   ]
 }
