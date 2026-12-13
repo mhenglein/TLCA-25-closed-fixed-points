@@ -168,3 +168,9 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 ## One unused binder
 
 [OneErase.lean](FrontierResearch/OneErase.lean) counts unused binders by traversal. `usedIff` and `zeroIff` connect that count to C017. The theorem `allFour` computes that no binder in the program of [C007](../research/claims/C007.md) is unused. Then `one` computes the count of the whole function. [representation](FrontierResearch/OneErase.lean#L65) retains the quotient bijection, normality, fixed type, generation and nonrecurrence. [restrictedIff](FrontierResearch/OneErase.lean#L71) transports the conjecture with the sequence quantifier. See the [proof](../output/pdf/oneerase.pdf) and [12 additional audits and reviews](../reviews/C018.md).
+
+## Weak head steps and smaller common reducts
+
+[WeakHead](FrontierResearch/WeakHead.lean) splits each finite reduction into deterministic weak head contractions and a suffix preserving the head constructor and number of supplied arguments. This is an exact endpoint statement. The proof uses a parallel step indexed by a cost. The contraction clause counts copies of the argument in the reduced body. The theorem `Cost.subst` allows different costs for the replacements of different variables.
+
+[Shorten](FrontierResearch/Shorten.lean) uses the tagged states from Head on a body that starts with an abstraction. A common reduct for different indices descends into both substituted bodies. `Shortens` asks for a strictly smaller actual common reduct of the original fixed inputs. The condition implies `Infinite` and is checked on one positive and one negative example. The version `infiniteOnStates` needs the condition only for distinct indices. No claim that two different fixed classes imply this condition.

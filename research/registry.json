@@ -808,6 +808,74 @@
       "reviews": [
         "reviews/A022.md"
       ]
+    },
+    {
+      "id": "A023",
+      "title": "Build a two-sided chain whose transports have no closed inverse",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "unassigned",
+      "next_step": "Can a retraction be constructed without reversing the transports of this particular chain?",
+      "depends_on": [
+        "C016",
+        "A017",
+        "A019",
+        "A021",
+        "A022"
+      ],
+      "evidence": [
+        "research/approaches/A023.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A023.md"
+      ]
+    },
+    {
+      "id": "A024",
+      "title": "Separate exact cycles on unlisted inputs of the explicit classifier",
+      "status": "completed",
+      "path": "research/approaches/A024.md",
+      "owner": "unassigned",
+      "next_step": "Can the smaller-reduct comparison survive a collision with a listed fixed class?",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A013",
+        "C016",
+        "A022"
+      ],
+      "evidence": [
+        "research/approaches/A024.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A024.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "A smaller common reduct separates closed fixed classes",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "unassigned",
+      "next_step": "Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C005",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/Shorten.lean",
+        "output/pdf/shorten.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C019.md"
+      ]
     }
   ]
 }

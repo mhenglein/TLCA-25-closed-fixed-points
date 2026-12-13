@@ -94,6 +94,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the weight argument exclude a closed inverse for transports whose data tags have additional links?
 
+- [A023: Build a two-sided chain whose transports have no closed inverse](../research/approaches/A023.md) (completed)
+  - Owner: unassigned
+  - Next: Can a retraction be constructed without reversing the transports of this particular chain?
+
+- [A024: Separate exact cycles on unlisted inputs of the explicit classifier](../research/approaches/A024.md) (completed)
+  - Owner: unassigned
+  - Next: Can the smaller-reduct comparison survive a collision with a listed fixed class?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -167,6 +175,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C018: One unused binder suffices for every attainable count](../research/claims/C018.md) (established)
   - Owner: unassigned
   - Next: Distinguish the ways that the one unused binder can be copied and applied during recursion.
+
+- [C019: A smaller common reduct separates closed fixed classes](../research/claims/C019.md) (established)
+  - Owner: unassigned
+  - Next: Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.
 
 ## Experiments
 

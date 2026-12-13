@@ -268,3 +268,33 @@ Checked 13 December 2026 for [A022](../research/approaches/A022.md).
 * [Head factorization](#reading-a-bit-from-a-reduct) justifies the literal endpoint comparison. The proof uses no bound on reduction lengths. For the integer weights the earlier [formal calculation](../research/approaches/A013.md) motivates the choice of offset. The new proof avoids assuming that every intermediate term can be parsed uniquely.
 
 The retraction obstruction uses this implementation. It does not follow from the existential partition theorem alone. No priority claim.
+
+### Obstructing the return along a chain
+
+Checked 13 December 2026 for [A023](../research/approaches/A023.md).
+
+* The [explicit classifier](#reading-a-weight-in-the-classifier) uses Statman and Barendregt, Definition 2.3, p. 7. Here its kernel includes β and the data and input requests of Section 4 of A023. It is a computably enumerable **equivalence**, so its classes indexed by all closed terms satisfy Definition 1.1. The source does not assert cancellation after adding a range equation. That is the application of [A022](../research/approaches/A022.md) in Section 2.
+* Use [Kleene's recursion theorem](#simultaneous-labels-and-retraction) and [totalization on codes](#computable-maps-of-β-classes) as in [A019](../research/approaches/A019.md). The extra search for an abstraction and the final numeral of a waiting term ensure distinct codes on permanent waits. No behavior of the totalizer on divergence is assumed.
+* [C016](../research/claims/C016.md) supplies the β-properties of the two slots. The proof for the larger congruence and the directed graph of groups of outside inputs are ordinary mathematics. Neither the Lean proof of the slot properties nor a set bijection between levels gives a closed inverse.
+
+This tests only the stated construction of the chain. No priority or general impossibility claim.
+
+### Closed cycles for the explicit classifier
+
+Checked 13 December 2026 for [A024](../research/approaches/A024.md).
+
+* Read [Statman and Barendregt, pp. 6–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7) with the [earlier notes](#reading-a-weight-in-the-classifier). The two rules for F and G are those of Definition 2.3 with the reductions of Lemmas 2.6 and 2.8. Proposition 2.9 concerns equality up to the input relation. Our induction requires an actual strictly smaller reduct. It uses the [exact-target theorem](#reading-a-bit-from-a-reduct), including under a binder, and the syntax of F,G. The sparse enumeration used here is the one in [A016](../research/approaches/A016.md#giving-the-labels-by-a-closed-term). Each of its terms converts to a Church pair in the stated blocks. There is no normalizability requirement on the two components.
+* For the finite-range implication see the [range theorem](https://hdl.handle.net/2066/17244) and [MPSS, p. 2](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=2). The d-tuples are represented by a single closed input, and every projection from every closed input gives a closed argument. The inference concerns the image of this parameterization alone.
+* [C016](../research/claims/C016.md) counts the fixed classes of the restriction. The two unrestricted maps and the projection at a T-value need separate calculations. The [slot derivations](../formal/FrontierResearch/Slots.lean#L56) give the indices of the two current coordinates. The additional node comparison is given in Section 4 of A024.
+
+Searches for closed fixed points of Plotkin terms, exact periods, Statman and Barendregt classifiers, and the Intrigila problem gave no verified full resolution. No priority claim.
+
+### Exact weak head factorization
+
+Checked 13 December 2026 for [C019](../research/claims/C019.md).
+
+* B. Accattoli, C. Faggian and G. Guerrieri, [Factorization and Normalization, Essentially](https://arxiv.org/pdf/1908.11289#page=10), arXiv:1908.11289v2, 27 November 2019. See the [copy and hash](#reading-a-bit-from-a-reduct). Rechecked the index and Lemma 9, pp. 10–11, Proposition 10 and Theorem 11, pp. 12–13. The index of the argument is multiplied by the occurrence count in the **target** body. C019 uses simultaneous substitution with an arbitrary weight for each variable, and stops at an exposed abstraction. The paper treats head steps also inside an initial binder. Both versions factor to the given target. The new files adapt that method to the repository's nested option variables.
+* A. Lancelot, B. Accattoli and M. Vemclefs, [Barendregt's Theory of the λ-Calculus, Refreshed and Formalized](https://drops.dagstuhl.de/storage/00lipics/lipics-vol352-itp2025/LIPIcs.ITP.2025.13/LIPIcs.ITP.2025.13.pdf#page=9), ITP 2025, pp. 13:7 and 13:9–10. Their Abella treatment also formalizes merge and split. Their refreshed head reduction can descend under an applied abstraction, so the proof here uses a distinct deterministic relation. Consulted for scope, no Abella replay.
+* The [original sheet](https://tlca.di.unito.it/opltlca/problem25.pdf#page=1) and [MPSS](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=1) ask about solutions up to conversion. A choice of tags that survives a few reductions alone is insufficient. The argument here excludes any common reduct at distinct indices.
+
+Searches for weak head factorization, standardization in Lean, the indexed parallel proof and recent solutions did not verify a prior solution to the unrestricted count. No novelty claim about standardization or formalizing it.

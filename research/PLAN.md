@@ -160,3 +160,15 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A022 · Read the integer weight at intermediate reducts
 
 13 December 2026 · [issue 44](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/44) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0e6e6b6ca1350425d5d3c81904ef4d540bda44fb/research/approaches/A022.md). [A022](approaches/A022.md) extends A013 from formal expansions to arbitrary reducts of the actual classifier, even after changing the closed hidden terms. The last pending abstraction carries its payload contribution in the smaller body. The proof works even when the enumeration includes the normal singleton tested. This rules out using this particular classifier for C016. Next test a parameter-dependent construction where data tags do have extra links.
+
+### A023 · Obstruct a return along the two-sided chain
+
+13 December 2026 · [issue 45](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/45) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/300aec0285cba26724711f3d147e85f2e54b8863/research/approaches/A023.md). [A023](approaches/A023.md) uses a congruence identifying every value at one level. The calculation of A022 still reads labels modulo that congruence. Distinct codes on waiting inputs prevent the new links from joining the two protected labels at any higher level. A closed inverse is impossible here. Next consider the unrestricted equations directly, or construct a return that changes how the labels are represented.
+
+### A024 · Follow one input in a smallest common reduct
+
+13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/46) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/244795619402db1aaca14b1d4d39a7b068dfb29e/research/approaches/A024.md). [A024](approaches/A024.md) follows one input through the classifier to a smaller common reduct, provided the input is outside the list. Closing a rotation of any length produces disjoint cycles. The direct pair enumeration works for P and for L after P. Next formalize pending reductions, then test what remains of the comparison if the selected input meets a listed one.
+
+### C019 · Keep the endpoint of a reduction
+
+13 December 2026 · [issue 47](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/47) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4b224c60085c55b00e4e00d60cac778cb1ca3171/research/claims/C019.md). [C019](claims/C019.md) checks deterministic weak head factorization and the infinite count from a strict decrease of common reducts. Test it on the explicit classifier in A024. No requirement of a single fixed address for the argument.
