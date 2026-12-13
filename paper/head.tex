@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Closed fixed points when the first argument is at the head}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\lean}[2]{\href{\repo/blob/e61e0b834a7e0f510c84df8c140844cfcea54644/formal/FrontierResearch/Head.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\begin{document}
+\topline{Partial result \quad 13 December 2026}
+{\LARGE\bfseries\color{ink} Closed fixed points when the first\\[3pt]argument is at the head\par}
+\medskip
+\textbf{Theorem.} Suppose a closed untyped $\lambda$-term $F$ satisfies
+\[
+ F \beq \lambda x\,y_1\ldots y_k.\, x\,M_1\ldots M_n,\qquad k,n\geq 0.
+\]
+Then $F$ has countably infinitely many closed fixed points modulo $\beta$.
+The arguments $M_j$ may use any of the displayed variables and need not normalize.
+
+\textbf{Idea.} Pass a closed term $P$ through every recursive call. Reduction can copy it, move it under a binder, or create unrelated copies elsewhere. We prove that the left side of every reduct still determines $P$ uniquely.
+
+\sect{1\quad The construction}
+Use finite terms up to renaming bound variables. Application associates left. We allow capture-avoiding $\beta$-reduction anywhere, including under abstractions. We count classes of closed $X$ satisfying $F X\beq X$, with no $\eta$ rule.
+
+Write the displayed form as $\lambda x.B$. Choose fresh $u,p$ and put
+\[
+ D=\lambda u\,p.B[x:=u\,u\,p],\qquad X_P=D\,D\,P.
+\]
+For every closed $P$, two contractions give
+\[
+ D\,D\,P \go (\lambda p.B[x:=D\,D\,p])\,P
+ \go B[x:=D\,D\,P] \beq F X_P .
+\]
+Set $s_0=z$, $s_{i+1}=z\,s_i$ and $P_i=\lambda z.s_i$. These closed normal forms are syntactically distinct. The substance of the proof is that $X_{P_i}\beq X_{P_j}$ forces $i=j$.
+
+\sect{2\quad Self-application}
+For $F=\lambda x.x\,x$, we get $D=\lambda u\,p.(u\,u\,p)(u\,u\,p)$. Thus
+\[
+ D\,D\,P\go(\lambda p.(D\,D\,p)(D\,D\,p))P\go (D\,D\,P)(D\,D\,P).
+\]
+The second copy can evolve independently. Even before supplying $P$, reduction may continue inside the body of $\lambda p$. This is why the proof must recognize the pending parameter $p$ as well as $P$ itself.
+
+{\small Lean declarations: \lean{279}{taggedFixed}, \lean{295}{duplication} and \lean{289}{firstArgument}.}
+\newpage
+\topline{Proof \quad Preservation}
+\sect{3\quad A grammar for reducts}
+For a term $h$, write $W(h)$ for the least set containing $h$ and closed under
+\[
+ A\longmapsto A\,U,\qquad A\longmapsto\lambda y.A
+\]
+where $U$ is arbitrary and $y$ is fresh for $h$. In the second rule $y$ may occur in the added arguments. Work up to renaming throughout. In particular $B\in W(x)$. Call $G$ a guard if
+\[
+ G=\lambda u\,p.C,\qquad C\in W(u\,u\,p).
+\]
+The construction on page 1 gives such a $D$. We permit free variables elsewhere in a guard, so that the grammar also works inside binders.
+
+For any term $t$, define $H(t)$ simultaneously by the four rules below. All side arguments are arbitrary. In the transfer rule $p$ is fresh for $t$.
+\[
+\begin{array}{lll}
+  G\,G'\,t\in H(t)&G,G'\text{ guards}&\text{seed}\\
+  (\lambda p.A)t\in H(t)&A\in H(p)&\text{transfer}\\
+  A\,U\in H(t)&A\in H(t)&\text{application}\\
+  \lambda y.A\in H(t)&A\in H(t),\quad y\notin\mathrm{FV}(t)&\text{abstraction}
+\end{array}
+\]
+\textbf{Substitution.} A simultaneous substitution $\sigma$ maps $W(h)$ into $W(h\sigma)$, guards to guards and $H(t)$ into $H(t\sigma)$. Induct on the rules, first renaming binders away from the substitution. In particular the transfer binder still binds the local parameter. Also, $A\in H(t)$ implies $W(A)\subseteq H(t)$ when the added binders avoid $t$.
+
+\textbf{Preservation.} Each guard stays a guard under a step. Indeed $u\,u\,p$ has no redex. In a surrounding application a contraction at its root substitutes into the body of an added abstraction. Its binder is fresh for $u\,u\,p$, so substitution preserves the required head. All other steps follow by induction on the surrounding rules.
+
+For $t$ a variable or a $P_i$, a step from $H(t)$ stays in $H(t)$. Induct on the rule. In a seed the two guards can reduce separately and $t$ cannot reduce. Contracting $G\,G'$ gives
+\[
+ (\lambda p.C[u:=G'])\,t,\qquad C[u:=G']\in W(G'\,G'\,p).
+\]
+Here $p$ is chosen fresh for $G'$ and $t$. The body lies in $H(p)$ by the seed and surrounding rules. This gives precisely the transfer case.
+\newpage
+\topline{Proof \quad Separation and scope}
+For a transfer, a step in the body preserves $H(p)$ by induction. Contracting the transfer gives $A[p:=t]\in H(t)$. In an ordinary application, a root step requires an abstraction on the left. Only the abstraction rule produces one, with binder fresh for $t$, so substitution again preserves $H(t)$. Steps in side arguments are unrestricted. The remaining steps follow by induction. This proves preservation for any finite reduction.
+
+\sect{4\quad Recovering the parameter}
+Follow abstraction bodies and left application children until reaching a variable. Call it the free head if it is free in the term being examined. A guard has no free head, but removing its first binder exposes $u$ as free head. A member of $H(t)$ has no free head by induction on its derivation. In the transfer case even the body $A$ lacks one.
+
+Consequently no guard belongs to any $H(t)$. Neither does $G\,G'$ for guards $G,G'$. A seed would require $G$ to be an application, a transfer would require its body to have no free head after removing its first binder, and ordinary application would require $G$ itself to be marked.
+
+\textbf{Uniqueness.} If $L\in H(t)\cap H(s)$ then $t=s$ up to renaming. Induct on the size of $L$. Two seed readings or two transfer readings give the same last argument. A seed and transfer have differently shaped left children. A seed and ordinary application would require $G\,G'$ to be marked. For a transfer $(\lambda p.A)t$ read also as ordinary application, $A$ would belong both to $H(p)$ and to $H(s)$ with $p$ fresh for $s$. Induction gives $p=s$, impossible. For two applications apply induction to their left children. For two abstractions compare the bodies using a common fresh binder.
+
+By Church--Rosser, convertible $X_{P_i}$ and $X_{P_j}$ have a common reduct. Preservation and uniqueness give $P_i=P_j$, hence $i=j$. Finite syntax gives the countable upper bound. \hfill$\square$
+
+{\small Lean handles parallel steps in \lean{131}{Mark.preserve}, followed by \lean{217}{Mark.unique} and \lean{248}{separate}. See also the \href{\repo/blob/08c1079690da58949580dc3a2ab66c8dbea7be59/formal/FrontierResearch.lean}{confluence and countability proofs}.}
+
+\sect{5\quad What remains}
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open here. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} cover a normal fixed point. \href{https://doi.org/10.1093/logcom/exz013}{Manzonetto et al.}, Example 2.7 and Sections 3--4, use parameterized fixed point combinators, prove the open dichotomy and treat several closed cases. Our proof needs the first argument at the head. It leaves, for example, a later bound head variable with recursion inside its arguments. We claim no priority.
+\end{document}
