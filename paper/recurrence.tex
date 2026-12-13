@@ -37,7 +37,7 @@ Here $F\,B(Z)\many\lambda y.y\,(I\,Z)\many B(Z)$. In particular $B(\Omega)$ is f
 
 \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=17}{Manzonetto, Polonsky, Saurin and Simonsen, Theorem 4.7} assume that the recurrent point cannot reduce to an abstraction. They conclude that $F$ is constant or the identity up to $\beta$. Their Example 4.8(1) supplies the function above, illustrating why their stronger conclusion needs that restriction. Our theorem concerns the number of classes only.
 
-The argument uses the \href{\repo/blob/\rev/output/pdf/bohm.pdf}{finite-observation paper}, Sections 2--4, for two elementary constructions recalled on page 2. Page 3 proves the open substitution step. The proof in Lean includes both constructions and the substitution step.
+The argument uses the \href{\repo/blob/\rev/output/pdf/bohm.pdf}{finite-observation paper}, Sections 2--4, for two elementary constructions recalled on page 2. Page 3 proves the open substitution step. Lean uses finite chains of parallel steps. Each ordinary step is parallel, and a parallel step can be serialized by doing the inner steps before the outer ones.
 
 {\small See \lean{380}{recurrentPoint}, \lean{386}{recurrentOrInfinite}, \lean{395}{divergenceTest} and \lean{404}{binderTest}.}
 \newpage
@@ -56,7 +56,7 @@ Let $w_n=\lambda u.u^n u$, where $u^0 u=u$ and $u^{n+1}u=u\,(u^n u)$. Define
  H_n(A)&=\lambda p\,y.y\,(A\,w_n\,P\,Q),& K(Z)&=\lambda p.Z .
 \end{aligned}
 \]
-Use fresh binders. Each $R_n$ has just one step, to $H_n(R_n)$. Thus $T_n\beq G\,T_n$ and $R_n\beq K(T_n)$. Also $H_n(K(Z))\beq K(Z)$ for each fixed $Z$ of $G$.
+Use fresh binders. The only redex in $R_n$ is at its root. Contracting it gives $H_n(R_n)$. Thus $T_n\beq G\,T_n$ and $R_n\beq K(T_n)$. Also $H_n(K(Z))\beq K(Z)$ for each fixed $Z$ of $G$.
 
 If $T_i\beq T_j$ for $i\ne j$, the collision construction gives a context $C$ with two names such that for every fixed $Z$ of $G$,
 \[
@@ -84,9 +84,9 @@ Take $N$ at least the larger of the two reduction lengths. Mark the inserted cop
               D[a:=Z_j]\beq Z_j,\qquad D[b:=Z_i]\beq Z_i.          \tag{2}
 \]
 
-By the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines theorem of Endrullis and de Vrijer, Theorem 22}, all closed fillings of $D$ agree. Here is the argument in our case. Say $M$ projects to $N$ at $a$ if replacing disjoint free $a$-headed spines in $M$ by arbitrary terms gives $N$. Project a reduction of $D[a:=Z_j]$ to a closed common reduct with $Z_j$ back to $D$ as in Section 6 of the finite-observation proof. This yields a reduct of $D$ projecting to a closed term. The property persists. A reduction inside a hidden spine keeps its free head. At an ordinary redex the operator cannot be hidden because it is a binder. Contract in both terms and use the substitution fact of that section. Closedness of the image persists by reduction.
+Apply \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{Endrullis and de Vrijer, Theorem 22}, with the two slots of $(\lambda a\,b.D)\,\hole\,\hole$. Rename the remaining free name in each equation (2) to the same fresh $z$. Neither target contains $z$. The theorem gives agreement of all fillings. Here is a direct proof. Say $M$ projects to $N$ at $a$ if replacing disjoint free $a$-headed spines in $M$ by arbitrary terms gives $N$. Project a reduction of $D[a:=Z_j]$ to a closed common reduct with $Z_j$ back to $D$ as in Section 6 of the finite-observation proof. This yields a reduct of $D$ projecting to a closed term. The property persists. A reduction inside a hidden spine keeps its free head. At an ordinary redex the operator cannot be hidden because it is a binder. Contract in both terms and use the substitution fact of that section. Closedness of the image persists by reduction.
 
-Do the same for $b$ and join the two reducts. In the join every free $a$ must lie inside a free $b$-headed spine, since the $b$-projection is closed. Likewise for free $b$. This is impossible in a finite term. The head of an outermost such spine would require a strictly larger one. These are the only possible free names, so the join is closed. Thus all fillings reduce to it.
+Do the same for $b$ and join the two reducts. In the join every free $a$ must lie inside a free $b$-headed spine, since the $b$-projection is closed. Likewise for free $b$. This is impossible in a finite term. The head of an outermost such spine would require a strictly larger one. These are the only possible free names, so the join is closed. Write $D\many J$ for this reduction. Substitution preserves each step, so every closed filling $\sigma$ gives $D\sigma\many J\sigma=J$.
 
 \textbf{Conclusion.} For every fixed $Y$ of $G$ the filling $a:=Y,b:=T_j$ gives $Y$ up to $\beta$ by (1). Hence a collision forces uniqueness. Otherwise the available indices give pairwise distinct classes. For recurrent $B(X)$ all indices larger than its syntax size are available, since we can always return to $B(X)$ and $R_n$ has more than $n$ nodes. Transfer the conclusion back by $L$. \hfill$\square$
 
