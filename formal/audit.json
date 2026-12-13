@@ -19180,6 +19180,19 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.EquationHistories.inContext",
+      "module": "FrontierResearch.EquationHistories",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.EquationHistories.firstColumn",
+      "module": "FrontierResearch.EquationHistories",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

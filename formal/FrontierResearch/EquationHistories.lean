@@ -273,4 +273,20 @@ theorem omega (x : Nat → Nat → Closed) : Collision Factor.omegaTerm x := by
   obtain ⟨u,f,d,k⟩ := Rigid.Return.positive
   exact returning (f 0) (f 1) (fun t => Nat.zero_ne_one (d 0 1 t)) (k 0 1) x
 
+/-- A closed context with a distinguished variable, which may occur
+    under any number of binders, any number of times. No η rule. -/
+theorem inContext {r : Rel} (k : Theory r) (e : r a b) (u : T (Option Empty)) :
+    r (sub (plug a) u) (sub (plug b) u) :=
+  along k (context k (lam u) e) .root .root
+
+/-- The history equation implies the earlier stream equation on its
+    initial column. This does not assume a history for an arbitrary Z. -/
+theorem firstColumn (e : Extra F (fst (s 0)) a b) : freeze F s a b := by
+  have u : freeze F s (s 0) (store F ·ₗ s 0) := .add ⟨rfl,rfl⟩
+  have h : Beta (fst (store F ·ₗ s 0)) (mapper F ·ₗ fst (s 0)) :=
+    (Beta.app (StreamGap.run _ _) .refl).trans (Injective.fstBox _ _)
+  refine least (generated _) ?_ e
+  rintro _ _ ⟨rfl,rfl⟩
+  exact .chain (.apply u (.base .refl)) (.base h)
+
 end FrontierResearch.EquationHistories

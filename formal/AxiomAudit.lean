@@ -2786,3 +2786,5 @@ import FrontierResearch.EquationHistories
 #print axioms FrontierResearch.EquationHistories.infinite
 #print axioms FrontierResearch.EquationHistories.returning
 #print axioms FrontierResearch.EquationHistories.omega
+#print axioms FrontierResearch.EquationHistories.inContext
+#print axioms FrontierResearch.EquationHistories.firstColumn
