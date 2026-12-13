@@ -64,7 +64,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "unassigned",
-      "next_step": "Compare with the later head variable case.",
+      "next_step": "See C003 for the later head variable case.",
       "depends_on": [
         "C001"
       ],
@@ -76,6 +76,23 @@
       "reviews": [
         "reviews/C002.md"
       ]
+    },
+    {
+      "id": "C003",
+      "title": "One normal form at one simple type realizes every attainable cardinality",
+      "status": "supported",
+      "path": "research/claims/C003.md",
+      "owner": "unassigned",
+      "next_step": "Check the two independent readings.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Factor.lean",
+        "output/pdf/factor.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

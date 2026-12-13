@@ -22,7 +22,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C002: Infinitely many classes when the first argument is at the head](../research/claims/C002.md) (established)
   - Owner: unassigned
-  - Next: Compare with the later head variable case.
+  - Next: See C003 for the later head variable case.
+
+- [C003: One normal form at one simple type realizes every attainable cardinality](../research/claims/C003.md) (supported)
+  - Owner: unassigned
+  - Next: Check the two independent readings.
 
 ## Experiments
 

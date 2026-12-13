@@ -22,3 +22,13 @@ The theorem `endpoints` packages the nonempty quotient, its injection into ℕ, 
 [Head.lean](FrontierResearch/Head.lean) imports the core proof. In namespace FrontierResearch.Head, firstArgument assumes β-conversion to λx.B and Wrap (var none) B. Wrap starts at x, permits arbitrary right arguments and permits abstractions after shifting x. The usual λx y₁ … yₖ. x M₁ … Mₙ fits by n applications followed by k abstractions. No assumption is made about the right arguments.
 
 Mark.preserve handles one parallel step. Mark.unique recurses on the size of the whole marked term. separate combines these with churchRosser. The checks include duplication, underBinder and excluded. The last one rejects the displayed body of the constant identity function. It is not a decision procedure for conversion to a suitable body.
+
+## Later head and normal combinators
+
+[Factor.lean](FrontierResearch/Factor.lean) uses no additional libraries. The namespace is FrontierResearch.Factor.
+
+* `bracketSound` compares the interpretation of a bracket abstraction with an actual abstraction, avoiding an η principle. `decode` interprets a finite application tree.
+* `fixedIso` constructs a bijection on the two quotient types using their fixed-point evidence. Both composites reduce to the relevant function up to β. There is no equality test on terms or assumed enumeration of solutions.
+* `normal` checks for syntactic redexes everywhere. The older `Rigid` property alone would be too weak because Ω can reduce only to itself. `omegaControl` tests that distinction.
+* `Typed` uses variable lookup, application and abstraction for simple arrows. `typedLater` fixes one type for every encoded combinator. The decoder can apply the data tree to values of incompatible types during an **untyped** fixed-point calculation. No typing rule is added to `Fixed`.
+* `representation` and `dichotomyIff` state the cardinality transfer and the exact remaining problem. The latter has an equivalence as its conclusion. Neither side is asserted in general.

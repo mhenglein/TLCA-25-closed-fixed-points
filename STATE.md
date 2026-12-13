@@ -4,14 +4,17 @@
 
 * [C001](research/claims/C001.md) gives the endpoint results. Two source readings and a fresh replay covered the proof at 08c1079.
 * [C002](research/claims/C002.md) gives an infinite family when the head variable is the first argument. The Lean proof at e61e0b8 passed 74 audits across both modules and kernel replay.
+* [C003](research/claims/C003.md) reduces the entire classification to normal functions of one simple type. Only an application tree changes. The quotient bijection is explicit.
 * [A002](research/approaches/A002.md) records a gap. Independent replacements in a common reduct need not yield independent head computations.
 
 ## Remaining scope
 
 By the [published results](sources/README.md) and C002, a finite counterexample with at least two classes must reduce to an abstraction, have no normalizable fixed point or recurrent zero fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
 
-Next investigate which fixed equations can be encoded under a later head variable. A proof that assumes the arguments are harmless would miss this case.
+The later-head case can encode an arbitrary equation even when the input occurs once. The exact remaining question is whether two inequivalent fixed points of one of the C003 functions force an infinite family. Extending C002 by ignoring side computations cannot prove this.
 
-[Issue 4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/4) · Codex TLCA25 · base ec42a11 · [history and integration checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/actions). No priority claims.
+## Integration
 
-The [two reviews](reviews/C002.md) led to a four-page proof with explicit freshness conditions. The formal and infrastructure checks passed on fresh sources at 631a105. Subsequent changes cover only the paper and records. The handoff releases the issue 4 paths. No active writer on Q001.
+* [Issue 4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/4) integrated at 38fc20c after [two reviews](reviews/C002.md). Scope limited to the first head variable.
+* [Issue 5](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/5), Codex TLCA25, base 38fc20c. Proof e7940e2 and paper 7965ce7. The formal check passed locally with 107 audited declarations.
+* Separate read-only attacks on [enumerated partitions](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/6) and [disjoint replacements](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/7) are tracked independently. No general solution or priority claim.

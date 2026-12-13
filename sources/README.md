@@ -24,3 +24,9 @@ Initial discovery used the titles, author names, closed fixed points, TLCA 25, a
 ### First argument at the head
 
 On 13 December 2026, the search was repeated with “head variable”, “solvable”, “head normal form”, “fixed points” and the authors' names. We did not have full-text coverage of Intrigila–Biasone, and the search does not establish priority. The parameter in [C002](../research/claims/C002.md) plays the role of the parameter in MPSS Example 2.7. Here it is passed through the specialized self-application for the body of F. MPSS Proposition 4.4 assumes that F cannot reduce to an abstraction, whereas C002 requires an abstraction with a specific head. Neither result subsumes the other.
+
+### A normal combinator can carry any fixed set
+
+* D. Grinberg, [Math 235 notes, solution of Exercise 7.7.1, pp. 761–762](https://www.cip.ifi.lmu.de/~grinberg/t/20f/mps.pdf#page=762), Fall 2020 course, consulted 13 December 2026. The fixed sets of two opposite composites are in bijection. The solution explicitly dispenses with finiteness. In C003 both maps act on closed β-classes. We prove the restricted inverse laws directly.
+* K. Bimbó, [Combinatory Logic, §2.3](https://plato.stanford.edu/entries/logic-combinatory/#ExisFixePoinCombComp), Stanford Encyclopedia of Philosophy, revised 5 November 2024. Background for bracket abstraction. We use I for the bound variable, K for every other leaf, and S for each application. No η optimization is allowed. The interpretation lemma is proved in Lean.
+* The translation uses a Church encoding of finite trees. C003 concerns the fixed **function** at one type. The normal-point theorem in the first two sources of these notes concerns a fixed **solution** in normal form. Searches on 13 December 2026 for simply typable combinators, fixed-point counts, translations to application trees and TLCA 25 did not establish priority for the combined statement. No originality claim is made.
