@@ -683,3 +683,146 @@ response to an arbitrary program, add at most one extra identification
 per guess on evidence of a tag hit other than B. Check nontermination,
 the B guess, an unlisted guess and the difference between literal cuts
 and arbitrary open β factorizations.
+
+## One classifier, with no additional layer
+
+**Ordinary theorem.** Given any partial algorithm p on the full syntax
+in #88, construct a single closed classifier C and two fixed points A,B.
+It has infinitely many fixed classes, A ≠β B and every directed choice
+from the previous one-symbol test goes to A. It also has a computable
+sequence of fixed representatives containing A,B with infinitely many
+different classes. If p(C,A,B) returns a finite list, **every entry
+convertible to any representative in this sequence is convertible to
+A or B**. This includes entries found by reading the construction,
+of any syntax and with no requirement that p provide equality proofs.
+No fixed entry outside the sequence is excluded by this statement.
+
+### Literal syntax
+
+Use the [A047 §2](../research/approaches/A047.md#2-follow-one-input-of-a-list-classifier)
+stage with the positive Church indices t₁,t₂,…, successor s and doubling
+Δ of A029. Write F,G for its stage operators and a for the free stage
+variable. Make just this change inside the two generator bodies. In
+place of E x and E (Δ x) insert respectively
+
+    D(x) = λc.(i x) c,        D(Δ x) = λc.(i (Δ x)) c.
+
+Take c fresh. This is explicit syntax, not an η rule. Write
+
+    H(M) = λa.F t₁ (a M) (G t₁),      C = λx.H(x).
+
+The literal ends are D(tₖ), D(Δ tₖ). The eight and six head steps
+of the stage and tail use the new payloads unchanged. Thus realization
+and record comparison in A029 §1 still hold: in the A027 argument
+each appearance of the old closed payload in a block is replaced
+by the new one, with exactly the same positions and substitutions.
+The stage never evaluates a payload in a head block. There is no
+composition of classifiers here.
+
+Let cⱼ be Church j and define
+
+    U(v) = λa.a v,   uⱼ = U(cⱼ),   pⱼ = H(uⱼ),   A = p₀,   B = p₁.
+
+Use the same tag notation U(v) for any closed v convertible to cⱼ.
+The index in a pair is written k = 2ʳ(2q+1), with r,q ≥ 0. Give each
+odd part a request, with the following two outputs for r even and odd
+respectively. The case of q is encoded by its remainder modulo three,
+with quotient j.
+
+| q | even r | odd r |
+| --- | --- | --- |
+| 3j | uⱼ | H(uⱼ) |
+| 3j+1 | u₀ | H(Nⱼ) |
+| 3j+2 | u₀ | u_{b(j)} |
+
+Here Nⱼ is the jth directed proof choice, using the one-symbol test
+f M ≤ M with anchors A,B, and Θ f on invalid codes. The numeral
+function b(j) below is total. Adjacent indices k,2k always use the
+same request in opposite directions.
+
+Use i = Θ (λe t.test(e,t) t), with test selecting a branch abstraction
+before the last t as in A029 §3. Each body is the displayed tag or
+literal H, constructed from e in place of i. Numerical arguments
+under U are expressions for the required indices. The proof decoder
+is inserted unevaluated under H using the literal C,A,B templates.
+Compute the odd part by at most k halvings. The finite case selection
+works at all specified positive numerals. The final parameter can be
+used in the body to recompute j. Every weak head stop of i t before
+the last substitution keeps t as last argument, up to reduction in
+a restricted suffix. That substitution gives exactly a displayed
+abstraction, with recursive occurrences restored. In particular
+D(t) reduces to the same abstraction up to reduction of its numerical
+data: after i t reaches λa.R, contract (λa.R) c under λc.
+
+### The response to p
+
+For each j simulate the first j steps of one fixed machine. It runs
+p on the actual triple and, if a finite list is returned, dovetails
+over all valid closed entries M, indices l ≥ 2 and finite joins of
+M with p_l. For each list position record just the first successful
+index. Keep a cumulative record, emitting at most one index per
+machine step. Let b(j) be the index emitted at step j, or zero on
+a silent step. The machine never waits for a negative answer. The
+first step can be numbered zero. Construct the exact texts by the
+placeholder insertion of the preceding certificate argument, this
+time for the single i template with this bounded simulation. All
+three texts and each p_l are constructed before evaluating them.
+Each finite simulation is total even if p itself tries to simulate
+this construction.
+
+Write S for the nonzero emitted indices. It is empty on divergence
+and finite on any finite answer. Give an index l color γ(l) = 0
+for l in S and γ(l) = l otherwise. In particular 0 and 1 have
+different colors. The positive equations are immediate from the
+links. Each p_l is fixed by the first row. For each proof choice N,
+C N =β N by specialization, and C(H(N)) =β A by the second row,
+so N =β A. The last row gives p_l =β A for l in S.
+
+### Why the colors survive
+
+In one column use the following input records.
+
+* U(v) and H(U(v)) have color γ(l) when v =β c_l.
+* All specializations of safe open terms from the directed proof
+  above, and H of those specializations, have color zero.
+* Every literal D(t) has its request color, γ(j) for the first row
+  and zero for the others.
+
+Each link preserves color. Suppose there is a smallest common reduct
+of two records of different colors. All nonzero records are
+abstractions. A safe record on reaching an abstraction exposes A or
+H of another safe record, by the earlier head argument. For a D(t)
+record inspect the head path **inside** the binder λc. Until the
+application to c contracts, the body is an application with last
+argument exactly c, including after a restricted suffix. After that
+contraction the displayed tag or H body is exposed at its own color.
+
+No pending body can meet an H body: every stage reduct has as its
+last argument a reduct of a nonempty item tail or of G t₁, neither
+of which reaches a variable. Indeed a nonempty item cannot contract
+against its tail and the six-step calculation for G t₁ always leaves
+an application. Nor can a pending body meet a tag body c v with v
+closed. Two pending bodies meeting would give a common reduct of
+i t and i t′. At an application endpoint the last arguments must
+have the same numeral, hence the same request color. At an abstraction
+endpoint the exposed tag or H records compare at a proper subterm of
+the original endpoint. This contradicts minimality.
+
+For exposed records, tag bodies are variable-headed and classifier
+stages never reach a variable head. Two tags meeting have the same
+numeral. Two H records of different colors give a strictly smaller
+conflict by record comparison. This proves separation. In particular
+there are infinitely many distinct p_l outside S. No guess equal to B
+can hit a p_l for l ≥ 2. If a guess meets any such p_l, the fair
+search records some such hit for its position, so that guess equals
+A. A guess equal to neither anchor must miss the entire sequence.
+
+### Scope of the syntax claim
+
+With the stage operators expanded, the only occurrence of x in H(x)
+is in a x under λa. Every proper subtree strictly containing that x
+inside the binder also contains a free occurrence of a when taken
+out on its own. Thus there is no proper intermediate subtree depending
+only on x other than x itself. This eliminates the previous literal
+internal composition. It does not rule out factorization after
+conversion, continuation passing, or other uses of the program text.
