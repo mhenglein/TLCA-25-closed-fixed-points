@@ -1130,6 +1130,34 @@
       "reviews": [
         "reviews/A031.md"
       ]
+    },
+    {
+      "id": "A032",
+      "title": "Fixed functions miss every symmetric value on a selected stream",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "unassigned",
+      "next_step": "Try an alternative list with only parameters that have an abstraction reduct. Can a single closed stream then distinguish infinitely many fixed functions?",
+      "depends_on": [
+        "A017",
+        "A019",
+        "A023",
+        "A024",
+        "A027",
+        "C015",
+        "C016",
+        "C019",
+        "C020",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "research/approaches/A032.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A032.md"
+      ]
     }
   ]
 }

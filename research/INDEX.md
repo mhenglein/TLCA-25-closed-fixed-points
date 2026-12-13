@@ -130,6 +130,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Try tests on longer blocks after changing representatives. Prove coverage for a separating threshold or give a fixed class where no block suffices.
 
+- [A032: Fixed functions miss every symmetric value on a selected stream](../research/approaches/A032.md) (completed)
+  - Owner: unassigned
+  - Next: Try an alternative list with only parameters that have an abstraction reduct. Can a single closed stream then distinguish infinitely many fixed functions?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

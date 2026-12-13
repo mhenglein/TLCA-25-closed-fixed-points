@@ -218,3 +218,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A031 · Compare two paths to a common tail
 
 13 December 2026 · [issue 57](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/57) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/27833089aecbb6b897ce0483e0cb88d70c71c611/research/approaches/A031.md). [A031](approaches/A031.md) compares the two paths for any certified wrapper solution, even without a literal unfolding. One finite test excludes letters that cannot contribute. Test next whether using blocks of several layers and changing representatives makes the lower and upper bounds cover every solution at a common separating threshold. The free-variable calculation does not settle the question for closed substitutions.
+
+### A032 · Move a fixed function along the sequence
+
+13 December 2026 · [issue 58](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/58) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/5fe8ae697d0722e5987a0ea4dc430e5719850805/research/approaches/A032.md). [A032](approaches/A032.md) excludes all symmetric projections on a suitable computable stream, even though closed functions can realize them pointwise. The literal open equation has infinitely many inequivalent closed solutions. Can a single closed stream distinguish infinitely many of those functions? Equality after every closed application would still require separate treatment at a free variable.

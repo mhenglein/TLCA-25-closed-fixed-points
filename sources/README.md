@@ -355,3 +355,9 @@ The updated searches for canonical classes, Plotkin terms, TLCA 25, and closed f
 ### Two reductions with the same tail
 
 For [A031](../research/approaches/A031.md), 13 December 2026, rechecked [Lévy, p. 3](https://pauillac.inria.fr/~levy/pubs/12bohm90.pdf#page=3) for the two placements of a bracketed abstraction name and [p. 4](https://pauillac.inria.fr/~levy/pubs/12bohm90.pdf#page=4) for labelled confluence and the creation cases. See [the manuscript date and digest](#parallel-exposure-times). Ordinary confluence first supplies a join without labels. Labelled confluence then identifies the labels at displayed positions. Neither supplies a factorization between arrays, a limiting rate, or an algorithm for every proof. The bounds, support restriction and two computations in A031 are ordinary arguments in this project. No priority claim.
+
+### Projections of a fixed function
+
+For [A032](../research/approaches/A032.md), 13 December 2026, use [precompleteness on codes](#computable-maps-of-β-classes) and [Kleene's recursion theorem](#simultaneous-labels-and-retraction) exactly as in [the finite-chain construction](#obstructing-the-return-along-a-chain). The second family of programs always returns the syntax of a Church pair. The theorem about indices alone gives no statement that every first program returns.
+
+The proof uses the [explicit list construction](#reading-a-weight-in-the-classifier) and [factorization at a specified endpoint](#exact-weak-head-factorization). The single-free-variable extension of [ordered extraction](#ordering-the-links) in A032 is an ordinary argument in this project. The [Lean proof for closed payloads](../formal/FrontierResearch/Payload.lean) does not give it directly. No source above asserts the stream exclusions or decides the cardinalities in Q001.
