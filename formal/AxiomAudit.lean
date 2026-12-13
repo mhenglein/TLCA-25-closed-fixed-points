@@ -101,6 +101,11 @@ import FrontierResearch.DuplicationGroups.Slow
 import FrontierResearch.DuplicationGroups.Together
 import FrontierResearch.DeedBox.Missed
 import FrontierResearch.StreamGap
+import FrontierResearch.DeedBox.Routes
+import FrontierResearch.DuplicationGroups.Families
+import FrontierResearch.DuplicationGroups.Selection
+import FrontierResearch.DuplicationGroups.Redirect
+import FrontierResearch.DuplicationGroups.Injection
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2288,3 +2293,91 @@ import FrontierResearch.StreamGap
 #print axioms FrontierResearch.StreamGap.more
 #print axioms FrontierResearch.StreamGap.identityControl
 #print axioms FrontierResearch.StreamGap.constantControl
+#print axioms FrontierResearch.DeedBox.Routes.apply2
+#print axioms FrontierResearch.DeedBox.Routes.Axes
+#print axioms FrontierResearch.DeedBox.Routes.Cross
+#print axioms FrontierResearch.DeedBox.Routes.endsBack
+#print axioms FrontierResearch.DeedBox.Routes.anchorEnd
+#print axioms FrontierResearch.DeedBox.Routes.crossing
+#print axioms FrontierResearch.DeedBox.Routes.Expr
+#print axioms FrontierResearch.DeedBox.Routes.eval
+#print axioms FrontierResearch.DeedBox.Routes.represent
+#print axioms FrontierResearch.DeedBox.Routes.Found
+#print axioms FrontierResearch.DeedBox.Routes.extract
+#print axioms FrontierResearch.DeedBox.Routes.Preserves
+#print axioms FrontierResearch.DeedBox.Routes.required
+#print axioms FrontierResearch.DeedBox.Routes.blocked
+#print axioms FrontierResearch.DeedBox.Routes.witnessHistory
+#print axioms FrontierResearch.DeedBox.Routes.Image
+#print axioms FrontierResearch.DeedBox.Routes.cancel
+#print axioms FrontierResearch.DeedBox.Routes.endFixed
+#print axioms FrontierResearch.DeedBox.Routes.endDeep
+#print axioms FrontierResearch.DeedBox.Routes.noRoute
+#print axioms FrontierResearch.DeedBox.Routes.remaining
+#print axioms FrontierResearch.DeedBox.Routes.Within
+#print axioms FrontierResearch.DeedBox.Routes.shiftLayer
+#print axioms FrontierResearch.DeedBox.Routes.shiftJoint
+#print axioms FrontierResearch.DeedBox.Routes.shallow
+#print axioms FrontierResearch.DuplicationGroups.Families.Mark
+#print axioms FrontierResearch.DuplicationGroups.Families.hidden
+#print axioms FrontierResearch.DuplicationGroups.Families.applyMark
+#print axioms FrontierResearch.DuplicationGroups.Families.Pair
+#print axioms FrontierResearch.DuplicationGroups.Families.self
+#print axioms FrontierResearch.DuplicationGroups.Families.flip
+#print axioms FrontierResearch.DuplicationGroups.Families.rename
+#print axioms FrontierResearch.DuplicationGroups.Families.subst
+#print axioms FrontierResearch.DuplicationGroups.Families.next
+#print axioms FrontierResearch.DuplicationGroups.Families.play
+#print axioms FrontierResearch.DuplicationGroups.Families.move
+#print axioms FrontierResearch.DuplicationGroups.Families.Meet
+#print axioms FrontierResearch.DuplicationGroups.Families.onLeft
+#print axioms FrontierResearch.DuplicationGroups.Families.onRight
+#print axioms FrontierResearch.DuplicationGroups.Families.abs
+#print axioms FrontierResearch.DuplicationGroups.Families.inert
+#print axioms FrontierResearch.DuplicationGroups.Families.Linked
+#print axioms FrontierResearch.DuplicationGroups.Families.same
+#print axioms FrontierResearch.DuplicationGroups.Families.appLink
+#print axioms FrontierResearch.DuplicationGroups.Families.lamLink
+#print axioms FrontierResearch.DuplicationGroups.Families.change
+#print axioms FrontierResearch.DuplicationGroups.Families.meet
+#print axioms FrontierResearch.DuplicationGroups.Families.inputs
+#print axioms FrontierResearch.DuplicationGroups.Selection.Blocked
+#print axioms FrontierResearch.DuplicationGroups.Selection.notStack
+#print axioms FrontierResearch.DuplicationGroups.Selection.Found
+#print axioms FrontierResearch.DuplicationGroups.Selection.Search
+#print axioms FrontierResearch.DuplicationGroups.Selection.Result
+#print axioms FrontierResearch.DuplicationGroups.Selection.operands
+#print axioms FrontierResearch.DuplicationGroups.Selection.guardOp
+#print axioms FrontierResearch.DuplicationGroups.Selection.readNow
+#print axioms FrontierResearch.DuplicationGroups.Selection.splitRight
+#print axioms FrontierResearch.DuplicationGroups.Selection.notFinal
+#print axioms FrontierResearch.DuplicationGroups.Selection.storedStep
+#print axioms FrontierResearch.DuplicationGroups.Selection.step
+#print axioms FrontierResearch.DuplicationGroups.Selection.find
+#print axioms FrontierResearch.DuplicationGroups.Selection.project
+#print axioms FrontierResearch.DuplicationGroups.Selection.boxes
+#print axioms FrontierResearch.DuplicationGroups.Selection.Avoid
+#print axioms FrontierResearch.DuplicationGroups.Selection.prepare
+#print axioms FrontierResearch.DuplicationGroups.Selection.pay
+#print axioms FrontierResearch.DuplicationGroups.Selection.descend
+#print axioms FrontierResearch.DuplicationGroups.Selection.exclude
+#print axioms FrontierResearch.DuplicationGroups.Redirect.readHead
+#print axioms FrontierResearch.DuplicationGroups.Redirect.stillDark
+#print axioms FrontierResearch.DuplicationGroups.Redirect.forget
+#print axioms FrontierResearch.DuplicationGroups.Redirect.atSeed
+#print axioms FrontierResearch.DuplicationGroups.Redirect.renamed
+#print axioms FrontierResearch.DuplicationGroups.Redirect.paint
+#print axioms FrontierResearch.DuplicationGroups.Redirect.inside
+#print axioms FrontierResearch.DuplicationGroups.Redirect.overlay
+#print axioms FrontierResearch.DuplicationGroups.Injection.ChoicesOf
+#print axioms FrontierResearch.DuplicationGroups.Injection.link
+#print axioms FrontierResearch.DuplicationGroups.Injection.select
+#print axioms FrontierResearch.DuplicationGroups.Injection.Into
+#print axioms FrontierResearch.DuplicationGroups.Injection.Reflects
+#print axioms FrontierResearch.DuplicationGroups.Injection.finish
+#print axioms FrontierResearch.DuplicationGroups.Injection.projected
+#print axioms FrontierResearch.DuplicationGroups.Injection.direct
+#print axioms FrontierResearch.DuplicationGroups.Injection.noSplit
+#print axioms FrontierResearch.DuplicationGroups.Injection.identity
+#print axioms FrontierResearch.DuplicationGroups.Injection.constant
+#print axioms FrontierResearch.DuplicationGroups.Injection.proper
