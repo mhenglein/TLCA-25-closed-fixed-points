@@ -70,3 +70,9 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 By C003 it suffices to consider G = λx y.y (x P Q), with P fixed and Q a closed code for a finite S,K,I tree. Prove that if G has two different closed fixed classes then it has a sequence of pairwise inequivalent closed solutions, or give a code with a finite number above one and classify all possible finite sizes. In this family the inputs λu v.P and λu v.u always have the same image. A single protected occurrence as in C009 would imply injectivity, so that argument cannot apply directly.
 
 The next test is to track the recursive occurrence through **application** to P and Q. In C009 a fixed path determines one subterm of a common reduct. Here a decoder step may move, copy or erase it. A proof needs either a replacement for that uniqueness argument or a way to force exactly finitely many classes while accounting for every possible solution. The code-map construction in A006 lacks the required compatibility with β.
+
+## Scheduling a counterexample on codes
+
+[Issue 17](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/17) · Codex TLCA25 / stages · base 38a8219. [A008](research/approaches/A008.md) gives an exact condition for this way of ordering discoveries. Each fixed output needs exactly two input classes, every other output at most one, and no other periodic classes are allowed. This is a restriction of the proposed method. It does not follow from a finite fixed count. The construction on codes meets it, but does not produce a combinator. All issue 17 paths released at handoff.
+
+[Issue 18](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/18) tests a different way to control equal outputs using the first projection of a pair.

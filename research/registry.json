@@ -300,6 +300,24 @@
       "reviews": [
         "reviews/C009.md"
       ]
+    },
+    {
+      "id": "A008",
+      "title": "Ordering equalities to obtain a finite set of fixed classes",
+      "status": "blocked",
+      "path": "research/approaches/A008.md",
+      "owner": "unassigned",
+      "next_step": "Test whether the special pairs can coexist with the absence of every other periodic point in λβ.",
+      "depends_on": [
+        "A006",
+        "C003",
+        "C009"
+      ],
+      "evidence": [
+        "research/approaches/A008.md",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -68,3 +68,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C009 · Follow one stable occurrence of the argument
 
 13 December 2026 · [issue 16](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/16) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dd922a304f7fc4f64897da20117c324ca3924a94/research/claims/C009.md). Delay the loss of an outside tag until the next tagged call lies at a fixed position. [C009](claims/C009.md) proves separation without requiring the other copies of the argument to be inactive. The condition implies injectivity, so the noninjective family in C003 remains outside it.
+
+### A008 · Schedule the identifications
+
+13 December 2026 · [issue 17](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/17) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/87db60322bfd32bdca97f177b2435331741bae1b/research/approaches/A008.md). Check whole components before merging them. [A008](approaches/A008.md) characterizes the rule by the exact inputs to each output and absence of other periodic points. The requirement goes beyond a finite fixed count. It is realizable on codes but fails throughout C003.

@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: See C009 for a direct count using a fixed position in the syntax.
 
+- [A008: Ordering equalities to obtain a finite set of fixed classes](../research/approaches/A008.md) (blocked)
+  - Owner: unassigned
+  - Next: Test whether the special pairs can coexist with the absence of every other periodic point in λβ.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
