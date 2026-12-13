@@ -120,3 +120,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A015 · Time the production of successive layers
 
 13 December 2026 · [issue 33](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/33) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0758f061cbe5acb424574be0df579bbc92c72a4a/research/approaches/A015.md). [A015](approaches/A015.md) computes the rate from a repeating open pattern with changing parameters. A literal return can fail in every representative and has no total decision algorithm on fixedness proofs. The wider test needs a coverage proof before it could disprove the universal label proposal.
+
+### A016 · Restrict an involution and try to extend it
+
+13 December 2026 · [issue 34](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/34) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/6f170a55cd732f44f3ce8dbcd9832109bd7c9488/research/approaches/A016.md). [A016](approaches/A016.md) groups the diagonal of a swap and n − 1 selected orbits. A closed range carries exactly n fixed classes of L. A computable retraction exists on codes. The remaining test asks for a closed retraction. A finite choice of preimage formulas cannot work.

@@ -178,3 +178,13 @@ Checked 13 December 2026 for [A015](../research/approaches/A015.md).
 * [MPSS, pp. 7–8](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=7), Definition 2.5 and Example 2.7, hash above. Reducing is stated for a given fixed point combinator applied to a fresh variable. A015 asks about **any** representative of a closed fixed class for a specified L, permitting more than one layer. The [Visser theorem](#labels-on-directed-reducts) applies to closed g only after the construction supplies a fixedness proof for every g.
 
 Searches included clocked Böhm trees, full developments, Lévy labels, reducing and terminal fixed point combinators, and parallel cost. The finite graph calculation uses the elementary maximum cycle mean bound, proved directly. No priority claim.
+
+### An involution on a range
+
+Checked 13 December 2026 for [A016](../research/approaches/A016.md).
+
+* [Statman and Barendregt, pp. 1–2](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=2), Definitions 1.1–1.2, Proposition 1.4 and Theorem 1.5(i). The uniform enumeration here is finite. The selected blocks are closed under β, disjoint and do not have to cover all closed terms. The theorem retains equality outside the blocks. The separate [graph theorem on p. 4](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=4) uses two applications. It does not give a retraction.
+* [Barendregt and Terwijn, pp. 2–3](https://www.math.ru.nl/~terwijn/publications/fixthm-addition.pdf#page=3), Definition 2.1 and the closed β example with footnote 2. Apply precompleteness to the single partial function that runs program e on e. Use effective codes enumerating closed terms with translation to and from ordinary closed syntax. Translating enumeration indices back can also be done by searching the enumerable equality relation. This use gives an algorithm on syntax. The [earlier fixed-set theorem of Shavrukov](#computable-maps-of-β-classes) already covers prescribed positive finite counts for code maps. Both author PDF hashes match the entries above.
+* The [Visser topology statement](#labels-on-directed-reducts) applies to the preimage-choice and commutation obstructions. Induct on the number of sets for the finite version. A finite intersection of complements of enumerable β-closed sets is again such a complement.
+
+Searches included closed idempotents, involutions, retractions onto ranges of combinators, Plotkin terms and the fixed-point count. We found no justification for promoting a computable retraction of β-classes to a closed term in this construction. No priority inference.

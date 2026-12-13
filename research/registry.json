@@ -592,10 +592,10 @@
     {
       "id": "A016",
       "title": "An invariant range with a prescribed number of fixed classes",
-      "status": "active",
+      "status": "blocked",
       "path": "research/approaches/A016.md",
-      "owner": "Codex TLCA25 / involution (#34)",
-      "next_step": "Test the two laws for a retraction and distinguish a construction on codes from a closed term.",
+      "owner": "unassigned",
+      "next_step": "Can a closed retraction realize the restricted count on all inputs? Check the two argument positions under binders first.",
       "depends_on": [
         "A003",
         "A006",
@@ -606,9 +606,12 @@
         "A015"
       ],
       "evidence": [
-        "research/approaches/A016.md"
+        "research/approaches/A016.md",
+        "sources/README.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/A016.md"
+      ]
     }
   ]
 }

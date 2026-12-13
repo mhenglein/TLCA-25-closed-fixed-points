@@ -152,3 +152,9 @@ This leaves the key problem in [Q001](research/questions/Q001.md). A finite coun
 [Issue 33](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/33) · Codex TLCA25 / clocks · base e3eaec9. For L = λx z.z x, [A015](research/approaches/A015.md) computes a positive rational rate when an open pattern repeats with changed arguments. A fixed class may have no representative that repeats literally under a positive number of layers. The timing label is partial. Its coverage on all fixedness proofs remains open. See the [independent readings](reviews/A015.md). Issue 33 paths released at handoff.
 
 [Issue 34](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/34) investigates restricting the same L to an invariant range and obtaining a map on all inputs.
+
+## An invariant range
+
+[Issue 34](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/34) · Codex TLCA25 / involution · base e3eaec9 with 8231ca8 integrated. For any positive n, [A016](research/approaches/A016.md) gives a closed P whose range is invariant under L = λx z.z x and has exactly n L-fixed classes. All other classes there have period two. This uses the published partition theorem. The range restriction is essential. A computable retraction on codes works, but the construction does not produce a closed retraction. Neither commutation with L for n > 1 nor a computable choice of preimages is possible. See the [review](reviews/A016.md). All issue 34 paths released at handoff.
+
+A closed retraction would give exactly n fixed classes on all closed terms. The proposed reduction to two laws for U and V needs a machine check of the reverse implication, including the two argument positions under binders. Existence of U and V is open.

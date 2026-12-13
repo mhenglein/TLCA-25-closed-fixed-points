@@ -66,9 +66,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does every fixed class of the wrapper admit the repeating open pattern, or can the test miss a class?
 
-- [A016: An invariant range with a prescribed number of fixed classes](../research/approaches/A016.md) (active)
-  - Owner: Codex TLCA25 / involution (#34)
-  - Next: Test the two laws for a retraction and distinguish a construction on codes from a closed term.
+- [A016: An invariant range with a prescribed number of fixed classes](../research/approaches/A016.md) (blocked)
+  - Owner: unassigned
+  - Next: Can a closed retraction realize the restricted count on all inputs? Check the two argument positions under binders first.
 
 ## Claims
 
