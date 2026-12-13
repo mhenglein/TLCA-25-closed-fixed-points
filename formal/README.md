@@ -43,3 +43,16 @@ Three files, three corresponding namespaces under FrontierResearch.
 * [Bohm](FrontierResearch/Bohm.lean) uses the chain of successively shorter finite unfoldings in `nestChain`. `openCut` combines the two open substitutions. `collisionViews` applies this to arbitrary fixed representatives. `packedReads` works in both directions. `distinctViews` returns the sequence required by `Infinite` for the original closed F. `normalizablePoint` gives the known normal-point corollary using classical case splits. `visibleBinder` and `sameViewsNotBeta` test both sides of the observation boundary.
 
 `distinctViews` depends on propext and Quot.sound. The disjunction in `normalPoint` also uses Classical.choice. All the dependencies are recorded individually. No theorem assumes that equality of views implies β-conversion.
+
+## Recurrence and unavoidable subterms
+
+[Recurrence.lean](FrontierResearch/Recurrence.lean) uses the encoding, collision and projection theorems above. Its namespace is FrontierResearch.Recurrence.
+
+* `Recurrent` quantifies over the finite chains `Red` of parallel `Par` steps. These reach exactly the ordinary β-reducts. For a single ordinary step, choose the contraction there and reflexivity elsewhere. Conversely, induct on a parallel step. Reduce both children in sequence for an application or the body for a binder. For `Par.root`, reduce the body and the argument first, then contract the root. Concatenating the resulting finite sequences gives the bridge. See the [constructors](FrontierResearch.lean#L112).
+* `packRed` reflects reductions from the packed point, even under the new binder. `packRecurrent` transfers recurrence.
+* `perpendicular` allows two projections of one term over Bool, each convertible to a closed term. The projected names are different. The conclusion compares any two closed fillings. Closed instances alone would be insufficient.
+* `Lacks` looks for a syntactically identical redex even under binders. `Avoids` requires a further reduct without the redex from every reduct. `Available` needs one solution per index. `exactTransfer` removes every surviving marked occurrence because the final target lacks the redex.
+* `availableUnique` uses a collision of two available indices. `availableSequence` uses infinitely many available indices. `recurrentPoint` discharges that premise for every sufficiently large index. `divergenceTest` and `binderTest` cover recurrent examples without normal forms.
+* `availableIff` and `exceptionalInjection` give the bound on indices that fail `Forced`. The existential reduct in `Forced` depends on both the index and the solution. No single finite reduct is required to contain infinitely many subterms.
+
+Both headline theorems use propext, Quot.sound and Classical.choice. The exact list for every declaration is in the [inventory](audit.json).

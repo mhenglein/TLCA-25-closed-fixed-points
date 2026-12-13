@@ -38,7 +38,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C004: Different finite head observations force infinitely many classes](../research/claims/C004.md) (established)
   - Owner: unassigned
-  - Next: Test the exact open equations for solutions with the same views.
+  - Next: See C005 for exact equations when the final redex can be avoided.
+
+- [C005: A recurrent closed fixed point suffices](../research/claims/C005.md) (established)
+  - Owner: unassigned
+  - Next: Test whether two classes can coexist with the forced occurrence of almost all seeds in a finite example.
 
 ## Experiments
 

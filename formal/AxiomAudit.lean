@@ -4,6 +4,7 @@ import FrontierResearch
 import FrontierResearch.BohmView
 import FrontierResearch.BohmSeed
 import FrontierResearch.Bohm
+import FrontierResearch.Recurrence
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -217,3 +218,35 @@ import FrontierResearch.Bohm
 #print axioms FrontierResearch.Bohm.omegaAppRigid
 #print axioms FrontierResearch.Bohm.omegaAppOnlyHole
 #print axioms FrontierResearch.Bohm.sameViewsNotBeta
+#print axioms FrontierResearch.Recurrence.unrenameStep
+#print axioms FrontierResearch.Recurrence.unrename
+#print axioms FrontierResearch.Recurrence.packStep
+#print axioms FrontierResearch.Recurrence.packRed
+#print axioms FrontierResearch.Recurrence.packRecurrent
+#print axioms FrontierResearch.Recurrence.pushStep
+#print axioms FrontierResearch.Recurrence.push
+#print axioms FrontierResearch.Recurrence.pushClosed
+#print axioms FrontierResearch.Recurrence.visibleHead
+#print axioms FrontierResearch.Recurrence.noFreshHead
+#print axioms FrontierResearch.Recurrence.maskLam
+#print axioms FrontierResearch.Recurrence.maskApp
+#print axioms FrontierResearch.Recurrence.fillUnique
+#print axioms FrontierResearch.Recurrence.pullClosed
+#print axioms FrontierResearch.Recurrence.perpendicular
+#print axioms FrontierResearch.Recurrence.noMarks
+#print axioms FrontierResearch.Recurrence.exactTransfer
+#print axioms FrontierResearch.Recurrence.exactRight
+#print axioms FrontierResearch.Recurrence.exactLeft
+#print axioms FrontierResearch.Recurrence.availableUnique
+#print axioms FrontierResearch.Recurrence.availableSequence
+#print axioms FrontierResearch.Recurrence.nodesRen
+#print axioms FrontierResearch.Recurrence.tagLarge
+#print axioms FrontierResearch.Recurrence.seedLarge
+#print axioms FrontierResearch.Recurrence.smallLacks
+#print axioms FrontierResearch.Recurrence.recurrentAvoids
+#print axioms FrontierResearch.Recurrence.recurrentPoint
+#print axioms FrontierResearch.Recurrence.recurrentOrInfinite
+#print axioms FrontierResearch.Recurrence.divergenceTest
+#print axioms FrontierResearch.Recurrence.binderTest
+#print axioms FrontierResearch.Recurrence.availableIff
+#print axioms FrontierResearch.Recurrence.exceptionalInjection

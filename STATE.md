@@ -6,12 +6,15 @@
 * [C002](research/claims/C002.md) gives an infinite family when the head variable is the first argument. The Lean proof at e61e0b8 passed 74 audits across both modules and kernel replay.
 * [C003](research/claims/C003.md) reduces the entire classification to normal functions of one simple type. Only an application tree changes. The quotient bijection is explicit.
 * [C004](research/claims/C004.md) proves infinite separation whenever a finite head observation distinguishes two points. It also verifies the known normal-point case in Lean. This repairs the gap in [A002](research/approaches/A002.md) for finite observations.
+* [C005](research/claims/C005.md) gives the dichotomy if any solution is recurrent. A solution may have an outer binder and no normal form. For each solution of the encoded function there is also a restriction on which subterms can be avoided.
 
 ## Remaining scope
 
-By the [published results](sources/README.md) and C002, a finite counterexample with at least two classes must reduce to an abstraction, have no normalizable fixed point or recurrent zero fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
+By the [published results](sources/README.md) and C002, a finite counterexample with at least two classes must reduce to an abstraction, have no recurrent fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
 
-All points of a finite counterexample must have the same finite observations. In particular, they must agree on every finite prefix of their Böhm trees. The exact remaining question is whether a C003 function with this agreement can have a finite number of classes greater than one. Equality of all observations does not imply β-conversion.
+All points of a finite counterexample must have the same finite observations. In particular, they must agree on every finite prefix of their Böhm trees. Equality of all observations does not imply β-conversion.
+
+Suppose the encoded function has exactly r classes with 1 < r < ∞. For all but at most r indices n, each solution must have a reduct all of whose further reducts contain the specific closed redex Rₙ from C004. That reduct can depend on the index and the solution. The question is whether these conditions can coexist in a finite example.
 
 ## Integration
 
@@ -24,4 +27,8 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 
 ## Finite observation result
 
-[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) passed the clean reproduction on f7ff14d with 212 audited declarations. The [independent readings](reviews/C004.md) resolved the paper objections. All issue 8 paths are released at handoff. [Issue 9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/9) tests exact open equations for recurrent solutions separately.
+[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) passed the clean reproduction on f7ff14d with 212 audited declarations. The [independent readings](reviews/C004.md) resolved the paper objections. All issue 8 paths are released at handoff.
+
+## Recurrent solutions
+
+[Issue 9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/9) · Codex TLCA25 / recurrence · base c321a33 with 4f2b720 integrated. [C005](research/claims/C005.md) passed a fresh replay at 85def7e with 244 audited declarations. See the [review record](reviews/C005.md) and [proof](output/pdf/recurrence.pdf). All issue 9 paths are released at handoff.

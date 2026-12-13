@@ -133,7 +133,7 @@
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "unassigned",
-      "next_step": "Test the exact open equations for solutions with the same views.",
+      "next_step": "See C005 for exact equations when the final redex can be avoided.",
       "depends_on": [
         "C003",
         "A002"
@@ -147,6 +147,25 @@
       ],
       "reviews": [
         "reviews/C004.md"
+      ]
+    },
+    {
+      "id": "C005",
+      "title": "A recurrent closed fixed point suffices",
+      "status": "established",
+      "path": "research/claims/C005.md",
+      "owner": "unassigned",
+      "next_step": "Test whether two classes can coexist with the forced occurrence of almost all seeds in a finite example.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Recurrence.lean",
+        "formal/audit.json",
+        "output/pdf/recurrence.pdf"
+      ],
+      "reviews": [
+        "reviews/C005.md"
       ]
     }
   ]

@@ -1510,6 +1510,244 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.unrenameStep",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.unrename",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.packStep",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.packRed",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.packRecurrent",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.pushStep",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.push",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.pushClosed",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.visibleHead",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.noFreshHead",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.maskLam",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.maskApp",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.fillUnique",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.pullClosed",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.perpendicular",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.noMarks",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.exactTransfer",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.exactRight",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.exactLeft",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.availableUnique",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.availableSequence",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.nodesRen",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recurrence.tagLarge",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.seedLarge",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.smallLacks",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.recurrentAvoids",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.recurrentPoint",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.recurrentOrInfinite",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.divergenceTest",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.binderTest",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.availableIff",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recurrence.exceptionalInjection",
+      "module": "FrontierResearch.Recurrence",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={A recurrent fixed point suffices}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{05e225a80e1da8446a597756d5eb628eda16f9f3}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Recurrence.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\hole}{\square}
+\begin{document}
+\topline{Partial result \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}A recurrent fixed point suffices\par}
+\medskip
+\textbf{Theorem.} Suppose $F$ has a closed fixed point $X$ such that every reduct of $X$ reduces back to $X$. Then $F$ has either one or countably infinitely many closed fixed points modulo $\beta$.
+
+Throughout, $F$ is closed. Terms are finite untyped lambda terms up to bound renaming. We allow capture-avoiding $\beta$-steps in all contexts, including beneath binders. A fixed point is a closed $Z$ with $F\,Z\beq Z$. No $\eta$ rule is used. The hypothesis on $X$ is called \emph{recurrence}. It implies $Y\many X$ whenever $Y\beq X$, by Church--Rosser. We only need one recurrent representative.
+
+\textbf{Idea.} Build recursive fixed points with arbitrarily large, recognizable redexes. If two fixed points in this family coincide, separate their histories in a common reduct. In the presence of a recurrent point we can replay each history to an exact target smaller than the other redex. There is then no room for even one surviving copy. An open substitution argument forces uniqueness.
+
+\textbf{Necessary condition for a counterexample.} For the encoded function $G$ and seeds $R_n$ defined below, suppose there are exactly $r$ fixed classes with $1<r<\infty$. Outside a set of at most $r$ indices, for \emph{each} fixed $Z$ of $G$ some reduct of $Z$ has a literal $R_n$ in every further reduct. The starting reduct may depend on both $n$ and $Z$. This follows because distinct available indices must give distinct classes. See \lean{441}{exceptionalInjection}. The proof does not exclude this condition.
+
+\sect{1\quad What the hypothesis allows}
+Every normal form is recurrent. Thus this also proves the normal-point case of \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone}. For a non-normal example put $I=\lambda u.u$, $\Omega=(\lambda u.u\,u)(\lambda u.u\,u)$ and
+\[
+        F=\lambda x\,y.y\,(x\,I),\qquad B(Z)=\lambda y.y\,Z .
+\]
+Here $F\,B(Z)\many\lambda y.y\,(I\,Z)\many B(Z)$. In particular $B(\Omega)$ is fixed. Its only contraction reproduces it. It begins with an abstraction and has no normal form. There is also a different solution $B(\Omega\,\Omega)$. Both reduce only to themselves, so confluence separates them. The theorem gives infinitely many classes, also seen directly here by varying $Z$ over distinct closed normal forms.
+
+\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=17}{Manzonetto, Polonsky, Saurin and Simonsen, Theorem 4.7} assume that the recurrent point cannot reduce to an abstraction. They conclude that $F$ is constant or the identity up to $\beta$. Their Example 4.8(1) supplies the function above, illustrating why their stronger conclusion needs that restriction. Our theorem concerns the number of classes only.
+
+The argument uses the \href{\repo/blob/\rev/output/pdf/bohm.pdf}{finite-observation paper}, Sections 2--4, for two elementary constructions recalled on page 2. Page 3 proves the open substitution step. Lean uses finite chains of parallel steps. Each ordinary step is parallel, and a parallel step can be serialized by doing the inner steps before the outer ones.
+
+{\small See \lean{380}{recurrentPoint}, \lean{386}{recurrentOrInfinite}, \lean{395}{divergenceTest} and \lean{404}{binderTest}.}
+\newpage
+\topline{Proof \quad Large seeds and exact targets}
+\sect{2\quad The two substitutions}
+Choose closed normal $P,Q$ with $P\,Z\,Q\beq F\,Z$. One way is to encode an $S,K,I$ tree for $F$ as $Q=\lambda a\,s\,k\,i.E$, using $a$ for application and $s,k,i$ for leaves. Put $P=\lambda z\,q.q\,(\lambda u\,v.u\,v)\,S\,K\,I\,z$. The \href{\repo/blob/\rev/output/pdf/factor.pdf}{encoding proof} gives all details. Define
+\[
+  G=\lambda x\,y.y\,(x\,P\,Q),\qquad L(U)=U\,P\,Q .
+\]
+Since $L(B(Z))\beq F\,Z$ and $B(L(U))\beq G\,U$, applying $B$ or $L$ to the corresponding fixed equation gives inverse maps on fixed classes. If $X$ is recurrent, so is $B(X)$, since all reductions inside $\lambda y.y\,X$ are in $X$.
+
+Let $w_n=\lambda u.u^n u$, where $u^0 u=u$ and $u^{n+1}u=u\,(u^n u)$. Define
+\[
+\begin{aligned}
+ V_n&=\lambda u\,p\,y.y\,(u\,u\,w_n\,P\,Q),& R_n&=V_n\,V_n,& T_n&=R_n\,w_n,\\
+ H_n(A)&=\lambda p\,y.y\,(A\,w_n\,P\,Q),& K(Z)&=\lambda p.Z .
+\end{aligned}
+\]
+Use fresh binders. The only redex in $R_n$ is at its root. Contracting it gives $H_n(R_n)$. Thus $T_n\beq G\,T_n$ and $R_n\beq K(T_n)$. Also $H_n(K(Z))\beq K(Z)$ for each fixed $Z$ of $G$.
+
+If $T_i\beq T_j$ for $i\ne j$, the collision construction gives a context $C$ with two names such that for every fixed $Z$ of $G$,
+\[
+      C[K(Z),R_j]\beq Z,\qquad C[R_i,K(Z)]\beq Z.                 \tag{1}
+\]
+Indeed track each initial seed $R_n$ to a common reduct, marking its successor on each unfolding, copying or discarding marks at ordinary steps. The two sets of surviving marks are disjoint since distinct seeds are distinct redexes with normal children. Cut out these sets to obtain $C$, allowing multiple or absent occurrences. On each history separately one can replace all marks by $K(Z)$ since it satisfies the unfolding equation. Ordinary steps commute with the replacement by closedness. This gives (1).
+
+\sect{3\quad A more general criterion}
+Call $n$ available if some fixed $Z$ of $G$ satisfies the following condition. Every reduct of $Z$ can reduce further, possibly in zero steps, to a term containing no literal copy of $R_n$, even under binders. Different indices may use different solutions. We prove that a collision of two available indices forces uniqueness.
+
+{\small See \lean{243}{Avoids}, \lean{247}{Available}, \lean{312}{availableUnique} and \lean{332}{availableSequence}.}
+
+\newpage
+\topline{Proof \quad From open equations to uniqueness}
+\sect{4\quad Eliminate both free names}
+Take available $i\ne j$ as in (1), witnessed by $Z_i,Z_j$. By confluence $C[K(Z_j),R_j]$ reduces to a common reduct with $Z_j$. Continue to a term $W_j$ containing no $R_j$. Similarly $C[R_i,K(Z_i)]$ reduces to $W_i$ with no $R_i$.
+
+For fresh $a,b$ set
+\[
+ U_{n,0}(z)=K(z),\qquad U_{n,k+1}(z)=H_n(U_{n,k}(z)),\qquad
+ D=C[U_{i,N}(a),U_{j,N}(b)] .
+\]
+Take $N$ at least the larger of the two reduction lengths. Mark the inserted copies of $R_j$ on the first trace, starting at depth zero. Increase depth only on unfolding a mark, and preserve depth on copying. Replace depth $d$ by $U_{j,N-d}(b)$. At a marked contraction $d<N$ and the defining recursion makes the changed sides identical. Elsewhere the same contraction works, since no step lies strictly inside the redex and binders can be freshened away from $b$. No mark remains at $W_j$. Thus $C[K(Z_j),U_{j,N}(b)]\beq W_j\beq Z_j$. Use the same argument on the other trace. Since $U_{n,N}(Z)\beq K(Z)$ for every fixed $Z$, we obtain the exact open equations
+\[
+              D[a:=Z_j]\beq Z_j,\qquad D[b:=Z_i]\beq Z_i.          \tag{2}
+\]
+
+Apply \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{Endrullis and de Vrijer, Theorem 22}, with the two slots of $(\lambda a\,b.D)\,\hole\,\hole$. Rename the remaining free name in each equation (2) to the same fresh $z$. Neither target contains $z$. The theorem gives agreement of all fillings. Here is a direct proof. Say $M$ projects to $N$ at $a$ if replacing disjoint free $a$-headed spines in $M$ by arbitrary terms gives $N$. Project a reduction of $D[a:=Z_j]$ to a closed common reduct with $Z_j$ back to $D$ as in Section 6 of the finite-observation proof. This yields a reduct of $D$ projecting to a closed term. The property persists. A reduction inside a hidden spine keeps its free head. At an ordinary redex the operator cannot be hidden because it is a binder. Contract in both terms and use the substitution fact of that section. Closedness of the image persists by reduction.
+
+Do the same for $b$ and join the two reducts. In the join every free $a$ must lie inside a free $b$-headed spine, since the $b$-projection is closed. Likewise for free $b$. This is impossible in a finite term. The head of an outermost such spine would require a strictly larger one. These are the only possible free names, so the join is closed. Write $D\many J$ for this reduction. Substitution preserves each step, so every closed filling $\sigma$ gives $D\sigma\many J\sigma=J$.
+
+\textbf{Conclusion.} For every fixed $Y$ of $G$ the filling $a:=Y,b:=T_j$ gives $Y$ up to $\beta$ by (1). Hence a collision forces uniqueness. Otherwise the available indices give pairwise distinct classes. For recurrent $B(X)$ all indices larger than its syntax size are available, since we can always return to $B(X)$ and $R_n$ has more than $n$ nodes. Transfer the conclusion back by $L$. \hfill$\square$
+
+{\small See \lean{258}{exactTransfer} and \lean{217}{perpendicular}.}
+\end{document}
