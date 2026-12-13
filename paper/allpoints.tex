@@ -69,7 +69,9 @@ For example, to produce $S\,I$, start with $U\,I$ in (1). In the fourth argument
 Every closed $D$ has a tree $t$ reducing to $D$ by \href{\repo/blob/\rev/output/pdf/generator.pdf}{forward bracket abstraction, p.~2}. Apply the claim in the fifth argument $U\,I$ of (1), obtaining $I\,t$. Reduce $I\,t\many D$ inside that occurrence. This proves universal generation with the exact requested term.
 
 \sect{3\quad The last argument}
-Follow only the sixth argument of (1). It is another $U$. Each time we unfold it, the path gains two binders and a variable-headed application with a new last argument $U$. An ordinary step elsewhere cannot erase such a layer or change which child is last. A step at the final $U$ can only unfold it. Induction on the reduction proves that the path always ends in a literal $U$ and its finite length never decreases. Unfolding the last $U$ increases the length strictly, so return is impossible. The copy also supplies every closed target.
+Define a path of length zero only for the literal $U$. A path of length $k+1$ starts at $\lambda c\,s.s\,M_1\cdots M_5\,R$ and continues along a path of length $k$ in $R$. The length is unique. The base is an application, and at a layer there is only one last argument to follow.
+
+The two binders and the head $s$ prevent contraction across any layer. A step in any $M_i$ leaves the last argument untouched. A step in $R$ preserves the outer layer, so induction reduces the check to the terminal $U$. Its sole step adds exactly one layer by (1). Thus no step can duplicate or erase the designated path, even if it copies other occurrences of $U$. From each reduct, unfolding the terminal $U$ increases the length irreversibly. Alternatively, for any requested $D$, perform the generation from Section 2 inside that closed terminal copy. This proves both properties for every reduct.
 
 {\small See \lean{72}{plant}, \lean{99}{universalU}, \lean{142}{trailRed}, \lean{152}{trailUnique} and \lean{178}{allReducts}.}
 \newpage

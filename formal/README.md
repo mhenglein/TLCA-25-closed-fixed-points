@@ -68,3 +68,14 @@ Both headline theorems use propext, Quot.sound and Classical.choice. The exact l
 * `growStep` and `growRed` classify every finite reduct of the growing example. `growClass` rules out recurrence anywhere in that class. `growthControl` verifies the constant-function example. `divergenceControl` tests a non-normal target.
 
 The forward exposure theorem uses propext and Quot.sound. The dichotomy and its contrapositive also use Classical.choice. See the [exact inventory](audit.json).
+
+## All counts under the two restrictions
+
+[AllPoints.lean](FrontierResearch/AllPoints.lean) uses the generator definition from C006. Its namespace is FrontierResearch.AllPoints.
+
+* `plant` quantifies over all finite S,K,I trees and all closed continuations. The target really is the application of the continuation to the interpreted tree. `universalU` applies the forward compiler to reach arbitrary closed terms.
+* `Trail` follows the final argument under two binders. `trailUnique` fixes its length. `trailStep` classifies parallel steps and `trailAdvance` provides strict growth. `allReducts` gives both properties together. This supplies a positive control for `Universal`.
+* `duoRed` reflects reduction in the pair. `duoReflect` recovers recurrence of its first component from recurrence of the pair. `fromReducts` covers any representative by confluence and the full all-reducts premise. `compileRestricted` treats the final one-component encoding.
+* `composedIso` maps both ways on quotient types. `representation` produces the normal form, typing judgment, restrictions and bijection together. `restrictedIff` proves an equivalence. Neither side is known here in full generality.
+
+The 37 new theorems use at most propext and Quot.sound. The definition of `Dichotomy` and the untyped universe of solutions are unchanged.

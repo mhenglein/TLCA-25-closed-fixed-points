@@ -48,3 +48,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C006 · Produce an arbitrary subterm
 
 13 December 2026 · [issue 11](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/11) · [proof outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4e7a8047471e8e01ed1b66542ef37a27a544e735/research/claims/C006.md). Insert any missing closed term as an unused argument before compiling the function. Stop the decoder before erasing that argument. This proves [C006](claims/C006.md) via C005, with a test on a nonrecurrent class. The remaining case must permit every closed subtree in some reduct, beginning at every fixed representative.
+
+### C007 · Check the strength of two necessary conditions
+
+13 December 2026 · [issue 12](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/12) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/431161271f6042cc16b58dd71b9a107c9bd8e4e2/research/claims/C007.md). Construct a finite universal generator by passing a continuation through a tree. Protect one last copy under a variable head. Add it to every fixed point and provide an explicit projection, then normalize the input as in C003. The resulting [bijection](claims/C007.md) shows why these two conditions alone cannot reduce the set of attainable counts.

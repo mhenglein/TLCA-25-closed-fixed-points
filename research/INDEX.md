@@ -50,7 +50,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C006: Every solution of a finite counterexample must generate every closed term](../research/claims/C006.md) (established)
   - Owner: unassigned
-  - Next: Test whether the generator and nonrecurrence conditions together restrict the possible counts.
+  - Next: See C007 for the limit of combining this with nonrecurrence.
+
+- [C007: Every attainable count occurs with only nonrecurrent universal generators](../research/claims/C007.md) (established)
+  - Owner: unassigned
+  - Next: Test a distinguishing context that discards the generator.
 
 ## Experiments
 
