@@ -413,3 +413,7 @@ Checked 13 December 2026 for [A040](../research/approaches/A040.md). The reducti
 ### Two repeated binders
 
 Checked 13 December 2026 for [A041](../research/approaches/A041.md). The [bracket abstraction sources](#a-normal-combinator-can-carry-any-fixed-set) and [the compiler in C003](../formal/FrontierResearch/Factor.lean#L30) cover the SK tree. The direct proof in [A037](../research/approaches/A037.md) includes the no-η application clause. A041 adapts the two-step equations there and the two syntactic constructors from [A040](../research/approaches/A040.md). It gives an explicit finite supply argument, independent of any assumption on the size of the tree. A search for combinator bases and duplication restrictions found no result used for this step. No priority claim.
+
+### Copying a pair
+
+Checked 13 December 2026 for [A042](../research/approaches/A042.md). The argument uses ordinary confluence as in [C001](../research/claims/C001.md) and the order-three translation in [A041 §§2–3](../research/approaches/A041.md). The [affine normalization references](#affine-bodies) apply when a contraction is affine. A042 demonstrates how one other contraction can duplicate two free variables of its argument. The fixed count of the counterexample to normalization follows from [C017](../research/claims/C017.md). It does not refute the classification conjecture.

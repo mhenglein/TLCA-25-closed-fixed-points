@@ -270,3 +270,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A041 · Count the repeated binders
 
 13 December 2026 · [issue 73](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/73) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dc591bd0b97bd687d4d80e689be8c7cf88413ca2/research/approaches/A041.md). [A041](approaches/A041.md) preserves all counts with one binder used twice, one three times and one unused. Can a single doubled variable force normalization? See [issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74). Can it still encode every count? See [issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75).
+
+### A042 · A pair in one duplicated slot
+
+13 December 2026 · [issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/be9b3b14532866f959f6595f7eb40d5fa48c3839/research/approaches/A042.md). [A042](approaches/A042.md) refutes normalization of all open iterates for a single duplicated variable. It also proves the positive case where only the input repeats. [Issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75) tests the resulting simultaneous substitution for the unrestricted counting question.

@@ -1406,6 +1406,29 @@
       "reviews": [
         "reviews/A041.md"
       ]
+    },
+    {
+      "id": "A042",
+      "title": "One doubled variable can prevent normalization",
+      "status": "completed",
+      "path": "research/approaches/A042.md",
+      "owner": "unassigned",
+      "next_step": "Can duplicating one pair encode the entire fixed-count question?",
+      "depends_on": [
+        "A038",
+        "A041",
+        "C001",
+        "C014",
+        "C017",
+        "C024"
+      ],
+      "evidence": [
+        "research/approaches/A042.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A042.md"
+      ]
     }
   ]
 }
