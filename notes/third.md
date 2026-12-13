@@ -1626,3 +1626,10 @@ internally, or turn a general join M =β C M into such a trace.
 The unique-preimage test still applies to this version because the
 new list values again belong to the old tagged classes. The existence
 of unlisted fixed points for this last version is unresolved here.
+
+## Fourteenth follow-up outline: pass the branch through an argument
+
+Test the finite sequence repair with a call that sends the branch
+to a fresh variable and supplies I. List every application stop.
+At an overlap under a free index, substitute the actual guard tag
+only after checking that the common endpoint is closed in that index.
