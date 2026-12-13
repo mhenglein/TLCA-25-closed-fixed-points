@@ -218,7 +218,12 @@ late repetitions.
 2. D₀(I,δ) to D₀(δ,I).
 3. A(Z(p)) to D₀(p).
 4. B(Z(p*)) to D₀(p).
-5. For fⱼ(Y,p), Kⱼᵇ(Y) to D₀(pᵇ), for each bit b.
+5. For fⱼ(Y,p), Kⱼᵇ(Y) to D₀(pᵇ), for each bit b. Use the
+   **extended** rule of §2 for every input code i. Specifically,
+   Y = Yᵢ and p = (π₁ Nᵢ,π₂ Nᵢ) give a request for both bits
+   as soon as the syntax of Nᵢ is available. Neither emission
+   waits for Nᵢ to return. Thus the two K links give a datum even
+   on a class with no witness in the original relation.
 
 For two pairs p,q write **couple p and q** for requesting both
 
@@ -332,7 +337,23 @@ to get the actual link.
 
 ### Why the new links are safe
 
-Only positive expansions are needed here. A coupling gives
+Separate a printed link from agreement of the raw pairs. For
+**any** enumerator, at index k the two stage expansions give
+
+    J(entryₖ) = J(twiceₖ).
+
+Indeed the two terms at level k reach the same stage. Expanding
+one earlier level places them in the same context. Descending
+to level zero and abstracting gives the displayed conversion
+([meet, lower and realize](../formal/FrontierResearch/Links.lean#L205)).
+If the two programs print s and t up to β, this gives J(s) = J(t)
+by congruence alone ([linked](../formal/FrontierResearch/LiteralReturn/Kernel.lean#L68)).
+No agreement between s and t is required. A list printing arbitrary
+couplings would still give these conversions and could fail exactness.
+Here we first apply this fact to the compiled list, then prove that
+each of its couplings respects E, and only in §4 prove exactness.
+
+A coupling gives
 Z(p) = Z(q) by converting both slots. For test 6 this happens
 at all positions, so the two inputs of each fⱼ are β-equal by
 application congruence. Condition (1) and reversal invariance
@@ -354,7 +375,7 @@ test fails. The proof assumes neither direction of the new
 kernel. The graph in (1) is given before compiling this list.
 We use (1) on the actual convertible inputs, regardless of
 whether they contain the new classifier. A graph defined by
-inverting this new classifier itself would require a different proof. Just one of the two links in a coupling would not justify
+inverting this new classifier itself would require a different proof. Just one link in a coupling would not justify
 replacing both slots. This is the difference from an argument that
 uses reflection to validate the very requests needed for reflection.
 
