@@ -30,10 +30,10 @@
     {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C001.md",
       "owner": "unassigned",
-      "next_step": "Verify the quotient packaging in a second reading.",
+      "next_step": "Use the quotient bridge when comparing cardinalities.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch.lean",
@@ -55,6 +55,23 @@
       ],
       "evidence": [
         "research/approaches/A002.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "Infinitely many classes when the first argument is at the head",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "unassigned",
+      "next_step": "Check independent readings of the grammar.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Head.lean",
+        "output/pdf/head.pdf",
+        "formal/audit.json"
       ],
       "reviews": []
     }

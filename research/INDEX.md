@@ -16,9 +16,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-- [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (supported)
+- [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
   - Owner: unassigned
-  - Next: Verify the quotient packaging in a second reading.
+  - Next: Use the quotient bridge when comparing cardinalities.
+
+- [C002: Infinitely many classes when the first argument is at the head](../research/claims/C002.md) (supported)
+  - Owner: unassigned
+  - Next: Check independent readings of the grammar.
 
 ## Experiments
 

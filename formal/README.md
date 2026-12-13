@@ -16,3 +16,9 @@ The [proof](FrontierResearch.lean) needs only Lean's built-in prelude. The comma
 For a clean checkout including repository tests, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path. The receipt records formal checks separately from experiments.
 
 The theorem `endpoints` packages the nonempty quotient, its injection into ℕ, the singleton class of each constant and an injection of ℕ into the identity quotient. This states both size bounds directly. The proof of `classInjection` uses exactness of the quotient, so different indices cannot collapse.
+
+## First argument at the head
+
+[Head.lean](FrontierResearch/Head.lean) imports the core proof. In namespace FrontierResearch.Head, firstArgument assumes β-conversion to λx.B and Wrap (var none) B. Wrap starts at x, permits arbitrary right arguments and permits abstractions after shifting x. The usual λx y₁ … yₖ. x M₁ … Mₙ fits by n applications followed by k abstractions. No assumption is made about the right arguments.
+
+Mark.preserve handles one parallel step. Mark.unique recurses on the size of the whole marked term. separate combines these with churchRosser. The checks include duplication, underBinder and excluded. The last one rejects the displayed body of the constant identity function. It is not a decision procedure for conversion to a suitable body.

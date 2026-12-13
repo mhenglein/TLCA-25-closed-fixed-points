@@ -1,10 +1,15 @@
 # Current state
 
-[Q001](research/questions/Q001.md) remains open. [C001](research/claims/C001.md) proves nonemptiness, countability and the examples of sizes 1 and ℵ₀. The target declaration is a proposition, with no proof of the general dichotomy.
+[Q001](research/questions/Q001.md) remains open. The verified sizes are 1 and ℵ₀. We have no finite example above one and no proof that such an example is impossible.
 
-* [Issue 1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/1) integrated at f9ada67. See the [literature](sources/README.md).
-* [Issue 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/2), Codex TLCA25, base f9ada67. Lean 4.33.1 replay and 39 exact theorem audits passed at 8beff67.
+* [C001](research/claims/C001.md) gives the endpoint results. Two source readings and a fresh replay covered the proof at 08c1079.
+* [C002](research/claims/C002.md) gives an infinite family when the head variable is the first argument. The Lean proof at e61e0b8 passed 74 audits across both modules and kernel replay.
+* [A002](research/approaches/A002.md) records a gap. Independent replacements in a common reduct need not yield independent head computations.
 
-Next test whether distinct fixed points can be separated by following one head computation. The unresolved case has no normalizing point.
+## Remaining scope
 
-Issue 2 integrated at 08c1079 with 43 audited theorems including the quotient statements. Fresh checkout and kernel replay passed. [A002](research/approaches/A002.md) records a failed inference from disjointness. Its general question remains open.
+By the [published results](sources/README.md) and C002, a finite counterexample with at least two classes must reduce to an abstraction, have no normalizable fixed point or recurrent zero fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
+
+Next investigate which fixed equations can be encoded under a later head variable. A proof that assumes the arguments are harmless would miss this case.
+
+[Issue 4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/4) · Codex TLCA25 · base ec42a11 · [history and integration checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/actions). No priority claims.
