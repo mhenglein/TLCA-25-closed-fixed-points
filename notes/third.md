@@ -1045,3 +1045,38 @@ open certificate for M. A successful algorithm on this example must
 return at least one fixed term outside every tagged class and outside
 the classes of all passing specializations. The argument does not
 exclude such a term.
+
+## Exact condition on any successful full-syntax guess
+
+There is an intrinsic way to state the remaining escape. Inspect the
+actual literal ends in the single classifier with the open test.
+Use the path comparison to check which fixed classes have any
+different incoming class, then iterate that test.
+
+**Corollary.** For the operator constructed for p, the tagged fixed
+classes are exactly those fixed classes that have a different closed
+preimage. In particular any genuine third guess M returned by p must
+satisfy
+
+    for all closed Z and all n ≥ 1,   Cⁿ Z =β M  implies  Z =β M.
+
+This restriction on the list needs no open equations, no shape
+assumptions and no equality certificates from p.
+
+**Proof.** Each literal end reduces up to β to some uⱼ or pⱼ or
+H(N) for a passing choice N. The last is A up to β. The uⱼ cannot
+be fixed by the stage shape. Every pⱼ has the distinct preimage uⱼ.
+Conversely, if C Z =β M =β C M with Z ≠β M, an ordered path from M
+to Z must use a link. The first join then makes M convertible to a
+literal end. As M is fixed, this puts it in a tagged class. Thus at
+an untagged fixed class the only preimage is the class itself, and
+induction gives the formula for every n. The finite response excludes
+every tagged class other than A or B from the answer. This proves
+the assertion even when other entries are wrong or equal to B.
+
+The corollary does not rule out a fixed point with just itself as a
+preimage. Proving that no such point exists for this construction
+would suffice for the diagonal. So would excluding such points only
+from this run's answers. Neither exclusion follows from the ordered
+path: at an unlisted input it projects equality to equality, with
+no reason for a distinct preimage to exist.
