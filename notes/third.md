@@ -1977,3 +1977,111 @@ Check the two surviving head abstractions, the positions of the free
 variable, and the possibility of nonnormal inputs. Count how many
 different suffixes the comparison method must cover at each length.
 Check exactly what information the selecting program needs.
+
+## A necessary application shape for any further repair
+
+There is a stronger test than an absent final argument. It applies
+even when the set of pending records is infinite, the program can
+inspect arbitrary syntax, and no bound is placed on the number of
+arguments used across all records. It requires the same stage
+projection and incompatibility with pending bodies as above.
+
+### Construction
+
+Fix k ≥ 1 and j in {1,…,k}. At every position other than j choose
+one of c and c c. At position j put c T, where T is an arbitrary
+closed term. Write Pᵢ(c,T) for these arguments. Now use
+
+    W_T = λr z d₁ … dₖ.B_z(λc.r r c P₁(c,T) … Pₖ(c,T))
+    X_T = λc.W_T W_T c P₁(c,T) … Pₖ(c,T).
+
+All dᵢ are unused. The parameter is supplied in the displayed
+syntax, not as an extra argument of W_T. These are finite closed
+terms. The same formula with T free defines an effective family.
+X_T reduces to H(X_T) for every T.
+
+Call a tag class [T] **seen** for these k,j and choices if some
+pending record endpoint under its opened binder has body
+
+    D E c P₁(c,T′) … Pₖ(c,T′),                 T′ =β T,
+
+where T′ is closed and D,E are closed, each starting with exactly
+k+2 lambdas, with the last k binders unused. Require the two
+abstractions to be convertible. Count only endpoints of the record
+itself with no size-decreasing step, including steps inside the body.
+These requirements concern the actual pending endpoints in the given
+comparison argument. A tag may be seen without the new point meeting
+that record. No decision procedure for this condition is used.
+
+**Theorem.** Every unseen tag gives a fixed point outside all records,
+with only itself as a preimage at every positive iterate. Its point is
+different from the point of **every** inequivalent tag in the same
+family, even a seen one.
+
+### Exact endpoint proof
+
+Fix one unseen T. Minimize the size of a join of X_T with a record
+or with any X_U for U not convertible to T. As before, after a
+complete head prefix the stage comparison would give a smaller join
+starting at X_T. A pending endpoint opposite an exposed stage is
+excluded by hypothesis. After the self-application W_T W_T has
+contracted, the next step substitutes c for z and strictly decreases
+size. This is still true if the binder body has reduced first.
+All subsequent pending dᵢ steps strictly decrease size too. The
+restricted suffix of head factorization preserves each such redex
+at a stop before its contraction. Thus the only possible unexposed
+endpoint on the X_T side uses **zero** head steps after opening c.
+
+At that stop both copies of W_T reduce separately, giving D and E.
+The k+2 binders remain, and there cannot be another binder because
+the body is a stage. Unused binders stay unused and D =β E.
+The argument c is a variable. Each Pᵢ keeps head c and only T can
+reduce inside c T. Thus the exact body has the displayed form. It
+cannot meet a tag body or an exposed stage. A pending record there
+would see [T]. For a second early X_U the same position would give
+a common reduct of T and U. This proves the theorem. It also shows
+how coarse the necessary test is: one could demand actual reducts
+of the same W_T at D,E instead of merely convertible abstractions.
+
+The preimage conclusion again uses absence from the literal ends,
+not just separation from the supplied points. If no tags are seen
+for one choice, this gives another injection of all closed β-classes.
+
+### Quantitative consequences
+
+* For each k there are k times 2^(k−1) mutually incompatible shapes
+  of the displayed kind. The number of initial lambdas of D fixes k.
+  Among the k arguments exactly one is c applied to a **closed**
+  child. This distinguishes j from occurrences of c c. The other
+  positions determine the word. Distinct tag classes cannot share
+  one displayed endpoint. Thus coverage of every X_T by the old
+  records requires every shape and every tag class at each shape.
+  This counts endpoints, not programs. One program may have many
+  endpoints.
+* If at one shape at most b tag classes are seen, try b+3 distinct
+  Church numerals as T. At least three are unseen, so at least one
+  point differs from both supplied points. Even the weaker bound
+  that at most b of these numeral classes are seen suffices.
+* There is no need to find the good shape within a known finite
+  menu. Return the union of the lists for the entire menu. In
+  particular, if a computable positive k on the given syntax has
+  fewer than k times 2^(k−1) shapes represented, one algorithm
+  suffices: use three numerals at every shape of that length.
+  The bound can also be a fixed constant for a proposed method.
+* A bound on the lengths of consecutive final arguments containing
+  the opened c suffices by taking k larger. This allows the arguments
+  themselves to be arbitrarily complicated. Independently, a bound
+  on the initial binder counts of the leftmost operator at pending
+  endpoints suffices by taking k+2 larger. The latter test allows
+  unbounded numbers of arguments. Merely allowing all final
+  arguments or all head arities separately does not guarantee
+  coverage of their simultaneous positions.
+
+For each finite menu the selecting program simply parses the
+literal classifier body, constructs all the indicated terms and
+halts. Its behavior elsewhere is immaterial to this obstruction.
+The required bound or menu must hold for the construction on that
+very program, including any response to its output. It would be
+invalid to inspect the resulting operator, enlarge the menu, and
+assume the operator stays unchanged. Nor does the counting argument
+prove that a finite lambda program cannot generate every shape.
