@@ -64,3 +64,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A007 · Test the limits of application
 
 13 December 2026 · [issue 15](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/15) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d26879b3346bfba3821d8a282fcc2e029c0415b4/research/approaches/A007.md). Test C008 with Ω U as operator. [A007](approaches/A007.md) tracks every remaining input and advances the generator in every input before comparing sizes. The fixed classes are infinite by MPSS, but every distinguishing observer fails both output tests. This motivates following a fixed position in the syntax in issue 16.
+
+### C009 · Follow one stable occurrence of the argument
+
+13 December 2026 · [issue 16](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/16) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dd922a304f7fc4f64897da20117c324ca3924a94/research/claims/C009.md). Delay the loss of an outside tag until the next tagged call lies at a fixed position. [C009](claims/C009.md) proves separation without requiring the other copies of the argument to be inactive. The condition implies injectivity, so the noninjective family in C003 remains outside it.

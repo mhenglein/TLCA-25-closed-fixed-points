@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Can an observer always simplify some output?](../research/approaches/A007.md) (completed)
   - Owner: unassigned
-  - Next: Use the syntax of an argument position directly, as proposed in issue 16.
+  - Next: See C009 for a direct count using a fixed position in the syntax.
 
 ## Claims
 
@@ -67,6 +67,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C008: Testing the images of solutions under a closed observer](../research/claims/C008.md) (established)
   - Owner: unassigned
   - Next: See A007 for the limit of this test on solutions that cannot expose an abstraction.
+
+- [C009: Distinct fixed classes along a stable occurrence of the argument](../research/claims/C009.md) (established)
+  - Owner: unassigned
+  - Next: Test separation in the noninjective family of C003, where a single stable position cannot suffice.
 
 ## Experiments
 

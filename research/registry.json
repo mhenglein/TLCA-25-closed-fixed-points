@@ -269,7 +269,7 @@
       "status": "completed",
       "path": "research/approaches/A007.md",
       "owner": "unassigned",
-      "next_step": "Use the syntax of an argument position directly, as proposed in issue 16.",
+      "next_step": "See C009 for a direct count using a fixed position in the syntax.",
       "depends_on": [
         "C007",
         "C008"
@@ -279,6 +279,27 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C009",
+      "title": "Distinct fixed classes along a stable occurrence of the argument",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "unassigned",
+      "next_step": "Test separation in the noninjective family of C003, where a single stable position cannot suffice.",
+      "depends_on": [
+        "C001",
+        "C003",
+        "A007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Address.lean",
+        "formal/audit.json",
+        "output/pdf/address.pdf"
+      ],
+      "reviews": [
+        "reviews/C009.md"
+      ]
     }
   ]
 }

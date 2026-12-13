@@ -33,19 +33,19 @@ For the opening example the directions are body, left, right. After entering the
 
 \textbf{Idea.} Delay the erasure of a normal tag by one extra binder. Before the tag disappears, a new copy with the same tag has reached the specified position. A common reduct would have to end with the same tag along this path.
 
-If the address is empty, $C[X]=X$. Distinct closed normal forms already give the result. For a nonempty address we give the construction on page 2 and prove separation on page 3. Countability follows from finite syntax. This is a sufficient condition for \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25}. The full classification remains open.
+If the address is empty, $C[X]=X$. Distinct closed normal forms already give the result. For a nonempty address we give the construction on page 2 and prove separation on page 3. Countability follows from finite syntax. This is a partial result for \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA~25}. The full classification remains open.
 
-{\small See \lean{25}{At}, \lean{93}{Protected}, \lean{253}{infinite}, \lean{269}{applied}, \lean{345}{twiceInfinite} and \lean{349}{erasedControl}.}
+{\small The Lean theorem \lean{269}{applied} takes equality on closed inputs. It uses \lean{253}{infinite} for the abstraction itself. See \lean{25}{At}, \lean{93}{Protected}, \lean{345}{twiceInfinite} and \lean{349}{erasedControl}.}
 \newpage
 \topline{Proof \quad The marked application}
 \sect{2\quad Preserve the address}
-Fix the nonempty address $q$ from the theorem. Write $M\obs X$ when following $q$ in $M$ reaches $X$ along a stable path. At a binder the free variables of $X$ stay free, with the usual shift of indices. We use three facts.
+Fix the nonempty address $q$ from the theorem. Write $M\obs X$ when following $q$ in $M$ reaches $X$ along a stable path. Free variables stay free under binders.
 
 \textbf{Uniqueness.} The address determines the subterm. Thus $M\obs X$ and $M\obs Y$ imply $X=Y$ up to bound renaming.
 
 \textbf{Reduction.} If $M\obs X$ and $M\many N$, then $N\obs Y$ for some $X\many Y$. A contraction cannot cross a binder or contract an application on the path, since its operator cannot become an abstraction. A step elsewhere either preserves the subterm or reduces it internally. A reduct of an inert operator is still inert. Induction over steps proves the assertion.
 
-\textbf{Substitution.} If $M\obs X$ and $M\sigma\obs Y$, then $Y=X\sigma$. Indeed the constructors above $X$ are unchanged by substitution. Freshen all binders before descending. We require the second path to be stable separately, since an arbitrary substitution can destroy stability.
+\textbf{Substitution.} If $M\obs X$ and $M\sigma\obs Y$, then $Y=X\sigma$. Substitution preserves the constructors above $X$. Freshen the binders first. We assume stability of the second path separately since substitution can destroy it.
 
 \sect{3\quad The delayed tag}
 Define $d_0(t)=t$, $d_{n+1}(t)=t\,(d_n(t))$ and $w_n=\lambda t.d_n(t)$. These closed normal forms are pairwise distinct. With fresh variables $u,p$ put
@@ -76,11 +76,11 @@ For each $n$ let $S_n$ be the least set of closed terms given by these three rul
 \end{enumerate}
 The rules may admit extra terms. We need only that they include $T_n$ and are closed under reduction.
 
-Prove closure under one step by induction on a derivation. In rule 1, steps inside $A$ or $B$ preserve the rule. The tag is normal. Contracting $A\,B$ gives $(\lambda p.D[B/u])\,w_n$ as on page 2. By (1) the body has a stable path to $B\,B\,w_n$. Use rules 1, 3, then 2. In rule 2, a step in $M$ uses induction and a root step gives $M$ itself. In rule 3, the reduction fact and induction preserve membership. This proves closure. The Lean proof treats a parallel step at once, so in rule 1 it also allows reductions in both arms during contraction.
+Prove closure under one step by induction on a derivation. In rule 1, steps inside $A$ or $B$ preserve the rule. The tag is normal. Contracting $A\,B$ gives $(\lambda p.D[B/u])\,w_n$ as on page 2. By (1) the body has a stable path to $B\,B\,w_n$. Use rules 1, 3, then 2. In rule 2, a step in $M$ uses induction and a root step gives $M$ itself. In rule 3, the reduction fact and induction preserve membership. Iteration gives closure under every finite reduction. The Lean proof treats a parallel step at once, so in rule 1 it also allows reductions in both arms during contraction.
 
 \textbf{Separation.} Rules 1 and 2 each give an application whose operator can reach an abstraction. In rule 1, $A\,B$ exposes the second binder. In rule 2, the binder is already present. Neither can be confused with rule 3. A nonempty path there starts at a binder or at an application with inert operator.
 
-If a term belongs to both $S_i$ and $S_j$, then either both derivations finish with rule 3, or neither does. In the first case descend to the same subterm by uniqueness. This shortens the derivations. In the second case the outer argument is both $w_i$ and $w_j$, so $i=j$. By confluence any conversion $T_i\beq T_j$ would give such a common reduct. This proves the theorem. \hfill$\square$
+If a term belongs to both $S_i$ and $S_j$, then either both derivations finish with rule 3, or neither does. In the first case descend to the same subterm by uniqueness. This strictly lowers both derivation heights, so descent terminates. In the second case the outer argument is both $w_i$ and $w_j$, so $i=j$. By confluence any conversion $T_i\beq T_j$ would give such a common reduct. This proves the theorem. \hfill$\square$
 
 \sect{5\quad A known case}
 If $P$ is closed and inert, use $C[x]=P\,x$ and the right child. With $F=P$ this gives the closed case of \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14}{Manzonetto, Polonsky, Saurin and Simonsen, Proposition 4.4}. With $F=\lambda x.P\,x$ the same test works directly, without $\eta$. In particular $P=\Omega\,U$ works for every closed $U$ and $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$. Even if $U$ produces every possible tag elsewhere, only the designated path matters.

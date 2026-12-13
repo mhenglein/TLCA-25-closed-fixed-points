@@ -90,3 +90,13 @@ The 37 new theorems use at most propext and Quot.sound. The definition of `Dicho
 * `twoPaths` uses adjacent abstractions to distinguish the two return paths under Ω. `strictExample` verifies all hypotheses and the failure of the three direct tests. `constantControl` rejects every constant observer.
 
 The exact inventory for `collapse` and `twoPaths` has propext and Quot.sound. The observer, tuple and strict example theorems also use Classical.choice. See [all declarations](audit.json).
+
+## A protected occurrence of the argument
+
+[Address.lean](FrontierResearch/Address.lean) uses an explicit finite path in the term tree. `At` follows a body or a child of an application. The operator must never reduce to an abstraction, even on a right turn. `Protected` requires the same address for every substituted term, including open terms.
+
+* `atSub` assumes stability before and after substitution. `enter` establishes the second path by following a separate reduction. The occurrence headed by a free u has not reduced under the binders.
+* `stateStep` includes simultaneous reductions in both arms. `stateUnique` identifies the normal tag in every common reduct. `startInj` needs a nonempty path, while `infinite` handles the empty case separately.
+* `applied` compares the outputs on closed inputs only. `zeroFunction` recovers the closed case of MPSS Proposition 4.4. `twiceInfinite` has other occurrences of the argument, `hiddenExample` uses C007's U, and `erasedControl` confirms failure of the hypothesis and uniqueness when the position is erased.
+
+The 33 new theorem inventories use at most propext and Quot.sound. See [the audit](audit.json).

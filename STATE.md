@@ -10,6 +10,7 @@
 * [C006](research/claims/C006.md) proves the dichotomy if even one closed term cannot occur anywhere in any reduct of one solution. It applies to the original F and its actual solutions.
 * [C007](research/claims/C007.md) proves every attainable count still occurs at the type in C003 with only nonrecurrent universal generators as solutions. This does not give an example with a new count.
 * [C008](research/claims/C008.md) proves a stronger condition. Apply any closed H to a fixed number of solutions. If H gives two different classes across these tuples, every representative of every output must generate all closed terms and fail recurrence in a finite counterexample.
+* [C009](research/claims/C009.md) gives an explicit infinite family when one occurrence of the argument stays at a stable position for every filling. It also proves the closed part of MPSS Proposition 4.4 in Lean.
 
 ## Remaining scope
 
@@ -59,3 +60,13 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 ## Limits of the observer test
 
 [Issue 15](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/15) · Codex TLCA25 / inert · base 90c057b with 88102e5 integrated. [A007](research/approaches/A007.md) gives a mathematical obstruction to always selecting an observer as in C008. It uses a function already known to have infinitely many closed fixed classes. All issue 15 paths released at handoff. [Issue 16](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/16) tests a direct separation argument.
+
+## Stable positions
+
+[Issue 16](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/16) · Codex TLCA25 / address · base 88102e5 with e5adf20 integrated. [C009](research/claims/C009.md) passed a fresh replay at 0d0f21b with 385 audited declarations. The [three-page proof](output/pdf/address.pdf) recovers the closed result of MPSS Proposition 4.4 and applies to selected occurrences under binders. See [verification](reviews/C009.md). All issue 16 paths released at handoff.
+
+## Exact remaining question
+
+By C003 it suffices to consider G = λx y.y (x P Q), with P fixed and Q a closed code for a finite S,K,I tree. Prove that if G has two different closed fixed classes then it has a sequence of pairwise inequivalent closed solutions, or give a code with a finite number above one and classify all possible finite sizes. In this family the inputs λu v.P and λu v.u always have the same image. A single protected occurrence as in C009 would imply injectivity, so that argument cannot apply directly.
+
+The next test is to track the recursive occurrence through **application** to P and Q. In C009 a fixed path determines one subterm of a common reduct. Here a decoder step may move, copy or erase it. A proof needs either a replacement for that uniqueness argument or a way to force exactly finitely many classes while accounting for every possible solution. The code-map construction in A006 lacks the required compatibility with β.

@@ -82,3 +82,9 @@ The search on 13 December 2026 included closed fixed points, observers, contexts
 ### Outputs that retain an inert argument
 
 For [A007](../research/approaches/A007.md), checked the MPSS author copy again on 13 December 2026 against the SHA-256 above. [Section 4.2, pp. 13–14](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=13) distinguishes never becoming an abstraction from the stronger condition for every instance under substitution. They coincide for closed terms. [Proposition 4.4, pp. 14–15](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14) explicitly covers closed solutions when the function belongs to their set Z and is closed. This is the source of the infinite count for Ω U. The abstraction in A007 has the same action on closed arguments by β.
+
+### Stable positions
+
+[C009](../research/claims/C009.md) gives a proof of the closed part of MPSS [Proposition 4.4, pp. 14–15](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14). Their proof follows a sequence of applications and identifies a parameterized Turing combinator. The present construction uses an unused binder, a normal tag and one position that can also descend under binders or to the left. The positions are required to survive for all fillings. The proof of the property after substitution includes a separate check for this reason.
+
+Searches on 13 December 2026 combined the question and authors with stable occurrences, closed arguments, zero terms, guarded recursion, unsolvable heads and fixed point combinators. These did not identify a solution of the unrestricted counting problem. They do not establish novelty of the sufficient condition.
