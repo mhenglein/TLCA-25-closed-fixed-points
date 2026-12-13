@@ -333,3 +333,15 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Two changes to a common value
 
 [Issue 71](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/71) · TLCA25 / fixed-descent · released 7d54198. [Issue 78](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/78) · TLCA25 / bridge · base 9dd373b with db579d7 integrated. [A046](research/approaches/A046.md) gives a two-solution test. [C022](research/claims/C022.md) refutes a proposed inference of size descent. [Review](reviews/A046.md) distinguishes depth-dependent and uniform replacements. [E001](experiments/records/E001.md) is diagnostic. [Q001](research/questions/Q001.md) remains open. All issue 78 paths released at handoff.
+
+## Direct replacement at every depth
+
+[Issue 79](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/79) · TLCA25 / delay · base d726166. [A047](research/approaches/A047.md) shows all padded Sᵢ can represent one class with infinitely many other fixed classes. Thus each finite set of indices can support direct changes at the shared class, separately for each index. The proof uses an estimate on parallel rounds on one side of a classifier comparison. [Review](reviews/A047.md) records the argument beyond the Lean ingredients. Q001 stays open. Ownership passes to the issue 82 integration at handoff.
+
+## A finite list cannot guarantee a second class
+
+[Issue 82](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/82) · TLCA25 / selection · base d726166, integrating [A047 at cc1582a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/cc1582a41f7cf3dab97d239374bd89e862912b28). [A048](research/approaches/A048.md) proves a uniform selection obstruction by a diagonal construction. [Article](output/pdf/selection.pdf) · [Review and limits](reviews/A048.md). These results are ordinary mathematics. No finite count above one is obtained or ruled out. The approach leaves the two-supplied-solutions question open. Release shared records to issue 84 at handoff.
+
+## Publication
+
+[Issue 84](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/84) · TLCA25 / articles · base d726166 plus the [verified selection integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/00a0e50b59830d45d5a98749f75d7fa90d105c08). [A049](research/approaches/A049.md) brings the previous 24 articles to the mathematical layout. All 25 editable sources and reading copies are in the [catalogue](README.md#working-papers). [Editorial checks](reviews/A049.md) record the comparison to the previous editions. No change to the open question or the formal tree. Shared paths pass to the lead for the [paired return](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/85) and [group](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/87) integrations.

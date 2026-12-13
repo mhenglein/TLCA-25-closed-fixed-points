@@ -1,12 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={When an iterate must be constant}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode tail.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={When an iterate must be constant},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
@@ -14,39 +23,42 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{468c735d5a7b11763db7da981282750f20bd9f77}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Tail.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\per}{\mathrm{Per}}
 \newcommand{\fp}{\mathrm{fix}}
 \newcommand{\dep}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\prior}[2]{\href{\repo/blob/\rev/output/pdf/#1.pdf}{#2}}
 \newcommand{\toB}{\mathrel{=_{\beta}}}
+\title{When an iterate must be constant}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}When an iterate must be constant\par}
-\medskip
+\maketitle
+
 Write $F^n X$ for $n$ successive applications of a closed untyped $\lambda$-term $F$ to $X$, with $F^0 X=X$. We count closed solutions of $F X\beq X$ up to $\beta$ alone. Reduction is allowed under binders.
 
-\sect{1\quad A consequence for normal fixed points}
-\textbf{Theorem.} If $F$ has a normal fixed point $Z$, then either it has countably infinitely many closed fixed classes, or
+\section{A consequence for normal fixed points}
+
+\begin{theorem}
+If $F$ has a normal fixed point $Z$, then either it has countably infinitely many closed fixed classes, or
 \[
  \text{there exists } k\ge 1 \text{ such that } F^k Y\beq Z
  \text{ for every closed }Y. \tag{1}
 \]
 The bound is uniform in $Y$. The same holds if $Z$ is recurrent, meaning that every reduct of $Z$ reduces back to $Z$. It also holds if there exists a closed term absent as a subterm from every reduct of $Z$.
+\end{theorem}
 
 Equation (1) makes $Z$ the unique fixed class. In fact every periodic point, one with $F^d X\beq X$ for some $d\ge1$, must be in this class. Go around its cycle far enough to find a $k$-step predecessor. Thus a proper cycle containing even one normal point forces infinitely many \emph{fixed} classes.
 
-\textbf{Example.} Let $\pair{u}{v}=\lambda s.s\,u\,v$ with $s$ fresh. Let $\pi_1$ be first projection and $I=\lambda t.t$. Consider $F X=\pair{I}{\pi_1 X}$. Changing the first input coordinate changes the output. But $F^2 X\beq\pair{I}{I}$ for every closed $X$, including inputs that are not pairs. A constant first step is too much to ask.
+\begin{example}
+Let $\pair{u}{v}=\lambda s.s\,u\,v$ with $s$ fresh. Let $\pi_1$ be first projection and $I=\lambda t.t$. Consider $F X=\pair{I}{\pi_1 X}$. Changing the first input coordinate changes the output. But $F^2 X\beq\pair{I}{I}$ for every closed $X$, including inputs that are not pairs. A constant first step is too much to ask.
+\end{example}
 
-\sect{2\quad Scope}
-\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25} records the normal-point count dichotomy of \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone (2000)}. Our conclusion in the finite case controls arbitrary inputs. We do not claim priority. The general counting problem remains open. Page 2 states a more general result for a closed observation $H$ after iteration. Pages 3 and 4 prove it.
+\section{Scope}
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25} records the normal-point count dichotomy of \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone (2000)}. Our conclusion in the finite case controls arbitrary inputs. We do not claim priority. The general counting problem remains open. Section~3 states a more general result for a closed observation $H$ after iteration. Sections~5--8 prove it.
 
-{\small Lean \enspace \lean{242}{normalPoint}, \lean{262}{constantUnique}, \lean{265}{properCycle}, \lean{291}{twoSteps}, \lean{296}{oneStepFails}.}
-
-\newpage
-\topline{The general statement \quad 2}
-\sect{3\quad Where to observe}
+\section{Where to observe}
 For a set $A$ of closed $\beta$-classes define $D(A)=\bigcap_{m\ge0}F^m(A)$, where $F^m(A)$ is the image. Write $D_1=D(\mathcal C)$ and $D_2=D(D_1)$ for $\mathcal C$ the set of all closed classes. A point $Z$ belongs to $D_2$ exactly when
 \[
  \forall n\ \exists X\quad \big(F^n X\beq Z
@@ -54,13 +66,15 @@ For a set $A$ of closed $\beta$-classes define $D(A)=\bigcap_{m\ge0}F^m(A)$, whe
 \]
 Choose $X$ before $t$. We never assume that arbitrary finite histories can be combined into one infinite history. Every periodic point belongs to $D_2$, since its predecessors can be chosen on its cycle. For injective $F$, $D_1=D_2$. Indeed choose an $n$-step predecessor of $Z\in D_1$. The last $n$ steps of any longer history must pass through that predecessor, by cancellation.
 
-\textbf{Observation theorem.} Suppose $Z\in D_2$, $H$ is closed and $H Z\beq W$ for a closed $W$. Assume that $W$ is recurrent or some closed term $P_0$ occurs in no reduct of $W$, even under binders. Then $F$ has infinitely many closed fixed classes or
+\begin{theorem}[Observation]
+Suppose $Z\in D_2$, $H$ is closed and $H Z\beq W$ for a closed $W$. Assume that $W$ is recurrent or some closed term $P_0$ occurs in no reduct of $W$, even under binders. Then $F$ has infinitely many closed fixed classes or
 \[
  \exists k\ \forall Y\in\mathcal C\qquad H(F^k Y)\beq W. \tag{2}
 \]
-The second conclusion makes $H$ constant on $D_1$. Input $FY$ in (2) increases $k$ by one for any $H$. With $H=I$ this gives (1). A normal form is recurrent. Also (1) implies $F Z\beq Z$ even if fixedness was not assumed. Compute $F^{k+1}Y$ as $F(F^kY)$ and as $F^k(FY)$. This proves the assertion about proper cycles on page 1.
+The second conclusion makes $H$ constant on $D_1$. Input $FY$ in (2) increases $k$ by one for any $H$. With $H=I$ this gives (1). A normal form is recurrent. Also (1) implies $F Z\beq Z$ even if fixedness was not assumed. Compute $F^{k+1}Y$ as $F(F^kY)$ and as $F^k(FY)$. This proves the assertion about proper cycles in Section~1.
+\end{theorem}
 
-\sect{4\quad Two ingredients from earlier proofs}
+\section{Two ingredients from earlier proofs}
 Take the \prior{probes}{tagged construction}, pages 3 and 4. We recall the details needed here. Compile $F$ into closed normal $P,Q$, with $B(z)=\lambda y.y\,z$ and $L(t)=t\,P\,Q$, so that $L(B(z))\many F z$. This forward reduction follows by bracket abstraction, as in the \prior{generator}{proof about missing subterms}, page 2.
 \[
  R_i=V_i V_i,\quad V_i=\lambda u p y.y(u\,u\,w_i\,P\,Q),\quad
@@ -68,14 +82,10 @@ Take the \prior{probes}{tagged construction}, pages 3 and 4. We recall the detai
 \]
 Use $w_i=\lambda t.d_i$ with $d_0=t$, $d_{i+1}=t\,d_i$. We have $R_i\go\lambda p.B(L(T_i))$, $T_i\many B(L(T_i))$, hence $F S_i\beq S_i$.
 
-{\small See \lean{13}{deep}, \lean{14}{twiceDeep}, \lean{22}{periodDeep}, \lean{35}{injectiveDeep}, \lean{222}{observation} and \dep{Probes}{263}{solFixed}.}
-
-\newpage
-\topline{Two finite reduction arguments \quad 3}
-\sect{5\quad How to choose the tags}
+\section{How to choose the tags}
 Call a seed $R_i$ avoidable at $W$ if every reduct of $W$ has a further reduct with no literal copy of $R_i$. If $W$ is recurrent all sufficiently large $i$ work, since we can return to $W$ and the size of $R_i$ exceeds that of $W$.
 
-In the missing-term case first replace $F$ by $(\lambda z.F)P_0$ with fresh $z$, and compile this syntax. It is the same map up to $\beta$. Every seed can now expose $P_0$. In the first unfolding on page 2, reduce the inner $T_i$ to $B(S_i)$ and then $L(B(S_i))$ to $((\lambda z.F)P_0)S_i$. Stop before erasing $P_0$. No reduct of $W$ can contain that seed. All indices work in this case.
+In the missing-term case first replace $F$ by $(\lambda z.F)P_0$ with fresh $z$, and compile this syntax. It is the same map up to $\beta$. Every seed can now expose $P_0$. In the first unfolding in Section~4, reduce the inner $T_i$ to $B(S_i)$ and then $L(B(S_i))$ to $((\lambda z.F)P_0)S_i$. Stop before erasing $P_0$. No reduct of $W$ can contain that seed. All indices work in this case.
 
 If the corresponding $S_i$ are pairwise inequivalent we are done. Otherwise choose $i\ne j$ with $S_i\beq S_j$. The \dep{Probes}{344}{simultaneous equations} give an $n\ge1$ and one term $M$ with
 \[
@@ -83,18 +93,14 @@ If the corresponding $S_i$ are pairwise inequivalent we are done. Otherwise choo
 \]
 Briefly, join $T_i$ and $T_j$ by confluence, which applies since $B(S_i)\beq T_i$ and similarly for $j$. Track the seed copies along both reductions. Their final sites are disjoint because distinct seeds differ and all proper subterms are normal. Replace each copy at depth $d$ by the remaining layers to a common finite depth, using a different variable for each history. Restoring one tagged solution restores all its seed copies up to $\beta$. The other history then computes the prescribed iterate. The \prior{probes}{full replay proof} uses no inverse for (3).
 
-\sect{6\quad Observe at a predecessor}
+\section{Observe at a predecessor}
 Choose $X\in D_1$ with $F^n X\beq Z$. Put $V[x,y]=H(M[x,y])$. Thus
 \[
  V[X,S_j]\beq W\beq V[S_i,X]. \tag{4}
 \]
 We need to replace $S_i,S_j$ by expressions with a free variable. Merely knowing (4) for closed arguments would not justify this.
 
-{\small See \dep{Generator}{158}{seedGenerates}, \dep{Recurrence}{376}{recurrentAvoids}, \lean{174}{collisionBound}, \lean{196}{tailOrSequence} and \lean{210}{missing}.}
-
-\newpage
-\topline{The uniform bound \quad 4}
-\sect{7\quad Cutting both recursions}
+\section{Cutting both recursions}
 In $V[X,S_j]$ mark only the seed of the displayed $S_j=L(R_j w_j)$, ignoring accidental occurrences. Join with $W$, then reduce further to a term with no $R_j$. No marked copy remains. In this finite path give each marked copy depth zero initially and increase depth on unfolding. Copy and erase marks with the syntax. Count depths even on paths later erased.
 
 Write $G t=B(L(t))$ and $K z=\lambda p.z$. At depth $d$ substitute $K(G^{N-d} B(y))$ for each marked seed, with $N$ at least the greatest depth reached. Outside steps still work, even under binders. At a marked unfolding both sides are convertible, since $K(G z)\beq\lambda p.B(L((K z)w_j))$. The final term is unchanged. Therefore
@@ -104,14 +110,42 @@ Write $G t=B(L(t))$ and $K z=\lambda p.z$. At depth $d$ substitute $K(G^{N-d} B(
 \]
 Use fresh $x,y$ throughout, renaming binders to avoid capture. Here $y$ is \emph{free}. Likewise $V[C_i(x),X]\beq W$ with $x$ free. Take the same sufficiently large $N$ for both paths. For every closed $Y$, $C_i(Y)\beq C_j(Y)\beq F^t Y$ with $t=N+1$.
 
-\sect{8\quad One depth for all inputs}
+\section{One depth for all inputs}
+
+\begin{proof}[Proof of Theorem~2]
 Now choose $U$ with $F^t U\beq X$, possible since $X\in D_1$. The term
 \[
  A[x,y]=V[C_i(x),C_j(y)]
 \]
 satisfies $A[U,y]\beq W$ and $A[x,U]\beq W$, each with the other variable still free. By the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf\#page=11}{open perpendicular lines lemma}, all its closed fillings are equal. To recall the proof, project reductions to closed reducts of $W$ back to $A$, allowing a spine headed by the substituted variable to hide any subterm. Join the projections by confluence. The matches persist to the join, since reductions inside an exceptional spine preserve its head. An outermost exception headed by $x$ would expose that free head in the match hiding only $y$, which has closed target. The other case is symmetric. Thus no free variable remains.
 
-In particular $A[Y,S_j]\beq W$ for every closed $Y$. Since $S_j$ is fixed, (3) gives $A[Y,S_j]\beq H(F^n(F^t Y))$. This proves (2) at $k=t+n$. \hfill$\square$
+In particular $A[Y,S_j]\beq W$ for every closed $Y$. Since $S_j$ is fixed, (3) gives $A[Y,S_j]\beq H(F^n(F^t Y))$. This proves (2) at $k=t+n$.
+\end{proof}
 
-{\small \raggedright Lean \enspace \dep{Recurrence}{258}{exactTransfer}, \lean{89}{openRight}, \lean{107}{openLeft}, \dep{Recurrence}{217}{perpendicular}, \lean{141}{uniformCut} and \lean{230}{periodicObservation}.\par}
+\newpage
+\section{Lean verification}
+\begin{itemize}\raggedright
+\item \lean{242}{normalPoint}, \lean{262}{constantUnique}, \lean{265}{properCycle}, \lean{291}{twoSteps}, \lean{296}{oneStepFails}.
+\item See \lean{13}{deep}, \lean{14}{twiceDeep}, \lean{22}{periodDeep}, \lean{35}{injectiveDeep}, \lean{222}{observation} and \dep{Probes}{263}{solFixed}.
+\item See \dep{Generator}{158}{seedGenerates}, \dep{Recurrence}{376}{recurrentAvoids}, \lean{174}{collisionBound}, \lean{196}{tailOrSequence} and \lean{210}{missing}.
+\item \dep{Recurrence}{258}{exactTransfer}, \lean{89}{openRight}, \lean{107}{openLeft}, \dep{Recurrence}{217}{perpendicular}, \lean{141}{uniformCut} and \lean{230}{periodicObservation}.\par
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. The normal fixed point case is due to Intrigila and Biasone~\cite{ib}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{ib}
+B. Intrigila and E. Biasone. On the number of fixed points of a combinator in lambda calculus.
+\emph{Mathematical Structures in Computer Science} 10 (2000), 595--615.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

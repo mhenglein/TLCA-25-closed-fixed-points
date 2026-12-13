@@ -1557,6 +1557,76 @@
       "reviews": [
         "reviews/A046.md"
       ]
+    },
+    {
+      "id": "A047",
+      "title": "Direct changes at every depth and a bound on one side of a comparison",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "unassigned",
+      "next_step": "Can a cost bound be obtained when the list entries are selected by arbitrary proof certificates?",
+      "depends_on": [
+        "C021",
+        "A026",
+        "A027",
+        "A030",
+        "A046"
+      ],
+      "evidence": [
+        "research/approaches/A047.md",
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Generator.lean",
+        "formal/FrontierResearch/FixedDescent/Live.lean",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A047.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "No uniform finite list can guarantee a second closed fixed class",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "unassigned",
+      "next_step": "Can a program choose a third class given two inequivalent fixed points?",
+      "depends_on": [
+        "A047",
+        "C021",
+        "C023",
+        "A043"
+      ],
+      "evidence": [
+        "research/approaches/A048.md",
+        "paper/selection.tex",
+        "output/pdf/selection.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A048.md"
+      ]
+    },
+    {
+      "id": "A049",
+      "title": "Conventional mathematical editions at the existing public paths",
+      "status": "completed",
+      "path": "research/approaches/A049.md",
+      "owner": "unassigned",
+      "next_step": "Repeat the clean PDF and public readback checks after any paper revision.",
+      "depends_on": [
+        "A048",
+        "A044"
+      ],
+      "evidence": [
+        "research/approaches/A049.md",
+        "README.md",
+        "paper/canonical.tex",
+        "output/pdf/canonical.pdf"
+      ],
+      "reviews": [
+        "reviews/A049.md"
+      ]
     }
   ]
 }
