@@ -5,6 +5,7 @@ import FrontierResearch.BohmView
 import FrontierResearch.BohmSeed
 import FrontierResearch.Bohm
 import FrontierResearch.Recurrence
+import FrontierResearch.Generator
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -250,3 +251,44 @@ import FrontierResearch.Recurrence
 #print axioms FrontierResearch.Recurrence.binderTest
 #print axioms FrontierResearch.Recurrence.availableIff
 #print axioms FrontierResearch.Recurrence.exceptionalInjection
+#print axioms FrontierResearch.Generator.fire
+#print axioms FrontierResearch.Generator.renameRed
+#print axioms FrontierResearch.Generator.openRed
+#print axioms FrontierResearch.Generator.applySRed
+#print axioms FrontierResearch.Generator.bracketRed
+#print axioms FrontierResearch.Generator.compileRed
+#print axioms FrontierResearch.Generator.foldRed
+#print axioms FrontierResearch.Generator.decodeRed
+#print axioms FrontierResearch.Generator.readPackRed
+#print axioms FrontierResearch.Generator.partSelf
+#print axioms FrontierResearch.Generator.partRen
+#print axioms FrontierResearch.Generator.generatesRen
+#print axioms FrontierResearch.Generator.generatesBack
+#print axioms FrontierResearch.Generator.generatesLeft
+#print axioms FrontierResearch.Generator.generatesRight
+#print axioms FrontierResearch.Generator.generatesUnder
+#print axioms FrontierResearch.Generator.seedRed
+#print axioms FrontierResearch.Generator.loopRed
+#print axioms FrontierResearch.Generator.seedGenerates
+#print axioms FrontierResearch.Generator.mapInj
+#print axioms FrontierResearch.Generator.renInj
+#print axioms FrontierResearch.Generator.lacksRen
+#print axioms FrontierResearch.Generator.lacksFromMissing
+#print axioms FrontierResearch.Generator.packAvoids
+#print axioms FrontierResearch.Generator.padFixed
+#print axioms FrontierResearch.Generator.unpadFixed
+#print axioms FrontierResearch.Generator.missingPoint
+#print axioms FrontierResearch.Generator.universalReduct
+#print axioms FrontierResearch.Generator.nonGenerator
+#print axioms FrontierResearch.Generator.growShape
+#print axioms FrontierResearch.Generator.growStep
+#print axioms FrontierResearch.Generator.growRed
+#print axioms FrontierResearch.Generator.growAdvance
+#print axioms FrontierResearch.Generator.growLarger
+#print axioms FrontierResearch.Generator.growsForever
+#print axioms FrontierResearch.Generator.growClass
+#print axioms FrontierResearch.Generator.noK
+#print axioms FrontierResearch.Generator.growSeparated
+#print axioms FrontierResearch.Generator.growMisses
+#print axioms FrontierResearch.Generator.growthControl
+#print axioms FrontierResearch.Generator.divergenceControl
