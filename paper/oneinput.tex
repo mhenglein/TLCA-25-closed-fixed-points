@@ -55,8 +55,10 @@ this finite table, with certificates for
 \[
                      H T\eqb A,\qquad H W\eqb B .
 \]
-All syntax and finite conversion proofs can be enumerated. The table
-is a fixed parameter of the search. We assume no way to compute it
+Enumerate finite strings by length and then lexicographically. Test each
+as a tuple of the proposed terms, indices and conversion paths.
+Each test is finite, including substitution and comparison up to renaming.
+The table is a fixed parameter. We assume no way to compute it
 from $F$, or to decide inequivalence in general.
 
 On the first success output $W$. By the diagonal construction below
@@ -68,19 +70,15 @@ of~\eqref{eq:one} would supply just such a certificate.
 
 \textbf{The open step.}
 Intrigila asks which counts can occur~\cite{tlca}. Intrigila and Biasone proved the dichotomy when a fixed point has a normal form~\cite{ib}. Constants have one fixed class and identity has infinitely many. Every $F$ has a fixed point
-by self-application, and syntax is countable. To prove the dichotomy
+by self-application, and syntax is countable. Thus infinitude is equivalent
+to having a sequence of pairwise inequivalent fixed terms. Given an infinite
+set of classes, take at each step the least code in a class not yet used.
+This is an existence argument. To prove the dichotomy
 it would suffice, given two different fixed classes, to find $H,W$
 violating~\eqref{eq:one} for each $Z$. We do not know how to do this.
 
 \newpage
 \section{How a successful search supplies its own answer}
-
-Closed terms modulo $\beta$ give a precomplete numbering. Thus a
-partial computable search has a total computable extension up to
-$\beta$ on its domain. Ershov's recursion theorem gives a fixed code for
-that extension modulo $\beta$. See also the direct partial-function
-form~\cite[pp.~2--4, Thm.~3.3]{bt}. We give the construction to specify
-which input is quoted.
 
 \begin{lemma}\label{lem:code}
 For each partial computable search on closed syntax with closed
@@ -88,28 +86,48 @@ answers, there is a closed $Z$ such that if the search on the code of $Z$
 returns $W$, then $Z\eqb W$.
 \end{lemma}
 \begin{proof}
-Use finite trees for data and write $\overline d$ for the closed literal
-encoding $d$. A program $M$ receives a pair $(d,i)$ of a program code and
-a search state. From $d$ it computes the syntax of the application of the
-term coded by $d$ to $\overline{(d,0)}$. All it needs is the constructor for
-application and the code of a literal.
+Number closed terms by their finite syntax in length and lexicographic
+order, using indices for bound variables. Modulo $\beta$ this numbering
+is precomplete~\cite[pp.~2--3]{bt}. Thus a partial computable search
+extends to a total computable function agreeing modulo $\beta$ wherever
+the search succeeds. Ershov's theorem gives a fixed code for the latter
+modulo $\beta$, as required~\cite[Thms.~3.1, 3.3]{bt}.
+\end{proof}
 
-At state $i$, simulate the search for $i$ steps on that syntax. At a
-miss call the program on $(d,i+1)$. At a hit interpret the proposed
-answer. This is ordinary recursion. For the recursive call, a body $V$
-taking its own continuation first may use $P P$ with
-$P=\lambda p.V(p p)$, since $P P\red V(P P)$. The finite tests are
-computations on codes. All of these finite operations are representable on binary data. The answer can be given as a finite tree of
-applications over a combinator basis, evaluated by recursion on that
-tree. Bracket abstraction supplies a representative for each closed
-term. In Theorem~\ref{th:one}, replacing $H$ or $W$ by an equivalent
-representative preserves both tests. We never replace the quoted input.
+\textbf{Direct construction for Theorem~\ref{th:one}.}
+Use binary trees with leaf $o$ and node $(a,b)$. Code an index $j$
+by $(j,o)$ using unary numbers $0=o$, $j+1=(o,j)$. Code a binder
+with body code $b$ by $(o,b)$ and application by pairing the two
+codes. Term codes are never leaves. Write $\overline d$ for literal
+data, with $\overline o=\lambda x y.x$ and
+$\overline{(a,b)}=(\lambda u v x y.y\,u\,v)\,\overline a\,\overline b$.
+This gives case analysis by application. The syntax of a literal is
+computable by the same tree recursion.
+
+A program $M$ at $(d,i)$ tests certificate $i$ on the application
+coded by pairing $d$ with the syntax of $\overline{(d,0)}$.
+On failure recur at $(d,i+1)$. Recursion for a body $V$ uses
+$P P$ with $P=\lambda p.V(p p)$, since $P P\red V(P P)$.
+String enumeration and the finite tests use only loops on numerals
+and tree traversals. For example substitution traverses the body,
+increasing the depth under each binder and shifting free indices
+of the inserted term by that depth.
+
+For $H,W$ use finite application trees with sole leaf
+$\iota=\lambda x.x\,\mathsf S\,\mathsf K$, where $\mathsf S=\lambda x y z.x z(y z)$,
+$\mathsf K=\lambda x y.x$ and $I=\lambda x.x$.
+They represent all closed terms by bracket abstraction, since
+$\iota\iota\eqb I$, $\iota(\iota I)\eqb\mathsf K$ and
+$\iota\,\mathsf K\eqb\mathsf S$. Equivalent replacements of $H,W$
+preserve the two tests. On success return the interpretation of the tree
+for $W$. Recursively use $E\,\overline o\eqb\iota$ and
+$E\,\overline{(a,b)}\eqb(E\,\overline a)(E\,\overline b)$, implemented
+by $V=\lambda e t.t\,\iota\,(\lambda a b.(e\,a)(e\,b))$ as above.
 
 Now let $d$ be the code of $M$ and set $Z=M\,\overline{(d,0)}$.
 Every state tests the syntax of this very $Z$. After $i$ consecutive
 misses $Z\eqb M\,\overline{(d,i)}$. At a hit the latter converts to the
 chosen answer. No evaluation of $Z$ is needed to obtain its code.
-\end{proof}
 
 \section{Consequences for the same input}
 
@@ -117,7 +135,7 @@ chosen answer. No evaluation of $Z$ is needed to obtain its code.
 Suppose $F^i(H Z)$ and $F^j(H W)$ are fixed, with $F^0 X=X$.
 Postcompose $H$ with $F^{\max(i,j)}$. Both values have already become
 fixed, so~\eqref{eq:one} equates them. If $\sF$ has at least two elements,
-no iterate of $Z$ can be fixed. Indeed, if $F^i Z$ is fixed, use $H=\lambda x.F^i x$ directly in~\eqref{eq:one} with $W$ in a different fixed class.
+no iterate of $Z$ can be fixed. Indeed, if $F^i Z$ is fixed, use $H=\lambda x.F^i x$ directly in~\eqref{eq:one} with $W$ fixed and $W\neqb F^iZ$.
 
 \textbf{Two independent changes.}
 Let $p=\lambda x y.x$, $q=\lambda x y.y$. Assume $C(Zp)(Zq)$ is fixed.
@@ -134,7 +152,7 @@ A stronger requirement for chosen fixed points $A\neqb B$ is
    \forall T\;\exists H\quad
        H A\eqb A,\quad H B\eqb B,\quad H T\in\sF .
 \end{equation}
-If it holds, take $T=Z$. At least one of $A,B$ is an alternative input
+If it holds and $\sF$ is finite, take $T=Z$. At least one of $A,B$ is an alternative input
 with a fixed output different from $H Z$, contradicting~\eqref{eq:one}.
 Thus~\eqref{eq:preserve} suffices for infinitude.
 
@@ -147,8 +165,10 @@ pair even for this one operator. Take
    D=\lambda d.\Omega(d d),\quad A=D D,\qquad
    L=\lambda d.\Omega(d I d),\quad B=L(\lambda u.L).
 \]
+For $k\geq0$, write $\Omega^0 T=T$ and
+$\Omega^{k+1}T=\Omega(\Omega^k T)$.
 The first term unfolds to $\Omega A$. With $E=\lambda u.L$ the second
-unfolds to $\Omega(E I E)$ and then $\Omega B$. Every reduct of $A$
+unfolds to $\Omega(E I E)$ and then $\Omega B$. Thus $A,B\in S(\Omega)$. Every reduct of $A$
 is $\Omega^k A$. Every reduct of $B$ is $\Omega^k B$ or
 $\Omega^k(E I E)$. These descriptions follow by one-step inspection,
 since $\Omega$ only reproduces itself. The second path always contains
@@ -160,26 +180,35 @@ If $H A\eqb A$ and $H B\eqb B$, there is a single $n$ such that
 $H x\red\Omega^n x$ for a fresh variable $x$.
 \end{proposition}
 \begin{proof}
-By confluence reduce $H A$ to $\Omega^k A$. Mark the input $A$ alone.
-Maintain disjoint marks, each enclosing a reduct of $A$. Replacing
-each by $x$ gives a simultaneous reduct of $H x$.
+By confluence choose a path $H A\red\Omega^k A$. At each term $U$
+on it maintain disjoint marked subtrees, each a reduct of $A$, with
+$H x\red r(U)$ where $r$ replaces every mark by $x$. Initially mark
+only the argument, even if $H$ itself contains $A$.
 
-Indeed a step inside a mark, including its root, merely advances that
-copy. For any other redex $(\lambda y.M)N$, the operator cannot be a
-mark, since no reduct of $A$ is an abstraction. Replacement commutes
-with this substitution. In a marked part of $M$ both results are $x$
-by closedness. At a free $y$ both insert the replaced $N$. Applications
-and fresh binders follow by induction. Copies enter at disjoint variable
-leaves outside the old marks.
+Induct on steps of the path. A contraction at or under a mark
+advances that copy and leaves $r(U)$ unchanged. Otherwise the redex
+$(\lambda y.M)N$ still exists after replacement. Its operator cannot
+be marked, since no reduct of $A$ is an abstraction. Keep marks in
+the surrounding context and transport the rest by substitution. Then
+\[
+         r(M[y:=N])=r(M)[y:=r(N)] .
+\]
+Indeed, induct on the marked body $M$. At a mark, closedness makes both
+sides $x$. At a free $y$ both insert $r(N)$, and other variables stay
+unchanged. Recurse on both children of an application and under a
+binder renamed fresh for $N$ and $x$. Copies enter at disjoint variable
+leaves outside the old marks. This gives disjoint marks again and one
+step on the replaced side, proving the invariant.
 
 Each mark is at least as large as $A$. At the endpoint it cannot fit
-inside a left $\Omega$ or in either half $D$. The only possible positions
-are nested suffixes $\Omega^j A$, so at most one mark remains. With none,
+inside a left $\Omega$ or in either half $D$. Thus at each unmarked
+prefix node only the right child can carry a mark. At an unmarked
+final $A$ neither child can. The only possible sites are nested
+suffixes $\Omega^j A$, so at most one mark remains. With none,
 $H x\red\Omega^k A$, contradicting $H B\eqb B$. With one, replacing
 that suffix gives the assertion with $n=k-j$.
 \end{proof}
 
-\newpage
 Every reduct of $\Omega U$ is $\Omega U'$ for $U\red U'$. Comparing
 a common reduct therefore cancels a left $\Omega$. Substitute $T$ in
 Proposition~\ref{prop:rigid} and cancel $n$ times to get
@@ -187,8 +216,9 @@ Proposition~\ref{prop:rigid} and cancel $n$ times to get
              H T\in S(\Omega)\quad\Longleftrightarrow\quad T\in S(\Omega).
 \]
 Now take $T=\Omega$. Both $\Omega\Omega$ and $\Omega$ reduce only to
-themselves, and they differ. This disproves~\eqref{eq:preserve} for $A,B$.
+themselves, and they differ. Thus $\Omega\notin S(\Omega)$, disproving~\eqref{eq:preserve} for $A,B$.
 
+\newpage
 \section{A different choice for the very same operator}
 
 Let $G$ be any closed $\lambda I$-term, meaning that each binder is
@@ -197,30 +227,43 @@ Then $J t\red G(J t)$ for every $t$. The term $J$ is itself $\lambda I$.
 We give the short argument that it has infinitely many fixed classes.
 
 Set $s_0(t)=t$, $s_{i+1}(t)=t\,s_i(t)$ and $e_i=\lambda t.s_i(t)$. Set $P_i=\Omega(\lambda z.e_i)$,
-$R=\lambda r t.J(r r t)$ and $U_i=R R P_i$. Thus $U_i\red J U_i$.
+$R=\lambda r t.J(r r t)$ and $U_i=R R P_i$. Thus each $U_i$ is closed and $U_i\red J U_i$.
 Every reduct of $R R x$ still uses $x$ and is $\lambda I$. Indeed in a
 redex each bound variable is used, so substitution preserves the free
 variables of the redex and the uses of all enclosing binders. Each
 copied abstraction keeps its uses.
 
-Since $P_i$ reduces only to itself and never to an abstraction, each
-reduct of $U_i$ comes from a reduct of $R R x$ by plugging in $P_i$.
-No redex can cross the boundary by applying the inserted term. Thus the
-only unused binders are the outer binders of the inserted $\lambda z.e_i$,
-and at least one remains. In a common reduct the body of any such
-binder identifies $i$. This proves pairwise inequivalence. As
-$U_i\eqb J U_i$, each $U_i$ is $G$-fixed. The one map $J$ witnesses
+In fact every reduct of $U_i$ is $N[x:=P_i]$ with $R R x\red N$.
+Induct on the reduction length, starting with $N=R R x$.
+A step inside an inserted $P_i$ does not change it. No redex can use
+that entire copy as its operator, since it never becomes an abstraction.
+Every other step therefore comes from $N$, and substitution of the
+closed $P_i$ commutes with it. Since $N$ still uses $x$, at least one
+complete copy survives. All binders in $N$ still have a use after
+insertion. In $P_i$ only the binder of $\lambda z.e_i$ is unused.
+
+Thus in a common reduct of $U_i,U_j$ any unused binder must have both
+$e_i$ and $e_j$ as its body up to renaming. These normal forms have
+different sizes unless $i=j$. This proves separation under $\beta$.
+Finally $U_i\eqb J U_i\eqb G(J U_i)\eqb G U_i$. The one map $J$ witnesses
 \eqref{eq:preserve} for every pair of these points.
 
 \section{Lean verification}
 
-The proof files use Lean 4.33.1 and the prelude. The links point to
-the declarations for \flex{59}{steps}, \flex{96}{avoidPair},
+The links below pin the Lean 4.33.1 proofs at revision \texttt{a2a2e3f}.
+For the search and its consequences see \flex{59}{steps}, \flex{96}{avoidPair},
 \flex{145}{finite}, \flex{163}{infinite}, \flex{179}{settle},
-\flex{230}{twoSlots}, \rig{171}{classify}, \rig{228}{exactTest}
+and \flex{230}{twoSlots}. In \texttt{finite}, finiteness means that there is no infinite
+$\beta$-separated sequence of fixed terms, as justified in Section~1.
+The proof implements the specific search. Lemma~\ref{lem:code} in full
+generality is a cited result.
+
+For the examples see \rig{171}{classify}, \rig{164}{specialize},
+\rig{188}{powers}, \rig{228}{exactTest}
 and \rig{266}{manyGood}. The \flex{261}{omegaControl} theorem
-checks both tests. Lean implements the finite syntax operations and
-the specific search directly. The unrestricted conjecture remains open.
+checks both tests on $\Omega$. Section~5 spells out the ordinary
+reductions for $J t$ and $U_i$. The corresponding Lean statements
+express $\beta$-conversion. The unrestricted conjecture remains open.
 
 \begin{thebibliography}{9}
 \small
