@@ -10,6 +10,7 @@ import FrontierResearch.AllPoints
 import FrontierResearch.Contexts
 import FrontierResearch.Address
 import FrontierResearch.Injective
+import FrontierResearch.Anchors
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -435,3 +436,36 @@ import FrontierResearch.Injective
 #print axioms FrontierResearch.Injective.swapBox
 #print axioms FrontierResearch.Injective.twoCycle
 #print axioms FrontierResearch.Injective.twoCycleLift
+#print axioms FrontierResearch.Anchors.viewCongr
+#print axioms FrontierResearch.Anchors.anchorNormal
+#print axioms FrontierResearch.Anchors.ignores
+#print axioms FrontierResearch.Anchors.viewAnchor
+#print axioms FrontierResearch.Anchors.outsideBox
+#print axioms FrontierResearch.Anchors.constCongr
+#print axioms FrontierResearch.Anchors.delayApp
+#print axioms FrontierResearch.Anchors.step
+#print axioms FrontierResearch.Anchors.outside
+#print axioms FrontierResearch.Anchors.projected
+#print axioms FrontierResearch.Anchors.delayed
+#print axioms FrontierResearch.Anchors.returnView
+#print axioms FrontierResearch.Anchors.returnBack
+#print axioms FrontierResearch.Anchors.viewBack
+#print axioms FrontierResearch.Anchors.selectedCongr
+#print axioms FrontierResearch.Anchors.saturatedFiber
+#print axioms FrontierResearch.Anchors.fiberBox
+#print axioms FrontierResearch.Anchors.subsetFiber
+#print axioms FrontierResearch.Anchors.overlap
+#print axioms FrontierResearch.Anchors.imageEq
+#print axioms FrontierResearch.Anchors.reflectView
+#print axioms FrontierResearch.Anchors.liftUnique
+#print axioms FrontierResearch.Anchors.periods
+#print axioms FrontierResearch.Anchors.viewHit
+#print axioms FrontierResearch.Anchors.hitsFixed
+#print axioms FrontierResearch.Anchors.hitInj
+#print axioms FrontierResearch.Anchors.periodicMatching
+#print axioms FrontierResearch.Anchors.exactPairs
+#print axioms FrontierResearch.Anchors.allPeriodic
+#print axioms FrontierResearch.Anchors.constantOrbit
+#print axioms FrontierResearch.Anchors.singleton
+#print axioms FrontierResearch.Anchors.swapSurvives
+#print axioms FrontierResearch.Anchors.noConstRealizer

@@ -111,3 +111,11 @@ The 33 new theorem inventories use at most propext and Quot.sound. See [the audi
 * `blockTest` gives two inequivalent occupants of one block. `noIdentity` and `noConstant` exclude those choices for C. `twoCycle` and `twoCycleLift` verify an actual period of two and exclude period one without assuming the existence of C.
 
 The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest use propext and Quot.sound. The inventory is separate from the explicit hypotheses of the theorems.
+
+## Normal inputs at selected fixed classes
+
+[Anchors.lean](FrontierResearch/Anchors.lean) reuses the construction for an arbitrary second coordinate in Injective. The namespace is FrontierResearch.Anchors.
+
+* `anchorNormal`, `viewAnchor` and `outsideBox` apply to every representative, including a nonnormal one. `step` checks the unfolding. `returnView` and `returnBack` transfer every positive return without a partition assumption.
+* `Realizes` is an explicit existence requirement on the supplied C. The [mathematical proof](../output/pdf/anchors.pdf) supplies it via the published partition theorem. `overlap` checks the equality of intersecting blocks. `imageEq`, `liftUnique`, `periods` and `iso` establish reflection of equality, lifting and the fixed-class bijection. The periodic claims work with representatives modulo β.
+* `hitsFixed`, `hitInj`, `outside` and `exactPairs` specify the complete list of distinct inputs with equal outputs. `allPeriodic` transfers exhaustiveness on periodic classes. `singleton`, `swapSurvives` and `noConstRealizer` check a singleton list, a proper two-cycle and a disallowed realizer. See the [review](../reviews/C011.md) for the 33 new declarations and their scope.

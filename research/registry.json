@@ -375,6 +375,28 @@
         "formal/FrontierResearch/Injective.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C011",
+      "title": "Prescribing one extra preimage at selected fixed classes",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "unassigned",
+      "next_step": "Decide whether a finite count above one could occur without any longer cycle.",
+      "depends_on": [
+        "C003",
+        "A008",
+        "C010"
+      ],
+      "evidence": [
+        "output/pdf/anchors.pdf",
+        "sources/README.md",
+        "formal/FrontierResearch/Anchors.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C011.md"
+      ]
     }
   ]
 }

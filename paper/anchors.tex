@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One extra preimage per chosen fixed point}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{5276870116f1c985af4462b1485f18180e799abc}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Anchors.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\per}{\mathrm{Per}}
+\newcommand{\fp}{\mathrm{fix}}
+\begin{document}
+\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}One extra preimage per chosen fixed point\par}
+\medskip
+Start with the constant function $F=\lambda x.I$, where $I=\lambda t.t$. Every input maps to $I$, the only fixed point. Can we keep just one fixed point, give it exactly two preimages, and make every other output have at most one? Yes. We can also require the additional input to be normal.
+
+\sect{1\quad Result}
+Work with finite untyped $\lambda$-terms. Count closed terms up to $\beta$-conversion alone. Write $F^d X$ for $d$ successive applications. A class is periodic if $F^d X\beq X$ for some $d\ge1$. A fixed class has return time one.
+
+\textbf{Theorem.} Let $F$ be closed. Select any finite list $Z_1,\ldots,Z_n$ of distinct closed fixed classes of $F$, possibly empty. There are closed terms $H,D$ and closed normal forms $a_i$ such that
+\begin{enumerate}
+\item $D$ bijects the periodic classes of $H$ with those of $F$ and $D(H X)\beq F(D X)$ for every closed $X$. All return times agree on corresponding classes.
+\item Each $a_i$ lies outside the image of $H$. The $p_i=H a_i$ are distinct fixed classes with $D p_i\beq Z_i$.
+\item For distinct closed classes $X,Y$, we have $H X\beq H Y$ exactly when $\{X,Y\}=\{a_i,p_i\}$ for some $i$.
+\end{enumerate}
+
+For the example take $Z_1=I$. Only $I$ is periodic for $F$, so only $p_1$ is periodic for $H$. We get exactly the preimages $a_1,p_1$ of $p_1$. The normal input $a_1$ is not fixed. For an empty list $H$ is injective.
+
+\sect{2\quad The counting question}
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25} asks which counts of closed fixed classes occur. The theorem controls preimages without changing a count. It does not exhibit a finite count above one. We will see precisely why a proposed construction with a finite list still needs to control longer cycles.
+
+{\small \textbf{Proof boundary.} The external partition theorem on page 2 supplies a closed $C$. The linked Lean proof starts with its conclusion as an explicit hypothesis, \lean{132}{Realizes}. The bijection on fixed classes is \lean{169}{iso}.}
+
+\newpage
+\topline{Construction \quad 2}
+\sect{3\quad Normal inputs for arbitrary classes}
+Write $\pair{u}{v}=\lambda s.s\,u\,v$ with $s$ fresh. Let $L,R$ project the first and second components by applying a pair to $\lambda u v.u$ or $\lambda u v.v$.
+
+Choose any representatives of the $Z_i$. Use ordinary bracket abstraction to express each as a tree over $S,K,I$ up to $\beta$. Here $K=\lambda u v.u$ and $S=\lambda f g x.f\,x\,(g\,x)$. Translate inside out. Replace abstraction over $x$ by $I$ for $x$, by $K\,c$ for any other atom $c$, and for an application use $S$ applied to the two translated abstractions. These clauses yield the abstraction itself by $\beta$, including under its binder.
+
+The normal code $Q_i$ is $\lambda b s k j.t_i$, where $t_i$ uses $s,k,j$ for the leaves and $b\,u\,v$ for an application. With $J=\lambda u v.u\,v$, put
+\[
+ E=\lambda q.q\,J\,S\,K\,I,\qquad
+ a_i=\lambda s d.d\,Q_i,\qquad D=\lambda x.(L x)\,E .
+\]
+Then $E Q_i\beq Z_i$, hence $D a_i\beq Z_i$. This decoding is checked in \href{\repo/blob/\rev/formal/FrontierResearch/Factor.lean\#L82}{\texttt{compileSound}} and \href{\repo/blob/\rev/formal/FrontierResearch/Factor.lean\#L121}{\texttt{decode}}. No pair is convertible to $a_i$. Applied to $\lambda u v.W$, a pair returns $W$ while $a_i$ ignores that argument. Take $W$ in turn to be $I$ and $K$, distinct normal forms.
+
+\sect{4\quad A single family of blocks}
+For \emph{every} closed $G,Z$ form a set $B_{G,Z}$ of all closed terms convertible to $\pair{G}{X}$ with $X$ closed, $D X\beq Z$, and
+\[
+ G^d X\beq X \text{ for some }d\ge1
+ \quad\text{or}\quad X\beq a_i \text{ for some }i .
+\]
+The condition $D X\beq Z$ applies in both cases. Enumerate the indices by listing pairs of closed terms and emitting a program for each pair. Its search interleaves all closed candidates, positive integers and finite conversion proofs. The sets are closed under $\beta$-conversion. Overlap implies equality since projections give the same $G$ and $X$ up to $\beta$, hence the same $Z$.
+
+By \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Statman and Barendregt, \emph{Applications of Plotkin-terms} (1999), Definition 1.1 and Theorem 1.5(i)}, there is a closed $C$ with
+\[
+ C M\beq C N \iff M\beq N\ \text{or}\ M,N\in B_{G,Z}\text{ for some }G,Z
+\]
+on closed inputs. Empty and repeated blocks are harmless. This step uses a theorem about equality of outputs. No output value is prescribed.
+
+{\small See \lean{18}{anchorNormal}, \lean{29}{viewAnchor}, \lean{36}{outsideBox}, \lean{108}{saturatedFiber}, \lean{112}{fiberBox} and \lean{128}{overlap}. The search and the existence of $C$ are mathematical steps.}
+
+\newpage
+\topline{Proof and limitations \quad 3}
+\sect{5\quad Projecting and lifting a cycle}
+Write $T z=\lambda d.z$ with $d$ fresh. Take a fixed point of the closed function of $h$ obtained by abstracting $h,x$ on the right of
+\[
+ H x\beq\pair{T(F(D x))}{C\pair{H}{x}} . \tag{1}
+\]
+Such a point for any closed $B$ is $(\lambda u.B(u\,u))(\lambda u.B(u\,u))$. Equation (1) gives $D(H x)\beq F(D x)$ and makes every output a pair up to $\beta$. Thus no $a_i$ is an output.
+
+If $X,Y$ are periodic for $H$ with $D X\beq D Y$, then (1) and the common block give $H X\beq H Y$. Apply $H$ enough further times to reach a common multiple of their return times. Thus $X\beq Y$.
+
+For any $F^d Z\beq Z$ with $d\ge1$, choose a fixed point $w$ of
+\[
+ \lambda t.R\big(H^d\pair{T Z}{t}\big),\qquad X=\pair{T Z}{w}.
+\]
+Then $D X\beq Z$. By (1) the term $H^d X$ is a pair whose first component is $T(F^d Z)\beq T Z$. Its second is $R(H^d X)\beq w$ by the defining equation for $w$. Thus $H^d X\beq X$. Uniqueness among periodic points makes the lift independent of $d$. Projection and lifting now give the claimed correspondence of return times.
+
+\sect{6\quad All equalities of outputs}
+Let $P_i$ be the fixed lift of $Z_i$. Both $\pair{H}{P_i}$ and $\pair{H}{a_i}$ are in $B_{H,Z_i}$. Hence $H a_i\beq H P_i\beq P_i$ by (1).
+
+Conversely, if distinct $X,Y$ have equal images, project the second components in (1). Their input pairs are distinct, so they belong to a common block. Project each block witness. Its index $G$ equals $H$ up to $\beta$, and its second entry agrees with $X$ or $Y$ respectively. Thus each input is periodic for $H$ or on the list, and the $D$-values agree. Two periodic inputs would be equal, as would two listed inputs. Thus one is $a_i$ and the other is its unique periodic match $P_i$. \hfill$\square$
+
+For $n\ge1$, the \href{\repo/blob/\rev/research/approaches/A008.md}{finite-stage proposal} requires precisely these pairs and no periodic points besides the $p_i$. Such a presentation exists iff some closed $F$ has exactly $n$ fixed classes and no longer cycles. The forward direction takes $F=H$. The reverse uses the theorem on the full list. For example $F=\lambda x.\pair{R x}{L x}$ exchanges the distinct pairs $\pair{I}{K}$ and $\pair{K}{I}$. Their lifts still have least period two.
+
+{\small See \lean{60}{step}, \lean{135}{imageEq}, \lean{156}{liftUnique}, \lean{162}{periods}, \lean{190}{hitsFixed}, \lean{208}{exactPairs}, \lean{232}{allPeriodic}, \lean{251}{singleton} and \lean{259}{swapSurvives}. The stage equivalence is a separate mathematical proof.}
+\end{document}
