@@ -2503,3 +2503,14 @@ classifiers have records of this form. A program producing all
 finite suffixes could evade the missing-suffix premise. Finding an
 effective escape without any such premise, or a uniform collapse
 that includes the self-only classes, is still open here.
+
+## Twenty-first follow-up outline: use the stage's own head operator
+
+Start the recursive call with the same Θ as the stage and use
+exactly three further arguments after its functional. Prove that
+one linear use of the recursion variable persists under reductions
+of the functional. At a minimal join this should rule out stopping
+at its application. Compare the entire remaining head and arity
+at each earlier stop, distinguishing the head from the left child
+of the final application. Test a match preserving the index and
+another preserving both last arguments.
