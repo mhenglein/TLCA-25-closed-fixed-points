@@ -130,10 +130,10 @@
     {
       "id": "C004",
       "title": "Different finite head observations force infinitely many classes",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
-      "owner": "Codex TLCA25 / bohm",
-      "next_step": "Check independent readings of the finite observation theorem and controls.",
+      "owner": "unassigned",
+      "next_step": "Test the exact open equations for solutions with the same views.",
       "depends_on": [
         "C003",
         "A002"
@@ -145,7 +145,9 @@
         "output/pdf/bohm.pdf",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/C004.md"
+      ]
     }
   ]
 }

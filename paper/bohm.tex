@@ -80,7 +80,7 @@ Suppose $T_i\beq T_j$ for $i\ne j$. Choose a common reduct $W$. Along the first 
 \[
                    A_d\beq H_i(A_{d+1})
 \]
-for each marked contraction that actually occurs. Use fresh names, avoiding capture of any free variables of the replacements. Each changed step now holds up to $\beta$. This is the displayed equation for a marked step. No step occurs strictly inside a mark. Otherwise the contraction is disjoint or encloses whole marks. At an enclosing redex the operator is an abstraction, hence cannot itself be a mark. Closed marks contain no occurrence of its bound variable. Consequently the changed substitution copies or discards precisely the same marks. This proves the rule by induction, also under binders.
+for each marked contraction that actually occurs. Use fresh names, avoiding capture of any free variables of the replacements. Write $M^*$ for a state with these replacements. After $s$ steps the invariant is $M_0^*\beq M_s^*$. It suffices to check each step. This is the displayed equation for a marked step. No step occurs strictly inside a mark. Otherwise the contraction is disjoint or encloses whole marks. At an enclosing redex the operator is an abstraction, hence cannot itself be a mark. Closed marks contain no occurrence of its bound variable. Consequently the changed substitution copies or discards precisely the same marks. Thus the invariant holds also under binders.
 
 At $W$ the two sets of marked sites are disjoint. No $R_i$ contains a proper redex and $R_i\ne R_j$ as syntax because the normal tags differ. Replace each marked occurrence by a fresh free variable, one name per history. This gives an untyped term with at most two free names. Write $C[A,B]$ for simultaneous capture-avoiding substitution in this term. Either name may occur repeatedly or be absent. Filling both with $R_i,R_j$ restores $W$. Apply the rule separately with $A_d=K(X)$ at every generation. Since $K(X)\,w_i\go X$, every fixed $X$ of $G$ satisfies
 \[
@@ -145,9 +145,9 @@ Induct on the view to see that $J$ directly shows it. During descent every visib
 Thus $D\obs v$, as claimed. \hfill$\square$
 
 \sect{7\quad Finish the separation}
-Set $D=C[U_{i,N}(a),U_{j,N}(b)]$. For every fixed $Z$ of $G$ we have $U_{n,N}(Z)\beq K(Z)$ by induction using Section 3. Section 5 therefore gives both premises of the lemma. Hence $D\obs v$. Substituting closed terms for the two free variables preserves a closed view. Substitute in the witnessing reduction, noting that all visible heads are bound.
+Set $D=C[U_{i,N}(a),U_{j,N}(b)]$. For every fixed $Z$ of $G$ we have $U_{n,N}(Z)\beq K(Z)$ by induction using Section 3. Section 5 therefore gives both premises of the lemma. Hence $D\obs v$. Substituting closed terms for the two free variables preserves a closed view. Each step remains a step after substitution. At a root redex this is the substitution composition law with a fresh binder, and the other positions follow by congruence. In the final display all visible heads stay bound.
 
 For any fixed $Y$ of $G$ substitute $a:=Y$, $b:=T_j$. The result is convertible to $C[K(Y),R_j]\beq Y$ by (1). Thus $Y\obs v$. A collision forces all solutions to agree on every view. If two differ, all $T_n$ are pairwise inequivalent. So are the $F$-solutions $L(T_n)$, since applying $B$ would take any equality back to the original $T_n$ classes. \hfill$\square$
 
-{\small For reduction under substitution see \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{Endrullis and de Vrijer, Theorems 6, 22--23}. See \lean{View}{80}{Mask.pull}, \lean{View}{278}{twoAxes}, \lean{}{147}{openCut} and \lean{}{180}{collisionViews}.}
+{\small For reduction under substitution see \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{Endrullis and de Vrijer, Theorems 6, 22--23}. Lean links are pinned to proof revision \texttt{f7ff14d}. See \lean{View}{80}{Mask.pull}, \lean{View}{278}{twoAxes}, \lean{}{147}{openCut} and \lean{}{180}{collisionViews}.}
 \end{document}
