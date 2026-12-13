@@ -1968,3 +1968,12 @@ whether the supplied points are tagged, use X at Church zero, one
 and two. Pairwise inequivalence leaves at least one third class.
 For a fixed missing string this is one program for the whole family,
 including classifiers simulating that program on their own syntax.
+
+## Seventeenth follow-up outline: overlapping tests and unbounded markers
+
+Strengthen the test by putting the parameter in an ignored argument
+and supplying the stage variable immediately after self-application.
+Check the two surviving head abstractions, the positions of the free
+variable, and the possibility of nonnormal inputs. Count how many
+different suffixes the comparison method must cover at each length.
+Check exactly what information the selecting program needs.
