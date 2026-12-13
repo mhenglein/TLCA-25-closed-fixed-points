@@ -76,6 +76,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test separation in the noninjective family of C003, where a single stable position cannot suffice.
 
+- [C010: An injective combinator preserving all periodic classes](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: Test whether two different fixed classes of an injective combinator force an infinite family.
+
 ## Experiments
 
 No records yet.

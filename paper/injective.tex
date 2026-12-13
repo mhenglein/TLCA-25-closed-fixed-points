@@ -46,12 +46,12 @@ The subtle step is picking $C$ before we have $H$. We specify how $C$ compares p
 \sect{3\quad Specifying equality of the second components}
 Use \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=2}{Statman and Barendregt, \emph{Applications of Plotkin-terms}, Definition 1.1 and Theorem 1.5(i), pp.~1--2}. Suppose we can effectively list a family of computably enumerable sets of closed terms. Each set must contain every closed term convertible to any of its members. Two sets must be equal or disjoint. Their theorem gives a combinator $C$ with $C M\beq C N$ exactly when $M\beq N$ or some set contains both. The sets need not cover all inputs.
 
-For every two closed terms $G,Z$ take the set
+For closed $G,Z$ take the set below. Quantify over closed $t,X$ and integers $d$.
 \[
  W_{G,Z}=\{t:\exists X,\ d\ge1,\quad
  t\beq\pair{G}{X},\quad G^d X\beq X,\quad L X\beq Z\}.
 \]
-Use syntax codes as indices. Enumerate finite terms, positive integers and finite conversion proofs in parallel, checking the three equations. This gives the required uniform enumeration. Closure under conversion follows from the first equation.
+From the syntax of $G,Z$ produce a program which halts on $t$ when it finds witnesses. Search in parallel over closed terms, positive integers and finite conversion proofs for the three equations. Each proof is checkable step by step. Listing these program indices gives the required family. The first equation ensures closure under conversion.
 
 If $t$ lies in two sets, project its pair in both ways. This gives equal $G$-classes and equal $X$-classes, hence equal $Z$-classes. Conversion respects application, so the same witnesses work throughout both sets. Thus intersecting sets coincide. Empty sets do no harm. For $G=I=\lambda x.x$, each $X=\pair{Z}{w}$ works.
 
@@ -90,7 +90,7 @@ By (1), $L(H X)\beq F(L X)$, so each return time of $X$ works for $L X$. Convers
  w=\fp\bigl(\lambda t.R(H^d\pair{Z}{t})\bigr),
  \qquad X=\pair{Z}{w}.
 \]
-We have $L(H^d X)\beq F^d Z\beq Z$ and $R(H^d X)\beq w$ by the defining equation for $w$. Since $d$ is positive, (1) gives $H^d X$ the shape of a pair. Its two projections therefore determine it and $H^d X\beq X$. This reasoning would be invalid for an arbitrary term without the pair shape.
+We have $L(H^d X)\beq F^d Z\beq Z$ and $R(H^d X)\beq w$ by the defining equation for $w$. Since $d$ is positive, (1) gives $H^d X$ the shape of a pair. If $H^d X\beq\pair{A}{B}$, projection gives $A\beq Z$ and $B\beq w$. Congruence then gives $H^d X\beq X$. No such reconstruction rule is assumed for arbitrary terms.
 
 This proves surjectivity. Uniqueness on periodic classes makes the lift independent of the chosen $d$. Every positive return time of a projected point is therefore a return time of its periodic lift. The least periods agree. \hfill$\square$
 

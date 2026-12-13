@@ -1,8 +1,10 @@
 # TLCA 25 · Closed fixed points
 
-[Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Injective combinators](output/pdf/injective.pdf) · [Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
 **The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
+
+**It suffices to solve the problem for injective combinators.** One closed transformation preserves all fixed classes and all longer cycles up to bijection. Applied to a constant it gives an injective function with exactly one periodic class. The [three-page proof](output/pdf/injective.pdf) uses Statman and Barendregt's partition theorem. [Lean](formal/FrontierResearch/Injective.lean#L109) checks the reduction with that theorem's conclusion as an explicit hypothesis.
 
 **A single surviving copy of the argument can give an infinite family.** In λx y.y x (x x), follow the first x after y. It stays in place however the last two copies interact. The [three-page proof](output/pdf/address.pdf) gives the exact condition and also recovers the closed case of Manzonetto, Polonsky, Saurin and Simonsen's Proposition 4.4.
 
@@ -45,6 +47,7 @@ Every closed F has a fixed point and at most countably many classes. Constants a
 | All attainable counts with only nonrecurrent universal generators | [Proof and scope](research/claims/C007.md) | [representation and restrictedIff](formal/FrontierResearch/AllPoints.lean) |
 | Closed observers and several arguments | [Proof and scope](research/claims/C008.md) | [observer, tupleConstant and strictExample](formal/FrontierResearch/Contexts.lean) |
 | A stable occurrence of the argument | [Proof and scope](research/claims/C009.md) | [infinite, applied and zeroFunction](formal/FrontierResearch/Address.lean) |
+| An injective combinator with the same cycles | [Proof and scope](research/claims/C010.md) | [Conditional representation and dichotomyIff](formal/FrontierResearch/Injective.lean) |
 
 ## Check the proof
 
@@ -54,6 +57,6 @@ Use Lean 4.33.1 with Lake and leanchecker, plus Python 3.12. No external Lean pa
 python3 scripts/check_formal.py
 ```
 
-[Reproduction guide](formal/README.md) · [Stable position source](paper/address.tex) · [Observer source](paper/contexts.tex) · [Restriction source](paper/allpoints.tex) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
+[Reproduction guide](formal/README.md) · [Injective construction source](paper/injective.tex) · [Stable position source](paper/address.tex) · [Observer source](paper/contexts.tex) · [Restriction source](paper/allpoints.tex) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
 
-Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/address.tex`, `paper/contexts.tex`, `paper/allpoints.tex`, `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.
+Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/injective.tex`, `paper/address.tex`, `paper/contexts.tex`, `paper/allpoints.tex`, `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.

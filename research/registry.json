@@ -318,6 +318,27 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C010",
+      "title": "An injective combinator preserving all periodic classes",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "unassigned",
+      "next_step": "Test whether two different fixed classes of an injective combinator force an infinite family.",
+      "depends_on": [
+        "C001",
+        "A001"
+      ],
+      "evidence": [
+        "output/pdf/injective.pdf",
+        "sources/README.md",
+        "formal/FrontierResearch/Injective.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C010.md"
+      ]
     }
   ]
 }

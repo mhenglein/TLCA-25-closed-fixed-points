@@ -11,6 +11,7 @@
 * [C007](research/claims/C007.md) proves every attainable count still occurs at the type in C003 with only nonrecurrent universal generators as solutions. This does not give an example with a new count.
 * [C008](research/claims/C008.md) proves a stronger condition. Apply any closed H to a fixed number of solutions. If H gives two different classes across these tuples, every representative of every output must generate all closed terms and fail recurrence in a finite counterexample.
 * [C009](research/claims/C009.md) gives an explicit infinite family when one occurrence of the argument stays at a stable position for every filling. It also proves the closed part of MPSS Proposition 4.4 in Lean.
+* [C010](research/claims/C010.md) reduces the complete problem to injective functions. The existence of one ingredient uses Statman and Barendregt outside Lean.
 
 ## Remaining scope
 
@@ -65,7 +66,7 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 
 [Issue 16](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/16) · Codex TLCA25 / address · base 88102e5 with e5adf20 integrated. [C009](research/claims/C009.md) passed a fresh replay at 0d0f21b with 385 audited declarations. The [three-page proof](output/pdf/address.pdf) recovers the closed result of MPSS Proposition 4.4 and applies to selected occurrences under binders. See [verification](reviews/C009.md). All issue 16 paths released at handoff.
 
-## Exact remaining question
+## The remaining question for the normal family
 
 By C003 it suffices to consider G = λx y.y (x P Q), with P fixed and Q a closed code for a finite S,K,I tree. Prove that if G has two different closed fixed classes then it has a sequence of pairwise inequivalent closed solutions, or give a code with a finite number above one and classify all possible finite sizes. In this family the inputs λu v.P and λu v.u always have the same image. A single protected occurrence as in C009 would imply injectivity, so that argument cannot apply directly.
 
@@ -76,3 +77,13 @@ The next test is to track the recursive occurrence through **application** to P 
 [Issue 17](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/17) · Codex TLCA25 / stages · base 38a8219. [A008](research/approaches/A008.md) gives an exact condition for this way of ordering discoveries. Each fixed output needs exactly two input classes, every other output at most one, and no other periodic classes are allowed. This is a restriction of the proposed method. It does not follow from a finite fixed count. The construction on codes meets it, but does not produce a combinator. All issue 17 paths released at handoff.
 
 [Issue 18](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/18) tests a different way to control equal outputs using the first projection of a pair.
+
+## Injective functions
+
+[Issue 18](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/18) · Codex TLCA25 / injective · base 38a8219 with 6a7ccf2 integrated. [C010](research/claims/C010.md) uses a single published partition theorem to turn any F into an injective H with the same fixed and periodic classes up to bijection. Starting with a constant gives an injective H with exactly one periodic class. The [paper](output/pdf/injective.pdf) proves existence mathematically. [Lean](formal/FrontierResearch/Injective.lean#L109) takes the precise conclusion of the partition theorem as an explicit hypothesis. Replay at 75dfc64 passed 424 audited declarations and the [review record](reviews/C010.md) states the scope. All issue 18 paths released at handoff.
+
+## Current target
+
+It suffices to start with an injective closed H and two inequivalent closed solutions of H X =β X. Either produce a sequence of pairwise inequivalent solutions or give a finite example and determine all remaining possible counts. The simpler question whether injectivity alone forces infinitely many solutions has a negative answer by C010.
+
+The next test uses a second fixed point to try to turn a collision between tagged solutions into an equality H M =β H N with M and N known to be inequivalent. A proof must account for reductions under binders and the way a common reduct obscures whole applications. C009 gives this control from syntax. C010 proves that a left cancellation law alone does not give such a position.

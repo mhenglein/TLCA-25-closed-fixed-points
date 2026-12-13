@@ -100,3 +100,14 @@ The exact inventory for `collapse` and `twoPaths` has propext and Quot.sound. Th
 * `applied` compares the outputs on closed inputs only. `zeroFunction` recovers the closed case of MPSS Proposition 4.4. `twiceInfinite` has other occurrences of the argument, `hiddenExample` uses C007's U, and `erasedControl` confirms failure of the hypothesis and uniqueness when the position is erased.
 
 The 33 new theorem inventories use at most propext and Quot.sound. See [the audit](audit.json).
+
+## Injectivity and periodic points
+
+[Injective.lean](FrontierResearch/Injective.lean) separates the external existence theorem from the λ-calculus proof. Its [Realizes C](FrontierResearch/Injective.lean#L109) is an explicit hypothesis. The [ordinary proof](../output/pdf/injective.pdf) obtains such a term C from [Statman and Barendregt, Theorem 1.5(i)](../sources/README.md#one-injective-transformation). The module does not formalize that theorem or the enumeration of the blocks.
+
+* `Periodic` requires a positive return time. `inBlock`, `saturated` and `equalOrDisjoint` check the syntax-level partition conditions. `kernel` specializes the two implications of `Realizes` to the same first coordinate.
+* `uniformApply` and `unfoldLift` construct H from F. `mapped` proves the projection identity for every iterate. `cancelPeriodic` needs no partition. `reflects` and `injective` use the partition hypothesis.
+* `feedbackEq` and `backPeriod` construct a lift without the partition assumption. `liftPeriod` proves uniqueness under that assumption, and `samePeriods` checks every positive return time. `fixedIso` works directly on the quotient of fixed solutions. `representation` and `dichotomyIff` state the two reductions with the hypothesis visible.
+* `blockTest` gives two inequivalent occupants of one block. `noIdentity` and `noConstant` exclude those choices for C. `twoCycle` and `twoCycleLift` verify an actual period of two and exclude period one without assuming the existence of C.
+
+The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest use propext and Quot.sound. The inventory is separate from the explicit hypotheses of the theorems.
