@@ -3090,6 +3090,259 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.viewCongr",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Anchors.anchorNormal",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.ignores",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.viewAnchor",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.outsideBox",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.constCongr",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.delayApp",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.step",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.outside",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.projected",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.delayed",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.returnView",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.returnBack",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.viewBack",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.selectedCongr",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Anchors.saturatedFiber",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Anchors.fiberBox",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.subsetFiber",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.overlap",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.imageEq",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.reflectView",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.liftUnique",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.periods",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.viewHit",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.hitsFixed",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.hitInj",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.periodicMatching",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.exactPairs",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.allPeriodic",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.constantOrbit",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.singleton",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.swapSurvives",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Anchors.noConstRealizer",
+      "module": "FrontierResearch.Anchors",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }
