@@ -33,6 +33,11 @@ the data. At each Xᵢ all the changes in §2, including backwards ones,
 miss both fixed data. This holds for every observation at the two
 anchors. It even holds if there is no return.
 
+**A restriction in β.** If the return exists, its values at the
+Xᵢ must be distinct. No closed term can recover the original inputs
+at even two indices, given both labels at each. A partial algorithm
+on syntax can invert this sequence. See §7.
+
 **What a full return would imply.** Suppose one exists. Search for a
 raw pair indexing the response at each Xᵢ. All coordinates are zeros
 (no abstraction reduct). They remain pairwise different even in the
@@ -190,6 +195,13 @@ They use ordinary finite proof certificates on the original syntax.
    become equal, implement this finite assignment. All its equations
    would hold in β, so the congruence would be β itself, impossible.
    The D with no subscripts denotes the program term above.
+   In parallel allow any finite assignment of mixed slots
+   M = T(c(I,I),c(I,δ)) and data Z(p) for arbitrary closed p.
+   In the least congruence of each assignment look for an equation
+   M = Z(t) for any closed pair t. Implement the assignment on
+   success. The proof of 2 rules this out, again even if terms in
+   the assignment or t contain the waiting syntax. This extra test
+   also extends to infinite assignments by finite use.
 4. Search over closed M and any position i for M Xᵢ = c(q) and
    an abstraction reduct of a particular coordinate of q. Require
    also M Z(p) = c(p), with p = (Ω,I) for the first coordinate or
@@ -292,7 +304,55 @@ fixed classes from §1. This is a restricted comparison with
 [A018](../research/approaches/A018.md). Here we control which listed
 terms are identified, and all equations lie in P.
 
-## 7. Controls and limits
+## 7. A consequence in β about two inputs
+
+For a return R and any two distinct indices i,j, the two outputs
+R Xᵢ and R Xⱼ differ by §6. Even with both labels available there
+is **no** closed H satisfying both equations in β
+
+    H (U Xᵢ) (V Xᵢ) = Xᵢ,     H (U Xⱼ) (V Xⱼ) = Xⱼ.
+
+This concerns recovery of the **original inputs**. The two labels do
+of course give their returned data by T. The indices and H can be
+chosen after the sequence and the maps. For one index a constant
+works.
+
+Here is a stronger description. Let S ⊆ J be any two equivalences
+on the natural numbers. Add to β just
+
+    Xᵢ = Xⱼ       if i S j,
+    R Xᵢ = R Xⱼ   if i J j.
+
+The least congruence gives exactly S on the inputs, exactly J on
+the outputs, and keeps each Xᵢ outside the data. Every generator
+lies in P. The inclusion S ⊆ J is necessary by application of R.
+
+For output separation choose an arbitrary J-class. In §4 assign
+A to indices in it and B to the rest. All the equations hold in
+that congruence and the colors remain distinct. For input separation
+let M = T(c(I,I),c(I,δ)) and write R M = Z(p) by the range law.
+Assign M to a chosen S-class and Z(p) everywhere else. Now **all**
+outputs are equated, even if J was smaller, since R fixes Z(p).
+Every input equation holds. By the mixed test in §4 the chosen
+class is still disjoint from **every** datum, including Z(p).
+This proves the description by varying the chosen class.
+
+Take S equality and J universal. An inverse on two of these outputs
+would preserve their new equality and equate the two inputs, a
+contradiction. For the version with two labels, U (R X) = U X and
+V (R X) = V X by idempotence of R and slot recovery in β. Thus
+λt.H (U t) (V t) would be such an inverse. The exclusion is an
+ordinary statement in β obtained by testing the consequences of
+two hypothetical β-equations. It requires no reflection of E in
+an extension.
+
+For comparison, on just these returned data a partial algorithm on
+codes can invert the sequence. Enumerate i and β-proofs that the
+given code equals R Xᵢ. Output the code of Xᵢ at a hit. Uniqueness
+on this domain follows from §6. Thus a search on codes cannot be
+used as the missing closed observer.
+
+## 8. Controls and limits
 
 * At ordinary boxed inputs the raw change can succeed. Take
   ⟨A,e₂⟩, ⟨B,e₂⟩, ⟨Z(I,e₂),I⟩ as the three inputs. The first
@@ -306,8 +366,8 @@ terms are identified, and all equations lie in P.
   orientation at every index changes the kernel at every index.
 * The coloring conclusion by itself is too weak. One can repeat
   it on **data** by taking Xᵢ = Z(qᵢ) from the outset, using a
-  waiting term for the raw coordinates. In step 3 return the raw
-  pairs of the assigned colors. Test raw separation under P by
+  waiting term for the raw coordinates. Use only the four colors in step 3,
+  omitting the mixed test. Return the raw pairs of the assigned colors. Test raw separation under P by
   assigning distinct eⱼ as in step 5. Test absence of an abstraction
   in the waiting term as in step 1. No U,V are needed to prove
   separation of those data or first labels in the coloring argument.
