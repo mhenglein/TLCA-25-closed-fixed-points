@@ -4,6 +4,23 @@
 · [issue 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88)
 · base 6de56360b95a3093a1a43bd3f8cbcfc1ae506da3 · partial result
 
+## Current answer for issue 88
+
+**Partial result.** A point with only itself as a preimage can survive.
+There are infinitely many even on the [single classifier](#one-classifier-with-no-additional-layer)
+built for the program that returns B beside the first example.
+See the [direct counterexample](#a-genuine-self-only-answer-on-the-previous-construction).
+Every use of “self-only” here refers to β-classes of closed terms.
+
+Changing the classifier [collapses that family](#a-repair-for-arbitrary-mixtures-of-the-two-recursive-calls)
+while keeping A and B distinct. The [pair test](#simultaneous-repair-by-finite-cycles-of-pairs)
+and [mixed tests](#mixed-finite-tests-collapse-the-identity-mediated-answers)
+handle further escapes. The [final numerical example](#a-numerical-escape-from-both-forms)
+still works on the mixed version. A program that reads these literal
+templates can produce the example. No selector on arbitrary syntax
+has been established or excluded. The sections below retain the
+sequence of attempts. Each changed operator has its own A and B.
+
 ## Question and approach
 
 Use [closed pure β](../research/problem.md). Given full syntax of F,A,B
