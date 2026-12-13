@@ -160,3 +160,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A022 · Read the integer weight at intermediate reducts
 
 13 December 2026 · [issue 44](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/44) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0e6e6b6ca1350425d5d3c81904ef4d540bda44fb/research/approaches/A022.md). [A022](approaches/A022.md) extends A013 from formal expansions to arbitrary reducts of the actual classifier, even after changing the closed hidden terms. The last pending abstraction carries its payload contribution in the smaller body. The proof works even when the enumeration includes the normal singleton tested. This rules out using this particular classifier for C016. Next test a parameter-dependent construction where data tags do have extra links.
+
+### A023 · Obstruct a return along the two-sided chain
+
+13 December 2026 · [issue 45](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/45) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/300aec0285cba26724711f3d147e85f2e54b8863/research/approaches/A023.md). [A023](approaches/A023.md) uses a congruence identifying every value at one level. The calculation of A022 still reads labels modulo that congruence. Distinct codes on waiting inputs prevent the new links from joining the two protected labels at any higher level. A closed inverse is impossible here. Next consider the unrestricted equations directly, or construct a return that changes how the labels are represented.

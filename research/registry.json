@@ -808,6 +808,28 @@
       "reviews": [
         "reviews/A022.md"
       ]
+    },
+    {
+      "id": "A023",
+      "title": "Build a two-sided chain whose transports have no closed inverse",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "unassigned",
+      "next_step": "Can a retraction be constructed without reversing the transports of this particular chain?",
+      "depends_on": [
+        "C016",
+        "A017",
+        "A019",
+        "A021",
+        "A022"
+      ],
+      "evidence": [
+        "research/approaches/A023.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A023.md"
+      ]
     }
   ]
 }
