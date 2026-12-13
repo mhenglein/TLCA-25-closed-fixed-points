@@ -72,3 +72,9 @@ Checked 13 December 2026 for [A006](../research/approaches/A006.md). A computabl
 * Statman and Barendregt, [author copy, pp. 1–4](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=4), cited above. Definition 1.1 permits two indexed blocks to be equal. Definition 1.6 specifies a morphism. Proposition 1.9 excludes a general representation by application. Corollary 1.10 represents the graph by equality of **two** applications. The inverse needed to turn this into the single application in Q001 is not provided.
 
 The search included precomplete equivalences, fixed sets of endomorphisms, closed terms, Plotkin terms, Intrigila and recent λ-calculus fixed point papers. The earlier abstract result takes precedence. No inference about the unsolved single-application step follows from the absence of a result in those searches.
+
+### Observing a solution after decoding
+
+[C008](../research/claims/C008.md) uses the open perpendicular lines theorem of Endrullis and de Vrijer cited above, in the form proved in C005. The equations leave one slot free. The proof would not follow from equations tested only at closed inputs. The example uses the generator of C007. MPSS Proposition 4.4 already implies infinitely many classes for the underlying function Ω. The example tests what can be seen after adding the generator to the solutions.
+
+The search on 13 December 2026 included closed fixed points, observers, contexts, recurrent points, universal generation, Intrigila, TLCA 25 and preprints. We found no general resolution via this test. This check does not establish priority.

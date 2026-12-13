@@ -34,7 +34,7 @@ Here $H Z$ need not be a solution. We do not assume recurrence is invariant unde
 
 \textbf{Core idea.} Two equivalent solutions in a candidate sequence yield a term with two slots. Each slot, with the other filled suitably, can recover any solution. Apply $H$ \emph{before} tracking these recoveries. The restriction on $W$ lets us replace the recursion in each slot by a finite expression ending in a free variable. Two open equations then force the observed result to be constant, a contradiction.
 
-\textbf{Several arguments.} Suppose there is no infinite sequence of distinct solution classes. Apply a closed $H$ to a tuple of solutions. If any representative $W$ of the output meets either condition above, then every tuple of the same length gives the same output class. Change one argument at a time. Abstract that argument, keeping the others fixed. The theorem rules out a change in the output class, so the same $W$ works at the next step.
+\textbf{Several arguments.} Suppose there is no infinite sequence of distinct solution classes. Apply a closed $H$ to a tuple of solutions. If some representative $W$ of the output meets either condition above, then every tuple of the same length gives the same output class. Change one argument at a time. Abstract that argument, keeping the others fixed. The theorem rules out a change in the output class, so the same $W$ works at the next step.
 
 \textbf{Scope.} This strengthens the \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{recurrence} and \href{\repo/blob/\rev/output/pdf/generator.pdf}{generation} tests obtained with the identity observer. Page 4 gives an example beyond both tests and the finite head observations of \href{\repo/blob/\rev/output/pdf/bohm.pdf}{C004}. The general \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA question} remains open.
 
@@ -82,9 +82,13 @@ Choose $N$ at least both reduction lengths. In each path mark copies of the inse
 \[
                          J[A/a]\beq W\beq J[A/b].                  \tag{2}
 \]
-The unfilled variable is left free in each equation, whenever it occurs.
+In two-slot notation, renaming each unfilled variable to a single fresh $z$ gives
+\[
+                      J[A,z]\beq W,\qquad J[z,A]\beq W .
+\]
+Here $z$ is free if it occurs, and $W$ is closed.
 
-The \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines lemma} of Endrullis and de Vrijer gives agreement on all fillings. Apply it to $(\lambda a\,b.J)\,\hole\,\hole$ after renaming the remaining free variable in each equation to the same fresh name. For the direct proof see \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{C005, p.~3}. Project a reduction on each side of (2) to a closed common reduct back to $J$. Each projection may hide only spines headed by the substituted variable. Join the two projected reductions. The hiding property persists since contractions inside a hidden spine preserve its head. In the join each free $a$ must occur under a $b$-headed spine, and conversely. An outermost such head is impossible. The join is closed.
+The \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines lemma} of Endrullis and de Vrijer gives agreement on all fillings. Apply it to $(\lambda a\,b.J)\,\hole\,\hole$ with these two open equations. For the direct proof see \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{C005, p.~3}. Project a reduction on each side of (2) to a closed common reduct back to $J$. Each projection may hide only spines headed by the substituted variable. Join the two projected reductions. The hiding property persists since contractions inside a hidden spine preserve its head. In the join each free $a$ must occur under a $b$-headed spine, and conversely. An outermost such head is impossible. The join is closed.
 
 For any solution $X$ of $F$, fill $a$ by $B(X)$ and $b$ by $T_j$. By $K(T_j)\beq R_j$ and (1) this gives $H X$ up to conversion. Constancy contradicts separation. The usable $L(T_n)$ therefore give pairwise inequivalent solutions by the inverse maps. Countability follows from finite syntax. \hfill$\square$
 

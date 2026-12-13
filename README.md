@@ -1,8 +1,10 @@
 # TLCA 25 · Closed fixed points
 
-[Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
 **The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
+
+**A closed term H can reveal a difference hidden in the solutions.** Suppose H X and H Y differ under β for two solutions X and Y. If H Z for any one solution Z has a recurrent representative or one missing a closed subterm from all reducts, there are countably infinitely many fixed classes. The [four-page proof](output/pdf/contexts.pdf) includes a case where the previous tests on the solutions themselves give no answer.
 
 **Two closed fixed points that differ on a finite observation force countably infinitely many β-classes.** An observation may expose a binder, a variable with its arguments, or any finite part obtained by repeating those steps. It can stop at any point. The [five-page proof](output/pdf/bohm.pdf) gives an explicit sequence of pairwise inequivalent solutions. It also proves the published normal-point case.
 
@@ -39,6 +41,7 @@ Every closed F has a fixed point and at most countably many classes. Constants a
 | Recurrent points and unavoidable subterms | [Proof and scope](research/claims/C005.md) | [recurrentPoint and exceptionalInjection](formal/FrontierResearch/Recurrence.lean) |
 | Universal generation in every finite counterexample | [Proof and scope](research/claims/C006.md) | [missingPoint and universalReduct](formal/FrontierResearch/Generator.lean) |
 | All attainable counts with only nonrecurrent universal generators | [Proof and scope](research/claims/C007.md) | [representation and restrictedIff](formal/FrontierResearch/AllPoints.lean) |
+| Closed observers and several arguments | [Proof and scope](research/claims/C008.md) | [observer, tupleConstant and strictExample](formal/FrontierResearch/Contexts.lean) |
 
 ## Check the proof
 
@@ -48,6 +51,6 @@ Use Lean 4.33.1 with Lake and leanchecker, plus Python 3.12. No external Lean pa
 python3 scripts/check_formal.py
 ```
 
-[Reproduction guide](formal/README.md) · [Restriction source](paper/allpoints.tex) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
+[Reproduction guide](formal/README.md) · [Observer source](paper/contexts.tex) · [Restriction source](paper/allpoints.tex) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
 
-Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/allpoints.tex`, `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.
+Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/contexts.tex`, `paper/allpoints.tex`, `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.

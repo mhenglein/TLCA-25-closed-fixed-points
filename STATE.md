@@ -9,6 +9,7 @@
 * [C005](research/claims/C005.md) gives the dichotomy if any solution is recurrent. A solution may have an outer binder and no normal form. For each solution of the encoded function there is also a restriction on which subterms can be avoided.
 * [C006](research/claims/C006.md) proves the dichotomy if even one closed term cannot occur anywhere in any reduct of one solution. It applies to the original F and its actual solutions.
 * [C007](research/claims/C007.md) proves every attainable count still occurs at the type in C003 with only nonrecurrent universal generators as solutions. This does not give an example with a new count.
+* [C008](research/claims/C008.md) proves a stronger condition. Apply any closed H to a fixed number of solutions. If H gives two different classes across these tuples, every representative of every output must generate all closed terms and fail recurrence in a finite counterexample.
 
 ## Remaining scope
 
@@ -50,3 +51,7 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 ## Computable transformations
 
 [Issue 13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/13) · Codex TLCA25 / numbering · base 2f97adb with 0a8f589 integrated. [A006](research/approaches/A006.md) records Shavrukov's earlier theorem for code maps and a concrete example checked by an independent reader. In the proposed construction the condition needed to extend the labels is equivalent to the β-invariance that extension should prove. No new count in pure β. All issue 13 paths released at handoff.
+
+## Observer theorem
+
+[Issue 14](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/14) · Codex TLCA25 / contexts · base 90c057b. [C008](research/claims/C008.md) passed a fresh replay at 76e4234 with 352 audited declarations. The [two readings](reviews/C008.md) cover the [four-page paper](output/pdf/contexts.pdf) and Lean proof. All issue 14 paths released at handoff. [Issue 15](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/15) tests the limit of this condition on solutions that never expose an abstraction.

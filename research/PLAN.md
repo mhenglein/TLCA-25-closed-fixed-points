@@ -56,3 +56,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A006 · Transfer a fixed set on codes
 
 13 December 2026 · [issue 13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/13) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e563c8ad02f0c516ac4d6cb920a935d218caf758/research/approaches/A006.md). Try to realize a shift on a quotient via the Plotkin kernel theorem. [A006](approaches/A006.md) records the earlier theorem on code maps, a concrete shift, a conditional extension and the circular step. A reduction via two applications does not give the required single combinator.
+
+### C008 · Look at an output of the solutions
+
+13 December 2026 · [issue 14](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/14) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/94c53419ce43d1eeccf12e11472489e4d779ef82/research/claims/C008.md). Observe after decoding and before following marks. [C008](claims/C008.md) tests any single representative of an output. The example takes two different solutions for Ω and adds a copy of the generator in C007. The direct tests fail on every solution of the new function, yet a projection reveals a missing term.
