@@ -1,0 +1,79 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Closed fixed points of nonerasing combinators}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{a02046a196ae782b1a9ac1845a787dc229e93cde}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Relevant.lean\#L#1}{\texttt{#2}}}
+\newcommand{\core}[2]{\href{\repo/blob/\rev/formal/FrontierResearch.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\begin{document}
+\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}Closed fixed points for $\lambda I$ combinators\par}
+\medskip
+Consider $G=\lambda x.x\,x$. Applying $G$ doubles its argument. If a fixed point carries a label, unfolding it duplicates that label. Can two different labels end up in the same term? We choose labels whose origin can be read even after arbitrary reduction.
+
+\sect{1\quad Result and scope}
+A $\lambda I$-term is a finite untyped term in which every abstraction uses its bound variable. In each subterm $\lambda x.M$, the variable $x$ must occur free in $M$.
+
+\textbf{Theorem.} Let $F$ be closed and $F\beq G$ for some closed $\lambda I$-term $G$. Then there are countably infinitely many closed $X$ up to $\beta$-conversion satisfying $F\,X\beq X$.
+
+The condition is syntactic and applies to the representative $G$. For instance $(\lambda u.I)\,I$ erases $u$ but reduces to $I=\lambda t.t$. Our points belong to the full calculus. We allow reduction under binders, use capture-avoiding substitution and take bound names up to renaming. No $\eta$-rule is used. See \lean{15}{LambdaI} and \lean{273}{infiniteOfLambdaI}.
+
+\sect{2\quad Put a label inside a fixed point}
+Let $s_0(t)=t$ and $s_{i+1}(t)=t\,s_i(t)$. Choose
+\[
+ e_i=\lambda t.s_i(t), \qquad
+ \Omega=(\lambda x.x\,x)(\lambda x.x\,x),\qquad
+ P_i=\Omega\,(\lambda z.e_i).
+\]
+The entire $P_i$ can only reduce to itself. It cannot become an abstraction. Its right child has an unused binder, which will identify it inside any reduct.
+
+With fresh variables, put
+\[
+ D=\lambda d\,p.G\,(d\,d\,p),\qquad X_i=D\,D\,P_i .
+\]
+Two contractions give $X_i\to_\beta(\lambda p.G\,(D\,D\,p))\,P_i\to_\beta G\,X_i$. Thus $F\,X_i\beq X_i$. For the opening example, one more contraction gives $X_i\,X_i$. For example, set
+\[
+ \begin{aligned}
+ X_0&=D\,D\bigl(\Omega\,(\lambda z.\lambda t.t)\bigr) &\many{}& X_0\,X_0,\\
+ X_1&=D\,D\bigl(\Omega\,(\lambda z.\lambda t.t\,t)\bigr) &\many{}& X_1\,X_1.
+ \end{aligned}
+\]
+The body just below the unused binder records the index. In each row both copies have the same body there. See \lean{236}{seed} and \lean{241}{solutionFixed}.
+
+Simply using different free variables as labels would leave the points open. Using different closed labels gives distinct syntax, but the remaining issue is whether two points can have a common reduct. We prove a separation lemma that works for any open $\lambda I$-term using its input.
+
+\newpage
+\topline{Why the label survives}
+\sect{3\quad The separation lemma}
+\textbf{Lemma.} Let $M$ be a $\lambda I$-term whose only free variable is $x$, occurring at least once. If $M[P_i/x]\beq M[P_j/x]$, then $i=j$.
+
+\textbf{Preservation.} In a redex $(\lambda y.B)\,A$ of a $\lambda I$-term, $y$ occurs free in $B$. Thus the free variables after contraction are exactly
+\[
+   \bigl(\mathrm{FV}(B)\setminus\{y\}\bigr)\cup\mathrm{FV}(A).
+\]
+This is also the set before contraction. Substitution keeps every use of an inner binder, after renaming it away from the argument. Every copied abstraction of $A$ keeps its own uses. Binders outside the redex still see the same free variables. By induction, every reduct of $M$ is a $\lambda I$-term still using $x$. See \lean{49}{preserve} and \lean{72}{retained}.
+
+\textbf{Lift a reduction.} Induct on its length, starting with $M[P_i/x]$. At a term $N[P_i/x]$, mark all the copies inserted for $x$. A step inside a mark leaves it unchanged. A disjoint step is already a step of $N$. A redex cannot use a mark as an abstraction to consume an outside argument. The only remaining case is a redex containing marks in its body or argument. Its contraction lifts by
+\[
+   B[P_i/x]\,[A[P_i/x]/y]=(B[A/y])[P_i/x]
+\]
+with $y$ fresh for $x,P_i$. Each use of $y$ receives a whole copy of the marked argument. This gives the next lifted term, even with duplication. Thus every reduct is $N[P_i/x]$ for some $M\many N$. The \lean{132}{Filling.step} and \lean{160}{Filling.pull} proofs allow simultaneous contractions too.
+
+\textbf{Read the label.} By \core{244}{churchRosser}, take a common reduct. It has two descriptions $N[P_i/x]$ and $N'[P_j/x]$. Since $N$ still uses $x$, the first contains a whole copy of $P_i$, hence an occurrence of $\lambda z.e_i$ with unused binder. In the second, $N'$ is in $\lambda I$ and inserting a closed term for $x$ destroys no bound occurrence. Inside $P_j$ the \emph{only} unused binder is the one in $\lambda z.e_j$. Hence $e_i$ and $e_j$ coincide up to renaming. Counting their applications gives $i=j$. See \lean{181}{Filling.noVacuous}, \lean{200}{compare} and \lean{223}{separate}.
+
+Apply the lemma to $D\,D\,x$. It uses $x$, and $D$ is in $\lambda I$. This proves \lean{257}{solutionInj}. Finite syntax gives the \core{415}{countable} upper bound. \hfill$\square$
+
+In fact no $X_i$ is convertible to a $\lambda I$-term. A common reduct would both contain the unused binder and be in $\lambda I$. The result concerns closed points in the full calculus.
+\sect{4\quad Boundary and sources}
+\small
+For $F=\lambda x.\lambda t.t$ the argument disappears and there is one class. The general \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{question of Intrigila} remains open here. For closed classes and related parameterized recursion see \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=7}{Manzonetto, Polonsky, Saurin and Simonsen, pp.~7--8}. For preservation in $\lambda I$ see \href{https://doi.org/10.4230/LIPIcs.FSCD.2025.12}{Cerda, Manzonetto and Saurin, \S2.2}. No priority claim.
+\end{document}
