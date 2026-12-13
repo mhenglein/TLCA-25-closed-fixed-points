@@ -852,6 +852,53 @@
       "reviews": [
         "reviews/A024.md"
       ]
+    },
+    {
+      "id": "C019",
+      "title": "A smaller common reduct separates closed fixed classes",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "unassigned",
+      "next_step": "Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C005",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/Shorten.lean",
+        "output/pdf/shorten.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C019.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Unlisted inputs and infinitely many fixed classes of a Plotkin term",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "unassigned",
+      "next_step": "Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.",
+      "depends_on": [
+        "C019",
+        "A022",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Payload.lean",
+        "output/pdf/payload.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C020.md"
+      ]
     }
   ]
 }

@@ -20,6 +20,8 @@
 * [C016](research/claims/C016.md) proves the exact finite count on an invariant range and the two laws needed to extend it. Only the restricted count has the required existence proof.
 * [C017](research/claims/C017.md) gives infinitely many closed fixed classes if F has a closed λI representative. Thus a finite counterexample would have an unused binder in every representative.
 * [C018](research/claims/C018.md) shows the exact normal function from C007 has just one unused binder. Every attainable count already occurs with this restriction.
+* [C019](research/claims/C019.md) separates the tagged points of a two-binder function if common reducts of their outputs always give smaller common reducts of the points.
+* [C020](research/claims/C020.md) verifies the decrease for the explicit classifier when the first input is unlisted. If no listed input is fixed, the count is infinite.
 
 ## Remaining scope
 
@@ -207,3 +209,11 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## The explicit sparse classifier
 
 [Issue 46](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/46) · Codex TLCA25 / offblock · base ffaea00 with 5835ae2 integrated. [A024](research/approaches/A024.md) gives infinitely many exact d-cycles at every d ≥ 1 for the explicit C016 maps P and L after P with the direct sparse enumeration. For C itself it suffices that no Cᵈ-fixed class is listed. This still leaves the listed case in A003. See the [independent readings](reviews/A024.md). All issue 46 paths released at handoff.
+
+## Smaller common reducts
+
+[Issue 47](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/47) · Codex TLCA25 / shorten · base ffaea00 with afa9ec1 integrated. [C019](research/claims/C019.md) proves a sufficient condition for infinitely many fixed classes using an exact reduction endpoint. The [two-page proof](output/pdf/shorten.pdf) and [checks](reviews/C019.md) distinguish a smaller common reduct from a smaller equivalent term. All issue 47 paths released at handoff.
+
+## Reading a closed input in a Plotkin term
+
+[Issue 48](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/48) · Codex TLCA25 / payload · base 724fea7 with 56b5dab integrated. [C020](research/claims/C020.md) covers arbitrary closed list parameters, including a constant list and lists of Church pairs. [The paper](output/pdf/payload.pdf) and [two readings](reviews/C020.md) explain why unrestricted recovery fails on two listed inputs. This does not give two fixed classes with finite total count. All issue 48 paths released at handoff.
