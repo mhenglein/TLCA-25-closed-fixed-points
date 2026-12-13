@@ -234,3 +234,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Disjoint comparisons inside a classifier
 
 [Issue 52](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/52) · Codex TLCA25 / ordered · base d7af56e with fe6ee9e integrated. [A027](research/approaches/A027.md) refines C021 to an alternating path with disjoint joining terms of strictly smaller total size. Its converse realizes an ordered certificate. Combining adjacent joins can still cost arbitrarily more nodes. The [review](reviews/A027.md) covers the pending binder and the number of items in the tail. This is an ordinary proof. All issue 52 paths released at handoff.
+
+## Two lists and a spare argument
+
+[Issue 53](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/53) · Codex TLCA25 / layers · base aefaae9 with 6296292 integrated. [A028](research/approaches/A028.md) merges each of the tested rotations for all closed arguments, while protecting n prescribed fixed classes. One more unused argument gives infinitely many other classes and cycles of each positive period. This is an [ordinary proof](reviews/A028.md) about specified implementations. It leaves Q001 open. All issue 53 paths released at handoff.

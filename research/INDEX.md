@@ -114,6 +114,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the joins at successive turns be kept separate while retaining enough syntax to read the next two labels?
 
+- [A028: Merging rotations with arbitrary arguments and separating a padded family](../research/approaches/A028.md) (completed)
+  - Owner: unassigned
+  - Next: Can every open fixed point combinator select a single closed class while other classes survive?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

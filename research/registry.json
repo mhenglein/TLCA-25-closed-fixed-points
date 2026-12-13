@@ -998,6 +998,31 @@
       "reviews": [
         "reviews/A027.md"
       ]
+    },
+    {
+      "id": "A028",
+      "title": "Merging rotations with arbitrary arguments and separating a padded family",
+      "status": "completed",
+      "path": "research/approaches/A028.md",
+      "owner": "unassigned",
+      "next_step": "Can every open fixed point combinator select a single closed class while other classes survive?",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A024",
+        "A025",
+        "A027",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A028.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A028.md"
+      ]
     }
   ]
 }

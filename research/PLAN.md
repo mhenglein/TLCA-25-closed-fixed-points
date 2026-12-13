@@ -192,3 +192,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A027 · Read the order of links
 
 13 December 2026 · [issue 52](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/52) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/813c2b25526f9540560de18fd45844cec19482fa/research/approaches/A027.md). [A027](approaches/A027.md) keeps both marked positions at the first differing stage. Each supplies a disjoint subterm for the next comparison. The converse builds the term containing the chosen joins. For the return problem of A020 the new joins can still touch earlier ones. Next seek a way to preserve the syntax needed at the next turn without combining them.
+
+### A028 · Force a whole family to agree
+
+13 December 2026 · [issue 53](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/53) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/895fa5ca30ed82ffd8cb7aa9c1e074a5690fef99/research/approaches/A028.md). [A028](approaches/A028.md) uses two classifiers. It identifies rotations of any chosen bounded set of lengths, for all closed arguments at once, while another family with a dummy argument escapes. Test whether one can cover all uniform choices at a free function variable simultaneously.
