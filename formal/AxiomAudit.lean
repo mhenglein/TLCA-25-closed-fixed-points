@@ -1,6 +1,7 @@
 import FrontierResearch.Factor
 import FrontierResearch.Head
 import FrontierResearch
+import FrontierResearch.BohmView
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -114,3 +115,27 @@ import FrontierResearch
 #print axioms FrontierResearch.Factor.normalRigid
 #print axioms FrontierResearch.Factor.packOmegaRigid
 #print axioms FrontierResearch.Factor.noNormalPoint
+#print axioms FrontierResearch.Bohm.Head.rename
+#print axioms FrontierResearch.Bohm.Head.subst
+#print axioms FrontierResearch.Bohm.Head.par
+#print axioms FrontierResearch.Bohm.Mask.rename
+#print axioms FrontierResearch.Bohm.Mask.subst
+#print axioms FrontierResearch.Bohm.Mask.id
+#print axioms FrontierResearch.Bohm.Mask.inst
+#print axioms FrontierResearch.Bohm.Mask.pull
+#print axioms FrontierResearch.Bohm.Mask.pullRed
+#print axioms FrontierResearch.Bohm.See.headed
+#print axioms FrontierResearch.Bohm.See.par
+#print axioms FrontierResearch.Bohm.See.red
+#print axioms FrontierResearch.Bohm.Mask.project
+#print axioms FrontierResearch.Bohm.See.onlyHole
+#print axioms FrontierResearch.Bohm.avoidSome
+#print axioms FrontierResearch.Bohm.See.combine
+#print axioms FrontierResearch.Bohm.Observes.beta
+#print axioms FrontierResearch.Bohm.See.instantiate
+#print axioms FrontierResearch.Bohm.Observes.instantiate
+#print axioms FrontierResearch.Bohm.twoAxes
+#print axioms FrontierResearch.Bohm.fullHead
+#print axioms FrontierResearch.Bohm.fullSee
+#print axioms FrontierResearch.Bohm.seeFull
+#print axioms FrontierResearch.Bohm.normalDetermines

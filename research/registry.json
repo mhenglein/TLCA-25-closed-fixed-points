@@ -126,6 +126,23 @@
         "research/approaches/A004.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "Different finite head observations force infinitely many classes",
+      "status": "conjectured",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA25 / bohm",
+      "next_step": "Prove the marked reduction and finite cut, then check the exact conclusion.",
+      "depends_on": [
+        "C003",
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BohmView.lean",
+        "research/PLAN.md"
+      ],
+      "reviews": []
     }
   ]
 }

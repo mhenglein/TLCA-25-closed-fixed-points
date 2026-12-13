@@ -793,6 +793,152 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.Head.rename",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Head.subst",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Head.par",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.rename",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.subst",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.id",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.inst",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.pull",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.pullRed",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.See.headed",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.See.par",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.See.red",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Mask.project",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.See.onlyHole",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.avoidSome",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.See.combine",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.Observes.beta",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.See.instantiate",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Bohm.Observes.instantiate",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.twoAxes",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.fullHead",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.fullSee",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.seeFull",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Bohm.normalDetermines",
+      "module": "FrontierResearch.BohmView",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

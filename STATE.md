@@ -21,3 +21,7 @@ The later-head case can encode an arbitrary equation even when the input occurs 
 * [A004](research/approaches/A004.md) shows how a normal solution can be consumed and reproduced at the same size. [Issue 7](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/7) records the independent test. The published normal-point theorem remains external.
 
 The handoffs for issues 6 and 7 release the attempt paths. No general solution or priority claim.
+
+## In progress
+
+[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) tests whether the normal encoding repairs A002. The local substitution theorem passed its Lean check. The fixed-point implication is pending.

@@ -36,6 +36,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide whether two inequivalent solutions in this family imply infinitely many.
 
+- [C004: Different finite head observations force infinitely many classes](../research/claims/C004.md) (conjectured)
+  - Owner: Codex TLCA25 / bohm
+  - Next: Prove the marked reduction and finite cut, then check the exact conclusion.
+
 ## Experiments
 
 No records yet.
