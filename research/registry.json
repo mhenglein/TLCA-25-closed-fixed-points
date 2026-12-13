@@ -1658,7 +1658,7 @@
       "status": "completed",
       "path": "research/approaches/A051.md",
       "owner": "unassigned",
-      "next_step": "Test projection of the padded tags for the unchanged C022 example.",
+      "next_step": "Test the effect of changing the observer while holding the seed fixed.",
       "depends_on": [
         "A046",
         "A047",
@@ -1725,6 +1725,149 @@
       ],
       "reviews": [
         "reviews/C025.md"
+      ]
+    },
+    {
+      "id": "A052",
+      "title": "What must a third-class selector do on a singleton?",
+      "status": "completed",
+      "path": "research/approaches/A052.md",
+      "owner": "unassigned",
+      "next_step": "Control arbitrary syntax-dependent guesses while preserving two supplied classes.",
+      "depends_on": [
+        "A029",
+        "A047",
+        "A048",
+        "C025"
+      ],
+      "evidence": [
+        "research/approaches/A052.md",
+        "notes/third.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A052.md"
+      ]
+    },
+    {
+      "id": "A053",
+      "title": "Are the two equations enough for simultaneous changes?",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "unassigned",
+      "next_step": "Test whether a change of representation can guarantee a fixed table in the finite case.",
+      "depends_on": [
+        "C010",
+        "C012",
+        "C021",
+        "C022",
+        "A047",
+        "A051"
+      ],
+      "evidence": [
+        "research/approaches/A053.md",
+        "notes/axes.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A053.md"
+      ]
+    },
+    {
+      "id": "A054",
+      "title": "The exact equivalence on nonempty lists of payloads",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "unassigned",
+      "next_step": "Test whether spacing the selected positions separates different simultaneous changes.",
+      "depends_on": [
+        "A027",
+        "C021",
+        "C022",
+        "A047",
+        "A053"
+      ],
+      "evidence": [
+        "research/approaches/A054.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A054.md"
+      ]
+    },
+    {
+      "id": "A056",
+      "title": "Distinguishing all simultaneous changes of two or more inputs",
+      "status": "completed",
+      "path": "research/approaches/A056.md",
+      "owner": "unassigned",
+      "next_step": "Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.",
+      "depends_on": [
+        "A053",
+        "A054",
+        "C012"
+      ],
+      "evidence": [
+        "research/approaches/A056.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A056.md"
+      ]
+    },
+    {
+      "id": "A055",
+      "title": "Where the padded solutions of the unchanged construction can land",
+      "status": "completed",
+      "path": "research/approaches/A055.md",
+      "owner": "unassigned",
+      "next_step": "Can one dispense with inverse maps if the observer reaches just two selected targets?",
+      "depends_on": [
+        "C022",
+        "A043",
+        "A046",
+        "A051"
+      ],
+      "evidence": [
+        "research/approaches/A055.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Membership.lean",
+        "formal/FrontierResearch/DuplicationGroups/Escapes.lean",
+        "formal/FrontierResearch/DuplicationGroups/Jump.lean",
+        "formal/FrontierResearch/DuplicationGroups/Unary.lean",
+        "formal/FrontierResearch/DuplicationGroups/Mixed.lean",
+        "formal/FrontierResearch/DuplicationGroups/Rows.lean",
+        "formal/FrontierResearch/DuplicationGroups/Exclusion.lean",
+        "formal/FrontierResearch/DuplicationGroups/Views.lean",
+        "formal/FrontierResearch/DuplicationGroups/Normal.lean",
+        "formal/FrontierResearch/DuplicationGroups/Across.lean",
+        "formal/FrontierResearch/DuplicationGroups/Bilateral.lean",
+        "formal/FrontierResearch/DuplicationGroups/Distinct.lean",
+        "formal/audit.json",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A055.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Can two internal reductions assemble a new seed?",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "unassigned",
+      "next_step": "Retain both step orders as a control on claims about literal seed sites.",
+      "depends_on": [
+        "A055",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/run_e003.py",
+        "experiments/duplication-groups/operands.py",
+        "results/duplication-groups/operands.json"
+      ],
+      "reviews": [
+        "reviews/A055.md"
       ]
     }
   ]

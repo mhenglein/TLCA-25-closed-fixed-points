@@ -20,6 +20,8 @@ Separately test [C022](../research/claims/C022.md) and order-three transfers. Tr
 
 There is another G under the same restrictions with countably infinitely many classes and at most one group per class for the identity observation. That bound is attained. Thus unbounded multiplicity at one class is consistent with infinitely many other classes. It does not decide [Q001](../research/questions/Q001.md). Neither example bounds or enumerates the fixed points by restricting the solutions to typed terms.
 
+**For the unchanged A043 image of C022 the answer is zero at the lifted canonical class.** [Section 8](#8-no-padded-tag-of-the-unchanged-image-is-canonical) proves that no actual padded solution projects to that class. [Section 9](#9-testing-the-known-escape-classes) excludes the known escape family too, even with arbitrary closed tags. [Section 12](#12-the-projected-padded-points-are-pairwise-distinct) proves that different indices give different projections. At each hit the sharp bound for direct groups is one. [Section 13](#13-testing-the-projection-against-direct-c022-tags) shows that the projected family and C022's own direct padded family are disjoint.
+
 Sections 1 and 2 give a general test and the sharp bound for the identity example. Sections 3 and 4 construct the unbounded example. Section 5 tests C022 itself. Proofs use pure β, capture-free substitution, fresh bound names and finite terms up to renaming. Application associates left. Arrows →* allow zero or more steps anywhere. Write ≃ for β-conversion.
 
 ## 1. Which sites count together?
@@ -202,13 +204,13 @@ If z ≃ layerᵢ(z), then U = readᵢ★(z) satisfies U ≃ T U. At a fresh var
 
 For any order-three image of C with closed maps p down and q up inducing inverse bijections on fixed classes, use H after q as the observer at C. The lifted anchor is q(X). Every fixed target Z of the image has p(Z) fixed by C and q(p(Z)) ≃ Z. The same literal canonical seeds Rᵢ★ therefore work with A(λf.p(Z)) in all representatives of H(q(X)), eventually in every continuation. An image escape still cannot be reached by the bare equation from a lifted canonical call, since projecting would identify that escape with X. The two-sided identity transfers by §2. `Uniform.lifted` checks the positive conclusion assuming the two closed maps. This applies to [A037](../research/approaches/A037.md), A043 and the explicit closed selector maps in [C023](../research/claims/C023.md).
 
-For the direct test at q(X) this yields an exact conditional conclusion. If even **one** padded tag of the image lands there, arbitrarily many groups of that one index work by §2. If no tag lands there, the maximum is zero. No assertion about the number of distinct padded indices there follows. In particular the membership of the actual padded tags of the specific C022 and its unchanged A043 image in their respective anchor classes is not determined here. Section 3 establishes that membership for a different, explicitly constructed classifier and its own A043 image.
+For the direct test at q(X) this yields an exact conditional conclusion. If even **one** padded tag of the image lands there, arbitrarily many groups of that one index work by §2. If no tag lands there, the maximum is zero. No assertion about the number of distinct padded indices there follows. The first handoff left membership for C022 and its unchanged A043 image open. Section 8 now excludes every padded tag at both anchors. Section 3 establishes that membership for a different, explicitly constructed classifier and its own A043 image.
 
 ## 6. Checks, scope and next question
 
 **Ordinary proof.** The order-three construction uses the A043 compiler, the two open forward paths, the computation of both syntax trees, [A047 at d27299a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d27299a50db56f95efed086c67b18f8845517803/research/approaches/A047.md) and the protected position of the lift. The A047 proof is a separate dependency outside this base. These arguments and the application to every actual image need mathematical review before integration. No claim in the shared records has been changed.
 
-**Lean.** The [eight modules](../formal/FrontierResearch/DuplicationGroups/) cover replay, extraction and construction of the binary context, the sharp identity control, canonical calls in C022 and the conditional transfer and retention statements. In particular `Transfer.obstruction` assumes the inverse maps, the two literal list equations and infinitude of the classifier. `Retention.forced` assumes the protected place, the equations at entry zero and a point separated by the projection. The [scoped check](../experiments/duplication-groups/check_formal.py) compares exact types and axioms for [110 declarations](../results/duplication-groups/declarations.txt), including 83 theorems, then runs `leanchecker` on each module. Of the 110, 37 use no axioms, one uses only `Quot.sound`, 67 use it with `propext` and five also use `Classical.choice`. The shared audit and import list are unchanged.
+**Lean at [the first handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/f1e61fa44c17686ef17bde210dd8c3498167f3b5/formal/FrontierResearch/DuplicationGroups).** The eight original modules cover replay, extraction and construction of the binary context, the sharp identity control, canonical calls in C022 and the conditional transfer and retention statements. In particular `Transfer.obstruction` assumes the inverse maps, the two literal list equations and infinitude of the classifier. `Retention.forced` assumes the protected place, the equations at entry zero and a point separated by the projection. The [scoped check](../experiments/duplication-groups/check_formal.py) compares exact types and axioms for [110 declarations](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/f1e61fa44c17686ef17bde210dd8c3498167f3b5/results/duplication-groups/declarations.txt), including 83 theorems, then runs `leanchecker` on each module. Of the 110, 37 use no axioms, one uses only `Quot.sound`, 67 use it with `propext` and five also use `Classical.choice`. The shared audit and import list are unchanged.
 
 **Finite diagnostics.** The [control](../experiments/duplication-groups/control.py) checks five fixed S,K trees, with no random input. It constructs the normal syntax, checks closure and counts every binder. For the supply test it substitutes V = d d with d = λv.Q (v v), so V → Q V. The [recorded results](../results/duplication-groups/control.json) give nine steps from V to B(W) in each case and 60, 116, 176, 206 and 348 steps from Z to T(S,K) Z. Each de Bruijn step is replayed independently with names using the [E001 checker](../experiments/fixed-descent/control.py). Negative controls distinguish K I from I and copy E001's R₂(I) in Ω a a, where changing either site leaves the other and the inert head. These tests do not run the self-description or establish the general typing, cost or separation claims. The limit is 512 contractions per selected segment. A stopped path or exhausted bound is UNKNOWN.
 
@@ -217,9 +219,291 @@ From a clean committed checkout with Python 3.12.5 and Lean 4.33.1 run
     out=$(mktemp -d /tmp/tlca25-duplication-XXXXXX)
     python3.12 experiments/duplication-groups/control.py > "$out/control.json"
     cmp results/duplication-groups/control.json "$out/control.json"
+    python3.12 experiments/duplication-groups/operands.py > "$out/operands.json"
+    cmp results/duplication-groups/operands.json "$out/operands.json"
     LEAN_NUM_THREADS=1 python3.12 experiments/duplication-groups/check_formal.py
     LEAN_NUM_THREADS=1 python3.12 scripts/reproduce.py --formal --output "$out/base"
 
-The last command checks the existing shared inventory in a new checkout and records source hashes. The first two checks cover the new paths separately. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the revision and handoff.
+The last command checks the existing shared inventory in a new checkout and records source hashes. The two finite tests and the scoped Lean check cover the new paths separately. Sections 10 and 14 give the inventories at the later handoffs. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the revision and handoff.
 
-**Next question.** Does any actual padded solution of the unchanged A043 image of C022 project into C022's canonical class? A positive answer suffices for arbitrarily many groups at that image class. Even then, a separate argument would be needed for different indices. The general finite case of [Q001](../research/questions/Q001.md) remains open.
+**Question from the first handoff.** Does any actual padded solution of the unchanged A043 image of C022 project into C022's canonical class? See §§7–9 for the answer. The general finite case of [Q001](../research/questions/Q001.md) remains open.
+
+## 7. Follow-up route for the unchanged image
+
+Starting from [the question at f1e61fa](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/f1e61fa44c17686ef17bde210dd8c3498167f3b5/notes/duplication-groups.md#6-checks-scope-and-next-question), keep C022 and the A043 maps unchanged. Try to exclude *any* projected tag from the canonical class. If equality holds, the direct test can redirect a reduct of the canonical point to a chosen escape. To refute this, allow even more edits on just the canonical side of a comparison. Check that the edit preserves finite head observations, factor the resulting reductions to their exact endpoints, and follow the untouched escape through the list. The delicate case is a newly assembled seed at the head, before the generic call exposes its argument. Check that case on open terms and test the need for the observation hypothesis.
+
+## 8. No padded tag of the unchanged image is canonical
+
+**Theorem (ordinary proof).** Let C be any of the actual C022 functions `Canonical.outer (Canonical.data m)`, with any chooser satisfying [Choices.Menu](../formal/FrontierResearch/Choices.lean). Use A043 on **this C**, without the self-description of §3. Let G be its output, π its projection and ι its lift. For every i and every closed fixed point combinator Y,
+
+    π(Tᵢ) ≄ Y C,       Tᵢ ≄ ι(E t₀).
+
+Here Tᵢ is literally the §1 padded solution for G. The same conclusion holds for the direct padded solutions of C itself, using the identity for both maps. More generally G may be any closed program with a closed projection and lift inducing inverse maps on all closed fixed classes of C and G. Thus the result includes the other definable transfers in §5. It settles the membership question there and in §6. This exclusion alone does not count distinct classes among the Tᵢ. Section 12 separates them. As in [C022](../research/claims/C022.md#scope), an open generator with a closed output representative would give a closed generator of that same class by closing its free names with I.
+
+**Instantiation of the maps.** In [A043 §§1–4](../research/approaches/A043.md), add a subscript 43 to the names there to avoid clashes. Use the closed abstractions of
+
+    π(X)  = R₄₃(U₄₃(D₄₃(X)))
+    ι(Z) = C₄₃(B₄₃(A₄₃(Z))).
+
+On a fixed input to G, D₄₃ lands at a fixed point of Q₄₃. Every such point lies in the image of B₄₃ because Q₄₃ always produces that shape. U₄₃ therefore recovers a fixed point of H₄₃, itself in the image of A₄₃. R₄₃ recovers a fixed point of C. Conversely the three constructors carry fixed points up in reverse order. The first two inverse checks are R₄₃ ∘ A₄₃ and U₄₃ ∘ B₄₃, using the two image facts in the other direction. The final composites D₄₃ ∘ C₄₃ and C₄₃ ∘ D₄₃ act by two iterations of Q₄₃ and G respectively, hence as identity on the required classes. Congruence follows from application. These are precisely the [six fields of Maps](../formal/FrontierResearch/DuplicationGroups/Transfer.lean#L11). This instantiation uses the ordinary A043 proof. It does not assume that a designated site survives the compilation.
+
+The proof will separate a *modified computation* of a canonical point from an ordinary computation of one escape point. All fixed point claims and all equalities in the theorem still use only pure β. The modifications serve only to compare finite syntactic histories.
+
+### The one change that equality would allow
+
+Write X for entry zero of C022. Fix any one of the [escape points](../formal/FrontierResearch/Canonical.lean#L195) D and put Y₁ = ι(D), a fixed point of G. For a proposed index i let V be the closed normal half Vᵢ of §1 for G, R = V V and B = A(Y₁). We allow a step at **any** literal R, replacing it by B. Write ⇒* for finite sequences of these edits and ordinary β-steps, in all contexts. Both R and B are closed.
+
+Suppose π(Tᵢ) ≃ X. Take X →* U ←* π(Tᵢ). By §1 and [Live.advance](../formal/FrontierResearch/FixedDescent/Live.lean), some disjoint occurrences of R in U can be changed to B. This gives U ⇒* U′ ≃ π(Y₁) ≃ D. Join U′ and D by ordinary β. Thus there is a finite term Z with
+
+    X ⇒* Z ←* D.                                                   (3)
+
+Only the direct test on the observed point π(Tᵢ) is used. We do not transport an edit through an inverse map. We will rule out (3), even if new copies of R are edited anywhere along the first path.
+
+### Observations unchanged by the edit
+
+Use [finite views](../formal/FrontierResearch/BohmView.lean#L123) with holes. An observation may see a λ, or a variable with an exact number of arguments and views of the arguments, after finitely many β-steps. This includes any prescribed β-normal form in full, and each test for n successive unary applications of a free variable f.
+
+Call a term hidden if after **any** substitution for its free variables it cannot reach either a λ or a variable head by β. The body of the inner classifier, before binding a, is hidden. Indeed with any terms substituted, each complete eight-step block starts another stage with a new current entry and a longer tail. At all intermediate stops the head is an abstraction with at least one argument. The head steps never inspect a, the payload or the tail. Ordinary [weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284) excludes any other weak head form.
+
+Changing one hidden term to another preserves every finite view in any context. Mark the two terms in the same position. A step within a mark can be ignored on the other side, since reducts stay hidden. Other steps use the same redex on both sides. A hidden term cannot supply its operator across the boundary. Substitution preserves hiding and may copy or discard marks. A view at the endpoint can see at most a hole on entering a mark. Run this in both directions. The conclusion also holds up to β on either side by confluence.
+
+In particular every fixed Z′ of C is convertible to C Z′, hence to
+
+    box(L(Z′)) = λv.v (λa.item 0 Z′).
+
+Only the hidden body after λa varies. By the inverse maps, Tᵢ ≃ ι(π(Tᵢ)), and π(Tᵢ) and D are both fixed by C. Thus R → A(Tᵢ) and B agree on all these observations in every context, even before the assumed equality. This uses that ι is a term context. No extensional equality is inferred. Every ⇒* path therefore preserves exact β-normal forms when they exist, reachability of a λ, and all the unary f tests. [Views.lean](../formal/FrontierResearch/DuplicationGroups/Views.lean) verifies the hiding argument, including stability under substitution and the normal-form implication.
+
+### Exact factorization in the presence of edits
+
+A literal edit can first become possible **after** work in the two children. For the head calculation admit one extra move, called a jump here,
+
+    (λx.u) v  ↝  B       if λx.u →* V and v →* V.
+
+It may also occur with more arguments on the right, which are kept. The tests on both operands use ordinary β. This move is already a path in ⇒*. It includes the original edit. Requiring a syntactic λ on the left ensures the chosen position is always the first β-redex on the spine when doing a head step.
+
+**Factorization.** Every M ⇒* N factors to that same N by head steps (β or a jump), then by ⇒* only inside the final spine arguments and inside the body of its head abstraction, if present. The prefix stops at a λ without arguments or at a variable head, or earlier. In particular moving steps does not replace N by an arbitrary convertible endpoint.
+
+[Jump.factor](../formal/FrontierResearch/DuplicationGroups/Jump.lean) checks the proof. Use the indexed parallel steps of [WeakHead](../formal/FrontierResearch/WeakHead.lean) with a jump at the root as an additional case. Its cost is one. Substitution preserves both tests, since V is closed, and inserts no extra copies into the closed result B. The β root case still charges the argument's cost once per surviving occurrence in the contracted body, plus the body's cost and one for the root. Hence a parallel step either works only inside the spine or splits off a head step and reduces its cost by one. In the jump case the remaining step is reflexive. Induct on cost.
+
+To pass from one parallel step to a sequence, an inside round followed by a head step merges into one parallel step. At a jump, the earlier head operator was already a λ, and each earlier operand still has normal form V by the observation argument. Hence jump immediately, leaving the parallel changes of the remaining spine arguments in place. The β case is the ordinary parallel root rule. Split again and induct over the head prefix to postpone the inside round. Induction on the number of rounds proves the factorization. Every recursive use below factors a path to its actual endpoint. We need no confluence of ⇒*.
+
+### Getting past a generic head
+
+For this argument call p **productive at f** if it has no free variable except possibly f and for every natural n it β-reduces to fⁿ u for some u. Here f⁰ u = u and fⁿ⁺¹ u = f (fⁿ u). These are unary applications, with no other arguments at those n nodes. This is just the family of finite tests above. Every p ≃ f p passes by confluence. A productive p cannot be a λ, and if it starts with f then it must be f q with q productive. We allow arbitrary discarded computations inside p. Productivity asks for no fixed point equation after a modification.
+
+We need the following small observation about **full normalization**, distinct from reaching a λ. Allow an auxiliary step in open syntax, with f kept free and all binders fresh,
+
+    f u w  ↦  C u w.
+
+It may act within any context. If the starting term was productive at f it stays productive. In a reduction testing n unary f nodes, track the selected overapplied occurrence. While it survives its head is the free f with at least two arguments, so it cannot provide a β-redex across its boundary. Ignore steps inside it and replay outside steps with substitution, copying and erasure as usual. No surviving occurrence can coincide with one of the requested unary f nodes, or with its variable operator. Hence it can be filled arbitrarily without losing the test. This proves the assertion for every n. The auxiliary step is only used on open syntax to prove productivity, never as a conversion rule.
+
+**Lifting a full normal form.** Suppose a term t, possibly with other free names, has t[f := C] →* N with N β-normal. Then t can reach that very N by ordinary β and the auxiliary steps. To see this, follow a normalizing head calculation on the specialized term. Each original head redex of the open term specializes to the corresponding β-step. When the open head is f, there must be at least two pending arguments. Indeed C and C u can expose a λ, but neither has a **full** normal form, even for open u, because the inner stage stays hidden. So take the auxiliary step at the first two arguments. This changes nothing in the specialization and the next head contraction at C is an ordinary β-step. When a λ is reached with no arguments, normalize its body by the same reasoning. At another variable head normalize the arguments separately. This terminates by induction on the size of N, then on the remaining head steps to the first weak head form. The latter prefix exists by ordinary factorization of the given path to N. Each auxiliary step is paired with the next β-step. At the end all observed heads and binder positions match N exactly.
+
+**Exposure lemma.** If p is productive at f and p[f := C] ⇒* Z with Z a λ, there is a productive q such that
+
+    box(L(q[f := C])) ⇒* Z.                                       (4)
+
+Factor the given path. Follow its finite head prefix while representing the current term by an open productive p specialized at C. Until the open head is f, every β head step lifts directly. If a jump occurs, its two open operands specialize to terms with the full normal form V. Apply the lifting lemma to the two operands within the open term. The β and auxiliary steps keep the whole term productive. Now replace V V by B there. This preserves all unary tests by the observation argument. The new open term specializes **exactly** to the result of the jump. Continue with the remaining head steps. This argument covers jumps in the chooser too.
+
+[Unary.liftNormal](../formal/FrontierResearch/DuplicationGroups/Unary.lean) proves precisely the consequence needed for the jump by a different route. It relates the open and specialized terms, allowing a bare f to face a term convertible to C, a unary f to face one convertible to C applied to an arbitrary argument, and an overapplied f to face anything. Pull the reductions on the specialized side back through this relation. At a normal endpoint [Normal.noNormal](../formal/FrontierResearch/DuplicationGroups/Normal.lean) rules out the first two exceptions. The remaining replacements preserve the unary tests, as above. For the open no-normal-form claim one can close any proposed normal form by substituting constants with at least as many unused binders as there are nodes in the form. Any new applications at those constants consume at most that many binders and still normalize. This would contradict the hidden stage in a closed call. A hypothetical normal form for bare C similarly gives a normalizing application.
+
+The head prefix cannot stop at an abstraction while the open term still has a β-redex on the spine, since the inside suffix preserves that spine. Therefore the open term must reach f q with q productive. At C applied to q[f := C], no jump is possible since C has no normal form. The ordinary contraction exposes precisely the box in (4). This proves (4) without a bound on the chooser's running time.
+
+### The literal sources that the list can expose
+
+Use the notation in [C022](../research/claims/C022.md) and [the eight and six head rows](../research/approaches/A022.md#4-the-head-steps). Write Θ = d d with d = λx y.y (x x y). For this subsection use Fₛ,Gₛ for the two internal recursors, keeping G for the order-three image. Let
+
+    List = { E tₖ, E (d₀ tₖ) | k ≥ 0 },
+    Good = List ∪ { p[f := C] | p productive at f }.
+
+Here d₀ is the constant map to the initial index. List contains the **literal** source terms, not their β-classes. Claim (4) holds for all of Good. For E t in List the exact [initial head path](../formal/FrontierResearch/Canonical.lean#L138) is
+
+    d d P t → (λy.y (d d y)) P t → P E t
+            → (λx.pick x C) t → pick t C.
+
+Here P = λr x.pick x Cᵣ with r as enumeration parameter, and E = Θ P. The first two head operators cannot normalize to V by their visible shapes. In the third step the argument E cannot normalize to V. Otherwise E t₀ ≃ V t₀ would reach two leading binders, whereas by [leftChoice and next](../formal/FrontierResearch/Canonical.lean#L168) it reaches a box with body headed by its bound variable. In the fourth step t cannot normalize to V. It is convertible to [literal data](../formal/FrontierResearch/Data.lean#L138), whose application to fresh b,c yields either b alone or c with two arguments. V b c starts with a λ. Thus no jump competes with these four head steps. They are compulsory to reach a binder. The term (pick t) f is productive by the chooser law at this literal index, so (4) applies thereafter. This check does not exclude edits inside the terms passed as arguments.
+
+For the internal recursors [Rows.actual](../formal/FrontierResearch/DuplicationGroups/Rows.lean) checks the two blocks. In [the table](../research/approaches/A022.md#4-the-head-steps) inspect the first β-redex on each spine. One failing operand suffices.
+
+| Rows, numbered before contraction | Operand that cannot normalize to V |
+| --- | --- |
+| Both 0, 1 | The second d, then the abstraction λy.y (d d y) |
+| Fₛ at 2, 3, 4 | The arguments Fₛ, Fₛ, Gₛ respectively |
+| Gₛ at 2, 3, 4 | The arguments Gₛ, Fₛ, Gₛ respectively |
+| Both 5 | The index tₖ |
+| Fₛ at 6 | The argument a M with free head a |
+| Fₛ at 7 | The pending abstraction just before the tail is substituted |
+
+Indeed, if Fₛ reached V, the stage Fₛ t₀ (a I) a could reach a variable head a by substituting those three arguments. If Gₛ reached V then Gₛ t₀ could reach a λ. Yet the ordinary six steps take it to an application whose operator is a stage. That application cannot reach a λ. Confluence excludes the proposed reduct. Similarly applying the pending abstraction at row 7 to a would give a λ if it reached V, but it continues the ordinary stage, which cannot do so. The index test uses the same data calculation as for E. For example one can apply the data to I and a constant returning I after two inputs. The result is I in either case, whereas V on those two arguments has a variable applied to an argument under its λ.
+
+Induct on the length of a proposed augmented head prefix. Each completed Fₛ block starts another such block. After six Gₛ steps we have a stage applied to one more argument. Its head path stays inside that stage, since the stage cannot reach a λ. There is no restriction on subsequent edits in the inside suffix.
+
+### Following the escape in the untouched computation
+
+We give the mixed version of the [stage comparison](../formal/FrontierResearch/Payload.lean). For any M in Good, a comparison
+
+    L(D) →* U ⇐* L(M)
+
+yields D →* Z′ ⇐* M′ with M′ in Good and |Z′| < |U|. Count one node per variable, application and binder. Follow D on the **ordinary** side. Record sources on the modified side, not the terms after edits. Only ⇒* on that side is promised in the conclusion.
+
+Remove the outer λa. At level k write Jₖ(N) = Fₛ tₖ (a N) (Gₛ tₖ), and Hₖ(N,T) = Fₛ tₖ (a N) T. A tail is a stack of Jₖ₊₁(N) applied to a remaining tail, ending in Gₛ tₖ or a fresh tail variable. On the ordinary side D is the current entry or an input in the stack. On the modified side the current entry and every stored input are **sources** in Good. Factor each stage to the common endpoint. By the head checks every complete block acts by
+
+    Hₖ(N,T) →* Hₖ(E tₖ, Jₖ₊₁(N) T).
+
+This preserves both records. A stage cannot reach a λ on either side. At a stop before the eighth step, the endpoint has shape v t with t reached from the current tail. The operator v is either an application ending in a N′ with N′ reached from the current N, or an abstraction at row 7. The inside suffix permits all internal changes, including those below pending binders. In the visible case a is a variable, so the suffix gives the stated path on N itself. When removing enclosing binders around a closed payload we recover a path on closed terms. Neither rule introduces a fresh free name.
+
+Induct together on the common stage or tail endpoint size.
+
+1. If D is current and visible, both operators have the visible form since they agree literally. The common N′ supplies the desired comparison on a strict subterm.
+2. If D is current and the operator is an abstraction, open both bodies at the same fresh z. Each body source is Hₖ(E tₖ, Jₖ₊₁(N) z), with the old input N moved into the first stack item. Recurse on the common body. Renaming the opened name preserves the two paths and the size decreases.
+3. If D is stored, recurse on the common last argument as a tail. At a nonempty ordinary tail the operator is an item and cannot reach a λ. Thus its application splits into two independent reductions. A matching modified tail cannot be a final variable. If it starts at Gₛ tₖ, it must have taken all six steps to Jₖ₊₁(E (d₀ tₖ)) (Gₛ tₖ). Indeed at an earlier stop its operator can still reach a λ by ordinary β, even after the modified inside suffix by preservation of that finite view. This contradicts the ordinary item's inability to reach a λ. After step six, or if already nonempty, the modified item also cannot reach a λ. Hence the two paths split into paths on their respective children. Recurse on the common operators if D is in the first item, and otherwise on the common remaining tail. Both are strict subterms.
+
+This proves the mixed comparison. Edited list entries need not themselves be canonical. What matters is that a resulting path on the modified side **starts** at a literal source in Good.
+
+### Descent and conclusion
+
+Take a smallest Z with D →* Z ⇐* M for any M in Good, if one exists. The escape D = box(state) starts with a binder, hence so does Z. Use (4) on the modified side. Both outer boxes keep their shape. The ordinary reduction of state now has to reach a binder because the modified inner L starts with one. [Shorten.casesState](../formal/FrontierResearch/Shorten.lean#L46) excludes the two earlier stops, which are applications. Thus the ordinary inner path can be taken from L(D), by [dualOut](../formal/FrontierResearch/Canonical.lean#L148). We have a comparison of L(D) with L(q[f := C]) strictly inside Z. Apply the mixed comparison to obtain a smaller endpoint against a source in Good, contradicting minimality.
+
+In (3) the source X is in List. This contradiction proves the theorem. Because all fixed point combinators applied to C represent X, the exclusion is simultaneous for every such combinator. It even excludes every productive specialization above. The lift conclusion uses reflection by π. By §2 the maximum number of direct groups at the unchanged image's lifted canonical class is **zero**, while §5 gives unboundedly many groups there for the different canonical calls.
+
+The same argument with C in place of G proves the direct C022 statement. For other definable transfers the use of closed maps is essential to the observation argument. A bijection of sets with no term realizing the lift would not justify it. No use was made of A047 or the special choice of E in §3 in this proof.
+
+## 9. Testing the known escape classes
+
+The remaining candidate could belong to one of the displayed escape classes Dⱼ of C022. Test this by redirecting to Dⱼ₊₁ and comparing the two literal states. Check that the first two head steps on the modified state cannot jump. Earlier stops retain their distinct witnesses. If both states have advanced, add Dⱼ to the permitted payloads in the mixed comparison. Aim for a smaller comparison of the same two escapes, or the excluded comparison of §8.
+
+**Result.** For every closed tag t, write D[t] for the C022 escape construction using t as its last argument. Then D[t] is fixed by C and for all i,
+
+    π(Tᵢ) ≄ D[t].
+
+In particular the projection lies outside **both** displayed families in C022. No normalization or typing restriction on t is needed. Even for C itself its direct padded solutions certify a further class.
+
+### Proof
+
+Write L(x) = λa.item 0 x as above, and use the literal [loop](../formal/FrontierResearch/Head.lean#L260) of the reversed classifier. With fresh z,h this gives
+
+    d′ = λz h.L(box(z z h))        s[t] = d′ d′ t        D[t] = box(s[t]).
+    s[t] → (λh.L(box(d′ d′ h))) t → L(D[t]).
+
+Since C D[t] → box(L(D[t])), this proves fixedness. For the normal witnesses uₖ of §1 we have exactly D[uₖ] = Dₖ from C022.
+
+Given an arbitrary closed t choose k with t ≄ uₖ. At least one of 0,1 works, by distinctness of the two normal forms. Suppose π(Tᵢ) ≃ D[t]. Use §8's edit with target Dₖ throughout. As in (3), there would be a common endpoint D[t] ⇒* Z ←* Dₖ. Choose such a Z of least size. Remove both boxes.
+
+Neither displayed head step for s[t] permits a jump. If d′ reduced to V, applying it to d′ and t would give a λ with a variable head underneath. If the second operator reduced to V then applying it to t would give two leading λs. Both contradict the ordinary two steps to L(D[t]), whose body remains hidden. This argument places no condition on the **operand** t.
+
+Factor the two paths on the states. At a stop before the second step, the ordinary side retains last argument uₖ because it is normal. The modified side retains an argument reached from t by ⇒*. An early stop is an application and a later one is a λ. Thus an early comparison would force t ⇒* uₖ and hence t ≃ uₖ, by the finite observation of that full normal form. So both reach their respective L terms.
+
+Use the mixed comparison from §8 with the permitted input sources enlarged to Good ∪ {D[t]}. This comparison only needs the set to contain the literal list entries. It gives a smaller comparison against Dₖ. If its modified source belongs to Good, §8 already excludes it. Otherwise that source is D[t], contradicting minimality of Z. This proves the result. Only the untouched path used a normal tag.
+
+## 10. Verification and limits of the follow-up
+
+**Checked statements.** [Membership.canonical](../formal/FrontierResearch/DuplicationGroups/Membership.lean#L84) excludes every fixed point combinator at every index, for any C022 menu and any two closed terms satisfying the map laws. The projection is applied to the literal [FiniteIterates.candidate](../formal/FrontierResearch/FiniteIterates.lean#L165) of the image. [Membership.lifted and noGroups](../formal/FrontierResearch/DuplicationGroups/Membership.lean#L89) exclude every direct tag and even one direct group from every representative of the lifted class under identity. [Escapes.outside and known](../formal/FrontierResearch/DuplicationGroups/Escapes.lean#L108) add §9. For C itself [Membership.exampleC022](../formal/FrontierResearch/DuplicationGroups/Membership.lean#L116) supplies an actual menu and [Escapes.further](../formal/FrontierResearch/DuplicationGroups/Escapes.lean#L129) uses the identity maps with no transfer hypothesis. The construction of the specific A043 maps remains ordinary mathematics. Sections 8 and 9 have no dependency on A047, on the construction of §3, or on any correspondence of tag histories.
+
+[Exclusion.comparison](../formal/FrontierResearch/DuplicationGroups/Exclusion.lean#L115) turns equality into the two paths. [Views](../formal/FrontierResearch/DuplicationGroups/Views.lean) uses the compatible relation generated by β and replacement of hidden subterms. It implies equality of all finite views. At a normal half the test is equivalent to reducing to that half. [Jump.factor](../formal/FrontierResearch/DuplicationGroups/Jump.lean#L253) works with the exact endpoint, [Unary.exposePath](../formal/FrontierResearch/DuplicationGroups/Unary.lean#L358) handles a new seed after specialization, and [Rows.actual](../formal/FrontierResearch/DuplicationGroups/Rows.lean#L262) discharges the head restrictions. [Mixed.shorten](../formal/FrontierResearch/DuplicationGroups/Mixed.lean#L253) follows the untouched payload through arbitrary modified computations on the other side. The size argument uses the common syntax after factoring. No termination of the chooser on unlisted inputs or uniform bound on head steps is assumed.
+
+**Controls.** The apparent counterexample from §5 explains why arbitrary edits cannot be allowed. Its replacement A(λf.Dₖ) succeeds at the full canonical call. Yet it fails the observation hypothesis at the seed. Apply both seeds to I and I, then supply the constant function returning I. The original seed returns a fixed point combinator up to β after the first two applications, so the final result is convertible to I. The replacement gives Dₖ, a box whose body has a variable applied to an argument. The complete normal observation I separates them. [Membership.control](../formal/FrontierResearch/DuplicationGroups/Membership.lean#L132) checks both the successful call and the failed observation condition. On the direct side [Width.single](../formal/FrontierResearch/DuplicationGroups/Width.lean) still works at each padded point itself.
+
+The [operand test](../experiments/duplication-groups/operands.py) uses E001's small half for compile I. A head redex has no literal matching seed initially. Reducing beneath its operator binder and inside its operand, in either order, assembles exactly one. Changing just the operand's tag from 2 to 3 gives zero at the same endpoints. Both halves are then normal. [Results](../results/duplication-groups/operands.json) cover two inputs, each with two orders for the same pair of steps, with named replay. These are finite syntax controls. They do not decide conversion by search. A bound or resource failure is UNKNOWN.
+
+**Reproduction at the membership handoff.** Use the commands in §6. The [scoped readback at 9b354b0](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/9b354b05b37684443370fcf92996ded6e14a77b4/results/duplication-groups/declarations.txt) covers 311 declarations in 17 modules, including 243 theorems. Of these declarations, 72 use no axioms, 41 use only `propext`, two use only `Quot.sound`, 152 use those two and 44 also use `Classical.choice`. The same script runs a kernel replay per module. The repository inventory at the branch base is a separate check. The [first integration review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/479f5c0fde04d85ff797a76c8456e8a0342b199c/reviews/A051.md) covers the first handoff only. The lead owns the shared records and audit updates.
+
+**Question at that handoff.** Are π(Tᵢ) and π(Tⱼ) ever convertible for i ≠ j in this unchanged A043 image? Neither exclusion compares those two terms. Section 12 now answers this question. All of C022's displayed escape points still exist. The count for C022 and for this image was already infinite. The general finite case in [Q001](../research/questions/Q001.md) stays open.
+
+## 11. Route for distinct indices
+
+Start at [the membership handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/9b354b05b37684443370fcf92996ded6e14a77b4). Keep the actual C022 and the A043 image fixed. Test whether equality of two different projections is possible.
+
+The direct approach would have to guard the head path through A043 against the other seed, including any new copy made during decoding. A shorter route uses [the two-point test](../formal/FrontierResearch/FixedDescent/Bridge.lean). Try to refute equality by redirecting to two different targets. Use a canonical entry and an escape. This requires the descent of §8 with **both sides** allowed to edit, with possibly different rules. Check in particular the escape's first two head steps, closure and size of payloads exposed beneath binders, and the comparison of an edited item with a pending final tail. A successful argument should also test two groups of the same index without assuming simultaneous changes obey either group's law.
+
+## 12. The projected padded points are pairwise distinct
+
+**Theorem.** Use the unchanged C022 function C, its A043 image G and the projection π and lift ι of §8. For the actual padded family Tᵢ of G from §1 put sᵢ = π(Tᵢ). Then
+
+    C sᵢ ≃ sᵢ,             sᵢ ≃ sⱼ  if and only if  i = j.          (5)
+
+Thus §§8–9 and (5) give countably infinitely many classes beyond both displayed families, even allowing arbitrary closed tags in the escape construction. At each padded class in G the maximum number of independent direct groups under identity is **one**. At the corresponding projected class the same maximum holds for G's direct groups with observer π. These bounds include repeated indices.
+
+This holds for every C022 menu and any closed terms π,ι satisfying the inverse laws on fixed classes in §8. Taking both maps to be identity covers C itself. The transfer proof requires no typing information about G. It ranges over all closed untyped solutions. The only equality on solutions is β-conversion.
+
+### What a collision would give
+
+Let X = E t₀ be the canonical entry and D = D[t] any escape from §9. Use their lifts U = ι(D), V = ι(X). Both are fixed by G. Recall P = (λz.G) U₀ from §1. All G-fixed terms are also P-fixed. Suppose i ≠ j and sᵢ ≃ sⱼ. Since the lifts of the projections recover Tᵢ and Tⱼ up to β, this gives Tᵢ ≃ Tⱼ.
+
+By [Probes.axes](../formal/FrontierResearch/Probes.lean#L344), a collision gives a binary context b with b(Z,Tⱼ) and b(Tᵢ,Z) convertible to a common iterate of P on Z. Choose one sufficient iteration depth. On fixed inputs the iterate acts as identity. Thus with h(A,B) = π(b(A,B)) we have
+
+    h(U,Tⱼ) ≃ π(U) ≃ D,              h(Tᵢ,V) ≃ π(V) ≃ X.         (6)
+
+The term h(U,V) is unrestricted. No equation for it is required. The two-point test of [A046](fixed-descent.md) now yields a common endpoint Z of two paths
+
+    D →* M   [replace selected Rⱼ by A(V)]   M′ →* Z
+    X →* N   [replace selected Rᵢ by A(U)]   N′ →* Z.              (7)
+
+Indeed join D with h(U,Tⱼ). In the marked copy of Tⱼ change the seed Rⱼ to A(V). The initial change gives h(U,V) up to β, since V is fixed. By §1 the change can be replayed on the join, giving M′ ≃ h(U,V). On the other side follow Tᵢ in h(Tᵢ,V) to the join with X and use U. This gives N′ ≃ h(U,V). Join M′ and N′ by ordinary β. The [formal construction](../formal/FrontierResearch/FixedDescent/Bridge.lean#L83) takes **π as the observer** in the two-point test, with D and X as its two output representatives. The resulting changes in (7) are still changes of the **image's own seeds**. No site or history is transported by a class bijection.
+
+A change in (7) need not be a β-step. In particular (7) alone does not prove D ≃ X. The one-sided exclusion of §8 also leaves a gap because (7) permits changes on both sides. We next rule out even this stronger way of meeting.
+
+### Both sides may edit
+
+Write ⇒ₗ* and ⇒ᵣ* for the two edit systems of §8, one for each row of (7), including ordinary β. Both satisfy the finite observation condition. Indeed Tⱼ and V are fixed by G, so [Exclusion.observe](../formal/FrontierResearch/DuplicationGroups/Exclusion.lean#L75) gives agreement by the closed inverse maps. Hence Rⱼ → A(Tⱼ) agrees with A(V) in every context. Likewise Rᵢ agrees with A(U). The halves are normal with three leading binders and the third variable applied to one argument. The rules may be different. Within either path edits may occur any finite number of times anywhere, including at newly formed sites.
+
+**Separation lemma.** There is no endpoint D[t] ⇒ₗ* Z ⇐ᵣ* Y with Y in Good from §8. This holds for every closed t. For each rule we use the compatible agreement relation of §8 on the seed and its closed replacement, and the normal half with the three-binder shape. We need no relation between the two rules.
+
+**Proof.** First generalize the list comparison of §8. Given
+
+    L(A) ⇒ₗ* W ⇐ᵣ* L(B),       B in Good,
+
+there are B′ in Good and W′ with A ⇒ₗ* W′ ⇐ᵣ* B′ and |W′| < |W|. Here A denotes any closed input. Follow the selected input A by its **source** on the left. At every level it is current or stored in a particular item of the tail. Keep the right source of each item in Good. Factor each path to its actual endpoint using its own rule. By the row checks in §8 neither path can jump in the head steps of a stage or a final tail. Thus the same complete blocks still preserve both records. In particular moving the selected term from the current position to a stack item does not lose it when a new listed entry becomes current.
+
+There are three cases in [Bilateral.descend](../formal/FrontierResearch/DuplicationGroups/Bilateral.lean#L89).
+
+1. At a visible current position the common syntax gives a comparison of the two payloads under the same variable head. Both now have edited paths. Remove the enclosing binder around these closed payloads. This preserves size exactly. Any substitution that fixes a source fixes every later term in its path, by induction on the steps. At a β-root use substitution composition, and at a jump use closedness of the replacement. In particular substituting I for the unused free name and lifting back fixes the endpoint. This also justifies removing the outer boxes below.
+2. At a pending abstraction, open both bodies as in §8. The left selection is in the first stack item and every right source remains in Good. Recurse at the strictly smaller body.
+3. For a stored input, pass to the common tail. On the left a nonempty tail splits into paths on its item and on the rest. The right cannot stop at a variable or before the sixth step of a final tail. In the latter case the common operator would have an ordinary λ-reduct. By preservation of the finite λ observation **backwards along the edited left path**, the left item would have an ordinary λ-reduct too, which is impossible for a stage. Thus both tails split, using the sixth step on the right if needed. Recurse on the matching items or the remaining tails, according to the left selection.
+
+Every recursive comparison is on a smaller part of the endpoint. Removing the binder of L makes the decrease strict even if the payload estimate uses ≤. This proves [the comparison](../formal/FrontierResearch/DuplicationGroups/Bilateral.lean#L145).
+
+Now choose Z of least size in the proposed separation lemma, keeping t and the two rules fixed while allowing any source Y in Good. The escape starts with a box, hence Z is an abstraction. The exposure lemma of §8 on the right gives a path to Z from box(L(B)) with B in Good. Both boxes preserve their shape. Removing them yields
+
+    s[t] ⇒ₗ* W ⇐ᵣ* L(B),       |W| < |Z|,
+
+where s[t] is the inner state of §9. The right forces W to be an abstraction. The two protected steps of [Escapes.states](../formal/FrontierResearch/DuplicationGroups/Escapes.lean#L60) therefore give L(D[t]) ⇒ₗ* W on the left. The earlier stops would still be applications. Apply the list comparison to get a smaller endpoint with left source D[t] and right source in Good, a contradiction. This proves [Bilateral.disjoint](../formal/FrontierResearch/DuplicationGroups/Bilateral.lean#L158).
+
+Since X is in Good, (7) is impossible. This proves the nontrivial direction of (5). The converse is reflexivity, and fixedness follows from the projection law.
+
+### Even two groups of a repeated index are impossible
+
+The separation lemma rules out (7) also for i = j. The distinctness assumption only entered when getting b from a collision. If b already had Tᵢ as a two-sided identity on the fixed points of G, then (6) would hold with j = i. The same two replays give (7), a contradiction. This proves [Distinct.noAxes](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L70).
+
+Two groups at a common representative under identity force that representative to be convertible to the padded point for the first group, by §1. Extraction in §2 gives precisely the forbidden binary context. With observer π instead, put the whole proposed representative under ι. Each separate test then gives ι(π(Y)) ≃ Y on fixed inputs. This supplies two groups for identity, again impossible. Conversely a single group works at Tᵢ under identity and at π(Tᵢ) with observer π. Thus the maximum is one at each hit and zero elsewhere for these tests. This says nothing about the unrestricted choice of observer. The unbounded groups in §5 use the separate canonical calls.
+
+## 13. Testing the projection against direct C022 tags
+
+A separate check of the argument can compare different programs. Try to show that if two observed padded points meet, their literal seeds must be identical. Use a common reduct and commute changes at disjoint sites. Replay the remaining change from each single-change result to a representative of its class. Section 12 should exclude this meeting even if the programs differ. Test equality of the two seed codes by decoding. This would also distinguish all the projections for the normal A043 image from the direct padded points of C022.
+
+**Result.** Let F and G be any two closed programs with their own projections π₁,π₂ and lifts ι₁,ι₂ as in §8 for the **same** C. Write the program as an argument of T and R to specify the literal padding and seed. Then
+
+    π₁(Tᵢ(F)) ≃ π₂(Tⱼ(G))   implies   Rᵢ(F) = Rⱼ(G) as syntax.             (8)
+
+In particular i = j and F ≃ G. For F = C with the identity maps and G the A043 image, **no such equality is possible**, even with i = j. Indeed G is β-normal by A043 and C has no β-normal form by [Normal.bare](../formal/FrontierResearch/DuplicationGroups/Normal.lean#L90).
+
+### Proof by changing disjoint sites
+
+Suppose the two observed points have a common reduct W. Take D = D[I] and X as in §12, with U = ι₁(D), V = ι₂(X). At W the first history supplies a set of Rᵢ(F) sites where changing to A(U) gives M ≃ D. The second supplies a set of Rⱼ(G) sites where changing to A(V) gives N ≃ X. This uses [Live.advance and simple](../formal/FrontierResearch/FixedDescent/Live.lean#L22) separately on the two paths to W.
+
+Assume the seeds differ. Then the sets are disjoint. Roots at the same position would give identical syntax. Strict nesting is impossible because every proper subterm of either seed is normal and both seeds are redexes. Hence the other change remains possible at precisely its old positions in each of M and N. Doing both in either order gives the same literal term B by [Across.commute](../formal/FrontierResearch/DuplicationGroups/Across.lean#L15). No property of B as a solution is needed.
+
+We must still start at D and X. In M abstract exactly the remaining selected Rⱼ(G) sites by A(z) for fresh z, giving a context v. By §1, v(Tⱼ(G)) ≃ M ≃ D and v(V) = B. Join v(Tⱼ(G)) with D by ordinary β. The direct change on the padded point in v can be replayed at the join, since V is fixed. Its result is convertible to v(V) by [Bridge.replay](../formal/FrontierResearch/FixedDescent/Bridge.lean#L54). Thus D has an edited path to a term convertible to B. The same argument starting at X uses the remaining Rᵢ(F) sites of N with target U. [Across.changeFrom](../formal/FrontierResearch/DuplicationGroups/Across.lean#L50) checks this step, including changes under binders. Join the two results by ordinary β. Each rule preserves the observations from §8 by its own pair of maps. The separation lemma in §12 rules out this common endpoint, proving (8).
+
+Inspect the normal halves of equal seeds. Their tag arguments coincide, hence i = j. The normal Church codes of the two padded programs also coincide. Applying the same decoder to that code yields both padded programs up to β by [decode and compileSound](../formal/FrontierResearch/Factor.lean#L121). Removing the unused padding gives F ≃ G. This is a necessary condition. It requires no injectivity assumption on the compiler.
+
+## 14. Verification and scope for distinct indices
+
+**Lean.** [Distinct.projected](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L55) proves (5) and [Distinct.further](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L128) combines it with §§8–9. [Distinct.sharp and projectedSharp](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L106) cover both group tests on every representative. The label bound n+1 there means at least two labels since numbering begins at zero. [Across.token](../formal/FrontierResearch/DuplicationGroups/Across.lean#L62) proves (8) independently of the collision-to-axes implication. [Across.missesDirect](../formal/FrontierResearch/DuplicationGroups/Across.lean#L102) adds normality of G.
+
+The Lean statements quantify over any [Choices.Menu](../formal/FrontierResearch/Choices.lean#L117) and [Transfer.Maps](../formal/FrontierResearch/DuplicationGroups/Transfer.lean#L11) induced by closed terms. The supplied menu and the identity maps give a concrete direct instance by [Choices.enumerate](../formal/FrontierResearch/Choices.lean#L124) and [Distinct.direct](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L64). The instantiation for the unchanged A043 image uses the ordinary map proof in §8 and, for the final disjointness from direct C022 tags, A043's ordinary normality proof. Sections 12 and 13 use neither the modified program of §3 nor A047.
+
+**Controls and limits.** [Distinct.noBridge](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L33) excludes (7) at the specified pair for every i,j, even i = j. In the same G, [Distinct.control](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L140) verifies a bridge for the distinct pair Tⱼ,Tᵢ when i ≠ j. The first can be changed to the second up to β, and the second allows the empty change. Thus a meeting after edits alone cannot establish β-equality. [Width.single](../formal/FrontierResearch/DuplicationGroups/Width.lean#L170) witnesses the attained bound of one. The finite controls of §§6 and 10 check supply paths and literal site formation. They give no evidence of separation by exhaustion. Bounded failures stay UNKNOWN.
+
+**Checks.** The [scoped readback](../results/duplication-groups/declarations.txt) has 339 declarations in 20 modules, including 270 theorems. The three new modules add 27 theorems and one inductive definition. The earlier 311 statements and axiom reports are unchanged. Of the new declarations two use only `propext`, 12 use it with `Quot.sound` and 14 also use `Classical.choice`. Run both fixture comparisons and the scoped replay in §6. For this handoff the clean repository check uses `python3.12 scripts/reproduce.py --output "$out/base"` without the shared Lean audit. The lead owns the combined replay. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the exact worker revision.
+
+**Next question.** For the same G and the same index, do two different pairs of closed inverse maps always give the same projected class? Equation (8) gives only a necessary condition. We have not classified all solutions of C or G. Their total count was already infinite. [Q001](../research/questions/Q001.md) remains open.
