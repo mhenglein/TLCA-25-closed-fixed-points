@@ -2840,3 +2840,16 @@ value. No contradiction to XOR or OR, or proof of a two-class
 example, follows. Can the universal quantifier over P convert
 one of these surviving groups into a different off-axis test
 while keeping both formal one-name equations?
+
+## Overlapping groups · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 5b613e1f6c7bed3fd8f063f41042bba3c081f154.
+
+Work in one expression representing X. Select two sets of sites
+that separately recover the formal fixed input. They may overlap.
+Put a binary witness at the shared sites. Test the symmetric
+difference in XOR and the union in OR. Next split the surviving
+groups of the previous proof into smaller parts. Check which
+selections are ruled out and what would actually refute universal
+constancy. Keep the formal single-input condition explicit.
