@@ -242,3 +242,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### C023 · Count by the first binder
 
 13 December 2026 · [issue 64](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/64) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a26ada3751cca7fe3ffbaada17a903680159f1ce/research/claims/C023.md). [C023](claims/C023.md) checks the test for normal functions up to order two and the representation at order three. In this new family erasure outside the principal variable first becomes possible in the selectors. Test whether a single fixed choice of such an argument suffices to retain the full difficulty of the problem.
+
+### A036 · One inner projection
+
+13 December 2026 · [issue 65](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/65) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/87bb33d935e82d4f783afbe4b0457f890bd8b9a5/research/approaches/A036.md). [A036](approaches/A036.md) uses only K as a literal abstraction in the application tree at order three. It calls the first argument repeatedly. What if the first argument occurs once? Check this separately with and without the restriction to projections.

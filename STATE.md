@@ -284,3 +284,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Lean proof of the type order result
 
 [Issue 64](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/64) · Codex TLCA25 / order · base 35cd3f1 with a5a02b9 integrated. [C023](research/claims/C023.md) formalizes both main statements of A035 and the sufficient condition on unused binders. [Paper](output/pdf/order.pdf) · [LaTeX](paper/order.tex) · [review and verification](reviews/C023.md). The clean checkout at b07b79e passed 1,001 exact axiom checks and fresh kernel replay. A finite count above one is still unknown. All issue 64 paths released at handoff.
+
+## A single repeated inner projection
+
+[Issue 65](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/65) · Codex TLCA25 / selector · base a5a02b9 with e1436c7 integrated. [A036](research/approaches/A036.md) realizes every attainable count at order three with only K after the leading binders, apart from variables and applications. [Independent review](reviews/A036.md) checked the restriction to the right inputs for one operation. This is an ordinary proof. Q001 remains open. All issue 65 paths released at handoff.
