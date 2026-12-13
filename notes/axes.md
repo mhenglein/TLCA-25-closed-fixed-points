@@ -1631,3 +1631,252 @@ is whether an injective representation outside these comparisons
 can carry a bounded family. I have neither constructed one nor
 proved impossibility for every representation. These are ordinary
 proofs with no new formal verification.
+
+## A bijection on the fixed classes alone · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 89209da9024e7bde2520aca2397d8ca979a73e62.
+
+Keep the very same H on both sides. Inspect the right component of
+an actual mixed output even after it has left the image of H on
+the way backwards. Try to follow a predecessor using only the
+classifier label. Compare with the section J composed with first
+projection, which fixes every fixed class. Check arbitrary shifts
+on both sides and passage to periodic inputs. Distinguish failure
+to transport actual values from the separate existence question
+for bounded families on two different programs.
+
+## A fixed-class bijection can lose all the observed row distinctions
+
+**Ordinary result.** Let F be any closed program and H its concrete
+pair lift from the theorem above on all histories. Write L,R₂ for
+the two projections and
+
+    N t = K A(t),        H t = ⟨F(L t),N t⟩,
+    J z = ⟨z,N(J z)⟩,    E t = J(L t).
+
+The recursion defining J is ordinary self-application with parameter
+z. The right label N is injective on all closed classes as shown
+above. Recall that L induces a bijection on all periodic classes
+preserving times, and L(H x) = F(L x) even openly. Also L(J x) = x
+openly and J and L are inverse on the fixed classes. In particular
+
+    E(E t) = E t,        E X = X for every H-fixed X.
+
+The following two failures hold for actual C012 histories.
+
+* At any collision of H with a second fixed class, a configuration
+  with one partner can have arbitrarily many different rows and
+  just **one** row after applying L to every output. Applying E
+  instead also leaves one row, although E acts as the identity on
+  the fixed classes.
+* The image of J cannot meet the forward orbit of **any** off-axis
+  replay value of H, even after any number of forward steps from
+  the J side. Thus injecting the inputs and outputs of a replay
+  table for F via J never gives a replay table for H at the
+  corresponding anchor when there is a second class. This holds
+  for arbitrary choices of paths, not just those in the first test.
+
+These are failures of transporting actual values and counts by the
+given maps. They do not compare existence of bounded families after
+unrelated choices of paths. We give both an exact two-class conditional
+application and an infinite control below.
+
+### The right labels distinguish rows that first projection forgets
+
+Fix a collision i,j at X for H and another fixed Y. For any positive
+m take one common endpoint D of the two loops, with m paths at i and
+one at j, giving different values W₁(Y,Y),…,Wₘ(Y,Y). Here Wᵣ denotes
+the **whole** inner table of path r against the chosen j path. Such
+a configuration follows from prefixing any join and aligning the j
+paths as in the preceding results. The same construction works for
+any initial array of paths even without this distinctness assumption.
+
+Make a new **outer** join of the same two loops. On each side use the
+actual forward reduction for u = i,j
+
+    loop u →* p(⟨F(L Sᵤ), K A(Sᵤ)⟩),
+
+where p(z) = λy.y z and Sᵤ = Sᵤ(H) = (loop u) R₀ Q₀ with R₀,Q₀
+now the H decoder and code. This is the path from the one-classifier
+lift above, leaving an inherited recursive call in each component.
+Crucially the two copies can be reduced independently.
+
+1. In the first component join F(L Sᵢ) and F(L Sⱼ) by confluence.
+   Take the **very same** path on the i side for all m rows, and
+   just one path on the j side. Denote its changed value by B(U,V).
+2. In the right component do **not** run K. Inside its argument
+   A(Sᵤ) = ⟨H,Sᵤ⟩ reduce only the loop subterm of Sᵤ using the
+   chosen paths to D. The resulting right component is literally
+   K A(D R₀ Q₀) on every path.
+
+This gives a single endpoint with one actual j path. After changing
+the inherited marks for any fixed U,V its readout in row r is
+
+    Zᵣ(U,V) = H ⟨B(U,V),N(Wᵣ(U,V))⟩.
+
+Indeed the inner loop already has its decoder and code attached, and
+the last H comes from reading p. Extra depth at the copied origin
+has no effect on fixed inputs. The outer pair, N and H are injective
+in the needed positions. Thus **all** distinctions between the inner
+tables survive in the new ones. Yet
+
+    L(Zᵣ(U,V)) = F(B(U,V))
+
+is independent of r on the entire domain. The projected row count is
+one, also after composing with J. This is an exact equality of tables,
+not an inability to decide equality. The original i row count is m.
+With a supplied array having many paths of both tags the same proof
+uses a single first-component path per tag and keeps all right paths.
+Every cell then projects to the very same table, and all original
+row and column distinctions survive before projection.
+
+In particular no upper bound depending just on projected row count
+can control actual row count, even with this split projection and
+the open step equation. In this assertion projection means applying
+the map to table values. It is **not** presumed to yield a family
+of paths downstairs. Indexing by corresponding fixed inputs via the
+bijection does not change the count. Nor can a common number of
+additional H steps restore any of these distinctions under L,
+since L commutes with the steps.
+
+### In the reverse direction entire components are missed
+
+For a closed class t define a partial predecessor ρ(t) by
+
+    ρ(t) = u    iff    R₂ t = N u.
+
+This is single-valued by injectivity of N. It is an external relation
+on β-classes, not a proposed λ-term or a decision test. A first
+component mismatch does not prevent this predecessor. In particular
+
+    ρ(H t) = t,         ρ(J z) = J z.
+
+Every J z has an infinite chain. Applying any number of H steps to it
+preserves that property.
+
+In contrast let W be **any** off-axis output Tₕ(U,V) of H, with
+both inputs different from the anchor. The first split in §4 of
+the all-histories proof gives
+
+    W = H Z₁,       R₂ Zₗ = N Zₗ₊₁   for l < d,
+    R₂ Z_d outside the image of K.
+
+Thus the chain from W ends after exactly d steps, as the image of
+N is contained in that of K. The split index is independent of the
+particular forced comparison used to calculate it, by uniqueness
+of ρ. Prefixing W by k steps adds k to the length. Consequently
+
+    H^k W ≠ H^l(J z)       for all closed z and all k,l ≥ 0.
+
+This argument needs the right-component conclusion at the split.
+Finite H-image depth alone would not suffice. For instance J z with
+z not fixed by F lies outside the image of H, since H t = J z would
+force t = J z by ρ and then F z = z. Its ρ-chain is nevertheless
+infinite.
+
+This separates E W from W, and indeed from **every** off-axis
+entry of **every** H history, even allowing unequal prefix lengths.
+The identity and E therefore induce the exact same bijection on
+fixed classes but have incompatible effects on the replay values.
+Even the map J from the other program, injective on all classes
+with a closed left inverse, lands wholly on the wrong side of this
+test. For example if F has a history with another fixed input,
+applying J to that table's off-axis entry cannot give an off-axis
+entry of H. This holds whether that F entry is fixed, periodic or
+nonrepeating.
+
+### Application with two fixed classes
+
+If an injective two-class F exists, use precisely this F and its H.
+Both are injective two-class programs. Both have a collision among
+three tags. Take the anchor X of any H collision and the other
+class Y. The only entry needing comparison is (Y,Y). The m rows
+above differ already there and become identical under E, a closed
+endomap of this **same** program's class set inducing the identity
+on the two fixed points. In the other direction J misses every
+off-axis replay component. There is no need to assume either program
+has a bounded family. The fixed-class inverse equations cannot by
+themselves justify matching the rows or transporting a witness
+table, even conditionally at that count.
+
+### An unconditional test with the same colliding indices on both sides
+
+Here is a pair of injective programs with infinitely many fixed
+classes, both with tags 0 and 1 colliding, and those collisions at
+corresponding anchors. This tests both directions without assuming
+any solution of the finite problem.
+
+Use [A048 §1](../research/approaches/A048.md#1-which-classifiers-have-infinitely-many-fixed-classes)
+with Scott indices t₀ = λz f.z, s = λn z f.f n, d = λt.t₀ and
+tₖ₊₁ = s tₖ. In this construction call the list generator D and
+the classifier F = C_D. As always H = H(F) is the literal lift.
+Make D tₖ return the following programs.
+
+| k | program |
+|---|---|
+| 0 | S₀(F) |
+| 1 | S₁(F) |
+| 2 | L S₀(H) |
+| 3 | L S₁(H) |
+| ≥ 4 | S₀(F) |
+
+For precision on self-reference, use the same program templates as
+in the earlier infinite control. On input a code of B, two closed
+generators produce the normal compiled trees of C_(B ⟦B⟧) and
+H(C_(B ⟦B⟧)), respectively. This is a fixed syntax calculation on
+the supplied numeral. Form B₀ = λb t.case(t,b) where case performs
+at most four Scott inspections returning the indicated template
+with literal tag 0 or 1 and the appropriate tree generator on b.
+Use T(u,Q) from [A047 §4](../research/approaches/A047.md#4-make-the-entire-padded-sequence-agree)
+for each S, and L for the last two projections. More explicitly at
+inspection r = 0,1,2,3 apply the remaining index to the corresponding
+zero branch and a lambda on the predecessor which proceeds to r+1.
+At r = 4 ignore the remainder and return the first template.
+With D = B₀ ⟦B₀⟧ the generated trees are exactly those required.
+This is finite because forming a template does not evaluate the
+code generator at the code of B₀.
+
+Every D tₖ and D (d tₖ) therefore reduces in uniformly bounded
+cost to one of the four literal programs in the table. In particular
+a Scott successor exposes its predecessor without reducing it, and
+d discards its argument. The two code calculations on the one fixed
+numeral have fixed finite costs. The finite-competitor criterion
+of A048 gives infinitely many fixed classes of F.
+
+All four programs are fixed for F by tagged fixedness and projection.
+Every partner gives S₀(F), so realization followed by fixedness
+makes all four equal. The F classifier is therefore injective by
+[C021](../research/claims/C021.md), since every link is already
+a β equality. By uniqueness of fixed lifts, S₀(H) and S₁(H) agree
+and J maps the F anchor to the H anchor. The constructions above
+now apply to the same tag pair in both programs. This supplies an
+unconditional example of the two transport failures, not a finite
+counterexample or a pair of programs known to differ in existence
+of bounded families.
+
+### The precise remaining implication
+
+For the injective two-class question let Bad(G) mean that **no**
+colliding pair of G supports a nonempty family with bounded rows
+on both tags, closed under the previous prefix and alignment
+requirements. Distinguish these two assertions.
+
+1. Bad transfers between injective two-class programs related by
+   closed maps inverse on their fixed classes.
+2. Bad holds for every injective two-class program.
+
+They are equivalent. In 1 it even suffices to require transfer from
+the particular lift H(F) to F by L with section J. Indeed H(F)
+always has Bad by the all-histories theorem and has the same count.
+This gives 2. Conversely 2 immediately gives 1. The same argument
+works for the weaker retention condition that keeps a configuration
+and its prefix together without requesting alignment.
+
+Thus one can rule out the direct transports of values and row counts
+while the bare implication about existence of **some** other bounded
+family is still open. Proving that implication even just along these
+split projections would already prove the universal obstruction.
+Disproving it would exhibit an injective two-class program with a
+bounded family, hence in particular realize the count two. Neither
+is established here.
