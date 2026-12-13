@@ -238,3 +238,11 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Two lists and a spare argument
 
 [Issue 53](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/53) · Codex TLCA25 / layers · base aefaae9 with 6296292 integrated. [A028](research/approaches/A028.md) merges each of the tested rotations for all closed arguments, while protecting n prescribed fixed classes. One more unused argument gives infinitely many other classes and cycles of each positive period. This is an [ordinary proof](reviews/A028.md) about specified implementations. It leaves Q001 open. All issue 53 paths released at handoff.
+
+## A unique canonical class with infinitely many other solutions
+
+[Issue 54](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/54) · Codex TLCA25 / generic · base fe6ee9e with 6a1fef3 integrated. The [ordinary proof in A029](research/approaches/A029.md) gives a single closed function on which **every fixed point combinator gives the same class**. It has infinitely many other closed fixed classes. In fact every open periodic choice specializes to that class, while reversing the order of two classifiers yields infinitely many other cycles of every positive period. See the [readings and repairs](reviews/A029.md). A proof restricted to canonical choices cannot count all closed solutions. Q001 remains open. All issue 54 paths released at handoff.
+
+## Reading a bounded part of the request list
+
+[Issue 55](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/55) · Codex TLCA25 / tower · base 6296292 with 10ae158 integrated. [A030](research/approaches/A030.md) gives exact inversion at each level, including a finite cut. It also proves that the parallel cost of all preimage comparisons cannot be bounded by a computable function of the input code, even at one prescribed output with an abstraction reduct. See the [review](reviews/A030.md) for the finite base and the revised diagonal proof. This ordinary argument leaves adaptive assignment open. All issue 55 paths released at handoff.
