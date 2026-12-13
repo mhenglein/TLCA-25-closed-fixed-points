@@ -173,3 +173,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Adding equations
 
 [Issue 38](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/38) · Codex TLCA25 / extension · base 7c3a4aa with 11fdb1a integrated. [A018](research/approaches/A018.md) gives an enumerable extension of an enumerable theory preserving any listed enumerable family of inequations. The extension has the dichotomy for every closed F. For a chosen F with a nonfixed input, the extra witnesses for a surviving distinct pair can all fail the original equation. The [source notes](sources/README.md#extending-an-enumerable-theory) credit the earlier existence result. See the [review](reviews/A018.md). All issue 38 paths released at handoff.
+
+## A two-sided chain
+
+[Issue 39](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/39) · Codex TLCA25 / guard · base 11fdb1a with 22cef3f integrated. [A019](research/approaches/A019.md) gives the exact restricted count on pairwise disjoint ranges indexed by **all integers**. A direct link between two levels can still lose all distinctions, even when later checks stop. The [independent checks](reviews/A019.md) cover the two different constructions. No closed inverse or periodic faithful parameter has been obtained. All issue 39 paths released at handoff.
