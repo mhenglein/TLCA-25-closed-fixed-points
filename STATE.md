@@ -195,3 +195,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## One unused binder
 
 [Issue 43](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/43) · Codex TLCA25 / oneerase · base 9aa942f with 2381cad integrated. [C018](research/claims/C018.md) counts the binders of the existing C007 output and retains its exact representation of the full problem. C003, C007 and C017 are unchanged. The single unused binder can be copied during evaluation. See the [two readings](reviews/C018.md). All issue 43 paths released at handoff.
+
+## A specific range is not a retract
+
+[Issue 44](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/44) · Codex TLCA25 / exposed · base 2381cad with feecb79 integrated. [A022](research/approaches/A022.md) rules out the second C016 law for the explicit classifier of Statman and Barendregt on the specified pair partition. Two normal pairs suffice. The [review](reviews/A022.md) covers the head steps, hidden terms and scope. C016 is still a valid conditional statement for other classifiers. A019 uses additional tag links. All issue 44 paths released at handoff.
