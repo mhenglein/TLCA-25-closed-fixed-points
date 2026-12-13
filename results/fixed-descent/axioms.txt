@@ -1,0 +1,68 @@
+'FrontierResearch.FixedDescent.Bridge.Change' does not depend on any axioms
+'FrontierResearch.FixedDescent.Bridge.unchanged' does not depend on any axioms
+'FrontierResearch.FixedDescent.Bridge.changeTrack' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.CanReach' does not depend on any axioms
+'FrontierResearch.FixedDescent.Bridge.replay' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.Bridge' does not depend on any axioms
+'FrontierResearch.FixedDescent.Bridge.collision' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.separate' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.same' does not depend on any axioms
+'FrontierResearch.FixedDescent.Bridge.packUnder' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.abstractSites' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.oneChange' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.endpointIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.tagged' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.rigidWitness' does not depend on any axioms
+'FrontierResearch.FixedDescent.Bridge.noChangeNormal' depends on axioms: [propext]
+'FrontierResearch.FixedDescent.Bridge.identityNoBridge' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Bridge.identityHasBridge' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.step' does not depend on any axioms
+'FrontierResearch.FixedDescent.CanonicalSeeds.program' does not depend on any axioms
+'FrontierResearch.FixedDescent.CanonicalSeeds.choice' does not depend on any axioms
+'FrontierResearch.FixedDescent.CanonicalSeeds.asFunction' does not depend on any axioms
+'FrontierResearch.FixedDescent.CanonicalSeeds.isFpc' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.eval' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.iterate' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.e' does not depend on any axioms
+'FrontierResearch.FixedDescent.CanonicalSeeds.required' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.fromSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.allTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.CanonicalSeeds.constant' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.arm' does not depend on any axioms
+'FrontierResearch.FixedDescent.Descent.diag' does not depend on any axioms
+'FrontierResearch.FixedDescent.Descent.choose' does not depend on any axioms
+'FrontierResearch.FixedDescent.Descent.unroll' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.diagSub' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.chooseFpc' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.armAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.specialize' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Descent.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Live.Paint' does not depend on any axioms
+'FrontierResearch.FixedDescent.Live.Ready' does not depend on any axioms
+'FrontierResearch.FixedDescent.Live.advance' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.live' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.Batch' does not depend on any axioms
+'FrontierResearch.FixedDescent.Live.collect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.direct' does not depend on any axioms
+'FrontierResearch.FixedDescent.Live.simple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.padded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.exactClass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.generates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Live.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Live.finitePaint' does not depend on any axioms
+'FrontierResearch.FixedDescent.Live.byDepthChoice' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Live.collapsed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.reflectRen' does not depend on any axioms
+'FrontierResearch.FixedDescent.Saturation.preserveLacks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.reflectLacks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.Retains' does not depend on any axioms
+'FrontierResearch.FixedDescent.Saturation.InStage' does not depend on any axioms
+'FrontierResearch.FixedDescent.Saturation.InTail' does not depend on any axioms
+'FrontierResearch.FixedDescent.Saturation.retain' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.allFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.FixedDescent.Saturation.exampleExists' depends on axioms: [propext, Classical.choice, Quot.sound]
