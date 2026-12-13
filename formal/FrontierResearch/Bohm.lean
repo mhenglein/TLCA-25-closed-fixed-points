@@ -3,7 +3,7 @@ import FrontierResearch.BohmSeed
 /-! If two closed solutions admit different finite observations,
     there are infinitely many closed fixed classes. -/
 namespace FrontierResearch.Bohm
-open T Factor
+open T Factor BohmView BohmSeed
 local infixl:70 " ·ₗ " => T.app
 variable {A B C : Type} {m n : T A} {e : Program} {i j : Nat}
 

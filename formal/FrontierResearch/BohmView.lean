@@ -2,7 +2,7 @@ import FrontierResearch.Factor
 
 /-! A finite observation can stop anywhere, can enter a lambda, and
     can inspect arguments once their head variable is visible. -/
-namespace FrontierResearch.Bohm
+namespace FrontierResearch.BohmView
 open T
 variable {A B C : Type} {m n p q : T A} {x y : A}
 
@@ -333,4 +333,4 @@ theorem normalDetermines (e : SameViews m n) (h : Factor.normal n = true) : Beta
   rw [seeFull s] at r
   exact r.sound
 
-end FrontierResearch.Bohm
+end FrontierResearch.BohmView

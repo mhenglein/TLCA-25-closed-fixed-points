@@ -3,8 +3,8 @@ import FrontierResearch.BohmView
 /-! A specialized guarded recursion with an unused formal parameter.
     We give a name to each unfolding so that a finite trace can later
     be replayed with a different terminal value. -/
-namespace FrontierResearch.Bohm
-open T Factor
+namespace FrontierResearch.BohmSeed
+open T Factor BohmView
 local infixl:70 " ·ₗ " => T.app
 variable {A B C : Type} {m n : T A}
 
@@ -186,7 +186,7 @@ theorem Track.contract {a : T (Option A)} {b : T (Option B)}
   · intro; rfl
 
 theorem Track.emit (h : Track e i f g m l) :
-    Track e i f g (Bohm.emit e m) (Bohm.emit e l) := by
+    Track e i f g (BohmSeed.emit e m) (BohmSeed.emit e l) := by
   have a : Track e i f g run run := Track.plain (run : T A)
   have b : Track e i f g (dataTerm e) (dataTerm e) := by
     have k : Track e i f g (dataTerm e) (ren f (dataTerm e)) := Track.plain _
@@ -196,7 +196,7 @@ theorem Track.emit (h : Track e i f g m l) :
     (u := some) (v := some) (fun _ => rfl) (fun _ => rfl)))
 
 theorem Track.layer (h : Track e i f g m l) :
-    Track e i f g (Bohm.layer e i m) (Bohm.layer e i l) := by
+    Track e i f g (BohmSeed.layer e i m) (BohmSeed.layer e i l) := by
   have a : Track e i f g (tag i) (tag i) := by
     have k : Track e i f g (tag i) (ren f (tag i)) := Track.plain _
     rw [tagRen] at k; exact k
@@ -266,7 +266,7 @@ theorem Track.step (h : Track e i f g m l) (p : Par m n) :
       exact ⟨_,.token d,.id _⟩
     | root a b =>
       rw [normalRigid hn b]
-      have bod : normal (Bohm.layer e i (var (none : Option A) ·ₗ var none)) = true := hn
+      have bod : normal (BohmSeed.layer e i (var (none : Option A) ·ₗ var none)) = true := hn
       rw [normalRigid bod a,layerSub]
       exact ⟨_,(Track.token (e := e) (i := i) (f := f) (g := g) (d+1)).layer,
         .unfoldAt d⟩
@@ -465,4 +465,4 @@ theorem collision (eq : Beta (loop e i) (loop e j)) (ne : i ≠ j) :
       rfl (fun _ => rfl)]
     exact z.fixed hX
 
-end FrontierResearch.Bohm
+end FrontierResearch.BohmSeed
