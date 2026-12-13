@@ -372,3 +372,15 @@ The [25 working papers](../README.md#working-papers) keep their editable LaTeX s
 1. [A068](approaches/A068.md) weakens the coverage premise for C022 injections and [A071](approaches/A071.md) tests the open diagrams. Both use particular classifiers. The latter has two fixed classes among the data and infinitely many outside.
 2. [A069](approaches/A069.md) isolates the necessary mixed call under the restricted grammar. Keep its disputed all-cut extension out of the deductions.
 3. [A070](approaches/A070.md) removes the history from the test that preserves the two chosen anchors. For each finite list of distinct fixed classes starting with A and B construct a closed T whose image under every preserving H avoids the list. The next step is to produce one closed H taking this T to a fixed point. Success for these inputs would suffice by iteration. Failure of this particular test would not establish a finite count.
+
+### A072–A073 · Drop the specified pair
+
+13 December 2026 · [Earlier release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680797026) · [Two choices at Ω](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/105) · [Single input](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/106) · [Publication](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/107)
+
+1. [A072](approaches/A072.md) refutes the arbitrary-pair converse of A070. Its failed search depends on an implementation. Keep [issue 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) open for other methods.
+2. [A073](approaches/A073.md) lets the positive search return an arbitrary alternative W and drops preservation of the two points. The [new article](../paper/oneinput.tex) and [matching PDF](../output/pdf/oneinput.pdf) extend the catalogue to 26. [Proof and publication checks](../reviews/oneinput.md).
+3. The lead's next question is whether two inequivalent solutions force a distinguishing H for each Z. In a finite counterexample the Z from A073 and its applications never reach the fixed set. Try replacing several selected arguments inside a representative of a fixed class. Require both outputs to be fixed and prove they differ under β. Merely locating a copy of Z by [universal generation](claims/C006.md) gives neither conclusion. Keep this separate from [changes in classifier data](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/104).
+
+### A074 · Classifier data
+
+The [raw change proof](approaches/A074.md) obstructs the indicated method even if one allows reversals and changes inside closed contexts. Its sequence is chosen after C and before any return maps. The lead will compare the failure of recovery with the failure of reflection under each single proposed equation. [Issue 108](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108) has a separate owner for delayed preimages and is outside this release. Do not count solutions that require the extra equations.

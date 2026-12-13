@@ -284,11 +284,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A070: Equivalence of the return tests on single terms and whole histories](../research/approaches/A070.md) (completed)
   - Owner: unassigned
-  - Next: Find a preserving operation on the successive finite-list test inputs or prove it fails on one such input.
+  - Next: A072 disproves the arbitrary-pair converse. Test other selection procedures or the relaxed condition of A073.
 
 - [A071: Finite open diagrams with no full return on the linked classifier](../research/approaches/A071.md) (completed)
   - Owner: unassigned
   - Next: Test arbitrary closed inputs that reveal a datum late, beyond the stated exclusions.
+
+- [A072: Two choices of fixed points for the return test at Ω](../research/approaches/A072.md) (completed)
+  - Owner: unassigned
+  - Next: Decide whether some pair always passes when two different fixed classes exist.
+
+- [A073: One input against every map with two different fixed outputs](../research/approaches/A073.md) (completed)
+  - Owner: unassigned
+  - Next: Given two fixed classes, can every closed Z be sent to a fixed class by a map taking another fixed value elsewhere?
+
+- [A074: Limits of changes to both raw coordinates at one returned datum](../research/approaches/A074.md) (completed)
+  - Owner: unassigned
+  - Next: Can failure of reflection for every single probe equation coexist with the obstruction to recovering any two inputs?
 
 ## Claims
 

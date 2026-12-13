@@ -2184,7 +2184,7 @@
       "status": "completed",
       "path": "research/approaches/A070.md",
       "owner": "unassigned",
-      "next_step": "Find a preserving operation on the successive finite-list test inputs or prove it fails on one such input.",
+      "next_step": "A072 disproves the arbitrary-pair converse. Test other selection procedures or the relaxed condition of A073.",
       "depends_on": [
         "A012",
         "A066",
@@ -2227,6 +2227,82 @@
       ],
       "reviews": [
         "reviews/A071.md"
+      ]
+    },
+    {
+      "id": "A072",
+      "title": "Two choices of fixed points for the return test at Ω",
+      "status": "completed",
+      "path": "research/approaches/A072.md",
+      "owner": "unassigned",
+      "next_step": "Decide whether some pair always passes when two different fixed classes exist.",
+      "depends_on": [
+        "A070",
+        "A066",
+        "C017",
+        "C012",
+        "C007"
+      ],
+      "evidence": [
+        "research/approaches/A072.md",
+        "formal/FrontierResearch/Rigid.lean",
+        "paper/oneinput.tex",
+        "output/pdf/oneinput.pdf"
+      ],
+      "reviews": [
+        "reviews/A072.md",
+        "reviews/oneinput.md"
+      ]
+    },
+    {
+      "id": "A073",
+      "title": "One input against every map with two different fixed outputs",
+      "status": "completed",
+      "path": "research/approaches/A073.md",
+      "owner": "unassigned",
+      "next_step": "Given two fixed classes, can every closed Z be sent to a fixed class by a map taking another fixed value elsewhere?",
+      "depends_on": [
+        "A070",
+        "A067",
+        "A072",
+        "C015"
+      ],
+      "evidence": [
+        "research/approaches/A073.md",
+        "formal/FrontierResearch/Flexible.lean",
+        "paper/oneinput.tex",
+        "output/pdf/oneinput.pdf"
+      ],
+      "reviews": [
+        "reviews/A073.md",
+        "reviews/oneinput.md"
+      ]
+    },
+    {
+      "id": "A074",
+      "title": "Limits of changes to both raw coordinates at one returned datum",
+      "status": "completed",
+      "path": "research/approaches/A074.md",
+      "owner": "unassigned",
+      "next_step": "Can failure of reflection for every single probe equation coexist with the obstruction to recovering any two inputs?",
+      "depends_on": [
+        "C016",
+        "A018",
+        "A057",
+        "A062"
+      ],
+      "evidence": [
+        "research/approaches/A074.md",
+        "notes/raw-change.md",
+        "formal/FrontierResearch/RawChange/Ground.lean",
+        "formal/FrontierResearch/RawChange/Action.lean",
+        "formal/FrontierResearch/RawChange/Colors.lean",
+        "formal/FrontierResearch/RawChange/Patterns.lean",
+        "formal/FrontierResearch/RawChange/Single.lean",
+        "formal/FrontierResearch/RawChange/Inputs.lean"
+      ],
+      "reviews": [
+        "reviews/A074.md"
       ]
     }
   ]

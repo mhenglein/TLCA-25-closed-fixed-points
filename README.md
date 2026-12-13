@@ -4,7 +4,9 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**A sufficient condition for infinitely many classes.** Suppose A and B are inequivalent fixed points. For every closed T, can we find a closed H with H A =β A, H B =β B and H T fixed? H may depend on T. If so, there are infinitely many fixed classes. Lean also proves this test equivalent to the earlier one on whole backward histories. The existence of H in general remains open. [Short proof](research/approaches/A070.md) · [Lean](formal/FrontierResearch/Pointwise.lean#L126) · [Review and remaining gaps](reviews/supporting-work.md#integrated-follow-ups)
+**New result.** If F has finitely many fixed classes, there is one closed Z with this property. Whenever H Z and H W are fixed, they are β-equivalent. This holds for every closed H and W. Can two different fixed classes alone force a violation for each Z? [Four-page PDF](output/pdf/oneinput.pdf) · [LaTeX](paper/oneinput.tex) · [Lean](formal/FrontierResearch/Flexible.lean#L145) · [Review](reviews/oneinput.md)
+
+**Why the choice of pair matters.** Fix two inequivalent solutions A and B. If for each closed T some H fixes A and B and makes H T a solution, F has infinitely many fixed classes. For Ω this fails for one pair on every nonfixed T, yet succeeds for infinitely many other pairs. [Earlier test](research/approaches/A070.md) · [Counterexample](research/approaches/A072.md) · [Lean](formal/FrontierResearch/Rigid.lean#L228) · [Previous reviews](reviews/supporting-work.md#integrated-follow-ups)
 
 **Choosing a second solution.** Even with a promise of infinitely many classes and one solution in hand, no program can always halt with a finite list guaranteed to include a different fixed class. This is an ordinary proof. It leaves open what one can do with two inequivalent solutions. [Paper](output/pdf/selection.pdf) · [LaTeX](paper/selection.tex) · [Review](reviews/A048.md)
 
@@ -55,10 +57,11 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 25 working papers, editable sources and Lean coverage</summary>
+<summary>All 26 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [Testing closed fixed classes at one input](research/approaches/A073.md) | [TeX](paper/oneinput.tex) | [PDF](output/pdf/oneinput.pdf) | [Finite obstruction](formal/FrontierResearch/Flexible.lean#L145) and [both tests for Ω](formal/FrontierResearch/Flexible.lean#L261) |
 | [Choosing a second closed fixed point](research/approaches/A048.md) | [TeX](paper/selection.tex) | [PDF](output/pdf/selection.pdf) | [Directed separation](formal/FrontierResearch/Directed/Separate.lean#L88). The selection proof is outside Lean. |
 | [One doubled variable suffices](research/approaches/A043.md) | [TeX](paper/once.tex) | [PDF](output/pdf/once.pdf) | [Background compiler](formal/FrontierResearch/Factor.lean#L82). The reduction is outside Lean. |
 | [When an iterate forgets its input](research/claims/C024.md) | [TeX](paper/affine.tex) | [PDF](output/pdf/affine.pdf) | [Erasure criterion](formal/FrontierResearch/AffineIterates.lean). The undecidability proof is outside Lean. |
@@ -104,7 +107,7 @@ mkdir -p work/TLCA-25-papers
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-To rebuild all 25 papers in sequence and compare the bytes with the reading copies, run
+To rebuild all 26 papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers
@@ -115,6 +118,6 @@ for source in paper/*.tex; do
 done
 ```
 
-[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md)
+[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.

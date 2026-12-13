@@ -4,7 +4,13 @@
 
 ## Latest supporting results
 
-The [single-input test](research/approaches/A070.md) is equivalent to preserving the same two fixed classes and returning on every history. The observer may depend on the input. To get infinitely many distinct classes, it suffices to succeed on the special terms constructed from each successive finite list. No proof of success is known. [Independent readings](reviews/A070.md).
+13 December 2026 · [Working paper](output/pdf/oneinput.pdf) · [LaTeX](paper/oneinput.tex) · [Independent checks](reviews/oneinput.md) · [Integration record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/105)
+
+Under finiteness, [A073](research/approaches/A073.md) gives **one closed Z** such that every closed H taking Z to a fixed point has at most one fixed class in its range. This remains true with different delays on the two outputs. [Lean proof](formal/FrontierResearch/Flexible.lean#L145). The next step is to construct a violation at every Z from just two inequivalent fixed points, or to exhibit a finite example above one. The converse from one such Z to finiteness is also unknown.
+
+[A074](research/approaches/A074.md) checks a different approach, conditional on the [C016](research/claims/C016.md) laws. Even both return labels cannot give back the original inputs at two distinct indices of the constructed sequence. The additional fixed classes require an enlarged theory. [Scope and review](reviews/A074.md).
+
+The [earlier test](research/approaches/A070.md) preserves a specified pair and is equivalent to its version for whole histories. [A072](research/approaches/A072.md) proves that even with infinitely many classes this can fail for a given pair. For Ω a different family passes. One particular implementation of the list search in A070 fails already on the first extension. The divergence argument is ordinary mathematics. The general [selection question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) remains open.
 
 * [One padded output for an injection](research/approaches/A068.md) requires preservation and reflection on the fixed classes of C022. [Mixed calls](research/approaches/A069.md) give a necessary condition for a restricted grammar. The proposed all-cut obstruction is disputed.
 * [The literal classifier](research/approaches/A071.md) passes both families of finite open equations. It has two fixed classes on the data and infinitely many outside. The full range law for other classifiers remains open.
