@@ -6,7 +6,15 @@
 
 ## Current answer for issue 88
 
-**Main result.** A [three-step construction](#matching-the-entire-function-up-to-beta)
+**Main result.** [One fixed visible input](#fixing-the-visible-inputs-in-advance)
+suffices for all three guesses. They can agree with a reduct of
+B everywhere except inside a single stored item at any prescribed
+finite depth. This rules out methods relying on a computable
+bound on how far they inspect the compared bodies, under the
+record hypotheses below. The bound may depend on the whole
+input triple. Unbounded inspection remains open.
+
+The earlier [three-step construction](#matching-the-entire-function-up-to-beta)
 matches the **entire function** before the last argument up to β
 and copies the exact tail. It defeats the new repair below, and
 any version of the same comparison method excluding such a joint
@@ -3187,3 +3195,183 @@ checking alignment against both a stored item and the generator.
 Then repeat at a prescribed finite number of nested items and
 state exactly which observed stage inputs agree with the protected
 solution. Check the method against the whole-function repair.
+
+## Fixing the visible inputs in advance
+
+**Ordinary result.** All three guesses can use the **same**
+stage function at the **same** input, chosen before the parameters.
+It is an actual function at an exposed stop of B. More strongly,
+fix any positive depth m. At a possible early collision the whole
+body agrees with a reduct of B outside one stored item at depth m.
+The same statement holds with A, or H(N) for any closed N. This
+defeats comparison rules that require a difference outside that
+item. It does not defeat a rule that inspects the item itself.
+
+### One block
+
+Suppress the common fresh c. At level i write
+
+    Kᵢ(M) = F_c tᵢ (c M),     Gᵢ = G_c tᵢ,     Jᵢ(M) = Kᵢ(M) Gᵢ.
+
+Let Pᵢ be the first literal end at level i, the input inserted
+by one complete stage block. Define a one-hole expression
+
+    Dᵢ[Q] = Kᵢ(Pᵢ) (Q Gᵢ).
+
+The [block calculation](../research/approaches/A027.md#2-a-record-of-the-positions)
+gives Jᵢ(M) →* Dᵢ[Jᵢ₊₁(M)]. In particular the two protected
+bodies become
+
+    K₁(P₁) (J₂(u₀) G₁)       and       K₁(P₁) (J₂(u₁) G₁).
+
+The difference is in the stored item. Our guess will have body
+
+    K₁(P₁) ((V V T c) G₁).
+
+Even the argument G₁ after the item is unchanged. In contrast,
+requiring both K₁(u₁) up to β and G₁ up to β at the original
+application would simply give B by congruence.
+
+### Any prescribed depth
+
+Write Dᵢ…Dₘ[Q] for nested insertion, outermost i. A superscript
+indicates the free stage variable. Use fresh names throughout.
+
+    V = λr t z.Jₘ₊₁ᶻ(λb.D₁ᵇ…Dₘᵇ[r r t b])
+    X(T) = λc.D₁ᶜ…Dₘᶜ[V V T c].
+
+These terms are finite. Take T closed. Three steps in the stored
+item give V V T c →* Jₘ₊₁ᶜ(X(T)). On the other side H(X(T))
+reaches this same abstraction by one full block at each of m
+levels. This is a join proving fixedness. We do not need a
+directed reduction from X(T) to H(X(T)).
+
+Use the [record and projection hypotheses](#precise-hypotheses-on-the-comparison)
+through the three descriptions. No extra assumption on raw
+arguments is needed. Here is a sufficient exclusion at depth m.
+Take a fresh variable x and allow
+
+    D₁ᶜ…Dₘᶜ[x] →* E[x].
+
+Exclude pending descriptions of the form E[Q], with capture-free
+insertion. It suffices to exclude these for Q = R T′ c where
+V V →* R and T →* T′ for the chosen parameters. Equivalently for
+this test one may keep all the same surrounding reductions in a
+protected body and compare outside the indicated position. In
+fact H(u₁) reaches λc.E[Jₘ₊₁ᶜ(u₁)] by substitution. The same E
+works for every reference input.
+
+Under this exclusion the X(T) miss all records and inequivalent
+parameters give inequivalent fixed classes. Each is its only
+preimage under every positive iterate. In particular a single
+known depth with this exclusion for three distinct Church numerals
+suffices for a list of three. If among finitely many proposed
+depths one works, concatenate the lists. There is no need to
+decide which one works.
+
+### Why the stored comparison is forced
+
+First, V V T c cannot reduce to an abstraction. Factor the path
+into a weak head prefix and restricted suffix. Until c is consumed
+it is an application ending in c. Afterwards it is a stage,
+which stays an application. At a smallest conflicting endpoint
+the stop just before consuming c is impossible by the strictly
+size-decreasing variable substitution. Thus the remaining early
+forms of the item are R T′ c as above. None is a stage endpoint
+at any level. A stage ends in a tail, which cannot reduce to c.
+
+Here are the details of following the position. At one level
+Dᵢ[Q] begins with the stored item Q applied to Gᵢ as its tail.
+Assume Q has no abstraction reduct. After j complete blocks the
+tail consists of j further items Jᵢ₊₁(Pᵢ) prepended to Q Gᵢ.
+At every partial stop, including the last pending binder, this
+tail is the separate final argument. In the restricted suffix all
+these item applications project to their two children, since no
+item can reach an abstraction. In particular Q has a single
+descendant Q′ at this position. The very same prefix and restricted
+suffix work with x replacing Q, omitting only reductions within Q.
+The outer stage also has no abstraction reduct. Induction through
+the m levels therefore gives exactly E[Q′] at an endpoint, with
+one occurrence of the hole. This argument does not rely on a
+unique parse of arbitrary syntax.
+
+Compare now with another such expression of the same depth, or
+with an ordinary or raw stage. The opposite last argument is also
+a tail. At each successive item on our side, the opposite side
+either has a stored item or is at a generator. In the latter case
+use the six-step split. A generator stop before the split has an
+operator still capable of reaching an abstraction, impossible at
+the same application as our item. Otherwise it supplies an
+ordinary stage item and the remaining generator. Hence when our
+selected Q′ is reached, the opposite child comes from either its
+own selected item or an ordinary stage item. A raw stage can
+also supply a stored item with its raw argument. This still has
+the same tail calculation. Extra initial items on either side
+cause no problem. If the two selected items lie at different
+positions, ours meets a stage item. At the next level compare
+these actual item endpoints, using the same argument again.
+Once the opposite side is ordinary or raw it cannot introduce
+a selected delayed item along this path. Thus an early innermost
+item can meet only another early innermost item at the same
+positions throughout. Comparing the arguments before c then
+gives a common reduct of the parameters.
+
+### Descent and operator comparison
+
+Minimize the size of a common reduct against any record or between
+inequivalent parameters, as in the [original descent](#proof-with-a-string-of-arguments).
+A tag is impossible by the outer stage shape. If the selected
+item is early, the pending case is excluded by hypothesis and
+the preceding alignment rules out all other conflicts. If it has
+exposed its stage, the endpoint is a reduct of H(X(T)), by the
+same surrounding reductions with Jₘ₊₁(X(T)) inserted. This also
+excludes pending bodies by the common record assumption. Two
+exposed sides give the smaller conflict by the ordered path,
+including the raw projection when needed. This proves the
+assertions, with congruence for equivalent parameters and the
+usual no-link argument for preimages.
+
+There is a particularly simple sufficient condition for **every**
+depth. At the last application of a pending body exclude functions
+convertible to K₁(P₁). No restriction on the last argument is
+needed. Indeed after any number of outer blocks the current input
+is still P₁. At any partial stop the function before the tail
+descends from K₁(P₁) independently of that tail. This proves the
+claim even when all other input classes are allowed. The
+[dependent repair](#passing-the-last-argument-to-the-next-call)
+excludes that function for its new test by applying to a fresh
+tail variable. For its other pending bodies the last argument
+is c, impossible for our nonempty tail. Thus the more precise
+joint exclusion above holds for that repair as well.
+
+### A bound computed from the whole input
+
+Suppose that for each actual triple a computable procedure returns
+a bound d, and no pending body can agree with an exposed protected
+body at all syntax tree positions down to depth d. Count one edge
+for each move to a child of an application or binder. Compare
+bound variables by their binder positions. The two bodies may be
+arbitrarily large reducts. The bound is on the inspected positions,
+not on how many reductions produced them.
+
+Take m = d+1. At each of the m levels the selected position lies
+within the final argument and then within the operator of an item
+application. These two edges per level survive even at the last
+partial stop. So the hole of E has depth at least 2m. Substituting
+either item gives identical labels through depth d. The pending
+exclusion follows. The program can read all m levels from literal
+classifier syntax by repeating the finite block formulas. No
+selector computation needs to finish to generate the indices or
+literal ends. This works as well when the bound depends on the
+full syntax of a self-referential classifier, provided the bound
+procedure terminates on that promised triple. Existence of some
+finite bound per triple without an effective choice would not
+supply this uniform program.
+
+**Boundary.** This is one fixed visible input P₁, followed by
+fixed visible P₂ through Pₘ at the chosen nested stops. These
+are determined by the constructed classifier. They need not be
+the original protected tag. A method may admit the matched
+surrounding expression and follow the stored item until it finds
+the delayed call. No uniform bound on such inspection has been
+proved. The unrestricted #88 question and Q001 remain open.
