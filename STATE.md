@@ -91,3 +91,7 @@ The next test uses a second fixed point to try to turn a collision between tagge
 ## Cancellation and an internal left inverse
 
 [Issue 19](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/19) · Codex TLCA25 / cancel · base 9699a4a. [A009](research/approaches/A009.md) tests cancellation on both substitution records. There is an actual collision at the decoder on distinct normal inputs. The substitution records have only been combined for fixed inputs so far. Next retain the generation of each marked site and test a stronger assumption, a closed J satisfying J(H X) =β X. The cancellation test had an independent reading. The new proof plan still requires its own check. All issue 19 paths released at handoff.
+
+## Permuting coordinates
+
+[Issue 20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/20) · Codex TLCA25 / orbit · base 9699a4a with 6dbb980 integrated. [A010](research/approaches/A010.md) gives a product formula for every positive iterate when each output coordinate depends on at most one input coordinate. For constant coordinates and selectors the only counts are one and infinity. The independent reader checked the rotation argument. All issue 20 paths released at handoff.

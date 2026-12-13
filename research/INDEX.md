@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Retain the generation of every marked site and test two probes with an internal left inverse.
 
+- [A010: Counting cycles of tuple maps with one dependency per coordinate](../research/approaches/A010.md) (completed)
+  - Owner: unassigned
+  - Next: Test a joint dependence on two inputs, with an upper bound on all closed solutions.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

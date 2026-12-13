@@ -80,3 +80,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A009 · Track two histories after a collision
 
 13 December 2026 · [issue 19](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/19). [A009](approaches/A009.md) records an independent check of the failure of direct cancellation. A possible repair uses a term undoing the function after the histories have been replayed with two independent inputs. This requires remembering generations, and the assumption is stronger than injectivity.
+
+### A010 · Count all fixed tuples
+
+13 December 2026 · [issue 20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/20). [A010](approaches/A010.md) starts with the swap in C010. A second coordinate gives a real two-cycle but also infinitely many fixed diagonals. A finite system of single-coordinate dependencies factors into one fixed-point problem per cycle. Check the proof again for powers using cyclic rotations.
