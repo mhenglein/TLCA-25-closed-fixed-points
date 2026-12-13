@@ -222,3 +222,12 @@ Checked 13 December 2026 for [A019](../research/approaches/A019.md).
 * Rechecked [Statman and Barendregt, pp. 7 and 9–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7), Definition 2.3, Propositions 2.4 and 2.9, against the same PDF hash as before. The paper supplies the classifier for a fixed enumerable input relation. In the return test of A019, use its [effective form](#simultaneous-labels-and-retraction) after equivalence closure for **each** input index. The two compilers then use the same classifier at the index chosen. The paper imposes no leastness requirement on program fixed points.
 
 These are dependencies of an ordinary proof. The formal proof of C015 does not cover a program which waits on membership in a separate enumerable relation. No priority claim.
+
+### Direct return requests
+
+Checked 13 December 2026 for [A020](../research/approaches/A020.md).
+
+* [Statman and Barendregt, Proposition 2.9, pp. 9–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=9) uses standard reductions in the proof of its particular encoding, with Lemmas 2.7–2.8 on p. 9. It concludes relatedness in a supplied equivalence. Here relatedness is existence of a path of requests on tags. The proof does not give a strictly smaller path between the same two **data** tags with a peak removed. See also the [earlier cost test](#delayed-identifications).
+* The [uniform classifier and recursion theorem](#simultaneous-labels-and-retraction) apply exactly as in A017, taking equivalence closure before applying the classifier compiler to any program. For A020 a choice of extra requests is permitted to depend on the supplied program index, uniformly and computably enumerably. The hypotheses do not require every fixed index of this operator to identify the same labels. The proof that extra links can be imposed uses (4) of A020, not a claimed uniqueness or leastness theorem about index recursion.
+
+Neither representation on tags nor an abstract two-vertex component establishes the closed β count in [the original problem](../research/problem.md). No priority claim.

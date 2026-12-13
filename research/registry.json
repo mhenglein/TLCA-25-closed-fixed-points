@@ -702,6 +702,28 @@
       "reviews": [
         "reviews/A019.md"
       ]
+    },
+    {
+      "id": "A020",
+      "title": "Compare peaks in the return equations",
+      "status": "blocked",
+      "path": "research/approaches/A020.md",
+      "owner": "unassigned",
+      "next_step": "Show that some choice preserves the data and that every symmetric component meets them. A shorter path between data tags alone cannot give coverage.",
+      "depends_on": [
+        "A011",
+        "A013",
+        "C016",
+        "A017",
+        "A019"
+      ],
+      "evidence": [
+        "research/approaches/A020.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A020.md"
+      ]
     }
   ]
 }

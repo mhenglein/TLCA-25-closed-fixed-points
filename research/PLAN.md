@@ -140,3 +140,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A019 · Wait on an equality before extending the history
 
 13 December 2026 · [issue 39](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/39) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/c61ecb183b9b76fefabca79b8f8c7a6e62cd58cb/research/approaches/A019.md). [A019](approaches/A019.md) adds a search for an abstraction to a waiting program. A permanent wait would force injectivity at the stalled position. This gives a two-sided sequence with exactly the intended equalities. Linking the first two levels directly can collapse all labels there even if a later check waits forever.
+
+### A020 · Impose the two return links directly
+
+13 December 2026 · [issue 40](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/40) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/84059701cd9b8cb4f618304886741abd67203b5c/research/approaches/A020.md). [A020](approaches/A020.md) extends reversal to the two kinds of input tag. The return no longer needs a preimage search. Every enumerable family of extra tag links can hold at a fixed index of the very same program. Comparing upward paths between data tags would still leave the symmetric components with no data tag to account for.

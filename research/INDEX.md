@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test a closed inverse on a single faithful range. The first direct return link can already merge all labels.
 
+- [A020: Compare peaks in the return equations](../research/approaches/A020.md) (blocked)
+  - Owner: unassigned
+  - Next: Show that some choice preserves the data and that every symmetric component meets them. A shorter path between data tags alone cannot give coverage.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
