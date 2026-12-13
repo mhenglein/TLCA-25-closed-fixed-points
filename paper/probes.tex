@@ -1,12 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={A left inverse gives infinitely many closed fixed points}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode probes.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A left inverse gives infinitely many closed fixed points},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
@@ -14,50 +23,50 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{d1a9f89b38c5a38e5ac8dcb6355f31aecfb186de}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Probes.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\per}{\mathrm{Per}}
 \newcommand{\fp}{\mathrm{fix}}
 \newcommand{\dep}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\title{A left inverse gives infinitely many\\[2pt]closed fixed points}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}A left inverse gives infinitely many\\[2pt]closed fixed points\par}
-\medskip
+\maketitle
+
 Take $F=\lambda x s.s\,x$. Applying its output to $I=\lambda t.t$ returns the input. The operation can therefore be undone by a closed term. This is enough to separate an infinite family of solutions to $F X\beq X$.
 
-\sect{1\quad The theorem}
+\section{The theorem}
 Use finite untyped terms, up to renaming bound variables. Use $\beta$-conversion alone, including under binders. A combinator is a closed term. Write $F^k X$ for $k$ successive applications, with $F^0 X=X$.
 
-\textbf{Theorem.} Suppose the combinators $F,J$ satisfy $J(F X)\beq X$ for every closed $X$. Then $F$ has countably infinitely many closed fixed classes. In fact it suffices to check two inputs,
+\begin{theorem}
+Suppose the combinators $F,J$ satisfy $J(F X)\beq X$ for every closed $X$. Then $F$ has countably infinitely many closed fixed classes. In fact it suffices to check two inputs,
 \[
  J(F\,\Omega)\beq\Omega,\qquad J(F\,I)\beq I,\qquad
  \Omega=(\lambda x.x\,x)(\lambda x.x\,x).
 \]
 We give one sequence $(S_i)_{i\ge0}$ of closed fixed points depending only on $F$. The theorem states that $S_i\beq S_j$ implies $i=j$ under these hypotheses. This gives an injection from $\mathbb N$ into the fixed classes. The \href{\repo/blob/\rev/formal/FrontierResearch.lean\#L415}{reverse injection} follows from finite syntax.
+\end{theorem}
 
-\sect{2\quad Why an inverse helps}
+\section{Why an inverse helps}
 If two different indices give the same class, we will obtain, for every sufficiently large $n$, a term $M$ with only $x,y$ possibly free such that
 \[
  M[X,S_j]\beq F^n X,\qquad M[S_i,X]\beq F^n X \tag{1}
 \]
-for \emph{every} closed $X$. These substitutions avoid capture. Applying $J$ successively $n$ times would give a single term returning its input along both lines. Page 2 proves this impossible. Pages 3 and 4 construct the sequence and prove (1) by keeping track of how far each recursive call has unfolded.
+for \emph{every} closed $X$. These substitutions avoid capture. Applying $J$ successively $n$ times would give a single term returning its input along both lines. Section~4 proves this impossible. Sections~5--8 construct the sequence and prove (1) by keeping track of how far each recursive call has unfolded.
 
 This is a partial answer to \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25}. An abstract inference from $F X\beq F Y$ to $X\beq Y$ supplies no term to apply to $M$. The general classification remains open.
 
-The lemma \lean{407}{testSeparation} allows a different observer at each of arbitrarily large depths $k$. For each such $k$ one and the same observer must undo $F^k$ at both probes. Even one successful positive depth suffices. Apply page 2 to $J(F^k x)$, then use $x\mapsto J(F^{k-1}x)$ as the left inverse of $F$.
+The lemma \lean{407}{testSeparation} allows a different observer at each of arbitrarily large depths $k$. For each such $k$ one and the same observer must undo $F^k$ at both probes. Even one successful positive depth suffices. Apply Section~3 to $J(F^k x)$, then use $x\mapsto J(F^{k-1}x)$ as the left inverse of $F$.
 
-{\small Lean statements \enspace \lean{369}{undoes}, \lean{424}{separation}, \lean{427}{leftInverse}, \lean{430}{twoProbes}, \lean{438}{wrapping}.}
-
-\newpage
-\topline{Recovering the input \quad 2}
-\sect{3\quad Two closed tests give an open identity}
+\section{Two closed tests give an open identity}
 Let $U[x]$ have only $x$ possibly free. Suppose $U[\Omega]\beq\Omega$ and $U[I]\beq I$. Then $U[x]\many x$.
 
 Indeed $\Omega$ reduces only to itself. By confluence there is a reduction $U[\Omega]\many\Omega$. Mark the copies of the substituted term. A step inside a mark leaves it unchanged. A step outside the marks can be made with $x$ at the marks, as $\Omega$ cannot become an abstraction. The step may copy or erase marks, including under binders. By induction the reduction lifts to $U[x]\many W[x]$ with $W[\Omega]$ literally $\Omega$.
 
-If no mark remains, substitution of $I$ in this reduction gives $U[I]\many\Omega$, impossible since $I$ and $\Omega$ are distinct terms with no common reduct. If a mark remains, it occupies the whole result. No proper subterm of $\Omega$ has its size. Hence $W[x]=x$. In particular the two tests on page 1 imply the left inverse equation on every input.
+If no mark remains, substitution of $I$ in this reduction gives $U[I]\many\Omega$, impossible since $I$ and $\Omega$ are distinct terms with no common reduct. If a mark remains, it occupies the whole result. No proper subterm of $\Omega$ has its size. Hence $W[x]=x$. In particular the two tests in Section~1 imply the left inverse equation on every input.
 
-\sect{4\quad Two lines cannot both return their variable}
+\section{Two lines cannot both return their variable}
 Suppose that for closed $A,B$ and every closed $X$,
 \[
  V[X,B]\beq X,\qquad V[A,X]\beq X .
@@ -70,11 +79,7 @@ Each target step preserves a match after zero or more source steps. Inside an ex
 
 The final open reduct is therefore $x$ alone or has head $y$. The other reduction gives $y$ alone or a term with head $x$. Join these reducts by confluence. A free variable head persists and a lone variable cannot change. Thus the common term must be $x$ or $y$ alone. Either contradicts the opposite equation, since a closed term cannot reduce to a free variable.
 
-{\small See \lean{50}{pullPar}, \lean{117}{openProbe}, \dep{BohmView}{112}{Mask.pullRed}, \lean{162}{noAxes} and \lean{182}{noClosedAxes}. The projection follows the method of \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf\#page=11}{Endrullis and de Vrijer (2008), Theorem 22}.}
-
-\newpage
-\topline{Constructing the sequence \quad 3}
-\sect{5\quad Normal syntax for the recursive call}
+\section{Normal syntax for the recursive call}
 We need a recursive call that cannot change internally before it unfolds. Choose closed normal $P,Q$ so that the operations
 \[
  B(z)=\lambda y.y\,z,\quad L(t)=t\,P\,Q,\quad G=\lambda x y.y(x\,P\,Q)
@@ -85,7 +90,7 @@ Here is the encoding. Write $F$ up to $\beta$ as an application tree over $S=\la
 
 Let $Q=\lambda b s k i.t$, where $t$ represents the tree by the variables $s,k,i$ and uses $b\,u\,v$ for each application node. Take $A=\lambda u v.u\,v$ and $P=\lambda z q.q\,A\,S\,K\,I\,z$. Then $Q\,A\,S\,K\,I\beq F$ by induction. Both $P$ and $Q$ are normal and $B(z)\,P\,Q\beq P\,z\,Q\beq F z$.
 
-\sect{6\quad Tags and seeds}
+\section{Tags and seeds}
 Use distinct normal tags $w_i=\lambda t.d_i$ with $d_0=t$ and $d_{i+1}=t\,d_i$. Set
 \[
  V_i=\lambda u p y.y(u\,u\,w_i\,P\,Q),\quad R_i=V_i V_i,\quad
@@ -97,12 +102,8 @@ The parameter $p$ is unused. Every proper subterm of $R_i$ is normal. The roots 
 \]
 Hence $F S_i\beq S_i$. If $S_i\beq S_j$, applying $B$ gives $T_i\beq T_j$. We can therefore compare actual reductions from $T_i$ and $T_j$ to one common term.
 
-{\small See \dep{Factor}{163}{readPack}, \dep{BohmSeed}{111}{halfNormal}, \dep{BohmSeed}{118}{seedInj}, \lean{261}{sol} and \lean{263}{solFixed}. The parameter follows the idea of \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=8}{Manzonetto, Polonsky, Saurin and Simonsen, Example 2.7}.}
-
-\newpage
-\topline{Replaying the two reductions \quad 4}
-\sect{7\quad Each surviving copy has its own depth}
-Assume $S_i\beq S_j$ with $i\ne j$. Fix a common reduct $U$ as above. Keep two separate annotations of this same plain term. On the first path mark the initial $R_i$ with depth zero. Copy or erase marks with the subterm. When a marked root contracts, mark the new $R_i$ displayed on page 3 with depth increased by one. Do the same on the other path with $R_j$.
+\section{Each surviving copy has its own depth}
+Assume $S_i\beq S_j$ with $i\ne j$. Fix a common reduct $U$ as above. Keep two separate annotations of this same plain term. On the first path mark the initial $R_i$ with depth zero. Copy or erase marks with the subterm. When a marked root contracts, mark the new $R_i$ displayed in Section~6 with depth increased by one. Do the same on the other path with $R_j$.
 
 Every mark covers an exact closed seed. No proper subterm can reduce. A mark is an application, so it cannot itself be the abstraction in an outside redex. The only step entering a mark is its own unfolding. Within each history marks remain disjoint. In $U$ the two histories' marks cannot coincide, since the two seeds differ, or nest, since a proper subterm cannot be a redex.
 
@@ -112,12 +113,35 @@ Choose $N$ at least the greatest depth ever reached on either finite path, inclu
 \]
 and each $j$-mark by the same expression with $y$. Shift free variables through binders. Apply $L$ to the entire result to obtain $M[x,y]$.
 
-\sect{8\quad Verification of (1)}
+\section{Verification of (1)}
+
+\begin{proof}[Proof of Theorem~1]
 Set $y=S_j$. Every replacement on the second side is now convertible to $R_j$, since $B(S_j)\beq T_j\beq G T_j$ and $R_j\beq K(G T_j)\beq K T_j$. Thus only the first side needs replay. Use its replacements at \emph{every} stage of the first path, with $x=X$. Each outside contraction respects them, including substitution and duplication. For a marked contraction at depth $d<N$, put $Z=G^{N-d-1}B(X)$. Before the step its replacement is $K(G Z)$. After the step we have
 \[
  \lambda p.B(L((K Z) w_i))\beq K(G Z).
 \]
-Hence every step gives an equality. The initial term becomes $(K(G^N B(X))) w_i\beq G^N B(X)$. Applying $L$ gives $F^{N+1}X$ by the identities on page 3. The other history gives the other equality in (1) for the \emph{same} $M$. This proves (1), and the contradiction on page 2 proves separation. \hfill$\square$
+Hence every step gives an equality. The initial term becomes $(K(G^N B(X))) w_i\beq G^N B(X)$. Applying $L$ gives $F^{N+1}X$ by the identities in Sections~5 and~6. The other history gives the other equality in (1) for the \emph{same} $M$. This proves (1), and the contradiction in Section~4 proves separation.
+\end{proof}
 
-{\small See \dep{BohmSeed}{258}{Track.step}, \dep{BohmSeed}{353}{Track.other}, \lean{202}{byDepth}, \lean{299}{histories}, \lean{333}{jointSub} and \lean{344}{axes}. Lean bounds the unfoldings needed for replay. A larger bound gives the same argument.}
+\section{Lean verification}
+\begin{itemize}
+\item Lean statements \lean{369}{undoes}, \lean{424}{separation}, \lean{427}{leftInverse}, \lean{430}{twoProbes}, \lean{438}{wrapping}.
+\item See \lean{50}{pullPar}, \lean{117}{openProbe}, \dep{BohmView}{112}{Mask.pullRed}, \lean{162}{noAxes} and \lean{182}{noClosedAxes}. The projection follows the method of \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf\#page=11}{Endrullis and de Vrijer (2008), Theorem 22}.
+\item See \dep{Factor}{163}{readPack}, \dep{BohmSeed}{111}{halfNormal}, \dep{BohmSeed}{118}{seedInj}, \lean{261}{sol} and \lean{263}{solFixed}. The parameter follows the idea of \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=8}{Manzonetto, Polonsky, Saurin and Simonsen, Example 2.7}.
+\item See \dep{BohmSeed}{258}{Track.step}, \dep{BohmSeed}{353}{Track.other}, \lean{202}{byDepth}, \lean{299}{histories}, \lean{333}{jointSub} and \lean{344}{axes}. Lean bounds the unfoldings needed for replay. A larger bound gives the same argument.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

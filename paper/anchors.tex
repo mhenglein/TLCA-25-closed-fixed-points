@@ -1,12 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One extra preimage per chosen fixed point}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode anchors.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={One extra preimage per chosen fixed point},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
@@ -14,36 +23,36 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{5276870116f1c985af4462b1485f18180e799abc}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Anchors.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\per}{\mathrm{Per}}
 \newcommand{\fp}{\mathrm{fix}}
+\title{One extra preimage per chosen fixed point}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}One extra preimage per chosen fixed point\par}
-\medskip
+\maketitle
+
 Start with the constant function $F=\lambda x.I$, where $I=\lambda t.t$. Every input maps to $I$, the only fixed point. Can we keep just one fixed point, give it exactly two preimages, and make every other output have at most one? Yes. We can also require the additional input to be normal.
 
-\sect{1\quad Result}
+\section{Result}
 Work with finite untyped $\lambda$-terms. Count closed terms up to $\beta$-conversion alone. Write $F^d X$ for $d$ successive applications. A class is periodic if $F^d X\beq X$ for some $d\ge1$. A fixed class has return time one.
 
-\textbf{Theorem.} Let $F$ be closed. Select any finite list $Z_1,\ldots,Z_n$ of distinct closed fixed classes of $F$, possibly empty. There are closed terms $H,D$ and closed normal forms $a_i$ such that
+\begin{theorem}
+Let $F$ be closed. Select any finite list $Z_1,\ldots,Z_n$ of distinct closed fixed classes of $F$, possibly empty. There are closed terms $H,D$ and closed normal forms $a_i$ such that
 \begin{enumerate}
 \item $D$ bijects the periodic classes of $H$ with those of $F$ and $D(H X)\beq F(D X)$ for every closed $X$. All return times agree on corresponding classes.
 \item Each $a_i$ lies outside the image of $H$. The $p_i=H a_i$ are distinct fixed classes with $D p_i\beq Z_i$.
 \item For distinct closed classes $X,Y$, we have $H X\beq H Y$ exactly when $\{X,Y\}=\{a_i,p_i\}$ for some $i$.
 \end{enumerate}
+\end{theorem}
 
 For the example take $Z_1=I$. Only $I$ is periodic for $F$, so only $p_1$ is periodic for $H$. We get exactly the preimages $a_1,p_1$ of $p_1$. The normal input $a_1$ is not fixed. For an empty list $H$ is injective.
 
-\sect{2\quad The counting question}
+\section{The counting question}
 \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25} asks which counts of closed fixed classes occur. The theorem controls preimages without changing a count. It does not exhibit a finite count above one. We will see precisely why a proposed construction with a finite list still needs to control longer cycles.
 
-{\small \textbf{Proof boundary.} The external partition theorem on page 2 supplies a closed $C$. The linked Lean proof starts with its conclusion as an explicit hypothesis, \lean{132}{Realizes}. The bijection on fixed classes is \lean{169}{iso}.}
-
-\newpage
-\topline{Construction \quad 2}
-\sect{3\quad Normal inputs for arbitrary classes}
+\section{Normal inputs for arbitrary classes}
 Write $\pair{u}{v}=\lambda s.s\,u\,v$ with $s$ fresh. Let $L,R$ project the first and second components by applying a pair to $\lambda u v.u$ or $\lambda u v.v$.
 
 Choose any representatives of the $Z_i$. Use ordinary bracket abstraction to express each as a tree over $S,K,I$ up to $\beta$. Here $K=\lambda u v.u$ and $S=\lambda f g x.f\,x\,(g\,x)$. Translate inside out. Replace abstraction over $x$ by $I$ for $x$, by $K\,c$ for any other atom $c$, and for an application use $S$ applied to the two translated abstractions. These clauses yield the abstraction itself by $\beta$, including under its binder.
@@ -55,7 +64,7 @@ The normal code $Q_i$ is $\lambda b s k j.t_i$, where $t_i$ uses $s,k,j$ for the
 \]
 Then $E Q_i\beq Z_i$, hence $D a_i\beq Z_i$. This decoding is checked in \href{\repo/blob/\rev/formal/FrontierResearch/Factor.lean\#L82}{\texttt{compileSound}} and \href{\repo/blob/\rev/formal/FrontierResearch/Factor.lean\#L121}{\texttt{decode}}. No pair is convertible to $a_i$. Applied to $\lambda u v.W$, a pair returns $W$ while $a_i$ ignores that argument. Take $W$ in turn to be $I$ and $K$, distinct normal forms.
 
-\sect{4\quad A single family of blocks}
+\section{A single family of blocks}
 For \emph{every} closed $G,Z$ form a set $B_{G,Z}$ of all closed terms convertible to $\pair{G}{X}$ with $X$ closed, $D X\beq Z$, and
 \[
  G^d X\beq X \text{ for some }d\ge1
@@ -69,11 +78,7 @@ By \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Statman and Bare
 \]
 on closed inputs. Empty and repeated blocks are harmless. This step uses a theorem about equality of outputs. No output value is prescribed.
 
-{\small See \lean{18}{anchorNormal}, \lean{29}{viewAnchor}, \lean{36}{outsideBox}, \lean{108}{saturatedFiber}, \lean{112}{fiberBox} and \lean{128}{overlap}. The search and the existence of $C$ are mathematical steps.}
-
-\newpage
-\topline{Proof and limitations \quad 3}
-\sect{5\quad Projecting and lifting a cycle}
+\section{Projecting and lifting a cycle}
 Write $T z=\lambda d.z$ with $d$ fresh. Take a fixed point of the closed function of $h$ obtained by abstracting $h,x$ on the right of
 \[
  H x\beq\pair{T(F(D x))}{C\pair{H}{x}} . \tag{1}
@@ -88,12 +93,40 @@ For any $F^d Z\beq Z$ with $d\ge1$, choose a fixed point $w$ of
 \]
 Then $D X\beq Z$. By (1) the term $H^d X$ is a pair whose first component is $T(F^d Z)\beq T Z$. Its second is $R(H^d X)\beq w$ by the defining equation for $w$. Thus $H^d X\beq X$. Uniqueness among periodic points makes the lift independent of $d$. Projection and lifting now give the claimed correspondence of return times.
 
-\sect{6\quad All equalities of outputs}
+\section{All equalities of outputs}
+
+\begin{proof}[Proof of Theorem~1]
 Let $P_i$ be the fixed lift of $Z_i$. Both $\pair{H}{P_i}$ and $\pair{H}{a_i}$ are in $B_{H,Z_i}$. Hence $H a_i\beq H P_i\beq P_i$ by (1).
 
-Conversely, if distinct $X,Y$ have equal images, project the second components in (1). Their input pairs are distinct, so they belong to a common block. Project each block witness. Its index $G$ equals $H$ up to $\beta$, and its second entry agrees with $X$ or $Y$ respectively. Thus each input is periodic for $H$ or on the list, and the $D$-values agree. Two periodic inputs would be equal, as would two listed inputs. Thus one is $a_i$ and the other is its unique periodic match $P_i$. \hfill$\square$
+Conversely, if distinct $X,Y$ have equal images, project the second components in (1). Their input pairs are distinct, so they belong to a common block. Project each block witness. Its index $G$ equals $H$ up to $\beta$, and its second entry agrees with $X$ or $Y$ respectively. Thus each input is periodic for $H$ or on the list, and the $D$-values agree. Two periodic inputs would be equal, as would two listed inputs. Thus one is $a_i$ and the other is its unique periodic match $P_i$.
+\end{proof}
 
 For $n\ge1$, the \href{\repo/blob/\rev/research/approaches/A008.md}{finite-stage proposal} requires precisely these pairs and no periodic points besides the $p_i$. Such a presentation exists iff some closed $F$ has exactly $n$ fixed classes and no longer cycles. The forward direction takes $F=H$. The reverse uses the theorem on the full list. For example $F=\lambda x.\pair{R x}{L x}$ exchanges the distinct pairs $\pair{I}{K}$ and $\pair{K}{I}$. Their lifts still have least period two.
 
-{\small See \lean{60}{step}, \lean{135}{imageEq}, \lean{156}{liftUnique}, \lean{162}{periods}, \lean{190}{hitsFixed}, \lean{208}{exactPairs}, \lean{232}{allPeriodic}, \lean{251}{singleton} and \lean{259}{swapSurvives}. The stage equivalence is a separate mathematical proof.}
+\section{Lean verification}
+The formal statement has a hypothesis on the partition. Its use in the proof is described below.
+
+\begin{itemize}
+\item \textbf{Proof boundary.} The external partition theorem in Section~4 supplies a closed $C$. The linked Lean proof starts with its conclusion as an explicit hypothesis, \lean{132}{Realizes}. The bijection on fixed classes is \lean{169}{iso}.
+\item See \lean{18}{anchorNormal}, \lean{29}{viewAnchor}, \lean{36}{outsideBox}, \lean{108}{saturatedFiber}, \lean{112}{fiberBox} and \lean{128}{overlap}. The search and the existence of $C$ are mathematical steps.
+\item See \lean{60}{step}, \lean{135}{imageEq}, \lean{156}{liftUnique}, \lean{162}{periods}, \lean{190}{hitsFixed}, \lean{208}{exactPairs}, \lean{232}{allPeriodic}, \lean{251}{singleton} and \lean{259}{swapSurvives}. The stage equivalence is a separate mathematical proof.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. For the underlying partition construction see Statman and Barendregt~\cite{sb}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\bibitem{sb}
+R. Statman and H. Barendregt. Applications of Plotkin-terms: partitions and morphisms for closed terms.
+\emph{Journal of Functional Programming} 9 (1999), 565--575.
+
+\end{thebibliography}
 \end{document}

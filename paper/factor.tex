@@ -1,34 +1,47 @@
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode factor.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One simple type suffices for every closed fixed-point count}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={One simple type suffices for every closed fixed-point count},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\lean}[2]{\href{\repo/blob/a77dff183f6cb7e58ec009ca9dc325854b290128/formal/FrontierResearch/Factor.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\title{One simple type suffices for every\\[3pt]closed fixed-point count}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Equivalence \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Equivalence \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}One simple type suffices for every\\[3pt]closed fixed-point count\par}
-\medskip
-\textbf{Theorem.} For every closed untyped $\lambda$-term $F$ we can construct a closed
+\maketitle
+
+\begin{theorem}
+For every closed untyped $\lambda$-term $F$ we can construct a closed
 $\beta$-normal term
 \[
              G=\lambda x\,y.\ y\,(x\,P\,Q)
 \]
 whose set of closed fixed points modulo $\beta$ is in bijection with that of $F$.
 Only $Q$ varies. All these $G$ have the same simple type. The variable $x$ occurs once.
+\end{theorem}
 
 The type describes $G$ alone. In the equation $G\,X\beq X$, the solution $X$ is any closed untyped term. We use finite syntax up to bound renaming, capture-avoiding $\beta$-conversion under all contexts and no $\eta$ rule.
 
-\sect{1\quad The two maps}
-Choose closed $P,Q$ such that $P\,Z\,Q\beq F\,Z$ for every closed $Z$. Page 2 gives the construction. Define
+\section{The two maps}
+Choose closed $P,Q$ such that $P\,Z\,Q\beq F\,Z$ for every closed $Z$. Section~3 gives the construction. Define
 \[
      B(Z)=\lambda y.y\,Z,\qquad R(X)=X\,P\,Q .
 \]
@@ -41,18 +54,14 @@ Both maps respect $\beta$-conversion by congruence. Two calculations give
 \]
 If $F\,Z\beq Z$ then $R(B(Z))\beq Z$. Applying $B$ gives $G(B(Z))\beq B(Z)$. Conversely, if $G\,X\beq X$ then $B(R(X))\beq X$. Applying $R$ gives $F(R(X))\beq R(X)$. Thus each map sends fixed points to fixed points, and the same two calculations show that they are inverse on the classes. In particular every solution of the new equation is accounted for.
 
-\sect{2\quad Examples}
+\section{Examples}
 For $F=I=\lambda z.z$, take $Q=\lambda a\,s\,k\,i.i$. With the $P$ below, $P\,Z\,Q$ reduces to $I\,Z$. Every $B(Z)$ is fixed by $G$. Start with $s_0=u$ and set $s_{n+1}=u\,s_n$. The terms $Z_n=\lambda u.s_n$ are distinct closed normal forms, hence inequivalent by Church--Rosser. So the $B(Z_n)$ are pairwise inequivalent since $R$ recovers each $Z_n$.
 
 For $F=\lambda z.I$, take $Q=\lambda a\,s\,k\,i.a\,k\,i$. Now $P\,Z\,Q$ reduces to $K\,I\,Z$ and then to $I$. All solutions of $G$ belong to the single class of $B(I)$. Here $R(B(Z))$ need not equal $Z$ outside the fixed set.
 
 Finally take $F=\lambda z.\Omega$, where $\Omega=(\lambda u.u\,u)(\lambda u.u\,u)$. The only class is that of $B(\Omega)$. The sole redex in $B(\Omega)$ reproduces the same term, so Church--Rosser excludes a normal representative. Thus normality of $G$ does not imply a normal fixed point.
 
-{\small Lean proofs include \lean{197}{fixedIso}, \lean{307}{identityCase}, \lean{314}{constantCase}, \lean{321}{outside} and \lean{401}{noNormalPoint}.}
-
-\newpage
-\topline{Proof \quad Construction and typing}
-\sect{3\quad Carry the application tree as data}
+\section{Carry the application tree as data}
 Put $I=\lambda u.u$, $K=\lambda u\,v.u$, $S=\lambda f\,g\,u.f\,u\,(g\,u)$ and $J=\lambda f\,u.f\,u$.
 Rename binders apart, avoiding all free variables. Translate $F$ from the inside out. Keep variables and applications. For $\lambda x.M$, first translate $M$, then remove $x$ by the following recursion on its tree.
 \[
@@ -77,7 +86,9 @@ So
 \]
 All applications in $P$, $Q$ and the displayed $G$ have variable heads, including those inside the four constants.
 
-\sect{4\quad One type}
+\section{One type}
+
+\begin{proof}[Proof of Theorem~1]
 Let $o$ be a base type. Arrows associate right. Put
 \[
 \begin{aligned}
@@ -93,8 +104,27 @@ These type $I,K,S,J$, respectively. Each subtree of $E$ has type $o$ when $a:k'$
  G &: (C\to D\to o)\to i'\to o .
 \end{aligned}
 \]
-These types need not type the computation $P\,Z\,Q$. Indeed $P$ expects a decoder argument of a different type from $D$. The family realizes every attainable count. Finite counts above one remain open here. \hfill$\square$
+These types need not type the computation $P\,Z\,Q$. Indeed $P$ expects a decoder argument of a different type from $D$. The family realizes every attainable count. Finite counts above one remain open here.
+\end{proof}
 
-{\small \lean{281}{representation} and \lean{299}{dichotomyIff}. See \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25},
-\href{https://plato.stanford.edu/entries/logic-combinatory/\#ExisFixePoinCombComp}{bracket abstraction} and \href{https://www.cip.ifi.lmu.de/~grinberg/t/20f/mps.pdf\#page=762}{Grinberg, Ex.~7.7.1}.}
+\newpage
+\section{Lean verification}
+\begin{itemize}\raggedright
+\item Lean proofs include \lean{197}{fixedIso}, \lean{307}{identityCase}, \lean{314}{constantCase}, \lean{321}{outside} and \lean{401}{noNormalPoint}.
+\item \lean{281}{representation} and \lean{299}{dichotomyIff}. See \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25}, \href{https://plato.stanford.edu/entries/logic-combinatory/\#ExisFixePoinCombComp}{bracket abstraction} and \href{https://www.cip.ifi.lmu.de/~grinberg/t/20f/mps.pdf\#page=762}{Grinberg, Ex.~7.7.1}.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

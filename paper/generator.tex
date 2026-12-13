@@ -1,12 +1,21 @@
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode generator.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Fixed points that generate every closed term}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed points that generate every closed term},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
@@ -14,23 +23,27 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{a57de0b3f4b9d99a8c683a68f852894c14f135fe}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Generator.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\hole}{\square}
+\title{Fixed points that generate every closed term}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Partial result \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Partial result \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}Fixed points that generate every closed term\par}
-\medskip
+\maketitle
+
 A term $X$ is a \emph{universal generator} if every closed term $D$ occurs literally in some reduct of $X$. Occurrences may be under binders, up to bound renaming. The reduction and position may vary with $D$. The term $D$ may itself contain redexes. Reaching just a reduct of $D$ would be a weaker requirement on the witness.
 
-\textbf{Theorem.} Suppose a closed combinator $F$ has a finite number of closed fixed points modulo $\beta$, greater than one. Then \emph{every reduct of every closed fixed point is a universal generator}.
+\begin{theorem}
+Suppose a closed combinator $F$ has a finite number of closed fixed points modulo $\beta$, greater than one. Then \emph{every reduct of every closed fixed point is a universal generator}.
+\end{theorem}
 
 Equivalently, if one closed solution cannot generate even one closed term, the number of classes is one or countably infinite. In the latter case the proof supplies a sequence of pairwise inequivalent solutions.
 
 We use finite untyped terms up to renaming bound variables. A solution is closed and satisfies $F\,X\beq X$. Steps may contract any redex, including under a binder, with capture-avoiding substitution. Write $\many$ for zero or more such steps. No $\eta$ conversion is used. A closed subtree below binders has no references to those binders.
 
-\textbf{Idea.} Suppose $X$ cannot generate $D$. Write $F'=(\lambda z.F)\,D$ for fresh $z$. For every $Z$ we have $F'\,Z\many F\,Z$, so their fixed classes agree. Now encode $F'$ \emph{before} erasing the argument. The redex that drives each recursion on page 2 can expose $D$ exactly. None of those redexes can occur anywhere in a reduct of $X$. This gives the missing premise of a separation argument recalled on page 3.
+\textbf{Idea.} Suppose $X$ cannot generate $D$. Write $F'=(\lambda z.F)\,D$ for fresh $z$. For every $Z$ we have $F'\,Z\many F\,Z$, so their fixed classes agree. Now encode $F'$ \emph{before} erasing the argument. The redex that drives each recursion in Sections~2 and~3 can expose $D$ exactly. None of those redexes can occur anywhere in a reduct of $X$. This gives the missing premise of a separation argument recalled in Section~4.
 
-\sect{1\quad A growing example}
+\section{A growing example}
 Let $I=\lambda x.x$, $K=\lambda x\,y.x$, $A=\lambda x.x\,x\,I$ and $X=A\,A$. Its only redex adds one more trailing $I$. All reducts have the form
 \[
                X,\qquad X\,I,\qquad X\,I\,I,\qquad \ldots
@@ -39,10 +52,7 @@ by induction, since the leftmost $A\,A$ remains the only redex. None has two adj
 
 The notion of universal generation is the one in \href{https://lmcs.episciences.org/849/pdf#page=17}{David and Nour, p.~17}. Their range problem concerns a different theory. \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19}{Manzonetto et al., p.~19, footnote 6} give a recurrent universal generator. Thus generation is possible, even with recurrence.
 
-{\small See \lean{96}{Part}, \lean{104}{Universal}, \lean{245}{universalReduct} and \lean{351}{growthControl}.}
-\newpage
-\topline{Proof \quad Keeping a discarded argument}
-\sect{2\quad Decode by forward steps}
+\section{Decode by forward steps}
 Take a closed solution $X$ of $F$ and a closed term $D$ that $X$ cannot generate. Use $F'=(\lambda z.F)\,D$ as above. We need closed normal $P,Q$ such that for every closed $Z$, with $B(Z)=\lambda y.y\,Z$ and $L(U)=U\,P\,Q$,
 \[
                     L(B(Z))\many F'\,Z.                           \tag{1}
@@ -61,7 +71,7 @@ Let $Q=\lambda a\,s\,k\,i.E$ encode that tree, using $s,k,i$ for leaves and $a\,
 \]
 Both $P$ and $Q$ are normal. The four arguments of $Q$ replace every node handler by $J$ and every leaf by its interpretation. Contract the $J$ applications, then use the previous paragraph. This proves (1), since $B(Z)\,P\,Q\many P\,Z\,Q\many Q\,J\,S\,K\,I\,Z$.
 
-\sect{3\quad Expose the missing term}
+\section{Expose the missing term}
 Put $G=\lambda x\,y.y\,(x\,P\,Q)$, $w_n=\lambda u.u^n u$ with $u^0 u=u$ and $u^{n+1}u=u\,(u^n u)$. Use fresh binders and define
 \[
  V_n=\lambda u\,p\,y.y\,(u\,u\,w_n\,P\,Q),\qquad R_n=V_n\,V_n,\qquad T_n=R_n\,w_n.
@@ -73,11 +83,8 @@ The seed $R_n$ contracts to $\lambda p.B(L(T_n))$. Hence $T_n\many B(L(T_n))\beq
 \]
 The last steps use (1). Stop here. No step inside $D$ is necessary.
 
-{\small See \lean{43}{bracketRed}, \lean{81}{readPackRed} and \lean{158}{seedGenerates}.}
-\newpage
-\topline{Proof \quad From missing subterms to distinct classes}
-\sect{4\quad Use the separation criterion}
-Since $L(B(X))\many F'\,X\beq X$, the term $B(X)$ is fixed by $G$. Every reduct of $B(X)$ is $B(Y)$ with $X\many Y$, because its outer variable head cannot contract. If $B(Y)$ contains $R_n$, the occurrence must lie inside $Y$. The wrapper adds only a binder and a variable-headed application, whereas $R_n$ is an application headed by an abstraction. Continuing inside that closed occurrence as on page 2 would produce $D$ in a reduct of $X$, a contradiction.
+\section{Use the separation criterion}
+Since $L(B(X))\many F'\,X\beq X$, the term $B(X)$ is fixed by $G$. Every reduct of $B(X)$ is $B(Y)$ with $X\many Y$, because its outer variable head cannot contract. If $B(Y)$ contains $R_n$, the occurrence must lie inside $Y$. The wrapper adds only a binder and a variable-headed application, whereas $R_n$ is an application headed by an abstraction. Continuing inside that closed occurrence as in Section~3 would produce $D$ in a reduct of $X$, a contradiction.
 
 We use the following previously proved criterion from the \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{recurrence proof, pp.~2--3}. For these $P,Q,G$, call $n$ available when some fixed $Z$ of $G$ satisfies this condition. For every $Z\many Z'$ there is a $Z'\many W$ with no $R_n$ anywhere in $W$. If $i\ne j$ are available and $T_i\beq T_j$, then $G$ has just one closed fixed class. Here $B(X)$ witnesses every index, with zero further steps.
 
@@ -90,8 +97,30 @@ Each history allows its own replacement because $K_Y$ satisfies the same unfoldi
 
 Take $N$ larger than the two trace lengths. For fresh $a,b$, set $U_{n,0}(t)=K_t$ and $U_{n,k+1}(t)=\lambda p.B(L(U_{n,k}(t)\,w_n))$. Use $M=C[U_{i,N}(a),U_{j,N}(b)]$. Each $U_{n,N}(Y)\beq K_Y$ for fixed $Y$ by induction. The resulting open term $M$ satisfies $M[a:=B(X)]\beq B(X)$ and $M[b:=B(X)]\beq B(X)$. Indeed, use $N-d$ remaining layers at generation $d$. At a tracked contraction the two truncated expressions are identical. Other contractions copy or discard the marked positions as before. In each equation the other name is left free, yet the target is closed. Rename that free name to the same fresh variable on each side and apply the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines theorem} to $(\lambda a\,b.M)\,\hole\,\hole$. All fillings agree. Yet $M[a:=Y,b:=T_j]\beq Y$ for every solution $Y$, proving uniqueness. See also the \href{\repo/blob/\rev/output/pdf/bohm.pdf}{tracking and substitution inductions}.
 
-\sect{5\quad Return to the original equation}
-The maps $B,L$ are inverse on fixed classes by (1) and $B(L(U))\beq G\,U$. If there is more than one class, the sequence $L(T_n)$ consists of pairwise inequivalent solutions of $F$. Finite syntax gives the countable upper bound. Finally every reduct of a solution is again a closed solution, so the same argument applies starting at any reduct. \hfill$\square$
+\section{Return to the original equation}
 
-{\small See \lean{218}{packAvoids}, \lean{231}{missingPoint} and \lean{251}{nonGenerator}. The general \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA question} remains open here.}
+\begin{proof}[Proof of Theorem~1]
+The maps $B,L$ are inverse on fixed classes by (1) and $B(L(U))\beq G\,U$. If there is more than one class, the sequence $L(T_n)$ consists of pairwise inequivalent solutions of $F$. Finite syntax gives the countable upper bound. Finally every reduct of a solution is again a closed solution, so the same argument applies starting at any reduct.
+\end{proof}
+
+\section{Lean verification}
+\begin{itemize}
+\item See \lean{96}{Part}, \lean{104}{Universal}, \lean{245}{universalReduct} and \lean{351}{growthControl}.
+\item See \lean{43}{bracketRed}, \lean{81}{readPackRed} and \lean{158}{seedGenerates}.
+\item See \lean{218}{packAvoids}, \lean{231}{missingPoint} and \lean{251}{nonGenerator}. The general \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA question} remains open here.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

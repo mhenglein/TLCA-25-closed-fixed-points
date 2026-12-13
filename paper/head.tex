@@ -1,32 +1,45 @@
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode head.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Closed fixed points when the first argument is at the head}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Closed fixed points when the first argument is at the head},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\lean}[2]{\href{\repo/blob/e61e0b834a7e0f510c84df8c140844cfcea54644/formal/FrontierResearch/Head.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\title{Closed fixed points when the first\\[3pt]argument is at the head}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Partial result \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Partial result \quad 13 December 2026}
-{\LARGE\bfseries\color{ink} Closed fixed points when the first\\[3pt]argument is at the head\par}
-\medskip
-\textbf{Theorem.} Suppose a closed untyped $\lambda$-term $F$ satisfies
+\maketitle
+
+\begin{theorem}
+Suppose a closed untyped $\lambda$-term $F$ satisfies
 \[
  F \beq \lambda x\,y_1\ldots y_k.\, x\,M_1\ldots M_n,\qquad k,n\geq 0.
 \]
 Then $F$ has countably infinitely many closed fixed points modulo $\beta$.
 The displayed abstraction is closed. Its binders are distinct. The arguments $M_j$ may use any displayed variable and need not normalize.
+\end{theorem}
 
 \textbf{Idea.} Pass a closed term $P$ through every recursive call. Reduction can copy it, move it under a binder, or create unrelated copies elsewhere. We prove that the left side of every reduct still determines $P$ uniquely.
 
-\sect{1\quad The construction}
+\section{The construction}
 Use finite terms up to renaming bound variables. Application associates left. We allow capture-avoiding $\beta$-reduction anywhere, including under abstractions. We count classes of closed $X$ satisfying $F X\beq X$, with no $\eta$ rule.
 
 Write the displayed form as $\lambda x.B$. Choose fresh $u,p$ and put
@@ -40,24 +53,21 @@ For every closed $P$, two contractions give
 \]
 Set $s_0=z$, $s_{i+1}=z\,s_i$ and $P_i=\lambda z.s_i$. These closed normal forms are syntactically distinct. The substance of the proof is that $X_{P_i}\beq X_{P_j}$ forces $i=j$.
 
-\sect{2\quad Self-application}
+\section{Self-application}
 For $F=\lambda x.x\,x$, we get $D=\lambda u\,p.(u\,u\,p)(u\,u\,p)$. Thus
 \[
  D\,D\,P\go(\lambda p.(D\,D\,p)(D\,D\,p))P\go (D\,D\,P)(D\,D\,P).
 \]
 The second copy can evolve independently. Even before supplying $P$, reduction may continue inside the body of $\lambda p$. This is why the proof must recognize the pending parameter $p$ as well as $P$ itself.
 
-{\small Lean declarations: \lean{279}{taggedFixed}, \lean{295}{duplication} and \lean{289}{firstArgument}.}
-\newpage
-\topline{Proof \quad Syntax and substitution}
-\sect{3\quad Two inductive definitions}
+\section{Two inductive definitions}
 All terms in the proof may be open. A judgment holds if it has a finite derivation by the displayed rules, up to consistent renaming of bound variables. We choose every binder fresh for the surrounding free variables, except those it is to bind. For a term $h$ define $W(h)$ by
 \[
  \frac{}{h\in W(h)}\qquad
  \frac{A\in W(h)}{A\,U\in W(h)}\qquad
  \frac{A\in W(h)\quad y\notin\mathrm{FV}(h)}{\lambda y.A\in W(h)} .
 \]
-Thus $U$ is arbitrary and an added abstraction may bind occurrences in earlier right arguments. Reading the body $B$ on page 1 from $x$ outwards gives $B\in W(x)$. Call $G$ a guard if
+Thus $U$ is arbitrary and an added abstraction may bind occurrences in earlier right arguments. Reading the body $B$ in Section~1 from $x$ outwards gives $B\in W(x)$. Call $G$ a guard if
 \[
  G=\lambda u\,p.C,\qquad u\ne p,\qquad C\in W(u\,u\,p).
 \]
@@ -73,21 +83,27 @@ Define $H(t)$ simultaneously for all terms $t$ by four rules. In order these are
 \]
 We say a term is marked when it belongs to some $H(t)$. If $L\in H(t)$ then $\mathrm{FV}(t)\subseteq\mathrm{FV}(L)$. Indeed, seed and transfer supply $t$ as last argument. Application keeps the free variables on the left, and abstraction removes only a variable absent from $t$. Thus $W(L)\subseteq H(t)$, by induction on the three rules for $W$.
 
-\sect{4\quad Substitution}
+\section{Substitution}
 Use simultaneous, capture-avoiding substitution $\sigma$ of finite support. Before descending under a binder, rename it consistently in the premise to avoid the domain and the free variables of all images of $\sigma$, as well as the free variables of the outside parameter. This is possible by the infinite supply of names. The rules are invariant under permutations of names, by induction.
 
 If $A\in W(h)$ then $A\sigma\in W(h\sigma)$. The base is immediate, application adds $U\sigma$, and the fresh binder is still absent from $h\sigma$. Applying this fact under both guard binders preserves a guard since $\sigma$ now fixes $u,u,p$. In particular $D$ is a guard by substituting $u\,u\,p$ for $x$ in $B$.
 
 If $A\in H(t)$ then $A\sigma\in H(t\sigma)$. Induct on the four rules. Seeds use preservation of guards. For a transfer, rename its binder to $q$ as above. The premise becomes a body in $H(q)$ and stays there since $q\sigma=q$. Now $q$ is fresh for $t\sigma$, so transfer applies. Application and abstraction follow as for $W$.
-\newpage
-\topline{Proof \quad Reduction}
-\sect{5\quad Preserving the parameter}
-\textbf{Lemma 1.} For variables $u,p$, a step from $W(u\,u\,p)$ stays in that set.
+\section{Preserving the parameter}
 
+\begin{lemma}
+For variables $u,p$, a step from $W(u\,u\,p)$ stays in that set.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~1]
 Write $h=u\,u\,p$. Induct on the derivation of $L\in W(h)$. The base $h$ has no redex. Under an abstraction the claim follows by induction on its body. In an application $A\,U$, a step in $U$ changes only an arbitrary right argument, and a step in $A$ uses induction. A root contraction requires $A=\lambda y.C$. The only rule yielding that shape in $W(h)$ is abstraction, since $h$ is an application. Hence $C\in W(h)$ and $y$ is absent from $h$. Section 4 gives $C[y:=U]\in W(h)$. This exhausts all positions. It follows that every step in a guard preserves its two outer binders and its guard property. We do not assert preservation for an arbitrary reducible $h$.
+\end{proof}
 
-\textbf{Lemma 2.} For $t$ a variable or one of the $P_i$, a step from $H(t)$ stays in $H(t)$.
+\begin{lemma}
+For $t$ a variable or one of the $P_i$, a step from $H(t)$ stays in $H(t)$.
+\end{lemma}
 
+\begin{proof}[Proof of Lemma~2]
 Induct on the last rule, allowing either kind of parameter throughout. In both cases the parameter is normal.
 
 \textit{Seed.} Either guard may reduce by Lemma 1. The only remaining redex is $G\,G'$. Contracting it inside the seed gives
@@ -101,33 +117,64 @@ by Section 4, taking $p$ fresh for $G'$ and $t$. Now $G'\,G'\,p\in H(p)$ by seed
 \textit{Application.} For $A\,U$ a step in $U$ is unrestricted and a step in $A$ uses induction. A root step requires $A=\lambda y.C$. Only the abstraction rule of $H$ yields that shape, so $C\in H(t)$ and $y$ is fresh for $t$. Thus $C[y:=U]\in H(t)$.
 
 \textit{Abstraction.} The step lies in the body and the freshness condition is unchanged. This finishes the induction.
+\end{proof}
 
 In particular every reduct of $X_{P_i}$ is in $H(P_i)$. Each is closed since contraction introduces no new free variables. The open judgments above allow us to reason inside the reduct, where pieces need not be closed.
 
-{\small Lean checks the stronger parallel step statements \lean{30}{Wrap.preserve} and \lean{131}{Mark.preserve}.}
-\newpage
-\topline{Proof \quad Separation and scope}
-\sect{6\quad Recovering the parameter}
+\section{Recovering the parameter}
 Follow abstraction bodies and left application children until reaching a variable. Record that variable if it is free in the term being examined, and a blank otherwise. This test is invariant under renaming bound variables.
 
-\textbf{Lemma 3.} No guard and no application $G\,G'$ of two guards is marked.
+\begin{lemma}
+No guard and no application $G\,G'$ of two guards is marked.
+\end{lemma}
 
+\begin{proof}[Proof of Lemma~3]
 Every $C\in W(u\,u\,p)$ records $u$. The base does, a right argument has no effect, and an added binder cannot bind $u$. Thus a guard records a blank, but renaming its first binder to a fresh $a$ and removing that binder gives a body recording $a$.
 
 Every marked term records a blank. For a seed the path reaches its left guard. For transfer the body already records a blank by induction. Application and abstraction preserve a blank. If a guard were marked, the last rule would be abstraction, making its opened body marked. This contradicts its record $a$.
 
 For $G\,G'$ the seed rule would make $G$ an application. Transfer would make the opened body of $G$ marked, again impossible. Application would make $G$ marked, and abstraction has the wrong shape. This proves both exclusions.
+\end{proof}
 
-\textbf{Lemma 4.} If $L\in H(t)\cap H(s)$, then $t=s$ up to bound renaming.
+\begin{lemma}
+If $L\in H(t)\cap H(s)$, then $t=s$ up to bound renaming.
+\end{lemma}
 
+\begin{proof}[Proof of Lemma~4]
 Induct on the size of $L$. Two seeds or two transfers give the same last argument. A seed and transfer have differently shaped left children. A seed and ordinary application would make a pair of guards marked, contrary to Lemma 3.
 
 For a transfer and an ordinary application, rename the binder of their common left abstraction to the same $a$ in both readings, fresh for both parameters and derivations. The opened body lies in $H(a)$ by transfer and in $H(s)$ by inversion of the ordinary reading, since only abstraction produces a lambda. Induction gives $a=s$, impossible by freshness. The reversed cases follow by symmetry. Two ordinary applications agree by induction on their left children. Two abstractions agree by induction on the bodies opened with a common fresh variable, leaving both outside parameters unchanged. No other shapes overlap.
+\end{proof}
 
-By Church--Rosser, convertible $X_{P_i}$ and $X_{P_j}$ have a common reduct. Lemmas 2 and 4 give $P_i=P_j$, hence $i=j$. Finite syntax gives the countable upper bound. \hfill$\square$
+\begin{proof}[Proof of Theorem~1]
+By Church--Rosser, convertible $X_{P_i}$ and $X_{P_j}$ have a common reduct. Lemmas 2 and 4 give $P_i=P_j$, hence $i=j$. Finite syntax gives the countable upper bound.
+\end{proof}
 
-{\small See \lean{217}{Mark.unique}, \lean{248}{separate} and the \href{\repo/blob/08c1079690da58949580dc3a2ab66c8dbea7be59/formal/FrontierResearch.lean}{confluence and countability proofs}.}
-
-\sect{7\quad What remains}
+\section{What remains}
 \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open here. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} cover a normal fixed point. \href{https://doi.org/10.1093/logcom/exz013}{Manzonetto et al.}, Example 2.7 and Sections 3--4, use parameterized fixed point combinators, prove the open dichotomy and treat several closed cases. The proof here leaves later head variables and bodies without a head normal form. We claim no priority.
+
+\section{Lean verification}
+\begin{itemize}\raggedright
+\item The main declarations are \lean{279}{taggedFixed}, \lean{295}{duplication} and \lean{289}{firstArgument}.
+\item Lean checks the stronger parallel step statements \lean{30}{Wrap.preserve} and \lean{131}{Mark.preserve}.
+\item See \lean{217}{Mark.unique}, \lean{248}{separate} and the \href{\repo/blob/08c1079690da58949580dc3a2ab66c8dbea7be59/formal/FrontierResearch.lean}{confluence and countability proofs}.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. The normal fixed point case is due to Intrigila and Biasone~\cite{ib}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{ib}
+B. Intrigila and E. Biasone. On the number of fixed points of a combinator in lambda calculus.
+\emph{Mathematical Structures in Computer Science} 10 (2000), 595--615.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

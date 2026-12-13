@@ -1,30 +1,41 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Closed fixed points of a Plotkin term}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode payload.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Closed fixed points of a Plotkin term},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\red}{\longrightarrow^{*}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{0abac4ba57ec494aef40882e799c3b6b1ca3c220}
-\newcommand{\proof}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
-\newcommand{\lean}[2]{\proof{Payload}{#1}{#2}}
-\newcommand{\weak}[2]{\proof{Stages}{#1}{#2}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
-\newcommand{\stage}[2]{\proof{Stages}{#1}{#2}}
+\newcommand{\leanfile}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\lean}[2]{\leanfile{Payload}{#1}{#2}}
+\newcommand{\weak}[2]{\leanfile{Stages}{#1}{#2}}
+\newcommand{\stage}[2]{\leanfile{Stages}{#1}{#2}}
 \newcommand{\app}[1]{\overline{C}(#1)}
 \newcommand{\sz}[1]{\lvert#1\rvert}
+\title{Closed fixed points of a Plotkin term}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}Closed fixed points of a Plotkin term\par}
+\maketitle
 
 A construction of \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=7}{Statman and Barendregt} merges certain inputs of a combinator. We ask about its fixed points. The key is to recover a smaller common reduct of two inputs whenever the first one is outside the construction's list.
 
-\sect{1\quad The family and result}
+\section{The family and result}
 Use finite untyped terms up to bound renaming. Substitution avoids capture. We allow $\beta$-reduction everywhere, including under binders. Count classes of closed $X$ satisfying $C\,X\beq X$ under $\beta$ alone.
 
 Fix arbitrary closed $E,s,d,t_0$. Put $t_{k+1}=s\,t_k$ and, for $k\ge0$, put
@@ -45,15 +56,15 @@ Use a variable $a$ and expand these abbreviations before binding it. Application
 \]
 Write $\app{X}$ for the literal abstraction $\lambda a.F\,t_0\,(a\,X)\,(G\,t_0)$, using fresh $a$. Thus $C\,X\red\app{X}$.
 
-\textbf{Theorem.} If no listed term is fixed by $C$, then $C$ has countably infinitely many closed fixed classes. This applies if every $P_k$ and $Q_k$ converts to a Church pair with closed components.
+\begin{theorem}
+If no listed term is fixed by $C$, then $C$ has countably infinitely many closed fixed classes. This applies if every $P_k$ and $Q_k$ converts to a Church pair with closed components.
+\end{theorem}
 
-\textbf{Key lemma.} Suppose $X,Y'$ are closed and $X$ is unlisted. Every common reduct $R$ of $\app{X},\app{Y'}$ gives a common reduct $S$ of $X,Y'$ with $\sz S<\sz R$. Size counts one node for each application, variable or binder. No condition on $Y'$ is needed.
+\begin{lemma}[Key lemma]
+Suppose $X,Y'$ are closed and $X$ is unlisted. Every common reduct $R$ of $\app{X},\app{Y'}$ gives a common reduct $S$ of $X,Y'$ with $\sz S<\sz R$. Size counts one node for each application, variable or binder. No condition on $Y'$ is needed.
+\end{lemma}
 
-{\small\color{ink}Lean\quad \stage{146}{Listed}\quad \stage{163}{classifier}\quad \stage{174}{outBody}\quad \lean{156}{shorten}\quad \lean{181}{infinite}}
-
-\newpage
-\topline{Reading a smaller common reduct}
-\sect{2\quad Where the argument goes}
+\section{Where the argument goes}
 Call $F\,t_k\,(a\,M)\,U$ a stage with payload $M$ and tail $U$. Write $J_k(M)$ for this expression with tail $G\,t_k$. At level $k$, tails are $G\,t_k$, variables, or $J_{k+1}(N)\,U$ with $U$ another tail at level $k$. Payloads name closed source occurrences. Internal steps may reduce them.
 
 Use \href{\repo/blob/\rev/output/pdf/shorten.pdf}{exact weak head factorization}. A reduction to any specified endpoint can first take steps contracting the head abstraction against the first argument. It may stop at any time. Remaining steps reduce only arguments and the body of the head abstraction. No step of this prefix descends under a binder.
@@ -64,30 +75,55 @@ Since $Y\,V$ takes two head steps to $V\,(Y\,V)$, $F$ takes three to $A\,F\,G$ a
 \]
 Step eight starts another stage at the \emph{same} level with payload $P_k$ and tail $J_{k+1}(M)\,U$. Hence no stage reduces to an abstraction. Before step seven, the next-to-last argument is still $a\,M$. For $G\,t_k$, six steps give $J_{k+1}(Q_k)\,(G\,t_k)$. At every earlier stop its outer operator can reach an abstraction, even after internal steps by confluence.
 
-\sect{3\quad Comparing two paths}
+\section{Comparing two paths}
+
+\begin{proof}[Proof of Lemma~1]
 Write $R=\lambda a.W$. The two bodies reduce to $W$. Select the original $X$ in the left stage. On the right every payload is $Y'$ or listed. Induct simultaneously on the size of a common endpoint $Z$ of two stages or two tails at the same level. If the left description contains the selection, we claim a common reduct of $X,Y'$ of size at most $\sz Z$.
 
 \textbf{Stages.} Factor both paths. Whole blocks preserve the selected payload and keep the two outer levels equal. If the selection is now in the left tail, apply the tail claim to the common last argument. Otherwise $X$ is current. If the operator before the final tail in $Z$ is an application, both paths stopped before step seven of the next block. Its final argument is the same $a\,S$ on both sides. Thus $X\red S$ and the current right payload reduces to $S$. It cannot be listed. Hence $Y'\red S$.
 
 When the operator is an abstraction, both paths stopped at step seven. Open its binder. Its smaller body is a common reduct of two stages with the selection in the new left tail. Apply induction there. Renaming the new variable to $a$ preserves size and leaves a valid variable tail. The recovered reduct is closed since $X,Y'$ are closed.
 
-\newpage
-\topline{The fixed points and the boundary of the test}
-\textbf{Tails.} The left description has a selection and so is nonempty. Its operator is a stage and cannot reach an abstraction. The application never contracts. A right variable is impossible, as is an early stop in $G\,t_k$ by the operator test on page 2. After the six steps we may use the new nonempty description at the same endpoint. Its new payload is listed.
+\textbf{Tails.} The left description has a selection and so is nonempty. Its operator is a stage and cannot reach an abstraction. The application never contracts. A right variable is impossible, as is an early stop in $G\,t_k$ by the operator test in Section~2. After the six steps we may use the new nonempty description at the same endpoint. Its new payload is listed.
 
-Now both applications keep their roots. Their operators reach the same smaller stage endpoint at $k+1$. Their arguments reach the same smaller tail endpoint at $k$. Apply the relevant induction hypothesis according to the location of the selection. This finishes the simultaneous induction. Taking $Z=W$ gives the strict inequality for $R$ because of its outer binder. \hfill$\square$
+Now both applications keep their roots. Their operators reach the same smaller stage endpoint at $k+1$. Their arguments reach the same smaller tail endpoint at $k$. Apply the relevant induction hypothesis according to the location of the selection. This finishes the simultaneous induction. Taking $Z=W$ gives the strict inequality for $R$ because of its outer binder.
+\end{proof}
 
-{\small\color{ink}Lean\quad \stage{231}{block}\quad \stage{282}{stageCases}\quad \stage{320}{gCases}\quad \lean{74}{readOp}\quad \lean{147}{compare}}
+\section{Counting the classes}
 
-\sect{4\quad Counting the classes}
+\begin{proof}[Proof of Theorem~1]
 Take distinct normal tags $e_i=\lambda u.u(u(\ldots u))$ with $i+1$ copies of $u$. Put $V=\lambda r\,t.\app{r\,r\,t}$ and $X_i=V\,V\,e_i$. Two head steps yield $\app{X_i}$, hence every $X_i$ is fixed. If two different indices gave the same class, confluence would supply a common reduct. Choose one of least size for that pair. Before the second head step the last argument $e_i$ survives all internal steps. After it the term remains an abstraction. Thus both paths to this common reduct can start with the two steps. The lemma now gives a smaller common reduct of the same states since all fixed inputs are unlisted. This contradiction proves the theorem's count. Finite syntax gives the upper bound.
 
 No output can convert to a pair $\lambda a.a\,M\,N$ with closed $M,N$. Otherwise take a common reduct under the binder. A pair keeps its variable head and its closed arguments. A stage stopped at step seven has an abstraction as operator. At any earlier stop its next-to-last argument has free head $a$, impossible for a reduct of the closed $M$. This proves the pair case.
+\end{proof}
 
-\sect{5\quad Two checks}
+\section{Two checks}
 For $E=\lambda x.I$ and $I=\lambda x.x$, every list entry converts to $I$. The body of each output remains an application, excluding $I$. The theorem applies.
 
 Now take $E=s=t_0=I$ and $d=\lambda z.e_1$. Then $P_0\beq I$ and $Q_0\beq e_1$ are inequivalent. Yet $\app{P_0}$ and $\app{Q_0}$ have a common reduct. Expand the final $G\,t_0$ in the first, and take a whole stage block in the second. Both bodies become $F\,t_0\,(a\,P_0)\,(J_1(Q_0)\,(G\,t_0))$. Thus the lemma fails for unrestricted inputs. This example does not give a finite fixed count above one.
 
-{\small\color{ink}Lean\quad \lean{203}{exampleInfinite}\quad \lean{228}{notPair}\quad \lean{248}{pairList}\quad \lean{267}{listedFailure}}
+\section{Lean verification}
+\begin{itemize}
+\item \stage{146}{Listed}, \stage{163}{classifier}, \stage{174}{outBody}, \lean{156}{shorten}, \lean{181}{infinite}.
+\item \stage{231}{block}, \stage{282}{stageCases}, \stage{320}{gCases}, \lean{74}{readOp}, \lean{147}{compare}.
+\item \lean{203}{exampleInfinite}, \lean{228}{notPair}, \lean{248}{pairList}, \lean{267}{listedFailure}.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. For the underlying partition construction see Statman and Barendregt~\cite{sb}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\bibitem{sb}
+R. Statman and H. Barendregt. Applications of Plotkin-terms: partitions and morphisms for closed terms.
+\emph{Journal of Functional Programming} 9 (1999), 565--575.
+
+\end{thebibliography}
 \end{document}

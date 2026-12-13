@@ -1,12 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Two fixed classes force infinitely many orbits}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode histories.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Two fixed classes force infinitely many orbits},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
@@ -14,47 +23,50 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{3adc77ec327750b6686ba19eacd0d7d12ef91c42}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Histories.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\per}{\mathrm{Per}}
 \newcommand{\fp}{\mathrm{fix}}
 \newcommand{\dep}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\prior}[2]{\href{\repo/blob/\rev/output/pdf/#1.pdf}{#2}}
 \newcommand{\toB}{\mathrel{=_{\beta}}}
+\title{Two fixed classes force infinitely many orbits}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}Two fixed classes force infinitely many orbits\par}
-\medskip
+\maketitle
+
 Take a closed untyped $\lambda$-term $F$. Throughout, points are closed terms up to $\beta$ alone. Each has one arrow $X\mapsto F X$. For example, the swap of two coordinates on Church pairs fixes $\pair{I}{I}$ and $\pair{K}{K}$ and interchanges $\pair{I}{K}$ and $\pair{K}{I}$. Here $I=\lambda x.x$, $K=\lambda x y.x$ and $\pair{a}{b}=\lambda s.s\,a\,b$ with $s$ fresh. Projections distinguish the four points.
 
-\sect{1\quad What two fixed points force}
+\section{What two fixed points force}
 Write $F^0 X=X$ and $F^{m+1}X=F(F^m X)$. Two points \emph{meet} if some $F^i X\beq F^j Y$ with $i,j\ge0$, possibly different. This is an equivalence relation. For transitivity, advance both meetings to the later time on their shared orbit. Its classes are the components of the arrow diagram.
 
 A \emph{complete orbit} has a history $F X_{k+1}\beq X_k$ for every $k\ge0$ and continues forwards from $X_0$. It may repeat. A fixed point gives a constant example. A cycle gives another.
 
-\textbf{Theorem.} If $F$ has two distinct fixed points, then it has infinitely many complete orbits in pairwise different components. Moreover,
+\begin{theorem}
+If $F$ has two distinct fixed points, then it has infinitely many complete orbits in pairwise different components. Moreover,
 \begin{itemize}
 \setlength{\itemsep}{2pt}
 \item If the fixed count is finite and greater than one, infinitely many such components contain \emph{no} fixed point.
 \item If even one input has no repetition under forward iteration, infinitely many complete orbits in different components have no repeated point, even between negative and positive times.
 \end{itemize}
 Thus if each complete orbit reaches a fixed point, the fixed count is one or countably infinite. The general question in \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25} remains open. Different orbits need not yield different fixed points because an orbit may never reach one.
+\end{theorem}
 
-{\small \raggedright Lean \enspace \lean{13}{Meet}, \lean{14}{Repeats}, \lean{15}{Back}, \lean{146}{Family}, \lean{201}{disjoint} and \lean{226}{allPositions}.\par}
+\section{Making an entire history avoid two tests}
+Call $P$ \emph{searchable} if one total computable test $T$ satisfies $P(X)$ exactly when $T(\ulcorner X\urcorner,n)$ accepts for some natural number $n$. Here $\ulcorner X\urcorner$ is the code of the closed syntax. Section~3 gives the three tests we use.
 
-\newpage
-\topline{A search about its own starting point \quad 2}
-\sect{2\quad Making an entire history avoid two tests}
-Call $P$ \emph{searchable} if one total computable test $T$ satisfies $P(X)$ exactly when $T(\ulcorner X\urcorner,n)$ accepts for some natural number $n$. Here $\ulcorner X\urcorner$ is the code of the closed syntax. Page 3 gives the three tests we use.
-
-\textbf{Avoidance lemma.} Let $P,Q$ be searchable. Suppose closed terms $A,B$ satisfy, for every $n\ge0$ and closed $W$,
+\begin{lemma}[Avoidance]
+Let $P,Q$ be searchable. Suppose closed terms $A,B$ satisfy, for every $n\ge0$ and closed $W$,
 \[
  W\beq F^n A\ \Longrightarrow\ \neg P(W),\qquad
  W\beq F^n B\ \Longrightarrow\ \neg Q(W).
 \]
 There is a complete orbit with $P(X_0)$ and $Q(X_0)$ both false.
+\end{lemma}
 
-\textbf{Proof.} At depth $n$, test certificate number $n$ for each property on the syntax of $X_0$. Arrange the following equations with priority to the first test.
+\begin{proof}[Proof of Lemma~1]
+At depth $n$, test certificate number $n$ for each property on the syntax of $X_0$. Arrange the following equations with priority to the first test.
 \[
  X_n\beq
  \begin{cases}
@@ -67,13 +79,10 @@ To justify this apparent self-reference, let $\bar d$ denote a literal encoding 
 
 Build one closed program $R$ taking $(d,n)$ as data. Use the two checks above on $c(d)$ at index $n$, with recursive call $R\,\overline{(d,n+1)}$ in the third case. Use ordinary $\lambda$ fixed-point recursion for $R$. Then, outside the program, put $d=\ulcorner R\urcorner$ and take $X_n=R\,\overline{(d,n)}$. Then $c(d)$ codes $X_0$ literally, so (1) holds.
 
-A first hit at $n$ gives $X_0\beq F^n A$ or $X_0\beq F^n B$, contradicting the corresponding assumption. Thus there is no hit. The third case holds throughout, and every certificate is eventually tested. \hfill$\square$
+A first hit at $n$ gives $X_0\beq F^n A$ or $X_0\beq F^n B$, contradicting the corresponding assumption. Thus there is no hit. The third case holds throughout, and every certificate is eventually tested.
+\end{proof}
 
-{\small \raggedright Lean \enspace \dep{Data}{302}{quoteBuild}, \dep{Data}{349}{diagonal}, \lean{102}{avoid}. The general proof uses \href{https://plato.stanford.edu/archives/Win2023/entries/lambda-calculus/recursive-functions.html}{Church's representation theorem}. Lean builds the particular checks directly.\par}
-
-\newpage
-\topline{Finding more components \quad 3}
-\sect{3\quad The three tests}
+\section{The three tests}
 Each test uses the index of a finite tuple of numbers and scripts. Each resulting property is invariant under closed $\beta$-conversion.
 \begin{enumerate}
 \setlength{\itemsep}{3pt}
@@ -83,32 +92,56 @@ Each test uses the index of a finite tuple of numbers and scripts. Each resultin
 \end{enumerate}
 For each equality use two finite reduction scripts ending in the same term. Confluence guarantees a certificate whenever equality holds. Use binder indices so equality already accounts for renaming. A script can choose redexes under binders. At each contraction shift indices to avoid capture. In the second test the term $F^i X$ itself witnesses fixedness. The search never needs to certify inequality. We also allow a finite disjunction, including the empty one.
 
-\sect{4\quad Repeat the construction}
+\section{Repeat the construction}
 Choose a fixed point $A$. One always exists, since $D D$ works for $D=\lambda u.F(u\,u)$. Choose a test $Q$ which holds for every point meeting $A$, and a $B$ whose entire forward orbit fails $Q$.
 
 Start with an empty list. For a finite list of complete orbits whose starting points fail $Q$, let $P$ mean meeting at least one listed starting point. No listed point meets $A$. Hence $A$ and all its iterates fail $P$. The lemma gives a new history in a different component which also fails $Q$ at its start. Add this history to the list and repeat. The construction is effective given the two terms and tests. If $F^i X_m\beq F^j Y_n$, advancing both by $m+n$ gives $F^{i+n}X_0\beq F^{j+m}Y_0$. Thus orbits in different components share no point.
 
 Suppose now that $A,B$ are distinct fixed points. Take $Q$ to mean meeting $A$. No iterate of $B$ meets $A$. Thus there are infinitely many components with complete orbits. If every such orbit reaches a fixed point, these give infinitely many different fixed points. There are only countably many finite terms.
 
-{\small \raggedright Lean \enspace \dep{Moves}{143}{substOk}, \dep{Scripts}{130}{runSound}, \dep{Scripts}{139}{runComplete}, \dep{EnumData}{202}{covers}, \lean{465}{comparison}, \lean{321}{meetSearch}, \lean{339}{repeatSearch}, \lean{373}{endsSearch}, \lean{158}{families} and \lean{270}{fixedFromFamily}.\par}
+\section{What a finite counterexample must contain}
 
-\newpage
-\topline{What does not follow \quad 4}
-\sect{5\quad What a finite counterexample must contain}
-If there are finitely many fixed points but at least two, a complete orbit on page 3 fails to reach any of them. Indeed distinct components cannot share a fixed point. Choose $B$ on such an orbit. In the construction take $Q$ to mean reaching any fixed point. This holds wherever a point meets $A$ and fails on the entire forward orbit of $B$. The resulting orbits lie in different components containing no fixed point. We never had to list all the fixed points.
+\begin{proof}[Proof of Theorem~1]
+If there are finitely many fixed points but at least two, a complete orbit in Section~4 fails to reach any of them. Indeed distinct components cannot share a fixed point. Choose $B$ on such an orbit. In the construction take $Q$ to mean reaching any fixed point. This holds wherever a point meets $A$ and fails on the entire forward orbit of $B$. The resulting orbits lie in different components containing no fixed point. We never had to list all the fixed points.
 
 If some $B$ has no forward repetition, use that $B$ and take $Q$ to mean repetition instead. A point meeting $A$ repeats. No forward iterate of $B$ repeats. This gives infinitely many histories with nonrepeating forward orbits at $X_0$. If $F^i X_m\beq F^j X_n$, advance both sides by $m+n$ to get
 \[
   F^{i+n} X_0\beq F^{j+m} X_0 .
 \]
-Thus $i-m=j-n$. The two times on the complete orbit coincide. \hfill$\square$
+Thus $i-m=j-n$. The two times on the complete orbit coincide.
+\end{proof}
 
-\sect{6\quad Why this still leaves a gap}
+\section{Why this still leaves a gap}
 Take an injective function on closed classes with a point $B$ outside its image. The forward orbit of $B$ cannot repeat. Cancelling a repeated prefix would place $B$ in the image. Yet this situation is compatible with just one fixed point.
 
 For this example we invoke the published partition theorem below. Use the \prior{injective}{injective lift}, pp.~1--3, on a constant. The lift preserves periodic classes bijectively and its values are pairs. The constant has a single periodic class. The lift misses $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$ because a pair is an abstraction and $\Omega$ only reduces to itself. The lift uses \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Statman and Barendregt, Theorem 1.5(i)}. Lean takes their partition property as an explicit hypothesis for this example alone.
 
 The remaining question is whether two distinct fixed classes can coexist with only finitely many fixed classes when the additional complete orbits avoid them.
 
-{\small \raggedright Lean \enspace \lean{487}{twoFixed}, \lean{491}{criterion}, \lean{494}{necessary}, \lean{497}{wandering}, \lean{500}{properInjection} and \lean{503}{liftControl}. Apply \lean{226}{allPositions} to \lean{497}{wandering} to compare times in both directions.\par}
+\newpage
+\section{Lean verification}
+\begin{itemize}\raggedright
+\item \lean{13}{Meet}, \lean{14}{Repeats}, \lean{15}{Back}, \lean{146}{Family}, \lean{201}{disjoint} and \lean{226}{allPositions}.\par
+\item \dep{Data}{302}{quoteBuild}, \dep{Data}{349}{diagonal}, \lean{102}{avoid}. The general proof uses \href{https://plato.stanford.edu/archives/Win2023/entries/lambda-calculus/recursive-functions.html}{Church's representation theorem}. Lean builds the particular checks directly.\par
+\item \dep{Moves}{143}{substOk}, \dep{Scripts}{130}{runSound}, \dep{Scripts}{139}{runComplete}, \dep{EnumData}{202}{covers}, \lean{465}{comparison}, \lean{321}{meetSearch}, \lean{339}{repeatSearch}, \lean{373}{endsSearch}, \lean{158}{families} and \lean{270}{fixedFromFamily}.\par
+\item \lean{487}{twoFixed}, \lean{491}{criterion}, \lean{494}{necessary}, \lean{497}{wandering}, \lean{500}{properInjection} and \lean{503}{liftControl}. Apply \lean{226}{allPositions} to \lean{497}{wandering} to compare times in both directions.\par
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. For the underlying partition construction see Statman and Barendregt~\cite{sb}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\bibitem{sb}
+R. Statman and H. Barendregt. Applications of Plotkin-terms: partitions and morphisms for closed terms.
+\emph{Journal of Functional Programming} 9 (1999), 565--575.
+
+\end{thebibliography}
 \end{document}

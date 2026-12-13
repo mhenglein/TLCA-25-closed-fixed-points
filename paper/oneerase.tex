@@ -1,36 +1,49 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={One unused binder suffices for every attainable count}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode oneerase.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={One unused binder suffices for every attainable count},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{6b653db6d08adce1011bcea2119961c2b087a7a4}
-\newcommand{\proof}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
-\newcommand{\lean}[2]{\proof{OneErase}{#1}{#2}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\leanfile}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\lean}[2]{\leanfile{OneErase}{#1}{#2}}
+\title{One unused binder suffices}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}One unused binder suffices\par}
-\medskip
+\maketitle
+
 The identity $I=\lambda t.t$ fixes every closed term. The constant $\lambda x.I$ has just one fixed class. Its outer binder is unused. Can we restrict the counting problem to functions with just one such binder?
 
-\sect{1\quad A sharp restriction}
+\section{A sharp restriction}
 Write $\mathcal F(F)$ for the set of closed $X$ with $F\,X\beq X$, modulo $\beta$ alone. Count a binder $\lambda x.M$ once if $x$ has no free occurrence in $M$. A representative of $F$ is a closed term $\beta$-convertible to $F$. Expand every abbreviation before counting binders and checking normality. We use ordinary finite terms with capture-avoiding substitution, up to renaming bound variables.
 
-\textbf{Theorem.} If some closed representative of $F$ has no unused binder, $\mathcal F(F)$ is countably infinite. For every closed $F$ there is a closed $\beta$-normal $G$ with exactly one unused binder and a bijection
+\begin{theorem}
+If some closed representative of $F$ has no unused binder, $\mathcal F(F)$ is countably infinite. For every closed $F$ there is a closed $\beta$-normal $G$ with exactly one unused binder and a bijection
 \[
                    \mathcal F(F)\ \simeq\ \mathcal F(G).
 \]
 All these $G$ have the same simple type. The fixed points are untyped.
+\end{theorem}
 
 The first assertion is the \href{\repo/blob/\rev/output/pdf/relevant.pdf}{closed marker theorem} for infinitude together with countability of finite syntax. Its exact syntactic test is \lean{29}{zeroIff}. For the second, we inspect the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{existing normal encoding}. One ingredient of its interpreter discards a variable. We must check that every argument of its program is used, even for the identity and constant functions.
 
-\sect{2\quad Two changes of variables}
+\section{Two changes of variables}
 If $B$ and $R$ respect conversion, $B$ maps the fixed classes of $R\circ B$ to those of $B\circ R$. On the two fixed sets $R$ is its inverse, by the fixed equations themselves. This covers every fixed point in both directions.
 
 For the bijection choose any closed $U$. With all binders fresh, set
@@ -41,14 +54,12 @@ Then $R(B(Z))\beq F\,Z$, and $B(R(X))\beq H\,X$ for
 \[
                     H=\lambda x\,y.y\,U\,(x\,(\lambda u.F)).
 \]
-The second change uses $B_0(Z)=\lambda y.y\,Z$ and $R_0(X)=X\,P\,Q$. On page 2 we choose closed $P,Q$ with $P\,Z\,Q\beq H\,Z$. Thus $R_0(B_0(Z))\beq H\,Z$ and the required function is
+The second change uses $B_0(Z)=\lambda y.y\,Z$ and $R_0(X)=X\,P\,Q$. In Section~3 we choose closed $P,Q$ with $P\,Z\,Q\beq H\,Z$. Thus $R_0(B_0(Z))\beq H\,Z$ and the required function is
 \[
                     G=\lambda x\,y.y\,(x\,P\,Q).
 \]
-For $F=\lambda x.I$, the unique class of $G$ is represented by $B_0(B(I))$. For $F=I$, all $B_0(B(Z))$ are fixed and $R\circ R_0$ recovers $Z$. See \proof{AllPoints}{215}{transformIso} for the chosen $U$ and \proof{Factor}{197}{fixedIso} for the second change.
-\newpage
-\topline{Counting the binders}
-\sect{3\quad The program uses all four arguments}
+For $F=\lambda x.I$, the unique class of $G$ is represented by $B_0(B(I))$. For $F=I$, all $B_0(B(Z))$ are fixed and $R\circ R_0$ recovers $Z$. See \leanfile{AllPoints}{215}{transformIso} for the chosen $U$ and \leanfile{Factor}{197}{fixedIso} for the second change.
+\section{The program uses all four arguments}
 Put $S=\lambda f\,g\,t.f\,t\,(g\,t)$, $K=\lambda u\,v.u$ and $J=\lambda f\,t.f\,t$. Compile $H$ into a tree with applications and leaves $S,K,I$. Keep variables until their binder is processed. Remove binders from the inside out, using exactly
 \[
  [x]x=I,\qquad [x]c=K\,c\ \ (c\text{ any other leaf}),\qquad
@@ -60,15 +71,17 @@ In the resulting tree replace $S,K,I$ by variables $s,k,i$ and recursively repla
 \[
  Q=\lambda a\,s\,k\,i.E,\qquad P=\lambda z\,q.q\,J\,S\,K\,I\,z .
 \]
-As $J\,A\,B\beq A\,B$, induction gives $Q\,J\,S\,K\,I\beq H$. Hence $P\,Z\,Q\beq H\,Z$ as promised. See \proof{Factor}{73}{bracketSound} and \proof{Factor}{121}{decode}.
+As $J\,A\,B\beq A\,B$, induction gives $Q\,J\,S\,K\,I\beq H$. Hence $P\,Z\,Q\beq H\,Z$ as promised. See \leanfile{Factor}{73}{bracketSound} and \leanfile{Factor}{121}{decode}.
 
 \textbf{The check.} After removing $y$ from $y\,U\,(x\,(\lambda u.F))$, the tree has the form $S\,(S\,I\,V)\,W$ for trees $V,W$. It contains the subtree $S\,I$. Removing $x$ translates that subtree to
 \[
                     S\,(K\,S)\,(K\,I).
 \]
-Thus all three letters and an application occur. All four binders of $Q$ are used, and $E$ has no binders. In $P$, only $v$ in $K$ goes unused. Both outer binders of $G$ are used. All applications in $G$ have variable heads, including those inside the constants. See \lean{53}{allFour}, \lean{58}{one} and \proof{Factor}{227}{laterNormal}. The single leaf $I$ alone would leave three arguments of $Q$ unused, as checked by \lean{87}{missingLetters}.
+Thus all three letters and an application occur. All four binders of $Q$ are used, and $E$ has no binders. In $P$, only $v$ in $K$ goes unused. Both outer binders of $G$ are used. All applications in $G$ have variable heads, including those inside the constants. See \lean{53}{allFour}, \lean{58}{one} and \leanfile{Factor}{227}{laterNormal}. The single leaf $I$ alone would leave three arguments of $Q$ unused, as checked by \lean{87}{missingLetters}.
 
-\sect{4\quad A fixed type and the remaining question}
+\section{A fixed type and the remaining question}
+
+\begin{proof}[Proof of Theorem~1]
 With base $o$, put $i'=o\to o$, $k'=o\to o\to o$, $s'=k'\to i'\to o\to o$ and $j'=i'\to o\to o$. These type $I,K,S,J$. Each translated subtree has type $o$ under $a:k'$ and $s,k,i:o$. With arrows associating right, we obtain
 \[
 \begin{aligned}
@@ -76,8 +89,24 @@ With base $o$, put $i'=o\to o$, $k'=o\to o\to o$, $s'=k'\to i'\to o\to o$ and $j
  Q&:D=k'\to o\to o\to o\to o,\qquad G:(C\to D\to o)\to i'\to o .
 \end{aligned}
 \]
-Only $G$ needs a type. We evaluate $P\,Z\,Q$ in the untyped calculus. See \proof{Factor}{276}{typedLater}. \hfill$\square$
+Only $G$ needs a type. We evaluate $P\,Z\,Q$ in the untyped calculus. See \leanfile{Factor}{276}{typedLater}.
+\end{proof}
 
-\small
+\newpage
+\section{Lean verification}
 For the extra conclusions Lean uses the particular $U$ of the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{generator construction}. Each fixed representative of $G$ can produce every closed term as a subtree of some reduct, and some reduct cannot return to that representative. See \lean{65}{representation} and \lean{71}{restrictedIff}. The count of unused binders puts no limit on copies made during reduction. Whether a finite count above one exists remains \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question}.
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}
