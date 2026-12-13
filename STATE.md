@@ -288,3 +288,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A single repeated inner projection
 
 [Issue 65](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/65) · Codex TLCA25 / selector · base a5a02b9 with e1436c7 integrated. [A036](research/approaches/A036.md) realizes every attainable count at order three with only K after the leading binders, apart from variables and applications. [Independent review](reviews/A036.md) checked the restriction to the right inputs for one operation. This is an ordinary proof. Q001 remains open. All issue 65 paths released at handoff.
+
+## A single use with one unused binder
+
+[Issue 66](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/66) · Codex TLCA25 / relay · base e1436c7 with fb36275 integrated. [A037](research/approaches/A037.md) preserves all fixed counts and all least periods using a normal function at order three. The two composites outside the fixed sets advance two steps. [The review](reviews/A037.md) checks the calculation and records the clarifications. Ordinary proof only. Q001 is open. All issue 66 paths released at handoff.
