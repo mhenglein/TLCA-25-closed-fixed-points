@@ -88,3 +88,9 @@ For [A007](../research/approaches/A007.md), checked the MPSS author copy again o
 [C009](../research/claims/C009.md) gives a proof of the closed part of MPSS [Proposition 4.4, pp. 14–15](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14). Their proof follows a sequence of applications and identifies a parameterized Turing combinator. The present construction uses an unused binder, a normal tag and one position that can also descend under binders or to the left. The positions are required to survive for all fillings. The proof of the property after substitution includes a separate check for this reason.
 
 Searches on 13 December 2026 combined the question and authors with stable occurrences, closed arguments, zero terms, guarded recursion, unsolvable heads and fixed point combinators. These did not identify a solution of the unrestricted counting problem. They do not establish novelty of the sufficient condition.
+
+### The order of equalities
+
+For [A008](../research/approaches/A008.md), checked the author PDF of [Statman and Barendregt, pp. 7–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7) again on 13 December 2026, with the same SHA-256 as above. The induction in Proposition 2.9 uses two standard reductions ending at one common reduct. The argument does not specify a sequence of mergers of arbitrary components of the evolving equivalence relation. Shavrukov's earlier fixed-set result cited under A006 concerns code maps. A008 gives a specific staged presentation of a code map and analyzes the stronger conditions imposed by that presentation. It gives no finite example above one for a combinator.
+
+Searches included Plotkin terms, injectivity, functions with finite fibers, fixed points, Statman, Intrigila and closed λ-terms. The absence of an applicable scheduling result in these searches does not establish priority.
