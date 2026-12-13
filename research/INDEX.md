@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: C016 resolves recovery under binders. Can a single closed map retract onto this range?
 
+- [A017: Build the range map and the labels at the same time](../research/approaches/A017.md) (blocked)
+  - Owner: unassigned
+  - Next: Find a closed inverse on one successive range or a periodic parameter with exactly the specified kernel.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
