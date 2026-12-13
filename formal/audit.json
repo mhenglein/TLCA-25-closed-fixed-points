@@ -20498,6 +20498,211 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.Guard",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.guard",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.testInput",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.datum",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.inputFixed",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.raw",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.Reaches",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.settings",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.Varies",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.Spans",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.send",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.mapInput",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.reversed",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.except",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.avoids",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.apart",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.cycle",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.two",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.originals",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.outside",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.dataCycle",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.turn",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.bothWays",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.uniform",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.forRetract",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.identityControl",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.constantControl",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.zeroControl",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.firstMiss",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CycleInputs.secondHit",
+      "module": "FrontierResearch.CycleInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

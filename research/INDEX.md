@@ -310,6 +310,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does every exact classifier at n = 1 admit a third input obstructing any replacement, even when all mixed tests pass?
 
+- [A077: Fixed inputs that force disjoint cycles](../research/approaches/A077.md) (completed)
+  - Owner: unassigned
+  - Next: Can an input without a genuine first label force failure for every classifier that passes the mixed tests?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -4,6 +4,8 @@
 
 ## Latest supporting results
 
+[A077](research/approaches/A077.md) chooses mixed inputs before any proposed maps for [C016](research/claims/C016.md). For every exact classifier with at least two fixed data, successful returns under maps fixing those data must occupy disjoint proper two-cycles at distinct indices. Even the maps can differ. One of the two lists below passes this whole test, so a global obstruction is still missing. [Lean statement](formal/FrontierResearch/CycleInputs.lean#L150) · [Checks](reviews/A077.md) · [Issue 111](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/111)
+
 [A076](research/approaches/A076.md) tests a separate route to exactly two classes. The first classifier defeats every replacement at a mixed input. A second one passes all those mixed tests and fails at another input. Each direct proposal has infinitely many fixed classes outside its intended range. [Independent checks and the limits of Lean coverage](reviews/A076.md) · [Release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108)
 
 13 December 2026 · [Orbit assignments](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Proof and reviews](reviews/A075.md) · [Release record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/109)

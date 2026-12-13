@@ -398,3 +398,9 @@ The [raw change proof](approaches/A074.md) obstructs the indicated method even i
 13 December 2026 · [Issue 108](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108) · [Results and limits](approaches/A076.md)
 
 Accepting inputs by searching an entire later suffix gives incoming maps to the new data. It does not provide the desired return from those data to the old ones. A mixed input defeats every replacement for the first constructed classifier. A second classifier passes all those mixed tests and fails elsewhere. For [C016](claims/C016.md) at n = 1, the next question is to find a third input depending on the classifier, with a proof valid for any exact kernel, or construct a classifier satisfying both laws. The rule family in this proof must already respect β up to E. Do not use the proposed new inverse to verify that premise.
+
+### A077 · Fixed inputs before the choice of maps
+
+13 December 2026 · [Issue 111](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/111) · [Proof](approaches/A077.md) · [Checks](../reviews/A077.md)
+
+Use the finite inequation theorem of [A075](approaches/A075.md) on every pair of distinct reversal-fixed data. Read different coordinates of the same protected term. Duplicate the first label of each raw pair to obtain inputs fixed by reversal. Every successful image under a map sending two anchors to distinct anchors lies on a proper two-cycle. Distinct indices cannot meet even when the maps and orientations differ. The second list in [A076](approaches/A076.md) succeeds on the entire sequence and still fails elsewhere. The next test for [C016](claims/C016.md) needs to handle inputs without a genuine first label or exclude such a map by another argument.

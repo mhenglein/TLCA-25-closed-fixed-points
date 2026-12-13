@@ -133,6 +133,7 @@ import FrontierResearch.SuffixReturn.Conflict
 import FrontierResearch.SuffixReturn.Controls
 import FrontierResearch.SuffixReturn.Tail
 import FrontierResearch.SuffixReturn.First
+import FrontierResearch.CycleInputs
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2982,3 +2983,33 @@ import FrontierResearch.SuffixReturn.First
 #print axioms FrontierResearch.SuffixReturn.First.kernel
 #print axioms FrontierResearch.SuffixReturn.First.forced
 #print axioms FrontierResearch.SuffixReturn.First.noLaws
+#print axioms FrontierResearch.CycleInputs.Guard
+#print axioms FrontierResearch.CycleInputs.guard
+#print axioms FrontierResearch.CycleInputs.testInput
+#print axioms FrontierResearch.CycleInputs.datum
+#print axioms FrontierResearch.CycleInputs.inputFixed
+#print axioms FrontierResearch.CycleInputs.raw
+#print axioms FrontierResearch.CycleInputs.Reaches
+#print axioms FrontierResearch.CycleInputs.settings
+#print axioms FrontierResearch.CycleInputs.Varies
+#print axioms FrontierResearch.CycleInputs.Spans
+#print axioms FrontierResearch.CycleInputs.send
+#print axioms FrontierResearch.CycleInputs.mapInput
+#print axioms FrontierResearch.CycleInputs.reversed
+#print axioms FrontierResearch.CycleInputs.except
+#print axioms FrontierResearch.CycleInputs.avoids
+#print axioms FrontierResearch.CycleInputs.apart
+#print axioms FrontierResearch.CycleInputs.cycle
+#print axioms FrontierResearch.CycleInputs.two
+#print axioms FrontierResearch.CycleInputs.originals
+#print axioms FrontierResearch.CycleInputs.outside
+#print axioms FrontierResearch.CycleInputs.dataCycle
+#print axioms FrontierResearch.CycleInputs.turn
+#print axioms FrontierResearch.CycleInputs.bothWays
+#print axioms FrontierResearch.CycleInputs.uniform
+#print axioms FrontierResearch.CycleInputs.forRetract
+#print axioms FrontierResearch.CycleInputs.identityControl
+#print axioms FrontierResearch.CycleInputs.constantControl
+#print axioms FrontierResearch.CycleInputs.zeroControl
+#print axioms FrontierResearch.CycleInputs.firstMiss
+#print axioms FrontierResearch.CycleInputs.secondHit

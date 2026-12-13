@@ -2387,6 +2387,28 @@
       "reviews": [
         "reviews/A076.md"
       ]
+    },
+    {
+      "id": "A077",
+      "title": "Fixed inputs that force disjoint cycles",
+      "status": "completed",
+      "path": "research/approaches/A077.md",
+      "owner": "unassigned",
+      "next_step": "Can an input without a genuine first label force failure for every classifier that passes the mixed tests?",
+      "depends_on": [
+        "C016",
+        "A074",
+        "C026",
+        "A076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CycleInputs.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A077.md"
+      ]
     }
   ]
 }
