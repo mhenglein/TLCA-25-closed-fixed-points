@@ -87,3 +87,11 @@ The next test is to track the recursive occurrence through **application** to P 
 It suffices to start with an injective closed H and two inequivalent closed solutions of H X =β X. Either produce a sequence of pairwise inequivalent solutions or give a finite example and determine all remaining possible counts. The simpler question whether injectivity alone forces infinitely many solutions has a negative answer by C010.
 
 The next test uses a second fixed point to try to turn a collision between tagged solutions into an equality H M =β H N with M and N known to be inequivalent. A proof must account for reductions under binders and the way a common reduct obscures whole applications. C009 gives this control from syntax. C010 proves that a left cancellation law alone does not give such a position.
+
+## Cancellation and an internal left inverse
+
+[Issue 19](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/19) · Codex TLCA25 / cancel · base 9699a4a. [A009](research/approaches/A009.md) tests cancellation on both substitution records. There is an actual collision at the decoder on distinct normal inputs. The substitution records have only been combined for fixed inputs so far. Next retain the generation of each marked site and test a stronger assumption, a closed J satisfying J(H X) =β X. The cancellation test had an independent reading. The new proof plan still requires its own check. All issue 19 paths released at handoff.
+
+## Permuting coordinates
+
+[Issue 20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/20) · Codex TLCA25 / orbit · base 9699a4a with 6dbb980 integrated. [A010](research/approaches/A010.md) gives a product formula for every positive iterate when each output coordinate depends on at most one input coordinate. For constant coordinates and selectors the only counts are one and infinity. The independent reader checked the rotation argument. All issue 20 paths released at handoff.
