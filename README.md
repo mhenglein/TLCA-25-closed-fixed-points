@@ -1,8 +1,10 @@
 # TLCA 25 · Closed fixed points
 
-[Injective combinators](output/pdf/injective.pdf) · [Normal preimages](output/pdf/anchors.pdf) · [Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Left inverses](output/pdf/probes.pdf) · [Injective combinators](output/pdf/injective.pdf) · [Normal preimages](output/pdf/anchors.pdf) · [Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
 **The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
+
+**A closed left inverse gives infinitely many classes.** If one closed J satisfies J(F X) =β X, checking just Ω and I as inputs suffices. A collision between tagged solutions would make one context return the free input along two different lines. The [four-page proof](output/pdf/probes.pdf) rules this out.
 
 **It suffices to solve the problem for injective combinators.** One closed transformation preserves all fixed classes and all longer cycles up to bijection. Applied to a constant it gives an injective function with exactly one periodic class. The [three-page proof](output/pdf/injective.pdf) uses Statman and Barendregt's partition theorem. [Lean](formal/FrontierResearch/Injective.lean#L109) checks the reduction with that theorem's conclusion as an explicit hypothesis.
 

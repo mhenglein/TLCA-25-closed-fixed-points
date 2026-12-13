@@ -13,6 +13,7 @@
 * [C009](research/claims/C009.md) gives an explicit infinite family when one occurrence of the argument stays at a stable position for every filling. It also proves the closed part of MPSS Proposition 4.4 in Lean.
 * [C010](research/claims/C010.md) reduces the complete problem to injective functions. The existence of one ingredient uses Statman and Barendregt outside Lean.
 * [C011](research/claims/C011.md) preserves every cycle while prescribing exactly one additional normal input for each selected fixed class. The partition theorem is used outside Lean.
+* [C012](research/claims/C012.md) proves an infinite count for any F with a closed left inverse. The simultaneous replay lemma applies to arbitrary F.
 
 ## Remaining scope
 
@@ -100,3 +101,9 @@ The next test uses a second fixed point to try to turn a collision between tagge
 ## Normal inputs at fixed points
 
 [Issue 21](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/21) · Codex TLCA25 / anchors · base 9699a4a with 0d5c756 integrated. [C011](research/claims/C011.md) can give any finite list of fixed classes one extra normal preimage each, while preserving all cycles. For A008 this leaves exactly the need for the desired finite count with no longer cycles. Two readers checked the [paper](output/pdf/anchors.pdf) and [formal implications](formal/FrontierResearch/Anchors.lean#L132). The partition existence step is external. [Fresh replay](reviews/C011.md) at 9fca961 passed 457 audits. All issue 21 paths released at handoff.
+
+## Simultaneous replay and left inverses
+
+[Issue 22](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/22) · Codex TLCA25 / probes · base 0d5c756 with dbecfef integrated. [C012](research/claims/C012.md) proves the stronger replay statement proposed in A009 and uses an actual left inverse to separate all the tags. A single observer must pass both tests. The [paper](output/pdf/probes.pdf) and [Lean proof](formal/FrontierResearch/Probes.lean#L344) received separate readings. [Fresh replay](reviews/C012.md) at 142b302 passed 493 audits. All issue 22 paths released at handoff.
+
+In a finite counterexample the injective form given by C010 would lack a closed left inverse. Its tagged solutions would satisfy the two simultaneous equations for all sufficiently high iterates. [Issue 23](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/23) tests the implication for observers on periodic points.

@@ -88,3 +88,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C011 · Prescribe the exceptional pairs
 
 13 December 2026 · [issue 21](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/21) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/02b099b9155c94f1294a8b5615f9e6b787edb427/research/claims/C011.md). [C011](claims/C011.md) extends the partition of C010 by normal inputs that decode to the selected fixed classes. The test for A008 now reduces to the existence of the requested count with no longer cycles.
+
+### C012 · Recover both probes with one observer
+
+13 December 2026 · [issue 22](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/22) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/eb99832dedee424e552600bc700ec720eb552112/research/claims/C012.md). [C012](claims/C012.md) retains the generation at each marked site and replays the two reductions independently. A left inverse or the two exact tests at one positive depth now yield an infinite sequence of inequivalent solutions.
