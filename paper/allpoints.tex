@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={What universal generation leaves open}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{b110771fec7858fc7789ce5640151022ca4f5d31}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/AllPoints.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\hole}{\square}
+\begin{document}
+\topline{Reduction of TLCA 25 \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}What universal generation leaves open\par}
+\medskip
+The \href{\repo/blob/\rev/output/pdf/generator.pdf}{universal generation criterion} and the \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{recurrence criterion} give two necessary conditions for a finite counterexample to \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25}. Every solution would have to generate every closed term, and none could be recurrent. How much does restricting to such functions change the possible counts?
+
+\textbf{Theorem.} For every closed $F$ there is a closed $G$ in normal form, typable at one fixed simple type, with the following properties.
+\begin{enumerate}
+\item The closed fixed points of $F$ and $G$, modulo $\beta$, are in explicit bijection.
+\item Every closed fixed point of $G$ is a nonrecurrent universal generator.
+\end{enumerate}
+Thus the possible counts are exactly the same under both restrictions. In particular the general one-or-infinite question is equivalent to its restriction to this family. This is a reduction of the question. The existence of a finite count above one remains open here.
+
+\textbf{Conventions.} All terms are finite and untyped. Only the final function is given a type. A solution of $F$ is closed with $F\,X\beq X$. Write $\many$ for finite $\beta$-reduction, possibly empty, in any context including under a binder. Substitution avoids capture, terms are identified up to bound renaming and there is no $\eta$ rule.
+
+A term is \emph{recurrent} if every reduct reduces back to it. It is a \emph{universal generator} if every closed term occurs literally in some reduct, at any position. The reduction and position can depend on the target. See \href{https://lmcs.episciences.org/849/pdf#page=17}{David and Nour, p.~17}. No common context is required.
+
+\sect{1\quad Keep the count by adding one component}
+Page 2 constructs a closed term $U$ whose every reduct is itself a nonrecurrent universal generator. For a fresh $y$ put
+\[
+        B(Z)=\lambda y.y\,U\,Z,\qquad L(X)=X\,(\lambda u.F),\qquad
+        H=\lambda x.B(L(x)).
+\]
+Here and below $u$ is fresh. Then $L(B(Z))\many F\,Z$ and $H\,X\many B(L(X))$. These equations give inverse maps on fixed classes. For example, when $F=I$ both $B(I)$ and $B(K)$ are fixed by $H$. They remain distinct because applying $L$ recovers the two different normal forms. The first component survives in the solutions even though $L$ discards it. Page 3 proves the general assertion and the final normal encoding.
+
+{\small Lean links identify the proof revision. See \lean{308}{representation} and \lean{328}{restrictedIff}.}
+\newpage
+\topline{Proof \quad An explicit generator}
+\sect{2\quad Generate a tree inside a term}
+Use $I=\lambda x.x$, $K=\lambda x\,y.x$ and $S=\lambda x\,y\,z.x\,z\,(y\,z)$. Set
+\[
+\begin{aligned}
+ W&=\lambda u\,c\,s.\ s\,(c\,S)\,(c\,K)\,(c\,I)\\
+  &\hspace{32mm} (u\,u\,(\lambda a.u\,u\,(\lambda b.c\,(a\,b))))\,(u\,u\,I)\,(u\,u),\\
+ U&=W\,W .
+\end{aligned}
+\]
+The body of $W$ has a variable at the head of every application spine. Thus $U$ has just the root redex. Contract it to give
+\[
+ \lambda c\,s.s\,(c\,S)\,(c\,K)\,(c\,I)\,
+    (U\,(\lambda a.U\,(\lambda b.c\,(a\,b))))\,(U\,I)\,U.        \tag{1}
+\]
+The six arguments of $s$ have separate jobs. The first three produce leaves, the fourth builds an application, the fifth starts a tree, and the last preserves the whole construction.
+
+\textbf{Claim.} For any closed $C$ and any finite application tree $t$ over $S,K,I$, some reduct of $U\,C$ contains $C\,t$ literally. The tree denotes the ordinary lambda term obtained by putting the three combinators at its leaves.
+
+Unfold $U$ and contract the application to $C$. The first three arguments give the leaf cases. For $t=l\,r$ use the fourth argument. With $A=\lambda a.U\,(\lambda b.C\,(a\,b))$, this is $U\,A$. By induction on $l$, it can produce $A\,l$. Contract that occurrence to $U\,(\lambda b.C\,(l\,b))$. By induction on $r$, this can produce $(\lambda b.C\,(l\,b))\,r$. One contraction exposes $C\,(l\,r)$. All these steps may be taken inside the previous occurrence because the terms inserted are closed. We need never reduce $C$ or either child on its own.
+
+For example, to produce $S\,I$, start with $U\,I$ in (1). In the fourth argument, the first recursive choice selects $S$, and the second selects $I$. This gives $I\,(S\,I)$, exposing the requested tree.
+
+Every closed $D$ has a tree $t$ reducing to $D$ by \href{\repo/blob/\rev/output/pdf/generator.pdf}{forward bracket abstraction, p.~2}. Apply the claim in the fifth argument $U\,I$ of (1), obtaining $I\,t$. Reduce $I\,t\many D$ inside that occurrence. This proves universal generation with the exact requested term.
+
+\sect{3\quad The last argument}
+Define a path of length zero only for the literal $U$. A path of length $k+1$ starts at $\lambda c\,s.s\,M_1\cdots M_5\,R$ and continues along a path of length $k$ in $R$. The length is unique. The base is an application, and at a layer there is only one last argument to follow.
+
+The two binders and the head $s$ prevent contraction across any layer. A step in any $M_i$ leaves the last argument untouched. A step in $R$ preserves the outer layer, so induction reduces the check to the terminal $U$. Its sole step adds exactly one layer by (1). Thus no step can duplicate or erase the designated path, even if it copies other occurrences of $U$. From each reduct, unfolding the terminal $U$ increases the length irreversibly. Alternatively, for any requested $D$, perform the generation from Section 2 inside that closed terminal copy. This proves both properties for every reduct.
+
+{\small See \lean{72}{plant}, \lean{99}{universalU}, \lean{142}{trailRed}, \lean{152}{trailUnique} and \lean{178}{allReducts}.}
+\newpage
+\topline{Proof \quad All representatives and the final type}
+\sect{4\quad Why arbitrary solutions are covered}
+For $F\,Z\beq Z$ we have $H\,B(Z)\beq B(L(B(Z)))\beq B(Z)$. Conversely, if $H\,X\beq X$, then $F\,(L(X))\beq L(B(L(X)))\beq L(X)$. Both maps respect conversion by congruence. The same calculations give $L(B(Z))\beq Z$ and $B(L(X))\beq X$ on the respective fixed sets. Thus every fixed class of $H$ is represented by a pair. This also proves that different classes of $F$ stay different.
+
+Every reduct of $B(Z)$ is $\lambda y.y\,U'\,Z'$ with $U\many U'$ and $Z\many Z'$. The binder and variable head prevent any contraction across components. By Section 3, $U'$ generates every closed term, so the pair does too. Also $U'$ has a step from which it cannot return. Take that step in the pair. Returning to the same pair would return its first component, which is impossible. This reasoning works from every reduct of $B(Z)$.
+
+\textbf{Changing representatives.} Suppose every reduct of $M$ is universal and nonrecurrent. For $N\beq M$, take a common reduct $J$. As $N\many J$ and $J$ is universal, $N$ is universal. If $N$ were recurrent then $J\many N$, so $N$ would itself be a recurrent reduct of $M$, contradicting the premise. This uses confluence. We do not assume that recurrence is invariant under conversion. Applying the argument to $B(L(X))\beq X$ covers every solution.
+
+\sect{5\quad A normal function of one type}
+Apply the \href{\repo/blob/\rev/output/pdf/factor.pdf}{normal encoding} to $H$. It gives closed normal $P,Q$ and
+\[
+ G=\lambda x\,y.y\,(x\,P\,Q),\qquad B_0(Z)=\lambda y.y\,Z,\qquad L_0(X)=X\,P\,Q
+\]
+with $L_0(B_0(Z))\beq H\,Z$ and $B_0(L_0(X))\beq G\,X$. Here $P$ is a fixed decoder and $Q$ is a finite tree over three combinators, encoded with four handlers. Its type does not depend on the shape of the tree. The type derivation for $G$ is given in the linked proof.
+
+By Section 4's inverse argument the required maps are $B_0\circ B$ and $L\circ L_0$. For any solution $X$ of $G$, $Z=L_0(X)$ solves $H$ and $X\beq B_0(Z)$. Each reduct of $B_0(Z)$ is $B_0(Z')$ with $Z\many Z'$. Such $Z'$ is again fixed by $H$, so it is universal and nonrecurrent. The one-component wrapper retains both properties exactly as for the pair. Changing representatives finishes the proof. \hfill$\square$
+
+The example $F=I$ gives infinitely many classes by varying $Z$ over distinct closed normal forms. A constant $F$ gives exactly one. Both transformed functions have only nonrecurrent universal generators as solutions. These two properties by themselves cannot separate the endpoint examples.
+
+{\small See \lean{215}{transformIso}, \lean{268}{fromReducts}, \lean{285}{compileRestricted} and \lean{298}{composedIso}.}
+\end{document}

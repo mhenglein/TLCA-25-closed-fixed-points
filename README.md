@@ -1,6 +1,6 @@
 # TLCA 25 · Closed fixed points
 
-[Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
 **The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
 
@@ -8,7 +8,9 @@
 
 **A recurrent solution also suffices for one or infinitely many classes.** Recurrent means every reduct can return to that solution. For example, Ω and Ω Ω reduce only to themselves and have identical finite observations. They still differ under β. The [three-page proof](output/pdf/recurrence.pdf) applies if either is fixed.
 
-The remaining case has no recurrent solution. All solutions must agree on every finite observation and meet a [further condition on their subterms](research/claims/C005.md).
+All solutions in a finite counterexample must agree on every finite observation and meet a [further condition on their subterms](research/claims/C005.md).
+
+**The two conditions on generation and recurrence alone preserve every attainable count.** Given any F, we can add a universal generator to its solutions and then recover the originals by projection. The [three-page construction](output/pdf/allpoints.pdf) proves that every resulting solution generates every closed term and none is recurrent.
 
 ## How general is the construction?
 
@@ -36,6 +38,7 @@ Every closed F has a fixed point and at most countably many classes. Constants a
 | Finite observations and the normal-point theorem | [Proof and scope](research/claims/C004.md) | [distinctViews and normalizablePoint](formal/FrontierResearch/Bohm.lean) |
 | Recurrent points and unavoidable subterms | [Proof and scope](research/claims/C005.md) | [recurrentPoint and exceptionalInjection](formal/FrontierResearch/Recurrence.lean) |
 | Universal generation in every finite counterexample | [Proof and scope](research/claims/C006.md) | [missingPoint and universalReduct](formal/FrontierResearch/Generator.lean) |
+| All attainable counts with only nonrecurrent universal generators | [Proof and scope](research/claims/C007.md) | [representation and restrictedIff](formal/FrontierResearch/AllPoints.lean) |
 
 ## Check the proof
 
@@ -45,6 +48,6 @@ Use Lean 4.33.1 with Lake and leanchecker, plus Python 3.12. No external Lean pa
 python3 scripts/check_formal.py
 ```
 
-[Reproduction guide](formal/README.md) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
+[Reproduction guide](formal/README.md) · [Restriction source](paper/allpoints.tex) · [Generator source](paper/generator.tex) · [Observation source](paper/bohm.tex) · [Recurrence source](paper/recurrence.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
 
-Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.
+Build the universal generation paper with `tectonic -o output/pdf paper/generator.tex`. Use the same command with `paper/allpoints.tex`, `paper/bohm.tex`, `paper/recurrence.tex`, `paper/factor.tex` and `paper/head.tex` for the companion proofs.

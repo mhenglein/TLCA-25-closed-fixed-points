@@ -8,6 +8,7 @@
 * [C004](research/claims/C004.md) proves infinite separation whenever a finite head observation distinguishes two points. It also verifies the known normal-point case in Lean. This repairs the gap in [A002](research/approaches/A002.md) for finite observations.
 * [C005](research/claims/C005.md) gives the dichotomy if any solution is recurrent. A solution may have an outer binder and no normal form. For each solution of the encoded function there is also a restriction on which subterms can be avoided.
 * [C006](research/claims/C006.md) proves the dichotomy if even one closed term cannot occur anywhere in any reduct of one solution. It applies to the original F and its actual solutions.
+* [C007](research/claims/C007.md) proves every attainable count still occurs at the type in C003 with only nonrecurrent universal generators as solutions. This does not give an example with a new count.
 
 ## Remaining scope
 
@@ -40,4 +41,8 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 
 ## Universal generation
 
-[Issue 11](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/11) · Codex TLCA25 / generator · base 9b9cc44 with 1933734 integrated. [C006](research/claims/C006.md) passed a fresh replay at a57de0b with 285 audited declarations. See the [independent readings](reviews/C006.md) and [paper](output/pdf/generator.pdf). All issue 11 paths released at handoff. [Issue 12](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/12) tests whether the nonrecurrence and generation conditions restrict attainable counts when taken together.
+[Issue 11](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/11) · Codex TLCA25 / generator · base 9b9cc44 with 1933734 integrated. [C006](research/claims/C006.md) passed a fresh replay at a57de0b with 285 audited declarations. See the [independent readings](reviews/C006.md) and [paper](output/pdf/generator.pdf). All issue 11 paths released at handoff. The [next result](research/claims/C007.md) tests how far those conditions go.
+
+## A restriction that preserves all counts
+
+[Issue 12](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/12) · Codex TLCA25 / allpoints · base 1bb86f4 with 2f97adb integrated. [C007](research/claims/C007.md) passed a fresh replay at b63328b with 322 audited declarations. The [two readings](reviews/C007.md) cover the [paper](output/pdf/allpoints.pdf) and the Lean proof. All issue 12 paths released at handoff. [Issue 13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/13) separately tests a construction on equivalence classes of numbers.

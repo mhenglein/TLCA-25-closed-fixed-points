@@ -58,3 +58,7 @@ R. Statman and H. Barendregt, [author PDF](https://www.cs.ru.nl/~henk/1999Statma
 * [TLCA problem 10](https://tlca.di.unito.it/opltlca/problem10.pdf) asks for a uniform generator. That stronger specification fixes one context for all targets. C006 allows arbitrary positions and contexts, and does not invoke a uniform-generation result.
 
 Searches on 13 December 2026 combined universal generators, subterms, recurrence, combinators, closed fixed points and the principal authors. Checks also covered the titles on aiXiv and Hexagon returned by the searches. We did not identify a resolution of the general closed question or establish priority for this criterion. The original 2000 paper remains covered only at abstract level.
+
+### Preserving all counts
+
+[C007](../research/claims/C007.md) uses the ordinary definition from David and Nour, the opposite-composite bijection described under C003, and the directed S,K,I compiler from C006. Its generator has separate arguments for building each tree and retaining a copy of the generator. The occurrence may be at a different location for each target. The 2026 preprint mentioned above concerns a uniform generator with recurrence. The term constructed here cannot return after a specified step. The paper makes no priority claim about the generator construction or the counting reduction.
