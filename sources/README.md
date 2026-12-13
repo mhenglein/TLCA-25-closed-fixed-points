@@ -471,3 +471,7 @@ The mixed lift invokes [Statman and Barendregt, Theorem 1.5(i), p. 2](https://ww
 ### Recovering changes at one endpoint
 
 13 December 2026 · [A056](../research/approaches/A056.md) uses [A054](../research/approaches/A054.md) and the [chosen finite joins](../notes/axes.md#the-lift-and-its-actual-paths). It does not use the argument for every history. The distance calculation and the comparison under one-child parents are given in full. For a separate result about orbits given two fixed points, see [C015](../research/claims/C015.md). [Review](../reviews/A056.md).
+
+### Redirecting a padded solution
+
+13 December 2026 · [A055](../research/approaches/A055.md) continues [A051](../research/approaches/A051.md) at the [released projection lemma](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/9b354b05b37684443370fcf92996ded6e14a77b4/notes/duplication-groups.md#8-no-padded-tag-of-the-unchanged-image-is-canonical). It uses the exact [menu and escape construction](../research/claims/C022.md), [surviving sites](#surviving-marks) and the [order-three compiler](../research/approaches/A043.md). The argument permits edits on one path, but all conclusions compare actual closed terms by β alone. See [the scope check](../reviews/A055.md) and [two-operand control](../experiments/records/E003.md).

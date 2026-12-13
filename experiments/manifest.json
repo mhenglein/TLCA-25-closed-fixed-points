@@ -18,6 +18,15 @@
       ],
       "mode": "diagnostic",
       "timeout_seconds": 120
+    },
+    {
+      "id": "E003",
+      "command": [
+        "{python}",
+        "experiments/run_e003.py"
+      ],
+      "mode": "diagnostic",
+      "timeout_seconds": 120
     }
   ]
 }

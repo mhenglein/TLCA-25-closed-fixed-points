@@ -34,6 +34,8 @@ Even when just one binder is used twice, one fixed class can support arbitrarily
 
 With two fixed points supplied, [one restricted family of guesses can still miss every third class](research/approaches/A052.md). A [second test](research/approaches/A053.md) gives a transformation preserving the count where two changes that work separately fail together on every comparison of colliding tags. Both arguments are ordinary proofs. The unrestricted selection question stays open.
 
+For the original canonical example, [Lean checks that the padded solutions miss both previously displayed families](research/approaches/A055.md), even with arbitrary closed tags in the second family. The count was already infinite. [Direct theorem](formal/FrontierResearch/DuplicationGroups/Escapes.lean#L129) · [Scope](reviews/A055.md)
+
 ## Check the proof
 
 From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker. The command checks the formal results, audits theorem axioms and replays the kernel. No external Lean packages are required.
