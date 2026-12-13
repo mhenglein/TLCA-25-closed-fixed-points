@@ -1089,3 +1089,48 @@ Compare at the application before the final variable is consumed.
 Use last arguments against pending list programs. If it survives,
 add these points to the list in the same classifier. Test general
 tags and whether the repair also rules out all other unlisted points.
+
+## A genuine self-only answer on the previous construction
+
+**Ordinary counterexample to coverage.** Take exactly the single
+classifier of [revision 930297c](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/930297c37506074a8cf623e2966d3fc5cf2a746e/notes/third.md#one-classifier-with-no-additional-layer),
+including the open input test. For each n ≥ 1 let vₙ be λx.x applied
+in its body to n copies of x, left associated. In particular v₁ =
+λx.x x. With H the literal abstraction template put
+
+    W = λr t.H(λc.r r t c)
+    Yₙ = W W vₙ
+    Xₙ = λc.Yₙ c.
+
+Yₙ weak head reduces in two steps to H(Xₙ). Under the binder of Xₙ
+take those steps and contract the application of that abstraction
+to c. The result is literally H(Xₙ) up to bound names. Thus Xₙ is
+fixed. No η conversion is used. In particular one must not erase the
+inner λc and final c in W when comparing recursive programs.
+
+**Separation.** In the one-column comparison give each Xₙ a different
+new color, disjoint from all old colors. Keep the list unchanged.
+Factor a reduction under its binder. Either the body still has the
+form Y′ c with Yₙ reducing to Y′, or the path factors through H(Xₙ)
+to the very same endpoint. The first alternative is pending. Its
+last argument c rules out tags and every exposed stage, including
+a stage with a raw argument. At an abstraction endpoint the open
+input records of the older proof expose a stage, so they introduce
+no extra pending case.
+
+Two pending bodies at different colors would compare Yₙ with Yₘ for
+m ≠ n or with i t from a literal list end. At an application endpoint
+Yₙ still has last argument vₙ, since its last head substitution exposes
+the abstraction. These normal tags differ from each other and from
+all Church numerals. At an abstraction endpoint the exposed H(Xₙ)
+and the opposite H or tag meet at a proper subterm, contradicting
+minimality. When both bodies are exposed the ordinary stage projection
+gives a smaller conflict, with Xₙ as the input on its side. This proves
+separation from all tagged classes and between all the Xₙ.
+
+By the [preimage test](#exact-condition-on-any-successful-full-syntax-guess),
+each Xₙ has only itself as a preimage at every positive iterate.
+This includes the case of the actual program which reads the literal
+H from λx.H(x) and returns B and X₁. On this family that program
+succeeds even though its run is simulated in the classifier. The
+join search never tags X₁. This is not an algorithm for arbitrary F.
