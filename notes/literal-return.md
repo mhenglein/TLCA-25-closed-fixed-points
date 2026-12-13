@@ -339,8 +339,13 @@ binders.
     K = λd z.T(J(B(d d z)),J(A(d d z))),
     Xᵢ = K K eᵢ,    i ≥ 0.
 
-Both head steps exhibit the fixed equation.
-[Escapes](../formal/FrontierResearch/LiteralReturn/Escapes.lean) checks
+These are the terms `escape c i` in Lean. In the notation of
+[Head](../formal/FrontierResearch/Head.lean), `payload c` is the open
+T body with a single free argument. `Head.insert` replaces that argument
+by the variable expression d d z under the two binders. Thus
+`Head.loop (payload c)` is K up to bound renaming, and `Head.tagged`
+applies it first to itself and then to eᵢ. Both head steps exhibit
+the fixed equation. [Escapes](../formal/FrontierResearch/LiteralReturn/Escapes.lean) checks
 these stops and the descent that follows. We show that no Xᵢ is
 a datum, and that distinct indices give distinct classes. Suppose
 otherwise and take a smallest common reduct among comparisons
@@ -406,14 +411,26 @@ exposures use the actual argument expression inside each tag.
 Use the [two adaptive matches](general-return.md#choosing-the-two-hidden-arguments).
 For a closed waiting term w write b = w (λx y.x), b′ = w (λx y.y) and
 Y = T(b,b′). For each j allow a mark on two entire shapes with closed
-slot pairs corresponding to Y and Z(pⱼ), in either column order and
-with simultaneous reversal allowed. Test the slots up to β. Write ≈ⱼ
+slot pairs as follows. Put f = c(pⱼ), g = c(pⱼ*). Use only these
+rows or their column exchanges, testing positions up to β.
+
+    (b,b′)   (f,g)
+    (b′,b)   (g,f)
+
+Reversing just one column is forbidden. Write ≈ⱼ
 for existence of such matched reducts. These tests are computably
 enumerable. They respect conversion on either side. For instance a
 wrapper consumed by an application can be exposed on the other side,
-then both inner shapes use the reversed row. When Y = Z(pⱼ) the
-marked terms at every site are convertible by slot recovery, so ≈ⱼ
-implies conversion in that case.
+then both inner shapes use the reversed row.
+
+**Effect of activation.** If Y = Z(pⱼ), slot recovery gives b = f
+and b′ = g. Thus in **both** rows the columns agree componentwise.
+Each shape converts to T on its indicated slots. Indeed finish the
+pending binders, following the slots, then remove wrappers by
+unrolling T in the opposite direction and swapping the order at
+each wrapper. Hence the terms at a mark convert. By congruence
+for every pair of closed terms M,N we have M ≈ⱼ N only if M = N
+after this activation. This also applies when N is Z(pⱼ*).
 
 Use the same totalizer and program recursion theorem as in the linked
 construction to make w search using its own finite code. Search for
@@ -424,7 +441,10 @@ either kind of event, with a fixed order for ties.
    slots of Z(pⱼ), in **forward** order.
 2. Find an abstraction reduct of w. On success return Ω = δ δ.
 
-The first win would give Y = Z(pⱼ) and contradict the second bullet.
+A win in 1 gives Y = Z(pⱼ). By activation the kind A test would
+then give X = Z(pⱼ), and the kind B test would give X = Z(pⱼ*).
+Each contradicts its own exclusion. Returning reversed slots in
+the kind B test would spoil the componentwise agreement above.
 The second would give w = Ω, impossible by confluence. Hence neither
 wins. In particular b,b′ have no abstraction reduct. They cannot
 equal any label, all of which reach an abstraction.
