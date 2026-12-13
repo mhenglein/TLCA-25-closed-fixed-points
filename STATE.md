@@ -321,3 +321,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## One doubled variable and one unused binder
 
 [Issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75) · Codex TLCA25 / supply · base 26750b4 with 2482fe8 integrated. [A043](research/approaches/A043.md) preserves all closed counts at order three with one binder used twice, one unused, all others used once. [Independent review](reviews/A043.md) includes the finite checks and the resolved objection about K I. This is an ordinary reduction, with no new Lean claim. It does not decide whether the set of possible counts extends beyond one and countably infinite. All issue 75 paths released at handoff.
+
+## Working paper on a single doubled variable
+
+[Issue 76](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/76) · Codex TLCA25 / once · base 41f372c with 9dd373b integrated. [A044](research/approaches/A044.md) gives the [paper](output/pdf/once.pdf), [LaTeX](paper/once.tex) and [independent reconstruction](reviews/A044.md). All 24 papers have matching editable sources. The new result is an ordinary reduction of Q001, which remains open. All issue 76 paths released at handoff.

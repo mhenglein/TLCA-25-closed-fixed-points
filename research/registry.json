@@ -1453,6 +1453,30 @@
       "reviews": [
         "reviews/A043.md"
       ]
+    },
+    {
+      "id": "A044",
+      "title": "Working paper on a single doubled variable",
+      "status": "completed",
+      "path": "research/approaches/A044.md",
+      "owner": "unassigned",
+      "next_step": "Can the two-class tests use the location of the unique doubled variable?",
+      "depends_on": [
+        "A041",
+        "A042",
+        "A043",
+        "C003",
+        "C017",
+        "C024"
+      ],
+      "evidence": [
+        "paper/once.tex",
+        "output/pdf/once.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A044.md"
+      ]
     }
   ]
 }

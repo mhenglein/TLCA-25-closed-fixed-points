@@ -278,3 +278,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A043 · One repeated variable suffices
 
 13 December 2026 · [issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/859814bdc6091d739ebb6a8ba5cb8c7bb1cd3cc1/research/approaches/A043.md). [A043](approaches/A043.md) transports all counts and all positive periods with exactly one doubled variable and one unused binder. The position of the doubled variable matters to C024. [Issue 76](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/76) covers the editable LaTeX paper, PDF and a separate reconstruction. The remaining mathematical question is whether a second fixed class can always be used to produce infinitely many in this syntax.
+
+### A044 · Publish the single-duplication proof
+
+13 December 2026 · [issue 76](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/76) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/5b8ea0a00888d6d086e5f4c6ad7ec722edff02e9/research/approaches/A044.md). [A044](approaches/A044.md) presents [A043](approaches/A043.md) in four pages. Maintain the matching [LaTeX](../paper/once.tex), [PDF](../output/pdf/once.pdf) and catalogue for future updates. Next integrate the two independent approaches to two distinct classes, keeping the universal upper bound separate from the exhibited witnesses.
