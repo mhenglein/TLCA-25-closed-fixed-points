@@ -2840,3 +2840,210 @@ value. No contradiction to XOR or OR, or proof of a two-class
 example, follows. Can the universal quantifier over P convert
 one of these surviving groups into a different off-axis test
 while keeping both formal one-name equations?
+
+## Overlapping groups · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 5b613e1f6c7bed3fd8f063f41042bba3c081f154.
+
+Work in one expression representing X. Select two sets of sites
+that separately recover the formal fixed input. They may overlap.
+Put a binary witness at the shared sites. Test the symmetric
+difference in XOR and the union in OR. Next split the surviving
+groups of the previous proof into smaller parts. Check which
+selections are ruled out and what would actually refute universal
+constancy. Keep the formal single-input condition explicit.
+
+## A test using all binary witnesses at once
+
+**Ordinary result.** Assume the same injective two-class setting
+at matching anchors. Use X as zero, Y as one. Pick one open-axes P
+whose table is XOR or OR. The issue is whether every other history
+must give its same value b at (Y,Y).
+
+Take **any** closed expression E with n argument places, where
+E(X,…,X) = X. A place may be used several times. For a subset A
+of the places let E_A(t) put t at A and X elsewhere. Call A a
+unit if E_A(x) = x in the formal calculus x → F x. Write v(A)
+for the closed value E_A(Y). Then v(A) = Y for a unit. The
+converse is not assumed. Under universal constancy, for **every**
+two units A,B, including overlapping ones, we have
+
+    XOR      v(A △ B) = X,
+    OR       v(A ∪ B) = Y.
+
+Here △ denotes symmetric difference. In either line **one
+violation** gives another actual off-axis value and hence unbounded
+projected rows at the matching tags in the full collection. The
+test allows any output outside the fixed pair as a violation.
+
+**Proof.** In E insert the following terms with distinct formal
+fixed inputs x,y.
+
+| place | inserted term |
+|---|---|
+| outside A ∪ B | X |
+| A only | x |
+| B only | y |
+| both | P(x,y) |
+
+Erasing y leaves E_A(x) = x, since P(x,X) = x formally.
+Erasing x gives y. Thus this is an admissible two-name
+description, with one name assigned to each of the two chosen
+tags. At Y,Y a shared place contributes b. The body has exactly
+the value in the corresponding line. The actual readout applies
+one more F. Since F b = b and F is injective, a different body
+value gives a different readout. The earlier realization and
+matching-anchor proofs give genuine paths on both sides. The
+shared sites in E have been replaced by a term. We did not
+assign two different inherited seed colors to one literal site.
+
+Conversely these tests over all E imply universal constancy.
+For any other history take its open-axes term as E with two
+places and use the singleton units. The value being tested is
+the off-axis entry of that history. The point of the forward
+implication is to allow **one** existing marked expression,
+including different paths of the **same** tag, to test many
+further witnesses.
+
+### Using actual surviving sites
+
+In a closed representative of X choose disjoint literal normal-tag
+seeds from the preceding construction, with repetitions allowed.
+Abstract their sites by replacing seed i by λr.p(tᵢ), with a
+separate place tᵢ for each selected occurrence. This defines E.
+Putting X at every place restores the representative, since all
+these tagged solutions represent X. One may group the occurrences
+by ancestry and use one place per group instead.
+
+Two paths of a single tag to the same loop endpoint give an
+example. Apply the endpoint to R,Q and use the union of their
+marked sites. The two sets of sites are units, since on each path
+changing its marks to λr.p(x) makes the readout x formally.
+The two sets can overlap. The preceding proof converts their
+symmetric difference or union test into a test at the original
+pair of distinct tags.
+
+In fact it suffices to check pairs of paths from **one prescribed
+tag** at X to a common loop endpoint. To see the reverse reduction,
+take any E,A,B as above. Mark its places by formal constants
+indexed by the names a,b of two paths of this one tag. Use
+x_{a} on A only, x_{b} on B only, x_{a,b} on the intersection
+and X elsewhere. Each singleton restriction is the required
+formal constant. Take the pack of the body translated to seed
+constants. The realization proof works unchanged for this direction
+with one tag. Join each singleton restriction with the corresponding
+colored source loop, lifting both suffixes in turn. Distinct tags
+were used to deduce a pack shape from an arbitrary common endpoint,
+whereas here we start with a pack.
+
+Reading the resulting endpoint after changing the symmetric
+difference or union of the two sets of final marks gives exactly
+F applied to the respective v above. Indeed each subscript keeps
+its membership pattern through copying and unfolding. Interpreting
+a selected subscript by λr.p(Y) and the rest by their literal seeds
+respects these steps. The extra F is just the pack readout.
+Injectivity and fixedness of b preserve any violation. Thus this
+one-tag test is equivalent to the full test. It still quantifies
+over pairs of paths, with no assertion that the two paths must
+have a nonempty intersection.
+
+If a chosen group is transported further, all its descendants
+are changed together. The step argument for formal replacement
+preserves both tests. In particular a surviving group whose
+formal replacement still needs x cannot simply be dropped.
+Splitting that group into new places at a later reduct allows
+more possible subsets. No claim that they are units follows
+from survival.
+
+### XOR imposes a counting bound even on parts of groups
+
+Let U be the family of units and W the family of subsets with
+v equal to Y. Identify subsets with binary vectors and add by
+symmetric difference. Then
+
+    U ⊆ W,       (U + U) ∩ W = ∅.
+
+More strongly every element of U + U gives X, including when
+other subsets have nonfixed values. If U is nonempty choose
+A in U. Translation B ↦ A + B embeds U into the sets of value X.
+Consequently
+
+    |U| + |W| ≤ 2^n,        |U| ≤ 2^(n−1).
+
+Equality in the second bound determines the entire truth table.
+Indeed W = U and U + U is exactly its complement K. Every
+translate A + U with A in U exhausts K. For A,B in U, adding
+A + B therefore preserves U. Thus K consists of translations
+preserving U, contains zero and is closed under addition.
+No member of U preserves U since its translate is K. Hence K
+is a subgroup of index two, and v is the parity of membership
+in some nonempty selection of the coordinates, with zero read
+as X and one as Y. Explicitly, mod K each singleton contributes
+zero or one, and each set is the sum of its singletons.
+
+For a local test, let L be a unit leaf group and C a proper
+subgroup of its surviving sites that is itself a unit. Then
+v(L ∖ C) must be X. Thus a nonfixed remainder also refutes the
+universal table. In particular a unit leaf cannot split into
+two units in XOR.
+
+Next let a hidden group G be partitioned into units L,R. For
+any further unit C inside G the two sets L △ C and R △ C
+are complements inside G, since L △ R = G. **Both** must
+give X. This tests a new partition even when C crosses the
+two old groups. The statement uses C as a formal unit, which
+is stronger than observing v(C) = Y.
+
+### OR imposes a covering restriction
+
+A set D with v(D) different from Y cannot be covered exactly by
+two units, even if they overlap. For nonempty D at most
+2^(|D|−1) subsets of D can be units. Pair every subset with its
+complement inside D. At most one of the two is allowed.
+This bound needs only the disjoint case. The overlapping test
+also forbids, for example, two units each missing a different
+single place of D. When a swap is absent, the earlier monotonicity
+test already rules out X on the union of two units. The new test
+forbids **nonfixed** values there as well.
+
+### Test on the groups actually constructed above
+
+For XOR use h(t) = P(t,t) on the tree D with m leaves. Before
+identifying copies, there are 2m places, one per leaf in each
+copy. Equivalently use E = P(D(first list),D(second list)).
+Each singleton is a formal unit by the open axes, and every
+subset evaluates by parity. Each original hidden group consists
+of a pair of corresponding leaves. It has value X and is
+formally essential by the preceding proof. It is already the
+union of two units. Even if every odd subset were a unit, the
+symmetric difference of two such subsets would still have even
+size. Thus **no regrouping of whole leaves** of this tree can
+give the required violation. This includes any further reduct
+when each leaf's descendants stay together.
+
+For OR the hidden groups were constructed at Y. Restore the
+X anchor before testing by giving the held Y its own place.
+Thus take E = P(D(first list),t) or its transpose, with a new
+last place t. All singleton places are units and every nonempty
+subset gives Y. Setting t to Y recovers the previous construction.
+The union of any two units is nonempty, so no regrouping of
+these whole places works either. Treating the expression already
+held at Y as a representative of X would be invalid.
+
+These checks also work for arbitrary trees formed from binary
+operations with the same table and the formal unit equations,
+using separate leaves. They show exactly why finding more
+surviving groups by the previous tree procedure does not by
+itself break universality. The counting and covering tests
+continue to apply after splitting the individual leaves at
+later reducts, where the tree truth tables no longer specify the
+new partial changes.
+
+**Remaining question.** Does splitting descendants of a single
+leaf, or comparing two paths with different ancestries at one
+ordinary term, force a violation of the symmetric difference or
+union law? Neither a violation nor an exclusion of the two-class
+case has been proved here. These are ordinary arguments about
+the full collection of histories, with no closure assumption
+added to the restricted families.
