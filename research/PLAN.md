@@ -304,3 +304,23 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A049 · Keep a standalone mathematical edition
 
 13 December 2026 · [issue 84](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/84) · [plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d170a750d995c0cce6b12ce35f0747f40bbc6abb/research/approaches/A049.md). [A049](approaches/A049.md) covers the 24 previous papers. The selection paper from A048 is unchanged. Keep the [canonical PDF](../output/pdf/canonical.pdf), [source](../paper/canonical.tex) and other public URLs stable. The [comparison](../reviews/A049.md) documents the layout, link qualifications and reproducible checks for future revisions.
+
+### A050 · Rule out the controlled return
+
+13 December 2026 · [worker result](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/81) · [integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/85) · [initial plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d82b9f37802eb375ba9d1611847dd6901d3c1e63/research/approaches/A050.md). [Three inputs](approaches/A050.md) exclude the paired return onto the restricted data of A045. [Issue 86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) studies whether the same is true of arbitrary realizations at n = 1.
+
+### A051 · Count independent changes
+
+13 December 2026 · [first handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) · [integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/87) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/6153080d19c09ce1b305fca1a2da202333058c7b/research/approaches/A051.md). [A051](approaches/A051.md) characterizes repeated groups at one class. It also distinguishes a permanent occurrence from a useful one. [E002](../experiments/records/E002.md) tests five finite trees. Issue 80 continues with the particular projection for C022. The next independent tests ask about [computing a third class](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) and [equations for all inputs at large depths](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89). Each is separate from the [directed Lean proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/83).
+
+### C025 · Escape every class represented in a bounded family
+
+13 December 2026 · [issue 83](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/83) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e5c123e2cddb640f164449c4dc6e5e222496ede5/research/claims/C025.md). [C025](claims/C025.md) formalizes the comparison and separation in [A047](approaches/A047.md), with a different normal delayed term. It covers the bound used in the [selection paper](../output/pdf/selection.pdf). The program construction and simulation remain outside Lean. Next check the two independent tests of a pair of supplied solutions, [issues 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) and [89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89). Keep the [unrestricted question](questions/Q001.md) distinct.
+
+### A052 · Two solutions given as input
+
+13 December 2026 · [issue 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) · [review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/90) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/65f8eb65e3893f7912e70814b92293ebd96b44b6/research/approaches/A052.md). [A052](approaches/A052.md) separates consequences for inputs outside the promise from a test on actual distinct solutions. The missing step is to control unrestricted syntax-dependent guesses without identifying the supplied points.
+
+### A053 · Combine two changes
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89) · [review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/90) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/65f8eb65e3893f7912e70814b92293ebd96b44b6/research/approaches/A053.md). [A053](approaches/A053.md) tests mixed values of actual histories and counts how many different interactions must occur if all fail. For the specific period-preserving lift even one successful history is impossible when a second fixed class exists. Check whether choosing another representation can avoid this. [Issue 91](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/91) tests the full word invariant independently.

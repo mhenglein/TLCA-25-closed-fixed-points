@@ -1627,6 +1627,151 @@
       "reviews": [
         "reviews/A049.md"
       ]
+    },
+    {
+      "id": "A050",
+      "title": "Three inputs exclude a retraction onto the controlled data",
+      "status": "completed",
+      "path": "research/approaches/A050.md",
+      "owner": "unassigned",
+      "next_step": "Can a different realization of the same relation on pairs admit a closed retraction?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A045"
+      ],
+      "evidence": [
+        "research/approaches/A050.md",
+        "notes/paired-return.md",
+        "formal/FrontierResearch/PairedReturn/Obstruction.lean",
+        "formal/FrontierResearch/PairedReturn/Labels.lean",
+        "formal/FrontierResearch/PairedReturn/Controls.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A050.md"
+      ]
+    },
+    {
+      "id": "A051",
+      "title": "Can one repeated parameter bound the number of independent changes?",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "unassigned",
+      "next_step": "Test projection of the padded tags for the unchanged C022 example.",
+      "depends_on": [
+        "A046",
+        "A047",
+        "A043",
+        "C022"
+      ],
+      "evidence": [
+        "research/approaches/A051.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Width.lean",
+        "formal/FrontierResearch/DuplicationGroups/Transfer.lean",
+        "formal/FrontierResearch/DuplicationGroups/Retention.lean",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Forward reductions and binder counts for five application trees",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "unassigned",
+      "next_step": "Keep bounded substitution controls separate from the symbolic argument.",
+      "depends_on": [
+        "A051",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/run_e002.py",
+        "experiments/duplication-groups/control.py",
+        "results/duplication-groups/control.json"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "Directed comparisons of classifier outputs",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "unassigned",
+      "next_step": "Can a nonuniform bound on the fixed ends suffice when two inequivalent fixed points are known?",
+      "depends_on": [
+        "A047",
+        "C001",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Directed/Budget.lean",
+        "formal/FrontierResearch/Directed/Project.lean",
+        "formal/FrontierResearch/Directed/Delay.lean",
+        "formal/FrontierResearch/Directed/Separate.lean",
+        "formal/FrontierResearch/Directed/Criteria.lean",
+        "formal/FrontierResearch/Directed/Control.lean",
+        "formal/audit.json",
+        "paper/selection.tex",
+        "output/pdf/selection.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C025.md"
+      ]
+    },
+    {
+      "id": "A052",
+      "title": "What must a third-class selector do on a singleton?",
+      "status": "completed",
+      "path": "research/approaches/A052.md",
+      "owner": "unassigned",
+      "next_step": "Control arbitrary syntax-dependent guesses while preserving two supplied classes.",
+      "depends_on": [
+        "A029",
+        "A047",
+        "A048",
+        "C025"
+      ],
+      "evidence": [
+        "research/approaches/A052.md",
+        "notes/third.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A052.md"
+      ]
+    },
+    {
+      "id": "A053",
+      "title": "Are the two equations enough for simultaneous changes?",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "unassigned",
+      "next_step": "Test whether a change of representation can guarantee a fixed table in the finite case.",
+      "depends_on": [
+        "C010",
+        "C012",
+        "C021",
+        "C022",
+        "A047",
+        "A051"
+      ],
+      "evidence": [
+        "research/approaches/A053.md",
+        "notes/axes.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A053.md"
+      ]
     }
   ]
 }
