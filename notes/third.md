@@ -4,6 +4,23 @@
 · [issue 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88)
 · base 6de56360b95a3093a1a43bd3f8cbcfc1ae506da3 · partial result
 
+## Current answer for issue 88
+
+**Partial result.** A point with only itself as a preimage can survive.
+There are infinitely many even on the [single classifier](#one-classifier-with-no-additional-layer)
+built for the program that returns B beside the first example.
+See the [direct counterexample](#a-genuine-self-only-answer-on-the-previous-construction).
+Every use of “self-only” here refers to β-classes of closed terms.
+
+Changing the classifier [collapses that family](#a-repair-for-arbitrary-mixtures-of-the-two-recursive-calls)
+while keeping A and B distinct. The [pair test](#simultaneous-repair-by-finite-cycles-of-pairs)
+and [mixed tests](#mixed-finite-tests-collapse-the-identity-mediated-answers)
+handle further escapes. The [final numerical example](#a-numerical-escape-from-both-forms)
+still works on the mixed version. A program that reads these literal
+templates can produce the example. No selector on arbitrary syntax
+has been established or excluded. The sections below retain the
+sequence of attempts. Each changed operator has its own A and B.
+
 ## Question and approach
 
 Use [closed pure β](../research/problem.md). Given full syntax of F,A,B
@@ -1080,3 +1097,724 @@ would suffice for the diagonal. So would excluding such points only
 from this run's answers. Neither exclusion follows from the ordered
 path: at an unlisted input it projects equality to equality, with
 no reason for a distinct preimage to exist.
+
+## Eighth follow-up outline: a surviving recursive call under a binder
+
+At revision 930297c test a one-argument recursion with the recursive
+call placed under a fresh binder and applied to its bound variable.
+Compare at the application before the final variable is consumed.
+Use last arguments against pending list programs. If it survives,
+add these points to the list in the same classifier. Test general
+tags and whether the repair also rules out all other unlisted points.
+
+## A genuine self-only answer on the previous construction
+
+**Ordinary counterexample to coverage.** Take exactly the single
+classifier of [revision 930297c](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/930297c37506074a8cf623e2966d3fc5cf2a746e/notes/third.md#one-classifier-with-no-additional-layer),
+including the open input test. For each n ≥ 1 let vₙ be λx.x applied
+in its body to n copies of x, left associated. In particular v₁ =
+λx.x x. With H the literal abstraction template put
+
+    W = λr t.H(λc.r r t c)
+    Yₙ = W W vₙ
+    Xₙ = λc.Yₙ c.
+
+Yₙ weak head reduces in two steps to H(Xₙ). Under the binder of Xₙ
+take those steps and contract the application of that abstraction
+to c. The result is literally H(Xₙ) up to bound names. Thus Xₙ is
+fixed. No η conversion is used. In particular one must not erase the
+inner λc and final c in W when comparing recursive programs.
+
+**Separation.** In the one-column comparison give each Xₙ a different
+new color, disjoint from all old colors. Keep the list unchanged.
+Factor a reduction under its binder. Either the body still has the
+form Y′ c with Yₙ reducing to Y′, or the path factors through H(Xₙ)
+to the very same endpoint. The first alternative is pending. Its
+last argument c rules out tags and every exposed stage, including
+a stage with a raw argument. At an abstraction endpoint the open
+input records of the older proof expose a stage, so they introduce
+no extra pending case.
+
+Two pending bodies at different colors would compare Yₙ with Yₘ for
+m ≠ n or with i t from a literal list end. At an application endpoint
+Yₙ still has last argument vₙ, since its last head substitution exposes
+the abstraction. These normal tags differ from each other and from
+all Church numerals. At an abstraction endpoint the exposed H(Xₙ)
+and the opposite H or tag meet at a proper subterm, contradicting
+minimality. When both bodies are exposed the ordinary stage projection
+gives a smaller conflict, with Xₙ as the input on its side. This proves
+separation from all tagged classes and between all the Xₙ.
+
+By the [preimage test](#exact-condition-on-any-successful-full-syntax-guess),
+each Xₙ has only itself as a preimage at every positive iterate.
+This includes the case of the actual program which reads the literal
+H from λx.H(x) and returns B and X₁. On this family that program
+succeeds even though its run is simulated in the classifier. The
+join search never tags X₁. This is not an algorithm for arbitrary F.
+
+## Ninth follow-up outline: absorb the recursion under a binder
+
+Change the list-end shape, keeping a single classifier. Give its
+pending application a variable-headed last argument with one argument
+of its own. Use an independent open symbol for the insertion λc.Y c.
+Enumerate periodic proofs for words with and without this insertion.
+Check that any pending comparison still goes to a smaller endpoint or
+to matching colors. Test the repair against a program using the new
+list-end syntax itself.
+
+## A repair for arbitrary mixtures of the two recursive calls
+
+**Ordinary theorem.** There is a one-classifier version retaining
+the earlier open test and the finite response to p in which X(v)
+from the preceding counterexample equals A for **every closed v** in
+place of vₙ. This uses W and H rebuilt for the new classifier. The
+construction also accepts every periodic open proof for an arbitrary
+finite nonempty word of the following two operations:
+
+    κ₀(T) = h (λz.z T),        κ₁(T) = h (λz.z (e T)).
+
+The extra free symbol e will be instantiated by E = λy c.y c.
+This is ordinary application. No η equation is assumed.
+
+### Change the pending application
+
+In the two stage generators now use ends
+
+    D(t) = λc.i t c (c c).
+
+Keep the same choices, actual syntax simulation and tags. Where the
+former selector returned a literal λc.R after consuming t, have it
+return λc d.R with d fresh and unused. Thus i t first keeps the last
+index, then exposes two binders. In D(t) the last two head steps give
+(λd.R) (c c) and R under the outer binder, with names aligned.
+This applies to tags and classifier outputs. The end is still
+convertible to the prescribed λc.R. No stage uses the structure of
+the new end in its head blocks.
+
+Here are the exact checks for pending ends. Open λc at a fresh name.
+Before the final contraction the body has the form P (c c) with
+P a reduct of i t c. The final argument c c is normal and open.
+It cannot match a closed tag argument, the variable c by itself,
+or a stage tail. In the last case a nonempty tail item has an
+operator that cannot become a variable, and G t₁ either has an
+operator still able to become an abstraction or has already exposed
+such an item. So neither can reduce to c c.
+
+For a comparison of two pending ends, first compare the operators
+descending from i t c and i t′ c. If the operator endpoint is an
+application, the last c is still present. Strip it to compare i t
+and i t′. At an application the index is retained, fixing the color.
+At an abstraction the two initial binders remain, followed by a
+common reduct of the two selected bodies. Drop the unused binder
+to obtain a smaller comparison of the one-binder records. If the
+operator endpoint was itself an abstraction after consuming c, it
+has the form λd.R′ with R′ a common reduct of the selected bodies,
+opened at c. Rebind c instead of the unused d. Again the resulting
+comparison is strictly smaller than the whole pending endpoint.
+These are the only stops, by weak head factorization. This proves
+the replacement for the old pending-end check.
+
+### Add words to the test
+
+Split the proof row by parity, retaining the old test in one half.
+In the other half enumerate trees T over h,e and proofs
+
+    T =β w(T)
+
+where w is any positive-length word over κ₀,κ₁, written outside
+first. Use T = Θ (λx.κ₀(x)) and the one-letter word κ₀ on invalid
+data. The usual finite tree and script decoder suffices. Use the
+substitution * sending h to K and e to E with K defined using the
+current stage. In this half let Nⱼ = T*. The choice of Nⱼ in the
+second row is used inside H(Nⱼ), not as an unguarded list end.
+
+To check the positive equation, T has weak head h Q with
+Q =β λz.z U if the first letter is zero, or Q =β λz.z (e U)
+if it is one, with U the remaining word applied to T. Either way
+U satisfies the correspondingly rotated word equation and U*
+reduces to an abstraction since its open head is h with one
+argument. Hence E U* =β U*: reduce U* to λx.R on both sides
+and contract under the new binder. Thus each letter contributes
+one C up to β. For word length d this gives Cᵈ T* =β T*. The link
+again gives C² T* =β A, hence T* =β A.
+
+Add to color zero every T* with such an open equation, allowing
+auxiliary free variables in the descent, and H of those terms.
+Also add (e T)* and λc.T* c for c fresh for T*. At a comparison
+with an abstraction the latter forms either expose the same stage
+as T* or are pending with last argument c. In the pending case the
+opposite color cannot also be new. A pending end has last argument
+c c, a tag has a closed last argument, and a stage has a tail that
+cannot become c. This excludes the pending case. In the exposed
+case the weak head prefix of T* first gives λc with the stage body.
+Applying it to the fresh c under the binder recovers precisely that
+body before the restricted suffix.
+
+For the ordinary T* record, Q c weak head reduces to c N with N
+convertible to U or e U respectively. In the first case N satisfies
+the rotated equation. In the second case N weak head reduces to
+e U′ with U′ =β U, so add all such N* at zero as well. At an
+abstraction endpoint these expose λc.(U′)* c by the actual first
+head steps. Thus the raw comparison at the penultimate argument
+projects to an allowed zero record in either case. The rest of the
+single-column descent is unchanged. This proves all distinctions,
+including A ≠β B and the infinitely many unmerged tags.
+
+For the particular counterexample take
+
+    W₀ = λr t.κ₁(r r t),       T = W₀ W₀ v.
+
+The one-letter equation holds for every closed v. After substitution
+the body of W₀ reduces under its binders to H(λc.r r t c). Thus
+Y(v) equals A. The two-step unfolding of Y(v) and the calculation
+under the binder of X(v) still give X(v) =β Y(v). This proves
+the claimed repair even when v contains the new classifier itself.
+
+## Tenth follow-up: copy the new pending shape
+
+**Approach.** Duplicate the two argument positions of a list end,
+then test whether the free index of the selector and a recursive
+operator have different possible heads. Use that difference to try
+to absorb the duplicate as well.
+
+**Counterexample at a1bfa53.** Write B_c(M) for the body of H(M)
+opened at c, so H(M) = λc.B_c(M). This B_c is unrelated to the
+supplied point B. For a closed v take
+
+    W = λr t b d.B_b(λc.r r t c (c c))
+    Y(v) = W W v
+    Z(v) = λc.Y(v) c (c c).
+
+With d unused, Y(v) head reduces in two steps to λb d.B_b(Z(v)).
+Thus Z(v) reduces under its binder to H(Z(v)). Use the normal
+one-binder vₙ above. Give Z(vₙ) distinct new colors.
+
+The pending-body proof for D applies directly with Y(vₙ) instead
+of i t. The possible last arguments before reaching the two binders
+are the distinct normal vₙ, which are not numerals. Comparisons
+after reaching the two binders, or after consuming the first of
+them, strip the unused binder and give smaller comparisons of the
+exposed H records. Against the newly admitted pending forms the
+last arguments c c and c cannot meet. In the fully exposed case
+H(Z(vₙ)) uses Z(vₙ) at its own color. Thus minimality again gives
+distinct fixed classes outside all tags. The same preimage conclusion
+follows because the only changes to the ends retained conversion
+to tags or tagged points. The list B,Z(v₁) escapes this version.
+
+## Eleventh follow-up outline: pass the operator and argument separately
+
+Give the selector a different head at a fresh index. For the new
+recursive calls use a pair of open expressions, an operator and
+its argument. Check finite cycles of these pairs, with the operator
+exposing an abstract constructor. Verify the test both for Z and for
+a recursive call in which the last argument supplies the operator.
+Probe the test with a call inspecting its last argument first.
+
+## Simultaneous repair by finite cycles of pairs
+
+**Ordinary theorem.** The two-argument version can absorb Z(v) for
+every closed v, and a larger family in which even the operator of
+the next call is computed from the current argument. The tagged
+points, the earlier tests and their distinctions remain. In particular
+the supplied A and B remain distinct. No second classifier is used.
+
+### Construction and test
+
+Make the following change to the selector before tying the recursion:
+
+    i = Θ (λp t.t I (test(p,t)) t).
+
+Here p is a local recursive variable. The syntax simulation uses the
+new text. At each actual Church index t the prefix t I acts as I up
+to β. The branch selection before the final t is still exact: with
+the branch abstractions replaced by fresh variables the prefix
+reduces to the chosen variable by weak head steps. At a free index
+z, however, the operator i reduces to λz.z I (test(i,z)) z.
+In particular the body keeps head z with three arguments.
+
+Write π₁ = λx y.x and π₂ = λx y.y. Use a fresh free symbol h for
+the following closed constructor in a new test, separate from the
+previous use of h:
+
+    L = λs t b d.B_b(λc.(s t π₁) (s t π₂) c (c c)).
+
+Take a finite nonempty cyclic sequence of triples Oⱼ,Tⱼ,Sⱼ open
+only in h. Check ordinary open β proofs, with indices modulo length,
+
+    Oⱼ =β h Sⱼ,
+    Sⱼ Tⱼ π₁ =β Oⱼ₊₁,        Sⱼ Tⱼ π₂ =β Tⱼ₊₁.
+
+Use * for h := L. For any accepted position the new choice is
+
+    Z(O,T) = λc.O* T* c (c c).
+
+Split the proof row again by parity. Enumerate the finite certificates
+with a marked position by the same tree and script decoder, using
+an old fallback on failure. Keep the displayed lambda and application
+nodes literal. The decoder supplies only O and T. The test persists
+under conversion of those two open expressions, so their unevaluated
+versions are allowed. The recursive calls of the classifier use
+exactly L built from its own stage, by the same recursive substitution
+as before.
+
+For the descent, admit at color zero Z(O,T) for all passing positions,
+including β-equivalent versions of the open operator and argument.
+Also admit their H images. In open syntax O weak head reduces to
+h S′ with S′ =β S. Thus O* first exposes literally λt b d with the
+body of L after substituting (S′)* for s. In O* T* the last argument
+is still T* at every stop before reaching the two binders. They have
+body B_b of the next Z, with open operator S′ T π₁ and argument
+S′ T π₂, admissible by the certificates. Hence Z reduces to H of
+the next choice up to β. Going round the cycle proves periodicity.
+The second-row link and fixedness of A then give Z =β A as before.
+
+In the pending comparison against a nonzero list end, the preceding
+argument for two pending ends applies up to comparison of O* T*
+against i t. At an application endpoint the two operators would
+meet. But O* exposes λt b d with two binders inside the first.
+The selector i exposes a variable head inside the first. Confluence
+excludes this regardless of the value of T*. At an abstraction
+endpoint strip the extra binder as before. The next Z has color
+zero, so the exposed H comparison is a smaller conflict. All other
+old checks still apply: only the zero side can be a new record,
+its pending last argument c c cannot meet an exposed tag or stage,
+and a fully exposed comparison uses the next zero record.
+
+### Two controls
+
+Write ⟨u,v⟩ = λs.s u v with a fresh binder. Take
+
+    D = λr.h (λt.⟨r r,t⟩),    O = D D,    T = v.
+
+Use S = λt.⟨D D,t⟩. The length-one test passes. Substituting L and
+reducing the projections inside D gives exactly the W in the Z(v)
+example. Thus even the list B,Z(v₁) now has no third point.
+
+For n ≥ 1 use instead
+
+    V = λr₁ … r_{n−1}.h (λt.⟨t r₁ … r_{n−1},t⟩),
+    O = V V … V       (n copies in total),       T = V.
+
+After supplying n−1 copies of V the next operator and argument
+are again O and V up to β. This includes n = 1 with no initial
+binders. The argument is used as the head of the next operator,
+not merely carried along. Both controls work with one test and
+without a bound on n.
+
+## Twelfth follow-up: test the argument before returning the binders
+
+**Approach.** Insert a variable-headed test before the two binders.
+At an early stop compare the number and shape of arguments with a
+fresh index. At a later stop compare the still-pending branch itself.
+Try a single numerical recursion for all lengths of this test.
+
+**Survivor at 9aec6f0.** Write t I^q for t applied to q copies of I,
+with q ≥ 1. Define, with fresh names,
+
+    W_q = λr t.t I^q (λb d.B_b(λc.r r t c (c c)))
+    Y = W_q W_q vₙ
+    X = λc.Y c (c c).
+
+Here vₙ = λx.x x … x has n+1 copies of x, with n ≥ 1. The head
+calculation of vₙ I^q reaches literally I, so Y exposes λb d.B_b(X)
+and X reduces to H(X). For a fixed q give distinct new colors to
+the X for different n.
+
+The pending comparison again reaches either a smaller conflict or
+a comparison of Y at an application endpoint. At an early stop Y
+retains vₙ. These tags differ from each other and from numerals.
+Against a pending O* T* of the pair test the operators cannot meet:
+W_q W_q exposes λt with variable head t inside, whereas O* exposes
+two more binders. At later application stops the last argument of
+Y is a reduct of the branch λb d.B_b(X). The operator reduces to
+I and so cannot meet O* or i. The branch cannot meet an early tag.
+Two late stops comparing different n supply a smaller comparison of
+H(X) records by dropping the unused binder of the branches. This
+exhausts stops because the prefix reaches literally I before its
+last application. The one-argument pending forms have last argument
+c rather than c c. As before the fully exposed stages give smaller
+conflicts. Thus these are distinct self-only fixed classes, and the
+program returning B and the case q = n = 1 succeeds on this family.
+
+## Repair for unbounded lengths of the argument test
+
+Add a proof-row option for every pair of positive integers q,n using
+a finite numerical decoder. This is one modified classifier for all
+lengths. Two auxiliary expressions, written as recursive equations
+implemented with Θ, suffice:
+
+    R(0,t) = t,                  R(j+1,t) = R(j,t I),
+    V(0,x) = x,                  V(j+1,x) = V(j,x) x.
+
+Use tests of zero and predecessor on the numerical argument, selecting
+the displayed branch before evaluating the other arguments. At every
+actual representative of the number, the choice reaches that branch
+by weak head steps. This follows by the same fresh-variable test as
+for the selector. Thus R(q,t) =β t I^q even at fresh t. Put
+v = λx.V(n,x). Then v =β vₙ and R(q,v) reaches literally I by weak
+head steps: the first q choices build the pending arguments, v I
+supplies I for x and the V recursion leaves a spine of identities.
+There is no claim that merely being convertible to I would suffice.
+
+Use W′ given by replacing t I^q in W_q by R(q,t), with the actual
+numerical expression for q, and return the literal X using W′ and v
+as the extra Nⱼ. As before the selector consumes its last index
+before returning the two binders with H(Nⱼ) inside. Add X and H(X)
+at zero. The prefix calculation shows X reduces to H(X) at the
+actual indices. The link therefore makes X equal to A. Congruence
+under the binders of W′ and the tag gives the same conclusion for
+the displayed W_q and vₙ using the new H.
+
+To check separation only the opposite nonzero ends need the pending
+test. At an early Y stop the last argument v cannot meet the numeral
+of i t. At a later application stop the operator reduces to I, so
+cannot meet i. The comparison of the other pending positions and
+the fully exposed case are unchanged. No comparison among the
+different zero records is required. This preserves A ≠β B and all
+the unmerged tags. Each guess from the three displayed families is
+now A even when it appears beside B.
+
+### A limit that survives all three repairs
+
+The restriction on the pair test remains real. A separate guard
+already suffices. Put K₀ = λx y.x, take the closed normal tags
+
+    tₙ = λx y.x y vₙ,
+
+and in the last counterexample replace t I^q by t K₀ I and vₙ at
+the initial call by tₙ. At those tags tₙ K₀ I reduces by weak head
+steps to K₀ I vₙ and then literally I. These tags are mutually
+different and none is a Church numeral: the sole argument of a
+positive Church numeral's head variable is replaced here by two
+arguments. The early operator still exposes λt with variable head t,
+so it cannot meet a pair-test operator. At a late stop the operator
+reduces to I and the final argument is the two-binder branch.
+
+For a comparison against a zero record from the numerical repair,
+early tags tₙ cannot meet its one-binder v. Nor can they meet a
+late branch, whose body after the two binders is a stage. A late
+branch cannot meet a one-binder v either. At two late stops the
+branches again give a smaller conflict of H records after dropping
+the unused binder. This also separates different n of the new
+family. The old comparisons with i t and the pending one-argument
+forms apply unchanged. Hence the new family survives even the
+unbounded numerical repair. Its terms are fixed with only their
+own preimage because the additional list ends still represent
+only tags or tagged points.
+
+All these examples use explicit applications and β only. In each
+version the displayed terms refer to that version's own classifier.
+Changing an implementation cannot alter the preimages of the old
+closed terms under the old operator. The examples show why a rule
+for all unknown pending computations is still needed for #88.
+
+## Thirteenth follow-up outline: verify a computation instead of counting arguments
+
+Replace the numerical repair by one test for open combinator programs
+acting on closed combinator data. Check a free-head calculation and
+an exact stopping state at I. Use an interpreter whose head steps
+implement these checks on the actual data. Compare the open operator
+to the selector even when the tag itself is a numeral. Verify coverage
+of both the numerical family and the two-binder counterexample.
+
+## A single check for finite sequences of argument tests
+
+**Ordinary theorem.** In place of the numerical repair, one more
+proof-row option can absorb both counterexamples from the preceding
+two sections, including arbitrary finite nestings of the following
+tests. Retain the pair test and both earlier open tests. The selector
+still uses the extra I before its own numerical test. This version
+has one classifier and preserves the distinguished A,B and infinity.
+
+Take a nonempty finite list of open application trees g₁,…,gₖ over
+S,K₀,I and a free variable t, and a closed tree v. Use the combinator
+head rules
+
+    S x y z ↦ x z (y z),       K₀ x y ↦ x,       I x ↦ x
+
+with any remaining arguments attached. Require finite head traces
+to the following endpoints for every j:
+
+1. gⱼ(t) reaches the free head t with any number of arguments.
+2. gⱼ(v) reaches the single leaf I with no pending arguments.
+
+Write G(t,R) for g₁(t) (g₂(t) (… (gₖ(t) R)…)). Use the recursive call
+
+    W = λr t.G(t, λb d.B_b(λc.r r t c (c c)))
+    Y = W W v
+    X = λc.Y c (c c).
+
+The result is X =β A for every accepted list. Tree notation here
+means the usual closed lambda definitions of the combinators with
+the variable t left free. An arbitrary proof of convertibility to I
+is not the stopping test.
+
+### Actual implementation of the check
+
+Enumerate the finite trees and traces in the numerical proof row.
+Each branch can be checked by inspecting the head spine and forming
+the next finite tree. Use an older valid fallback on failure. For
+actual bodies interpret a tree by recursion: a leaf returns the
+literal combinator or the supplied variable value, and an application
+returns the two recursive calls applied to one another. Use Θ and
+finite case selection as in A029 §2. At a constructor the selector
+reaches the chosen expression literally by testing with fresh variables.
+For the application case its two unevaluated calls are the chosen
+expression. Code projections can remain unreduced.
+
+Here is a precise head invariant for this interpreter. A representation
+of a tree may be its unevaluated interpreter call with any numerical
+representative of its code and a representation of the value of t.
+It may also be the literal leaf or the application of representations
+of the children. These alternatives are inductive, with a closed
+interpreter call for v requiring no environment. Reading along the
+left spine exposes the literal head leaf, with representations of the
+ordered arguments still pending. This follows by expanding a call at
+one constructor at a time and using the supplied representation at
+a variable. Each saturated head rule above now takes respectively
+three, two or one lambda contractions to representations of its
+right side with the old remaining arguments. Induction along the
+trace gives the stated free head or **literally** I. At I without
+arguments expose that leaf and stop. In particular, with an additional
+branch pending on the right these same steps occur before consuming
+that branch.
+
+Use a fixed recursive fold on the list, taking the branch R as
+its final argument. In notation for its body put
+
+    Fold = Θ (λf l t. (empty l) (λr.r)
+                         (λr.Read (first l) t (f (rest l) t r))).
+
+Read is the interpreter. The weak head prefix of Fold l t R keeps
+R last until the selected binder consumes it. In the nonempty case
+this gives the current test applied to Fold (rest l) t R. At the
+actual v the current test reaches I exactly, and control returns
+to that next fold. The empty case returns R. Thus before exposing
+the two binders every application stop after the substitution of v
+has final argument either R or a term convertible to R. In particular
+a pending recursive fold as final argument is convertible to R by
+the remaining finite traces. No step counts or normalization bounds
+for numerical expressions are assumed.
+
+Use the literal W template with Fold l t in place of the finite
+nesting, and the closed interpreter call for v. List projection and
+tree computation under the binders recover the displayed finite W
+up to β. The head argument above applies directly to the unevaluated
+template, which is what matters for the colors.
+
+### Why this preserves B
+
+Add these literal X and H(X) at zero. The head trace gives the
+two-binder branch with recursive call X unchanged. Thus X reduces
+to H(X), and the second-row link collapses it to A. Check the
+pending comparison against a nonzero list end, as in the pair test.
+While Y still has its original last argument, its operator W W
+cannot meet i. Under a fresh index t the operator exposes a body
+with head t. Its last argument is either convertible to the branch
+or has head t with **at least one** argument from the next test.
+Neither can meet the bare t ending the selector body. Confluence
+and congruence at a free head give this exclusion even when the
+numbers of arguments agree. At any later application stop the last
+argument is convertible to the two-binder branch, which cannot meet
+a numeral: after the two binders the body is a stage. The remaining
+cases strip the unused binder or project the exposed stage as before.
+The proof does not compare different zero tests with each other.
+
+### Checks and scope
+
+For q copies of I use g(t) = t I^q and the compilation of vₙ.
+For the two-binder example use g(t) = t K₀ I and the compilation
+of λx y.x y vₙ. For clarity, bracket abstraction using [x]x = I,
+[x]M = K₀ M when x is absent, and S on the two children otherwise
+has the following head property. With a supplied argument it
+simulates substitution along the demanded spine, leaving a suspended
+substitution on each argument. This follows by the I and K₀ rules
+in the two base cases and the S rule in the application case.
+For vₙ supplied I, the demanded left spine consists entirely of
+copies of I and ends at I. For the other tag the first application
+supplies K₀ and the second supplies I, exposing K₀ I with the
+remaining argument ignored. It too ends at I. Both open tests have
+head t. For a nested example take v = I and any positive number of
+tests g(t) = t, which includes t (t R).
+
+This proof is about computations with the indicated head traces.
+It does not cover an arbitrary computation using the pending branch
+internally, or turn a general join M =β C M into such a trace.
+The unique-preimage test still applies to this version because the
+new list values again belong to the old tagged classes. The existence
+of unlisted fixed points for this last version is unresolved here.
+
+## Fourteenth follow-up outline: pass the branch through an argument
+
+Test the finite sequence repair with a call that sends the branch
+to a fresh variable and supplies I. List every application stop.
+At an overlap under a free index, substitute the actual guard tag
+only after checking that the common endpoint is closed in that index.
+
+## Self-only answers even after the finite sequence repair
+
+**Ordinary result at 8d7a46f.** There are still infinitely many.
+For each m ≥ 0 define
+
+    R(r,t) = λb d.B_b(λc.r r t c (c c))
+    W_m = λr t.t I^m (λy.y R(r,t)) I
+    Y_m = W_m W_m I,        X_m = λc.Y_m c (c c).
+
+Here y,d are fresh and t I^0 means t. Write R_m for R(W_m,I).
+After consuming I, the computation of Y_m removes the m copies
+of I and reaches
+
+    I (λy.y R_m) I → (λy.y R_m) I → I R_m → R_m.
+
+Thus X_m reduces under its binder to H(X_m), because the first
+binder of R_m accepts c and the second ignores c c.
+
+**Check the pending operators.** Assign separate new colors to
+the X_m. The earlier two-binder comparison still applies. When
+comparing Y_m at an application endpoint, all stops before R_m
+are covered by three cases. The operators below may be reduced
+further, including under their binders.
+
+* Before the last argument I of W_m W_m I is supplied, the operator
+  exposes λt.t I^m (λy.y R(W_m,t)) I. Its body has m+2 arguments
+  and ends in I.
+* From that substitution up to (λy.y R_m) I inclusive the last
+  argument is I and the operator exposes λy.y R_m.
+* At I R_m the operator is I and the last argument comes from R_m.
+
+These cases distinguish different m at two early stops by the
+number of arguments. An early and a middle operator have different
+arities at the free head. Two middle operators give a comparison
+of R_m and R_n at a proper position by opening the binder and
+stripping the free head. At a last stop R_m cannot meet I. Two
+last stops compare the branches directly. At each branch comparison
+drop the unused d to obtain a smaller comparison of H(X_m) and
+H(X_n). This covers all different new colors.
+
+Against i t no last argument can meet the index numeral. Against
+the pair test the operator cannot expose the required two further
+binders under its first binder. Against the finite sequence test,
+a late stop in that test has last argument reaching its two-binder
+branch by the exact head computation of the remaining fold. This
+cannot meet I. If it meets R_m, factor to the branch at the same
+abstraction endpoint and drop d as before.
+
+It remains to check an **early** stop of the finite sequence test.
+Its operator has a variable head with at least one argument under
+the first binder. The last argument either reaches a two-binder
+branch or has a variable head with at least one argument from a
+further test. Thus it cannot meet I, ruling out an early X_m stop.
+The last X_m stop has operator I with no arguments at its bound
+head. Only the middle case λy.y R_m remains.
+
+Open both operators at a fresh y. A comparison forces just one
+argument at head y. The remaining fold must be empty, since a
+nonempty one has head y with an argument and cannot meet the
+abstraction R_m. At that empty fold, exact factorization gives a
+common reduct of R_m and the literal branch R′(y) of the other
+program with y for its tag. To see that this is a comparison with
+the actual tag, let v be the actual closed interpreter call of
+that program. The endpoint reduces from R_m, so y is absent there.
+Substitute v for y along the path from R′(y). The endpoint is
+**unchanged**, hence has the very same size. R′(v) is the two-binder
+branch with the actual zero record in its body. Dropping d gives
+a smaller conflict. This argument never needs a trace for a free
+tag to pass the closed test.
+
+The other records and the fully exposed stages were checked in
+the previous descent. Thus the X_m are distinct and untagged and
+have only themselves as preimages, even under all positive iterates.
+The list B,X₀ is an explicit escape. This resolves the existence
+question left open in the preceding section for that version.
+
+## Fifteenth follow-up outline: two forms of a finite test
+
+Allow either direct application to the remaining computation or
+submission of that computation to a fresh variable followed by I.
+Check all mixed lists by the last-argument comparison. Then test
+the limit of using just those pending shapes with a numerical
+last argument and an unused binder.
+
+## Mixed finite tests collapse the identity-mediated answers
+
+Give every accepted test in the nonempty sequence one additional
+bit. For the two bit values use, respectively,
+
+    g(t) R,                 g(t) (λy.y R) I,
+
+where R denotes the remaining fold on the same tag and the same
+branch. Put this choice **inside** the selected lambda on the
+last argument of Fold. In particular no numerical control step
+takes place between consuming that last argument and exposing the
+indicated application. Test the bit while selecting the branch
+binder as in the index selector. Keep the empty case unchanged.
+
+The second form reduces by the exact trace to I (λy.y R) I,
+then (λy.y R) I, then I R and R. The new application stops have
+last argument I or an expression convertible to the two-binder
+branch. Neither can meet the last numeral of a nonzero selector.
+Under a fresh index the last argument for the second form is I,
+which is different from that index. If a first form is followed
+by a second form, its last argument still exposes a variable head
+with at least one argument. This verifies the two comparisons
+needed in the proof for finite sequences. All these tests have
+color zero, so no separation between their own results is needed.
+
+The single second-form test g(t) = t I^m with tag I is accepted
+for every m ≥ 0. After reduction of the tree interpreter and empty
+fold under the binders it gives precisely the W_m of the preceding
+escape. Thus every X_m for the new operator collapses to A along
+with the earlier tested calls.
+
+## A numerical escape from both forms
+
+**Ordinary counterexample.** The mixed tests do not settle #88.
+For n ≥ 0 take the actual Church numeral cₙ and put
+
+    W = λr t.t I I (λu b d.B_b(λc.r r t c (c c))) t
+    Yₙ = W W cₙ
+    Xₙ = λc.Yₙ c (c c).
+
+The fresh binder u is unused. Put Rₙ = λb d.B_b(Xₙ).
+The term cₙ I I reaches literally I by weak head steps. Hence
+Yₙ exposes Rₙ and Xₙ reduces to H(Xₙ). In particular the program
+returning B and X₀ needs no tests of unknown equality.
+
+Give Xₙ fresh colors. At every application stop before exposing
+Rₙ the final argument of Yₙ is cₙ. The pending operator either
+exposes λt with head t applied to **four** arguments ending in
+bare t, or reduces to λu.Rₙ. The second case begins immediately
+after consuming the original tag. Check the comparisons of this
+operator as follows.
+
+* Different n have different final numerals. Against i the early
+  operator has four arguments at its free head instead of three.
+  The late one has a binder as body instead of a variable head.
+* A late mixed test ends in I or a term convertible to a two-binder
+  branch with stage body, neither a Church numeral. An early mixed
+  operator exposes a variable head whose last argument cannot meet
+  the bare index, as proved above. This excludes both the early
+  numerical operator and the late one with a binder as body.
+* A pair-test operator O* first exposes λt b d with a stage body.
+  This excludes the early numerical operator. Against the late
+  operator, open at fresh u. The specified common endpoint of the
+  bodies descends from Rₙ, so u is absent. Substitute the actual
+  argument T* of the pair record for u on the opposite path.
+  The endpoint remains unchanged. The two-binder comparison is now
+  against the actual successor Z of the pair, and dropping d gives
+  a strictly smaller conflict. The substitution is legitimate even
+  if the pair's transition uses its argument many times.
+
+Comparisons after reaching the two binders give smaller conflicts
+as before. Pending calls with last argument c cannot meet c c,
+and exposed stages use their respective input colors. Thus the
+new Xₙ are pairwise distinct, outside all tags and fixed with
+only themselves as preimages. This counterexample uses the
+specific three-argument selector. It does not assert that every
+possible choice of list program admits the same escape.
+
+The starting version and each repaired version considered here
+therefore admit explicit self-only answers. The repairs prove
+collapse for the specified families after rebuilding the operator,
+including arbitrary finite mixtures of both verified tests. They
+do not prove a collapse for arbitrary full syntax or settle Q001.
