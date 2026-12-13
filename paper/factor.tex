@@ -11,7 +11,7 @@
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
-\newcommand{\lean}[2]{\href{\repo/blob/e7940e2f5c9c4f0df3e5930f08a3e24dcec9a076/formal/FrontierResearch/Factor.lean\#L#1}{\texttt{#2}}}
+\newcommand{\lean}[2]{\href{\repo/blob/a77dff183f6cb7e58ec009ca9dc325854b290128/formal/FrontierResearch/Factor.lean\#L#1}{\texttt{#2}}}
 \newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \begin{document}
 \topline{Equivalence \quad 13 December 2026}
@@ -41,18 +41,20 @@ Both maps respect $\beta$-conversion by congruence. Two calculations give
 \]
 If $F\,Z\beq Z$ then $R(B(Z))\beq Z$. Applying $B$ gives $G(B(Z))\beq B(Z)$. Conversely, if $G\,X\beq X$ then $B(R(X))\beq X$. Applying $R$ gives $F(R(X))\beq R(X)$. Thus each map sends fixed points to fixed points, and the same two calculations show that they are inverse on the classes. In particular every solution of the new equation is accounted for.
 
-\sect{2\quad Two examples}
+\sect{2\quad Examples}
 For $F=I=\lambda z.z$, take $Q=\lambda a\,s\,k\,i.i$. With the $P$ below, $P\,Z\,Q$ reduces to $I\,Z$. Every $B(Z)$ is fixed by $G$. Start with $s_0=u$ and set $s_{n+1}=u\,s_n$. The terms $Z_n=\lambda u.s_n$ are distinct closed normal forms, hence inequivalent by Church--Rosser. So the $B(Z_n)$ are pairwise inequivalent since $R$ recovers each $Z_n$.
 
 For $F=\lambda z.I$, take $Q=\lambda a\,s\,k\,i.a\,k\,i$. Now $P\,Z\,Q$ reduces to $K\,I\,Z$ and then to $I$. All solutions of $G$ belong to the single class of $B(I)$. Here $R(B(Z))$ need not equal $Z$ outside the fixed set.
 
-{\small Lean: \lean{197}{fixedIso}, \lean{307}{identityCase}, \lean{314}{constantCase}, \lean{321}{outside}.}
+Finally take $F=\lambda z.\Omega$, where $\Omega=(\lambda u.u\,u)(\lambda u.u\,u)$. The only class is that of $B(\Omega)$. Its sole redex reproduces the same term, so Church--Rosser excludes a normal representative. Thus normality of $G$ does not imply a normal fixed point.
+
+{\small Lean proofs include \lean{197}{fixedIso}, \lean{307}{identityCase}, \lean{314}{constantCase}, \lean{321}{outside} and \lean{401}{noNormalPoint}.}
 
 \newpage
 \topline{Proof \quad Construction and typing}
 \sect{3\quad Carry the application tree as data}
 Put $I=\lambda u.u$, $K=\lambda u\,v.u$, $S=\lambda f\,g\,u.f\,u\,(g\,u)$ and $J=\lambda f\,u.f\,u$.
-Translate $F$ to a finite tree $e$ of applications with leaves $S,K,I$. To see this explicitly, keep variables and applications and translate each abstraction $\lambda x.M$ by applying the following rules to the translated body:
+Rename binders apart, avoiding all free variables. Translate $F$ from the inside out. Keep variables and applications. For $\lambda x.M$, first translate $M$, then remove $x$ by the following recursion on its tree.
 \[
  [x]x=I,\qquad [x]c=K\,c\quad(c\text{ any other leaf}),\qquad
  [x](L\,N)=S\,([x]L)\,([x]N).
@@ -91,7 +93,7 @@ These type $I,K,S,J$, respectively. Each subtree of $E$ has type $o$ when $a:k'$
  G &: (C\to D\to o)\to i'\to o .
 \end{aligned}
 \]
-The family therefore realizes every count that occurs. It remains open here whether any finite count above one occurs. \hfill$\square$
+These types need not type the computation $P\,Z\,Q$. Indeed $P$ expects a decoder argument of a different type from $D$. The family realizes every attainable count. Finite counts above one remain open here. \hfill$\square$
 
 {\small \lean{281}{representation} and \lean{299}{dichotomyIff}. See \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25},
 \href{https://plato.stanford.edu/entries/logic-combinatory/\#ExisFixePoinCombComp}{bracket abstraction} and \href{https://www.cip.ifi.lmu.de/~grinberg/t/20f/mps.pdf\#page=762}{Grinberg, Ex.~7.7.1}.}
