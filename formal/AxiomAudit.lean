@@ -23,6 +23,7 @@ import FrontierResearch.Slots
 import FrontierResearch.SwapLabels
 import FrontierResearch.Projection
 import FrontierResearch.Relevant
+import FrontierResearch.OneErase
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -775,3 +776,15 @@ import FrontierResearch.Relevant
 #print axioms FrontierResearch.Relevant.omegaExample
 #print axioms FrontierResearch.Relevant.identityExample
 #print axioms FrontierResearch.Relevant.noErasingExample
+#print axioms FrontierResearch.OneErase.usedIff
+#print axioms FrontierResearch.OneErase.zeroIff
+#print axioms FrontierResearch.OneErase.foldZero
+#print axioms FrontierResearch.OneErase.allFour
+#print axioms FrontierResearch.OneErase.one
+#print axioms FrontierResearch.OneErase.representation
+#print axioms FrontierResearch.OneErase.restrictedIff
+#print axioms FrontierResearch.OneErase.zeroInfinite
+#print axioms FrontierResearch.OneErase.zeroExample
+#print axioms FrontierResearch.OneErase.oneExample
+#print axioms FrontierResearch.OneErase.twoExample
+#print axioms FrontierResearch.OneErase.missingLetters

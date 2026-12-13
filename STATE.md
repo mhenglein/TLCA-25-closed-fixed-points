@@ -19,6 +19,7 @@
 * [C015](research/claims/C015.md) proves that two fixed classes force infinitely many disjoint complete orbits. Under a finite count greater than one, infinitely many such components contain no fixed point.
 * [C016](research/claims/C016.md) proves the exact finite count on an invariant range and the two laws needed to extend it. Only the restricted count has the required existence proof.
 * [C017](research/claims/C017.md) gives infinitely many closed fixed classes if F has a closed λI representative. Thus a finite counterexample would have an unused binder in every representative.
+* [C018](research/claims/C018.md) shows the exact normal function from C007 has just one unused binder. Every attainable count already occurs with this restriction.
 
 ## Remaining scope
 
@@ -190,3 +191,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## A nonerasing representative suffices
 
 [Issue 42](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/42) · Codex TLCA25 / relevant · base cc5f89a with 13b2716 integrated. [C017](research/claims/C017.md) exhibits a full sequence of closed solutions. A marker is an application headed by Ω with a single unused binder in its argument. Every copy can be identified after further reduction. This also explains the infinite count for the particular example in A021. See the [two readings](reviews/C017.md). All issue 42 paths released at handoff.
+
+## One unused binder
+
+[Issue 43](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/43) · Codex TLCA25 / oneerase · base 9aa942f with 2381cad integrated. [C018](research/claims/C018.md) counts the binders of the existing C007 output and retains its exact representation of the full problem. C003, C007 and C017 are unchanged. The single unused binder can be copied during evaluation. See the [two readings](reviews/C018.md). All issue 43 paths released at handoff.

@@ -164,3 +164,7 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 ## Nonerasing representatives
 
 [Relevant.lean](FrontierResearch/Relevant.lean) proves [C017](../research/claims/C017.md) using only the core. `Uses` tracks free occurrences. `LambdaI` requires each binder to bind at least one occurrence. `Filling.pull` lifts a reduction through the closed marker. `compare` and `separate` recover the index even after duplication. [infiniteOfLambdaI](FrontierResearch/Relevant.lean#L273) transports the family to any convertible closed function. Only the representative of the function has the λI hypothesis. The controls include Ω, I and the constant returning I. See the [paper](../output/pdf/relevant.pdf) and [26 additional audits and reviews](../reviews/C017.md).
+
+## One unused binder
+
+[OneErase.lean](FrontierResearch/OneErase.lean) counts unused binders by traversal. `usedIff` and `zeroIff` connect that count to C017. The theorem `allFour` computes that no binder in the program of [C007](../research/claims/C007.md) is unused. Then `one` computes the count of the whole function. [representation](FrontierResearch/OneErase.lean#L65) retains the quotient bijection, normality, fixed type, generation and nonrecurrence. [restrictedIff](FrontierResearch/OneErase.lean#L71) transports the conjecture with the sequence quantifier. See the [proof](../output/pdf/oneerase.pdf) and [12 additional audits and reviews](../reviews/C018.md).

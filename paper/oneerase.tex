@@ -20,7 +20,7 @@
 The identity $I=\lambda t.t$ fixes every closed term. The constant $\lambda x.I$ has just one fixed class. Its outer binder is unused. Can we restrict the counting problem to functions with just one such binder?
 
 \sect{1\quad A sharp restriction}
-Write $\mathcal F(F)$ for the set of closed $X$ with $F\,X\beq X$, modulo $\beta$ alone. Count a binder $\lambda x.M$ once if $x$ has no free occurrence in $M$. Count in the displayed syntax, before applying the function. We use ordinary finite terms with capture-avoiding substitution, up to renaming bound variables.
+Write $\mathcal F(F)$ for the set of closed $X$ with $F\,X\beq X$, modulo $\beta$ alone. Count a binder $\lambda x.M$ once if $x$ has no free occurrence in $M$. A representative of $F$ is a closed term $\beta$-convertible to $F$. Expand every abbreviation before counting binders and checking normality. We use ordinary finite terms with capture-avoiding substitution, up to renaming bound variables.
 
 \textbf{Theorem.} If some closed representative of $F$ has no unused binder, $\mathcal F(F)$ is countably infinite. For every closed $F$ there is a closed $\beta$-normal $G$ with exactly one unused binder and a bijection
 \[
@@ -28,12 +28,12 @@ Write $\mathcal F(F)$ for the set of closed $X$ with $F\,X\beq X$, modulo $\beta
 \]
 All these $G$ have the same simple type. The fixed points are untyped.
 
-The first assertion is the \href{\repo/blob/\rev/output/pdf/relevant.pdf}{closed marker theorem}. Its exact syntactic test is \lean{29}{zeroIff}. For the second, we inspect the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{existing normal encoding}. One ingredient of its interpreter discards a variable. We must check that every argument of its program is used, even for the identity and constant functions.
+The first assertion is the \href{\repo/blob/\rev/output/pdf/relevant.pdf}{closed marker theorem} for infinitude together with countability of finite syntax. Its exact syntactic test is \lean{29}{zeroIff}. For the second, we inspect the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{existing normal encoding}. One ingredient of its interpreter discards a variable. We must check that every argument of its program is used, even for the identity and constant functions.
 
 \sect{2\quad Two changes of variables}
 If $B$ and $R$ respect conversion, $B$ maps the fixed classes of $R\circ B$ to those of $B\circ R$. On the two fixed sets $R$ is its inverse, by the fixed equations themselves. This covers every fixed point in both directions.
 
-First choose any closed $U$. With all binders fresh, set
+For the bijection choose any closed $U$. With all binders fresh, set
 \[
  B(Z)=\lambda y.y\,U\,Z,\qquad R(X)=X\,(\lambda u.F).
 \]
@@ -52,7 +52,7 @@ For $F=\lambda x.I$, the unique class of $G$ is represented by $B_0(B(I))$. For 
 Put $S=\lambda f\,g\,t.f\,t\,(g\,t)$, $K=\lambda u\,v.u$ and $J=\lambda f\,t.f\,t$. Compile $H$ into a tree with applications and leaves $S,K,I$. Keep variables until their binder is processed. Remove binders from the inside out, using exactly
 \[
  [x]x=I,\qquad [x]c=K\,c\ \ (c\text{ any other leaf}),\qquad
- [x](A\,B)=S\,([x]A)\,([x]B).
+ [x](L\,M)=S\,([x]L)\,([x]M).
 \]
 This preserves the abstraction up to $\beta$. The leaf cases follow by contraction. At a node, $S\,L\,M$ reduces to $\lambda t.L\,t\,(M\,t)$ for fresh $t$. Apply induction to the two children with $t$ in place of $x$. No $\eta$ step is needed.
 
@@ -62,7 +62,7 @@ In the resulting tree replace $S,K,I$ by variables $s,k,i$ and recursively repla
 \]
 As $J\,A\,B\beq A\,B$, induction gives $Q\,J\,S\,K\,I\beq H$. Hence $P\,Z\,Q\beq H\,Z$ as promised. See \proof{Factor}{73}{bracketSound} and \proof{Factor}{121}{decode}.
 
-\textbf{The check.} After removing $y$ from $y\,U\,(x\,(\lambda u.F))$, the tree has the form $S\,(S\,I\,A)\,B$ for some trees $A,B$. It contains the subtree $S\,I$. Removing $x$ translates that subtree to
+\textbf{The check.} After removing $y$ from $y\,U\,(x\,(\lambda u.F))$, the tree has the form $S\,(S\,I\,V)\,W$ for trees $V,W$. It contains the subtree $S\,I$. Removing $x$ translates that subtree to
 \[
                     S\,(K\,S)\,(K\,I).
 \]
@@ -76,8 +76,8 @@ With base $o$, put $i'=o\to o$, $k'=o\to o\to o$, $s'=k'\to i'\to o\to o$ and $j
  Q&:D=k'\to o\to o\to o\to o,\qquad G:(C\to D\to o)\to i'\to o .
 \end{aligned}
 \]
-This types $G$ alone. See \proof{Factor}{276}{typedLater}. \hfill$\square$
+Only $G$ needs a type. We evaluate $P\,Z\,Q$ in the untyped calculus. See \proof{Factor}{276}{typedLater}. \hfill$\square$
 
 \small
-Lean takes the particular $U$ of the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{generator construction}. Its extra conclusions still hold. Each fixed representative can produce every closed term as a subtree of some reduct, and some reduct cannot return to that representative. See \lean{65}{representation} and \lean{71}{restrictedIff}. The count of unused binders puts no limit on copies made during reduction. Whether a finite count above one exists remains \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question}.
+For the extra conclusions Lean uses the particular $U$ of the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{generator construction}. Each fixed representative of $G$ can produce every closed term as a subtree of some reduct, and some reduct cannot return to that representative. See \lean{65}{representation} and \lean{71}{restrictedIff}. The count of unused binders puts no limit on copies made during reduction. Whether a finite count above one exists remains \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question}.
 \end{document}

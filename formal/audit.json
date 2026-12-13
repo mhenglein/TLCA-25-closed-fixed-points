@@ -5409,6 +5409,88 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.usedIff",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.zeroIff",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.foldZero",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.allFour",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.one",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.representation",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.restrictedIff",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.zeroInfinite",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.zeroExample",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OneErase.oneExample",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneErase.twoExample",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OneErase.missingLetters",
+      "module": "FrontierResearch.OneErase",
+      "allowed_axioms": []
     }
   ]
 }

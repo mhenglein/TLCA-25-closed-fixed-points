@@ -160,6 +160,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the infinitely many witnesses be extended to a function with an unused binder in every representative?
 
+- [C018: One unused binder suffices for every attainable count](../research/claims/C018.md) (established)
+  - Owner: unassigned
+  - Next: Distinguish the ways that the one unused binder can be copied and applied during recursion.
+
 ## Experiments
 
 No records yet.
