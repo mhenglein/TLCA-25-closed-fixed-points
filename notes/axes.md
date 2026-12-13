@@ -1316,3 +1316,318 @@ the protected bracket around the observed call. Check both the mixed
 value and the two decorated conversions before resuming ordinary
 reduction. Look for a finite image-depth bound. Distinguish this
 from maps inducing inverse bijections only on fixed classes.
+
+## An obstruction for other representations
+
+**Ordinary theorem.** Let H be the concrete injective lift of the
+earlier theorem on all histories. In this section write R₀,Q₀ for
+the C012 decoder and code of a new closed program G. Keep K and
+A(t) = ⟨H,t⟩ for the classifier of H and its label input. Use
+positive a,b, a nonnegative e, a closed observer P and a two-variable
+context C with no other free variables. Suppose
+
+    P(G^b x)     = H^a(P x)                 for a fresh variable x,
+    P(C(x,y))    = H^e y                    for fresh distinct x,y,
+    C(Z,P Z)     = Z                        for every closed fixed Z of G.
+
+All equalities are pure β. The first two are **open** equations.
+The third is required only on fixed classes. Assume P separates the
+fixed classes of G. We do not assume a test for fixedness or a
+closed inverse to G. The case of interest has exactly two fixed
+classes and G injective. The proof below does not need injectivity
+of G.
+
+Then at any collision of two different C012 tags for G and any
+actual history h, the entry W = Tₕ(U,V) on two fixed inputs outside
+the anchor never repeats under G. More precisely, choose m positive
+with n = bm−1 at least the number of inherited seed contractions
+on each of the two original paths. Then
+
+    P W is outside the image of H^(am+e).
+
+In particular no good history or bounded family with the stated
+prefix and retention operations exists there. We now prove this
+claim, then describe which changes of representation it covers.
+
+### A single change of syntax at generation n
+
+A bracket around an argument t can be lost if P applies t. We need
+the bracket around **P t**. We therefore use a different decorated
+system for this proof. As before each decoration uses just one tag
+i, and we work with two separate decorations of the common term.
+Use depth constants c_d and write
+
+    B(d) = c_d wᵢ R₀ Q₀,        p(z) = λy.y z.
+
+Erase c_d to the seed for i at G. Use ordinary β, transparent
+brackets with the same peel rule, and exactly one constant rule
+per d. There are **no brackets** in the ordinary constant rule.
+
+    d ≠ n       c_d → λr.p(B(d+1))
+    d = n       c_n → λr.p(C(B(n+1), [P B(n+1)])).
+
+All insertions avoid capture. The right sides are closed in the
+decorated syntax. Parallel confluence from the preceding proof
+applies unchanged, since a constant expands once to a fixed closed
+term in its complete development. Newly exposed steps need not
+be taken in the same round. The rule at n may copy or discard
+either supplied expression through C. Every bracket encloses a
+closed expression.
+
+**Important distinction.** The special rule erases to a conversion,
+possibly not a forward contraction. It will be used at one prepared
+front only. No claim that arbitrary β-paths lift through that rule
+is needed.
+
+Start with the two actual paths to the common loop endpoint and
+append R₀,Q₀ to read it. Their sources are now B(0) after coloring.
+They lift using only ordinary constant rules, since reaching a step
+at c_n would require at least n+1 inherited unfoldings. Constants
+of the two colors occur at disjoint sites in the ordinary endpoint,
+by distinct tags and normal proper subterms of the seeds. Advance
+each surviving site to depth n by ordinary constant steps only.
+These are real seed steps, each leaving one next constant. No other
+steps are needed. This is a common continuation, acting at disjoint
+sites and preserving the mixed value. No brackets are present yet.
+
+At **every** such site take the special rule once. To describe this
+precisely in the two separate systems, at an i site take the rule
+in the i decoration. In the j decoration replace the ordinary
+unmarked seed there by the erasure of that same right side. This
+is a β-conversion because B(n+1) erases to Sᵢ(G) and
+
+    C(Sᵢ(G),P Sᵢ(G)) = Sᵢ(G).
+
+The seed itself contracts to λr.p(Sᵢ(G)). The conversion in the
+other decoration is entirely inside an unmarked closed subterm.
+Do the symmetric replacements at j sites. There is no conflict
+because these sites were disjoint. We have a common new erasure
+and in each decorated calculus a conversion from its own B(0).
+
+In a mixed evaluation substitute λr.p(U) for each i constant and
+λr.p(V) for each j constant, erasing brackets. At the special i
+step the new B(n+1) evaluates to G U = U, so the right side has
+value λr.p(C(U,P U)) = λr.p(U). Likewise for V. Thus the mixed
+value still equals W. No test on a nonfixed mixed input to C has
+been made.
+
+Now **all** remaining indices exceed n. From now on only ordinary
+rules can occur in a forward path. The two protected sets, made up
+of all brackets and constants on their respective sides, start
+disjoint since new pieces of each color were placed only inside its
+own old sites. The preceding disjointness proof applies to all
+future common suffixes. In particular the change of erasure at the
+special step did not presume confluence of a two-color system.
+
+### Force the observed calls
+
+Apply the ordinary closed P to the common new erasure, with its
+two decorations. The mixed value becomes P W. For the i system
+there is the following decorated conversion, where the first n
+ordinary unfoldings and one special unfolding are taken from B(0).
+
+    P B(0)
+      = P(G^(n+1) C(B(n+1), [P B(n+1)]))
+      = H^(am) (P(C(B(n+1), [P B(n+1)])))
+      = H^(am+e) [P B(n+1)].
+
+Indeed each decoder application on a pack produces one G around
+its contents. The second and third lines substitute decorated
+terms in the two open equations. They do not use the fixed-input
+equation with a decorated argument. The same calculation applies
+to j.
+
+Set q = am+e. Expand the displayed q layers of H into the pairs
+and literal classifier abstractions from the preceding proof,
+following the recursive argument in the right component at
+each level. This time there is just one required bracket on the
+selected chain, around the **last** observed call. Other copies can
+occur elsewhere. No expansion of P inside that bracket is needed.
+
+Both the prepared term and this specified form are convertible
+in the single-color calculus to P B(0). Join them by decorated
+confluence. As in §2 of the preceding proof first force the i
+form, lifting the ordinary suffix on the j side, then force the
+j form and lift back. This use of forward suffixes is legitimate
+because every remaining index on the prepared sides exceeds n.
+The specified forms also contain only indices above n. There is
+no further special step, even on the lifted paths. The mixed value
+remains P W by ordinary transport. The brackets at the bottom of
+the two selected chains survive, since they occupy argument
+positions in the label pairs. In particular P cannot consume its
+own enclosing bracket.
+
+### Distinguishing the two paths
+
+Use the slot lemma and weight comparison above. At level l from
+1 to q the recursive argument in the selected label pair on the
+unchanged side represents
+
+    H^(q−l)(P X),
+
+where X is the common class of the two tagged solutions for G.
+With only the i change it represents H^(q−l)(P U) on the i side,
+and the j change gives H^(q−l)(P V) on the j side. These formulas
+follow by evaluating the specified form before its forward path,
+then using ordinary transport in the selected payload. The two
+changed classes both differ from the unchanged one by the
+separation assumption and injectivity of H.
+
+The two distinguished slots must first differ at some l ≤ q.
+Otherwise the last observed calls have the same bracket address,
+contradicting disjointness. At this first different level use the
+weight zero on the K-label of A(H^(q−l)(P X)) and one elsewhere.
+It is constant on the list links. The map t ↦ K A(t) is injective
+on all closed classes, so the two changes in separate slots each
+increase the weight by one. The changed right component is outside
+the image of K. At every preceding coincident level, an H-predecessor
+must be the next changed input by the same label injectivity.
+These are exactly the two cases of §4 above, now without an outer
+pack to read. It follows that P W misses the image of H^l, hence
+also that of H^q.
+
+If W repeated under G, its forward orbit would be eventually
+periodic. The subsequence with step b would also repeat. Applying
+P would yield a repetition of P W under H by the first equation.
+Injectivity of H would make P W periodic, contradicting the finite
+image depth. This proves the claim and the restricted-family
+consequence by the prefix argument.
+
+### Which changes are covered?
+
+**Reversing factors.** If G^b x = B(P x) and H^a x = P(B x)
+openly, use C(x,y) = B y and e = a. Then P separates the fixed
+classes of G by applying B, and the first two required equations
+follow by composition. Taking a = b = 1 gives a bijection on fixed
+classes in both directions. For larger powers it gives a bijection
+between the fixed classes of the indicated iterates, without asserting
+that these are all fixed for the single steps. An open β change of
+the program itself is covered by P = I and C(x,y) = y with e = 0.
+
+**A new injective lift on top.** For any program J take a representation
+
+    G x = ⟨J(L x), N(x)⟩
+
+openly, with arbitrary N, provided first projection L separates the
+fixed classes. Write R₂ for second projection. Take P = L and
+C(x,y) = ⟨y,R₂ x⟩. Then P(C(x,y)) = y, and C(Z,P Z) = Z for fixed Z
+because every such Z is a pair. This uses no η law on arbitrary
+terms. Thus G meets the comparison equations with target J and
+a = b = 1, e = 0. In particular we may apply [C010](../research/claims/C010.md)
+again with **any** classifier realizing its required partition. The
+first component calculation is open by the displayed self-application
+in C010. This does not put a restriction on the new classifier's
+reduction paths.
+
+**Composition.** For clarity, call the three comparison equations
+and separation a comparison from G to H. If we have comparisons
+from G to J and from J to H indexed by 1 and 2, and P₁ maps G-fixed
+points into J-fixed points, they compose. Take
+
+    P x = P₂(P₁ x),        b = b₁ b₂,        a = a₁ a₂,
+    C(x,y) = C₁(x, J^r (C₂(P₁ x,y))).
+
+When P₁ x is J-fixed the extra r steps in the **restoration**
+equation do nothing after using the second restoration. For the
+open observer equation choose r ≥ 0 with e₁+r a multiple of b₂.
+Then
+
+    P(C(x,y)) = H^e y,        e = a₂ ((e₁+r)/b₂) + e₂.
+
+The open equation for the powers follows by iterating the two given
+ones. Separation follows successively. Thus the middle program need
+not be injective and need not itself have any classifier syntax.
+
+**Existing normal representations.** Starting with the concrete H,
+[C003](../research/claims/C003.md) reverses the pack and read factors.
+Their equations hold on variables by direct decoding. A further
+C010 lift therefore gives a different injective presentation of the
+same fixed count, but it still cannot have the bounded family when
+there are two classes.
+
+The same applies to the [single doubled binder construction](../research/approaches/A043.md)
+followed by C010. Here are the open checks using the **local names
+in A043**. They matter because bijections alone do not imply the
+comparison equations.
+
+1. In §1 put P y = T(y K,K) (y (K I) I I I). Then the local
+   H y = A(P y) and P(A z) = F z openly. Indeed the two selector
+   reductions of A use no step in z and the application tree is
+   convertible to F. These are reversed factors.
+2. In §§2–3 put P x = E(x,x). Then Q x = B(P x) and P(B y) = H y.
+   The latter calculation works on a variable y: each round
+   B(y) B(y) C supplies B(y), B(y), K, y, and the final K discards
+   the unused syntax. Neither the initial unpacking nor these
+   rounds requires an application of y to reduce. This checks the
+   open law despite the closed-input wording of the contract.
+3. For §4 use D,C of that section. With the parameter list V and
+   identities as there, D(G x) = Q(D x), D(C y) = Q² y and
+   C(D x) = G² x follow by substitution and P(I⃗) →* Q in the
+   local notation of §4. For example G² x reduces under its binders
+   to λt V.t (P(V) (x P(I⃗) I⃗)). Thus the reversed-square equations
+   hold openly. D sends fixed points to fixed points by the first
+   identity, and C does so in the reverse direction by G(C y) = C(Q y).
+
+All three steps preserve the single-step fixed classes by the given
+identities, so the composition condition applies. This observation
+is about the representation of the particular starting H, not a
+claim that every normal term of that type is obtained this way.
+
+### An infinite control after another injective lift
+
+For a check with actual collisions in a changed representation, take
+G to be the pair lift of H again, this time using any fixed closed
+classifier N₀ from C010 independent of the input, and N(t) =
+N₀ ⟨G,t⟩ in the pair formula. Use its literal self-application so
+that G t reaches the displayed pair without evaluating t. The new
+classifier need not be K. Projection L sends G-fixed points to H-fixed
+points bijectively. The comparison above applies with a = b = 1.
+
+Repeat the earlier infinite test with two precise changes. The code
+generator now constructs q(G) for this composite template starting
+at F = C_E. Replace the projection in B₀ and U(t) by L after L.
+Thus U(t) = L(L(T(w(t),q(G)))). The same fixed code calculation
+still reaches U(t) from E t without evaluating t. Unfolding the
+call and projecting the two pairs gives
+
+    U(t) →* L(L(G T(w(t),q(G)))) →* F U(t) → L_E(U(t)).
+
+Neither classifier is evaluated in the two projection steps.
+The same bounded comparisons of list ends and competitors thus
+give infinitely many fixed classes by A047 §3. The ends now
+represent L(L(Sₖ(G))) and L(L(S₀(G))). Both are fixed by F,
+so identification by F gives equality. Two successive applications
+of uniqueness on fixed lifts make all the Sₖ(G) equal. Here the
+obstruction therefore applies to actual collisions of a second
+injective representation. This control does not require a second
+C012 family in the same syntax.
+
+### A boundary test on the original input
+
+Suppose F itself has two fixed classes and H is our lift of F.
+There is a closed section on fixed classes which might suggest a
+comparison in the other direction. Put
+
+    J t = ⟨t,w(t)⟩,    w(t) = K A(⟨t,w(t)⟩),
+
+using ordinary recursion with t as a parameter. Then L(J t) = t
+and R₂(J t) = K A(J t). For fixed t, J t is fixed by H and unique
+over t. Yet for **every** nonfixed t we have
+
+    J(F t) ≠ H(J t).
+
+Otherwise the second components give K A(J(F t)) = K A(J t),
+forcing F t = t by injectivity of the label and first projection.
+In fact J(F^b t) = H^a(J t) for a,b positive would imply
+J(F^b t) = H^(a−1)(J t) by the same second-component argument.
+Comparing with H^a(J t) and cancelling H^(a−1) gives H(J t) = J t
+and hence F t = t. Nonfixed inputs exist since F has only two
+fixed classes and distinct normal forms supply more closed classes.
+
+Thus even the natural mutually inverse maps on the fixed sets do
+not by themselves provide this transfer back to F. No assumption
+of open equality from closed tests was made. The remaining question
+is whether an injective representation outside these comparisons
+can carry a bounded family. I have neither constructed one nor
+proved impossibility for every representation. These are ordinary
+proofs with no new formal verification.
