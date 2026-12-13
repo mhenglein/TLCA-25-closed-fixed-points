@@ -143,3 +143,12 @@ The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest 
 * `varies` is nonconstancy at each depth. `full` covers every closed representative and `eventual` binds the threshold before the observer.
 * `transfer` lifts a reduction through Ω while tracking a different family of marked seeds. `rightCut` and `leftCut` give statements uniform in both fillings. `collapse` compares their values at one pair. `collision` proves the threshold from a single collision of padded solutions.
 * `fixedCandidate` and `separate` give an explicit sequence. `alternatives`, `unbounded` and `necessary` give the counting results. `rawUniversal`, `lostAfterObservation` and `byObservation` check a case where a projection is useful. `identityControl` and `constantControl` test the two endpoints. See [the 26 new audits and independent readings](../reviews/C014.md).
+
+## Complete orbits
+
+[Histories.lean](FrontierResearch/Histories.lean) works in FrontierResearch.Histories. In `Meet F X Y` the two times can be different. `Back F x` is a coherent history. `Family F P` gives countably many such histories, all avoiding P at time zero and separated by failure to meet. `disjoint` includes every pair of positions. `allPositions` also separates distinct times on the same orbit in the nonrepeating case.
+
+* [Data](FrontierResearch/Data.lean) proves correctness of tree programs in `buildSound`, quotation of literal encodings in `quoteBuild` and the recursion equations for the two searches in `diagonal`. [Moves](FrontierResearch/Moves.lean) proves capture-avoiding substitution on encoded terms.
+* [Scripts](FrontierResearch/Scripts.lean) proves that running finite instructions on a closed term gives a reduct and every reduct arises. [EnumData](FrontierResearch/EnumData.lean) gives exact equality and a complete enumeration of finite data.
+* `avoid` needs two positive searches and a safe value for each. `families` excludes previously found components. `listing` covers all certificates. `comparison` implements finite checks for β by comparing the outputs of two scripts. No hypothesis about the existence of these programs appears in `twoFixed`, `criterion`, `necessary`, `wandering` or `properInjection`.
+* `identityControl`, `constantNoFamily` and `swapControl` check the endpoints and a two-cycle. `liftControl` combines a unique periodic class with infinitely many complete nonrepeating orbits, given the external partition property `Injective.Realizes C`. See [the 111 new audits and independent readings](../reviews/C015.md).

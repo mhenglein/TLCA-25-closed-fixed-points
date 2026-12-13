@@ -104,3 +104,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A011 · Delay requests until after checking the current diagram
 
 13 December 2026 · [issue 25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/25) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4ac1b6f25bf3bb91c62e42b7451edd6f93e59a51/research/approaches/A011.md). [A011](approaches/A011.md) distinguishes a decrease in a single inversion from the decision of when to assign a permanent label. Even granting a strict cost decrease for each inversion, a newly proved equality of an untagged name can merge previously separate blocks.
+
+### C015 · Construct complete orbits by avoiding two searches
+
+13 December 2026 · [issue 26](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/26) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/b13255e343af35cd03e35f2f2ba214206419360e/research/claims/C015.md). A first hit would force the very starting point tested to be an iterate where that hit is impossible. [A012](approaches/A012.md) builds both finite certificate checks and the self-reference inside the calculus. [C015](claims/C015.md) gives disjoint complete orbits. A component can avoid all the fixed points. It remains to force a new fixed component if there are already two.

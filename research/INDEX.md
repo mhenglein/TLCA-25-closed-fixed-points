@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether the syntax of a fixedness proof bounds the shortest witness of membership in an anchor class.
 
+- [A012: Executing the search for equal orbits inside a closed term](../research/approaches/A012.md) (completed)
+  - Owner: unassigned
+  - Next: Check whether a finite search can force stabilization outside an earlier list of components.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -107,6 +111,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C014: Universal generation after finitely many applications to Ω](../research/claims/C014.md) (established)
   - Owner: unassigned
   - Next: Check whether a nonperiodic backwards orbit can be used to distinguish two fixed classes.
+
+- [C015: Disjoint complete orbits from two fixed classes](../research/claims/C015.md) (established)
+  - Owner: unassigned
+  - Next: Force a new orbit to reach a fixed point outside an arbitrary finite list, or explain why none need do so.
 
 ## Experiments
 

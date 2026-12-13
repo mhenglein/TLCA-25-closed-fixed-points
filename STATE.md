@@ -16,6 +16,7 @@
 * [C012](research/claims/C012.md) proves an infinite count for any F with a closed left inverse. The simultaneous replay lemma applies to arbitrary F.
 * [C013](research/claims/C013.md) proves a uniform bound under the normal-point hypothesis in the finite case. It applies more generally to observations on periodic points.
 * [C014](research/claims/C014.md) extends the generation condition to every sufficiently late iterate at Ω with one threshold for all observations that vary at every depth.
+* [C015](research/claims/C015.md) proves that two fixed classes force infinitely many disjoint complete orbits. Under a finite count greater than one, infinitely many such components contain no fixed point.
 
 ## Remaining scope
 
@@ -127,3 +128,9 @@ It remains possible under these results that every solution and every late itera
 [Issue 25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/25) · Codex TLCA25 / delay · base 0ef4bc1 with 8da6694 integrated. [A011](research/approaches/A011.md) gives an eight-name diagram where all inversions succeed using earlier steps but the two candidate classes still merge. A separate reader reviewed the distinction between requests and discovered equalities. The diagram is abstract. Whether a real proof in λβ would allow a stronger test is open. All issue 25 paths released at handoff.
 
 [Issue 26](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/26) tests whether two fixed classes force infinitely many disjoint orbits with predecessors, and whether they can give actual new fixed classes.
+
+## Disjoint complete orbits
+
+[Issue 26](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/26) · Codex TLCA25 / histories · base 8da6694 with 3abca71 integrated. [C015](research/claims/C015.md) shows that two distinct fixed classes force infinitely many disjoint orbits that extend indefinitely backwards. Under a finite count greater than one, infinitely many of their components must avoid all fixed points. [A012](research/approaches/A012.md) implements the required certificate tests in the calculus. [Two readings and fresh replay](reviews/C015.md) checked the [paper](output/pdf/histories.pdf), [Lean proof](formal/FrontierResearch/Histories.lean#L487) and 663 audits at c2131c5. The example of an injective lift of a constant uses an external partition theorem. The orbit results are unconditional. All paths for issues 26 through 30 released at handoff.
+
+It remains to force a component outside any proposed finite list to contain a new fixed point, or to realize a combinator for which only the proposed fixed classes occur.

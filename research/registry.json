@@ -481,6 +481,48 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A012",
+      "title": "Executing the search for equal orbits inside a closed term",
+      "status": "completed",
+      "path": "research/approaches/A012.md",
+      "owner": "unassigned",
+      "next_step": "Check whether a finite search can force stabilization outside an earlier list of components.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Data.lean",
+        "formal/FrontierResearch/Moves.lean",
+        "formal/FrontierResearch/Scripts.lean",
+        "formal/FrontierResearch/EnumData.lean"
+      ],
+      "reviews": [
+        "reviews/C015.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Disjoint complete orbits from two fixed classes",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "unassigned",
+      "next_step": "Force a new orbit to reach a fixed point outside an arbitrary finite list, or explain why none need do so.",
+      "depends_on": [
+        "C001",
+        "A012",
+        "C013",
+        "C010"
+      ],
+      "evidence": [
+        "output/pdf/histories.pdf",
+        "formal/FrontierResearch/Histories.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C015.md"
+      ]
     }
   ]
 }
