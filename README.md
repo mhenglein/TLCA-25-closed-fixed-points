@@ -22,6 +22,8 @@ In a finite counterexample, [every solution would have to generate each closed t
 
 A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
 
+Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open.
+
 A [directed comparison](research/approaches/A047.md) shows that the entire sequence of tagged solutions used for the test below can agree even when infinitely many other classes exist. [Proof checks](reviews/A047.md)
 
 A [test using two solutions](research/approaches/A046.md) tracks selected occurrences through reduction. [Lean](formal/FrontierResearch/FixedDescent/Descent.lean#L77) also checks why generation and nonrecurrence alone cannot force smaller common reducts. [Review](reviews/A046.md)

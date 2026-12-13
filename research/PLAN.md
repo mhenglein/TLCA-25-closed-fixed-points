@@ -304,3 +304,7 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A049 · Keep a standalone mathematical edition
 
 13 December 2026 · [issue 84](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/84) · [plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d170a750d995c0cce6b12ce35f0747f40bbc6abb/research/approaches/A049.md). [A049](approaches/A049.md) covers the 24 previous papers. The selection paper from A048 is unchanged. Keep the [canonical PDF](../output/pdf/canonical.pdf), [source](../paper/canonical.tex) and other public URLs stable. The [comparison](../reviews/A049.md) documents the layout, link qualifications and reproducible checks for future revisions.
+
+### A050 · Rule out the controlled return
+
+13 December 2026 · [worker result](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/81) · [integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/85) · [initial plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d82b9f37802eb375ba9d1611847dd6901d3c1e63/research/approaches/A050.md). [Three inputs](approaches/A050.md) exclude the paired return onto the restricted data of A045. [Issue 86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) studies whether the same is true of arbitrary realizations at n = 1.
