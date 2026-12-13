@@ -1557,6 +1557,145 @@
       "reviews": [
         "reviews/A046.md"
       ]
+    },
+    {
+      "id": "A047",
+      "title": "Direct changes at every depth and a bound on one side of a comparison",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "unassigned",
+      "next_step": "Can a cost bound be obtained when the list entries are selected by arbitrary proof certificates?",
+      "depends_on": [
+        "C021",
+        "A026",
+        "A027",
+        "A030",
+        "A046"
+      ],
+      "evidence": [
+        "research/approaches/A047.md",
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Generator.lean",
+        "formal/FrontierResearch/FixedDescent/Live.lean",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A047.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "No uniform finite list can guarantee a second closed fixed class",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "unassigned",
+      "next_step": "Can a program choose a third class given two inequivalent fixed points?",
+      "depends_on": [
+        "A047",
+        "C021",
+        "C023",
+        "A043"
+      ],
+      "evidence": [
+        "research/approaches/A048.md",
+        "paper/selection.tex",
+        "output/pdf/selection.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A048.md"
+      ]
+    },
+    {
+      "id": "A049",
+      "title": "Conventional mathematical editions at the existing public paths",
+      "status": "completed",
+      "path": "research/approaches/A049.md",
+      "owner": "unassigned",
+      "next_step": "Repeat the clean PDF and public readback checks after any paper revision.",
+      "depends_on": [
+        "A048",
+        "A044"
+      ],
+      "evidence": [
+        "research/approaches/A049.md",
+        "README.md",
+        "paper/canonical.tex",
+        "output/pdf/canonical.pdf"
+      ],
+      "reviews": [
+        "reviews/A049.md"
+      ]
+    },
+    {
+      "id": "A050",
+      "title": "Three inputs exclude a retraction onto the controlled data",
+      "status": "completed",
+      "path": "research/approaches/A050.md",
+      "owner": "unassigned",
+      "next_step": "Can a different realization of the same relation on pairs admit a closed retraction?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A045"
+      ],
+      "evidence": [
+        "research/approaches/A050.md",
+        "notes/paired-return.md",
+        "formal/FrontierResearch/PairedReturn/Obstruction.lean",
+        "formal/FrontierResearch/PairedReturn/Labels.lean",
+        "formal/FrontierResearch/PairedReturn/Controls.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A050.md"
+      ]
+    },
+    {
+      "id": "A051",
+      "title": "Can one repeated parameter bound the number of independent changes?",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "unassigned",
+      "next_step": "Test projection of the padded tags for the unchanged C022 example.",
+      "depends_on": [
+        "A046",
+        "A047",
+        "A043",
+        "C022"
+      ],
+      "evidence": [
+        "research/approaches/A051.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Width.lean",
+        "formal/FrontierResearch/DuplicationGroups/Transfer.lean",
+        "formal/FrontierResearch/DuplicationGroups/Retention.lean",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Forward reductions and binder counts for five application trees",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "unassigned",
+      "next_step": "Keep bounded substitution controls separate from the symbolic argument.",
+      "depends_on": [
+        "A051",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/run_e002.py",
+        "experiments/duplication-groups/control.py",
+        "results/duplication-groups/control.json"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
     }
   ]
 }

@@ -1,12 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Following one argument through reduction}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode address.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Following one argument through reduction},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\go}{\to_{\beta}}
 \newcommand{\many}{\to_{\beta}^{*}}
@@ -14,31 +23,32 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{c639c5e4f1e553a4f534bb811ae8c312248892bb}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Address.lean\#L#1}{\texttt{#2}}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
 \newcommand{\hole}{\square}
+\title{Following one argument through reduction}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Closed fixed points under $\beta$ \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}Following one argument through reduction\par}
-\medskip
+\maketitle
+
 Consider $F=\lambda x\,y.y\,x\,(x\,x)$. The two copies in $x\,x$ can interact as soon as we supply an argument. But the first $x$, immediately after $y$, stays in place. This one occurrence suffices to produce countably infinitely many different fixed classes.
 
-\sect{1\quad The criterion}
+\section{The criterion}
 Terms are finite and untyped. We work up to bound renaming with ordinary $\beta$-reduction anywhere, including under binders. Write $\many$ for finite reduction, allowing zero steps, and $\beq$ for conversion. A solution of a closed $F$ is a closed $X$ such that $F X\beq X$. We identify solutions only by $\beta$-conversion.
 
 Write $C[x]$ for a term with no free variable except possibly $x$. Write $C[M]$ for capture-avoiding substitution at \emph{all} free occurrences. An address is a finite list of directions. At a binder we can enter the body. At an application we can go left or right. Call an operator \emph{inert} if none of its reducts is an abstraction. A path is \emph{stable} if at every application it visits on the way, the operator is inert. This includes a visit where we turn right.
 
-\textbf{Theorem.} Suppose $F X\beq C[X]$ for every closed $X$. Suppose a single address leads to $M$ by a stable path in $C[M]$ for every term $M$, including open terms. Then $F$ has countably infinitely many closed fixed classes.
+\begin{theorem}
+Suppose $F X\beq C[X]$ for every closed $X$. Suppose a single address leads to $M$ by a stable path in $C[M]$ for every term $M$, including open terms. Then $F$ has countably infinitely many closed fixed classes.
+\end{theorem}
 
 For the opening example the directions are body, left, right. After entering the binder we encounter the operators $y\,M$ and $y$, where $y$ is freshly bound. Neither can reach an abstraction. By contrast the address right in $(\lambda z.I)\,x$ fails the test. The corresponding function has only the class of $I=\lambda t.t$.
 
 \textbf{Idea.} Delay the erasure of a normal tag by one extra binder. Before the tag disappears, a new copy with the same tag has reached the specified position. A common reduct would have to end with the same tag along this path.
 
-If the address is empty, $C[X]=X$. Distinct closed normal forms already give the result. For a nonempty address we give the construction on page 2 and prove separation on page 3. Countability follows from finite syntax. This is a partial result for \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA~25}. The full classification remains open.
+If the address is empty, $C[X]=X$. Distinct closed normal forms already give the result. For a nonempty address we give the construction in Sections~2 and~3 and prove separation in Section~4. Countability follows from finite syntax. This is a partial result for \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA~25}. The full classification remains open.
 
-{\small The Lean theorem \lean{269}{applied} takes equality on closed inputs. It uses \lean{253}{infinite} for the abstraction itself. See \lean{25}{At}, \lean{93}{Protected}, \lean{345}{twiceInfinite} and \lean{349}{erasedControl}.}
-\newpage
-\topline{Proof \quad The marked application}
-\sect{2\quad Preserve the address}
+\section{Preserve the address}
 Fix the nonempty address $q$ from the theorem. Write $M\obs X$ when following $q$ in $M$ reaches $X$ along a stable path. Free variables stay free under binders.
 
 \textbf{Uniqueness.} The address determines the subterm. Thus $M\obs X$ and $M\obs Y$ imply $X=Y$ up to bound renaming.
@@ -47,7 +57,7 @@ Fix the nonempty address $q$ from the theorem. Write $M\obs X$ when following $q
 
 \textbf{Substitution.} If $M\obs X$ and $M\sigma\obs Y$, then $Y=X\sigma$. Substitution preserves the constructors above $X$. Freshen the binders first. We assume stability of the second path separately since substitution can destroy it.
 
-\sect{3\quad The delayed tag}
+\section{The delayed tag}
 Define $d_0(t)=t$, $d_{n+1}(t)=t\,(d_n(t))$ and $w_n=\lambda t.d_n(t)$. These closed normal forms are pairwise distinct. With fresh variables $u,p$ put
 \[
         V_n=\lambda u\,p.C[u\,u\,w_n],\qquad T_n=V_n V_n w_n .
@@ -64,10 +74,9 @@ Indeed $C[u\,u\,w_n]\obs u\,u\,w_n$ by the open instance of the hypothesis. The 
 \]
 The closed instance of the hypothesis and the reduction fact give a stable path in $D[A/u]$. The substitution fact now identifies its occupant as the literal $A\,A\,w_n$. The unused binder $p$ does not occur in $D$ because reduction creates no new free variables.
 
-{\small See \lean{34}{atUnique}, \lean{44}{atSub}, \lean{80}{atRed}, \lean{117}{callSub} and \lean{150}{enter}.}
-\newpage
-\topline{Proof \quad Reading the tag in a common reduct}
-\sect{4\quad A finite description of all reducts}
+\section{A finite description of all reducts}
+
+\begin{proof}[Proof of Theorem~1]
 For each $n$ let $S_n$ be the least set of closed terms given by these three rules.
 \begin{enumerate}
 \item $A\,B\,w_n\in S_n$ if $V_n\many A$ and $V_n\many B$.
@@ -76,14 +85,34 @@ For each $n$ let $S_n$ be the least set of closed terms given by these three rul
 \end{enumerate}
 The rules may admit extra terms. We need only that they include $T_n$ and are closed under reduction.
 
-Prove closure under one step by induction on a derivation. In rule 1, steps inside $A$ or $B$ preserve the rule. The tag is normal. Contracting $A\,B$ gives $(\lambda p.D[B/u])\,w_n$ as on page 2. By (1) the body has a stable path to $B\,B\,w_n$. Use rules 1, 3, then 2. In rule 2, a step in $M$ uses induction and a root step gives $M$ itself. In rule 3, the reduction fact and induction preserve membership. Iteration gives closure under every finite reduction. The Lean proof treats a parallel step at once, so in rule 1 it also allows reductions in both arms during contraction.
+Prove closure under one step by induction on a derivation. In rule 1, steps inside $A$ or $B$ preserve the rule. The tag is normal. Contracting $A\,B$ gives $(\lambda p.D[B/u])\,w_n$ as in Section~3. By (1) the body has a stable path to $B\,B\,w_n$. Use rules 1, 3, then 2. In rule 2, a step in $M$ uses induction and a root step gives $M$ itself. In rule 3, the reduction fact and induction preserve membership. Iteration gives closure under every finite reduction. The Lean proof treats a parallel step at once, so in rule 1 it also allows reductions in both arms during contraction.
 
 \textbf{Separation.} Rules 1 and 2 each give an application whose operator can reach an abstraction. In rule 1, $A\,B$ exposes the second binder. In rule 2, the binder is already present. Neither can be confused with rule 3. A nonempty path there starts at a binder or at an application with inert operator.
 
-If a term belongs to both $S_i$ and $S_j$, then either both derivations finish with rule 3, or neither does. In the first case descend to the same subterm by uniqueness. This strictly lowers both derivation heights, so descent terminates. In the second case the outer argument is both $w_i$ and $w_j$, so $i=j$. By confluence any conversion $T_i\beq T_j$ would give such a common reduct. This proves the theorem. \hfill$\square$
+If a term belongs to both $S_i$ and $S_j$, then either both derivations finish with rule 3, or neither does. In the first case descend to the same subterm by uniqueness. This strictly lowers both derivation heights, so descent terminates. In the second case the outer argument is both $w_i$ and $w_j$, so $i=j$. By confluence any conversion $T_i\beq T_j$ would give such a common reduct. This proves the theorem.
+\end{proof}
 
-\sect{5\quad A known case}
+\section{A known case}
 If $P$ is closed and inert, use $C[x]=P\,x$ and the right child. With $F=P$ this gives the closed case of \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14}{Manzonetto, Polonsky, Saurin and Simonsen, Proposition 4.4}. With $F=\lambda x.P\,x$ the same test works directly, without $\eta$. In particular $P=\Omega\,U$ works for every closed $U$ and $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$. Even if $U$ produces every possible tag elsewhere, only the designated path matters.
 
-{\small See \lean{171}{stateStep}, \lean{235}{stateUnique}, \lean{247}{startInj}, \lean{321}{zeroFunction} and \lean{332}{hiddenExample}.}
+\section{Lean verification}
+\begin{itemize}
+\item The Lean theorem \lean{269}{applied} takes equality on closed inputs. It uses \lean{253}{infinite} for the abstraction itself. See \lean{25}{At}, \lean{93}{Protected}, \lean{345}{twiceInfinite} and \lean{349}{erasedControl}.
+\item See \lean{34}{atUnique}, \lean{44}{atSub}, \lean{80}{atRed}, \lean{117}{callSub} and \lean{150}{enter}.
+\item See \lean{171}{stateStep}, \lean{235}{stateUnique}, \lean{247}{startInj}, \lean{321}{zeroFunction} and \lean{332}{hiddenExample}.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

@@ -1,13 +1,21 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{143C50}
-\definecolor{teal}{HTML}{086967}
-\usepackage[colorlinks=true,urlcolor=teal,pdftitle={When an iterate forgets its input}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\linespread{1.03}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode affine.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={When an iterate forgets its input},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\red}{\longrightarrow_{\beta}^{*}}
 \newcommand{\ord}{\operatorname{ord}}
@@ -17,64 +25,66 @@
 \newcommand{\file}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\core}[2]{\href{\repo/blob/\rev/formal/FrontierResearch.lean\#L#1}{\texttt{#2}}}
 \newcommand{\prf}[2]{\file{AffineIterates}{#1}{#2}}
-\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\title{When an iterate forgets its input\\[3pt]
+  \large Closed fixed points of functions with an affine body}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 13 December 2026}
+
 \begin{document}
-\topline{Working paper \quad 13 December 2026}
-{\LARGE\bfseries\color{ink}When an iterate forgets its input\par}
-{\large Closed fixed points of functions with an affine body\par}
+\maketitle
 
 How many closed terms $X$ solve $F X\beq X$ for a closed $F$? Count one per $\beta$-class. We prove a one-or-infinite theorem for a fragment in which no algorithm can always tell which answer holds.
 
-\sect{1\quad An exact criterion}
+\section{An exact criterion}
 Use finite untyped $\lambda$-terms up to renaming bound variables. Application associates left. Reduction contracts $(\lambda x.M)N$ to the capture-avoiding substitution $M[N/x]$ anywhere, including under binders. Write $\red$ for zero or more steps and $\beq$ for conversion by these steps in either direction. A term is closed when it has no free variables.
 
 A term is \emph{affine} if each of its abstractions binds at most one occurrence. Its free variables may repeat. For a fresh variable $p$, write $F^0 p=p$ and $F^{n+1}p=F(F^n p)$. Say $F$ \emph{erases} if some $F^n p$ reduces to a term with no free $p$.
 
-\textbf{Theorem 1.} Let $F=\lambda x\,y_1\ldots y_m.T$ be closed, with $m\geq0$ and distinct binders. Suppose $T$ is affine and has at most one free occurrence of $x$. There is no restriction on the number of uses of $y_i$. Then
+\begin{theorem}
+Let $F=\lambda x\,y_1\ldots y_m.T$ be closed, with $m\geq0$ and distinct binders. Suppose $T$ is affine and has at most one free occurrence of $x$. There is no restriction on the number of uses of $y_i$. Then
 \[
  \bigl|\{[X]_\beta\mid X\text{ closed},\ FX\beq X\}\bigr|=
  \begin{cases}1&\text{if $F$ erases},\\ \aleph_0&\text{otherwise}.\end{cases}
 \]
 The condition concerns the displayed syntax. Normalize one layer with a variable in place of the next call. There is at most one place to resume that call. We never need the complete iterate to be affine.
+\end{theorem}
 
-\textbf{Example.} Write $I=\lambda u.u$, $K=\lambda u\,v.u$. For $F=\lambda x\,y.y\,I\,(x\,K)$,
+\begin{example}
+Write $I=\lambda u.u$, $K=\lambda u\,v.u$. For $F=\lambda x\,y.y\,I\,(x\,K)$,
 \[
  Fp\red \lambda y.y\,I\,(p\,K),\qquad F^2p\red\lambda y.y\,I\,(K\,I\,(p\,K))\red\lambda y.y\,I\,I.
 \]
 Thus the unique class is $[\lambda y.y\,I\,I]_\beta$. For $I$ itself every input is fixed and every iterate on $p$ reduces to $p$. Erasure suffices for uniqueness without any syntax restriction. Substituting each fixed point for $p$ gives the same result up to $\beta$. At least one exists since $D D$ is fixed for $D=\lambda v.F(v\,v)$.
+\end{example}
 
-{\small \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open in general. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} proved the dichotomy given a normal solution. \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=12}{Manzonetto, Polonsky, Saurin and Simonsen, Theorem 3.6}, allow free variables in the solutions. Theorem 1 requires no normal solution.}
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} remains open in general. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone} proved the dichotomy given a normal solution. \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=12}{Manzonetto, Polonsky, Saurin and Simonsen, Theorem 3.6}, allow free variables in the solutions. Theorem 1 requires no normal solution.
 
-{\small Lean's \core{201}{Red} iterates parallel steps. Each ordinary step is parallel, and each parallel step expands into a finite sequence by reducing the children before a chosen root contraction.}
+\section{Keeping the next call intact}
 
-\vfill
-{\small\color{ink}Lean\quad \prf{227}{Within}\quad \prf{270}{Erases}\quad \prf{341}{uniqueIff}\quad \prf{344}{infiniteIff}\quad \prf{361}{delayTest}}
+\begin{lemma}
+Apply $F^n p$ to any finite list of affine terms with no free $p$. The result reduces to a normal form (a term without redexes) with at most one free $p$.
+\end{lemma}
 
-\newpage
-\topline{Proof of Theorem 1 \quad 2}
-\sect{2\quad Keeping the next call intact}
-\textbf{Lemma.} Apply $F^n p$ to any finite list of affine terms with no free $p$. The result reduces to a normal form (a term without redexes) with at most one free $p$.
-
+\begin{proof}[Proof of Lemma~1]
 An affine contraction inserts the argument at most once, avoiding capture. It preserves affineness, never copies a free occurrence and strictly decreases size. Thus affine terms normalize.
 
 Induct on $n$. At zero normalize the arguments of $p$. For the step replace the inner $F^n p$ by fresh $q$. Apply $Fq$ to the list. Consume up to $m$ arguments and keep any excess applied. Set aside the unsupplied leading binders, treating their variables as free. \emph{Only the body inside this prefix must be affine.} Indeed each supplied $y_i$ inserts copies of an affine argument, with separate bound names. No binder in $T$ captures a variable of a copy. There is at most one $q$ and no $p$.
 
 Normalize that body. These steps lift by substitution of $F^n p$ for $q$. If $q$ vanishes we are done. Otherwise take its maximal application $q B_1\ldots B_s$, allowing $s=0$. Each $B_i$ is affine with no free $p,q$. Give surrounding binders fresh names. By induction normalize the \emph{whole} $(F^n p) B_1\ldots B_s$ under them, including any redex formed with $B_1$. For example $qI$ may become $(\lambda z.pI)I$, which must reduce to $pI$. Now put the normal result back. The maximal application was either a whole body or an argument, never an operator. Thus no redex forms \emph{outside} the replaced block. The rest is normal and $p$-free.
+\end{proof}
 
-\sect{3\quad Separating the fixed points}
+\section{Separating the fixed points}
 \textbf{Finite-iterate theorem (used here).} For any closed $F$ take the closed fixed sequence $S_i=\file{FiniteIterates}{165}{candidate}(F,i)$ of the project's \href{\repo/blob/\rev/output/pdf/iterates.pdf}{earlier proof}, pp.~1--4. Put $\Omega=(\lambda v.v\,v)(\lambda v.v\,v)$. Suppose that at each depth $k$ some closed $A,B$ have $F^k A\ne_\beta F^k B$. If $S_i\beq S_j$ for $i\ne j$, then for all sufficiently large $n$, every closed $W\beq F^n\Omega$ and every closed $D$, some reduct of $W$ contains $D$ as a subtree. This is the \file{FiniteIterates}{136}{collision} theorem with identity observation.
 
+\begin{proof}[Proof of Theorem~1]
 Assume no erasure. By the lemma the normal form $N_n$ of $F^n p$ contains exactly one free $p$ and no other free name. Fill it by $\Omega$ or $(\Omega I)$. In every original application the operator remains a variable or application, since neither filling starts with a binder. The only redex is inside the filling and reproduces $\Omega$. Thus the two closed reducts of $F^n\Omega$ and $F^n(\Omega I)$ have different sizes and cannot join. By \href{\repo/blob/\rev/formal/FrontierResearch.lean\#L244}{Church--Rosser} this gives the required inequality for every depth. Every reduct of $W=N_n[\Omega/p]$ is $W$ itself up to renaming, so none can contain the larger $D=\lambda v.W$. Hence all $S_i$ are inequivalent. Finite syntax gives \core{415}{countability}.
+\end{proof}
 
-{\small\textbf{Lean route.} The formal proof applies the induction directly at $\Omega$ to get a representative $W$ equal to every reduct of itself. It compares $\Omega$ with $\Omega\,D$ for a closed normal $D$ larger than $W$. Equality of outputs would give a reduction of $F^n(\Omega\,D)$ to $W$. The marker only loops and never becomes an abstraction. Removing its internal steps therefore lifts the path to $F^n p$. Any surviving $p$ would put the oversized marker in $W$, so the path witnesses erasure.}
+\section{A computation in the second parameter}
 
-\vfill
-{\small\color{ink}Lean\quad \file{Affine}{173}{normalize}\quad \prf{245}{iterate}\quad \prf{308}{largeProbe}\quad \prf{333}{survivalInfinite}}
-\newpage
-\topline{A limit on algorithms \quad 3}
-\sect{4\quad A computation in the second parameter}
-
-\textbf{Theorem 2.} There is no algorithm that always decides between the two counts for a promised closed normal $F=\lambda x\,s.T$ with $T$ affine, one use of $x$ and two of $s$. This holds even if $F$ admits a simple type of order at most 14. This theorem is an ordinary proof outside Lean.
+\begin{theorem}
+There is no algorithm that always decides between the two counts for a promised closed normal $F=\lambda x\,s.T$ with $T$ affine, one use of $x$ and two of $s$. This holds even if $F$ admits a simple type of order at most 14. This theorem is an ordinary proof outside Lean.
+\end{theorem}
 
 Take a deterministic machine on a blank two-way infinite tape. Number all pairs of a state and the scanned symbol from $1$ to $h$. Each pair either halts or writes $b$, moves left or right and enters a new state. There are $k$ symbols including blank $\square$. Write $L,R$ for the two tape halves with the nearest cells first. They are finite lists with implicit blanks beyond their ends. Explicit trailing blanks do no harm.
 
@@ -106,12 +116,11 @@ Indeed $E\,H_0\cdots H_k\,L\red H_0 L$, while $P_a(V)\,H_0\cdots H_k\,L\red H_a 
 \]
 The other list is supplied \emph{after} the choice. No branch needs to copy it. Every binder in these terms is used at most once.
 
-{\small The list representation follows the Scott encoding. Compare \href{https://arxiv.org/pdf/1711.10078\#page=11}{Dal Lago and Accattoli (2017), pp.~3, 11, Lemma 5.3}. The rows above implement a single step.}
+The list representation follows the Scott encoding. Compare \href{https://arxiv.org/pdf/1711.10078\#page=11}{Dal Lago and Accattoli (2017), pp.~3, 11, Lemma 5.3}. The rows above implement a single step.
 
-\newpage
-\topline{Proof of Theorem 2 \quad 4}
-\sect{5\quad A halt at time $t$ means erasure at $t+2$}
+\section{\texorpdfstring{A halt at time $t$ means erasure at $t+2$}{A halt at time t means erasure at t+2}}
 
+\begin{proof}[Proof of Theorem~2]
 Let $c_i$ now denote the configuration at time $i$, with $c_0=C(i_0,E,E)$ for the starting state and a blank. Form
 \[
  U(s)=\lambda c.c\,D\,s,\qquad F=\lambda x\,s.s\,c_0\,(x\,U(s)).
@@ -134,5 +143,34 @@ If the first $j$ transitions exist, the head at $j$ reduces to $s\,c_j$. If the 
 
 \textbf{Type bound.} Give ground $o$ order zero and $A\to B$ order $\max(1+\ord A,\ord B)$. In the rows give data variables and unused variables ground type. Type each operator by its displayed arguments and ground result. Then $J_i,E,I$ have order one, $P_b(t)$ at most two and $C$ in $B$ at most four. Hence $B,H_a,H_0$ have order at most six, a row eight and $D$ ten. The initial $c_0$ has order at most three. Give $s$ type $\mathrm{type}(c_0)\to o\to o$, so $U(s)$ has order at most twelve. Give $x$ type $\mathrm{type}(U(s))\to o$. This gives the stated bound. Iteration remains untyped.
 
-{\small The construction is effective. A stationary move can use a right move and a left move that preserves the symbol on return. \href{https://ac.informatik.uni-freiburg.de/teaching/ws16_17/tcs/lecturenotes.pdf\#page=108}{Blank-tape halting is undecidable} by writing a given finite input before running its machine. Thus even here an algorithm cannot always choose the count. Whether any finite count above one occurs outside this fragment remains open.}
+The construction is effective. A stationary move can use a right move and a left move that preserves the symbol on return. \href{https://ac.informatik.uni-freiburg.de/teaching/ws16_17/tcs/lecturenotes.pdf\#page=108}{Blank-tape halting is undecidable} by writing a given finite input before running its machine. Thus even here an algorithm cannot always choose the count. Whether any finite count above one occurs outside this fragment remains open.
+\end{proof}
+
+\section{Lean verification}
+The formal classification concerns Theorem~1. The machine construction in Theorem~2 is outside Lean.
+
+\begin{itemize}
+\item Lean's \core{201}{Red} iterates parallel steps. Each ordinary step is parallel, and each parallel step expands into a finite sequence by reducing the children before a chosen root contraction.
+\item \prf{227}{Within}, \prf{270}{Erases}, \prf{341}{uniqueIff}, \prf{344}{infiniteIff}, \prf{361}{delayTest}.
+\item \textbf{Lean route.} The formal proof applies the induction directly at $\Omega$ to get a representative $W$ equal to every reduct of itself. It compares $\Omega$ with $\Omega\,D$ for a closed normal $D$ larger than $W$. Equality of outputs would give a reduction of $F^n(\Omega\,D)$ to $W$. The marker only loops and never becomes an abstraction. Removing its internal steps therefore lifts the path to $F^n p$. Any surviving $p$ would put the oversized marker in $W$, so the path witnesses erasure.
+\item \file{Affine}{173}{normalize}, \prf{245}{iterate}, \prf{308}{largeProbe}, \prf{333}{survivalInfinite}.
+\end{itemize}
+
+The count uses closed solutions of Intrigila’s problem~\cite{tlca,mpss}. The normal fixed point case is due to Intrigila and Biasone~\cite{ib}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{ib}
+B. Intrigila and E. Biasone. On the number of fixed points of a combinator in lambda calculus.
+\emph{Mathematical Structures in Computer Science} 10 (2000), 595--615.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\end{thebibliography}
 \end{document}

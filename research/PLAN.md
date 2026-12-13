@@ -290,3 +290,25 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A046 · Use both given fixed classes
 
 13 December 2026 · [worker handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/71) · [issue 78](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/78) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/93018a3559481acb4668af74f76f01c5f4e602cb/research/approaches/A046.md). [A046](approaches/A046.md) gives a two-class test and rules out deducing strict size descent from generation and nonrecurrence. [E001](../experiments/records/E001.md) checks finite examples. Test whether a second class can bound the number of groups of marked sites when a replacement must be the same at every depth. The canonical example rules out assuming such a bound for replacements chosen separately at each depth.
+
+### A047 · One replacement at every depth
+
+13 December 2026 · [issue 79](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/79) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e858ca036694e48ea4ba3538b0b294ad14058189/research/approaches/A047.md). [A047](approaches/A047.md) answers A046's last test negatively. Count parallel rounds only on one side of a comparison. Each fixed list entry with a bounded comparison to another output permits a longer delay in the new solution, provided the bound is uniform over the specified competitors. [Issue 82](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/82) tests what finite and infinite lists of algorithmic guesses can accomplish.
+
+### A048 · What can a program choose?
+
+13 December 2026 · [issue 82](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/82) · [initial plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4b6f7b543f85c65447cb9f529062da00e03eef9d/research/approaches/A048.md). The [selection proof](approaches/A048.md) uses A047's bounded comparison. Even a promise of infinitely many solutions and one supplied point do not suffice to choose another class by a terminating finite list. With two inequivalent solutions given, can one choose a third? [Issue 83](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/83) tests the directed argument in Lean.
+
+For this and subsequent publications, maintain each complete article as one standalone editable LaTeX source with inline references, a separate Lean verification section and the matching PDF on main. Use A4, 11 pt Latin Modern, 3 cm margins, numbered statements and proofs. Preserve all public paths, credits and qualifications. [Issue 84](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/84) applies these rules to the earlier papers. Inspect, rebuild in isolation and check the public files and links after integration.
+
+### A049 · Keep a standalone mathematical edition
+
+13 December 2026 · [issue 84](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/84) · [plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d170a750d995c0cce6b12ce35f0747f40bbc6abb/research/approaches/A049.md). [A049](approaches/A049.md) covers the 24 previous papers. The selection paper from A048 is unchanged. Keep the [canonical PDF](../output/pdf/canonical.pdf), [source](../paper/canonical.tex) and other public URLs stable. The [comparison](../reviews/A049.md) documents the layout, link qualifications and reproducible checks for future revisions.
+
+### A050 · Rule out the controlled return
+
+13 December 2026 · [worker result](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/81) · [integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/85) · [initial plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d82b9f37802eb375ba9d1611847dd6901d3c1e63/research/approaches/A050.md). [Three inputs](approaches/A050.md) exclude the paired return onto the restricted data of A045. [Issue 86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) studies whether the same is true of arbitrary realizations at n = 1.
+
+### A051 · Count independent changes
+
+13 December 2026 · [first handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) · [integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/87) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/6153080d19c09ce1b305fca1a2da202333058c7b/research/approaches/A051.md). [A051](approaches/A051.md) characterizes repeated groups at one class. It also distinguishes a permanent occurrence from a useful one. [E002](../experiments/records/E002.md) tests five finite trees. Issue 80 continues with the particular projection for C022. The next independent tests ask about [computing a third class](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) and [equations for all inputs at large depths](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89). Each is separate from the [directed Lean proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/83).

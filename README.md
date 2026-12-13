@@ -4,7 +4,9 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**New result.** Every attainable count occurs for a closed β-normal function in which one binder has two uses, one has none and every other binder has one. The function has a simple type of order three. This reduction is an ordinary proof. [Four-page PDF](output/pdf/once.pdf) · [LaTeX](paper/once.tex) · [Review](reviews/A044.md)
+**Choosing a second solution.** Even with a promise of infinitely many classes and one solution in hand, no program can always halt with a finite list guaranteed to include a different fixed class. This is an ordinary proof. It leaves open what one can do with two inequivalent solutions. [Paper](output/pdf/selection.pdf) · [LaTeX](paper/selection.tex) · [Review](reviews/A048.md)
+
+**Reduction to a smaller family.** Every attainable count occurs for a closed β-normal function in which one binder has two uses, one has none and every other binder has one. The function has a simple type of order three. This reduction is an ordinary proof. [Four-page PDF](output/pdf/once.pdf) · [LaTeX](paper/once.tex) · [Review](reviews/A044.md)
 
 **Lean result.** For `F = λx y₁…yₘ.T`, suppose `x` occurs at most once in `T` and each binder inside `T` binds at most one occurrence. The other outer parameters may repeat. The count is **one** if some iterate erases a fresh input and **infinite** otherwise. Lean checks this criterion. A separate proof shows that no algorithm can always choose the case. [Paper](output/pdf/affine.pdf) · [LaTeX](paper/affine.tex) · [Lean](formal/FrontierResearch/AffineIterates.lean#L341) · [Checks](reviews/C024.md)
 
@@ -20,7 +22,13 @@ In a finite counterexample, [every solution would have to generate each closed t
 
 A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
 
+Even changing both return maps cannot retract all inputs onto that particular subset. [Three test inputs](notes/paired-return.md#1-three-inputs-suffice) already force a contradiction. [Lean bound](formal/FrontierResearch/PairedReturn/Obstruction.lean#L80) · [Exact scope](reviews/A050.md). Other realizations remain open.
+
+A [directed comparison](research/approaches/A047.md) shows that the entire sequence of tagged solutions used for the test below can agree even when infinitely many other classes exist. [Proof checks](reviews/A047.md)
+
 A [test using two solutions](research/approaches/A046.md) tracks selected occurrences through reduction. [Lean](formal/FrontierResearch/FixedDescent/Descent.lean#L77) also checks why generation and nonrecurrence alone cannot force smaller common reducts. [Review](reviews/A046.md)
+
+Even when just one binder is used twice, one fixed class can support arbitrarily many separate changes, while infinitely many others permit none. [Criterion and examples](research/approaches/A051.md) · [Lean test on labelled terms](formal/FrontierResearch/DuplicationGroups/Width.lean#L199) · [Review](reviews/A051.md)
 
 ## Check the proof
 
@@ -32,17 +40,18 @@ python3 scripts/check_formal.py
 
 To include the [finite controls](experiments/records/E001.md) and the repository tests in a clean clone, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path.
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A046.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A051.md)
 
 ## Working papers
 
-Each PDF is built from the linked LaTeX. The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
+Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 24 working papers, editable sources and Lean coverage</summary>
+<summary>All 25 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [Choosing a second closed fixed point](research/approaches/A048.md) | [TeX](paper/selection.tex) | [PDF](output/pdf/selection.pdf) | [Stage reductions](formal/FrontierResearch/Stages.lean). The selection proof is outside Lean. |
 | [One doubled variable suffices](research/approaches/A043.md) | [TeX](paper/once.tex) | [PDF](output/pdf/once.pdf) | [Background compiler](formal/FrontierResearch/Factor.lean#L82). The reduction is outside Lean. |
 | [When an iterate forgets its input](research/claims/C024.md) | [TeX](paper/affine.tex) | [PDF](output/pdf/affine.pdf) | [Erasure criterion](formal/FrontierResearch/AffineIterates.lean). The undecidability proof is outside Lean. |
 | [Counting closed fixed points at orders two and three](research/claims/C023.md) | [TeX](paper/order.tex) | [PDF](output/pdf/order.pdf) | [Decision](formal/FrontierResearch/Order.lean) and [bijection](formal/FrontierResearch/Dispatch.lean) |
@@ -80,22 +89,24 @@ For F = λx.x x and D = λu p.(u u p)(u u p), the term D D P reduces to (D D P)(
 
 ### Build the papers
 
-Use Tectonic 0.17.0 from the repository root. The first build may download standard packages. Build the main article with
+Use Tectonic 0.17.0 from the repository root. Each source also gives the command for a standalone build. The first build may download standard packages. Build the main article with
 
 ```sh
 mkdir -p work/TLCA-25-papers
-tectonic --outdir work/TLCA-25-papers paper/canonical.tex
+SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-Or build all 24 papers in sequence with
+To rebuild all 25 papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers
 for source in paper/*.tex; do
-  tectonic --outdir work/TLCA-25-papers "$source" || exit 1
+  SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers "$source" || exit 1
+  stem=$(basename "$source" .tex)
+  cmp "work/TLCA-25-papers/$stem.pdf" "output/pdf/$stem.pdf" || exit 1
 done
 ```
 
-[Original 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md)
+[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.
