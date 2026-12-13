@@ -266,4 +266,8 @@ At the preceding integration the inventory had 2,402 declarations. [Scope, revie
 
 [Flexible.finite](FrontierResearch/Flexible.lean#L145) obtains one closed Z under finiteness. Every H sending Z to a fixed class has at most one fixed class in its range. [Flexible.infinite](FrontierResearch/Flexible.lean#L163) deduces a β-separated sequence when there is a violation for each Z. [omegaControl](FrontierResearch/Flexible.lean#L261) checks both results on Ω. Existence of a violation from two fixed classes alone is open.
 
-The combined inventory covers 2,458 declarations in 114 modules. [Rigid review](../reviews/A072.md) · [Flexible review](../reviews/A073.md) · [Checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/105)
+These two modules added 56 declarations to the preceding inventory. [Rigid review](../reviews/A072.md) · [Flexible review](../reviews/A073.md) · [Checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/105)
+
+### Two returned labels
+
+[RawChange](FrontierResearch/RawChange/) adds six modules and 121 declarations. [twoLabels](FrontierResearch/RawChange/Inputs.lean#L126) takes the classifier, both return laws and the mixed assignment test as explicit premises. The [review](../reviews/A074.md) distinguishes the ordinary existence argument from the checked implications, and new equations from β. The combined inventory covers 2,579 declarations in 120 modules.
