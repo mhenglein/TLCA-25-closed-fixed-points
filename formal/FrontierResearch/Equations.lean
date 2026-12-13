@@ -176,11 +176,21 @@ theorem keep (k : Separated F) : ∃ x, Keeps F x := by
 
 def Shields (x a b : Closed) := ∀ y : Closed, ¬ Extend x y a b
 
-/-- An arbitrary finite list of inequations can be protected, with no
-    hypothesis on the number of fixed points of any program. -/
-theorem shield (pairs : List (Closed × Closed))
+/-- Stability refers to the two children of the syntax tree separately. -/
+def Stable (P : Closed → Prop) :=
+  ∀ {a b u v : Closed}, Beta a u → Beta b v → P (a ·ₗ b) → P (u ·ₗ v)
+
+theorem stableSplit (l r : List Closed) : Stable (Flexible.Split (Listed l) (Listed r)) := by
+  rintro a b u v e f ⟨w,t,g,h,p,q⟩
+  obtain ⟨rfl,rfl⟩ := T.app.inj g
+  exact ⟨u,v,rfl,h,listClosed _ (.app .refl e) p,listClosed _ (.app .refl f) q⟩
+
+def Detects (R : Rel) := ∃ P : Closed → Prop, Search P ∧ Stable P ∧
+  (∀ a b : Closed, Beta a b → ¬ P (a ·ₗ b)) ∧ ∀ a b, R a b → P (a ·ₗ b)
+
+theorem pairsTest (pairs : List (Closed × Closed))
     (diff : ∀ ab ∈ pairs, ¬ Beta ab.1 ab.2) :
-    ∃ x, ∀ ab ∈ pairs, Shields x ab.1 ab.2 := by
+    Detects (fun a b => (a,b) ∈ pairs) := by
   let test := fun ab : Closed × Closed => Flexible.Split (Listed [ab.1]) (Listed [ab.2])
   let many := fun l : List (Closed × Closed) => fun w => ∃ ab ∈ l, test ab w
   have search (l) : Search (many l) := by
@@ -198,16 +208,30 @@ theorem shield (pairs : List (Closed × Closed))
     obtain ⟨rfl,rfl⟩ := T.app.inj h
     exact diff ab f (((Pointwise.one _ _).mp p).symm.trans
       ((Beta.app .refl e).trans ((Pointwise.one _ _).mp q)))
-  obtain ⟨x,m⟩ := protect (search pairs) dis
+  refine ⟨many pairs,search pairs,?_,dis,?_⟩
+  · rintro a b u v e f ⟨ab,h,p⟩
+    exact ⟨ab,h,stableSplit _ _ e f p⟩
+  · intro a b h
+    exact ⟨(a,b),h,a,b,rfl,ident,(Pointwise.one _ _).mpr (identFixed _),
+      (Pointwise.one _ _).mpr (identFixed _)⟩
+
+/-- An arbitrary finite list of inequations can be protected, with no
+    hypothesis on the number of fixed points of any program. -/
+theorem shield (pairs : List (Closed × Closed))
+    (diff : ∀ ab ∈ pairs, ¬ Beta ab.1 ab.2) :
+    ∃ x, ∀ ab ∈ pairs, Shields x ab.1 ab.2 := by
+  obtain ⟨P,s,t,dis,all⟩ := pairsTest pairs diff
+  obtain ⟨x,m⟩ := protect s dis
   refine ⟨x,?_⟩
   intro ab f y e
   obtain ⟨u,v,h,l,avoid⟩ := m y _ _ e
-  exact avoid ⟨ab,f,u,v,rfl,ident,(Pointwise.one _ _).mpr ((identFixed _).trans h),
-    (Pointwise.one _ _).mpr ((identFixed _).trans l)⟩
+  exact avoid (t h.symm l.symm (all _ _ f))
+
+def Different (F : Closed) : Rel := fun a b => Fixed F a ∧ Fixed F b ∧ ¬ Beta a b
 
 /-- The finite cover supplies the positive test without deciding β.
     It is harmless to accept some unequal pairs outside the fixed set. -/
-theorem separated (fin : ¬ Infinite F) : Separated F := by
+theorem finiteTest (fin : ¬ Infinite F) : Detects (Different F) := by
   obtain ⟨l,all⟩ := finiteCover fin
   let P := fun y : Closed => Listed [y]
   have parts (y : Closed) := partition fin (P := P y) (listClosed _)
@@ -215,18 +239,24 @@ theorem separated (fin : ¬ Infinite F) : Separated F := by
   let Q := fun y => Listed (rest y)
   let test := fun y => Flexible.Split (P y) (Q y)
   refine ⟨StreamGap.AnyOf l test, StreamGap.searchList l (fun y =>
-    Flexible.splitSearch (listSearch _) (listSearch _) (listClosed _) (listClosed _)),?_,?_⟩
+    Flexible.splitSearch (listSearch _) (listSearch _) (listClosed _) (listClosed _)),?_,?_,?_⟩
+  · rintro a b u v e f ⟨y,h,p⟩
+    exact ⟨y,h,stableSplit _ _ e f p⟩
   · rintro a b e ⟨y,_,u,v,h,t,p,w,i,q⟩
     obtain ⟨rfl,rfl⟩ := T.app.inj h
     exact ((Classical.choose_spec (parts y)).1 _ i).2
       (listClosed _ ((Beta.app (m := t) .refl e).trans q) p)
-  · intro a b fa fb n
+  · rintro a b ⟨fa,fb,n⟩
     obtain ⟨y,i,u⟩ := all _ fa
     have r : P y a := (Pointwise.one _ _).mpr u
     have v : Q y b := ((Classical.choose_spec (parts y)).2 b fb).resolve_left
       (fun h => n (u.trans ((Pointwise.one _ _).mp h).symm))
     exact ⟨y,i,a,b,rfl,ident,listClosed _ (identFixed a).symm r,
       listClosed _ (identFixed b).symm v⟩
+
+theorem separated (fin : ¬ Infinite F) : Separated F := by
+  obtain ⟨P,s,_,dis,all⟩ := finiteTest fin
+  exact ⟨P,s,dis,fun a b p q n => all a b ⟨p,q,n⟩⟩
 
 theorem finite (fin : ¬ Infinite F) : ∃ x, Keeps F x := keep (separated fin)
 

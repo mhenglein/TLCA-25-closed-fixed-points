@@ -35,14 +35,16 @@ theorem reads (t : Closed) (w : Nat → Closed) {i n : Nat} (h : i < n) :
 def assign (Z : Closed) (w : Nat → Closed) (a b : Closed) :=
   ∃ i, a = coord i Z ∧ b = w i
 
-/-- No effectivity requirement on the infinite assignment. -/
-theorem finiteUse {w : Nat → Closed} (e : Gen (assign Z w) a b) :
-    ∃ n, ∀ r : Rel, Theory r → (∀ i, i < n → r (coord i Z) (w i)) → r a b := by
+/-- Each extra hypothesis follows from a requirement with a finite index.
+    Only finitely many such indices enter a given derivation. -/
+theorem finiteUse {g : Rel} (e : Gen g a b) (P : Nat → Rel → Prop)
+    (gives : ∀ a b, g a b → ∃ i, ∀ r : Rel, Theory r → P i r → r a b) :
+    ∃ n, ∀ r : Rel, Theory r → (∀ i, i < n → P i r) → r a b := by
   induction e with
   | base h => exact ⟨0, fun _ k _ => k.base h⟩
   | add h =>
-    obtain ⟨i,rfl,rfl⟩ := h
-    exact ⟨i+1, fun _ _ u => u _ (Nat.lt_succ_self _)⟩
+    obtain ⟨i,v⟩ := gives _ _ h
+    exact ⟨i+1, fun r k u => v r k (u _ (Nat.lt_succ_self _))⟩
   | flip _ ih =>
     obtain ⟨i,h⟩ := ih
     exact ⟨i, fun r k u => k.flip (h r k u)⟩
@@ -65,7 +67,11 @@ theorem prefixEq (Z t : Closed) (w : Nat → Closed) {i n : Nat} (h : i < n) :
 
 theorem simultaneous (k : Keeps F Z) (w : Nat → Closed)
     (aF : Fixed F a) (bF : Fixed F b) (e : Gen (assign Z w) a b) : Beta a b := by
-  obtain ⟨n,h⟩ := finiteUse e
+  have req : ∀ a b, assign Z w a b →
+      ∃ i, ∀ r : Rel, Theory r → r (coord i Z) (w i) → r a b := by
+    rintro _ _ ⟨i,rfl,rfl⟩
+    exact ⟨i,fun _ _ u => u⟩
+  obtain ⟨n,h⟩ := finiteUse e (fun i r => r (coord i Z) (w i)) req
   exact k (fill Z n w) a b aF bF (h _ (generated _) (fun _ l => prefixEq Z Z w l))
 
 def mapBody (F : Closed) : Closed :=

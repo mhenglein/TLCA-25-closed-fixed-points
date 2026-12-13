@@ -118,6 +118,9 @@ import FrontierResearch.RawChange.Colors
 import FrontierResearch.RawChange.Patterns
 import FrontierResearch.RawChange.Single
 import FrontierResearch.RawChange.Inputs
+import FrontierResearch.Equations
+import FrontierResearch.EquationStreams
+import FrontierResearch.EquationHistories
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2701,3 +2704,85 @@ import FrontierResearch.RawChange.Inputs
 #print axioms FrontierResearch.RawChange.Inputs.readBothEq
 #print axioms FrontierResearch.RawChange.Inputs.readReturn
 #print axioms FrontierResearch.RawChange.Inputs.twoLabels
+#print axioms FrontierResearch.Equations.Extend
+#print axioms FrontierResearch.Equations.collapse
+#print axioms FrontierResearch.Equations.leaf
+#print axioms FrontierResearch.Equations.combine
+#print axioms FrontierResearch.Equations.run
+#print axioms FrontierResearch.Equations.runBuild
+#print axioms FrontierResearch.Equations.sound
+#print axioms FrontierResearch.Equations.Seen
+#print axioms FrontierResearch.Equations.complete
+#print axioms FrontierResearch.Equations.Checked
+#print axioms FrontierResearch.Equations.checkedSearch
+#print axioms FrontierResearch.Equations.Separated
+#print axioms FrontierResearch.Equations.Keeps
+#print axioms FrontierResearch.Equations.replace
+#print axioms FrontierResearch.Equations.protect
+#print axioms FrontierResearch.Equations.keep
+#print axioms FrontierResearch.Equations.Shields
+#print axioms FrontierResearch.Equations.Stable
+#print axioms FrontierResearch.Equations.stableSplit
+#print axioms FrontierResearch.Equations.Detects
+#print axioms FrontierResearch.Equations.pairsTest
+#print axioms FrontierResearch.Equations.shield
+#print axioms FrontierResearch.Equations.Different
+#print axioms FrontierResearch.Equations.finiteTest
+#print axioms FrontierResearch.Equations.separated
+#print axioms FrontierResearch.Equations.finite
+#print axioms FrontierResearch.Equations.infinite
+#print axioms FrontierResearch.Equations.oneInput
+#print axioms FrontierResearch.Equations.constant
+#print axioms FrontierResearch.Equations.identity
+#print axioms FrontierResearch.Equations.omega
+#print axioms FrontierResearch.EquationStreams.coord
+#print axioms FrontierResearch.EquationStreams.under
+#print axioms FrontierResearch.EquationStreams.fill
+#print axioms FrontierResearch.EquationStreams.reads
+#print axioms FrontierResearch.EquationStreams.assign
+#print axioms FrontierResearch.EquationStreams.finiteUse
+#print axioms FrontierResearch.EquationStreams.prefixEq
+#print axioms FrontierResearch.EquationStreams.simultaneous
+#print axioms FrontierResearch.EquationStreams.mapBody
+#print axioms FrontierResearch.EquationStreams.mapper
+#print axioms FrontierResearch.EquationStreams.unfoldMap
+#print axioms FrontierResearch.EquationStreams.coordMap
+#print axioms FrontierResearch.EquationStreams.fillFixed
+#print axioms FrontierResearch.EquationStreams.Extra
+#print axioms FrontierResearch.EquationStreams.newFixed
+#print axioms FrontierResearch.EquationStreams.into
+#print axioms FrontierResearch.EquationStreams.distinct
+#print axioms FrontierResearch.EquationStreams.notOld
+#print axioms FrontierResearch.EquationStreams.fresh
+#print axioms FrontierResearch.EquationStreams.Adds
+#print axioms FrontierResearch.EquationStreams.finiteControl
+#print axioms FrontierResearch.EquationStreams.twoPairs
+#print axioms FrontierResearch.EquationStreams.omegaExample
+#print axioms FrontierResearch.EquationHistories.Bad
+#print axioms FrontierResearch.EquationHistories.searchBad
+#print axioms FrontierResearch.EquationHistories.delayed
+#print axioms FrontierResearch.EquationHistories.history
+#print axioms FrontierResearch.EquationHistories.store
+#print axioms FrontierResearch.EquationHistories.row
+#print axioms FrontierResearch.EquationHistories.backward
+#print axioms FrontierResearch.EquationHistories.freeze
+#print axioms FrontierResearch.EquationHistories.impose
+#print axioms FrontierResearch.EquationHistories.Independent
+#print axioms FrontierResearch.EquationHistories.included
+#print axioms FrontierResearch.EquationHistories.constantRow
+#print axioms FrontierResearch.EquationHistories.fixedRow
+#print axioms FrontierResearch.EquationHistories.realize
+#print axioms FrontierResearch.EquationHistories.independent
+#print axioms FrontierResearch.EquationHistories.separate
+#print axioms FrontierResearch.EquationHistories.frozenIter
+#print axioms FrontierResearch.EquationHistories.components
+#print axioms FrontierResearch.EquationHistories.noOld
+#print axioms FrontierResearch.EquationHistories.noEnd
+#print axioms FrontierResearch.EquationHistories.pair
+#print axioms FrontierResearch.EquationHistories.finite
+#print axioms FrontierResearch.EquationHistories.conflict
+#print axioms FrontierResearch.EquationHistories.AssignRows
+#print axioms FrontierResearch.EquationHistories.Collision
+#print axioms FrontierResearch.EquationHistories.infinite
+#print axioms FrontierResearch.EquationHistories.returning
+#print axioms FrontierResearch.EquationHistories.omega
