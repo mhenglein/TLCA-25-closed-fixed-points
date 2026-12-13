@@ -339,6 +339,24 @@
       "reviews": [
         "reviews/C010.md"
       ]
+    },
+    {
+      "id": "A009",
+      "title": "Can cancellation separate two origins of a common reduct?",
+      "status": "blocked",
+      "path": "research/approaches/A009.md",
+      "owner": "unassigned",
+      "next_step": "Retain the generation of every marked site and test two probes with an internal left inverse.",
+      "depends_on": [
+        "C003",
+        "C004",
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "research/approaches/A009.md"
+      ],
+      "reviews": []
     }
   ]
 }
