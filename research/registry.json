@@ -182,6 +182,26 @@
         "research/approaches/A005.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "Every solution of a finite counterexample must generate every closed term",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "unassigned",
+      "next_step": "Test whether the generator and nonrecurrence conditions together restrict the possible counts.",
+      "depends_on": [
+        "C005",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Generator.lean",
+        "formal/audit.json",
+        "output/pdf/generator.pdf"
+      ],
+      "reviews": [
+        "reviews/C006.md"
+      ]
     }
   ]
 }

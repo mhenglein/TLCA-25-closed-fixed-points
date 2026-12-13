@@ -20,7 +20,7 @@
 \topline{Partial result \quad 13 December 2026}
 {\LARGE\bfseries\color{ink}Fixed points that generate every closed term\par}
 \medskip
-A term $X$ is a \emph{universal generator} if every closed term $D$ occurs literally in some reduct of $X$. We can choose a different reduction and a different position for each $D$. The term $D$ may itself contain redexes. Reaching just a reduct of $D$ would be a weaker requirement on the witness.
+A term $X$ is a \emph{universal generator} if every closed term $D$ occurs literally in some reduct of $X$. Occurrences may be under binders, up to bound renaming. The reduction and position may vary with $D$. The term $D$ may itself contain redexes. Reaching just a reduct of $D$ would be a weaker requirement on the witness.
 
 \textbf{Theorem.} Suppose a closed combinator $F$ has a finite number of closed fixed points modulo $\beta$, greater than one. Then \emph{every reduct of every closed fixed point is a universal generator}.
 
@@ -28,14 +28,14 @@ Equivalently, if one closed solution cannot generate even one closed term, the n
 
 We use finite untyped terms up to renaming bound variables. A solution is closed and satisfies $F\,X\beq X$. Steps may contract any redex, including under a binder, with capture-avoiding substitution. Write $\many$ for zero or more such steps. No $\eta$ conversion is used. A closed subtree below binders has no references to those binders.
 
-\textbf{Idea.} Suppose $X$ cannot generate $D$. Write $F'=(\lambda z.F)\,D$ for fresh $z$. This changes no fixed class. Now encode $F'$ \emph{before} erasing the argument. The redex that drives each recursion on page 2 can expose $D$ exactly. None of those redexes can occur anywhere in a reduct of $X$. This gives the missing premise of a separation argument recalled on page 3.
+\textbf{Idea.} Suppose $X$ cannot generate $D$. Write $F'=(\lambda z.F)\,D$ for fresh $z$. For every $Z$ we have $F'\,Z\many F\,Z$, so their fixed classes agree. Now encode $F'$ \emph{before} erasing the argument. The redex that drives each recursion on page 2 can expose $D$ exactly. None of those redexes can occur anywhere in a reduct of $X$. This gives the missing premise of a separation argument recalled on page 3.
 
 \sect{1\quad A growing example}
 Let $I=\lambda x.x$, $K=\lambda x\,y.x$, $A=\lambda x.x\,x\,I$ and $X=A\,A$. Its only redex adds one more trailing $I$. All reducts have the form
 \[
                X,\qquad X\,I,\qquad X\,I\,I,\qquad \ldots
 \]
-by induction, since the leftmost $A\,A$ remains the only redex. None has two adjacent abstractions, so none contains $K$. Take $F=\lambda u.X$. It has just one fixed class, by direct computation. The theorem applies even though \emph{no} representative of that class is recurrent. Recurrence means every reduct can reduce back to the starting term. Thus a recurrent term can be reached from every convertible term by confluence, yet none of the displayed terms can return after taking one step.
+by induction, since the leftmost $A\,A$ remains the only redex. None has two adjacent abstractions, so none contains $K$. Take $F=\lambda u.X$. It has just one fixed class, by direct computation. The theorem applies even though \emph{no} representative of that class is recurrent. Recurrence means every reduct can reduce back to the starting term. By confluence every convertible term reduces to a recurrent representative if one exists. It would therefore occur in the displayed list. Each step there strictly increases the number of trailing arguments, so no such representative exists.
 
 The notion of universal generation is the one in \href{https://lmcs.episciences.org/849/pdf#page=17}{David and Nour, p.~17}. Their range problem concerns a different theory. \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19}{Manzonetto et al., p.~19, footnote 6} give a recurrent universal generator. Thus generation is possible, even with recurrence.
 
@@ -79,16 +79,16 @@ The last steps use (1). Stop here. No step inside $D$ is necessary.
 \sect{4\quad Use the separation criterion}
 Since $L(B(X))\many F'\,X\beq X$, the term $B(X)$ is fixed by $G$. Every reduct of $B(X)$ is $B(Y)$ with $X\many Y$, because its outer variable head cannot contract. If $B(Y)$ contains $R_n$, the occurrence must lie inside $Y$. The wrapper adds only a binder and a variable-headed application, whereas $R_n$ is an application headed by an abstraction. Continuing inside that closed occurrence as on page 2 would produce $D$ in a reduct of $X$, a contradiction.
 
-We use the following previously proved criterion from the \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{recurrence proof, pp.~2--3}. For these $P,Q,G$, call $n$ available when some solution of $G$ can reach a term lacking $R_n$ from \emph{each} of its reducts. If $i\ne j$ are available and $T_i\beq T_j$, then $G$ has just one closed fixed class. Here $B(X)$ witnesses every index, with zero further steps.
+We use the following previously proved criterion from the \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{recurrence proof, pp.~2--3}. For these $P,Q,G$, call $n$ available when some fixed $Z$ of $G$ satisfies this condition. For every $Z\many Z'$ there is a $Z'\many W$ with no $R_n$ anywhere in $W$. If $i\ne j$ are available and $T_i\beq T_j$, then $G$ has just one closed fixed class. Here $B(X)$ witnesses every index, with zero further steps.
 
-For clarity, here is how that criterion works in this case. Write $K_Z=\lambda p.Z$. At a common reduct of $T_i,T_j$, the two histories of recursive redexes have disjoint surviving copies. Their children are normal, and the two redexes are distinct. Replacing them by two separate names gives a context $C$ with
+For clarity, here is how that criterion works in this case. Write $K_Z=\lambda p.Z$. At a common reduct of $T_i,T_j$, the two histories of recursive redexes have disjoint surviving copies. Their children are normal, and $w_i,w_j$ are distinct normal forms, so the two redexes are distinct. Replacing them by two separate names gives a context $C$ with
 \[
        C[K_Y,R_j]\beq Y\beq C[R_i,K_Y]
        \qquad\text{for every solution $Y$ of $G$}.
 \]
 Each history allows its own replacement because $K_Y$ satisfies the same unfolding equation. Set $Y=B(X)$. Each side reduces by confluence to a reduct of $B(X)$, so no tracked copy of the opposite seed survives.
 
-Take $N$ larger than the two trace lengths. For fresh $a,b$, set $U_{n,0}(t)=K_t$ and $U_{n,k+1}(t)=\lambda p.B(L(U_{n,k}(t)\,w_n))$. Use $M=C[U_{i,N}(a),U_{j,N}(b)]$. Each $U_{n,N}(Y)\beq K_Y$ for fixed $Y$ by induction. The resulting open term $M$ satisfies $M[a:=B(X)]\beq B(X)$ and $M[b:=B(X)]\beq B(X)$. Indeed, use $N-d$ remaining layers at generation $d$. At a tracked contraction the two truncated expressions are identical. Other contractions copy or discard the marked positions as before. By the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines theorem}, all fillings agree. Yet $M[a:=Y,b:=T_j]\beq Y$ for every solution $Y$, proving uniqueness. See also the \href{\repo/blob/\rev/output/pdf/bohm.pdf}{tracking and substitution inductions}.
+Take $N$ larger than the two trace lengths. For fresh $a,b$, set $U_{n,0}(t)=K_t$ and $U_{n,k+1}(t)=\lambda p.B(L(U_{n,k}(t)\,w_n))$. Use $M=C[U_{i,N}(a),U_{j,N}(b)]$. Each $U_{n,N}(Y)\beq K_Y$ for fixed $Y$ by induction. The resulting open term $M$ satisfies $M[a:=B(X)]\beq B(X)$ and $M[b:=B(X)]\beq B(X)$. Indeed, use $N-d$ remaining layers at generation $d$. At a tracked contraction the two truncated expressions are identical. Other contractions copy or discard the marked positions as before. In each equation the other name is left free, yet the target is closed. Rename that free name to the same fresh variable on each side and apply the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines theorem} to $(\lambda a\,b.M)\,\hole\,\hole$. All fillings agree. Yet $M[a:=Y,b:=T_j]\beq Y$ for every solution $Y$, proving uniqueness. See also the \href{\repo/blob/\rev/output/pdf/bohm.pdf}{tracking and substitution inductions}.
 
 \sect{5\quad Return to the original equation}
 The maps $B,L$ are inverse on fixed classes by (1) and $B(L(U))\beq G\,U$. If there is more than one class, the sequence $L(T_n)$ consists of pairwise inequivalent solutions of $F$. Finite syntax gives the countable upper bound. Finally every reduct of a solution is again a closed solution, so the same argument applies starting at any reduct. \hfill$\square$

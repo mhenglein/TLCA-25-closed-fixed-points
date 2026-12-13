@@ -50,3 +50,11 @@ The [MPSS author PDF, Theorem 4.7, p. 17](https://www.irif.fr/~gmanzone/papers/M
 ### Proofs involving Plotkin terms
 
 R. Statman and H. Barendregt, [author PDF](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf), checked 13 December 2026. SHA-256 `cf917e82ece714be482053eacaf96df7c2104477bb435b2e145d2480b171ff5b`. Theorem 1.5(ii), p. 2, gives a conditional representation when the proposed blocks have yet to be proved disjoint. Definition 2.3 and Proposition 2.4 on pp. 7–8 supply the stage unfoldings used in [A005](../research/approaches/A005.md). The trailing Gₖ stays in the second unfolding. Lemmas 2.7–2.8 and Proposition 2.9 on pp. 9–10 analyze equalities of outputs using standard reductions. That analysis starts from two applications of the constructor. A fixedness proof can start with an arbitrary term as one side.
+
+### Universal generation
+
+* R. David and K. Nour, [About the range property for ℋ](https://lmcs.episciences.org/849/pdf#page=17), LMCS 10(1:3), 21 January 2014, p. 17, remark after Proposition 5.1. Checked 13 December 2026. Their universal generator can produce every closed term as a literal subtree, whereas their weak witness need only exhibit a reduct of the target. The proof of [C006](../research/claims/C006.md) uses the exact target. Their proposition concerns a range problem for ℋ and supplies no counting theorem for pure β.
+* [MPSS, p. 19, footnote 6](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19), gives an example of a recurrent universal generator using an enumerator. This prevents a general inference from generation to nonrecurrence. C005 and C006 use separate sufficient conditions.
+* [TLCA problem 10](https://tlca.di.unito.it/opltlca/problem10.pdf) asks for a uniform generator. That stronger specification fixes one context for all targets. C006 allows arbitrary positions and contexts, and does not invoke a uniform-generation result.
+
+Searches on 13 December 2026 combined universal generators, subterms, recurrence, combinators, closed fixed points and the principal authors. Checks also covered the titles on aiXiv and Hexagon returned by the searches. We did not identify a resolution of the general closed question or establish priority for this criterion. The original 2000 paper remains covered only at abstract level.
