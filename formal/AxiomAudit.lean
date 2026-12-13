@@ -106,13 +106,8 @@ import FrontierResearch.DuplicationGroups.Families
 import FrontierResearch.DuplicationGroups.Selection
 import FrontierResearch.DuplicationGroups.Redirect
 import FrontierResearch.DuplicationGroups.Injection
+import FrontierResearch.LiteralReturn
 import FrontierResearch.LiteralReturn.Compare
-import FrontierResearch.LiteralReturn.Program
-import FrontierResearch.LiteralReturn.Descent
-import FrontierResearch.LiteralReturn.Kernel
-import FrontierResearch.LiteralReturn.Failure
-import FrontierResearch.LiteralReturn.Range
-import FrontierResearch.LiteralReturn.Escapes
 import FrontierResearch.LiteralReturn.Dispatch
 
 #print axioms FrontierResearch.renRen

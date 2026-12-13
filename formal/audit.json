@@ -16485,32 +16485,32 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.raw",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.J",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.value",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.dataAt",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.op",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.applyOp",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16518,7 +16518,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.labels",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16526,7 +16526,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.outs",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16534,12 +16534,12 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Exposed",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.Exposed.boxed",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16547,36 +16547,36 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Address",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.last",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.program",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.sameNumber",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.noAnchor",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16584,7 +16584,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.lastMatch",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16592,28 +16592,28 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.Source",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.Pending",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.casesRed",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.sourceUnique",
-      "module": "FrontierResearch.LiteralReturn.Program",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16621,17 +16621,17 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Test",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.Below",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.valueNotI",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16639,7 +16639,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.slots",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16648,7 +16648,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.tagged",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16656,17 +16656,17 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Score",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.Smaller",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.exposed",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16675,7 +16675,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.pendingNo",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16683,7 +16683,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.sameScore",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16692,7 +16692,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.assign",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16701,7 +16701,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.score",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16710,7 +16710,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.scoreAt",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16719,14 +16719,14 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.listed",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.scorePair",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16735,7 +16735,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.step",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16744,7 +16744,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.weights",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16753,7 +16753,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.descend",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16762,7 +16762,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Script.compareValues",
-      "module": "FrontierResearch.LiteralReturn.Descent",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16771,12 +16771,12 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.transportSwap",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.notDiagonal",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16784,12 +16784,12 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.flipE",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.transE",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16797,7 +16797,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.classSame",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16805,7 +16805,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.countClass",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16814,7 +16814,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.reflects",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16823,17 +16823,17 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.Link",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.Covers",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.linked",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16841,7 +16841,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.congrValue",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16849,7 +16849,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.swapValue",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16857,7 +16857,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.preserves",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16865,7 +16865,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.kernel",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16874,7 +16874,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.dataEquations",
-      "module": "FrontierResearch.LiteralReturn.Kernel",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16882,7 +16882,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.singleton",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16891,7 +16891,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.probeMove",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16900,7 +16900,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.countProbe",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16909,7 +16909,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.forced",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16918,12 +16918,12 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.ReturnsAt",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.noThird",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16932,7 +16932,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.noLaws",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16941,7 +16941,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.noRetraction",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16950,7 +16950,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.control",
-      "module": "FrontierResearch.LiteralReturn.Failure",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16959,7 +16959,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.separateBox",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16967,7 +16967,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.joinBox",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -16975,7 +16975,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.leave",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16984,12 +16984,12 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.weaken",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.listedJoin",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -16998,7 +16998,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.readTag",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17007,7 +17007,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.offImage",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17016,7 +17016,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.succeeds",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17025,7 +17025,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.recovers",
-      "module": "FrontierResearch.LiteralReturn.Range",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17034,17 +17034,17 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.candidate",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.next",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.candidateApply",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17052,7 +17052,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.onData",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17060,7 +17060,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.dataCount",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17069,22 +17069,22 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.template",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.payload",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.escape",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": []
     },
     {
       "name": "FrontierResearch.LiteralReturn.plugTemplate",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17092,7 +17092,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.plugPayload",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17100,7 +17100,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.fixedEscape",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17108,7 +17108,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.stopsEscape",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17116,7 +17116,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.noWitness",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17124,7 +17124,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.pendingImpossible",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -17132,7 +17132,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.noDatum",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17141,7 +17141,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.outside",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17150,7 +17150,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.distinctEscapes",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -17159,7 +17159,7 @@
     },
     {
       "name": "FrontierResearch.LiteralReturn.infiniteOutside",
-      "module": "FrontierResearch.LiteralReturn.Escapes",
+      "module": "FrontierResearch.LiteralReturn",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
