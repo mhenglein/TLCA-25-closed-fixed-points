@@ -12611,6 +12611,242 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Across.commute",
+      "module": "FrontierResearch.DuplicationGroups.Across",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Across.changeFrom",
+      "module": "FrontierResearch.DuplicationGroups.Across",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Across.token",
+      "module": "FrontierResearch.DuplicationGroups.Across",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Across.readToken",
+      "module": "FrontierResearch.DuplicationGroups.Across",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Across.sameProgram",
+      "module": "FrontierResearch.DuplicationGroups.Across",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Across.missesDirect",
+      "module": "FrontierResearch.DuplicationGroups.Across",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.fixedOne",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.fixedSub",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.closed",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.boxes",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.rightItem",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.Compared",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.descend",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.find",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.shorten",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Bilateral.disjoint",
+      "module": "FrontierResearch.DuplicationGroups.Bilateral",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.triple",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.exclude",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.noBridge",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.distinct",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.projected",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.direct",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.noAxes",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.atMostOne",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.sharp",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.projectedSharp",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.further",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DuplicationGroups.Distinct.control",
+      "module": "FrontierResearch.DuplicationGroups.Distinct",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

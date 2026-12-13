@@ -78,6 +78,9 @@ import FrontierResearch.DuplicationGroups.Normal
 import FrontierResearch.DuplicationGroups.Rows
 import FrontierResearch.DuplicationGroups.Unary
 import FrontierResearch.DuplicationGroups.Views
+import FrontierResearch.DuplicationGroups.Across
+import FrontierResearch.DuplicationGroups.Bilateral
+import FrontierResearch.DuplicationGroups.Distinct
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1825,3 +1828,31 @@ import FrontierResearch.DuplicationGroups.Views
 #print axioms FrontierResearch.DuplicationGroups.Views.bind
 #print axioms FrontierResearch.DuplicationGroups.Views.apply
 #print axioms FrontierResearch.DuplicationGroups.Views.subst
+#print axioms FrontierResearch.DuplicationGroups.Across.commute
+#print axioms FrontierResearch.DuplicationGroups.Across.changeFrom
+#print axioms FrontierResearch.DuplicationGroups.Across.token
+#print axioms FrontierResearch.DuplicationGroups.Across.readToken
+#print axioms FrontierResearch.DuplicationGroups.Across.sameProgram
+#print axioms FrontierResearch.DuplicationGroups.Across.missesDirect
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.fixedOne
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.fixedSub
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.closed
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.boxes
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.rightItem
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.Compared
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.descend
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.find
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.shorten
+#print axioms FrontierResearch.DuplicationGroups.Bilateral.disjoint
+#print axioms FrontierResearch.DuplicationGroups.Distinct.triple
+#print axioms FrontierResearch.DuplicationGroups.Distinct.exclude
+#print axioms FrontierResearch.DuplicationGroups.Distinct.noBridge
+#print axioms FrontierResearch.DuplicationGroups.Distinct.distinct
+#print axioms FrontierResearch.DuplicationGroups.Distinct.projected
+#print axioms FrontierResearch.DuplicationGroups.Distinct.direct
+#print axioms FrontierResearch.DuplicationGroups.Distinct.noAxes
+#print axioms FrontierResearch.DuplicationGroups.Distinct.atMostOne
+#print axioms FrontierResearch.DuplicationGroups.Distinct.sharp
+#print axioms FrontierResearch.DuplicationGroups.Distinct.projectedSharp
+#print axioms FrontierResearch.DuplicationGroups.Distinct.further
+#print axioms FrontierResearch.DuplicationGroups.Distinct.control

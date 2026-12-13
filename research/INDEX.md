@@ -208,7 +208,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A051: Can one repeated parameter bound the number of independent changes?](../research/approaches/A051.md) (completed)
   - Owner: unassigned
-  - Next: Use A055 to test separation of different projected indices.
+  - Next: Test the effect of changing the observer while holding the seed fixed.
 
 - [A052: What must a third-class selector do on a singleton?](../research/approaches/A052.md) (completed)
   - Owner: unassigned
@@ -224,7 +224,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A055: Where the padded solutions of the unchanged construction can land](../research/approaches/A055.md) (completed)
   - Owner: unassigned
-  - Next: Compare projections with each other at distinct indices.
+  - Next: Can one dispense with inverse maps if the observer reaches just two selected targets?
 
 - [A056: Distinguishing all simultaneous changes of two or more inputs](../research/approaches/A056.md) (completed)
   - Owner: unassigned

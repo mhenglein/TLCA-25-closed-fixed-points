@@ -1658,7 +1658,7 @@
       "status": "completed",
       "path": "research/approaches/A051.md",
       "owner": "unassigned",
-      "next_step": "Use A055 to test separation of different projected indices.",
+      "next_step": "Test the effect of changing the observer while holding the seed fixed.",
       "depends_on": [
         "A046",
         "A047",
@@ -1821,7 +1821,7 @@
       "status": "completed",
       "path": "research/approaches/A055.md",
       "owner": "unassigned",
-      "next_step": "Compare projections with each other at distinct indices.",
+      "next_step": "Can one dispense with inverse maps if the observer reaches just two selected targets?",
       "depends_on": [
         "C022",
         "A043",
@@ -1840,6 +1840,9 @@
         "formal/FrontierResearch/DuplicationGroups/Exclusion.lean",
         "formal/FrontierResearch/DuplicationGroups/Views.lean",
         "formal/FrontierResearch/DuplicationGroups/Normal.lean",
+        "formal/FrontierResearch/DuplicationGroups/Across.lean",
+        "formal/FrontierResearch/DuplicationGroups/Bilateral.lean",
+        "formal/FrontierResearch/DuplicationGroups/Distinct.lean",
         "formal/audit.json",
         "results/duplication-groups/declarations.txt"
       ],
