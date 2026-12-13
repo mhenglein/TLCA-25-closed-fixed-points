@@ -97,8 +97,8 @@ The two associated pairs of a link are E-related.
 ### Why the list has the required literal reductions
 
 For a Church input numbered i, use the quotient k by two to select the
-link, then its parity to select the side. Use k modulo eight for kind
-and order. Choose a pair (u,v) by an enumeration on the quotient by
+link, then its parity to select the side. Write k modulo eight as 2l+r with l from zero through three
+and r a bit. Use line l+1 above and reverse it exactly when r is one. Choose a pair (u,v) by an enumeration on the quotient by
 eight. For example take the first projection of a primitive recursive
 pairing of two naturals to repeat each code infinitely often. Enumerate
 pairs of closed bracketed S,K,I expressions, using I at malformed
@@ -137,6 +137,47 @@ addresses (k,side) have different normal numerals, and all numerals
 have two initial binders so differ from I. This is the use of
 [A025 §1](../research/approaches/A025.md). A program merely convertible
 to the right tag would not establish the stop property.
+
+### The same program supplies both hypotheses
+
+Here are the assignments for [Dispatch.Table](../formal/FrontierResearch/LiteralReturn/Dispatch.lean).
+Take s = λn f x.f (f (n f x)) and d = λn f x.f (n f x). At (k,side)
+use the normal Church numeral for i = 2k + side as marker. Induction
+on k using the two definitions gives the number conversion. The normal
+forms distinguish both k and side. As selector one may use t σ r₀
+where r₀,…,r₁₅ are the sixteen projections and
+σ = λw.w r₁ … r₁₅ r₀. Thus the open selector applied to sixteen
+variables equals variable i modulo sixteen. After unrolling Θ and
+substituting t the body is literally that selector application with the
+sixteen B terms in place of the variables, applied to t. The chosen B
+is the constant abstraction on the indicated tag. These are precisely
+the conditions of `Builds`. The checked `stops` proof allows all
+reductions, including reductions in unchosen branches and under their
+binders before selection.
+
+At each address take `fst,snd` from the following table, where u(t),v(t)
+are the two coordinate expressions for that precise t. A and B
+denote kinds of tags. The row entries give the associated raw pairs.
+
+| Line | First endpoint before reversing | Second endpoint before reversing |
+| --- | --- | --- |
+| 1 | D at (u(t),u(t)) | D at (I,I) |
+| 2 | D at (I,δ) | D at (δ,I) |
+| 3 | A at (u(t),v(t)) | D at (u(t),v(t)) |
+| 4 | B at (u(t),v(t)) | D at (u(t),v(t)) |
+
+An A at p uses Z(p), a B at p uses Z(p*). In the last two rows
+the two numerical expressions t differ, but the quotient used for
+decoding is the same. Hence both coordinates convert across a link.
+In the other rows E follows by its definition. This gives the
+`literal` and `pair` fields. For any requested u,v choose the pair
+code first and then the desired residue. At both addresses the
+coordinate expressions convert to those u,v, so congruence under
+all the literal templates gives `Has` for each requested link.
+[Dispatch](../formal/FrontierResearch/LiteralReturn/Dispatch.lean)
+derives `Script` and `Covers` from these conditions on the same list.
+The arithmetic, enumeration and instantiation of the finite templates
+are ordinary mathematics.
 
 ## 3. The kernel and the test for all return maps
 
@@ -255,8 +296,8 @@ gives Sₖᵢ = itemₖᵢ(R(Xᵢ)). Every earlier level transports this answer
 back to level zero by the item expansion. Hence λa.S₀ is U Xᵢ or
 V Xᵢ, respectively, as an open equality.
 
-For the converse diagram take the links in the opposite order,
-start at Sₕ = itemₕ(R(X)), and use Yₖᵢ = d(xᵢ,yᵢ). At all defaults
+For the converse diagram choose new increasing levels with
+Pₖᵢ = d(pᵢ) and Qₖᵢ = R(r(pᵢ)). Start at Sₕ = itemₕ(R(X)), and use Yₖᵢ = d(xᵢ,yᵢ). At all defaults
 (xᵢ,yᵢ) = pᵢ the term is U X or V X. At X = r(pᵢ) varying just
 (xᵢ,yᵢ) gives J(d(xᵢ,yᵢ)). Substituting disjoint raw T blocks for
 the input variables proves precisely the families of issue 95.
@@ -268,9 +309,12 @@ does not imply a contradiction or the range law.
 
 For a closed X, U X = c(p) implies X = Z(p). To see this, use the
 [C021 path description](../research/claims/C021.md) on A(X) and D(p).
-Work on β-classes. Every nontrivial link incident with an A-tag has
-an argument Z(q). Distinct tag kinds are disjoint, so leaving A(X)
-requires X = Z(q). The data equation and exact kernel give q E p.
+On syntax, A(X) is an abstraction while every list program is an
+application. Thus the first step to a different vertex must be a join.
+It cannot join D(p). A join to a list program cannot be pending, by
+the application root in that case. It must expose kind A, since pairs
+project and tag numbers differ. Projecting this join gives X = Z(q)
+for the actual associated pair q. The data equation and exact kernel give q E p.
 Since reversal preserves E, Z(q) = Z(p). Conversely X = Z(p) gives
 both answers by the data equations. The same path argument also
 shows U is injective. If A(X) and A(Y) start and end a path with
@@ -291,7 +335,9 @@ terms with the J templates expanded under fresh binders.
     K = λd z.T(J(B(d d z)),J(A(d d z))),
     Xᵢ = K K eᵢ,    i ≥ 0.
 
-Both head steps exhibit the fixed equation. We show that no Xᵢ is
+Both head steps exhibit the fixed equation.
+[Escapes](../formal/FrontierResearch/LiteralReturn/Escapes.lean) checks
+these stops and the descent that follows. We show that no Xᵢ is
 a datum, and that distinct indices give distinct classes. Suppose
 otherwise and take a smallest common reduct among comparisons
 Xᵢ with Z(p) and Xᵢ with Xⱼ for i ≠ j. Factor reductions from Xᵢ or Xⱼ.
@@ -303,7 +349,8 @@ the binder. The stage body remains an application, and its operator
 is either an abstraction or an application by the stage views, so
 it cannot have the required variable operator. Thus the two sides
 of the minimal comparison must both come from T. Recover their first
-slots at a strictly smaller common endpoint. They compare J(B(Xᵢ))
+slots at a strictly smaller common endpoint by
+[encSmaller](../formal/FrontierResearch/TwoClasses/Return.lean). They compare J(B(Xᵢ))
 with J(D(p)) or J(B(Xⱼ)).
 
 Apply [Links.extract](../formal/FrontierResearch/Links.lean) to the
@@ -324,3 +371,122 @@ the data and in total, since finite syntax gives the upper bound.
 This computation does not claim that the Xᵢ exhaust the extra classes.
 It counts every solution, irrespective of how its representative was
 built.
+
+## 6. More links, even for infinitely many inputs
+
+This section is an ordinary proof. It uses a different anchor from §3.
+It allows the program to attach arbitrary inputs, subject to the
+following two exclusions. As before the listed programs must stop with
+a unique number last or at a reduct of the indicated literal tag.
+Assign a pair to each endpoint so that the two assigned pairs at a
+level are E-related. Keep the three old types of endpoints with their
+old assignments. Also allow a computably enumerable collection of
+extra endpoints A(X), B(X), assigned a pair t. Write j = 2,3.
+Assume for **each** extra endpoint that
+
+* t is outside both E-classes of pⱼ,
+* in kind A, X differs from Z(pⱼ) for both j, and in kind B, X
+  differs from Z(pⱼ*) for both j.
+
+The second bullet permits many other data. The exclusions are
+hypotheses about the finished terms, with no assumed effective
+inequality test. A sufficient way to verify them is to attach inputs
+known to be outside the data to a fixed pair away from the two probes.
+
+**Conclusion.** Again no M can take the required values at the two
+probes and always land among the labels, even if M need only do so
+on slot inputs. The test input can depend on the enlarged program. The extra endpoints are
+listed with their kind, argument and weight assignment. For their
+exposures use the actual argument expression inside each tag.
+
+Use the [two adaptive matches](general-return.md#choosing-the-two-hidden-arguments).
+For a closed waiting term w write b = w (λx y.x), b′ = w (λx y.y) and
+Y = T(b,b′). For each j allow a mark on two entire shapes with closed
+slot pairs corresponding to Y and Z(pⱼ), in either column order and
+with simultaneous reversal allowed. Test the slots up to β. Write ≈ⱼ
+for existence of such matched reducts. These tests are computably
+enumerable. They respect conversion on either side. For instance a
+wrapper consumed by an application can be exposed on the other side,
+then both inner shapes use the reversed row. When Y = Z(pⱼ) the
+marked terms at every site are convertible by slot recovery, so ≈ⱼ
+implies conversion in that case.
+
+Use the same totalizer and program recursion theorem as in the linked
+construction to make w search using its own finite code. Search for
+either kind of event, with a fixed order for ties.
+
+1. For an extra endpoint of kind A find X ≈ⱼ Z(pⱼ). For kind B use
+   X ≈ⱼ Z(pⱼ*). On either success return the Church pair of the two
+   slots of Z(pⱼ), in **forward** order.
+2. Find an abstraction reduct of w. On success return Ω = δ δ.
+
+The first win would give Y = Z(pⱼ) and contradict the second bullet.
+The second would give w = Ω, impossible by confluence. Hence neither
+wins. In particular b,b′ have no abstraction reduct. They cannot
+equal any label, all of which reach an abstraction.
+
+Now use the §3 induction separately for each j with the indicator of
+pⱼ and match ≈ⱼ. Normal terms and tags have the same comparison rules.
+At a whole mark on two pending programs the last arguments would
+include a term convertible to b or b′. Neither can equal a numeral.
+For two original exposures of the same kind A or B, a whole mark
+in the slot comparison is likewise impossible. An internal mark on
+pending open slots cannot have both positions closed. The stage and
+tail proof still applies. In particular at a visible operator a last
+argument headed by the free a cannot be a closed position. Two extra
+exposures have weight zero. An extra exposure and an original exposure
+of the same kind could differ in weight only if the original has
+assigned pair E-related to pⱼ. In that event its coordinate classes
+are precisely the two probe coordinates. Projecting the tag gives
+exactly the excluded event 1. Thus every comparison preserves this
+indicator. Since M Y ≈ⱼ M Z(pⱼ) for both j, any label returned at Y
+would have to belong to both probe classes. This is impossible.
+
+### A concrete enlarged test
+
+Let S consist of all terms equal to one of the following.
+
+* A closed β-normal form or Ω.
+* T(a,b) with either slot having a head normal form, having a reduct
+  with two initial binders, or being equal to Ω.
+
+Add A(X) linked to D(r) and B(X) linked to D(r*) for X in S,
+where r = (I,e₄). The set is computably enumerable. One may enumerate
+finite certificates on codes with fallback I if a bounded check fails.
+Give each code infinitely many trials with unbounded bounds. Decode
+the resulting X only inside its tag, so the last-number proof in §2
+still applies, with four more ordered links in the residue schedule. The new
+selector has twenty-four projections.
+Neither the kernel nor the term doing this decoding is needed by the
+certificate test.
+
+No T has a normal form, by the four slot shapes, and each reaches a
+wrapper. Further, every J value reaches exactly one leading binder
+with a body having no head normal form, by the
+[stage calculation](../research/approaches/A024.md). Hence S misses
+all data by slot recovery. For the equality proof of §3, two extra
+exposures of the same kind have equal weight. One extra and one
+original exposure of that kind cannot meet by ordinary conversion.
+This verifies the exact kernel, and §4 still applies. The range law
+now holds at every datum and every member of S, including T(I,I).
+In fact these are all successes by the path argument of §5, since
+all incident A tags have argument in those two sets. The map sends
+T(I,I) to the proper cycle indexed by r and r*. Thus exchange on all
+inputs need not commute with the proposed retraction.
+
+The same Xᵢ of §5, using the enlarged J, still give infinitely many
+distinct fixed classes outside the data. Each Xᵢ is a T with literal
+J values in both positions, so it cannot be in S. A join to a new B
+tag would force that membership, and all the other cases of the
+minimality proof are unchanged. The adaptive test above excludes
+**every** replacement of the two return maps for this enlarged C.
+
+The exclusions matter. For example, adding the link from A(Z(p₂))
+to D(r) would contradict the required kernel by the original data
+equation. More generally an arbitrary-input assignment as in
+[A017](../research/approaches/A017.md) includes inputs equal to
+the probes. It cannot be put under the extra-endpoint hypotheses
+merely by treating it as a list of syntactically different terms.
+An arbitrary application may compute a probe and have other pending
+stops that do not satisfy §2. The induction does not permit replacing
+such an application by any convenient convertible representative.
