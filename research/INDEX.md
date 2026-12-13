@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find a closed inverse on one successive range or a periodic parameter with exactly the specified kernel.
 
+- [A018: Adjoin fixed equations while preserving enumerable inequations](../research/approaches/A018.md) (completed)
+  - Owner: unassigned
+  - Next: Use only actual β-proofs of fixedness for the original problem. Test whether the guarded history can return to its starting class.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
