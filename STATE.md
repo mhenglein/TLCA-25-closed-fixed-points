@@ -270,3 +270,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Uniformly separated complete orbits
 
 [Issue 61](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/61) · Codex TLCA25 / uniform · base d67c194 with 2d7c556 integrated. [A034](research/approaches/A034.md) produces a single closed family separating inputs distinguished by an observer into two different components. For an injective nonidentity action the stronger family embeds all closed classes times the integers. This applies even to an injective function with one periodic class. See [the review](reviews/A034.md) for the choice of the missed input and the distinction from fixedness. This is an ordinary proof. Q001 is open. All issue 61 paths released at handoff.
+
+## Reading copy and integrated branches
+
+[Issue 62](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/62) · Codex TLCA25 / catalog · base 2d7c556 with 48cc579 integrated. The [working paper](output/pdf/canonical.pdf) and [editable LaTeX](paper/canonical.tex) lead the [catalogue](README.md#working-papers). The [inventory](reviews/catalog.md) covers all merged branches, retained notes and the new clean build of the main article. No mathematical claim changes. [Q001](research/questions/Q001.md) remains open. All issue 62 paths released at handoff.

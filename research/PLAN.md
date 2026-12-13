@@ -230,3 +230,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A034 · Uniform orbits
 
 13 December 2026 · [issue 61](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/61) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0e82d1335a5bc2762662156c80e350bb25bb3ac3/research/approaches/A034.md). [A034](approaches/A034.md) enforces tests on whole families of maps by choosing the appropriate terminal function from one finite witness. For an injective nonidentity action, distinct times have disjoint images. The next question is whether the presence of a second fixed point gives a return to the same time by some different operation. The embedding alone holds with just one periodic class.
+
+### Keep the public reading copy current
+
+13 December 2026 · [issue 62](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/62) · [verification](../reviews/catalog.md). Maintain one editable LaTeX source per paper and its matching PDF on public main. Keep [the scoreboard PDF](../output/pdf/canonical.pdf) and direct README links stable. Rebuild changed sources, inspect their output and check public files after integration. This publication work leaves the next mathematical question in [A034](approaches/A034.md) open.

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this template, cite the repository and the exact commit used. Cite original scientific sources separately."
-title: "Frontier research template"
+message: "Cite the specific working paper and commit used. The question remains open. Cite prior results at their original sources."
+title: "TLCA 25: Closed fixed points under beta conversion"
 type: software
 authors:
   - family-names: Henglein
     given-names: Marcus
-repository-code: "https://github.com/mhenglein/frontier-research-template"
+repository-code: "https://github.com/mhenglein/TLCA-25-closed-fixed-points"
 license: MIT
