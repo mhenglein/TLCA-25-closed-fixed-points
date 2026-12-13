@@ -49,7 +49,7 @@ disjoint block T(aᵢ,bᵢ) or T(bᵢ,aᵢ). Put dᵢ = (c(pᵢ),c(pᵢ*)).
 Writing H[r] for replacement of x,y by the components of r, one has
 
     H(d₁,…,dₘ)                    = c(x,y)       with x,y free,
-    H[pᵢ](d₁,…,dᵢ₋₁,(a,b),dᵢ₊₁,…,dₘ) = U T(a,b)   with a,b free, for each i.
+    H[pᵢ] (d₁,…,dᵢ₋₁,(a,b),dᵢ₊₁,…,dₘ) = U T(a,b)   with a,b free, for each i.
 
 The first line is a single equality of open terms. The second changes one
 group at a time with all other groups fixed. H may be found by search
@@ -60,8 +60,9 @@ Under both [return laws](../research/claims/C016.md), the same proof
 gives a second term for V with c(y,x) on the first line and V T(a,b)
 on the second, for the **same** dᵢ and pᵢ. Indeed the range law for U,V
 and reversal invariance of E give V Z(p) = c(p*). Apply the theorem
-to the reversed classifier with the order of its two slots reversed,
-then exchange the variable names. One can also use the same argument
+to c′(x,y) = c(y,x) and U′ X = V (L X), where L X = λz.z X.
+Then exchange the two slot variables in each group, using
+L T(a,b) = T(b,a). One can also use the same argument
 with V in place of U and q* in place of q.
 
 ## 2. A waiting term with small reducts
@@ -88,8 +89,13 @@ closed λ-program F. Given d,p and the Church numeral for j, test by
 bounded simulation whether program e on e has succeeded within j steps.
 On success decode its output as a closed term. On failure return
 d d ⟨p,j+1⟩, with the last entry the next Church numeral.
-Use a total numeral computation and a Boolean branch, leaving the
-unchosen branch untouched. On failure this gives **forward reduction**
+Use [primitive recursion on numerals](../sources/README.md#two-successive-classifiers)
+for the finite computation. For instance encode a machine configuration
+by a state and two stacks in a fixed base. One transition uses a finite
+table, quotient and remainder. Freeze a halted configuration and iterate
+j times. The output can be a numeral coding the Church tree, assembled
+by primitive recursion over its finite syntax. Use a Boolean branch,
+leaving the unchosen alternative untouched. On failure this gives **forward reduction**
 to that expression on literal numerals. For instance, the bounded predicate
 can be computed on the numeral before supplying the branches. Confluence
 gives reduction to its normal Boolean and the successor reduces to the
