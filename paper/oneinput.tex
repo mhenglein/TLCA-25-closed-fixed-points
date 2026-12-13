@@ -75,13 +75,17 @@ violating~\eqref{eq:one} for each $Z$. We do not know how to do this.
 \newpage
 \section{How a successful search supplies its own answer}
 
-The argument uses Ershov’s recursion theorem for precomplete numberings
-in its familiar closed-term setting~\cite[pp.~2--4]{bt}. Here is the
-direct construction, to specify exactly which input is quoted.
+Closed terms modulo $\beta$ give a precomplete numbering. Thus a
+partial computable search has a total computable extension up to
+$\beta$ on its domain. Ershov's recursion theorem gives a fixed code for
+that extension modulo $\beta$. See also the direct partial-function
+form~\cite[pp.~2--4, Thm.~3.3]{bt}. We give the construction to specify
+which input is quoted.
 
 \begin{lemma}\label{lem:code}
-Given a search on the syntax of a closed term that returns a closed term
-on success, one can construct $Z$ as in the proof of Theorem~\ref{th:one}.
+For each partial computable search on closed syntax with closed
+answers, there is a closed $Z$ such that if the search on the code of $Z$
+returns $W$, then $Z\eqb W$.
 \end{lemma}
 \begin{proof}
 Use finite trees for data and write $\overline d$ for the closed literal
@@ -90,16 +94,16 @@ a search state. From $d$ it computes the syntax of the application of the
 term coded by $d$ to $\overline{(d,0)}$. All it needs is the constructor for
 application and the code of a literal.
 
-The program runs the test at state $i$ on this computed syntax. At a
-miss it calls itself on $(d,i+1)$. At a hit it interprets the proposed
+At state $i$, simulate the search for $i$ steps on that syntax. At a
+miss call the program on $(d,i+1)$. At a hit interpret the proposed
 answer. This is ordinary recursion. For the recursive call, a body $V$
 taking its own continuation first may use $P P$ with
 $P=\lambda p.V(p p)$, since $P P\red V(P P)$. The finite tests are
 computations on codes. All of these finite operations are representable on binary data. The answer can be given as a finite tree of
 applications over a combinator basis, evaluated by recursion on that
 tree. Bracket abstraction supplies a representative for each closed
-term. Both output equations are invariant under changing
-representatives.
+term. In Theorem~\ref{th:one}, replacing $H$ or $W$ by an equivalent
+representative preserves both tests. We never replace the quoted input.
 
 Now let $d$ be the code of $M$ and set $Z=M\,\overline{(d,0)}$.
 Every state tests the syntax of this very $Z$. After $i$ consecutive
@@ -226,7 +230,7 @@ TLCA List of Open Problems, 25 (2014).
 \bibitem{ib} B. Intrigila and E. Biasone. \href{https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/on-the-number-of-fixed-points-of-a-combinator-in-lambda-calculus/54D130CA960CB5E191A7C6FB9B97181D}{On the number of fixed points of a combinator in lambda calculus}. \emph{Math. Struct. Comput. Sci.} 10 (2000), 595--615.
 \bibitem{bt} H. Barendregt and S. A. Terwijn.
 \href{https://www.math.ru.nl/~terwijn/publications/fixthm-addition.pdf}{Fixed point theorems for precomplete numberings}.
-Author copy (2020), Def.~2.1 and Thm.~3.1.
+Author copy (2020), Def.~2.1 and Thms.~3.1, 3.3.
 \bibitem{mpss} G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
 \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf}{The fixed point property and a technique to harness double fixed point combinators}.
 \emph{J. Logic Comput.} 29 (2019), 831--880.
