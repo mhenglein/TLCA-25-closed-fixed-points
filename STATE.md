@@ -230,3 +230,11 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## An exact equality criterion
 
 [Issue 51](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/51) · Codex TLCA25 / links · base d7af56e with aefaae9 integrated. [C021](research/claims/C021.md) gives a path at every common output endpoint and the converse by forward expansions. The [paper](output/pdf/links.pdf) and [reviews](reviews/C021.md) cover the individual bound and the unrestricted parameter syntax. There is no decision algorithm for the generated equivalence claimed here. All issue 51 paths released at handoff.
+
+## Disjoint comparisons inside a classifier
+
+[Issue 52](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/52) · Codex TLCA25 / ordered · base d7af56e with fe6ee9e integrated. [A027](research/approaches/A027.md) refines C021 to an alternating path with disjoint joining terms of strictly smaller total size. Its converse realizes an ordered certificate. Combining adjacent joins can still cost arbitrarily more nodes. The [review](reviews/A027.md) covers the pending binder and the number of items in the tail. This is an ordinary proof. All issue 52 paths released at handoff.
+
+## Two lists and a spare argument
+
+[Issue 53](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/53) · Codex TLCA25 / layers · base aefaae9 with 6296292 integrated. [A028](research/approaches/A028.md) merges each of the tested rotations for all closed arguments, while protecting n prescribed fixed classes. One more unused argument gives infinitely many other classes and cycles of each positive period. This is an [ordinary proof](reviews/A028.md) about specified implementations. It leaves Q001 open. All issue 53 paths released at handoff.
