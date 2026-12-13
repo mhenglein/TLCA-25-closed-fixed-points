@@ -1292,3 +1292,94 @@ its argument. Check finite cycles of these pairs, with the operator
 exposing an abstract constructor. Verify the test both for Z and for
 a recursive call in which the last argument supplies the operator.
 Probe the test with a call inspecting its last argument first.
+
+## Simultaneous repair by finite cycles of pairs
+
+**Ordinary theorem.** The two-argument version can absorb Z(v) for
+every closed v, and a larger family in which even the operator of
+the next call is computed from the current argument. The tagged
+points, the earlier tests and their distinctions remain. In particular
+the supplied A and B remain distinct. No second classifier is used.
+
+### Construction and test
+
+Make the following change to the selector before tying the recursion:
+
+    i = Θ (λp t.t I (test(p,t)) t).
+
+Here p is a local recursive variable. The syntax simulation uses the
+new text. At each actual Church index t the prefix t I acts as I up
+to β. The branch selection before the final t is still exact: with
+the branch abstractions replaced by fresh variables the prefix
+reduces to the chosen variable by weak head steps. At a free index
+z, however, the operator i reduces to λz.z I (test(i,z)) z.
+In particular the body keeps head z with three arguments.
+
+Write π₁ = λx y.x and π₂ = λx y.y. Use a fresh free symbol h for
+the following closed constructor in a new test, separate from the
+previous use of h:
+
+    L = λs t b d.B_b(λc.(s t π₁) (s t π₂) c (c c)).
+
+Take a finite nonempty cyclic sequence of triples Oⱼ,Tⱼ,Sⱼ open
+only in h. Check ordinary open β proofs, with indices modulo length,
+
+    Oⱼ =β h Sⱼ,
+    Sⱼ Tⱼ π₁ =β Oⱼ₊₁,        Sⱼ Tⱼ π₂ =β Tⱼ₊₁.
+
+Use * for h := L. For any accepted position the new choice is
+
+    Z(O,T) = λc.O* T* c (c c).
+
+Split the proof row again by parity. Enumerate the finite certificates
+with a marked position by the same tree and script decoder, using
+an old fallback on failure. Keep the displayed lambda and application
+nodes literal. The decoder supplies only O and T. The test persists
+under conversion of those two open expressions, so their unevaluated
+versions are allowed. The recursive calls of the classifier use
+exactly L built from its own stage, by the same recursive substitution
+as before.
+
+For the descent, admit at color zero Z(O,T) for all passing positions,
+including β-equivalent versions of the open operator and argument.
+Also admit their H images. In open syntax O weak head reduces to
+h S′ with S′ =β S. Thus O* first exposes literally λt b d with the
+body of L after substituting (S′)* for s. In O* T* the last argument
+is still T* at every stop before reaching the two binders. They have
+body B_b of the next Z, with open operator S′ T π₁ and argument
+S′ T π₂, admissible by the certificates. Hence Z reduces to H of
+the next choice up to β. Going round the cycle proves periodicity.
+The second-row link and fixedness of A then give Z =β A as before.
+
+In the pending comparison against a nonzero list end, the preceding
+argument for two pending ends applies up to comparison of O* T*
+against i t. At an application endpoint the two operators would
+meet. But O* exposes λt b d with two binders inside the first.
+The selector i exposes a variable head inside the first. Confluence
+excludes this regardless of the value of T*. At an abstraction
+endpoint strip the extra binder as before. The next Z has color
+zero, so the exposed H comparison is a smaller conflict. All other
+old checks still apply: only the zero side can be a new record,
+its pending last argument c c cannot meet an exposed tag or stage,
+and a fully exposed comparison uses the next zero record.
+
+### Two controls
+
+Write ⟨u,v⟩ = λs.s u v with a fresh binder. Take
+
+    D = λr.h (λt.⟨r r,t⟩),    O = D D,    T = v.
+
+Use S = λt.⟨D D,t⟩. The length-one test passes. Substituting L and
+reducing the projections inside D gives exactly the W in the Z(v)
+example. Thus even the list B,Z(v₁) now has no third point.
+
+For n ≥ 1 use instead
+
+    V = λr₁ … r_{n−1}.h (λt.⟨t r₁ … r_{n−1},t⟩),
+    O = V V … V       (n copies in total),       T = V.
+
+After supplying n−1 copies of V the next operator and argument
+are again O and V up to β. This includes n = 1 with no initial
+binders. The argument is used as the head of the next operator,
+not merely carried along. Both controls work with one test and
+without a bound on n.
