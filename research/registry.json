@@ -948,6 +948,56 @@
       "reviews": [
         "reviews/A026.md"
       ]
+    },
+    {
+      "id": "C021",
+      "title": "The exact classifier kernel and a path of smaller common reducts",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "unassigned",
+      "next_step": "Can the joining subterms be made disjoint, and can their ordering be recovered?",
+      "depends_on": [
+        "A022",
+        "A024",
+        "A025",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Links.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/audit.json",
+        "output/pdf/links.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C021.md"
+      ]
+    },
+    {
+      "id": "A027",
+      "title": "Ordered list links with disjoint joining terms",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "unassigned",
+      "next_step": "Can the joins at successive turns be kept separate while retaining enough syntax to read the next two labels?",
+      "depends_on": [
+        "A020",
+        "A022",
+        "A024",
+        "A026",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A027.md",
+        "formal/FrontierResearch/Stages.lean",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A027.md"
+      ]
     }
   ]
 }
