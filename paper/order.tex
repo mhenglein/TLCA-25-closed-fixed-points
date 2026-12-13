@@ -1,0 +1,160 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Counting closed fixed points at orders two and three}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.055}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\red}{\longrightarrow_{\beta}^{*}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{b07b79e08de969b578548aaa8d0ef25023ff8951}
+\newcommand{\file}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\core}[2]{\href{\repo/blob/\rev/formal/FrontierResearch.lean\#L#1}{\texttt{#2}}}
+\newcommand{\dis}[2]{\file{Dispatch}{#1}{#2}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\begin{document}
+\topline{Working paper \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}Counting closed fixed points\\[2pt]at orders two and three\par}
+
+For a closed $\lambda$-term $G$, let
+\[
+  \fix(G)=\{[X]_\beta : X\text{ closed},\ G\,X\beq X\}.
+\]
+Use ordinary finite terms up to renaming bound variables. Conversion uses only $\beta$, including reductions under binders. A normal form contains no redex. We put a simple type on $G$ alone. The solutions remain untyped.
+
+\sect{1\quad A test and its scope}
+Types are built from $o$ by the right-associative arrow. A variable has its assigned type. Application takes $A\to B$ and $A$ to $B$. Abstracting a variable of type $A$ in a body of type $B$ gives $A\to B$. Give $o$ order zero and put
+$\ord(A\to B)=\max(1+\ord(A),\ord(B))$.
+
+\textbf{Theorem.} Suppose $G$ is normal and has a type of order at most two. Write $G=\lambda x.M$. If $x$ occurs free in $M$, then $|\fix(G)|=\aleph_0$. Otherwise $|\fix(G)|=1$.
+
+At one fixed type of order three, every attainable count already occurs. More precisely, from any closed $F$ we construct a normal $G$ of that type and inverse maps between $\fix(F)$ and $\fix(G)$.
+
+\textbf{Shape lemma.} Under the low-order hypotheses every binder lies in the initial prefix. To see this, call $y\,N_1\cdots N_k$ neutral when $y$ is a variable, allowing $k=0$. A normal form is an abstraction or neutral, since an abstraction at the head of an application would be a redex.
+
+First consider a neutral normal form in a context where all variables have order at most one. We prove by induction on size that it contains no abstraction. Each $N_i$ has ground type, since any argument of positive order would give $y$ order at least two. Thus $N_i$ cannot start with a binder and is itself neutral. Apply induction to these smaller terms, with no subterms to check if $k=0$.
+
+Now strip the initial binders of $G$. Each introduces a variable of order at most one by the arrow formula. The remaining term is neutral, so the induction applies. The prefix is nonempty since the head variable must be bound.
+
+Consequently every binder after the first encloses the whole application tree. If the tree mentions $x$, the lemma on page 2 applies. Otherwise $G$ returns the same closed term $M$ on every input, and $M$ represents the unique fixed class.
+
+\textbf{Scope.} \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question} asks which counts occur. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone (2000)} proved the dichotomy given a normal \emph{solution}. Here we assume a normal \emph{function}. Pages 3--4 show why order three leaves the entire question open. No finite count above one is exhibited.
+
+\vfill
+{\small\color{ink}Lean\quad \core{269}{Fixed}\quad \core{410}{Classes}\quad \file{Factor}{243}{Typed}\quad \file{Order}{46}{shape}\quad \file{Order}{121}{classify}\quad \dis{281}{representation}}
+
+\newpage
+\topline{Distinguishing the solutions}
+\sect{2\quad An unused binder can still keep a marker}
+
+\textbf{Lemma.} Let $G=\lambda x.M$ be closed, with $x$ free in $M$. Suppose that for each subterm $\lambda v.N$ of $M$, either $v$ or $x$ is free in $N$. Then $G$ has countably infinitely many closed fixed classes. No type is needed.
+
+\textbf{Proof.} Rename bound variables away from $p$ and from free variables of terms to be inserted. With $p$ free and $d,u$ fresh, set
+\[
+ D=\lambda d\,u.M[d\,d\,p/x],\qquad T=D\,D\,p.
+\]
+Two contractions give $T\red M[T/x]$. Say a term satisfies $P$ if each abstraction in it uses its binder or contains a free $p$ in its body. Both $D$ and $T$ satisfy $P$. In particular the unused $u$ encloses $p$.
+
+\textbf{Preservation.} For a step $U\to_\beta V$ with $P(U)$, prove together
+\[
+ P(V),\qquad y\in FV(U)\ \Longrightarrow\ y\in FV(V)\ \text{or}\ p\in FV(V).
+\]
+At $(\lambda v.N)R$, capture-avoiding substitution preserves the condition on binders in $N$ and in inserted copies of $R$. All free variables of $N$ other than $v$ survive. If $v$ is used, the free variables of $R$ survive too. Otherwise $p$ is already free in $N$.
+
+Induct on the surrounding context. Applications preserve both assertions. Under $\lambda w$, any lost use of $w$ in the body implies a free $p$ there. An existing free $p$ persists by the second assertion with $y=p$. Thus the binder still satisfies the condition. Since $w\ne p$, the free-variable assertion passes to the abstraction too.
+
+Starting at $T$, induction on path length now gives $P$ and a free $p$ in every reduct.
+
+\textbf{Filling.} Take $\Omega=(\lambda t.t\,t)(\lambda t.t\,t)$ and $e_i=\lambda t.t(t(\cdots t))$ with $i+1$ occurrences of $t$. Put
+\[
+ p_i=\Omega\,(\lambda z.e_i),\qquad X_i=T[p_i/p].
+\]
+Filling the two-step reduction gives $X_i\red M[X_i/x]\beq G\,X_i$. Every reduct of this closed solution is a reduct of $T$ filled with $p_i$. Indeed, the only step inside a marker reproduces $\Omega$. A marker cannot act as an abstraction, so no contraction crosses that boundary. Any remaining step lifts to the open term and commutes with filling. Induct on the path length.
+
+\textbf{Separation.} Since free $p$ survives, each reduct contains $\lambda z.e_i$. Any occurrence of $\lambda z.e_j$ must lie inside a marker. If its binder came from the open reduct, it was unused there, since a bound use would survive filling. Its body then contained $p$, so the filled body contains $\Omega$, impossible in a normal $e_j$. The only unused binder in $p_i$ encloses $e_i$. By \core{244}{Church--Rosser}, convertible terms have a common reduct. This forces $i=j$. Finite syntax gives countability. \hfill$\square$
+
+\vfill
+{\small\color{ink}Lean\quad \file{Guard}{38}{preserve}\quad \file{Relevant}{160}{Filling.pull}\quad \file{Guard}{99}{noVacuous}\quad \file{Guard}{145}{separate}\quad \file{Guard}{198}{infinite}}
+
+\newpage
+\topline{Realizing arbitrary counts}
+\sect{3\quad Four choices at one type}
+
+Write a closed $F$ up to $\beta$ as a finite application tree on
+\[
+ S=\lambda a\,b\,c.a\,c\,(b\,c),\quad K=\lambda a\,b.a,\quad I=\lambda a.a.
+\]
+Here is the \href{https://plato.stanford.edu/entries/logic-combinatory/\#ExisFixePoinCombComp}{bracket abstraction} used. Allow variable leaves. Let $C$ preserve variables and applications and put $C(\lambda v.N)=[v]C(N)$, where
+\[
+ [v]v=I,\quad [v]L=K\,L\ (L\text{ any other leaf}),\quad
+ [v](U\,V)= S\,([v]U)\,([v]V).
+\]
+Reading leaves as their terms, $[v]U\beq\lambda v.U$ by induction. For an application the right side of the recursion reduces to
+$\lambda h.([v]U)\,h\,(([v]V)\,h)$ for fresh $h$. Induction and substitution give $\lambda h.U[h/v]\,(V[h/v])$. The leaf cases follow from $I,K$. Hence $C(F)\beq F$ by a second induction, and $C(F)$ contains no variables when $F$ is closed.
+
+Let $d_i$ select argument $i$ out of four, so $d_i=\lambda u_1\,u_2\,u_3\,u_4.u_i$.
+Put $Q=\lambda a\,b\,c.b$. We construct
+\[
+ \boxed{G=\lambda x\,d\,t\,a\,b\,c.\ d\,t\,(a\,c\,(b\,c))\,(a\,c)\,E(x,c).}
+\]
+The four branches will supply data, $S$, application and a recursive value. To define $E$ use the following abbreviations in the scope of $x,c$.
+\begin{align*}
+ q&=x\,d_1\,Q\,c\,c\,c, & s&=x\,d_1\,(x\,d_2\,Q)\,c\,c\,c,\\
+ A(U,V)&=x\,d_3\,Q\,U\,c\,V, & z&=x\,d_4\,Q\,q\,q\,q.
+\end{align*}
+Translate the tree for $F$. Use $s$ for $S$, $k=A(q,q)$ for $K$, and $A(A(s,k),k)$ for $I$. Use $A$ at each application. For the translated tree $f$, put $E(x,c)=A(f,z)$. Expand all abbreviations literally. Every application has a variable head, so $G$ is normal.
+
+\textbf{Type check.} Let $P_i$ take $i$ ground arguments and return ground. Arrows associate right. Give the variables the following types.
+\begin{align*}
+ x &: P_4\to P_3\to P_3, & d &: o\to o\to P_1\to o\to o,\\
+ t &: o, & a &: P_2, \qquad b:P_1,\quad c:o.
+\end{align*}
+Each $d_i$ has type $P_4$, and $Q$ and $x\,d_2\,Q$ have type $P_3$. Thus $q,s,z$ and every translated subtree have ground type. The third argument of $d$ has type $P_1$. Thus the type of $G$ is
+\[
+ (P_4\to P_3\to P_3)\to(o\to o\to P_1\to o\to o)
+       \to o\to P_2\to P_1\to o\to o.
+\]
+The first two domains have order two, the rest at most one. The full type has order three. In $G$ the selectors are inputs to $x$. Page 4 uses untyped application.
+
+\vfill
+{\small\color{ink}Lean\quad \file{Factor}{82}{compileSound}\quad \dis{123}{code}\quad \dis{131}{machine}\quad \dis{231}{normalMachine}\quad \dis{272}{typedMachine}}
+
+\newpage
+\topline{The inverse maps}
+\sect{4\quad Counting every closed solution}
+
+For closed $W,X$, with fresh binders, put
+\[
+ B(W)=\lambda d\,t\,a\,b\,c.\ d\,t\,(a\,c\,(b\,c))\,(a\,c)\,W,\qquad
+ R(X)=X\,d_4\,Q\,Q\,Q\,Q.
+\]
+As $W$ is closed, supplying the five arguments to $B(W)$ leaves $W$ unchanged in the fourth branch. Selecting that branch gives $R(B(W))\beq W$.
+
+If $X$ is convertible to an output of $G$ or $B$, its first three branches are known. Thus even for open arguments,
+\[
+ X\,d_1\,U\,L\,M\,N\beq U,\qquad X\,d_2\,Q\beq S,\qquad
+ X\,d_3\,Q\,L\,M\,N\beq L\,N.
+\]
+For the middle equality reduce under the three remaining binders. The fourth branch drops out in all three calculations. These laws would fail for arbitrary $X$. For instance $\lambda d\,t\,a\,b\,c.I$ returns $I$ on the first test even when $U=K$.
+
+Substitute such an image point $X$ for $x$ on page 3. Then $q\beq Q$, $s\beq S$, $A(U,V)\beq U\,V$ and $z\beq X\,d_4\,Q\,Q\,Q\,Q=R(X)$. Since $Q\,Q\beq K$ and $S\,K\,K\beq I$, each translated leaf restores its original meaning. At an application, the third branch applies the restored children. This induction with $c$ still free gives $E(X,c)\beq F(R(X))$. Reducing under the binders gives
+\[
+               G\,X\beq B(F(R(X))) \qquad (X\text{ in either image}).
+\]
+If $F\,W\beq W$, use $X=B(W)$ to see that $G(B(W))\beq B(W)$. Conversely if $G\,X\beq X$, the output $G\,X$ itself witnesses that $X$ is in the image up to conversion. The three selector laws therefore apply. Applying $R$ to $X\beq B(F(R(X)))$ gives $R(X)\beq F(R(X))$. Hence $X\beq B(R(X))$. Both maps respect conversion and are inverse on the fixed classes. \hfill$\square$
+
+\textbf{Examples.} At low order, $\lambda x\,y.x$ uses $x$. In the lemma $D=\lambda d\,u\,y.d\,d\,p$ and $X_i\red\lambda y.X_i$ after filling. The function $\lambda x\,y.y$ has only the class of $I$. At order three, compiling $I$ gives all $B(W)$ as solutions. Compiling $\lambda v.\Omega$ gives only $B(\Omega)$, which has no normal form.
+
+\textbf{Remaining question.} Can a finite count above one occur in the family on page 3? The \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=12}{open-term result of Manzonetto, Polonsky, Saurin and Simonsen} (Theorem 3.6) allows free variables in solutions. Here all witnesses are closed.
+
+{\small\textbf{Related proofs.} See the project's \href{\repo/blob/\rev/output/pdf/relevant.pdf}{nonerasing case} for the rigid marker and \href{\repo/blob/\rev/output/pdf/factor.pdf}{earlier type construction} for the compiler. The marker proof here allows unused binders. The new construction lowers the displayed type order from six to three.}
+
+\vfill
+{\small\color{ink}Lean\quad \dis{80}{decBox}\quad \dis{185}{run}\quad \dis{209}{fixedIso}\quad \dis{295}{dichotomyIff}\quad \dis{309}{outside}}
+\end{document}
