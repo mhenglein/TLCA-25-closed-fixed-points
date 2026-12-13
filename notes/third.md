@@ -275,3 +275,132 @@ pending operators under their final binder by opening a fresh name and
 projecting through both classifiers. For the remaining infinite family
 put the recursive call under the control of its final argument. Test
 whether a rule covering arbitrary syntax could retain that separation.
+
+## All the rotated fixed points with arbitrary closed tags
+
+**Ordinary theorem.** Fix any integer D ≥ 1. One can retain the directed
+proof result, A ≠β B and infinitely many fixed classes, while making
+**every** X of [A029 §4](../research/approaches/A029.md#4-exchange-the-classifiers)
+for 1 ≤ d ≤ D convertible to A, for any d closed tags. In particular
+D = 1 covers the entire rotated fixed family, without any normality or
+distinctness requirement on the tag. The operator depends on D. Larger
+periods are an extra test, not part of the fixed-point promise.
+
+### Additional links
+
+Keep the two-point construction above, with its literal templates
+L,J,H,C,A,B. For 1 ≤ d ≤ D write ρ for left rotation by one and put
+
+    W_d = λr t₁ … t_d.L(J(r r t₂ … t_d t₁))
+    Y_d(v) = W_d W_d v₁ … v_d
+    X_d(v) = J(Y_d(v)).
+
+For d = 1 the rotated arguments are just t₁. In the residue-2 branch
+of the inner program, split the numerical code q into a case and data
+by division with remainder modulo D+1. Case zero uses the previous
+proof decoder. Case d > 0 decodes a d-tuple of closed combinator trees,
+with I as fallback at invalid codes. Use the same syntax decoder as
+before but with only closed leaves. Call its unevaluated results vᵢ.
+The branch body after the choice is **literally** X_d(v). This is a
+finite set of templates built with e,O(e) before tying the recursion.
+The case test selects the template by weak head steps before inspecting
+any tag, by testing with fresh branch variables as in A048 §2.
+Recursive substitution thus gives the actual L and J. This needs no
+numeral-dependent synthesis of a new binder list at run time.
+
+Every tuple of closed tags is covered up to β by bracket abstraction.
+The inner link at 2q+1 therefore gives L(X_d(v)) =β L(u₀) for all tuples.
+The head steps of Y_d(v) give L(X_d(ρv)), so
+
+    X_d(v) =β H(X_d(ρv)) =β H(u₀) = A.
+
+This also proves fixedness for the longer rotations after collapse.
+A tag may itself contain the actual closed classifier.
+
+### Replacement witnesses
+
+For each n ≥ 1 define
+
+    V_n = λr₁ … r_n.L(J(r_n r₁ … r_n))
+    Z_n = V_n V_n … V_n              (n+1 copies in total)
+    T_n = J(Z_n).
+
+After n head steps Z_n gives L(T_n). Hence T_n =β C T_n.
+To check the numbers, V₁ = λr.L(J(r r)), Z₁ = V₁ V₁.
+V₂ = λr s.L(J(s r s)), Z₂ = V₂ V₂ V₂.
+The final argument now supplies the recursive operator.
+
+### Pending applications
+
+Use the preceding two columns with these additions. In the inner column
+put every X_d(v) at zero and T_n at 1+n. In the outer column put every
+Y_d(v) at zero and Z_n at 1+n. Keep the outer L records for the low
+colors only. The extra inner branch exposes an X_d(v) at color zero.
+All links still preserve colors. The only new issue in the smallest
+conflict argument is an outer application endpoint.
+
+Every application reduct of any Y_d(v), Z_n or outer selector o t
+keeps its last argument up to reduction. This follows by the exact
+weak head split since consuming that argument immediately gives an
+abstraction. For o t this uses A029 §3: the last t is passed separately
+to a branch that ignores it. The last arguments for o t and Z_n
+cannot meet. One is convertible to a Church numeral, the other to V_n
+whose n+1 initial binders are followed by a classifier stage with no
+variable-headed reduct. Likewise different V_n cannot meet: a stage
+cannot expose another binder. The last argument test alone says
+nothing about Y_d(v).
+
+Instead compare the **operators** before that last application. At
+every pending stop the operator is a reduct of the original operator,
+since the root has not contracted. For Y_d(v) that original operator
+reduces to
+
+    λz.L(J(R(z))),
+
+where R(z) is W_d W_d applied to ρ(v₁,…,v_{d−1},z).
+For o t the operator o reduces to the abstraction of A029 §3 whose
+body has variable head z applied to the residue computation's arguments.
+It cannot meet this operator with an abstraction as body.
+
+For Z_n the original operator reduces to
+
+    λz.L(J(S(z))),        S(z) = z V_n … V_n z
+
+with n−1 intervening V_n. Suppose these operators were convertible.
+Open the binders at the same fresh z. We use the following special
+projection twice. For either classifier K, if U has z free in every
+reduct and K(U) =β K(N) with the program closed, then U =β N.
+Indeed in the [selected input proof](../research/approaches/A024.md#1-small-comparisons)
+the selected occurrence must meet a reduct of N or of a closed list
+end. The second is impossible. The stage and tail induction is unchanged
+with z free: choose every opened binder fresh for z and both inputs.
+All embeddings under those binders are weakenings and each projected
+step is a step on the original open term. The same selected occurrence
+argument shows every reduct of K(U) retains z: follow that occurrence
+in a comparison of the reduction with itself. Its final position is
+a reduct of U under binders fresh for z.
+
+Every reduct of S(z) retains its variable head. Apply projection at L
+to J(S(z)), then at J to S(z). This gives S(z) =β R(z), impossible
+since R(z) reduces to an abstraction. This test uses no assumption
+on the last tag, even when that tag is V_n itself.
+
+At an abstraction endpoint each Y_d exposes L of another zero record
+and each Z_n exposes L(T_n). In the inner column the new X_d and T_n
+already have the literal J shape of their respective outer records.
+Thus each remaining conflict yields a strictly smaller conflict exactly
+as above. This proves all the required distinctions. The open projection
+was used only to exclude an application conflict, so no size estimate
+was lost by passing to convertible operators there.
+
+### Limit for full syntax
+
+The one-entry list T₁ already escapes this extension. Its syntax is
+computable from the two templates. Even given just the fully expanded
+C, one can parse the known outer and inner classifier positions to
+recover their programs, rebuild the templates and check the resulting
+C syntactically before returning T₁. This only works on the displayed
+family. The list B,T₁ therefore defeats this particular construction.
+No single operator with infinitely many classes can defeat every
+constant list. A full diagonal must depend on the proposed algorithm
+and still preserve distinct supplied points.
