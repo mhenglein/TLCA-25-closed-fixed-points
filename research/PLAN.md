@@ -364,3 +364,11 @@ For this and subsequent publications, maintain each complete article as one stan
 3. The lead's next test is to use the entire stored sequence to reach an F-fixed class after finitely many steps while taking the two constant streams to distinct fixed classes. It suffices to succeed separately on each history. A coordinate projection alone is not known to work. Test compositions of the collision equations in [#98](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/98) separately from unrestricted closed observers. Any argument using only the range of a particular classifier must retain its full-domain hypothesis.
 
 The [25 working papers](../README.md#working-papers) keep their editable LaTeX sources and matching PDFs. This intake adds verified notes and proof files. It does not extend the claims in those papers.
+
+### A068–A071 · A test on a single closed input
+
+13 December 2026 · [follow-up to the first integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762) · [scope and owners](../reviews/supporting-work.md#integrated-follow-ups)
+
+1. [A068](approaches/A068.md) weakens the coverage premise for C022 injections and [A071](approaches/A071.md) tests the open diagrams. Both use particular classifiers. The latter has two fixed classes among the data and infinitely many outside.
+2. [A069](approaches/A069.md) isolates the necessary mixed call under the restricted grammar. Keep its disputed all-cut extension out of the deductions.
+3. [A070](approaches/A070.md) removes the history from the test that preserves the two chosen anchors. For each finite list of distinct fixed classes starting with A and B construct a closed T whose image under every preserving H avoids the list. The next step is to produce one closed H taking this T to a fixed point. Success for these inputs would suffice by iteration. Failure of this particular test would not establish a finite count.

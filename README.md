@@ -4,7 +4,7 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**What a finite example would require.** Suppose A and B are distinct fixed classes. Call a sequence with F xᵢ₊₁ =β xᵢ a backward history. If there are only finitely many fixed classes, one history defeats every closed operation H that sends A and B to distinct fixed classes. At **every** index, no iterate of F on H xᵢ reaches a fixed class. Finding a successful operation somewhere on each history would prove infinitude. [Proof](research/approaches/A067.md) · [Lean](formal/FrontierResearch/StreamGap.lean#L154) · [Reviews and open cases](reviews/supporting-work.md)
+**A sufficient condition for infinitely many classes.** Suppose A and B are inequivalent fixed points. For every closed T, can we find a closed H with H A =β A, H B =β B and H T fixed? H may depend on T. If so, there are infinitely many fixed classes. Lean also proves this test equivalent to the earlier one on whole backward histories. The existence of H in general remains open. [Short proof](research/approaches/A070.md) · [Lean](formal/FrontierResearch/Pointwise.lean#L126) · [Review and remaining gaps](reviews/supporting-work.md#integrated-follow-ups)
 
 **Choosing a second solution.** Even with a promise of infinitely many classes and one solution in hand, no program can always halt with a finite list guaranteed to include a different fixed class. This is an ordinary proof. It leaves open what one can do with two inequivalent solutions. [Paper](output/pdf/selection.pdf) · [LaTeX](paper/selection.tex) · [Review](reviews/A048.md)
 

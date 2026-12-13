@@ -274,6 +274,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Construct a closed observer for each coded history, separating the two constant streams by distinct fixed outputs and eventually reaching a fixed class on that history.
 
+- [A068: One padded output for a closed injection on C022 fixed classes](../research/approaches/A068.md) (completed)
+  - Owner: unassigned
+  - Next: Determine whether reaching the canonical class alone suffices for identity.
+
+- [A069: A necessary mixed call for settlement in finite compositions](../research/approaches/A069.md) (completed)
+  - Owner: unassigned
+  - Next: Test the disputed synchronization of open classifier slots independently of the conditional Lean theorem.
+
+- [A070: Equivalence of the return tests on single terms and whole histories](../research/approaches/A070.md) (completed)
+  - Owner: unassigned
+  - Next: Find a preserving operation on the successive finite-list test inputs or prove it fails on one such input.
+
+- [A071: Finite open diagrams with no full return on the linked classifier](../research/approaches/A071.md) (completed)
+  - Owner: unassigned
+  - Next: Test arbitrary closed inputs that reveal a datum late, beyond the stated exclusions.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

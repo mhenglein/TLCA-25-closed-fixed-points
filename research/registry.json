@@ -2130,6 +2130,104 @@
       "reviews": [
         "reviews/A067.md"
       ]
+    },
+    {
+      "id": "A068",
+      "title": "One padded output for a closed injection on C022 fixed classes",
+      "status": "completed",
+      "path": "research/approaches/A068.md",
+      "owner": "unassigned",
+      "next_step": "Determine whether reaching the canonical class alone suffices for identity.",
+      "depends_on": [
+        "A065",
+        "C022",
+        "A055"
+      ],
+      "evidence": [
+        "research/approaches/A068.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Families.lean",
+        "formal/FrontierResearch/DuplicationGroups/Selection.lean",
+        "formal/FrontierResearch/DuplicationGroups/Redirect.lean",
+        "formal/FrontierResearch/DuplicationGroups/Injection.lean",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A068.md"
+      ]
+    },
+    {
+      "id": "A069",
+      "title": "A necessary mixed call for settlement in finite compositions",
+      "status": "completed",
+      "path": "research/approaches/A069.md",
+      "owner": "unassigned",
+      "next_step": "Test the disputed synchronization of open classifier slots independently of the conditional Lean theorem.",
+      "depends_on": [
+        "A053",
+        "A066",
+        "C012",
+        "C015"
+      ],
+      "evidence": [
+        "research/approaches/A069.md",
+        "formal/FrontierResearch/DeedBox/Routes.lean",
+        "results/deed-box/routes.md"
+      ],
+      "reviews": [
+        "reviews/A069.md"
+      ]
+    },
+    {
+      "id": "A070",
+      "title": "Equivalence of the return tests on single terms and whole histories",
+      "status": "completed",
+      "path": "research/approaches/A070.md",
+      "owner": "unassigned",
+      "next_step": "Find a preserving operation on the successive finite-list test inputs or prove it fails on one such input.",
+      "depends_on": [
+        "A012",
+        "A066",
+        "A067",
+        "C015"
+      ],
+      "evidence": [
+        "research/approaches/A070.md",
+        "formal/FrontierResearch/Pointwise.lean"
+      ],
+      "reviews": [
+        "reviews/A070.md"
+      ]
+    },
+    {
+      "id": "A071",
+      "title": "Finite open diagrams with no full return on the linked classifier",
+      "status": "completed",
+      "path": "research/approaches/A071.md",
+      "owner": "unassigned",
+      "next_step": "Test arbitrary closed inputs that reveal a datum late, beyond the stated exclusions.",
+      "depends_on": [
+        "A062",
+        "C016",
+        "C021",
+        "A025"
+      ],
+      "evidence": [
+        "research/approaches/A071.md",
+        "notes/literal-return.md",
+        "formal/FrontierResearch/LiteralReturn/Compare.lean",
+        "formal/FrontierResearch/LiteralReturn/Program.lean",
+        "formal/FrontierResearch/LiteralReturn/Descent.lean",
+        "formal/FrontierResearch/LiteralReturn/Kernel.lean",
+        "formal/FrontierResearch/LiteralReturn/Failure.lean",
+        "formal/FrontierResearch/LiteralReturn/Range.lean",
+        "formal/FrontierResearch/LiteralReturn/Escapes.lean",
+        "formal/FrontierResearch/LiteralReturn/Dispatch.lean",
+        "formal/FrontierResearch/LiteralReturn.lean"
+      ],
+      "reviews": [
+        "reviews/A071.md"
+      ]
     }
   ]
 }

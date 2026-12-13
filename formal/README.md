@@ -249,3 +249,13 @@ Other additions and their precise limits are in [the integration record](../revi
 * [DeedBox](FrontierResearch/DeedBox.lean) includes the reset and collision tests. [Redex](FrontierResearch/DeedBox/Redex.lean) assumes a cofinal bound where used. [Missed](FrontierResearch/DeedBox/Missed.lean#L348) deals with the start of a history.
 * [Retention](FrontierResearch/OpenLabels/Retention.lean) proves survival for the specified equations. The general open equations require the separate mathematical argument. [Rigidity](FrontierResearch/DuplicationGroups/Rigidity.lean) assumes coverage. [Controls](FrontierResearch/DuplicationGroups/Controls.lean) tests how an injection can miss the padded classes.
 * [The restricted selector](../reviews/A063.md) and [the projected path argument](../reviews/A064.md) are ordinary proofs with the stated qualifications. Neither is a Lean dependency.
+
+## Pointwise return and classifier tests
+
+For two specified fixed inputs, [streamIff and startIff](FrontierResearch/Pointwise.lean#L90) equate observers on every coded stream, observers at the start of every ordinary history, and a choice of observer for each closed term. [twoNotEnough](FrontierResearch/Pointwise.lean#L112) tests the stronger demand to return one of the two specified classes. [Infinite separation and avoidance](FrontierResearch/Pointwise.lean#L126) require the extra return property. The [algorithm under the additional promise](../research/approaches/A070.md#consequence-for-choosing-a-third-point) is ordinary mathematics.
+
+* [Injection](FrontierResearch/DuplicationGroups/Injection.lean#L72) needs the two closed map conditions and a single hit of a projected padded point. Identity, a constant and an injection missing every padded point give the controls.
+* [Routes](FrontierResearch/DeedBox/Routes.lean#L153) excludes the given expressions under an off-axis image condition. The disputed concrete application is not used.
+* [LiteralReturn](FrontierResearch/LiteralReturn.lean) imports all eight modules. [Kernel](FrontierResearch/LiteralReturn/Kernel.lean#L97) assumes Script and Covers. [Failure](FrontierResearch/LiteralReturn/Failure.lean#L54) needs only Script. [Escapes](FrontierResearch/LiteralReturn/Escapes.lean#L130) gives infinitely many fixed classes outside the data under Script. The table supplying those hypotheses is an [ordinary construction](../notes/literal-return.md#exact-witnesses-for-the-dispatch-assumptions).
+
+The joint inventory has 2,402 declarations. [Scope, review and check receipts](../reviews/supporting-work.md#integrated-follow-ups).
