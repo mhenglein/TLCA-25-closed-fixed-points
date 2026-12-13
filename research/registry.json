@@ -102,7 +102,7 @@
       "status": "blocked",
       "path": "research/approaches/A003.md",
       "owner": "unassigned",
-      "next_step": "Find a label on fixed proofs that respects conversion and separates the seeds.",
+      "next_step": "See A005 for the obstruction to a label based on a surviving subproof.",
       "depends_on": [
         "A001"
       ],
@@ -167,6 +167,21 @@
       "reviews": [
         "reviews/C005.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "Reading a class from a finite proof of fixedness",
+      "status": "blocked",
+      "path": "research/approaches/A005.md",
+      "owner": "unassigned",
+      "next_step": "Determine whether tracking both origins can distinguish the auxiliary G₁ expansion from an original argument.",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [
+        "research/approaches/A005.md"
+      ],
+      "reviews": []
     }
   ]
 }

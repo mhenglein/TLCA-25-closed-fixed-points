@@ -40,3 +40,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C005 · Exact equations from a recurrent point
 
 13 December 2026 · [issue 9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/9) · base c321a33. The original [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/05e225a80e1da8446a597756d5eb628eda16f9f3/research/claims/C005.md) proposed returning to a recurrent solution. Its size excludes every sufficiently large seed. The proof uses two different targets if necessary. This yields [a bound on exceptional indices](claims/C005.md) even without recurrence. Test further arguments against solutions that generate arbitrarily many distinct subterms over time. A single finite starting term gives no uniform bound.
+
+### A005 · Test a proposed class label
+
+13 December 2026 · [issue 10](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/10) · base 4f2b720. The [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ca2447c225021d408ec5077e141505eea5202076/research/approaches/A005.md) proposed reading the class from a finite join. The [example](approaches/A005.md) puts the same distinguished subproof inside a surviving auxiliary argument. Any repair must distinguish that occurrence from a genuine comparison of the original inputs.

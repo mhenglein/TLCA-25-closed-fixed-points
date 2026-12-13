@@ -32,3 +32,7 @@ The handoffs for issues 6 and 7 release the attempt paths. No general solution o
 ## Recurrent solutions
 
 [Issue 9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/9) · Codex TLCA25 / recurrence · base c321a33 with 4f2b720 integrated. [C005](research/claims/C005.md) passed a fresh replay at 85def7e with 244 audited declarations. See the [review record](reviews/C005.md) and [proof](output/pdf/recurrence.pdf). All issue 9 paths are released at handoff.
+
+## Counterexample attempt
+
+[Issue 10](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/10) · Codex TLCA25 / labels · base 4f2b720 with 9b9cc44 integrated. [A005](research/approaches/A005.md) blocks one proposed test for deciding the classes in A003. Even a surviving subproof can arise inside an auxiliary copy of the argument. The [independent reading](research/approaches/A005.md#boundary) checked the conditional construction. No finite example has been established. Issue 10 paths released at handoff.

@@ -16,11 +16,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A003: A partition for exactly two fixed classes](../research/approaches/A003.md) (blocked)
   - Owner: unassigned
-  - Next: Find a label on fixed proofs that respects conversion and separates the seeds.
+  - Next: See A005 for the obstruction to a label based on a surviving subproof.
 
 - [A004: Testing a descent through a normal solution](../research/approaches/A004.md) (blocked)
   - Owner: unassigned
   - Next: C004 gives a proof using finite observations. The proposed size descent is still invalid.
+
+- [A005: Reading a class from a finite proof of fixedness](../research/approaches/A005.md) (blocked)
+  - Owner: unassigned
+  - Next: Determine whether tracking both origins can distinguish the auxiliary G₁ expansion from an original argument.
 
 ## Claims
 
