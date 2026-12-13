@@ -141,10 +141,13 @@ theorem replace (e : Beta y c) (h : Extend x y a b) : Extend x c a b := by
   rintro _ _ ⟨rfl,rfl⟩
   exact .chain (.add ⟨rfl,rfl⟩) (.base e.symm)
 
-/-- A simultaneous obstruction to all chains, for every assignment.
-    An accepted certificate would force its own equation in pure β. -/
-theorem keep (k : Separated F) : ∃ x, Keeps F x := by
-  obtain ⟨P,⟨f,g,test⟩,dis,all⟩ := k
+/-- An accepted certificate would force its own equation in pure β.
+    Completeness supplies representatives of the two endpoints. -/
+theorem protect {P : Closed → Prop} (s : Search P)
+    (dis : ∀ a b : Closed, Beta a b → ¬ P (a ·ₗ b)) :
+    ∃ x, ∀ y a b : Closed, Extend x y a b →
+      ∃ u v, Beta u a ∧ Beta v b ∧ ¬ P (u ·ₗ v) := by
+  obtain ⟨f,g,test⟩ := s
   have no (x y : Closed) (e : Beta x y) : ¬ Checked f (x ·ₗ y) := by
     rintro ⟨i,s,j,h⟩
     obtain ⟨a,b,u,v⟩ := sound x y i s
@@ -152,15 +155,55 @@ theorem keep (k : Separated F) : ∃ x, Keeps F x := by
     exact dis a b (collapse e v) ((test _).mpr ⟨_,h⟩)
   obtain ⟨x,m⟩ := Flexible.avoidPair (checkedSearch g) no
   refine ⟨x,?_⟩
-  intro y a b fa fb e
+  intro y a b e
   obtain ⟨d,w⟩ := Interpret.covers y
   obtain ⟨i,s,u,v,q,h,l⟩ := complete (replace w.symm e)
-  apply Classical.byContradiction
-  intro n
-  have bad := all u v (transport h.symm fa) (transport l.symm fb)
-    (fun uv => n (h.symm.trans (uv.trans l)))
+  refine ⟨u,v,h,l,?_⟩
+  intro bad
   obtain ⟨j,t⟩ := (test _).mp bad
   exact m d ⟨i,s,j,by rw [q]; exact t⟩
+
+/-- Protect all original fixed classes simultaneously, for every assignment. -/
+theorem keep (k : Separated F) : ∃ x, Keeps F x := by
+  obtain ⟨P,s,dis,all⟩ := k
+  obtain ⟨x,m⟩ := protect s dis
+  refine ⟨x,?_⟩
+  intro y a b fa fb e
+  obtain ⟨u,v,h,l,avoid⟩ := m y a b e
+  exact Classical.byContradiction fun n =>
+    avoid (all u v (transport h.symm fa) (transport l.symm fb)
+      (fun uv => n (h.symm.trans (uv.trans l))))
+
+def Shields (x a b : Closed) := ∀ y : Closed, ¬ Extend x y a b
+
+/-- An arbitrary finite list of inequations can be protected, with no
+    hypothesis on the number of fixed points of any program. -/
+theorem shield (pairs : List (Closed × Closed))
+    (diff : ∀ ab ∈ pairs, ¬ Beta ab.1 ab.2) :
+    ∃ x, ∀ ab ∈ pairs, Shields x ab.1 ab.2 := by
+  let test := fun ab : Closed × Closed => Flexible.Split (Listed [ab.1]) (Listed [ab.2])
+  let many := fun l : List (Closed × Closed) => fun w => ∃ ab ∈ l, test ab w
+  have search (l) : Search (many l) := by
+    induction l with
+    | nil => simp only [many,List.not_mem_nil,false_and,exists_false]; exact emptySearch
+    | cons ab l ih =>
+      have e : many (ab :: l) = fun w => test ab w ∨ many l w := by
+        funext w
+        simp only [many,List.mem_cons,or_and_right,exists_or,exists_eq_left]
+      rw [e]
+      exact (Flexible.splitSearch (listSearch _) (listSearch _) (listClosed _)
+        (listClosed _)).union ih
+  have dis (a b : Closed) (e : Beta a b) : ¬ many pairs (a ·ₗ b) := by
+    rintro ⟨ab,f,u,v,h,t,p,q⟩
+    obtain ⟨rfl,rfl⟩ := T.app.inj h
+    exact diff ab f (((Pointwise.one _ _).mp p).symm.trans
+      ((Beta.app .refl e).trans ((Pointwise.one _ _).mp q)))
+  obtain ⟨x,m⟩ := protect (search pairs) dis
+  refine ⟨x,?_⟩
+  intro ab f y e
+  obtain ⟨u,v,h,l,avoid⟩ := m y _ _ e
+  exact avoid ⟨ab,f,u,v,rfl,ident,(Pointwise.one _ _).mpr ((identFixed _).trans h),
+    (Pointwise.one _ _).mpr ((identFixed _).trans l)⟩
 
 /-- The finite cover supplies the positive test without deciding β.
     It is harmless to accept some unequal pairs outside the fixed set. -/
