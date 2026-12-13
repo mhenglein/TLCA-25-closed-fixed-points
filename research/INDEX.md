@@ -20,9 +20,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the quotient bridge when comparing cardinalities.
 
-- [C002: Infinitely many classes when the first argument is at the head](../research/claims/C002.md) (supported)
+- [C002: Infinitely many classes when the first argument is at the head](../research/claims/C002.md) (established)
   - Owner: unassigned
-  - Next: Check independent readings of the grammar.
+  - Next: Compare with the later head variable case.
 
 ## Experiments
 

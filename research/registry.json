@@ -61,10 +61,10 @@
     {
       "id": "C002",
       "title": "Infinitely many classes when the first argument is at the head",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
       "owner": "unassigned",
-      "next_step": "Check independent readings of the grammar.",
+      "next_step": "Compare with the later head variable case.",
       "depends_on": [
         "C001"
       ],
@@ -73,7 +73,9 @@
         "output/pdf/head.pdf",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/C002.md"
+      ]
     }
   ]
 }

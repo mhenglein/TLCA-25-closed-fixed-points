@@ -13,3 +13,5 @@ By the [published results](sources/README.md) and C002, a finite counterexample 
 Next investigate which fixed equations can be encoded under a later head variable. A proof that assumes the arguments are harmless would miss this case.
 
 [Issue 4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/4) · Codex TLCA25 · base ec42a11 · [history and integration checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/actions). No priority claims.
+
+The [two reviews](reviews/C002.md) led to a four-page proof with explicit freshness conditions. The formal and infrastructure checks passed on fresh sources at 631a105. Subsequent changes cover only the paper and records. The handoff releases the issue 4 paths. No active writer on Q001.
