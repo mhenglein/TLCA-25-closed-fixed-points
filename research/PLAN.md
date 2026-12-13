@@ -84,3 +84,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A010 · Count all fixed tuples
 
 13 December 2026 · [issue 20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/20). [A010](approaches/A010.md) starts with the swap in C010. A second coordinate gives a real two-cycle but also infinitely many fixed diagonals. A finite system of single-coordinate dependencies factors into one fixed-point problem per cycle. Check the proof again for powers using cyclic rotations.
+
+### C011 · Prescribe the exceptional pairs
+
+13 December 2026 · [issue 21](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/21) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/02b099b9155c94f1294a8b5615f9e6b787edb427/research/claims/C011.md). [C011](claims/C011.md) extends the partition of C010 by normal inputs that decode to the selected fixed classes. The test for A008 now reduces to the existence of the requested count with no longer cycles.

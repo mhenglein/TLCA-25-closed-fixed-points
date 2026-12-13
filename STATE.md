@@ -12,6 +12,7 @@
 * [C008](research/claims/C008.md) proves a stronger condition. Apply any closed H to a fixed number of solutions. If H gives two different classes across these tuples, every representative of every output must generate all closed terms and fail recurrence in a finite counterexample.
 * [C009](research/claims/C009.md) gives an explicit infinite family when one occurrence of the argument stays at a stable position for every filling. It also proves the closed part of MPSS Proposition 4.4 in Lean.
 * [C010](research/claims/C010.md) reduces the complete problem to injective functions. The existence of one ingredient uses Statman and Barendregt outside Lean.
+* [C011](research/claims/C011.md) preserves every cycle while prescribing exactly one additional normal input for each selected fixed class. The partition theorem is used outside Lean.
 
 ## Remaining scope
 
@@ -95,3 +96,7 @@ The next test uses a second fixed point to try to turn a collision between tagge
 ## Permuting coordinates
 
 [Issue 20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/20) · Codex TLCA25 / orbit · base 9699a4a with 6dbb980 integrated. [A010](research/approaches/A010.md) gives a product formula for every positive iterate when each output coordinate depends on at most one input coordinate. For constant coordinates and selectors the only counts are one and infinity. The independent reader checked the rotation argument. All issue 20 paths released at handoff.
+
+## Normal inputs at fixed points
+
+[Issue 21](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/21) · Codex TLCA25 / anchors · base 9699a4a with 0d5c756 integrated. [C011](research/claims/C011.md) can give any finite list of fixed classes one extra normal preimage each, while preserving all cycles. For A008 this leaves exactly the need for the desired finite count with no longer cycles. Two readers checked the [paper](output/pdf/anchors.pdf) and [formal implications](formal/FrontierResearch/Anchors.lean#L132). The partition existence step is external. [Fresh replay](reviews/C011.md) at 9fca961 passed 457 audits. All issue 21 paths released at handoff.

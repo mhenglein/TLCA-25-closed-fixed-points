@@ -88,6 +88,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether two different fixed classes of an injective combinator force an infinite family.
 
+- [C011: Prescribing one extra preimage at selected fixed classes](../research/claims/C011.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether a finite count above one could occur without any longer cycle.
+
 ## Experiments
 
 No records yet.
