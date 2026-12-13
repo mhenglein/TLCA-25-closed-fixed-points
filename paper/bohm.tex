@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={A finite observation that separates closed fixed points}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{f7ff14db4a93d40f454f9a8cef8a4a159f222672}
+\newcommand{\lean}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/Bohm#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\hole}{\square}
+\begin{document}
+\topline{Partial result \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}A finite observation that separates\\[3pt]closed fixed points\par}
+\medskip
+\textbf{Theorem.} Suppose $F$ is closed and has two closed fixed points that differ on a finite observation as defined below. Then $F$ has countably infinitely many closed fixed points modulo $\beta$.
+
+We use finite untyped terms up to renaming bound variables. The equation is $F\,X\beq X$, with capture-avoiding $\beta$-conversion in all contexts, including under binders. There is no $\eta$ rule. Thus a fixed point always means a closed representative, and counts refer to its class. The upper bound follows from countability of syntax.
+
+\textbf{Idea.} We build a closed recursion for each natural number. If two of them agree, a common reduct can reproduce any fixed point in two ways. Replay just enough of each reduction to see the requested finite part. The two ways then force that part to appear in every solution. This proves pairwise separation as soon as two solutions differ.
+
+\sect{1\quad What can we observe?}
+A view can stop at a hole, display a binder or display a variable with all its arguments. Formally, for any $k\geq 0$,
+\[
+       v ::= \hole \mid \lambda x.v \mid x\,v_1\cdots v_k .
+\]
+A term shows $v$ directly if it results from filling the holes with arbitrary subterms, which may refer to enclosing binders. Write $M\obs v$ if some reduct of $M$ shows $v$ directly. A view records the binding of every visible variable. Observe a closed term using only closed views.
+
+Further reduction preserves a direct view. A visible application has a variable at its head, so no contraction can cross its visible spine. All other changes occur in holes or in the indicated subviews. Church--Rosser therefore makes $\obs$ invariant under $\beta$-conversion. A complete normal form is itself a view with no holes.
+
+\textbf{Example.} Put $I=\lambda x.x$ and $\Omega=(\lambda u.u\,u)(\lambda u.u\,u)$. The identity fixes both $\Omega$ and $\lambda x.\Omega$. Only the second shows $\lambda x.\hole$, since the only step in $\Omega$ reproduces it. This distinguishes even some terms without a head normal form. In contrast $\Omega$ and $\Omega\,\Omega$ show only $\hole$, yet are inequivalent since each reduces only to itself.
+
+\textbf{Consequence.} If $F$ has a normalizable fixed point, its normal form $N$ is fixed. Any solution inequivalent to $N$ cannot show $N$. The theorem gives the one-or-infinite result of \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone (2000)}. The remaining question in \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25} is whether a finite set with at least two classes can occur when all solutions agree on every view.
+
+{\small Lean proofs include \lean{}{274}{distinctViews}, \lean{}{296}{normalizablePoint}, \lean{}{314}{visibleBinder} and \lean{}{338}{sameViewsNotBeta}.}
+
+\newpage
+\topline{Proof \quad The family of solutions}
+\sect{2\quad A closed normal function suffices}
+We first put the equation in a convenient form. Choose closed normal $P,Q$ such that $P\,Z\,Q\beq F\,Z$ for all closed $Z$. Set
+\[
+ G=\lambda x\,y.y\,(x\,P\,Q),\qquad B(Z)=\lambda y.y\,Z,\qquad L(X)=X\,P\,Q .
+\]
+Then $L(B(Z))\beq F\,Z$ and $B(L(X))\beq G\,X$. Applying $B$ to the first identity for a fixed $Z$, and $L$ to the second for a fixed $X$, shows the maps send solutions to solutions. They are inverse on the classes. Moreover $Z\obs v$ iff $B(Z)\obs\lambda y.y\,v$ with fresh $y$, since every reduction of $B(Z)$ is inside $Z$.
+
+For completeness, translate $F$ to an application tree over $S=\lambda f\,g\,x.f\,x\,(g\,x)$, $K=\lambda x\,y.x$ and $I$. Eliminate binders from the inside out. Use $[x]x=I$, $[x]c=K\,c$ for other leaves, and $[x](M\,N)=S\,([x]M)\,([x]N)$. Induction gives $[x]M\beq\lambda x.M$ by the equations of $S,K,I$ and fresh renaming. No variables remain. In the tree replace the leaves by $s,k,i$ and each application by $a$ applied to its two children, yielding $E$. Now take
+\[
+ Q=\lambda a\,s\,k\,i.E,\qquad J=\lambda u\,v.u\,v,\qquad P=\lambda z\,q.q\,J\,S\,K\,I\,z.
+\]
+These are normal and $Q\,J\,S\,K\,I\beq F$ by induction. See the \href{\repo/blob/\rev/output/pdf/factor.pdf}{companion proof}.
+
+\sect{3\quad Vary a tag inside the recursion}
+Choose pairwise different closed normal tags $w_n$, for example $\lambda z.z$, $\lambda z.z\,z$, $\lambda z.z\,(z\,z)$, and so on. Use fresh binders throughout. Define
+\[
+\begin{aligned}
+ V_n&=\lambda u\,p\,y.y\,(u\,u\,w_n\,P\,Q), & R_n&=V_n\,V_n, & T_n&=R_n\,w_n,\\
+ H_n(U)&=\lambda p\,y.y\,(U\,w_n\,P\,Q), & K(Z)&=\lambda p.Z .
+\end{aligned}
+\]
+Here $K(Z)$ denotes the reduct $\lambda p.Z$ of $K\,Z$. The parameter $p$ is unused. Both copies of $V_n$ are normal, so the only step of $R_n$ is $R_n\go H_n(R_n)$. In particular
+\[
+ T_n\many\lambda y.y\,(T_n\,P\,Q)\beq G\,T_n,\qquad R_n\beq K(T_n).
+\]
+For \emph{every} fixed point $X$ of $G$, we also have $H_n(K(X))\beq K(G\,X)\beq K(X)$. This last identity lets us change a recorded recursion inside a finite reduction.
+
+{\small See \lean{}{240}{packedReads}, \lean{Seed}{81}{seedUnfold} and the \href{\repo/blob/\rev/formal/FrontierResearch/BohmSeed.lean}{recursion equations}.}
+\newpage
+\topline{Proof \quad From a collision to two open observations}
+\sect{4\quad Keep the two histories separate}
+Suppose $T_i\beq T_j$ for $i\ne j$. Choose a common reduct $W$. Along the first reduction mark the initial $R_i$ with generation zero. Ordinary contractions copy or erase marks with their subterms. When a marked $R_i$ contracts, mark just the displayed successor $R_i$ inside $H_i(R_i)$, increasing its generation by one. Do the same independently on the other reduction with $j$.
+
+\textbf{Replay rule.} On one history, replace each generation $d$ mark by $A_d$ with
+\[
+                   A_d\beq H_i(A_{d+1})
+\]
+for each marked contraction that actually occurs. Use fresh names, avoiding capture of any free variables of the replacements. Each changed step now holds up to $\beta$. This is the displayed equation for a marked step. No step occurs strictly inside a mark. Otherwise the contraction is disjoint or encloses whole marks. At an enclosing redex the operator is an abstraction, hence cannot itself be a mark. Closed marks contain no occurrence of its bound variable. Consequently the changed substitution copies or discards precisely the same marks. This proves the rule by induction, also under binders.
+
+At $W$ the two sets of marked sites are disjoint. No $R_i$ contains a proper redex and $R_i\ne R_j$ as syntax because the normal tags differ. Cut out the two sets to form an ordinary context $C[-,-]$, with repeated or absent holes allowed. Apply the rule separately with $A_d=K(X)$ at every generation. Since $K(X)\,w_i\go X$, every fixed $X$ of $G$ satisfies
+\[
+          C[K(X),R_j]\beq X,\qquad C[R_i,K(X)]\beq X.                 \tag{1}
+\]
+This has only changed one history at a time.
+
+\sect{5\quad Cut each recursion at finite depth}
+Fix a closed view $v$ with $X\obs v$. Both terms in (1) reduce to terms showing $v$. On the first of these new reductions mark only the inserted copies of $R_j$. For a fresh variable $b$ put
+\[
+ U_{j,0}(b)=K(b),\qquad U_{j,k+1}(b)=H_j(U_{j,k}(b)).
+\]
+Choose $N$ at least as large as every generation reached, including marks later erased. Replace a generation $d$ mark by $U_{j,N-d}(b)$. This satisfies the replay rule. The final term still shows $v$ directly. Indeed a marked redex can occur only inside an unobserved hole, since visible applications are variable-headed. Replay and invariance of $\obs$ give
+\[
+          C[K(X),U_{j,N}(b)]\obs v.
+\]
+The second reduction gives $C[U_{i,N}(a),K(X)]\obs v$ with fresh $a\ne b$. Use the larger of the two bounds, since each argument works for every larger $N$.
+
+{\small See \lean{Seed}{372}{Track.join}, \lean{Seed}{450}{collision} and \lean{Seed}{333}{Track.transfer}.}
+
+\newpage
+\topline{Proof \quad The open variables matter}
+\sect{6\quad A local substitution lemma}
+\textbf{Lemma.} Let $a,b$ be different free variable names absent from the closed view $v$. If $D[a:=X]\obs v$ and $D[b:=X]\obs v$, then $D\obs v$.
+
+Write $M\preceq_a N$ if $N$ can be obtained from $M$ by replacing disjoint subterms of the form $a\,M_1\cdots M_k$ by arbitrary terms, allowing $k=0$. The head $a$ must be free. The subterms replacing the marked parts may refer to surrounding binders. Rename binders away from $a,b$. We have $D\preceq_a D[a:=X]$.
+
+If $M\preceq_a N\go N'$, then $M$ reduces in zero or one step to $M'$ with $M'\preceq_a N'$. A step inside a replacement needs no change in $M$. A step applying a replacement that became an abstraction can be absorbed by extending the original $a$-headed subterm by that argument. In every other case the same redex is present in $M$. Contract it there. The tracked heads remain free through substitution, which may copy or discard their arguments and occurrences. This covers steps inside abstractions as well.
+
+Project both finite reductions back to $D$. The first gives a reduct that shows $v$ except where a free $a$-headed subterm may stand for any subview. The second gives one with the analogous exception for $b$. Each relaxed property survives further reduction. At an exception the free head persists, and every visible application still has a variable head, possibly exceptional.
+
+Join these reducts by confluence. If a required non-hole subview is hidden by $a$, its term is headed by $a$. The other reading cannot display a binder there, nor a variable spine with a different head, nor a $b$-headed exception anywhere down that spine. A visible $a$ is excluded by freshness. The symmetric argument excludes $b$. Recursing into bodies and arguments proves that the join shows $v$ directly. \hfill$\square$
+
+\sect{7\quad Finish the separation}
+Set $D=C[U_{i,N}(a),U_{j,N}(b)]$. For every fixed $Z$ we have $U_{n,N}(Z)\beq K(Z)$ by induction using Section 3. Thus Section 5 gives the lemma's two premises. Hence $D\obs v$. Substituting closed terms for the two free variables preserves a closed view, since the witnessing reduction can be substituted and all visible heads are bound.
+
+For any fixed $Y$ of $G$, substitute $a:=Y$, $b:=T_j$. The result is convertible to $C[K(Y),R_j]\beq Y$ by (1). So $Y\obs v$. A collision therefore forces all solutions to agree on all views. If two differ, all $T_n$ are pairwise inequivalent. Section 2 transfers this sequence to $L(T_n)$ for $F$. \hfill$\square$
+
+{\small For reduction under substitution see \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{Endrullis and de Vrijer, Theorems 6, 22--23}. The open observations above need only \lean{View}{80}{Mask.pull} and \lean{View}{278}{twoAxes}. See \lean{}{147}{openCut} and \lean{}{180}{collisionViews}.}
+\end{document}
