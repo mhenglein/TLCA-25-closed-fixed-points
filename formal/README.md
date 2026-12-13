@@ -33,3 +33,13 @@ Mark.preserve handles one parallel step. Mark.unique recurses on the size of the
 * `noNormalPoint` encodes the constant Ω. The resulting normal combinator has exactly one fixed class and no normal fixed representative.
 * `Typed` uses variable lookup, application and abstraction for simple arrows. `typedLater` fixes one type for every encoded combinator. The decoder can apply the data tree to values of incompatible types during an **untyped** fixed-point calculation. No typing rule is added to `Fixed`.
 * `representation` and `dichotomyIff` state the cardinality transfer and the exact remaining problem. The latter has an equivalence as its conclusion. Neither side is asserted in general.
+
+## Finite observations and the normal-point corollary
+
+Three files, three corresponding namespaces under FrontierResearch.
+
+* [BohmView](FrontierResearch/BohmView.lean) specifies views. `See none` requires visible variable heads. A missing head cannot qualify as a visible application. `Reads` allows an arbitrary finite reduction before reading. `Mask.pull` projects through substitutions at free variable heads, including when an instantiation creates the operator of a new redex. `twoAxes` uses confluence to combine the observations.
+* [BohmSeed](FrontierResearch/BohmSeed.lean) defines the closed specialized recursion. `Track` names generations of selected redexes. `Replay` quantifies over all finite substitutions satisfying the specified unfolding equations up to a bound obtained from the trace. `Track.join` constructs a genuine two-variable context. `collision` proves its two separate substitution laws. `Track.transfer` preserves a finite observation during truncation.
+* [Bohm](FrontierResearch/Bohm.lean) uses the chain of successively shorter finite unfoldings in `nestChain`. `openCut` combines the two open substitutions. `collisionViews` applies this to arbitrary fixed representatives. `packedReads` works in both directions. `distinctViews` returns the sequence required by `Infinite` for the original closed F. `normalizablePoint` gives the known normal-point corollary using classical case splits. `visibleBinder` and `sameViewsNotBeta` test both sides of the observation boundary.
+
+`distinctViews` depends on propext and Quot.sound. The disjunction in `normalPoint` also uses Classical.choice. All the dependencies are recorded individually. No theorem assumes that equality of views implies β-conversion.

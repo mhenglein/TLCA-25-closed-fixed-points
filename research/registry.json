@@ -49,7 +49,7 @@
       "status": "blocked",
       "path": "research/approaches/A002.md",
       "owner": "unassigned",
-      "next_step": "Rule out sequential access to both sets along a head run.",
+      "next_step": "See C004 for the finite observation repair. Test the case with identical observations.",
       "depends_on": [
         "C001"
       ],
@@ -117,7 +117,7 @@
       "status": "blocked",
       "path": "research/approaches/A004.md",
       "owner": "unassigned",
-      "next_step": "Distinguish regeneration from strict descent along the complete head computation.",
+      "next_step": "C004 gives a proof using finite observations. The proposed size descent is still invalid.",
       "depends_on": [
         "A002",
         "C002"
@@ -130,17 +130,20 @@
     {
       "id": "C004",
       "title": "Different finite head observations force infinitely many classes",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C004.md",
       "owner": "Codex TLCA25 / bohm",
-      "next_step": "Prove the marked reduction and finite cut, then check the exact conclusion.",
+      "next_step": "Check independent readings of the finite observation theorem and controls.",
       "depends_on": [
         "C003",
         "A002"
       ],
       "evidence": [
         "formal/FrontierResearch/BohmView.lean",
-        "research/PLAN.md"
+        "formal/FrontierResearch/BohmSeed.lean",
+        "formal/FrontierResearch/Bohm.lean",
+        "output/pdf/bohm.pdf",
+        "formal/audit.json"
       ],
       "reviews": []
     }

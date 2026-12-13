@@ -12,7 +12,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A002: Disjoint replacements in a common reduct](../research/approaches/A002.md) (blocked)
   - Owner: unassigned
-  - Next: Rule out sequential access to both sets along a head run.
+  - Next: See C004 for the finite observation repair. Test the case with identical observations.
 
 - [A003: A partition for exactly two fixed classes](../research/approaches/A003.md) (blocked)
   - Owner: unassigned
@@ -20,7 +20,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A004: Testing a descent through a normal solution](../research/approaches/A004.md) (blocked)
   - Owner: unassigned
-  - Next: Distinguish regeneration from strict descent along the complete head computation.
+  - Next: C004 gives a proof using finite observations. The proposed size descent is still invalid.
 
 ## Claims
 
@@ -36,9 +36,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide whether two inequivalent solutions in this family imply infinitely many.
 
-- [C004: Different finite head observations force infinitely many classes](../research/claims/C004.md) (conjectured)
+- [C004: Different finite head observations force infinitely many classes](../research/claims/C004.md) (supported)
   - Owner: Codex TLCA25 / bohm
-  - Next: Prove the marked reduction and finite cut, then check the exact conclusion.
+  - Next: Check independent readings of the finite observation theorem and controls.
 
 ## Experiments
 

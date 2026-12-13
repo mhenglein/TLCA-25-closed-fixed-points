@@ -1,6 +1,12 @@
 # TLCA 25 · Closed fixed points
 
-[Two-page equivalence](output/pdf/factor.pdf) · [Four-page separation proof](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Finite observations](output/pdf/bohm.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+
+**Two closed fixed points that differ on a finite observation force countably infinitely many β-classes.** An observation may expose a binder, a variable with its arguments, or any finite part obtained by repeating those steps. It can stop at any point. The [four-page proof](output/pdf/bohm.pdf) gives an explicit sequence of pairwise inequivalent solutions. It also proves the published normal-point case.
+
+Can a finite set have two or more classes? The remaining case has all solutions agreeing on every finite observation. The terms Ω and Ω Ω show why this is a real distinction. They reduce only to themselves, differ under β and reveal the same observations. The identity fixes both and has infinitely many other solutions.
+
+## How general is the construction?
 
 **Every attainable count occurs for a function of the form λx y. y (x P Q).** Here P is fixed and Q encodes a finite application tree. The function is in β-normal form, uses x once and always has the same simple type. We count all closed solutions of the untyped equation F X =β X. The [two inverse maps](research/claims/C003.md) show exactly why this family still contains the whole problem.
 
@@ -16,13 +22,14 @@ D D P  →  (λp.(D D p)(D D p)) P  →  (D D P)(D D P).
 
 So D D P is fixed. Why are the answers different? For the tags λz.z, λz.z z, λz.z (z z), and so on, every reduct still identifies the original tag. By confluence no two solutions in this family are β-convertible.
 
-**The general problem remains open here.** Every closed F has a fixed point and at most countably many classes. Constants attain one and the identity attains countably many. Can a finite set have two or more classes?
+Every closed F has a fixed point and at most countably many classes. Constants attain one and the identity attains countably many.
 
 | Result | Mathematics | Lean |
 | --- | --- | --- |
 | Existence, countability and examples | [Endpoint proof](research/claims/C001.md) | [endpoints](formal/FrontierResearch.lean) |
 | First argument at the head | [Scope and proof](research/claims/C002.md) | [firstArgument](formal/FrontierResearch/Head.lean) |
 | Later head, one fixed simple type | [Equivalence](research/claims/C003.md) | [fixedIso and dichotomyIff](formal/FrontierResearch/Factor.lean) |
+| Finite observations and the normal-point theorem | [Proof and scope](research/claims/C004.md) | [distinctViews and normalizablePoint](formal/FrontierResearch/Bohm.lean) |
 
 ## Check the proof
 
@@ -32,6 +39,6 @@ Use Lean 4.33.1 with Lake and leanchecker, plus Python 3.12. No external Lean pa
 python3 scripts/check_formal.py
 ```
 
-[Reproduction guide](formal/README.md) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
+[Reproduction guide](formal/README.md) · [Observation source](paper/bohm.tex) · [Equivalence source](paper/factor.tex) · [Separation source](paper/head.tex) · [Exact problem](research/problem.md) · [Sources](sources/README.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md)
 
-Build the papers with `tectonic -o output/pdf paper/factor.tex` and `tectonic -o output/pdf paper/head.tex`.
+Build the main paper with `tectonic -o output/pdf paper/bohm.tex`. Use the same command with `paper/factor.tex` and `paper/head.tex` for the companion proofs.

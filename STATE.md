@@ -5,23 +5,23 @@
 * [C001](research/claims/C001.md) gives the endpoint results. Two source readings and a fresh replay covered the proof at 08c1079.
 * [C002](research/claims/C002.md) gives an infinite family when the head variable is the first argument. The Lean proof at e61e0b8 passed 74 audits across both modules and kernel replay.
 * [C003](research/claims/C003.md) reduces the entire classification to normal functions of one simple type. Only an application tree changes. The quotient bijection is explicit.
-* [A002](research/approaches/A002.md) records a gap. Independent replacements in a common reduct need not yield independent head computations.
+* [C004](research/claims/C004.md) proves infinite separation whenever a finite head observation distinguishes two points. It also verifies the known normal-point case in Lean. This repairs the gap in [A002](research/approaches/A002.md) for finite observations.
 
 ## Remaining scope
 
 By the [published results](sources/README.md) and C002, a finite counterexample with at least two classes must reduce to an abstraction, have no normalizable fixed point or recurrent zero fixed point, and have no head normal form headed by the first argument. Its closed parameterized Turing family must collapse. A later head variable is still possible, as is a body with no head normal form.
 
-The later-head case can encode an arbitrary equation even when the input occurs once. The exact remaining question is whether two inequivalent fixed points of one of the C003 functions force an infinite family. Extending C002 by ignoring side computations cannot prove this.
+All points of a finite counterexample must have the same finite observations. In particular, they must agree on every finite prefix of their Böhm trees. The exact remaining question is whether a C003 function with this agreement can have a finite number of classes greater than one. Equality of all observations does not imply β-conversion.
 
 ## Integration
 
 * [Issue 4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/4) integrated at 38fc20c after [two reviews](reviews/C002.md). Scope limited to the first head variable.
 * [Issue 5](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/5), base 38fc20c, proof a77dff1. [Two independent readers](reviews/C003.md) verified the reduction. A clean checkout at 3396d86 passed 112 exact declaration audits and kernel replay. The handoff releases the issue 5 paths.
 * [A003](research/approaches/A003.md) shows what a finite partition would have to prove. Its proposed enumeration might put equivalent terms in different blocks. [Issue 6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/6) records the read-only attack and handoff.
-* [A004](research/approaches/A004.md) shows how a normal solution can be consumed and reproduced at the same size. [Issue 7](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/7) records the independent test. The published normal-point theorem remains external.
+* [A004](research/approaches/A004.md) shows how a normal solution can be consumed and reproduced at the same size. [Issue 7](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/7) records the independent test. C004 later proved the published normal-point theorem through finite observations.
 
 The handoffs for issues 6 and 7 release the attempt paths. No general solution or priority claim.
 
 ## In progress
 
-[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) tests whether the normal encoding repairs A002. The local substitution theorem passed its Lean check. The fixed-point implication is pending.
+[Issue 8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/8) · Codex TLCA25 / bohm · base f7ff8f6. [C004](research/claims/C004.md) passed the clean reproduction on f7ff14d with 212 audited declarations. Independent readings are pending.
