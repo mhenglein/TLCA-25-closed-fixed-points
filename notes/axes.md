@@ -339,3 +339,263 @@ permutations within each tag in a maximal system. Compare three tags
 whose pair symmetries agree, looking for a fixed table under the
 prefix action. Check exactly where an extra boundedness assumption
 is used and test the result on A047 and on a singleton.
+
+## A bound on distinguishable histories forces a fixed table
+
+**Ordinary theorem.** Suppose F is injective on closed β-classes.
+Use any finite set I of n ≥ 2 different tags with the same solution
+class X. Call a history good if every value of its table on S(F)² is
+fixed. This is equivalent both to eventual fixedness of all entries
+by cancellation and to commutation on fixed pairs. We need no test
+for deciding β, injectivity, or membership in S(F).
+
+The loops are convertible since each reaches p(Sᵢ(F)) and all
+Sᵢ(F) represent X. A configuration consists of a common reduct D and a
+finite nonempty list of actual paths to D for each tag in I. For i ≠ j
+and paths a,b of these tags, write
+
+    cᵢⱼ(a,b) = T of the history (a,b), as a function on S(F)².
+
+This is a table of β-classes, not just a flag for success. Reversing
+the order transposes the table. Two paths for i count as **one row**
+if against every path b of every other tag j in the configuration they
+give the same table. Write rᵢ for the number of different rows for i.
+The table depends only on the two rows by transposition. Repeated
+paths and different paths with identical final markings contribute
+nothing extra. Depth labels are ignored here by nestFixed.
+
+If **no** pair of tags in I admits a good history then there is a
+single finite configuration satisfying
+
+    ∑ᵢ 1/rᵢ ≤ 1.                                                    (1)
+
+In particular some rᵢ ≥ n. More precisely at most b of the tags can
+have rᵢ ≤ b, and the arithmetic mean of the rᵢ is at least n by
+Cauchy-Schwarz. Thus if every configuration has fewer than n rows per
+tag, some actual history is good. The proof gives a finite construction
+without any prior bound on row counts.
+
+### Aligning one path without losing the other tables
+
+Two paths of the **same** tag starting at its loop can be extended by
+possibly different suffixes to the same endpoint with the very same
+marked sites, ignoring depths. Here is the marked confluence argument.
+Add a fresh constant c for the marked seed of this tag, initially in
+c wᵢ. Allow β and the additional rule
+
+    c → λr y.y (c wᵢ R Q),
+
+with fresh binders and the original closed R,Q. Erasing the color by
+replacing c with the literal seed for tag i gives exactly a seed
+unfolding. Every ordinary path lifts from this source. A step inside
+the marked seed must be its root step since its two halves are normal.
+Every other step is an ordinary β-step on the colored syntax since the
+seed itself is an application, not a binder. Conversely both kinds of
+steps erase to actual reductions, transporting precisely this marking.
+
+For clarity, use parallel β with the constant allowed either to stay
+or to expand once. This relation has the diamond property. In the
+usual complete development leave variables alone, expand each source
+constant once, recurse under binders, and at a source redex substitute
+the developed argument into the developed body. For any other
+application just develop the children. Every parallel target reduces
+in one parallel round to this development. For c the two cases use
+expansion or identity. The application case at an uncontracted source
+redex uses root contraction in the second round, while the contracted
+case uses parallel substitution. Substitution follows by the same
+structural induction on the parallel derivation, since the extra rule
+is closed. At a source application which was not a redex, keep the
+application in the second round even if a binder is newly exposed.
+These rounds sequentialize by acting inside first. Thus finite paths
+join in the colored syntax, proving the assertion.
+
+Apply this to one designated path in each of two configurations for
+the same I. Extend every path of the first configuration by its
+designated suffix and every path of the second by its own suffix.
+Take their union. The two designated paths now have identical sites
+and so agree even against **new** partners. All previously recorded
+tables persist within each copy by the common suffix argument above.
+We did not synchronize two colors at once.
+
+### A finite enlargement and its symmetries
+
+Given a configuration A, make the following finite enlargement.
+
+1. Include A and its prefixed copy from fact 2 above by joining their
+   endpoints with ordinary confluence. All paths of a copy receive
+   the same suffix. Tables in the prefixed copy are F applied
+   entrywise to the originals.
+2. For every ordered pair of paths a,b in the original A of the
+   same tag, attach a fresh copy of A by the preceding alignment.
+   Align the current continuation of a with the copy of b. Keep
+   every earlier path, extending the whole current configuration by
+   its suffix. Already aligned sites remain aligned. Only the
+   original finite lists index these attachments.
+3. For each tag j, choose one original path aⱼ for it. Attach a
+   fresh **prefixed** copy by aligning the original aⱼ with the
+   prefix of aⱼ in that copy. This is an alignment of one path
+   of the same tag, as required. Again retain all continuations.
+
+After these steps each original rᵢ can only increase or stay the same.
+Indeed distinct rows retain their distinguishing partner. This works
+also in the prefixed copy because F is injective. Suppose no count
+increases. In **every** copy the distinct original rows exhaust the
+new rows of that tag. Equivalent old rows cannot split in that copy
+since there is no room for an extra row. Each copy thus gives
+bijections from the old row sets onto the new ones.
+
+Identify the enlarged row sets with the old ones via the first copy.
+Let G be the finite group of all tuples of within-tag permutations
+preserving all the tables cᵢⱼ. Every unprefixed copy gives such a tuple.
+For any two rows of one tag, the corresponding attachment maps the
+second row onto the first. Hence G acts transitively on each tag's
+rows. The prefixed copy gives a tuple of permutations τ satisfying
+
+    cᵢⱼ(τᵢ a, τⱼ b) = F applied entrywise to cᵢⱼ(a,b).              (2)
+
+No claim that τ belongs to G is needed.
+
+Choose one row aᵢ per tag. In G the fraction of elements g with
+gᵢ aᵢ = τᵢ aᵢ is exactly 1/rᵢ by transitivity. If two of these events
+overlap then the corresponding table is unchanged by F, by (2) and
+the defining property of G. The chosen paths therefore give a good
+history. In the absence of any good history the events are disjoint,
+which proves (1) in the no-growth case. This replaces the planned
+three-tag comparison and needs no Ramsey theorem.
+
+### Why termination requires no bound on the actual rows
+
+Start with one path per tag, possible by confluence. Repeat the
+enlargement just described with **all** the paths kept. If (1)
+still fails after some rounds and there is no good pair, some
+coordinate must strictly increase in each such round. To justify
+termination even when some counts grow without bound, one needs
+more than strict growth of the sum. The following restriction deals
+with this issue.
+
+Let B be a nonempty proper subset of I whose counts stay unchanged
+in a round. Keep their rows as defined against **all** tags, including
+those outside B. For tags in B every copy still gives bijections,
+by the same argument using the retained distinguishing partners.
+On these row sets use the group preserving just the tables between
+tags in B. It is still transitive on each set by step 2. Choose
+j outside B. Use as τ the permutations on B from the prefixed copy
+in step 3 aligned at j. They obey (2) within B. If no pair is good,
+the corresponding events in G are disjoint. Moreover their union
+misses the identity. Indeed, if τ fixed a selected row of i in B,
+its table against the aligned path for j would be unchanged by F.
+The two j paths have literally the same marks in the enlargement,
+and the two i rows agree against every partner there. This would
+give a good history for i,j. Thus
+
+    ∑ over i in B of 1/rᵢ < 1.
+
+This strict inequality matters even for one stationary coordinate.
+
+For an explicit bound, sort the counts increasingly at the start
+of a round with total reciprocal sum greater than one. Take the
+shortest initial segment whose reciprocal sum is at least one.
+Some count in it must increase by the preceding argument, or by
+the full group argument if it is all of I. Before the kth term
+of this segment the deficit from one is positive and at least
+1/(r₁⋯rₖ₋₁), since that product clears denominators. The whole
+remaining sum is at most n/rₖ. Hence rₖ ≤ n r₁⋯rₖ₋₁ and by induction
+rₖ ≤ n^(2^(k−1)). Set M = n^(2^(n−1)). Each such round increases
+the sum of the counts truncated individually at M+1 by at least
+one. It starts at n and is at most n(M+1). Thus after nM rounds
+(1) holds if there is no good history. The construction itself
+does not need to sort or compare any rows. Once (1) holds it
+persists. This proves the theorem.
+
+With a supplied complete finite representative list one can search
+for a good pair in this finite configuration by dovetailing conversion
+proofs for its entries. No negative test follows. The bound concerns
+enlargement rounds, not the lengths of the confluence paths, the
+number of paths kept or the cost of checking β.
+
+### Consequences and controls
+
+* If F has finitely many fixed classes, infinitely many tags share
+  a solution class. If no history is good, taking arbitrarily many
+  of these tags forces unbounded numbers of distinguishable rows.
+  More precisely, if rᵢ is bounded above by bᵢ for every finite
+  configuration containing i from that family, the sum of 1/bᵢ over
+  every finite subfamily is at most one. An infinite bound counts
+  as zero contribution. This tests simultaneous histories, not
+  the number of fixed classes or the number of independent sites
+  for one marking.
+* On a singleton fixed set all entries equal the anchor and one row
+  suffices. In A047, even for just k and 0, the explicit nonperiodic
+  table gives unbounded rows for **each** tag. Align the paths for
+  tag 0 from any finite number of differently prefixed copies, one
+  at a time. Against this single common marking the k rows have
+  different values. Reverse the roles for the other statement.
+  This does not assert that all A047 histories fail.
+* Injectivity enters the enlargement proof to keep distinguishing
+  partners in prefixed copies. The same counting proof works
+  whenever the output action preserves the relevant inequalities.
+
+### A limit of the counting step
+
+Even two possible tables need not bound the rows in the abstract
+permutation argument. Here is a finite-set model of the table and
+alignment rules only. It is **not** a λ-term or a system of β paths.
+
+Take two fixed labels X,Y and two more labels exchanged by a permutation
+fixing X,Y. Use two tables with unit X on the two fixed labels,
+putting one or the other exchanged label at (Y,Y). Number tags from
+one. Give tag i rows all binary strings of length i. For i < j
+choose the table by the exclusive-or of bit i of the two rows,
+counting bits from one. Transpose for the reverse order. Prefixing
+flips just the last bit of each row, thus exchanges every table.
+Adding one common infinite binary sequence modulo two, truncated to
+each length, preserves all tables and acts transitively for each tag.
+This allows two copies to be combined with any single requested
+alignment by translating one copy. No table is good. For the first
+n tags a full configuration has 2^i distinguishable rows at i < n
+and 2^(n−1) at n, since its last bit is not tested. The sum in (1)
+is exactly one. All earlier bits are tested against the corresponding
+shorter tags.
+
+This control shows why a finite palette alone does not finish the
+symmetry argument. It does not preclude using more of β-reduction.
+The missing implication is a restriction on the **different effects**
+of paths for the same tag. I have no proof that finiteness of S(F)
+imposes such a restriction, or a finite nonsingleton λ-example.
+
+### One fixed test pair and the role of cancellation
+
+There is a more concrete consequence in the finite injective case.
+Let s = |S(F)| ≥ 2, d = (s−1)². For i and an ordered pair U,V
+outside the anchor (allowing U = V), count distinct rows using
+**only** the value cᵢⱼ(a,b)(U,V) against each possible partner b
+from another tag in the configuration. Write this count as rᵢ(U,V).
+The tag under test always supplies the first input. The axes agree
+automatically. Hence
+
+    rᵢ ≤ product over the d pairs of rᵢ(U,V).
+
+Suppose no good history exists. In the configuration from (1) at
+least n/2 tags have rᵢ > n/2 for n ≥ 2. Indeed, at most n/2 can be
+at or below n/2. For each tag above that threshold some pair gives more than
+(n/2)^(1/d) rows. Thus a **single** ordered pair has that property
+for at least n/(2d) tags at the same endpoint. Take arbitrarily large
+n from a single infinite collision family. By the finite choice of
+pairs one pair works for unbounded n. The distinguishing partners
+can depend on the rows. For s = 2 there is only the repeated pair
+Y,Y, so no product loss at all. This is a necessary condition on
+actual histories of a finite counterexample with no good choice.
+
+The counting argument can also be used before the
+[C010 reduction](../research/claims/C010.md). For arbitrary F with
+finite S(F), identify output classes u,v when F^k u = F^k v for
+some common k ≥ 0. This is an equivalence by increasing any two
+witnesses to their maximum. F acts injectively on the quotient by
+adding one to the witness in the cancellation direction. Now count
+rows using tables in this quotient. A table unchanged by the
+induced F has each original entry eventually fixed, since it
+identifies u with F u. By finiteness one common prefix length then
+gives an actual good history. Thus in the absence of any good
+history (1) holds even for these coarser rows. For injective F this
+quotient changes nothing. This comparison does not transport
+histories through the periodic-class bijection of C010.
