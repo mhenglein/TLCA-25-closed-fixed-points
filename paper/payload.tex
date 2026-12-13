@@ -45,7 +45,7 @@ Use a variable $a$ and expand these abbreviations before binding it. Application
 \]
 Write $\app{X}$ for the literal abstraction $\lambda a.F\,t_0\,(a\,X)\,(G\,t_0)$, using fresh $a$. Thus $C\,X\red\app{X}$.
 
-\textbf{Theorem.} If no listed term is fixed by $C$, then $C$ has countably infinitely many closed fixed classes. This applies whenever every list entry converts to a Church pair with closed components.
+\textbf{Theorem.} If no listed term is fixed by $C$, then $C$ has countably infinitely many closed fixed classes. This applies if every $P_k$ and $Q_k$ converts to a Church pair with closed components.
 
 \textbf{Key lemma.} Suppose $X,Y'$ are closed and $X$ is unlisted. Every common reduct $R$ of $\app{X},\app{Y'}$ gives a common reduct $S$ of $X,Y'$ with $\sz S<\sz R$. Size counts one node for each application, variable or binder. No condition on $Y'$ is needed.
 
@@ -54,7 +54,7 @@ Write $\app{X}$ for the literal abstraction $\lambda a.F\,t_0\,(a\,X)\,(G\,t_0)$
 \newpage
 \topline{Reading a smaller common reduct}
 \sect{2\quad Where the argument goes}
-Call $F\,t_k\,(a\,M)\,U$ a stage with payload $M$ and tail $U$. Write $J_k(M)$ for this expression with tail $G\,t_k$. At level $k$, tails are $G\,t_k$, variables, or $J_{k+1}(N)\,U$ with $U$ another tail at level $k$. All payloads are closed.
+Call $F\,t_k\,(a\,M)\,U$ a stage with payload $M$ and tail $U$. Write $J_k(M)$ for this expression with tail $G\,t_k$. At level $k$, tails are $G\,t_k$, variables, or $J_{k+1}(N)\,U$ with $U$ another tail at level $k$. Payloads name closed source occurrences. Internal steps may reduce them.
 
 Use \href{\repo/blob/\rev/output/pdf/shorten.pdf}{exact weak head factorization}. A reduction to any specified endpoint can first take steps contracting the head abstraction against the first argument. It may stop at any time. Remaining steps reduce only arguments and the body of the head abstraction. No step of this prefix descends under a binder.
 
@@ -67,9 +67,9 @@ Step eight starts another stage at the \emph{same} level with payload $P_k$ and 
 \sect{3\quad Comparing two paths}
 Write $R=\lambda a.W$. The two bodies reduce to $W$. Select the original $X$ in the left stage. On the right every payload is $Y'$ or listed. Induct simultaneously on the size of a common endpoint $Z$ of two stages or two tails at the same level. If the left description contains the selection, we claim a common reduct of $X,Y'$ of size at most $\sz Z$.
 
-\textbf{Stages.} Factor both paths. Whole blocks preserve the selected payload and keep the two outer levels equal. If the selection is now in the left tail, apply the tail claim to the common last argument. Otherwise $X$ is current. When the operator of $Z$ is an application, both paths stopped before step seven of the next block. Its final argument is the same $a\,S$ on both sides. Thus $X\red S$ and the current right payload reduces to $S$. It cannot be listed. Hence $Y'\red S$.
+\textbf{Stages.} Factor both paths. Whole blocks preserve the selected payload and keep the two outer levels equal. If the selection is now in the left tail, apply the tail claim to the common last argument. Otherwise $X$ is current. If the operator before the final tail in $Z$ is an application, both paths stopped before step seven of the next block. Its final argument is the same $a\,S$ on both sides. Thus $X\red S$ and the current right payload reduces to $S$. It cannot be listed. Hence $Y'\red S$.
 
-When the operator is an abstraction, both paths stopped at step seven. Open its binder. Its smaller body is a common reduct of two stages with the selection in the new left tail. Apply induction there. Opening can use the same variable $a$ by renaming, since variable tails are allowed and renaming preserves size.
+When the operator is an abstraction, both paths stopped at step seven. Open its binder. Its smaller body is a common reduct of two stages with the selection in the new left tail. Apply induction there. Renaming the new variable to $a$ preserves size and leaves a valid variable tail. The recovered reduct is closed since $X,Y'$ are closed.
 
 \newpage
 \topline{The fixed points and the boundary of the test}
@@ -87,7 +87,7 @@ No output can convert to a pair $\lambda a.a\,M\,N$ with closed $M,N$. Otherwise
 \sect{5\quad Two checks}
 For $E=\lambda x.I$ and $I=\lambda x.x$, every list entry converts to $I$. The body of each output remains an application, excluding $I$. The theorem applies.
 
-In contrast, take $E=s=t_0=I$ and $d=\lambda z.e_1$. Then $P_0\beq I$ and $Q_0\beq e_1$ are inequivalent. Yet $\app{P_0}$ and $\app{Q_0}$ have a common reduct. Expand the final $G\,t_0$ in the first, and take a whole stage block in the second. Both bodies become $F\,t_0\,(a\,P_0)\,(J_1(Q_0)\,(G\,t_0))$. Thus the lemma fails for unrestricted inputs. This example does not give a finite fixed count above one.
+Now take $E=s=t_0=I$ and $d=\lambda z.e_1$. Then $P_0\beq I$ and $Q_0\beq e_1$ are inequivalent. Yet $\app{P_0}$ and $\app{Q_0}$ have a common reduct. Expand the final $G\,t_0$ in the first, and take a whole stage block in the second. Both bodies become $F\,t_0\,(a\,P_0)\,(J_1(Q_0)\,(G\,t_0))$. Thus the lemma fails for unrestricted inputs. This example does not give a finite fixed count above one.
 
 {\small\color{ink}Lean\quad \lean{203}{exampleInfinite}\quad \lean{228}{notPair}\quad \lean{248}{pairList}\quad \lean{267}{listedFailure}}
 \end{document}
