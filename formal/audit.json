@@ -7209,6 +7209,334 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Affine.zero",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.countRen",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.fresh",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.countSub",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.Body.rename",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.Body.subst",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.countBound",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.sizeSub",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.decrease",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.inspect",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Affine.normalize",
+      "module": "FrontierResearch.Affine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.Accepts.now",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.Accepts.next",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.Resolves.back",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.Resolves.under",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.applyBeta",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.rigidPair",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.neutral",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.omegaAccepts",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.liftClosed",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.Mark.upward",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.unchanged",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.fillNormal",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.fillBody",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.pass",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.fillOuter",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.advance",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.iterate",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.classify",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.specialize",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.erasureUnique",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.fits",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.largeProbe",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.separated",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.survivalInfinite",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.exclusive",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.uniqueIff",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.infiniteIff",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.identityTest",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.constantTest",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.delayTest",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.repeatedTest",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.AffineIterates.outside",
+      "module": "FrontierResearch.AffineIterates",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
