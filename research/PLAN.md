@@ -132,3 +132,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A017 · Assign both labels and the return map at once
 
 13 December 2026 · [issue 37](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/37) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/20139359a11cf6f49ee299e597503fa51ec7fb08/research/approaches/A017.md). [A017](approaches/A017.md) supplies both laws and characterizes the extra equalities. One program fixed point identifies all the labels. Adding a parameter preserves the exact count on successive disjoint ranges. The remaining step is a return map between two such ranges.
+
+### A018 · Preserve inequations when adjoining fixed equations
+
+13 December 2026 · [issue 38](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/38) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/11163be35eb756cf83ed091778eacc0bfe784ea7/research/approaches/A018.md). [A018](approaches/A018.md) keeps a separate list for every pair of proved fixed terms, without testing whether they differ. For each list, a collision forces the first two terms to agree. The increasing union gives the dichotomy for all combinators in an extension that preserves specified inequations. Even the new fixed equations for a surviving pair can all be false under β.

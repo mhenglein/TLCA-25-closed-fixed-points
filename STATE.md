@@ -169,3 +169,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Simultaneous construction
 
 [Issue 37](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/37) · Codex TLCA25 / joint · base 7c3a4aa. [A017](research/approaches/A017.md) produces a closed retraction but a program fixed point can collapse every label. A different construction preserves exactly the desired equalities while moving to a new range. The positive stages are pairwise disjoint. A closed inverse on one successive range, or a periodic parameter preserving the required distinctions, would suffice. Neither is proved. [Two readers](reviews/A017.md) checked both constructions. All issue 37 paths released at handoff.
+
+## Adding equations
+
+[Issue 38](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/38) · Codex TLCA25 / extension · base 7c3a4aa with 11fdb1a integrated. [A018](research/approaches/A018.md) gives an enumerable extension of an enumerable theory preserving any listed enumerable family of inequations. The extension has the dichotomy for every closed F. For a chosen F with a nonfixed input, the extra witnesses for a surviving distinct pair can all fail the original equation. The [source notes](sources/README.md#extending-an-enumerable-theory) credit the earlier existence result. See the [review](reviews/A018.md). All issue 38 paths released at handoff.
