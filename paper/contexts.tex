@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Distinguishing fixed points by their images}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\go}{\to_{\beta}}
+\newcommand{\many}{\to_{\beta}^{*}}
+\newcommand{\obs}{\mathrel{\triangleright}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{76e4234f27825f3b3be91eb24105c70d22639c2c}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Contexts.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\hole}{\square}
+\begin{document}
+\topline{A sufficient condition for infinitely many classes \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}Distinguishing fixed points by their images\par}
+\medskip
+Suppose two solutions are pairs with a complicated first entry in common. Projecting out the second entry might reveal a difference. We show how a restriction on a single output of such a projection can settle the count for the original function.
+
+For a closed untyped $\lambda$-term $F$, a solution is a closed $X$ with $F X\beq X$. We count classes under ordinary finite $\beta$-conversion alone. An \emph{observer} $H$ is any closed term. It separates two solutions if $H X\not\beq H Y$.
+
+\sect{1\quad The observer theorem}
+Suppose $H$ separates two solutions. Let $Z$ be any solution, possibly a third one. If some closed $W\beq H Z$ satisfies either condition below, $F$ has countably infinitely many classes of solutions.
+\begin{itemize}
+\item $W$ is recurrent. Every finite reduct of $W$ reduces back to $W$.
+\item Some closed term $D$ is missing. No finite reduct of $W$ contains $D$ as a literal subterm, even under binders. We allow bound renaming.
+\end{itemize}
+Here $H Z$ need not be a solution. We do not assume recurrence is invariant under conversion. The choice of $W$ is part of the hypothesis.
+
+\textbf{Core idea.} Two equivalent solutions in a candidate sequence yield a term with two slots. Each slot, with the other filled suitably, can recover any solution. Apply $H$ \emph{before} tracking these recoveries. The restriction on $W$ lets us replace the recursion in each slot by a finite expression ending in a free variable. Two open equations then force the observed result to be constant, a contradiction.
+
+\textbf{Several arguments.} Suppose there is no infinite sequence of distinct solution classes. Apply a closed $H$ to a tuple of solutions. If some representative $W$ of the output meets either condition above, then every tuple of the same length gives the same output class. Change one argument at a time. Abstract that argument, keeping the others fixed. The theorem rules out a change in the output class, so the same $W$ works at the next step.
+
+\textbf{Scope.} This strengthens the \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{recurrence} and \href{\repo/blob/\rev/output/pdf/generator.pdf}{generation} tests obtained with the identity observer. Page 4 gives an example beyond both tests and the finite head observations of \href{\repo/blob/\rev/output/pdf/bohm.pdf}{C004}. The general \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA question} remains open.
+
+{\small See \lean{85}{Separates}, \lean{121}{imageRestriction}, \lean{126}{observer}, \lean{168}{tupleConstant}.}
+\newpage
+\topline{Proof \quad Constructing the sequence}
+\sect{2\quad Encode the function}
+Write $K(M)$ for $\lambda p.M$ with fresh $p$, the reduct of $K\,M$. In the recurrent case put $F'=F$. For a missing $D$ put $F'=K(F)\,D$. In either case $F'\beq F$.
+
+Take closed normal terms $P,Q$ with $P\,Z\,Q\many F'\,Z$ for every closed $Z$. The direction matters. As in the \href{\repo/blob/\rev/output/pdf/generator.pdf}{forward compiler, p.~2}, express $F'$ by a binary tree over $S,K,I$ using bracket abstraction. A variable translates to $I$ when abstracted over itself, a different leaf $a$ to $K\,a$, and an application $u\,v$ to $S\,([x]u)\,([x]v)$. Here $S=\lambda x\,y\,z.x\,z\,(y\,z)$, $K=\lambda x\,y.x$ and $I=\lambda x.x$. Applying each abstracted tree to a variable reduces to its body by these three rules. Reducing the outer $S$ or $K$ application first and then working inside the binder gives the abstraction itself, with $I$ immediate. Thus the tree reduces to $F'$ without an $\eta$ step. Replace application and the three leaves by variables $a,s,k,i$ to get $E$. Put
+\[
+ Q=\lambda a\,s\,k\,i.E,\qquad P=\lambda z\,q.q\,(\lambda u\,v.u\,v)\,S\,K\,I\,z .
+\]
+
+Write $B(Z)=\lambda y.y\,Z$, $L(X)=X\,P\,Q$, and $G=\lambda x.B(L(x))$, with fresh binders. Then $L(B(Z))\many F'\,Z$. Hence $B,L$ take solutions of $F,G$ respectively to solutions of the other, and undo one another on those classes.
+
+\sect{3\quad Two recoveries}
+Let $w_n=\lambda x.x\,x\cdots x$ with $n$ arguments and set
+\[
+ V_n=\lambda u\,p\,y.y\,(u\,u\,w_n\,P\,Q),\quad R_n=V_n V_n,\quad T_n=R_n w_n .
+\]
+Then $R_n\go K(B(L(T_n)))$, so $T_n\many B(L(T_n))\beq G T_n$. In particular $T_n$ solves $G$.
+
+If $T_i\beq T_j$ for $i\ne j$, reduce both to a common term. On each path mark the initial $R_n$, following copies and marking the successor $R_n$ on unfolding. Since $R_n$ has normal children, no other seed occurs properly inside it. Also $R_i$ and $R_j$ differ literally in their tags. The two sets of marks in the common term are therefore disjoint. Replace them by two slots to form $C$. For every solution $A$ of $G$,
+\[
+             C[K(A),R_j]\beq A\beq C[R_i,K(A)].                   \tag{1}
+\]
+Indeed replay either path with its marks replaced by $K(A)$. An unfolding now preserves conversion by $G A\beq A$. Other steps commute with the replacement, including copying and erasure. The start becomes $K(A)\,w_n\beq A$.
+
+\newpage
+\topline{Proof \quad Eliminating both free variables}
+\sect{4\quad Observe before replacing the recursion}
+Call $n$ usable when every reduct of $W$ can reduce further to a term without $R_n$. In the recurrent case use all $n$ at least the number of nodes in $W$. We can return to $W$, and $R_n$ is larger. For a missing $D$ use every $n$. From $R_n$ unfold once, then unfold $T_n$ inside $L$ to expose $L(B(L(T_n)))$. This reduces to $F'\,L(T_n)$. Stop before erasing $D$ in $F'=K(F)\,D$. Any occurrence of $R_n$ in a reduct of $W$ would thus allow $D$ to occur.
+
+Suppose two usable indices collide as in (1). Put $M[r,s]=H(L(C[r,s]))$ and $A=B(Z)$. By (1),
+\[
+                  M[K(A),R_j]\beq W\beq M[R_i,K(A)] .
+\]
+Reduce each side to a common reduct with $W$, then further to avoid its marked seed. For fresh $a,b$ define
+\[
+ U_{n,0}(x)=K(x),\qquad U_{n,k+1}(x)=K(B(L(U_{n,k}(x)\,w_n))),
+ \qquad J=M[U_{i,N}(a),U_{j,N}(b)] .
+\]
+Choose $N$ at least both reduction lengths. In each path mark copies of the inserted seed at depth zero. An unfolding increases depth by one. At depth $d$ replace that mark by $U_{n,N-d}(x)$. At a marked contraction the changed terms agree by definition. Other steps still work and no mark remains at the end. For each solution $T$ of $G$, induction gives $U_{n,N}(T)\beq K(T)$. Thus
+\[
+                         J[A/a]\beq W\beq J[A/b].                  \tag{2}
+\]
+In two-slot notation, renaming each unfilled variable to a single fresh $z$ gives
+\[
+                      J[A,z]\beq W,\qquad J[z,A]\beq W .
+\]
+Here $z$ is free if it occurs, and $W$ is closed.
+
+The \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf#page=11}{open perpendicular lines lemma} of Endrullis and de Vrijer gives agreement on all fillings. Apply it to $(\lambda a\,b.J)\,\hole\,\hole$ with these two open equations. For the direct proof see \href{\repo/blob/\rev/output/pdf/recurrence.pdf}{C005, p.~3}. Project a reduction on each side of (2) to a closed common reduct back to $J$. Each projection may hide only spines headed by the substituted variable. Join the two projected reductions. The hiding property persists since contractions inside a hidden spine preserve its head. In the join each free $a$ must occur under a $b$-headed spine, and conversely. An outermost such head is impossible. The join is closed.
+
+For any solution $X$ of $F$, fill $a$ by $B(X)$ and $b$ by $T_j$. By $K(T_j)\beq R_j$ and (1) this gives $H X$ up to conversion. Constancy contradicts separation. The usable $L(T_n)$ therefore give pairwise inequivalent solutions by the inverse maps. Countability follows from finite syntax. \hfill$\square$
+
+{\small See \lean{19}{rightAxis}, \lean{38}{leftAxis}, \lean{66}{collapse} and \lean{88}{alongSequence}.}
+\newpage
+\topline{Worked example \quad A projection that reveals a difference}
+\sect{5\quad An example beyond the direct tests}
+Put $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$. First consider the equation $Y\beq \Omega\,Y$. With fresh variables, take
+\[
+ A=\lambda x.\Omega\,(x\,x),\qquad D=\lambda x.\Omega\,(x\,I\,x),\qquad E=\lambda i.D.
+\]
+Two solutions have different ways of returning to the same expression.
+\[
+         A\,A\go\Omega\,(A\,A),\qquad
+         D\,E\go\Omega\,(E\,I\,E)\go\Omega\,(D\,E).
+\]
+All reducts on the left consist of $A\,A$ inside zero or more copies of $\Omega\,\hole$. On the right the innermost term is $D\,E$ or $E\,I\,E$. Indeed the displayed steps exhaust the changes. Reducing within $A,D,E$ or the leading $\Omega$ just reproduces that term. No left reduct has two adjacent abstractions. Every right reduct has them in $E$. Confluence separates the classes and $K$ is missing on the left.
+
+Now use the closed $U$ from the \href{\repo/blob/\rev/output/pdf/allpoints.pdf}{generator construction, pp.~2--3}. Every reduct of $U$ generates every closed term and none is recurrent. Put
+\[
+  B'(Y)=\lambda s.s\,U\,Y,\qquad H=\lambda x.x\,(\lambda u.\Omega),
+  \qquad F=\lambda x.B'(H x).
+\]
+Since $H(B'(Y))\many\Omega\,Y$, the two displayed solutions give solutions of $F$ after applying $B'$. The observer $H$ recovers each original class, so it separates them. The first output has the representative $A\,A$ missing $K$. Our theorem gives infinitely many closed fixed classes for $F$.
+
+\textbf{Why the direct tests fail.} Every solution $X$ of $F$ satisfies
+\[
+                   X\beq B'(H X)\beq B'(\Omega\,(H X)).
+\]
+All reducts of the last term retain a pair with a reduct of $U$ in the first entry. Each generates every target. A recurrent pair would let its first component return after every reduction by projecting the steps, which is impossible. These conclusions hold for $X$ by confluence. For recurrence, $X$ would reduce back from a common reduct and thus itself be a reduct of that pair.
+
+A finite head view as in C004 sees binders and variable heads with their arguments. It sees only a hole at $\Omega\,M$, since every reduct still starts with $\Omega$. Thus every solution has the same views. The differing part of the pair is invisible to these tests but is recovered by $H$.
+
+{\small See \lean{274}{pathShape}, \lean{286}{twoPaths}, \lean{334}{sameImages} and \lean{357}{strictExample}.}
+\end{document}

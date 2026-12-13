@@ -209,7 +209,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "unassigned",
-      "next_step": "Test a distinguishing context that discards the generator.",
+      "next_step": "See C008 for the effect of projecting out the added generator.",
       "depends_on": [
         "C003",
         "C005",
@@ -240,6 +240,28 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C008",
+      "title": "Testing the images of solutions under a closed observer",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "unassigned",
+      "next_step": "Test the limit of the observer criterion on points that cannot reduce to an abstraction.",
+      "depends_on": [
+        "C004",
+        "C005",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Contexts.lean",
+        "formal/audit.json",
+        "output/pdf/contexts.pdf"
+      ],
+      "reviews": [
+        "reviews/C008.md"
+      ]
     }
   ]
 }

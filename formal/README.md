@@ -79,3 +79,14 @@ The forward exposure theorem uses propext and Quot.sound. The dichotomy and its 
 * `composedIso` maps both ways on quotient types. `representation` produces the normal form, typing judgment, restrictions and bijection together. `restrictedIff` proves an equivalence. Neither side is known here in full generality.
 
 The 37 new theorems use at most propext and Quot.sound. The definition of `Dichotomy` and the untyped universe of solutions are unchanged.
+
+## Closed observers
+
+[Contexts.lean](FrontierResearch/Contexts.lean) observes decoded solutions before truncating the marked reductions.
+
+* `collapse` works with any two indices that avoid the seeds at one chosen output. `alongSequence` supplies the inequivalent sequence in the original problem.
+* `recurrentImage` uses a tail of indices. `missingImage` compiles an unused argument before discarding it. `observer` takes a representative W convertible to H Z. It makes no assumption that H Z is fixed.
+* `sectionAtBeta` holds a list of arguments fixed after a variable one. `tupleConstant` proves the consequence for equal-length lists consisting entirely of solutions.
+* `twoPaths` uses adjacent abstractions to distinguish the two return paths under Ω. `strictExample` verifies all hypotheses and the failure of the three direct tests. `constantControl` rejects every constant observer.
+
+The exact inventory for `collapse` and `twoPaths` has propext and Quot.sound. The observer, tuple and strict example theorems also use Classical.choice. See [all declarations](audit.json).

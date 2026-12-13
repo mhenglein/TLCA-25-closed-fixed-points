@@ -58,7 +58,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: Every attainable count occurs with only nonrecurrent universal generators](../research/claims/C007.md) (established)
   - Owner: unassigned
-  - Next: Test a distinguishing context that discards the generator.
+  - Next: See C008 for the effect of projecting out the added generator.
+
+- [C008: Testing the images of solutions under a closed observer](../research/claims/C008.md) (established)
+  - Owner: unassigned
+  - Next: Test the limit of the observer criterion on points that cannot reduce to an abstraction.
 
 ## Experiments
 
