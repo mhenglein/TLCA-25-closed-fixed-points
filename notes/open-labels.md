@@ -388,12 +388,12 @@ constructed a classifier with both laws or settled Q001.
 
 ## 8. Verification boundary
 
-The three [scoped modules](../formal/FrontierResearch/OpenLabels/)
-at [170e891](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/170e8915e3a039184efbd056b9c1ff0ee84cd1d1)
+The four [scoped modules](../formal/FrontierResearch/OpenLabels/)
+at [c3a1f20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/c3a1f20d6a56568fbe7749b77004f323c275a873)
 passed a clean one-worker build and individual kernel replay with Lean
-4.33.1. Of the 41 theorem statements, five require no axioms, four
-use only `propext` and 32 use `propext` and `Quot.sound`.
-The modules also have twelve definitions, one structure and one inductive
+4.33.1. Of the 48 theorem statements, six require no axioms, four
+use only `propext` and 38 use `propext` and `Quot.sound`.
+The modules also have thirteen definitions, one structure and one inductive
 relation. They are outside the shared audit at the base revision.
 
 * [Wait](../formal/FrontierResearch/OpenLabels/Wait.lean) gives the literal
@@ -413,6 +413,13 @@ relation. They are outside the shared audit at the base revision.
   arbitrary C and gives one common open reduct of c(x,y), with separate
   extensions of the paths and separate fillings of every occurrence.
   There is no assumption that any occurrence survives.
+* [Retention](../formal/FrontierResearch/OpenLabels/Retention.lean) checks
+  the conclusion about W W for **every** U T(a,b) and every reduct
+  under the exact kernel and just two data equations. The corollaries
+  `noNormal` and `noSelector` use the full data equation and exclude
+  both normal labels and labels equal to a selected waiting term
+  whose program continues. This argument compares via T(I,I) twice.
+  It does not assume transitivity of the matching relation.
 
 The program-index construction, λ-representation of bounded simulation,
 the interaction of the two sets of marks, the activation argument,
@@ -424,9 +431,8 @@ No bounded search proves any of them. To repeat the scoped checks from
 set -e
 export LEAN_NUM_THREADS=1
 lake env lean --version
-lake build +FrontierResearch.OpenLabels.Parts
-lake build +FrontierResearch.OpenLabels.Fill
-for unit in Wait Parts Fill
+lake build +FrontierResearch.OpenLabels.Retention
+for unit in Wait Parts Fill Retention
 do
   mod="FrontierResearch.OpenLabels.$unit"
   lake env leanchecker "$mod"
