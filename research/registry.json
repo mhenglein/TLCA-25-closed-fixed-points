@@ -1209,6 +1209,26 @@
       "reviews": [
         "reviews/A034.md"
       ]
+    },
+    {
+      "id": "A035",
+      "title": "Deciding closed counts up to order two and realizing every count at order three",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "unassigned",
+      "next_step": "Check the stronger marker argument and both quotient maps in Lean. Which restrictions on the input calls still realize every count?",
+      "depends_on": [
+        "C003",
+        "C014",
+        "C017"
+      ],
+      "evidence": [
+        "research/approaches/A035.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A035.md"
+      ]
     }
   ]
 }

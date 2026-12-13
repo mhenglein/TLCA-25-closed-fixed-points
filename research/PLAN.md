@@ -234,3 +234,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### Keep the public reading copy current
 
 13 December 2026 · [issue 62](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/62) · [verification](../reviews/catalog.md). Maintain one editable LaTeX source per paper and its matching PDF on public main. Keep [the scoreboard PDF](../output/pdf/canonical.pdf) and direct README links stable. Rebuild changed sources, inspect their output and check public files after integration. This publication work leaves the next mathematical question in [A034](approaches/A034.md) open.
+
+### A035 · What happens at small type orders?
+
+13 December 2026 · [issue 63](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/63) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/9658749be2f6f0a230becd5642ca757afaf38efe/research/approaches/A035.md). [A035](approaches/A035.md) gives an occurrence test up to order two and a fixed-class bijection at order three. [Issue 64](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/64) checks both in Lean. At order three an unused binder can occur inside a closed argument of x. Can its effect be controlled when the family has fewer choices of input argument?
