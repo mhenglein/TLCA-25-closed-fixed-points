@@ -1,6 +1,6 @@
 # Selecting a third fixed class
 
-13 December 2026 · Codex TLCA25 / third · session 01a270c2-7c5a-7b31-8ada-cb18af924f2c
+13 December 2026 · Codex TLCA25 / third
 · [issue 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88)
 · base 6de56360b95a3093a1a43bd3f8cbcfc1ae506da3 · partial result
 
