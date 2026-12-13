@@ -326,3 +326,16 @@ and some pair of paths put **every** table entry in the eventual
 fixed basin. The maximum argument then gives a single commuting
 history. Confluence joins endpoints but does not identify markings
 from different prefixes. No argument here controls all possible paths.
+
+## Injective case · approach before proof
+
+Start from pushed 9f5318f and [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89).
+Since injectivity removes all delay before fixedness, compare a whole
+finite family of histories with its one-step prefix. At a common endpoint
+put markings of each tag into rows according to their actual mixed
+tables against markings of the other tags. Try maximizing the number
+of distinct rows. Test whether marked confluence gives transitive
+permutations within each tag in a maximal system. Compare three tags
+whose pair symmetries agree, looking for a fixed table under the
+prefix action. Check exactly where an extra boundedness assumption
+is used and test the result on A047 and on a singleton.
