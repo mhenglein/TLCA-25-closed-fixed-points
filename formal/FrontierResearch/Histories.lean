@@ -1,4 +1,5 @@
-import FrontierResearch.Data
+import FrontierResearch.EnumData
+import FrontierResearch.Scripts
 import FrontierResearch.Tail
 
 /-! Orbit components, using closed β alone.
@@ -448,5 +449,64 @@ theorem onlyPeriod {C : Closed} (r : Injective.Realizes C) (Z : Closed) :
   rintro Y ⟨i,h⟩
   apply u Y ⟨i,h⟩
   exact (Injective.forth h).symm.trans (constApply Z _)
+
+/-! Discharge both search interfaces. Each equality certificate consists of
+    two scripts ending at the very same coded term. -/
+def listing : Listing where
+  advance := EnumData.nextWord
+  nextBuild := EnumData.nextBuild
+  decode := EnumData.decode
+  decodeBuild := EnumData.decodeBuild
+  word := EnumData.word
+  start := rfl
+  step _ := rfl
+  covers := EnumData.covers
+
+def comparison : Compare where
+  verify d := EnumData.eqD (Scripts.run (l (r d)) (l (l d)))
+    (Scripts.run (r (r d)) (r (l d)))
+  build := EnumData.eqBuild.two
+    (Scripts.runBuild.two (.left (.right .input)) (.left (.left .input)))
+    (Scripts.runBuild.two (.right (.right .input)) (.right (.left .input)))
+  correct := by
+    intro X Y
+    constructor
+    · intro b
+      obtain ⟨Z,u,v⟩ := churchRosser.mp b
+      obtain ⟨s,h⟩ := Scripts.runComplete u
+      obtain ⟨t,j⟩ := Scripts.runComplete v
+      exact ⟨p s t,(EnumData.eq_ok _ _).mpr (h.trans j.symm)⟩
+    · rintro ⟨s,e⟩
+      obtain ⟨M,u,h⟩ := Scripts.runSound (l s) X
+      obtain ⟨N,v,j⟩ := Scripts.runSound (r s) Y
+      have eq := syntaxInj (h.symm.trans (((EnumData.eq_ok _ _).mp e).trans j))
+      subst N
+      exact churchRosser.mpr ⟨_,u,v⟩
+
+/-! Theorems for closed β. No assumptions about search or coding. -/
+theorem twoFixed (a : Fixed F A) (b : Fixed F B) (d : ¬ Beta A B) :
+    Family F (fun X => Meet F X A) :=
+  fromTwo listing comparison a b d
+
+theorem criterion (h : AllEnd F) : Unique F ∨ Infinite F :=
+  wheneverSettled listing comparison h
+
+theorem necessary (a : ¬ Unique F) (b : ¬ Infinite F) : Family F (Ends F) :=
+  finiteCase listing comparison a b
+
+theorem wandering (d : ¬ Repeats F B) : Family F (Repeats F) :=
+  fromRay listing comparison d
+
+theorem properInjection (u : Injective.OneToOne F) (d : ∀ X, ¬ Beta (F ·ₗ X) B) :
+    Family F (Repeats F) := wandering (noRepeatOutside u d)
+
+theorem liftControl {C : Closed} (r : Injective.Realizes C) (Z : Closed) :
+    let H := Injective.lift C (const Z)
+    (∃ X, Fixed H X ∧ ∀ Y, Injective.Periodic H Y → Beta Y X) ∧ Family H (Repeats H) :=
+  ⟨onlyPeriod r Z,properInjection (Injective.injective r _) (outsideLift _ _)⟩
+
+theorem identityControl : Family ident (fun X => Meet ident X ident) :=
+  twoFixed (identFixed ident) (identFixed (witness 1)) (fun e => by
+    cases witnessDistinct 0 1 e)
 
 end FrontierResearch.Histories
