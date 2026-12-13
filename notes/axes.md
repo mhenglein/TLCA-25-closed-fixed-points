@@ -2265,3 +2265,240 @@ and the result is an actual iterate. Use many names of the same
 two tags. Compare the full collection with families free to choose
 their own joins. In the bounded case check the remaining two
 possible fixed tables against repetition and identification of names.
+
+## A dichotomy for all projected histories at one matching pair
+
+**Ordinary theorem.** Suppose F is injective with exactly two fixed
+classes X,Y. Take a colliding pair of F tags at X and a colliding
+pair of H tags at J X. In the H arrays use projected values as in
+the previous theorem. In the F arrays use ordinary values. Only the
+input (Y,Y) needs to be tested, named by J upstairs.
+
+For the full collection of histories at the selected tags, exactly
+one alternative holds.
+
+1. Every cell of every array has the same off-axis value. This value
+   is X or Y and every configuration has one row per tag.
+2. For every positive m a single array contains m different rows
+   and m different columns.
+
+In particular it suffices to find **two** different values, even
+in unrelated histories. This includes two different fixed values
+or one value moved by F. There is no need to find a nonrepeating
+orbit. We also obtain an obstruction to retaining certain joins in
+a restricted bounded family. We do **not** assume that all choices
+of common suffixes belong to such a family.
+
+### The two-input term used to join copies
+
+Work first downstairs. Fix a history giving value q. For every
+sufficiently large d we can choose an ordinary term C with two
+arguments such that
+
+    C(z,X) = F^d z = C(X,z)       with z free,
+    C(Y,Y) = q.
+
+The same d works on both axes. To see the open assertion, follow
+the two actual paths to their common endpoint. At a mark on the
+first path with h previous unfoldings, put
+
+    λr.p(F^(n−h) z)
+
+and at a second-path mark use the other free variable in place of
+z. Choose n above every depth reached on either finite path. Read
+the changed endpoint by applying R,Q. On filling the second input
+by X the second marks convert to their original seeds since X is
+fixed and each such seed converts to λr.p(X). First-path tracking
+now works with free z. One unfolding at depth h is simulated by
+
+    λr.p((λr.p(F^(n−h−1) z)) wᵢ R Q) = λr.p(F^(n−h) z).
+
+The other steps transport substitution, renaming binders away from
+z. At the source loop the changed seed consumes its unused tag
+argument and reading the pack gives F^(n+1) z. This proves the
+first equation with d = n+1. The other path proves the second.
+At Y,Y the depths disappear by fixedness, giving the actual q.
+This is the open version of the finite calculation behind
+[C012](../research/claims/C012.md), proved here so that a whole
+description can be substituted in place of the test variable.
+
+### A choice of common suffixes with constant cross entries
+
+Take descriptions M,N of two configurations with disjoint names.
+Use the new description
+
+    C(M,N).
+
+On erasing all names of N its body becomes X by admissibility
+and erasure of its last name. Thus the restriction of C(M,N) is
+F^d M. The other restriction is F^d N. On any one name this gives
+the formal fixed constant as required. By the extension proof these
+are genuine common suffixes of the two **d-fold prefixed** lists,
+retaining all paths. In each old block the new entries are the old
+entries acted on by F^d. In either cross block the retained names
+come one from each list. Each argument then evaluates to Y by
+its one-name equation. So every cross entry is
+
+    F q.
+
+The last F reads the outer pack. It matters when q is periodic
+and moved by F. This join makes no alignment demand.
+
+The same choice is possible directly on **any** two H configurations.
+For H descriptions B,D use the ordinary two-argument term C′ from
+an H history at the chosen H tags. Choose that history with projected
+entry q by the preceding family comparison, and take d sufficiently
+large for both C and C′. Then C′(B,D) restricts to the required H
+prefixes, and its cross entries project to F q by L H = F L.
+In fact only C′ is needed for this direction. No relationship
+between the original right components is required.
+
+### Amplification from any prescribed configuration
+
+The collection of entries is nonempty and closed under F by
+prefixing. If it is a singleton, its member must be fixed.
+Suppose instead it contains two or more values. The following
+stronger form holds for either side of the comparison.
+
+Choose **any** configuration A and a cell of value a in it.
+For every m and all sufficiently large n, the n-fold prefix of A
+has m common suffixes to one ordinary endpoint. Each suffix is
+applied to its entire copy of the list. Index the selected first
+path and selected second path by their copies. The resulting
+square on these indices has diagonal F^n a. Every entry off that
+diagonal differs from F^n a. In particular, the two paths used to
+start the construction can be fixed before m is specified.
+
+Choose an available q and a depth d large enough for the previous
+join, with
+
+    F^(td) a ≠ F q       for every positive t.
+
+If a never repeats take q = a and d ≥ 2. Otherwise a is periodic by
+injectivity. Choose q with F q ≠ a, possible by injectivity on the
+two available values, and take d divisible by the period of a.
+
+Start with the entire description of A. Use the preceding join
+on two fresh copies of the current description, repeatedly. After
+k rounds each of the 2^k original lists restricts to its kd-fold
+prefix. The diagonal of the selected square is F^(kd) a. Every
+other entry is
+
+    F^(ld+1) q        for some 0 ≤ l < k,
+
+since it first crossed between two copies at a join and then went
+through l further joins. It cannot equal the diagonal, by cancelling
+ld steps and taking t = k−l. Each row and each column is therefore
+distinguished by a diagonal test. If a and q are both periodic we
+can choose d a multiple of both periods, in which case the square
+has constant diagonal a and constant off-diagonal F q.
+
+Choose 2^k ≥ m. For n ≥ kd prefix the whole description by n−kd
+more steps, preserving every distinction by injectivity. Apply
+the extension proof to the original n-fold prefixed lists. It
+works for any finite number of lists by taking them one at a time.
+It gives actual suffixes from the **same** prefixed starting point,
+since the copies may use exactly the same original paths. Retain
+any m copies. In the H case the computation is after projection,
+so cancellation uses F. The restrictions themselves are prefixes
+in the H calculus before projection.
+
+Even a prescribed further ordinary reduct of the prefixed starting
+point can be used as the point where the suffixes begin. First take
+the same path to that reduct in every copy. The description of each
+copy is unchanged up to conversion, so the very same extension
+argument applies. This statement prescribes a finite initial path,
+without prescribing the final endpoint.
+
+Consequently, if two values exist, for each m there is an endpoint
+at which **every** further reduct admits m rows and columns when
+all paths are counted. Just carry the constructed array through
+each further reduction. From any other common endpoint one can
+reach such an endpoint by ordinary confluence. Thus even choosing
+a set of endpoints reachable above every common endpoint cannot
+bound the counts if all paths to the chosen endpoints are allowed.
+Selecting only some paths is a different restriction.
+
+The proof in either calculus only needs the collision in that
+calculus. Matching anchors allow us to use a pair of witnesses
+found on either side, including one on each side, by the earlier
+comparison. The two-class hypothesis makes one value determine
+the **whole** table. On a larger fixed set, two distinct values
+at this same repeated input still suffice for growth.
+
+### An equivalent test with open equations downstairs
+
+In the constant alternative write b for the unique value. Then
+**every** closed binary term P satisfying the two open equations
+
+    P(z,X) = F^i z,        P(X,z) = F^j z
+
+for some nonnegative i,j has P(Y,Y) = b. Indeed use P on two
+distinct formal constants as a description. Both one-name
+restrictions hold since the remaining formal constant is fixed.
+Its actual entry is F(P(Y,Y)), which must be b. Now cancel F
+using fixedness of b. Conversely every actual history supplies
+such a term by the open calculation above, giving its value
+without the extra F. In particular it suffices to test equal
+positive exponents, even arbitrarily late ones. This equivalence
+uses open equations. A test on all closed substitutions alone
+has not been shown sufficient.
+
+### What a bounded family must avoid
+
+Return to freely chosen single alignments at either tag. Suppose
+a family has bounded counts and uses more than one value. Let A
+be any member attaining both row maxima. The symmetry argument
+for the period formula proves that **every** row and **every**
+column of its matrix contains all values in the family.
+
+In any permitted join of two maximal members, including their
+prefixes, each copy still exhausts the resulting rows and columns.
+Indeed prior distinctions persist, prefixing is injective on
+entries, and the two maxima cannot be exceeded. Hence either
+cross block, on distinct rows and columns, is the full maximal
+matrix up to permutations. Even if one fixes just **one** path
+on the first side, its tests against the opposite tag of the other
+copy must contain **every** value. A constant row there is enough
+to disprove membership of this join in the family. This reasoning
+also applies if the allowed join retains additional paths.
+
+There are actual joins violating this requirement for any two
+maximal members after sufficiently many common prefixes. The
+construction above supplies them even with q chosen from the
+family. Thus a bounded family using several values must exclude
+all these choices. If the family instead uses a single fixed
+value a, then any available q with F q ≠ a supplies excluded
+joins in exactly the same way. If a family admits the displayed
+joins with **every** available q on sufficiently prefixed copies
+of a maximal member, boundedness forces the first alternative
+of the theorem for the entire collection.
+
+This last closure condition is stronger than the requested free
+choice of suffixes. The existence of an excluded join need not
+make a required alignment impossible. In particular the two lists
+in our construction use separate names in separate arguments.
+The proof does not give an aligned partner across the copies.
+
+### Checks and remaining cases
+
+The one-class control has only one possible table. In the earlier
+four-branch infinite control, the F classifier has the nonrepeating
+mixed test from the list construction. Use level 1 of the literal
+collision proof with k = 1. The two unmarked ends reduce to S₁(F)
+and S₀(F), all list ends represent X, and no padding step is needed.
+Thus the two-letter argument puts the inner value outside the image
+of F. The projected H test follows by the matching-anchor result.
+The abstract binary-string control above had two values but a
+bound at any fixed pair of tags. That model did not require the
+common suffixes just constructed.
+
+For exactly two classes the constant alternative would mean
+that on the fixed pair **every** actual history gives the same
+binary operation, either exclusive-or or inclusive-or with X as
+zero. We have no proof excluding either operation. Even exclusion
+of both would force growth for all histories taken together and
+would still leave open a bounded family which can choose its own
+joins. Can one rule out a family which admits the necessary
+alignments but excludes every join with a constant cross row
+between maximal copies when its matrix is nonconstant?
