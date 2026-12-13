@@ -157,13 +157,26 @@ theorem decrease (h : HasRedex m) (a : Body m) :
     exact ⟨_,.lam p,⟨Nat.le_trans (w top) a.1,u⟩,Nat.succ_lt_succ d,
       fun k => w (extend 0 k)⟩
 
+theorem inspect (m : T A) : normal m = true ∨ HasRedex m := by
+  induction m with
+  | var => exact .inl rfl
+  | lam _ ih => exact ih.imp id HasRedex.body
+  | app l r il ir =>
+    rcases il with u | h
+    · rcases ir with v | h
+      · cases l with
+        | lam => exact .inr (.root _ _)
+        | _ => exact .inl (by rw [normal,u,v]; rfl)
+      · exact .inr (.right h)
+    · exact .inr (.left h)
+
 theorem normalize {m : T A} (a : Body m) :
     ∃ v, Red m v ∧ Body v ∧ normal v = true ∧ ∀ w, count w v ≤ count w m := by
-  by_cases h : HasRedex m
+  rcases inspect m with h | h
+  · exact ⟨_,.refl,a,h,fun _ => Nat.le_refl _⟩
   · obtain ⟨v,p,u,d,w⟩ := decrease h a
     obtain ⟨t,r,b,k,c⟩ := normalize u
     exact ⟨t,.step p r,b,k,fun z => Nat.le_trans (c z) (w z)⟩
-  · exact ⟨_,.refl,a,(normalIff _).mpr h,fun _ => Nat.le_refl _⟩
 termination_by nodes m
 
 end FrontierResearch.Affine
