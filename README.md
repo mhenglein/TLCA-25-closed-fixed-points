@@ -4,7 +4,9 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**New result.** If F has finitely many fixed classes, there is one closed Z with this property. Whenever H Z and H W are fixed, they are β-equivalent. This holds for every closed H and W. Can two different fixed classes alone force a violation for each Z? [Four-page PDF](output/pdf/oneinput.pdf) · [LaTeX](paper/oneinput.tex) · [Lean](formal/FrontierResearch/Flexible.lean#L145) · [Review](reviews/oneinput.md)
+**New result.** Given any two distinct fixed classes, there are infinitely many disjoint orbits with predecessors at every depth. Assign one old fixed value to each entire orbit. Even adding all these equations together keeps the chosen pair distinct, whatever values you choose. Under finiteness we can protect every old pair at once. The orbits need not be fixed under β. [Four-page PDF](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Lean](formal/FrontierResearch/EquationHistories.lean#L198) · [Exact gap](research/claims/C026.md#exact-gap)
+
+**One input.** If F has finitely many fixed classes, there is one closed Z with this property. Whenever H Z and H W are fixed, they are β-equivalent. This holds for every closed H and W. Can two different fixed classes alone force a violation for each Z? [Four-page PDF](output/pdf/oneinput.pdf) · [LaTeX](paper/oneinput.tex) · [Lean](formal/FrontierResearch/Flexible.lean#L145) · [Review](reviews/oneinput.md)
 
 **Why the choice of pair matters.** Fix two inequivalent solutions A and B. If for each closed T some H fixes A and B and makes H T a solution, F has infinitely many fixed classes. For Ω this fails for one pair on every nonfixed T, yet succeeds for infinitely many other pairs. [Earlier test](research/approaches/A070.md) · [Counterexample](research/approaches/A072.md) · [Lean](formal/FrontierResearch/Rigid.lean#L228) · [Previous reviews](reviews/supporting-work.md#integrated-follow-ups)
 
@@ -57,10 +59,11 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 26 working papers, editable sources and Lean coverage</summary>
+<summary>All 27 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [Assigning fixed values to complete orbits](research/claims/C026.md) | [TeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) | [One pair](formal/FrontierResearch/EquationHistories.lean#L198), [all pairs under finiteness](formal/FrontierResearch/EquationHistories.lean#L214) and [checks](reviews/A075.md) |
 | [Testing closed fixed classes at one input](research/approaches/A073.md) | [TeX](paper/oneinput.tex) | [PDF](output/pdf/oneinput.pdf) | [Finite obstruction](formal/FrontierResearch/Flexible.lean#L145) and [both tests for Ω](formal/FrontierResearch/Flexible.lean#L261) |
 | [Choosing a second closed fixed point](research/approaches/A048.md) | [TeX](paper/selection.tex) | [PDF](output/pdf/selection.pdf) | [Directed separation](formal/FrontierResearch/Directed/Separate.lean#L88). The selection proof is outside Lean. |
 | [One doubled variable suffices](research/approaches/A043.md) | [TeX](paper/once.tex) | [PDF](output/pdf/once.pdf) | [Background compiler](formal/FrontierResearch/Factor.lean#L82). The reduction is outside Lean. |
@@ -107,7 +110,7 @@ mkdir -p work/TLCA-25-papers
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-To rebuild all 26 papers in sequence and compare the bytes with the reading copies, run
+To rebuild all 27 papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers
@@ -118,6 +121,6 @@ for source in paper/*.tex; do
 done
 ```
 
-[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md)
+[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md) · [Orbit assignments](reviews/A075.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.

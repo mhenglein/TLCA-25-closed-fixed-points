@@ -302,6 +302,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can failure of reflection for every single probe equation coexist with the obstruction to recovering any two inputs?
 
+- [A075: Changing a single equation while keeping the old fixed classes apart](../research/approaches/A075.md) (completed)
+  - Owner: unassigned
+  - Next: Can each closed Z be assigned a W that forces equality of some two old fixed classes when two exist?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -403,6 +407,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C025: Directed comparisons of classifier outputs](../research/claims/C025.md) (established)
   - Owner: unassigned
   - Next: Can a nonuniform bound on the fixed ends suffice when two inequivalent fixed points are known?
+
+- [C026: Assigning fixed values to complete orbits](../research/claims/C026.md) (established)
+  - Owner: unassigned
+  - Next: Find an assignment on every disjoint array that identifies some two different original classes, allowing the pair to vary.
 
 ## Experiments
 

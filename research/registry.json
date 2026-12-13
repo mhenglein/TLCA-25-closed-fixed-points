@@ -2304,6 +2304,55 @@
       "reviews": [
         "reviews/A074.md"
       ]
+    },
+    {
+      "id": "A075",
+      "title": "Changing a single equation while keeping the old fixed classes apart",
+      "status": "completed",
+      "path": "research/approaches/A075.md",
+      "owner": "unassigned",
+      "next_step": "Can each closed Z be assigned a W that forces equality of some two old fixed classes when two exist?",
+      "depends_on": [
+        "A073",
+        "A074",
+        "A018",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Equations.lean",
+        "formal/FrontierResearch/EquationStreams.lean",
+        "research/approaches/A075.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A075.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Assigning fixed values to complete orbits",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "unassigned",
+      "next_step": "Find an assignment on every disjoint array that identifies some two different original classes, allowing the pair to vary.",
+      "depends_on": [
+        "A075",
+        "C015",
+        "A070",
+        "A072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Equations.lean",
+        "formal/FrontierResearch/EquationStreams.lean",
+        "formal/FrontierResearch/EquationHistories.lean",
+        "formal/audit.json",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A075.md"
+      ]
     }
   ]
 }

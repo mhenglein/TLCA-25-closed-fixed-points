@@ -68,3 +68,12 @@ The 2,402-name proof pin is [715596b](https://github.com/mhenglein/TLCA-25-close
 | Lead · [#106](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/106#issuecomment-7681268211) · [7e8da1f](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/7e8da1f7ee3eb74ecd4c6677762c6fca0ec50124) | [A073](A073.md) checks every closed H,W at one Z under finiteness. It requires no collision hypothesis and no classifier. | Can two solutions alone force a violation for each Z? |
 
 The [proof revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2b1ca2b6d761ba988d464f2a18780b876bbc0efe) has 2,579 audited names. The previous scope checks still apply. The selector example in #88, the restriction to retained paths in #89 and the image tests in #98 and #100 do not supply the missing universal premise. [Paper and reconstruction](oneinput.md) · [Public release record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/107).
+
+## Orbit assignments and later labels
+
+13 December 2026 · Following [47dfa62](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/47dfa62255c3e4767c585f22f2416e437ad1fac4) · [Existing inventory](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99)
+
+| Owner and pin | Evidence and status | Remaining question |
+| --- | --- | --- |
+| Lead · [#109](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/109) · [a50a778](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a50a778eaf4fc20c8fb712338b8c772967f45e28) | [Independent readings](A075.md) and [C026](../research/claims/C026.md). One protected pair is unconditional given two classes. Protection of all pairs uses finiteness. The extra fixedness uses an added equation. The issue records the main SHA and gates. | Can the assigned histories force a different pair to coincide, depending on the array? |
+| Lead for integration · [#108 release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108#issuecomment-7682411289) · [c873506](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/c873506fa5fc2eef98a30b8fc73b682bd2fbbc2f) | [Preserved proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/c873506fa5fc2eef98a30b8fc73b682bd2fbbc2f/notes/suffix-return.md). Independent review in progress, excluded from the #109 proof pin. The classifier is chosen after its rules. A second classifier passes the mixed test. | Can one obtain both return laws at n = 1 for a different classifier? |

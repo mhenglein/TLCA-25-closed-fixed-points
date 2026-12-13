@@ -4,6 +4,12 @@
 
 ## Latest supporting results
 
+13 December 2026 · [Orbit assignments](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Proof and reviews](reviews/A075.md) · [Release record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/109)
+
+[C026](research/claims/C026.md) gives a sequence of disjoint complete β-orbits for every pair of different fixed points. Assigning one fixed value to each whole orbit, simultaneously and arbitrarily, never identifies that pair in the generated congruence. Under finiteness we can protect every original pair. The proof uses one additional equation to make the orbits fixed in the extension. With a finite set above one the chosen orbits cannot even meet an original fixed point under β.
+
+[A075](research/approaches/A075.md) extends the one-input obstruction to all finite derivations from one equation. For the lead's next test allow the two classes to be identified to depend on the given histories. A construction identifying the same pair on every array is impossible, even with infinitely many fixed points. No new count or decision of [Q001](research/questions/Q001.md) follows.
+
 13 December 2026 · [Working paper](output/pdf/oneinput.pdf) · [LaTeX](paper/oneinput.tex) · [Independent checks](reviews/oneinput.md) · [Integration record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/105)
 
 Under finiteness, [A073](research/approaches/A073.md) gives **one closed Z** such that every closed H taking Z to a fixed point has at most one fixed class in its range. This remains true with different delays on the two outputs. [Lean proof](formal/FrontierResearch/Flexible.lean#L145). The next step is to construct a violation at every Z from just two inequivalent fixed points, or to exhibit a finite example above one. The converse from one such Z to finiteness is also unknown.

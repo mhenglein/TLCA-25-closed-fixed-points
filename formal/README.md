@@ -271,3 +271,11 @@ These two modules added 56 declarations to the preceding inventory. [Rigid revie
 ### Two returned labels
 
 [RawChange](FrontierResearch/RawChange/) adds six modules and 121 declarations. [twoLabels](FrontierResearch/RawChange/Inputs.lean#L126) takes the classifier, both return laws and the mixed assignment test as explicit premises. The [review](../reviews/A074.md) distinguishes the ordinary existence argument from the checked implications, and new equations from β. The combined inventory covers 2,579 declarations in 120 modules.
+
+### Equations and whole histories
+
+Three modules add 84 audited names. The [paper](../output/pdf/equations.pdf) gives the ordinary proof and the [review](../reviews/A075.md) separates the hypotheses.
+
+* [Equations](FrontierResearch/Equations.lean) builds finite certificates for the closed congruence of [Ground](FrontierResearch/RawChange/Ground.lean#L19). `complete` allows β-conversion at both endpoints. `protect` does not require a negative test. `finite` quantifies over every single assignment to the same Z.
+* [EquationStreams](FrontierResearch/EquationStreams.lean) proves finite use and simultaneous assignment. `Extra` adds one stream equation. `twoPairs` and `omegaExample` check terms fixed there that are nonfixed under β.
+* [EquationHistories](FrontierResearch/EquationHistories.lean) uses `Bad` with a fixed right side only. `pair` does not assume finiteness. `finite` also excludes every old fixed component. `Independent` permits arbitrary choices of fixed values on the rows subject to one value per whole row. `infinite` is conditional on producing a collision for every disjoint array. `omega` checks the collision hypothesis for Ω. `inContext` permits occurrences under binders, and `firstColumn` relates the history equation to the initial column.

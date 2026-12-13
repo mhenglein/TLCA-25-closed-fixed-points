@@ -384,3 +384,11 @@ The [25 working papers](../README.md#working-papers) keep their editable LaTeX s
 ### A074 · Classifier data
 
 The [raw change proof](approaches/A074.md) obstructs the indicated method even if one allows reversals and changes inside closed contexts. Its sequence is chosen after C and before any return maps. The lead will compare the failure of recovery with the failure of reflection under each single proposed equation. [Issue 108](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108) has a separate owner for delayed preimages and is outside this release. Do not count solutions that require the extra equations.
+
+### A075 and C026 · Equations and histories
+
+13 December 2026 · [Issue 109](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/109) · [Approach](approaches/A075.md) · [Theorem](claims/C026.md) · [Working paper](../output/pdf/equations.pdf) · [Source](../paper/equations.tex)
+
+1. [The single equation test](../formal/FrontierResearch/Equations.lean#L261) now includes arbitrary finite chains. Under finiteness one Z protects every fixed pair against every Z = W. Its contrapositive requires a collapse at each Z, permitting the pair to vary.
+2. [The simultaneous test](../formal/FrontierResearch/EquationHistories.lean#L249) uses any array of pairwise disjoint histories. For each such array, seek an assignment constant on each row with values from the fixed set that forces two different fixed classes equal. The pair may depend on the array. A prescribed finite list cannot suffice.
+3. The remaining test for the lead is whether a nonfixed history whose terms generate every closed term allows a substitution with this property. Check the exact generation hypothesis first. [C006](claims/C006.md) gives generation for fixed points only. [C008](claims/C008.md) needs an observation varying on fixed inputs. Neither makes arbitrary terms along a history universal. No promotion of the extended fixed points to β is justified.
