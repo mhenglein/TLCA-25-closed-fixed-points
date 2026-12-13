@@ -210,6 +210,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test projection of the padded tags for the unchanged C022 example.
 
+- [A052: What must a third-class selector do on a singleton?](../research/approaches/A052.md) (completed)
+  - Owner: unassigned
+  - Next: Control arbitrary syntax-dependent guesses while preserving two supplied classes.
+
+- [A053: Are the two equations enough for simultaneous changes?](../research/approaches/A053.md) (completed)
+  - Owner: unassigned
+  - Next: Test whether a change of representation can guarantee a fixed table in the finite case.
+
+- [A054: The exact equivalence on nonempty lists of payloads](../research/approaches/A054.md) (completed)
+  - Owner: unassigned
+  - Next: Test whether spacing the selected positions separates different simultaneous changes.
+
+- [A056: Distinguishing all simultaneous changes of two or more inputs](../research/approaches/A056.md) (completed)
+  - Owner: unassigned
+  - Next: Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

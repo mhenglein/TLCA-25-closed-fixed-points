@@ -32,6 +32,8 @@ A [test using two solutions](research/approaches/A046.md) tracks selected occurr
 
 Even when just one binder is used twice, one fixed class can support arbitrarily many separate changes, while infinitely many others permit none. [Criterion and examples](research/approaches/A051.md) · [Lean test on labelled terms](formal/FrontierResearch/DuplicationGroups/Width.lean#L199) · [Review](reviews/A051.md)
 
+With two fixed points supplied, [one restricted family of guesses can still miss every third class](research/approaches/A052.md). A [second test](research/approaches/A053.md) gives a transformation preserving the count where two changes that work separately fail together on every comparison of colliding tags. Both arguments are ordinary proofs. The unrestricted selection question stays open.
+
 ## Check the proof
 
 From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker. The command checks the formal results, audits theorem axioms and replays the kernel. No external Lean packages are required.

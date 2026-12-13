@@ -316,3 +316,19 @@ For this and subsequent publications, maintain each complete article as one stan
 ### C025 · Escape every class represented in a bounded family
 
 13 December 2026 · [issue 83](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/83) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e5c123e2cddb640f164449c4dc6e5e222496ede5/research/claims/C025.md). [C025](claims/C025.md) formalizes the comparison and separation in [A047](approaches/A047.md), with a different normal delayed term. It covers the bound used in the [selection paper](../output/pdf/selection.pdf). The program construction and simulation remain outside Lean. Next check the two independent tests of a pair of supplied solutions, [issues 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) and [89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89). Keep the [unrestricted question](questions/Q001.md) distinct.
+
+### A052 · Two solutions given as input
+
+13 December 2026 · [issue 88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) · [review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/90) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/65f8eb65e3893f7912e70814b92293ebd96b44b6/research/approaches/A052.md). [A052](approaches/A052.md) separates consequences for inputs outside the promise from a test on actual distinct solutions. The missing step is to control unrestricted syntax-dependent guesses without identifying the supplied points.
+
+### A053 · Combine two changes
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89) · [review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/90) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/65f8eb65e3893f7912e70814b92293ebd96b44b6/research/approaches/A053.md). [A053](approaches/A053.md) tests mixed values of actual histories and counts how many different interactions must occur if all fail. For the specific period-preserving lift even one successful history is impossible when a second fixed class exists. Check whether choosing another representation can avoid this. [Issue 91](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/91) tests the full word invariant independently.
+
+### A054 · Test an entire list of changes
+
+13 December 2026 · [issue 91](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/91) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0ce3261d1a3f2a67db876256251896ce36e63198/research/approaches/A054.md). [A054](approaches/A054.md) recovers the exact equivalence on finite lists and nested children. [Issue 93](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/93) asks whether distances between changed positions let one read more than their order.
+
+### A056 · Recover all the changed inputs
+
+13 December 2026 · [issue 93](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/93) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/30fc6c6f4273c659f7d82e73b0a8fffd1982df0d/research/approaches/A056.md). [A056](approaches/A056.md) spaces positions at powers of two. After trimming, two or more changed positions determine their original interval. This leaves the need to produce fixed classes themselves.
