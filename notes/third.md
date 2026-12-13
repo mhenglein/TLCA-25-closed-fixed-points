@@ -266,3 +266,12 @@ Thus the construction protects both points for this restricted family.
 It gives no way to turn a proof **after** specialization into a directed
 open proof. A program that uses the internal factorization can escape
 on this example. The unrestricted question in #88 remains open.
+
+## Second follow-up outline: collapse the rotations
+
+Use the same two classifiers. Add all the one-slot A029 rotations with
+arbitrary closed tags to the inner list. Give them color zero. Distinguish
+pending operators under their final binder by opening a fresh name and
+projecting through both classifiers. For the remaining infinite family
+put the recursive call under the control of its final argument. Test
+whether a rule covering arbitrary syntax could retain that separation.
