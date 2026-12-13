@@ -28,6 +28,7 @@ import FrontierResearch.WeakHead
 import FrontierResearch.Shorten
 import FrontierResearch.Stages
 import FrontierResearch.Payload
+import FrontierResearch.Links
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -887,3 +888,25 @@ import FrontierResearch.Payload
 #print axioms FrontierResearch.Payload.pairList
 #print axioms FrontierResearch.Payload.listedJoin
 #print axioms FrontierResearch.Payload.listedFailure
+#print axioms FrontierResearch.Links.travel
+#print axioms FrontierResearch.Links.readOp
+#print axioms FrontierResearch.Links.stages
+#print axioms FrontierResearch.Links.split
+#print axioms FrontierResearch.Links.incompatible
+#print axioms FrontierResearch.Links.tails
+#print axioms FrontierResearch.Links.compare
+#print axioms FrontierResearch.Links.read
+#print axioms FrontierResearch.Links.sameMark
+#print axioms FrontierResearch.Links.extract
+#print axioms FrontierResearch.Links.advance
+#print axioms FrontierResearch.Links.meet
+#print axioms FrontierResearch.Links.lower
+#print axioms FrontierResearch.Links.initial
+#print axioms FrontierResearch.Links.applyBody
+#print axioms FrontierResearch.Links.realize
+#print axioms FrontierResearch.Links.sound
+#print axioms FrontierResearch.Links.kernel
+#print axioms FrontierResearch.Links.least
+#print axioms FrontierResearch.Links.injectiveIff
+#print axioms FrontierResearch.Links.separated
+#print axioms FrontierResearch.Links.connected

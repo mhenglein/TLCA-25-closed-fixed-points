@@ -176,3 +176,15 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C020 · Read an unlisted argument in Lean
 
 13 December 2026 · [issue 48](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/48) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0c60ebf78872b1adefc226646a6d38a574d0e791/research/claims/C020.md). [C020](claims/C020.md) checks the comparison for one unlisted closed input, then obtains infinitely many solutions when all fixed inputs are unlisted. Two different listed inputs can have a common output. Test lists containing fixed classes, where the status of the tagged states now matters.
+
+### A025 · Separate a list that contains its own fixed images
+
+13 December 2026 · [issue 49](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/49) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/febe8fb318a626ed959d7c358f159c120994f09b/research/approaches/A025.md). [A025](approaches/A025.md) builds n disjoint pairs of prescribed inputs and fixed outputs inside the same list and checks every other inverse image. Countably many unlisted cycles of each period still occur. To get an exact finite count one needs a further reason why arbitrary fixed terms would be assigned to these classes.
+
+### A026 · Separate a finite component from a single join
+
+13 December 2026 · [issue 50](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/50) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/77d5a778a64522da0bb739299891de8bd7c5b947/research/approaches/A026.md). [A026](approaches/A026.md) proves a finite assignment property and gives a path with nearly maximal growth in its parallel cost. Next read the individual joins at a common classifier endpoint without assuming they compose at the same cost.
+
+### C021 · Extract individual links
+
+13 December 2026 · [issue 51](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/51) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/ad89c5360b73c36aec1456274f04c868ed8b8065/research/claims/C021.md). [C021](claims/C021.md) identifies the precise equivalence generated and gives a path with individual bounds. Next test whether one can read an ordered path whose joins occupy disjoint subterms.

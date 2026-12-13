@@ -180,3 +180,7 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 [Stages](FrontierResearch/Stages.lean) and [Payload](FrontierResearch/Payload.lean) prove [C020](../research/claims/C020.md). The four parameters are arbitrary closed terms. The generated list begins at index 0 in Lean. To get the published indexing set the starting term to the numeral one. No choice of numbering or classifier theorem is assumed.
 
 `Payload.shorten` requires the first input to be outside the list. `Payload.infinite` applies it when no listed input is fixed. `Payload.pairList` and `Payload.exampleInfinite` give sufficient conditions. `Payload.listedFailure` exhibits distinct listed inputs with coincident outputs. See the [paper](../output/pdf/payload.pdf) and [54 additional audits and reviews](../reviews/C020.md).
+
+## Exact kernel of the four-parameter classifier
+
+[Links](FrontierResearch/Links.lean) proves [C021](../research/claims/C021.md). `Vertex` restricts the allowed expressions to the two original inputs and literal programs. `Chain` has list links, bounded common reducts and the equivalence rules. `read` works with any integer weight on the permitted syntax respecting the given bound. `extract` uses the classical indicator of reachability. `kernel`, `least` and `injectiveIff` have no hypotheses about arithmetic, enumerators or fixed points. See [the proof](../output/pdf/links.pdf) and [22 additional audits](../reviews/C021.md).

@@ -899,6 +899,80 @@
       "reviews": [
         "reviews/C020.md"
       ]
+    },
+    {
+      "id": "A025",
+      "title": "A self-referential list with n fixed classes and infinitely many unlisted cycles",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "unassigned",
+      "next_step": "Test how a link from an arbitrary fixed term can be added without merging two listed classes.",
+      "depends_on": [
+        "A003",
+        "A005",
+        "A022",
+        "A024",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "research/approaches/A025.md",
+        "sources/README.md",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Payload.lean"
+      ],
+      "reviews": [
+        "reviews/A025.md"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "Finite components, assigned input pairs and the cost of a path",
+      "status": "completed",
+      "path": "research/approaches/A026.md",
+      "owner": "unassigned",
+      "next_step": "Can one read labels along all the intervening vertices without combining a path to a single join?",
+      "depends_on": [
+        "A011",
+        "A015",
+        "A016",
+        "A017",
+        "A020",
+        "C016"
+      ],
+      "evidence": [
+        "research/approaches/A026.md",
+        "formal/FrontierResearch.lean",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A026.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "The exact classifier kernel and a path of smaller common reducts",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "unassigned",
+      "next_step": "Can the joining subterms be made disjoint, and can their ordering be recovered?",
+      "depends_on": [
+        "A022",
+        "A024",
+        "A025",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Links.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/audit.json",
+        "output/pdf/links.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C021.md"
+      ]
     }
   ]
 }
