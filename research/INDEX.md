@@ -206,6 +206,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a different realization of the same relation on pairs admit a closed retraction?
 
+- [A051: Can one repeated parameter bound the number of independent changes?](../research/approaches/A051.md) (completed)
+  - Owner: unassigned
+  - Next: Test projection of the padded tags for the unchanged C022 example.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -309,6 +313,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E001: Finite controls on marked occurrences](../experiments/records/E001.md) (completed)
   - Owner: unassigned
   - Next: Retain these controls when testing stronger uniform replacement conditions.
+
+- [E002: Forward reductions and binder counts for five application trees](../experiments/records/E002.md) (completed)
+  - Owner: unassigned
+  - Next: Keep bounded substitution controls separate from the symbolic argument.
 
 ## Questions
 

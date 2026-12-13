@@ -55,6 +55,14 @@ import FrontierResearch.PairedReturn.Marks
 import FrontierResearch.PairedReturn.Obstruction
 import FrontierResearch.PairedReturn.Read
 import FrontierResearch.PairedReturn.Trace
+import FrontierResearch.DuplicationGroups.Calls
+import FrontierResearch.DuplicationGroups.Canonical
+import FrontierResearch.DuplicationGroups.Context
+import FrontierResearch.DuplicationGroups.Copies
+import FrontierResearch.DuplicationGroups.Retention
+import FrontierResearch.DuplicationGroups.Transfer
+import FrontierResearch.DuplicationGroups.Uniform
+import FrontierResearch.DuplicationGroups.Width
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1389,3 +1397,113 @@ import FrontierResearch.PairedReturn.Trace
 #print axioms FrontierResearch.PairedReturn.Trace.classifierClear
 #print axioms FrontierResearch.PairedReturn.Trace.classifierLess
 #print axioms FrontierResearch.PairedReturn.Trace.recover
+#print axioms FrontierResearch.DuplicationGroups.Calls.call
+#print axioms FrontierResearch.DuplicationGroups.Calls.callSub
+#print axioms FrontierResearch.DuplicationGroups.Calls.callRen
+#print axioms FrontierResearch.DuplicationGroups.Calls.atArg
+#print axioms FrontierResearch.DuplicationGroups.Calls.Full
+#print axioms FrontierResearch.DuplicationGroups.Calls.rename
+#print axioms FrontierResearch.DuplicationGroups.Calls.subst
+#print axioms FrontierResearch.DuplicationGroups.Calls.keep
+#print axioms FrontierResearch.DuplicationGroups.Calls.keepRed
+#print axioms FrontierResearch.DuplicationGroups.Calls.reflectClosed
+#print axioms FrontierResearch.DuplicationGroups.Calls.reflect
+#print axioms FrontierResearch.DuplicationGroups.Canonical.pair
+#print axioms FrontierResearch.DuplicationGroups.Canonical.liftBody
+#print axioms FrontierResearch.DuplicationGroups.Canonical.liftSub
+#print axioms FrontierResearch.DuplicationGroups.Canonical.fork
+#print axioms FrontierResearch.DuplicationGroups.Canonical.forkSub
+#print axioms FrontierResearch.DuplicationGroups.Canonical.first
+#print axioms FrontierResearch.DuplicationGroups.Canonical.second
+#print axioms FrontierResearch.DuplicationGroups.Canonical.axesAt
+#print axioms FrontierResearch.DuplicationGroups.Canonical.readLayer
+#print axioms FrontierResearch.DuplicationGroups.Canonical.fixedStep
+#print axioms FrontierResearch.DuplicationGroups.Canonical.bare
+#print axioms FrontierResearch.DuplicationGroups.Canonical.noEscape
+#print axioms FrontierResearch.DuplicationGroups.Canonical.callPaint
+#print axioms FrontierResearch.DuplicationGroups.Canonical.strict
+#print axioms FrontierResearch.DuplicationGroups.Context.readPackOpen
+#print axioms FrontierResearch.DuplicationGroups.Context.unfoldCall
+#print axioms FrontierResearch.DuplicationGroups.Context.Safe
+#print axioms FrontierResearch.DuplicationGroups.Context.ofFull
+#print axioms FrontierResearch.DuplicationGroups.Context.back
+#print axioms FrontierResearch.DuplicationGroups.Context.safeApp
+#print axioms FrontierResearch.DuplicationGroups.Context.safeRen
+#print axioms FrontierResearch.DuplicationGroups.Context.pull
+#print axioms FrontierResearch.DuplicationGroups.Context.fillFull
+#print axioms FrontierResearch.DuplicationGroups.Context.noMarks
+#print axioms FrontierResearch.DuplicationGroups.Context.fullClosed
+#print axioms FrontierResearch.DuplicationGroups.Context.applySub
+#print axioms FrontierResearch.DuplicationGroups.Context.agree
+#print axioms FrontierResearch.DuplicationGroups.Copies.Inst
+#print axioms FrontierResearch.DuplicationGroups.Copies.Law
+#print axioms FrontierResearch.DuplicationGroups.Copies.lift
+#print axioms FrontierResearch.DuplicationGroups.Copies.instUp
+#print axioms FrontierResearch.DuplicationGroups.Copies.operator
+#print axioms FrontierResearch.DuplicationGroups.Copies.splitStep
+#print axioms FrontierResearch.DuplicationGroups.Copies.expand
+#print axioms FrontierResearch.DuplicationGroups.Copies.separate
+#print axioms FrontierResearch.DuplicationGroups.Copies.one
+#print axioms FrontierResearch.DuplicationGroups.Copies.follow
+#print axioms FrontierResearch.DuplicationGroups.Retention.partBack
+#print axioms FrontierResearch.DuplicationGroups.Retention.Keeps
+#print axioms FrontierResearch.DuplicationGroups.Retention.Eventually
+#print axioms FrontierResearch.DuplicationGroups.Retention.join
+#print axioms FrontierResearch.DuplicationGroups.Retention.stages
+#print axioms FrontierResearch.DuplicationGroups.Retention.allClasses
+#print axioms FrontierResearch.DuplicationGroups.Retention.partOfNotLacks
+#print axioms FrontierResearch.DuplicationGroups.Retention.anchor
+#print axioms FrontierResearch.DuplicationGroups.Retention.atPart
+#print axioms FrontierResearch.DuplicationGroups.Retention.lift
+#print axioms FrontierResearch.DuplicationGroups.Retention.forced
+#print axioms FrontierResearch.DuplicationGroups.Retention.unusable
+#print axioms FrontierResearch.DuplicationGroups.Transfer.Maps
+#print axioms FrontierResearch.DuplicationGroups.Transfer.reflects
+#print axioms FrontierResearch.DuplicationGroups.Transfer.infinite
+#print axioms FrontierResearch.DuplicationGroups.Transfer.collapse
+#print axioms FrontierResearch.DuplicationGroups.Transfer.tests
+#print axioms FrontierResearch.DuplicationGroups.Transfer.obstruction
+#print axioms FrontierResearch.DuplicationGroups.Transfer.transport
+#print axioms FrontierResearch.DuplicationGroups.Transfer.identityBound
+#print axioms FrontierResearch.DuplicationGroups.Uniform.marks
+#print axioms FrontierResearch.DuplicationGroups.Uniform.fuels
+#print axioms FrontierResearch.DuplicationGroups.Uniform.compatible
+#print axioms FrontierResearch.DuplicationGroups.Uniform.unroll
+#print axioms FrontierResearch.DuplicationGroups.Uniform.expandSafe
+#print axioms FrontierResearch.DuplicationGroups.Uniform.follow
+#print axioms FrontierResearch.DuplicationGroups.Uniform.start
+#print axioms FrontierResearch.DuplicationGroups.Uniform.startSub
+#print axioms FrontierResearch.DuplicationGroups.Uniform.original
+#print axioms FrontierResearch.DuplicationGroups.Uniform.atEveryReduct
+#print axioms FrontierResearch.DuplicationGroups.Uniform.paintAt
+#print axioms FrontierResearch.DuplicationGroups.Uniform.unchanged
+#print axioms FrontierResearch.DuplicationGroups.Uniform.changed
+#print axioms FrontierResearch.DuplicationGroups.Uniform.allowed
+#print axioms FrontierResearch.DuplicationGroups.Uniform.groups
+#print axioms FrontierResearch.DuplicationGroups.Uniform.batch
+#print axioms FrontierResearch.DuplicationGroups.Uniform.c022
+#print axioms FrontierResearch.DuplicationGroups.Uniform.lifted
+#print axioms FrontierResearch.DuplicationGroups.Width.Axes
+#print axioms FrontierResearch.DuplicationGroups.Width.token
+#print axioms FrontierResearch.DuplicationGroups.Width.paint
+#print axioms FrontierResearch.DuplicationGroups.Width.edit
+#print axioms FrontierResearch.DuplicationGroups.Width.Groups
+#print axioms FrontierResearch.DuplicationGroups.Width.persists
+#print axioms FrontierResearch.DuplicationGroups.Width.nonempty
+#print axioms FrontierResearch.DuplicationGroups.Width.original
+#print axioms FrontierResearch.DuplicationGroups.Width.index
+#print axioms FrontierResearch.DuplicationGroups.Width.abstractPair
+#print axioms FrontierResearch.DuplicationGroups.Width.pairValues
+#print axioms FrontierResearch.DuplicationGroups.Width.extract
+#print axioms FrontierResearch.DuplicationGroups.Width.tree
+#print axioms FrontierResearch.DuplicationGroups.Width.rest
+#print axioms FrontierResearch.DuplicationGroups.Width.select
+#print axioms FrontierResearch.DuplicationGroups.Width.source
+#print axioms FrontierResearch.DuplicationGroups.Width.unroll
+#print axioms FrontierResearch.DuplicationGroups.Width.start
+#print axioms FrontierResearch.DuplicationGroups.Width.many
+#print axioms FrontierResearch.DuplicationGroups.Width.single
+#print axioms FrontierResearch.DuplicationGroups.Width.fromOne
+#print axioms FrontierResearch.DuplicationGroups.Width.collisionAxes
+#print axioms FrontierResearch.DuplicationGroups.Width.twoIff
+#print axioms FrontierResearch.DuplicationGroups.Width.identity

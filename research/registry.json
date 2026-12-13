@@ -1651,6 +1651,50 @@
       "reviews": [
         "reviews/A050.md"
       ]
+    },
+    {
+      "id": "A051",
+      "title": "Can one repeated parameter bound the number of independent changes?",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "unassigned",
+      "next_step": "Test projection of the padded tags for the unchanged C022 example.",
+      "depends_on": [
+        "A046",
+        "A047",
+        "A043",
+        "C022"
+      ],
+      "evidence": [
+        "research/approaches/A051.md",
+        "notes/duplication-groups.md",
+        "formal/FrontierResearch/DuplicationGroups/Width.lean",
+        "formal/FrontierResearch/DuplicationGroups/Transfer.lean",
+        "formal/FrontierResearch/DuplicationGroups/Retention.lean",
+        "results/duplication-groups/declarations.txt"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Forward reductions and binder counts for five application trees",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "unassigned",
+      "next_step": "Keep bounded substitution controls separate from the symbolic argument.",
+      "depends_on": [
+        "A051",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/duplication-groups/control.py",
+        "results/duplication-groups/control.json"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
     }
   ]
 }

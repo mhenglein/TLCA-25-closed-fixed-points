@@ -28,6 +28,8 @@ A [directed comparison](research/approaches/A047.md) shows that the entire seque
 
 A [test using two solutions](research/approaches/A046.md) tracks selected occurrences through reduction. [Lean](formal/FrontierResearch/FixedDescent/Descent.lean#L77) also checks why generation and nonrecurrence alone cannot force smaller common reducts. [Review](reviews/A046.md)
 
+Even when just one binder is used twice, one fixed class can support arbitrarily many separate changes, while infinitely many others permit none. [Criterion and examples](research/approaches/A051.md) · [Lean test on labelled terms](formal/FrontierResearch/DuplicationGroups/Width.lean#L199) · [Review](reviews/A051.md)
+
 ## Check the proof
 
 From the repository root, use Python 3.12 with Lean 4.33.1, Lake and leanchecker. The command checks the formal results, audits theorem axioms and replays the kernel. No external Lean packages are required.
@@ -38,7 +40,7 @@ python3 scripts/check_formal.py
 
 To include the [finite controls](experiments/records/E001.md) and the repository tests in a clean clone, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path.
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A046.md)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](reviews/A051.md)
 
 ## Working papers
 
