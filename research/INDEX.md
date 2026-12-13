@@ -146,6 +146,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Check the stronger marker argument and both quotient maps in Lean. Which restrictions on the input calls still realize every count?
 
+- [A036: One repeated binary projection inside a normal function at order three](../research/approaches/A036.md) (completed)
+  - Owner: unassigned
+  - Next: Determine what changes with just one occurrence of the input.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

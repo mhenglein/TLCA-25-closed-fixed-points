@@ -1255,6 +1255,26 @@
       "reviews": [
         "reviews/C023.md"
       ]
+    },
+    {
+      "id": "A036",
+      "title": "One repeated binary projection inside a normal function at order three",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "unassigned",
+      "next_step": "Determine what changes with just one occurrence of the input.",
+      "depends_on": [
+        "C003",
+        "A035",
+        "C023"
+      ],
+      "evidence": [
+        "research/approaches/A036.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A036.md"
+      ]
     }
   ]
 }
