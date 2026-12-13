@@ -599,3 +599,21 @@ gives an actual good history. Thus in the absence of any good
 history (1) holds even for these coarser rows. For injective F this
 quotient changes nothing. This comparison does not transport
 histories through the periodic-class bijection of C010.
+
+## Two fixed classes · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from 79ab0fd47da8ad54a391fece7786ced04d5bfd8c.
+
+Start with the periodic-class lift of C010. Insert a second, injective
+classifier in its right coordinate. Give this outer classifier all
+closed inputs as list ends, each linked only to itself. For any two
+colliding C012 loops, follow both into the same pair shape. Join the
+left components separately. In the right components use the two
+different paths through the list position for their common label.
+Test whether changing both marked payloads can produce an outer
+classifier value. Use the stage weights of C021 for that test. If the
+mixed output has finite image depth, prefix and align the actual
+paths to get arbitrarily many rows even with just one partner tag.
+Check what this would imply about a bound conditional on exactly two
+fixed classes, without assuming such a count occurs.
