@@ -917,3 +917,385 @@ arbitrarily many distinguishable bad ones. The next question is
 whether one can select a restricted family of paths with small row
 counts while retaining the prefix and alignment operations used in
 the counting proof.
+
+## Restricted histories · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· continuation from 0cbb40bddc0775f8a4826e66b4032b291c9d1320.
+
+Distinguish closure under all continuations from permission to select
+a single alignment. For the latter try to rule out **every** good
+history of the preceding lift. Decorate each seed unfolding with an
+erasable wrapper recording the whole next closed call. Force many
+levels of the right classifier on both paths by confluence with
+these decorations. Late wrappers from distinct colors should be
+disjoint. Read the visible payload positions in any classifier
+reduct, including under pending binders. If the two distinguished
+positions separate, test the mixed weight. If they coincide, descend
+to the next pair and repeat. Check the final readout, prefix growth,
+and exactly what closure is needed for a row bound.
+
+## Every history of the lift has finite image depth off the axes
+
+**Ordinary theorem.** Use the exact H = D D and K of the preceding
+section. Suppose i ≠ j and Sᵢ(H) = Sⱼ(H) = X. Take **any** C012
+history h from these two loops. For any fixed U,V of H with U ≠ X
+and V ≠ X, its table value Tₕ(U,V) is outside the image of H^(n+1),
+where n can be any positive integer at least the number of inherited
+seed unfoldings on each of the two paths. Counting all ordinary
+contractions on each path instead also works. There is no dependence
+on the choice of U,V in this bound.
+
+In particular no off-axis entry ever repeats under H. A repetition
+would give periodicity by injectivity, and a periodic point has
+preimages of every depth. This strengthens the preceding construction,
+which selected particular paths. The original problem and the existence
+of a finite count above one remain open.
+
+### 1. Remembering a whole recursive call
+
+Work with one tag i at a time. The following temporary syntax is for
+tracking reductions only. Erase it before taking any β-class. Use
+constants c_d and unary brackets [M]_d indexed by natural d. Start
+with c₀ wᵢ. Erase c_d to the literal seed of tag i, and erase a
+bracket to its contents. In addition to β allow
+
+    c_d → λr y.y [c_(d+1) wᵢ R Q]_(d+1)
+    [M]_d N → M N.
+
+Here wᵢ,R,Q are the original closed tag, decoder and code of H.
+These are ordinary finite expressions up to fresh binder names.
+The first step erases to exactly the seed contraction. The second
+step erases to no change. A bracket may be removed only when it
+is the operator of an application. We allow reductions inside it.
+Each bracket in a reachable term encloses a closed expression.
+This holds at creation and is preserved because substitution from
+outside cannot change closed contents. A bracket is never itself
+a binder.
+
+Every ordinary path lifts. At a seed represented by c_d the only
+possible internal contraction is its root, by normality of the two
+halves. At an ordinary redex descend through transparent brackets
+to the application in question and peel any brackets around its
+operator to expose the lambda. Then contract. Conversely, erasing
+any path gives an actual path, omitting idle steps. Its c occurrences
+are exactly the inherited marks for that path. Their depths are the
+usual generations from C012.
+
+**Confluence with brackets.** Take parallel β and structural parallel
+steps inside brackets. Also allow the displayed constant expansion
+once at a source constant, and a parallel peel
+
+    [M]_d N ⇒ M′ N′     if M ⇒ M′ and N ⇒ N′.
+
+In complete development use the expansion at a constant, recurse
+inside a bracket, and use M* N* at a source peel. At a source
+β-redex use the developed body with the developed argument
+substituted. Otherwise develop an application componentwise.
+Every parallel target steps in parallel to this development by
+structural induction. At a source peel, a retained application
+can peel in the next round, while a peeled target takes the two
+child steps with no root action. At a constant either expand or
+stay. At a β-redex use parallel substitution on the contracting
+branch, or contract the retained redex in the next round. Parallel
+substitution holds by induction on the derivation, with the new
+closed constant rule invariant under substitution and the peel
+using the substituted child derivations. A source application
+with neither root rule simply uses component steps even if a new
+redex appeared. Thus parallel steps have diamonds. They sequentialize
+by acting inside first, and include every single step. This proves
+confluence for the finite paths used here.
+
+### 2. Two paths at the same ordinary term
+
+Lift the given paths separately from their respective loops. At the
+common endpoint forget the decorations only for matching positions.
+From here onward transport both histories along the same ordinary
+suffix. Call a bracket late if its index exceeds n. Initially there
+are no late brackets since an index increases only by an inherited
+unfolding. In each decoration protect the positions of all constants
+and all late brackets, treating a bracket as occupying its content's
+position after erasure.
+
+**Disjointness.** No protected position of one color is equal to,
+inside or above a protected position of the other. Initially this
+follows from distinct tags and normal proper subterms of the seeds.
+For a common suffix, peel steps only remove protection. At a constant
+expansion any new protection is inside the old protected region.
+Ordinary steps within a surviving late bracket stay within that
+region. At a step outside the protected regions, each encountered
+outermost protected piece is closed and is copied, retained or
+discarded whole. In particular substitution cannot put a piece of
+the other color into it. For an application consuming a bracketed
+operator, first peel all brackets needed to expose the binder, then
+apply this argument to the remaining pieces. A constant erases to
+an application, so cannot itself supply that binder. These cases
+also cover a contraction at the erased root of a bracket by reducing
+inside the bracket. This proves disjointness by induction. It uses
+the inherited colors, never a search for all equal subterms.
+
+**Forcing specified paths.** We may now require the final decorated
+term on each side to be a reduct of any one specified decorated path
+from its own source. First use decorated confluence on the i side,
+taking the suffix from our given endpoint and lifting its erasure
+on the j side. Then do this on the j side and lift the erasure back
+on the i side. The first requirement persists by transitivity.
+The suffixes on the two ordinary paths agree throughout. Extra
+peels on one side need no action on the other. Thus disjointness
+persists, and the table is unchanged by the common suffix property.
+This does not identify markings from unrelated paths to one endpoint.
+
+### 3. Payload slots at an arbitrary classifier reduct
+
+We need a substitution property of the actual endpoints in addition
+to equality of weights. Use exactly the generalized stage and tail
+descriptions and weight w of the preceding section, with the same
+anchor X. A tail ends in gₗ or in a fresh tail variable z at its own
+level l. When using z, require it only once at the end of that tail,
+never inside stored child stages. In a head row with a pending binder
+a new variable of this kind is opened locally. All ordinary payloads
+are closed. A fresh inert symbol can also be used as a placeholder.
+
+**Slot lemma.** In an endpoint of a stage reduction there is a finite
+list of disjoint payload positions. It is determined by the endpoint
+at the given level, independently of the source history. The same
+holds for a tail. If at these positions we replace the actual closed
+payloads M by arbitrary closed M′, the result converts to a generalized
+description of the same kind and level, of weight
+
+    old source weight + sum over changed positions of (w(M′) − w(M)).
+
+For a tail ending in z, or a stage with that final tail, the new
+description retains that single final z. In particular converting
+the changed endpoint does not require recovering the source syntax
+of a changed payload.
+
+Here is a simultaneous induction on endpoint size. Use the exact
+[head rows](../research/approaches/A047.md#2-follow-one-input-of-a-list-classifier)
+and [position calculation](../research/approaches/A027.md#2-a-record-of-the-positions).
+A complete block preserves weight. Factor the stage path into complete
+blocks, a stop in rows zero through seven and the restricted suffix.
+The last argument always descends independently from the current tail.
+
+* For an application operator (rows zero through six), take its last
+  argument a M, selecting M, and recurse on the separate last tail.
+  M is a reduct of the current payload. The rest of that operator
+  is independent of this payload in these rows. Therefore replay
+  the same head row and reductions in the rest of the operator
+  starting with M′ instead. With the reconstructed tail this gives
+  the required conversion and exactly the displayed difference.
+* For a binder operator (row seven), open with fresh z, selecting
+  recursively in the body and independently in the last tail.
+  If the current payload is N, the body source is
+
+      stageₗ(Pₗ, Jₗ₊₁(N) z).
+
+  Its weight is w(N). By induction the reconstructed body ends in
+  exactly one z. Apply its abstraction to the reconstructed last
+  tail. Contracting replaces that final z by this tail, adding its
+  weight once. This also proves the single-variable assertion if
+  the last tail itself had a different free final variable.
+* At an exposed tail application, recurse on the left stage and
+  the right tail. The constant subtraction w(Pₗ) is unchanged.
+  If a final gₗ exposed its first item, use the zero-weight expansion
+  from the preceding comparison before recursing. An early stop of
+  gₗ gives no slot and converts back to gₗ. A final variable also
+  gives no slot.
+
+All recursive calls are on proper children, opening a binder only
+by renaming. The parsing choices agree for two histories because
+the application and binder operator cases are disjoint, and the
+early tail operator can reach a binder whereas a stage cannot.
+This last test need not be decidable. Selecting M stops at its
+root, without descending into it. The weight law follows since
+the only payload reductions in the visible case preserve β-class.
+The same analysis permits an inert placeholder in place of a closed
+payload, or one can apply the positions argument without weights.
+
+**The original payload.** In a reduct from a single item J₀(M),
+there is exactly one distinguished slot carrying a reduct of M
+from the initial payload occurrence, regardless of reductions of
+other identical syntax. To see the actual ancestry, freeze this
+occurrence at a fresh symbol x in a x. The enclosing a is the fresh
+classifier variable under its outer binder. The subterm a M cannot
+contract at its root or supply a binder to an application. The
+outer binder is retained. Consequently any path can be replayed
+with x, omitting steps inside the protected payload copies, recording
+the actual internal paths separately. Steps outside copy or erase
+a whole a M, and M is closed. In the path with x the endpoint has
+one x, at a selected slot. Indeed in the same induction a complete
+block moves the payload once into an item. The visible row keeps it
+once and the pending row has it once in its body. Stored children
+and the final tail separate, and the unrelated list ends and head
+programs contain no x. This proves the assertion even for a path
+that reduced inside the operator before supplying its arguments.
+Restoring the actual payload does not change the parsing. The head
+rows and the tail incompatibility used in parsing still apply, and
+the parser never inspects the inside of a payload.
+
+In particular, in the literal classifier abstraction on A(B) =
+⟨H,B⟩, any decorations initially confined to B in that input remain
+in this one distinguished slot. There the pair reduces only in
+its two components, as its body has a bound variable head. A bracket
+around B cannot be peeled at the pair's second argument position.
+This uses the literal outer abstraction after supplying the input,
+not an assumption that arbitrary β-convertible syntax shares the
+same decorations.
+
+### 4. Following the right components
+
+Use the forcing of §2 with the following two finite paths, one per
+color. For tag i abbreviate c_d wᵢ R Q by B(d). First unfold the
+loop and consume the tag to get p([B(1)]₁). Inside a bracket,
+unfold the next call and use the forward decoder as before. This
+gives
+
+    B(d) →* H [B(d+1)]_(d+1).
+
+Here H is applied to the bracketed argument. No peel is required
+on that argument. Unfold the literal H, exposing the pair with first
+component F applied to the projection of that argument and second
+component the literal classifier abstraction on
+
+    A([B(d+1)]_(d+1)) = ⟨H,[B(d+1)]_(d+1)⟩.
+
+Supply the classifier payload so its occurrence is already guarded
+by a. Repeat only in the displayed second argument of this inner
+pair, for d from 1 through n in all. The same construction uses j
+on the other side. These are ordinary reductions with the tracking
+rules, not expansions by conversion.
+
+In every further decorated reduct the outside p and the exposed
+pairs stay in place. The first bracket is an argument to the bound
+variable of p. At each following level §3 gives a distinguished
+slot inside the right classifier abstraction. It contains the inner
+pair and the next bracket at its second argument. Thus we have a
+chain of n+1 surviving brackets on each side. This follows by
+induction down the selected slots. The path inside each retained
+payload is itself a reduction of the supplied payload. Other copies
+of a bracket in a **left** component are irrelevant. In the right
+component all marks of that side are confined to the selected slot.
+
+Erase the decorations at the endpoint obtained by forcing both
+paths. Compare the chains from the outside inward. The first
+brackets have the same erased address. Whenever the current brackets
+agree in address at a level d ≤ n, their contents are the very same
+ordinary pair. Compare the two distinguished slots in its common
+right component by §3. They either coincide or are disjoint. If they
+coincide the next bracket addresses agree, since the second argument
+of the inner pair is at a fixed syntactic position. This cannot
+happen at all n levels. The brackets with index n+1 would coincide,
+contradicting disjointness of late brackets. Let d be the first
+level where the slots differ.
+
+At each level through d denote the common erased bracket contents
+after both changes by Zₗ, with l starting at 1. Changes mean replacing
+the surviving constants of each color by λr.p(U) or λr.p(V),
+respectively, at their erased seed positions. The ordinary pair
+shapes used here survive the changes because the marks are in
+their components. On each side the selected call before changes
+represents X. With its own color changed alone it represents U or
+V, respectively. Indeed the supplied call B(l) erases to Sᵢ or Sⱼ, its changed value before further steps is
+H U = U or H V = V, and every subsequent step preserves that
+changed value. Expansion respects it by fixedness, and peeling
+does nothing on erasure. The internal paths along the selected
+slots start from precisely these calls.
+
+At level d both distinguished slots initially have weight zero,
+since their payloads represent A(X). They are disjoint, with each
+color confined to its own slot within this classifier. Thus after
+the changes they represent A(U) and A(V), both of weight one.
+There are no other changes in this right component. Its original
+source weight was zero. By the slot lemma the changed body converts
+to a generalized stage of weight two. By the preceding section's
+weight comparison it cannot be the body of a K output up to β.
+Hence Z_d is outside the image of H.
+
+At each l < d the slots coincide. The right component of Zₗ is
+
+    K A(Zₗ₊₁)    up to β.
+
+For clarity, use the i side's frozen-payload path of §3. Neither
+color changes anything outside that slot in this right component.
+Inside the selected pair neither changes the first argument H or
+its reduct. The second argument is now Zₗ₊₁. Substituting the changed
+pair at the single surviving x gives exactly the required conversion
+from the classifier abstraction with that input. This argument uses
+a single distinguished position, not an inference from its weight.
+
+The map t ↦ K A(t) is injective on all closed classes. By the kernel
+calculation equal labels imply either equal inputs, or two H-periodic
+inputs with the same first projection, which are equal by C010's
+lift argument. Consequently at l < d any equality Zₗ = H t forces
+t = Zₗ₊₁ by right projection. If Z₁ were in the image of H^d,
+successive cancellations would put Z_d in the image of H. This is
+impossible. Finally Tₕ(U,V) = H Z₁ by reading the outer p, since we
+extended the two original paths by a common suffix. Injectivity
+excludes membership in the image of H^(d+1), hence also H^(n+1).
+This proves the theorem.
+
+### 5. Restricted families with freely chosen alignments
+
+Fix two distinct colliding tags and another fixed class Y ≠ X.
+Consider any nonempty family of finite configurations for those
+tags. Require only the following operations.
+
+* Prefix all paths of a configuration as in fact 2, retaining the
+  resulting configuration in the family.
+* Given two configurations and a chosen path for tag j in each,
+  admit **some** configuration extending both by one common suffix
+  per configuration, with the two j markings aligned. Retain all
+  paths in each copy, or at least all their resulting markings.
+  Additional paths are harmless.
+
+It is enough to allow this alignment against the successive prefixes
+of one initial configuration, always aligning its chosen partner
+with the previously retained one. No arbitrary choice of suffix by
+an opponent, closure under every reduction, or alignment at tag i
+is required. The same argument works when more tags are present.
+
+Choose a history from the initial configuration, with entry
+W = Tₕ(Y,Y). Its prefixes have entries W,H W,H² W,…, all different
+by the theorem. Align the j paths successively. At every finite
+stage a single j marking witnesses all these different values
+against the retained i paths, since common suffixes preserve the
+tables and identical markings have identical effects. Thus even
+these restricted configurations have unbounded rows at i. The
+argument is symmetric in the tags.
+
+Two weaker closure tests also follow.
+
+* It suffices to attach a prefixed copy of the **current** configuration
+  to itself, aligning a chosen j path with its own prefix. If one
+  column already witnesses W through H^k W, the aligned enlarged
+  column witnesses these and H W through H^(k+1) W. Choose that
+  column again. This uses only step 3 of the earlier enlargement.
+* To exclude a simultaneous bound on both tags we do not even need
+  alignment. Suppose we can retain the configuration and its prefix
+  in one new configuration by any two common suffixes. Iterating
+  this alone produces at least m different entries on (Y,Y) after
+  m−1 rounds. There are at most rᵢ rⱼ such entries by the row
+  definition and transposition. Hence at least one of the two row
+  counts is at least √m. This is exactly the obstruction already
+  at step 1 of the enlargement, even with freely chosen joins.
+
+In particular, if a closed term with exactly two fixed classes
+exists, its lift has **no** nonempty bounded family with these
+operations on any colliding pair, even if the family selects its
+own alignments. There must be a collision among the first three
+tags. Therefore the assertion that every injective two-class
+example admits such a family for at least one pair is equivalent
+to nonexistence of a two-class example. Even the assertion that
+every such example has some good C012 history is equivalent to
+that nonexistence, since every off-axis output of the lift misses
+a finite image and cannot be fixed. The same conclusions apply
+separately at every finite count above one.
+
+The infinite test in the preceding section has actual collisions
+at all pairs and gives an unconditional control. A singleton has
+no Y to use, and all histories there give one row. The result does
+not rule out a specially chosen **different representation** of
+a hypothetical count with better histories. Nor does it concern
+rules that discard one copy's comparisons on alignment, which
+would not support the previous counting proof. No finite example
+or exclusion of a finite count has been obtained.
