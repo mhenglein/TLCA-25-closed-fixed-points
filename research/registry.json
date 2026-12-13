@@ -1557,6 +1557,32 @@
       "reviews": [
         "reviews/A046.md"
       ]
+    },
+    {
+      "id": "A047",
+      "title": "Direct changes at every depth and a bound on one side of a comparison",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "unassigned",
+      "next_step": "Can a cost bound be obtained when the list entries are selected by arbitrary proof certificates?",
+      "depends_on": [
+        "C021",
+        "A026",
+        "A027",
+        "A030",
+        "A046"
+      ],
+      "evidence": [
+        "research/approaches/A047.md",
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Generator.lean",
+        "formal/FrontierResearch/FixedDescent/Live.lean",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A047.md"
+      ]
     }
   ]
 }

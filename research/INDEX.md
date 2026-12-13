@@ -190,6 +190,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can two distinct classes bound the number of disjoint groups with a uniform replacement at every depth?
 
+- [A047: Direct changes at every depth and a bound on one side of a comparison](../research/approaches/A047.md) (completed)
+  - Owner: unassigned
+  - Next: Can a cost bound be obtained when the list entries are selected by arbitrary proof certificates?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

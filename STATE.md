@@ -333,3 +333,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Two changes to a common value
 
 [Issue 71](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/71) · TLCA25 / fixed-descent · released 7d54198. [Issue 78](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/78) · TLCA25 / bridge · base 9dd373b with db579d7 integrated. [A046](research/approaches/A046.md) gives a two-solution test. [C022](research/claims/C022.md) refutes a proposed inference of size descent. [Review](reviews/A046.md) distinguishes depth-dependent and uniform replacements. [E001](experiments/records/E001.md) is diagnostic. [Q001](research/questions/Q001.md) remains open. All issue 78 paths released at handoff.
+
+## Direct replacement at every depth
+
+[Issue 79](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/79) · TLCA25 / delay · base d726166. [A047](research/approaches/A047.md) shows all padded Sᵢ can represent one class with infinitely many other fixed classes. Thus each finite set of indices can support direct changes at the shared class, separately for each index. The proof uses an estimate on parallel rounds on one side of a classifier comparison. [Review](reviews/A047.md) records the argument beyond the Lean ingredients. Q001 stays open. Ownership passes to the issue 82 integration at handoff.
