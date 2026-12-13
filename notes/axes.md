@@ -26,7 +26,7 @@ we count classes. Write F^0 t = t. Assume F X = X and for d ≥ 1
 
 A collision gives this by C012. For i,j ≥ 0 put
 
-    B[i,j](u,v) = F^i (B(F^j u,F^j v)).
+    B[i,j] (u,v) = F^i (B(F^j u,F^j v)).
 
 Both axes give depth d+i+j. Increasing i postcomposes by F. Increasing j
 precomposes by F in both slots. These operations commute with one another.
