@@ -40,7 +40,7 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 
 ## Working papers
 
-Each PDF is built from the linked LaTeX. The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
+Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
 <summary>All 25 working papers, editable sources and Lean coverage</summary>
@@ -85,22 +85,24 @@ For F = λx.x x and D = λu p.(u u p)(u u p), the term D D P reduces to (D D P)(
 
 ### Build the papers
 
-Use Tectonic 0.17.0 from the repository root. The first build may download standard packages. Build the main article with
+Use Tectonic 0.17.0 from the repository root. Each source also gives the command for a standalone build. The first build may download standard packages. Build the main article with
 
 ```sh
 mkdir -p work/TLCA-25-papers
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-Or build all 25 papers in sequence with
+To rebuild all 25 papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers
 for source in paper/*.tex; do
   SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers "$source" || exit 1
+  stem=$(basename "$source" .tex)
+  cmp "work/TLCA-25-papers/$stem.pdf" "output/pdf/$stem.pdf" || exit 1
 done
 ```
 
-[Original 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md)
+[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.

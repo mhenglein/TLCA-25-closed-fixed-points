@@ -1606,6 +1606,27 @@
       "reviews": [
         "reviews/A048.md"
       ]
+    },
+    {
+      "id": "A049",
+      "title": "Conventional mathematical editions at the existing public paths",
+      "status": "completed",
+      "path": "research/approaches/A049.md",
+      "owner": "unassigned",
+      "next_step": "Repeat the clean PDF and public readback checks after any paper revision.",
+      "depends_on": [
+        "A048",
+        "A044"
+      ],
+      "evidence": [
+        "research/approaches/A049.md",
+        "README.md",
+        "paper/canonical.tex",
+        "output/pdf/canonical.pdf"
+      ],
+      "reviews": [
+        "reviews/A049.md"
+      ]
     }
   ]
 }
