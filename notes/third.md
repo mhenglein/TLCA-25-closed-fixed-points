@@ -2190,3 +2190,146 @@ applications explicit when comparing with a nonzero end, and use
 minimality to forbid stops after the first of these contracts.
 Check lengths one and two separately. This would absorb the new
 families without a preset bound on their lengths or parameters.
+
+## One repair for every length of both families
+
+**Ordinary theorem.** The missing-string condition is material.
+On a modified mixed-test classifier all points in both new families
+can be collapsed to A simultaneously, at every positive length and
+every closed parameter. This includes the whole family used in the
+application-shape count. Both anchors stay distinct and infinitely
+many tags remain. This change does not cover arbitrary guesses.
+
+Here are the precise templates, with either presence or absence of
+the optional argument in brackets. Take a positive k and terms
+Pᵢ(c) over c alone such that
+
+* Pₖ(c) has a reduct headed by the free variable c,
+* if k ≥ 3, P_{k−2}(c) cannot become closed, witnessed by a
+  reduction to a normal form containing c or a reduct headed by c.
+
+All other arguments are arbitrary, and closed constants may occur.
+In particular Pᵢ can contain any chosen closed parameter. Use
+
+    W = λr [t] z d₁ … dₖ.B_z(λc.r r [t] c P₁(c) … Pₖ(c))
+    X = λc.W W [T] c P₁(c) … Pₖ(c).
+
+The dᵢ are unused. With t present, it is passed to the next call
+and the Pᵢ are independent of this binder. With t absent, the
+second family above is obtained by putting c T at position j.
+The argument conditions refer to ordinary reduction in the open
+syntax before inserting the binder. They are enumerable by finite
+scripts and persist under β by confluence. They include all the
+normal strings in the first theorem. No restriction is imposed
+on the computation of T.
+
+### Exact implementation
+
+Split the proof row once more. In the new option decode the mode,
+k, the arguments and their required scripts, and the optional T.
+Use a preceding valid fallback on invalid certificates. The same
+application-tree compiler allows the free leaf c. Its unevaluated
+Read expressions are convertible to the prescribed Pᵢ(c). Thus the
+two argument conditions hold on the actual expressions. The
+optional T decodes to a closed term. In the following construction
+the numerical data are the same in the outer call and the call
+under the binders. Select the mode and the three cases k = 1,
+k = 2, k ≥ 3 before exposing the branch as in the selector proof.
+
+For lengths one and two insert the displayed templates literally,
+with those Read calls. For k ≥ 3 put l = k−3. Use two fixed
+recursive programs with these head equations, where the P data
+are implicit:
+
+    Push(0,j,U,c)       →* U
+    Push(n+1,j,U,c)     →* Push(n,j+1,U Read(j,c),c)
+    Delay(0,V)          →* V
+    Delay(n+1,V)        →* λd.Delay(n,V).
+
+Here d is unused. These are Θ recursions selecting between two
+branches by the zero test, using predecessor at a successor.
+Use a fresh-variable branch test before substitution to obtain
+the exact right sides by weak head steps. The accumulator and V
+are passed unchanged except for the displayed applications. In
+particular Delay does not evaluate its payload to build a lambda.
+
+Write Calls(r,[t],c) for the literal concatenation
+
+    Push(l,1,r r [t] c,c) Read(k−2,c) Read(k−1,c) Read(k,c).
+
+Use the following literal templates in place of variable-length syntax:
+
+    W′ = λr [t] z.Delay(l, λd e f.B_z(λc.Calls(r,[t],c)))
+    X′ = λc.Calls(W′,[T],c).
+
+There is no extra binder for l or for the argument list here.
+The step data are inserted as expressions in this finite template.
+As in the earlier selector, the recursive substitution restores the
+actual stage operators under all binders. The names d,e,f are fresh
+and unused. The Read operations in the prefix may receive sums
+rather than the same numerical text as in the displayed W. Those
+arguments will be discarded. In the recursive call under B_z the
+original expressions are restored literally.
+
+By induction on l, the prefix Push first produces W′ W′ [T] c
+with l pending arguments attached. After the substitutions for r,
+optional t and z, Delay consumes those l arguments and exposes the
+**literal three binders** before the last three applications. They
+consume those arguments and expose B_c(X′). This is an exact head
+prefix, giving X′ →* H(X′). Separately, fully unrolling Push and
+Delay under the binders and decoding the finite data gives W′ =β W
+and X′ =β X. This conversion is used for coverage only. The color
+proof uses the actual head prefix of X′. For k = 1,2 take X′ to
+mean the corresponding direct template with the Read expressions.
+
+### Comparison against the protected ends
+
+Use X′ as the new N in the second row and give both X′ and H(X′)
+color zero. C(H(X′)) =β A by the link, so X =β X′ =β A by
+fixedness. The checks still needed are against nonzero records:
+tags, stages on tags, and D(t) = λc.i t c (c c) at nonzero indices.
+
+At a smallest conflict, a D(t) body either is exposed or still has
+the last two arguments c and c c. The intermediate stop with
+(λd.R) (c c) has a strictly decreasing step and is excluded.
+Before X′ exposes its stage, its last argument still has a reduct
+headed by c. No reduct of that argument can meet a stage tail.
+For k ≥ 2 there are at least three final arguments at every
+remaining unexposed stop, excluding a tag body. More precisely:
+
+* For k ≥ 3, before consuming any of the last three applications
+  these three arguments are preserved up to reduction. After the
+  first such contraction every remaining stop has a strictly
+  decreasing unused-binder step. At an earlier comparison against
+  the pending D(t), strip the last two applications. The new side
+  is an application ending in a reduct of Read(k−2,c). This argument
+  cannot become closed. The other side descends from i t. It either
+  is an abstraction or still has a closed last index. Both are
+  impossible. This check ignores **all** intermediate computations
+  of the prefix.
+* For k = 2 the same three final arguments are c and the two Read
+  expressions. Consuming c is strictly decreasing and every later
+  pending stop has an unused binder. The third argument from the
+  right is the free variable c itself.
+* For k = 1 before c is consumed, the final arguments are c and
+  the Read expression. This excludes the one-argument tag body.
+  After consuming c there is only the unused-binder stop before
+  stage exposure. To compare with a pending end, strip the last
+  two applications. With no optional parameter the result descends
+  from W′ W′. The root cannot already have contracted since the
+  next step on c would strictly decrease size. Its last argument
+  W′ has three binders before the stage, unlike a numeral.
+  With the optional parameter the result descends from W′ W′ T.
+  The T application likewise remains because applying to c would
+  be next. Its operator exposes λt z d with a stage body, whereas
+  i exposes a variable head inside the first binder. Thus no
+  application reduct of i t can match, and an abstraction cannot
+  match either.
+
+These exclusions leave the original smaller stage comparison.
+The tests do not require distinct zero records to be separated.
+All response and tag arguments therefore survive. In particular
+this is a finite-program example where **every parameter at every
+shape** in the counting test must be seen: if one were unseen the
+proved separation would contradict its actual equality to A. This
+also prevents applying the changing-operation test indiscriminately.
