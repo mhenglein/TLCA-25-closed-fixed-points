@@ -10,6 +10,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Refresh before any priority claim.
 
+- [A002: Disjoint replacements in a common reduct](../research/approaches/A002.md) (blocked)
+  - Owner: unassigned
+  - Next: Rule out sequential access to both sets along a head run.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (supported)

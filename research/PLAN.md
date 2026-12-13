@@ -9,3 +9,7 @@
 5. A finite example would refute the dichotomy. Extend to every desired finite size or prove the missing exclusions. Stop only at a general proof or a verified classification. Seek separate paper and definition reviews and replay each Lean result from clean sources.
 
 No finite search can discharge step 4. The main risk is confusing pairwise distinct parameters or fixed point combinators with distinct values after application to F.
+
+## Follow-up
+
+[A002](approaches/A002.md) records why simple disjointness is insufficient. The next test restricts the head variable of F, while leaving arbitrary computations in its arguments.

@@ -42,6 +42,21 @@
       "reviews": [
         "reviews/C001.md"
       ]
+    },
+    {
+      "id": "A002",
+      "title": "Disjoint replacements in a common reduct",
+      "status": "blocked",
+      "path": "research/approaches/A002.md",
+      "owner": "unassigned",
+      "next_step": "Rule out sequential access to both sets along a head run.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "research/approaches/A002.md"
+      ],
+      "reviews": []
     }
   ]
 }
