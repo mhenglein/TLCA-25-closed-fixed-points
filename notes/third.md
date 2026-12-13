@@ -1499,3 +1499,130 @@ an exact stopping state at I. Use an interpreter whose head steps
 implement these checks on the actual data. Compare the open operator
 to the selector even when the tag itself is a numeral. Verify coverage
 of both the numerical family and the two-binder counterexample.
+
+## A single check for finite sequences of argument tests
+
+**Ordinary theorem.** In place of the numerical repair, one more
+proof-row option can absorb both counterexamples from the preceding
+two sections, including arbitrary finite nestings of the following
+tests. Retain the pair test and both earlier open tests. The selector
+still uses the extra I before its own numerical test. This version
+has one classifier and preserves the distinguished A,B and infinity.
+
+Take a nonempty finite list of open application trees g₁,…,gₖ over
+S,K₀,I and a free variable t, and a closed tree v. Use the combinator
+head rules
+
+    S x y z ↦ x z (y z),       K₀ x y ↦ x,       I x ↦ x
+
+with any remaining arguments attached. Require finite head traces
+to the following endpoints for every j:
+
+1. gⱼ(t) reaches the free head t with any number of arguments.
+2. gⱼ(v) reaches the single leaf I with no pending arguments.
+
+Write G(t,R) for g₁(t) (g₂(t) (… (gₖ(t) R)…)). Use the recursive call
+
+    W = λr t.G(t, λb d.B_b(λc.r r t c (c c)))
+    Y = W W v
+    X = λc.Y c (c c).
+
+The result is X =β A for every accepted list. Tree notation here
+means the usual closed lambda definitions of the combinators with
+the variable t left free. An arbitrary proof of convertibility to I
+is not the stopping test.
+
+### Actual implementation of the check
+
+Enumerate the finite trees and traces in the numerical proof row.
+Each branch can be checked by inspecting the head spine and forming
+the next finite tree. Use an older valid fallback on failure. For
+actual bodies interpret a tree by recursion: a leaf returns the
+literal combinator or the supplied variable value, and an application
+returns the two recursive calls applied to one another. Use Θ and
+finite case selection as in A029 §2. At a constructor the selector
+reaches the chosen expression literally by testing with fresh variables.
+For the application case its two unevaluated calls are the chosen
+expression. Code projections can remain unreduced.
+
+Here is a precise head invariant for this interpreter. A representation
+of a tree may be its unevaluated interpreter call with any numerical
+representative of its code and a representation of the value of t.
+It may also be the literal leaf or the application of representations
+of the children. These alternatives are inductive, with a closed
+interpreter call for v requiring no environment. Reading along the
+left spine exposes the literal head leaf, with representations of the
+ordered arguments still pending. This follows by expanding a call at
+one constructor at a time and using the supplied representation at
+a variable. Each saturated head rule above now takes respectively
+three, two or one lambda contractions to representations of its
+right side with the old remaining arguments. Induction along the
+trace gives the stated free head or **literally** I. At I without
+arguments expose that leaf and stop. In particular, with an additional
+branch pending on the right these same steps occur before consuming
+that branch.
+
+Use a fixed recursive fold on the list, taking the branch R as
+its final argument. In notation for its body put
+
+    Fold = Θ (λf l t. (empty l) (λr.r)
+                         (λr.Read (first l) t (f (rest l) t r))).
+
+Read is the interpreter. The weak head prefix of Fold l t R keeps
+R last until the selected binder consumes it. In the nonempty case
+this gives the current test applied to Fold (rest l) t R. At the
+actual v the current test reaches I exactly, and control returns
+to that next fold. The empty case returns R. Thus before exposing
+the two binders every application stop after the substitution of v
+has final argument either R or a term convertible to R. In particular
+a pending recursive fold as final argument is convertible to R by
+the remaining finite traces. No step counts or normalization bounds
+for numerical expressions are assumed.
+
+Use the literal W template with Fold l t in place of the finite
+nesting, and the closed interpreter call for v. List projection and
+tree computation under the binders recover the displayed finite W
+up to β. The head argument above applies directly to the unevaluated
+template, which is what matters for the colors.
+
+### Why this preserves B
+
+Add these literal X and H(X) at zero. The head trace gives the
+two-binder branch with recursive call X unchanged. Thus X reduces
+to H(X), and the second-row link collapses it to A. Check the
+pending comparison against a nonzero list end, as in the pair test.
+While Y still has its original last argument, its operator W W
+cannot meet i. Under a fresh index t the operator exposes a body
+with head t. Its last argument is either convertible to the branch
+or has head t with **at least one** argument from the next test.
+Neither can meet the bare t ending the selector body. Confluence
+and congruence at a free head give this exclusion even when the
+numbers of arguments agree. At any later application stop the last
+argument is convertible to the two-binder branch, which cannot meet
+a numeral: after the two binders the body is a stage. The remaining
+cases strip the unused binder or project the exposed stage as before.
+The proof does not compare different zero tests with each other.
+
+### Checks and scope
+
+For q copies of I use g(t) = t I^q and the compilation of vₙ.
+For the two-binder example use g(t) = t K₀ I and the compilation
+of λx y.x y vₙ. For clarity, bracket abstraction using [x]x = I,
+[x]M = K₀ M when x is absent, and S on the two children otherwise
+has the following head property. With a supplied argument it
+simulates substitution along the demanded spine, leaving a suspended
+substitution on each argument. This follows by the I and K₀ rules
+in the two base cases and the S rule in the application case.
+For vₙ supplied I, the demanded left spine consists entirely of
+copies of I and ends at I. For the other tag the first application
+supplies K₀ and the second supplies I, exposing K₀ I with the
+remaining argument ignored. It too ends at I. Both open tests have
+head t. For a nested example take v = I and any positive number of
+tests g(t) = t, which includes t (t R).
+
+This proof is about computations with the indicated head traces.
+It does not cover an arbitrary computation using the pending branch
+internally, or turn a general join M =β C M into such a trace.
+The unique-preimage test still applies to this version because the
+new list values again belong to the old tagged classes. The existence
+of unlisted fixed points for this last version is unresolved here.
