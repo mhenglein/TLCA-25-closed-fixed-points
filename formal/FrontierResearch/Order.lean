@@ -37,7 +37,10 @@ theorem prefixSafe (h : Prefix m) (w : Uses p m) : Safe p m := by
 theorem groundHead (d : Typed Γ m t) (z : order t = 0) : absHead m = false := by
   cases d with
   | var | app => rfl
-  | lam => simp [order] at z
+  | @lam _ _ _ a b =>
+    have h := Nat.le_max_left (order a + 1) (order b)
+    rw [← order, z] at h
+    exact (Nat.not_succ_le_zero _ h).elim
 
 /-- At a variable head of order at most one each argument has ground type. -/
 theorem shape (d : Typed Γ m t) (nf : normal m = true) (low : ∀ a, order (Γ a) ≤ 1) :
@@ -48,20 +51,20 @@ theorem shape (d : Typed Γ m t) (nf : normal m = true) (low : ∀ a, order (Γ 
   | @app _ _ l r s t _ right ih jh =>
     simp only [normal,Bool.and_eq_true,Bool.not_eq_true'] at nf
     obtain ⟨hl,u,v⟩ := (ih nf.1.2 low).1 nf.1.1
-    have h : order s = 0 ∧ order t ≤ 1 := by
-      rw [order] at u
-      omega
-    have hr := ((jh nf.2 low).1 (groundHead right h.1)).1
-    exact ⟨fun _ => ⟨⟨hl,hr⟩,h.2,v⟩,fun _ => ⟨hl,hr⟩⟩
+    rw [order] at u
+    have h := Nat.le_trans (Nat.le_max_left _ _) u
+    have z : order s = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_succ_le_succ h)
+    have hr := ((jh nf.2 low).1 (groundHead right z)).1
+    exact ⟨fun _ => ⟨⟨hl,hr⟩,Nat.le_trans (Nat.le_max_right _ _) u,v⟩,fun _ => ⟨hl,hr⟩⟩
   | @lam A Γ b s t _ ih =>
     refine ⟨fun h => (by cases h),fun k => ?_⟩
     rw [order] at k
     have ext : ∀ a, order (extend Γ s a) ≤ 1 := by
       rintro (_ | a)
       · change order s ≤ 1
-        omega
+        exact Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_max_left _ _) k)
       · exact low a
-    exact (ih nf ext).2 (by omega)
+    exact (ih nf ext).2 (Nat.le_trans (Nat.le_max_right _ _) k)
 
 theorem outer (d : Typed Empty.elim F t) (nf : normal F = true) (u : order t ≤ 2) :
     ∃ b : Body, F = lam b ∧ Prefix b := by
