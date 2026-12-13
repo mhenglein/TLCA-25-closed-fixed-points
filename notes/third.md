@@ -1252,3 +1252,34 @@ the body of W₀ reduces under its binders to H(λc.r r t c). Thus
 Y(v) equals A. The two-step unfolding of Y(v) and the calculation
 under the binder of X(v) still give X(v) =β Y(v). This proves
 the claimed repair even when v contains the new classifier itself.
+
+## Tenth follow-up: copy the new pending shape
+
+**Approach.** Duplicate the two argument positions of a list end,
+then test whether the free index of the selector and a recursive
+operator have different possible heads. Use that difference to try
+to absorb the duplicate as well.
+
+**Counterexample at a1bfa53.** Write B_c(M) for the body of H(M)
+opened at c, so H(M) = λc.B_c(M). This B_c is unrelated to the
+supplied point B. For a closed v take
+
+    W = λr t b d.B_b(λc.r r t c (c c))
+    Y(v) = W W v
+    Z(v) = λc.Y(v) c (c c).
+
+With d unused, Y(v) head reduces in two steps to λb d.B_b(Z(v)).
+Thus Z(v) reduces under its binder to H(Z(v)). Use the normal
+one-binder vₙ above. Give Z(vₙ) distinct new colors.
+
+The pending-body proof for D applies directly with Y(vₙ) instead
+of i t. The possible last arguments before reaching the two binders
+are the distinct normal vₙ, which are not numerals. Comparisons
+after reaching the two binders, or after consuming the first of
+them, strip the unused binder and give smaller comparisons of the
+exposed H records. Against the newly admitted pending forms the
+last arguments c c and c cannot meet. In the fully exposed case
+H(Z(vₙ)) uses Z(vₙ) at its own color. Thus minimality again gives
+distinct fixed classes outside all tags. The same preimage conclusion
+follows because the only changes to the ends retained conversion
+to tags or tagged points. The list B,Z(v₁) escapes this version.
