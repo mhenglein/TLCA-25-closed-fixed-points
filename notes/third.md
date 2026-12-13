@@ -2180,3 +2180,13 @@ If every parameter class is seen, applying the first self-reference
 shows that no such D exists. The argument does not infer that a
 missing class, without an effective witness or an effective change
 on the seen classes, can always be found.
+
+## Nineteenth follow-up outline: generate the missing strings
+
+Test the boundary of the obstruction by changing a proof row.
+Use one finite program for every length. Unroll applications and
+unused binders by numerical recursion. Leave the last three
+applications explicit when comparing with a nonzero end, and use
+minimality to forbid stops after the first of these contracts.
+Check lengths one and two separately. This would absorb the new
+families without a preset bound on their lengths or parameters.
