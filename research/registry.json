@@ -1726,6 +1726,74 @@
       "reviews": [
         "reviews/C025.md"
       ]
+    },
+    {
+      "id": "A052",
+      "title": "What must a third-class selector do on a singleton?",
+      "status": "completed",
+      "path": "research/approaches/A052.md",
+      "owner": "unassigned",
+      "next_step": "Control arbitrary syntax-dependent guesses while preserving two supplied classes.",
+      "depends_on": [
+        "A029",
+        "A047",
+        "A048",
+        "C025"
+      ],
+      "evidence": [
+        "research/approaches/A052.md",
+        "notes/third.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A052.md"
+      ]
+    },
+    {
+      "id": "A053",
+      "title": "Are the two equations enough for simultaneous changes?",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "unassigned",
+      "next_step": "Test whether a change of representation can guarantee a fixed table in the finite case.",
+      "depends_on": [
+        "C010",
+        "C012",
+        "C021",
+        "C022",
+        "A047",
+        "A051"
+      ],
+      "evidence": [
+        "research/approaches/A053.md",
+        "notes/axes.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A053.md"
+      ]
+    },
+    {
+      "id": "A054",
+      "title": "The exact equivalence on nonempty lists of payloads",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "unassigned",
+      "next_step": "Test whether spacing the selected positions separates different simultaneous changes.",
+      "depends_on": [
+        "A027",
+        "C021",
+        "C022",
+        "A047",
+        "A053"
+      ],
+      "evidence": [
+        "research/approaches/A054.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A054.md"
+      ]
     }
   ]
 }
