@@ -1144,3 +1144,111 @@ Enumerate periodic proofs for words with and without this insertion.
 Check that any pending comparison still goes to a smaller endpoint or
 to matching colors. Test the repair against a program using the new
 list-end syntax itself.
+
+## A repair for arbitrary mixtures of the two recursive calls
+
+**Ordinary theorem.** There is a one-classifier version retaining
+the earlier open test and the finite response to p in which X(v)
+from the preceding counterexample equals A for **every closed v** in
+place of vₙ. This uses W and H rebuilt for the new classifier. The
+construction also accepts every periodic open proof for an arbitrary
+finite nonempty word of the following two operations:
+
+    κ₀(T) = h (λz.z T),        κ₁(T) = h (λz.z (e T)).
+
+The extra free symbol e will be instantiated by E = λy c.y c.
+This is ordinary application. No η equation is assumed.
+
+### Change the pending application
+
+In the two stage generators now use ends
+
+    D(t) = λc.i t c (c c).
+
+Keep the same choices, actual syntax simulation and tags. Where the
+former selector returned a literal λc.R after consuming t, have it
+return λc d.R with d fresh and unused. Thus i t first keeps the last
+index, then exposes two binders. In D(t) the last two head steps give
+(λd.R) (c c) and R under the outer binder, with names aligned.
+This applies to tags and classifier outputs. The end is still
+convertible to the prescribed λc.R. No stage uses the structure of
+the new end in its head blocks.
+
+Here are the exact checks for pending ends. Open λc at a fresh name.
+Before the final contraction the body has the form P (c c) with
+P a reduct of i t c. The final argument c c is normal and open.
+It cannot match a closed tag argument, the variable c by itself,
+or a stage tail. In the last case a nonempty tail item has an
+operator that cannot become a variable, and G t₁ either has an
+operator still able to become an abstraction or has already exposed
+such an item. So neither can reduce to c c.
+
+For a comparison of two pending ends, first compare the operators
+descending from i t c and i t′ c. If the operator endpoint is an
+application, the last c is still present. Strip it to compare i t
+and i t′. At an application the index is retained, fixing the color.
+At an abstraction the two initial binders remain, followed by a
+common reduct of the two selected bodies. Drop the unused binder
+to obtain a smaller comparison of the one-binder records. If the
+operator endpoint was itself an abstraction after consuming c, it
+has the form λd.R′ with R′ a common reduct of the selected bodies,
+opened at c. Rebind c instead of the unused d. Again the resulting
+comparison is strictly smaller than the whole pending endpoint.
+These are the only stops, by weak head factorization. This proves
+the replacement for the old pending-end check.
+
+### Add words to the test
+
+Split the proof row by parity, retaining the old test in one half.
+In the other half enumerate trees T over h,e and proofs
+
+    T =β w(T)
+
+where w is any positive-length word over κ₀,κ₁, written outside
+first. Use T = Θ (λx.κ₀(x)) and the one-letter word κ₀ on invalid
+data. The usual finite tree and script decoder suffices. Use the
+substitution * sending h to K and e to E with K defined using the
+current stage. In this half let Nⱼ = T*. The choice of Nⱼ in the
+second row is used inside H(Nⱼ), not as an unguarded list end.
+
+To check the positive equation, T has weak head h Q with
+Q =β λz.z U if the first letter is zero, or Q =β λz.z (e U)
+if it is one, with U the remaining word applied to T. Either way
+U satisfies the correspondingly rotated word equation and U*
+reduces to an abstraction since its open head is h with one
+argument. Hence E U* =β U*: reduce U* to λx.R on both sides
+and contract under the new binder. Thus each letter contributes
+one C up to β. For word length d this gives Cᵈ T* =β T*. The link
+again gives C² T* =β A, hence T* =β A.
+
+Add to color zero every T* with such an open equation, allowing
+auxiliary free variables in the descent, and H of those terms.
+Also add (e T)* and λc.T* c for c fresh for T*. At a comparison
+with an abstraction the latter forms either expose the same stage
+as T* or are pending with last argument c. In the pending case the
+opposite color cannot also be new. A pending end has last argument
+c c, a tag has a closed last argument, and a stage has a tail that
+cannot become c. This excludes the pending case. In the exposed
+case the weak head prefix of T* first gives λc with the stage body.
+Applying it to the fresh c under the binder recovers precisely that
+body before the restricted suffix.
+
+For the ordinary T* record, Q c weak head reduces to c N with N
+convertible to U or e U respectively. In the first case N satisfies
+the rotated equation. In the second case N weak head reduces to
+e U′ with U′ =β U, so add all such N* at zero as well. At an
+abstraction endpoint these expose λc.(U′)* c by the actual first
+head steps. Thus the raw comparison at the penultimate argument
+projects to an allowed zero record in either case. The rest of the
+single-column descent is unchanged. This proves all distinctions,
+including A ≠β B and the infinitely many unmerged tags.
+
+For the particular counterexample take
+
+    W₀ = λr t.κ₁(r r t),       T = W₀ W₀ v.
+
+The one-letter equation holds for every closed v. After substitution
+the body of W₀ reduces under its binders to H(λc.r r t c). Thus
+Y(v) equals A. The two-step unfolding of Y(v) and the calculation
+under the binder of X(v) still give X(v) =β Y(v). This proves
+the claimed repair even when v contains the new classifier itself.
