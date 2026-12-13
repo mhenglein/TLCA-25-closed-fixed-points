@@ -941,3 +941,12 @@ This covers arbitrary V, including further compositions inside V,
 It does not show that every factorization U(V x) =β H(x) has U of
 this form on arbitrary inputs. Equality only on the image of V is
 insufficient to substitute R for U inside an arbitrary choice term.
+
+## Seventh follow-up outline: factor proofs with an open stage
+
+Abstract the entire operation that accepts a delayed argument. Test
+an open word with a binder inside each letter. Transport arbitrary
+factorization proofs valid with that operation free. Extend the hit
+argument under the binder and compare an unforced argument by the
+preceding raw-stage projection. Identify precisely the proof lifting
+still needed for full syntax.
