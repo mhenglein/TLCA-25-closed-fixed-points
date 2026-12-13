@@ -198,3 +198,13 @@ See the [paper](../output/pdf/slots.pdf) and [62 additional audits and reviews](
 * [Dispatch.representation](FrontierResearch/Dispatch.lean#L281) constructs a normal term at one type of order three with the same fixed set up to bijection. [Dispatch.fixedIso](FrontierResearch/Dispatch.lean#L209) maps both quotients. [Dispatch.dichotomyIff](FrontierResearch/Dispatch.lean#L295) gives the reduction for the unproved dichotomy. [Dispatch.outside](FrontierResearch/Dispatch.lean#L309) checks the need to restrict the selector laws.
 
 See the [four-page paper](../output/pdf/order.pdf) and the [audit and reviews](../reviews/C023.md).
+
+## One occurrence in an affine body
+
+[C024](../research/claims/C024.md) allows a function λx y₁…yₘ.T where x occurs at most once in T and each binder inside T binds at most one occurrence. The yᵢ may repeat. All solutions are closed and untyped.
+
+* [Affine.normalize](FrontierResearch/Affine.lean#L173) proves the size argument with weighted free occurrences. [AffineIterates.fillOuter](FrontierResearch/AffineIterates.lean#L186) handles both missing and excess arguments.
+* [iterate](FrontierResearch/AffineIterates.lean#L245) finds a rigid representative of each iterate at Ω. [largeProbe](FrontierResearch/AffineIterates.lean#L308) uses a larger marker to test erasure of an open argument.
+* [uniqueIff and infiniteIff](FrontierResearch/AffineIterates.lean#L341) use the [original quantifiers](FrontierResearch.lean#L269). The sequence is [C014's candidate](FrontierResearch/FiniteIterates.lean#L165).
+
+The [paper](../output/pdf/affine.pdf) proves the same result using normal forms of open iterates. Its second theorem on undecidability is an ordinary proof outside Lean. See [reviews and verification](../reviews/C024.md).

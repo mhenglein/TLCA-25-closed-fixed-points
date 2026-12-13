@@ -258,3 +258,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A039 · Deciding the restricted count
 
 13 December 2026 · [issue 68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/68) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/08f9b1d9f5fe4ce8dccfbb728d84e34583a2dee3/research/approaches/A039.md). [A039](approaches/A039.md) reduces blank-tape halting to uniqueness in A038. This rules out a total decision procedure even though the dichotomy holds. Next test how few duplicating inner binders suffice to preserve every attainable count.
+
+### C024 · Characterize both answers by erasure
+
+13 December 2026 · [issue 69](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/69) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/57d3a6d2e0d562a615e1159df82a5b0bcf024be8/research/claims/C024.md). [C024](claims/C024.md) proves the erasure criterion in Lean. The corresponding [LaTeX paper](../paper/affine.tex) and [PDF](../output/pdf/affine.pdf) also give the ordinary undecidability proof of A039. Keep the catalogue and both files current at each paper change. How far down in type order does undecidability persist? See [issue 72](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/72).
