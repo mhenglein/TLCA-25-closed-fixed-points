@@ -350,3 +350,7 @@ For this and subsequent publications, maintain each complete article as one stan
 ### A059 · What a fixed-set bijection preserves
 
 13 December 2026 · [issue 96](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/96) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/0f35cc7f85af1584e12aaefa12d974244c4b6c1f/research/approaches/A059.md). [A059](approaches/A059.md) distinguishes preservation of fixed classes, transport of individual comparison tables and existence of bounded families. The third property remains to test even for a split projection from the indicated lift. Can an observer without an inverse yield a positive separation test instead? See [issue 97](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/97).
+
+### A060 · An observer need only reach two classes
+
+13 December 2026 · [issue 97](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/97) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d8b93e76168e2ccc8fb77288fd389031929a4a47/research/approaches/A060.md). [A060](approaches/A060.md) puts an arbitrary observer before the finite cut in C004 and then uses the comparison of A055. There are no inverse-map hypotheses for this test of the original, unprojected sequence. [A047](approaches/A047.md) has all padded candidates equal despite infinitely many fixed points. In particular some pairs do not admit these observers. Can the argument instead separate a different sequence for such pairs?
