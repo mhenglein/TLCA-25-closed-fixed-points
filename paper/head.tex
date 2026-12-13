@@ -71,7 +71,7 @@ Define $H(t)$ simultaneously for all terms $t$ by four rules. In order these are
  \frac{A\in H(t)}{A\,U\in H(t)}\qquad
  \frac{A\in H(t)\quad y\notin\mathrm{FV}(t)}{\lambda y.A\in H(t)} .
 \]
-We say a term is marked when it belongs to some $H(t)$. If $L\in H(t)$, then $t$ occurs as a subterm without capture of its free variables. This follows directly by the four rules. Thus $W(L)\subseteq H(t)$, by induction on the three rules for $W$.
+We say a term is marked when it belongs to some $H(t)$. If $L\in H(t)$ then $\mathrm{FV}(t)\subseteq\mathrm{FV}(L)$. Indeed, seed and transfer supply $t$ as last argument. Application keeps the free variables on the left, and abstraction removes only a variable absent from $t$. Thus $W(L)\subseteq H(t)$, by induction on the three rules for $W$.
 
 \sect{4\quad Substitution}
 Use simultaneous, capture-avoiding substitution $\sigma$ of finite support. Before descending under a binder, rename it consistently in the premise to avoid the domain and the free variables of all images of $\sigma$, as well as the free variables of the outside parameter. This is possible by the infinite supply of names. The rules are invariant under permutations of names, by induction.
@@ -112,7 +112,7 @@ Follow abstraction bodies and left application children until reaching a variabl
 
 \textbf{Lemma 3.} No guard and no application $G\,G'$ of two guards is marked.
 
-Every $C\in W(u\,u\,p)$ records $u$. The base does, a right argument has no effect, and an added binder cannot bind $u$. Thus a guard records a blank, but opening its first abstraction with a fresh variable $a$ gives a body recording $a$.
+Every $C\in W(u\,u\,p)$ records $u$. The base does, a right argument has no effect, and an added binder cannot bind $u$. Thus a guard records a blank, but renaming its first binder to a fresh $a$ and removing that binder gives a body recording $a$.
 
 Every marked term records a blank. For a seed the path reaches its left guard. For transfer the body already records a blank by induction. Application and abstraction preserve a blank. If a guard were marked, the last rule would be abstraction, making its opened body marked. This contradicts its record $a$.
 
@@ -122,7 +122,7 @@ For $G\,G'$ the seed rule would make $G$ an application. Transfer would make the
 
 Induct on the size of $L$. Two seeds or two transfers give the same last argument. A seed and transfer have differently shaped left children. A seed and ordinary application would make a pair of guards marked, contrary to Lemma 3.
 
-For a transfer and an ordinary application, open their common left abstraction using a single variable $a$ fresh for both parameters and both derivations. The opened body lies in $H(a)$ by transfer and in $H(s)$ by inversion of the ordinary reading, since only abstraction produces a lambda. Induction gives $a=s$, impossible by freshness. The reversed cases follow by symmetry. Two ordinary applications agree by induction on their left children. Two abstractions agree by induction on the bodies opened with a common fresh variable, leaving both outside parameters unchanged. No other shapes overlap.
+For a transfer and an ordinary application, rename the binder of their common left abstraction to the same $a$ in both readings, fresh for both parameters and derivations. The opened body lies in $H(a)$ by transfer and in $H(s)$ by inversion of the ordinary reading, since only abstraction produces a lambda. Induction gives $a=s$, impossible by freshness. The reversed cases follow by symmetry. Two ordinary applications agree by induction on their left children. Two abstractions agree by induction on the bodies opened with a common fresh variable, leaving both outside parameters unchanged. No other shapes overlap.
 
 By Church--Rosser, convertible $X_{P_i}$ and $X_{P_j}$ have a common reduct. Lemmas 2 and 4 give $P_i=P_j$, hence $i=j$. Finite syntax gives the countable upper bound. \hfill$\square$
 
