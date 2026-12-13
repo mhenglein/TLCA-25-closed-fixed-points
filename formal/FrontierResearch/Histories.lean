@@ -261,4 +261,192 @@ theorem powerCode (F X : Closed) (d : D) :
   | z => rfl
   | p a b _ ih => rw [power,ih]; rfl
 
+/-- If all complete histories meet a fixed point, disjoint histories
+    do give different fixed classes. This premise is not automatic. -/
+def AllEnd (F : Closed) :=
+  ∀ x : Nat → Closed, Back F x → ∃ Z, Fixed F Z ∧ Meet F (x 0) Z
+
+theorem fixedFromFamily (h : Family F Q) (a : AllEnd F) : Infinite F := by
+  obtain ⟨x,b,_,d⟩ := h
+  let z := fun i => Classical.choose (a (x i) (b i))
+  have t (i : Nat) : Fixed F (z i) ∧ Meet F (x i 0) (z i) :=
+    Classical.choose_spec (a (x i) (b i))
+  exact ⟨z,fun i => (t i).1,fun i j e =>
+    d i j ((t i).2.trans ((meets e F).trans (t j).2.symm))⟩
+
+theorem noRepeatOutside (u : Injective.OneToOne F) (d : ∀ X, ¬ Beta (F ·ₗ X) B) :
+    ¬ Repeats F B := by
+  rintro ⟨m,n,e⟩
+  rw [Nat.add_comm,itAdd] at e
+  have cancel (k : Nat) {x y} (w : Beta (it F k x) (it F k y)) : Beta x y := by
+    induction k with
+    | zero => exact w
+    | succ j ih => exact ih (u _ _ w)
+  exact d (it F n B) (cancel m e).symm
+
+/-- No encoded output is Ω. One side can only be an abstraction after
+    unfolding, the other can only be the original application. -/
+theorem outsideLift (C F X : Closed) : ¬ Beta (Injective.lift C F ·ₗ X) Factor.omegaTerm := by
+  intro e
+  obtain ⟨t,r,s⟩ := churchRosser.mp ((Injective.unfoldLift C F X).symm.trans e)
+  have forms {m : T (Option Empty)} {y} (h : Red (lam m) y) : ∃ b, y = lam b := by
+    generalize d : lam m = w at h
+    induction h generalizing m with
+    | refl => exact ⟨_,d.symm⟩
+    | step a _ ih =>
+      cases d
+      cases a with
+      | lam g => exact ih rfl
+  obtain ⟨b,m⟩ := forms r
+  rw [Factor.omegaControl.2.1 _ s] at m
+  cases m
+
+theorem constantNoFamily (A : Closed) : ¬ Family (const A) Q := by
+  rintro ⟨x,_,_,d⟩
+  cases d 0 1 ⟨1,1,(constApply _ _).trans (constApply _ _).symm⟩
+
+theorem identityEnds : AllEnd ident :=
+  fun x _ => ⟨x 0,identFixed _,meets .refl _⟩
+
+/-- A finite certificate compares two terms. No runtime equality decision
+    about an entire class is required. -/
+structure Compare where
+  verify : D → D
+  build : Build verify
+  correct : ∀ X Y : Closed,
+    Beta X Y ↔ ∃ s, verify (p (p (syntaxOf X) (syntaxOf Y)) s) = z
+
+/-- A witness supplies two exponents and a conversion. -/
+theorem meetSearch (C : Compare) (F Y : Closed) : Search (fun X => Meet F X Y) := by
+  let f := syntaxOf F
+  let check := fun x s => C.verify (p (p
+    (power f (l (l s)) x) (power f (r (l s)) (syntaxOf Y))) (r s))
+  refine ⟨check,C.build.after (.pair (.pair
+    ((powerBuild f).two (.left (.left (.right .input))) (.left .input))
+    ((powerBuild f).two (.right (.left (.right .input))) (.fixed _)))
+    (.right (.right .input))),?_⟩
+  intro X
+  constructor
+  · rintro ⟨i,j,e⟩
+    obtain ⟨t,b⟩ := (C.correct _ _).mp e
+    exact ⟨p (p (unary i) (unary j)) t,by
+      simp only [check,l,r,f,powerCode,depthUnary]; exact b⟩
+  · rintro ⟨s,b⟩
+    simp only [check,f,powerCode] at b
+    exact ⟨_,_,(C.correct _ _).mpr ⟨_,b⟩⟩
+
+theorem repeatSearch (C : Compare) (F : Closed) : Search (Repeats F) := by
+  let f := syntaxOf F
+  let check := fun x s =>
+    let y := power f (l (l s)) x
+    C.verify (p (p y (power f (ns (r (l s))) y)) (r s))
+  have y : Build (fun d => power f (l (l (r d))) (l d)) :=
+    (powerBuild f).two (.left (.left (.right .input))) (.left .input)
+  refine ⟨check,C.build.after (.pair (.pair y
+    ((powerBuild f).two (.pair (.fixed _) (.right (.left (.right .input)))) y))
+    (.right (.right .input))),?_⟩
+  intro X
+  constructor
+  · rintro ⟨i,j,e⟩
+    rw [itAdd] at e
+    obtain ⟨t,b⟩ := (C.correct _ _).mp e
+    refine ⟨p (p (unary i) (unary j)) t,?_⟩
+    simp only [check,l,r,f,powerCode,depthUnary,ns,depth]
+    exact b
+  · rintro ⟨s,b⟩
+    simp only [check,f,powerCode,ns,depth] at b
+    refine ⟨depth (l (l s)),depth (r (l s)),?_⟩
+    rw [itAdd]
+    exact (C.correct _ _).mpr ⟨r s,b⟩
+
+def Ends (F X : Closed) := ∃ Z, Fixed F Z ∧ Meet F X Z
+
+theorem endsIff (F X : Closed) : Ends F X ↔ ∃ i, Fixed F (it F i X) := by
+  constructor
+  · rintro ⟨Z,h,i,j,u⟩
+    have e := u.trans (Tail.fixedIter h j)
+    exact ⟨i,(Beta.app .refl e).trans (h.trans e.symm)⟩
+  rintro ⟨i,h⟩
+  exact ⟨_,h,Meet.iter F X i⟩
+
+theorem endsSearch (C : Compare) (F : Closed) : Search (Ends F) := by
+  let f := syntaxOf F
+  let check := fun x s =>
+    let y := power f (l s) x
+    C.verify (p (p (p f y) y) (r s))
+  have y : Build (fun d => power f (l (r d)) (l d)) :=
+    (powerBuild f).two (.left (.right .input)) (.left .input)
+  refine ⟨check,C.build.after (.pair (.pair (.pair (.fixed _) y) y) (.right (.right .input))),?_⟩
+  intro X
+  rw [endsIff]
+  constructor
+  · rintro ⟨i,e⟩
+    obtain ⟨t,b⟩ := (C.correct _ _).mp e
+    exact ⟨p (unary i) t,by simp only [check,l,r,f,powerCode,depthUnary]; exact b⟩
+  · rintro ⟨s,b⟩
+    simp only [check,f,powerCode] at b
+    exact ⟨depth (l s),(C.correct _ _).mpr ⟨r s,b⟩⟩
+
+theorem safeEnds (d : ¬ Ends F B) : Safe F B (Ends F) := by
+  rintro n X e ⟨Z,h,g⟩
+  exact d ⟨Z,h,((Meet.iter F B n).trans (meets e.symm F)).trans g⟩
+
+section WithSearch
+variable (L : Listing) (C : Compare)
+include L C
+
+theorem fromTwo (a : Fixed F A) (b : Fixed F B) (d : ¬ Beta A B) :
+    Family F (fun X => Meet F X A) :=
+  families L (meetSearch C F) (meetSearch C F A)
+    (safeOther (B := B) (fun e => d (meetFixed a b e.symm))) (A := A) (fun _ => id)
+
+theorem wheneverSettled (h : AllEnd F) : Unique F ∨ Infinite F := by
+  by_cases u : Unique F
+  · exact .inl u
+  right
+  apply Classical.byContradiction
+  intro d
+  apply u
+  refine ⟨point F,pointFixed _,fun X w => ?_⟩
+  exact Classical.byContradiction (fun ne =>
+    d (fixedFromFamily (fromTwo L C w (pointFixed F) ne) h))
+
+theorem finiteCase (a : ¬ Unique F) (b : ¬ Infinite F) : Family F (Ends F) := by
+  have e : ∃ X, ¬ Ends F X := by
+    apply Classical.byContradiction
+    intro d
+    have h : AllEnd F := fun x _ => Classical.byContradiction fun u => d ⟨x 0,u⟩
+    exact (wheneverSettled L C h).elim a b
+  obtain ⟨B,w⟩ := e
+  exact families L (meetSearch C F) (endsSearch C F) (safeEnds w)
+    (A := point F) (fun _ t => ⟨_,pointFixed F,t⟩)
+
+theorem fromRay (h : ¬ Repeats F B) : Family F (Repeats F) :=
+  families L (meetSearch C F) (repeatSearch C F) (safeRepeat h)
+    (A := point F) (fun _ => repeatsOfMeet (pointFixed F))
+
+end WithSearch
+
+/-- A cycle need not end at a fixed point. -/
+theorem swapControl : ∃ X, Repeats Injective.swap X ∧ ¬ Ends Injective.swap X := by
+  obtain ⟨X,e,d⟩ := Injective.twoCycle
+  refine ⟨X,⟨0,1,e.symm⟩,?_⟩
+  intro b
+  obtain ⟨k,h⟩ := (endsIff _ _).mp b
+  have p := Injective.times (m := 2) e k
+  rw [Nat.two_mul,itAdd] at p
+  have g := (Tail.fixedIter h k).symm.trans p
+  exact d ((Beta.app .refl g.symm).trans (h.trans g))
+
+/-- Conditional only in this example, as in C010. A constant downstairs
+    has a unique periodic class even after passing to the injective lift. -/
+theorem onlyPeriod {C : Closed} (r : Injective.Realizes C) (Z : Closed) :
+    ∃ X, Fixed (Injective.lift C (const Z)) X ∧
+      ∀ Y, Injective.Periodic (Injective.lift C (const Z)) Y → Beta Y X := by
+  obtain ⟨x,e,_,u⟩ := Injective.liftPeriod (n := 0) r (constApply Z Z)
+  refine ⟨x,e,?_⟩
+  rintro Y ⟨i,h⟩
+  apply u Y ⟨i,h⟩
+  exact (Injective.forth h).symm.trans (constApply Z _)
+
 end FrontierResearch.Histories
