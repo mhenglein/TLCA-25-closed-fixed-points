@@ -192,3 +192,13 @@ rule out a special commuting choice or constrain all actual replay
 histories. The projection bijection concerns periodic inputs only.
 Q001 remains open. Can finiteness force some witness to commute on
 fixed pairs, using more than the two equations of that witness?
+
+## Follow-up route for actual histories
+
+Start from the two reductions of loops in [Probes](../formal/FrontierResearch/Probes.lean#L299),
+retaining which occurrences came from each initial seed. Compare changing
+the cutoff, extending both paths and unfolding both sources before the
+join. Build a literal A047 join by reducing the two recursive calls to
+the two ends of one list link. Check which of these operations could
+repair failure on fixed pairs. Keep the quantifier over all choices of
+join separate from the quantifier over all pairs.
