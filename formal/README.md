@@ -119,3 +119,11 @@ The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest 
 * `anchorNormal`, `viewAnchor` and `outsideBox` apply to every representative, including a nonnormal one. `step` checks the unfolding. `returnView` and `returnBack` transfer every positive return without a partition assumption.
 * `Realizes` is an explicit existence requirement on the supplied C. The [mathematical proof](../output/pdf/anchors.pdf) supplies it via the published partition theorem. `overlap` checks the equality of intersecting blocks. `imageEq`, `liftUnique`, `periods` and `iso` establish reflection of equality, lifting and the fixed-class bijection. The periodic claims work with representatives modulo β.
 * `hitsFixed`, `hitInj`, `outside` and `exactPairs` specify the complete list of distinct inputs with equal outputs. `allPeriodic` transfers exhaustiveness on periodic classes. `singleton`, `swapSurvives` and `noConstRealizer` check a singleton list, a proper two-cycle and a disallowed realizer. See the [review](../reviews/C011.md) for the 33 new declarations and their scope.
+
+## Two probes and a closed left inverse
+
+[Probes.lean](FrontierResearch/Probes.lean) uses the precise β-conversion and tagged solutions above. Its namespace is FrontierResearch.Probes.
+
+* `pullPar` and `pullRed` reflect reductions through substitutions by variables or Ω. `openProbe` uses the two exact tests together. `noAxes` uses two projected reductions and confluence. `noClosedAxes` combines these facts for closed inputs.
+* `ByDepth` and `byDepth` keep a slot per history and generation. `histories` and `axes` give both equations on a single context at each sufficiently large depth. They have no inverse hypothesis. `solFixed` verifies the actual closed solutions.
+* `testSeparation` allows J to depend on the depth but requires the same J on both probes. `shorter` obtains a left inverse from one positive depth. `separation` proves equality of indices, `leftInverse` packages the infinite family, and `twoProbes` proves the two-test statement. `wrapping` and `noConstantTests` test the scope. See the [36 new audits and independent checks](../reviews/C012.md).

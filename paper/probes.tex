@@ -33,7 +33,7 @@ Use finite untyped terms, up to renaming bound variables. Use $\beta$-conversion
  J(F\,\Omega)\beq\Omega,\qquad J(F\,I)\beq I,\qquad
  \Omega=(\lambda x.x\,x)(\lambda x.x\,x).
 \]
-We give one sequence $(S_i)_{i\ge0}$ of closed fixed points depending only on $F$. The theorem states that $S_i\beq S_j$ implies $i=j$ under these hypotheses. Countability follows from finite syntax.
+We give one sequence $(S_i)_{i\ge0}$ of closed fixed points depending only on $F$. The theorem states that $S_i\beq S_j$ implies $i=j$ under these hypotheses. This gives an injection from $\mathbb N$ into the fixed classes. The \href{\repo/blob/\rev/formal/FrontierResearch.lean\#L415}{reverse injection} follows from finite syntax.
 
 \sect{2\quad Why an inverse helps}
 If two different indices give the same class, we will obtain, for every sufficiently large $n$, a term $M$ with only $x,y$ possibly free such that
@@ -43,6 +43,8 @@ If two different indices give the same class, we will obtain, for every sufficie
 for \emph{every} closed $X$. These substitutions avoid capture. Applying $J$ successively $n$ times would give a single term returning its input along both lines. Page 2 proves this impossible. Pages 3 and 4 construct the sequence and prove (1) by keeping track of how far each recursive call has unfolded.
 
 This is a partial answer to \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{TLCA 25}. An abstract inference from $F X\beq F Y$ to $X\beq Y$ supplies no term to apply to $M$. The general classification remains open.
+
+The lemma \lean{407}{testSeparation} allows a different observer at each of arbitrarily large depths $k$. For each such $k$ one and the same observer must undo $F^k$ at both probes. Even one successful positive depth suffices. Apply page 2 to $J(F^k x)$, then use $x\mapsto J(F^{k-1}x)$ as the left inverse of $F$.
 
 {\small Lean statements \enspace \lean{369}{undoes}, \lean{424}{separation}, \lean{427}{leftInverse}, \lean{430}{twoProbes}, \lean{438}{wrapping}.}
 
@@ -62,7 +64,9 @@ Suppose that for closed $A,B$ and every closed $X$,
 \]
 By the test just proved, $V[x,B]\many x$ and $V[A,y]\many y$.
 
-Project the first reduction back to $V[x,y]$. Keep the uninstantiated term and allow a subterm with head $y$, of the form $y\,t_1\cdots t_k$ with $k\ge0$, to stand for an arbitrary subterm on the instantiated side. This relation holds initially. It persists through a step. A step inside such a region needs no matching step. A contraction applying a hidden operator to an argument can hide the whole, longer spine. All other steps can be copied, since substitution preserves a free head $y$ and copies or erases its occurrences along with the surrounding syntax.
+For the first reduction relate a source and a target by matching variables, applications and binders, with one exception. A source spine $y\,t_1\cdots t_k$, $k\ge0$, may match any target. The $y$ here is free, even under binders. Initially $V[x,y]$ matches $V[x,B]$.
+
+Each target step preserves a match after zero or more source steps. Inside an exceptional region leave the source unchanged. If an exceptional operator contracts with an argument, its longer source spine still has head $y$, so extend the exception to the whole application. Otherwise a root contraction has matching binders and arguments. Contract in both terms. Substitution preserves the match by induction on the body. A substituted bound variable takes the matching arguments, a free head $y$ persists, and the other clauses follow by congruence after renaming binders. This covers both copying and erasure. Steps below the root in matching constructors follow by induction.
 
 The final open reduct is therefore $x$ alone or has head $y$. The other reduction gives $y$ alone or a term with head $x$. Join these reducts by confluence. A free variable head persists and a lone variable cannot change. Thus the common term must be $x$ or $y$ alone. Either contradicts the opposite equation, since a closed term cannot reduce to a free variable.
 
@@ -98,7 +102,7 @@ Hence $F S_i\beq S_i$. If $S_i\beq S_j$, applying $B$ gives $T_i\beq T_j$. We ca
 \newpage
 \topline{Replaying the two reductions \quad 4}
 \sect{7\quad Each surviving copy has its own depth}
-Assume $S_i\beq S_j$ with $i\ne j$. Fix a common reduct $U$ as above. On the first path mark the initial $R_i$ with depth zero. Copy or erase marks with the subterm. When a marked root contracts, mark the new $R_i$ displayed on page 3 with depth increased by one. Do the same on the other path with $R_j$.
+Assume $S_i\beq S_j$ with $i\ne j$. Fix a common reduct $U$ as above. Keep two separate annotations of this same plain term. On the first path mark the initial $R_i$ with depth zero. Copy or erase marks with the subterm. When a marked root contracts, mark the new $R_i$ displayed on page 3 with depth increased by one. Do the same on the other path with $R_j$.
 
 Every mark covers an exact closed seed. No proper subterm can reduce. A mark is an application, so it cannot itself be the abstraction in an outside redex. The only step entering a mark is its own unfolding. Within each history marks remain disjoint. In $U$ the two histories' marks cannot coincide, since the two seeds differ, or nest, since a proper subterm cannot be a redex.
 
@@ -109,7 +113,7 @@ Choose $N$ at least the greatest depth ever reached on either finite path, inclu
 and each $j$-mark by the same expression with $y$. Shift free variables through binders. Apply $L$ to the entire result to obtain $M[x,y]$.
 
 \sect{8\quad Verification of (1)}
-Set $y=S_j$. Every replacement on the second side is now convertible to $R_j$, since $B(S_j)\beq T_j\beq G T_j$ and $R_j\beq K T_j$. Thus only the first side needs replay. Use its replacements at \emph{every} stage of the first path, with $x=X$. Each outside contraction respects them, including substitution and duplication. For a marked contraction at depth $d<N$, put $Z=G^{N-d-1}B(X)$. Before the step its replacement is $K(G Z)$. After the step we have
+Set $y=S_j$. Every replacement on the second side is now convertible to $R_j$, since $B(S_j)\beq T_j\beq G T_j$ and $R_j\beq K(G T_j)\beq K T_j$. Thus only the first side needs replay. Use its replacements at \emph{every} stage of the first path, with $x=X$. Each outside contraction respects them, including substitution and duplication. For a marked contraction at depth $d<N$, put $Z=G^{N-d-1}B(X)$. Before the step its replacement is $K(G Z)$. After the step we have
 \[
  \lambda p.B(L((K Z) w_i))\beq K(G Z).
 \]

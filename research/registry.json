@@ -397,6 +397,28 @@
       "reviews": [
         "reviews/C011.md"
       ]
+    },
+    {
+      "id": "C012",
+      "title": "A closed left inverse forces infinitely many fixed classes",
+      "status": "established",
+      "path": "research/claims/C012.md",
+      "owner": "unassigned",
+      "next_step": "Use the two simultaneous iterate equations to test observations on all sufficiently deep inputs.",
+      "depends_on": [
+        "C001",
+        "C003",
+        "C004",
+        "A009"
+      ],
+      "evidence": [
+        "output/pdf/probes.pdf",
+        "formal/FrontierResearch/Probes.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C012.md"
+      ]
     }
   ]
 }

@@ -92,6 +92,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide whether a finite count above one could occur without any longer cycle.
 
+- [C012: A closed left inverse forces infinitely many fixed classes](../research/claims/C012.md) (established)
+  - Owner: unassigned
+  - Next: Use the two simultaneous iterate equations to test observations on all sufficiently deep inputs.
+
 ## Experiments
 
 No records yet.
