@@ -642,10 +642,10 @@
     {
       "id": "A017",
       "title": "Build the range map and the labels at the same time",
-      "status": "active",
+      "status": "blocked",
       "path": "research/approaches/A017.md",
-      "owner": "Codex TLCA25 / joint (#37)",
-      "next_step": "Prove both laws before separation, then test the exact relation on the data tags.",
+      "owner": "unassigned",
+      "next_step": "Find a closed inverse on one successive range or a periodic parameter with exactly the specified kernel.",
       "depends_on": [
         "A006",
         "A011",
@@ -653,8 +653,13 @@
         "A016",
         "C016"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/approaches/A017.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A017.md"
+      ]
     }
   ]
 }

@@ -128,3 +128,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C016 · Verify the two laws
 
 13 December 2026 · [issue 35](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/35) and [issue 36](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/36) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a71a9bbdd73f627c012b0cbc66dda08d73f7f8ed/research/claims/C016.md). [C016](claims/C016.md) tracks the two current arguments of T literally. Finish all pending applications before lifting through Ω. This resolves the disputed implication in A016. The count on the range requires the external kernel premise. The count on all closed terms further requires U and V. The next test is whether those two requirements can be met together for a single swap block in addition to the diagonal.
+
+### A017 · Assign both labels and the return map at once
+
+13 December 2026 · [issue 37](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/37) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/20139359a11cf6f49ee299e597503fa51ec7fb08/research/approaches/A017.md). [A017](approaches/A017.md) supplies both laws and characterizes the extra equalities. One program fixed point identifies all the labels. Adding a parameter preserves the exact count on successive disjoint ranges. The remaining step is a return map between two such ranges.

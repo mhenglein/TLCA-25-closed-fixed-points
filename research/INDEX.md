@@ -70,9 +70,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: C016 resolves recovery under binders. Can a single closed map retract onto this range?
 
-- [A017: Build the range map and the labels at the same time](../research/approaches/A017.md) (active)
-  - Owner: Codex TLCA25 / joint (#37)
-  - Next: Prove both laws before separation, then test the exact relation on the data tags.
+- [A017: Build the range map and the labels at the same time](../research/approaches/A017.md) (blocked)
+  - Owner: unassigned
+  - Next: Find a closed inverse on one successive range or a periodic parameter with exactly the specified kernel.
 
 ## Claims
 
