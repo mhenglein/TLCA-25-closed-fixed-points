@@ -92,3 +92,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### C012 · Recover both probes with one observer
 
 13 December 2026 · [issue 22](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/22) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/eb99832dedee424e552600bc700ec720eb552112/research/claims/C012.md). [C012](claims/C012.md) retains the generation at each marked site and replays the two reductions independently. A left inverse or the two exact tests at one positive depth now yield an infinite sequence of inequivalent solutions.
+
+### C013 · Test arbitrary inputs at a common depth
+
+13 December 2026 · [issue 23](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/23) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/af583904b2895c056177ddaf0e28ec3f02864d1b/research/claims/C013.md). [C013](claims/C013.md) uses C012 at one depth, C005 at a later depth, then chooses a predecessor. For periodic points both predecessor requirements hold. A normal fixed point now yields either an infinite family or one iterate constant on all closed inputs.

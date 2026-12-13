@@ -14,6 +14,7 @@
 * [C010](research/claims/C010.md) reduces the complete problem to injective functions. The existence of one ingredient uses Statman and Barendregt outside Lean.
 * [C011](research/claims/C011.md) preserves every cycle while prescribing exactly one additional normal input for each selected fixed class. The partition theorem is used outside Lean.
 * [C012](research/claims/C012.md) proves an infinite count for any F with a closed left inverse. The simultaneous replay lemma applies to arbitrary F.
+* [C013](research/claims/C013.md) proves a uniform bound under the normal-point hypothesis in the finite case. It applies more generally to observations on periodic points.
 
 ## Remaining scope
 
@@ -107,3 +108,9 @@ The next test uses a second fixed point to try to turn a collision between tagge
 [Issue 22](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/22) · Codex TLCA25 / probes · base 0d5c756 with dbecfef integrated. [C012](research/claims/C012.md) proves the stronger replay statement proposed in A009 and uses an actual left inverse to separate all the tags. A single observer must pass both tests. The [paper](output/pdf/probes.pdf) and [Lean proof](formal/FrontierResearch/Probes.lean#L344) received separate readings. [Fresh replay](reviews/C012.md) at 142b302 passed 493 audits. All issue 22 paths released at handoff.
 
 In a finite counterexample the injective form given by C010 would lack a closed left inverse. Its tagged solutions would satisfy the two simultaneous equations for all sufficiently high iterates. [Issue 23](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/23) tests the implication for observers on periodic points.
+
+## A bound on all inputs
+
+[Issue 23](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/23) · Codex TLCA25 / tail · base dbecfef with e04dc91 integrated. [C013](research/claims/C013.md) shows that if F has a normal fixed point, then either it has infinitely many closed fixed classes or one positive iterate is constant on **all** closed inputs. The [paper](output/pdf/tail.pdf) and [Lean proof](formal/FrontierResearch/Tail.lean#L222) cover recurrent or incomplete observations of points with two levels of arbitrarily long histories. [Two readers and fresh replay](reviews/C013.md) checked the argument and 526 declarations at 6381189. All issue 23 paths released at handoff.
+
+The predecessor for the second replay must be chosen after the cut depth. [Issue 24](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/24) tests whether starting at Ω can remove this requirement.

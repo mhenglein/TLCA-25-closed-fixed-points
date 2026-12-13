@@ -96,6 +96,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the two simultaneous iterate equations to test observations on all sufficiently deep inputs.
 
+- [C013: A constant iterate or infinitely many fixed classes](../research/claims/C013.md) (established)
+  - Owner: unassigned
+  - Next: Test an arbitrary late iterate at an inert input without assuming any predecessors.
+
 ## Experiments
 
 No records yet.

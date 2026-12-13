@@ -127,3 +127,11 @@ The [inventory](audit.json) adds 39 theorems. Eight have no axioms and the rest 
 * `pullPar` and `pullRed` reflect reductions through substitutions by variables or Ω. `openProbe` uses the two exact tests together. `noAxes` uses two projected reductions and confluence. `noClosedAxes` combines these facts for closed inputs.
 * `ByDepth` and `byDepth` keep a slot per history and generation. `histories` and `axes` give both equations on a single context at each sufficiently large depth. They have no inverse hypothesis. `solFixed` verifies the actual closed solutions.
 * `testSeparation` allows J to depend on the depth but requires the same J on both probes. `shorter` obtains a left inverse from one positive depth. `separation` proves equality of indices, `leftInverse` packages the infinite family, and `twoProbes` proves the two-test statement. `wrapping` and `noConstantTests` test the scope. See the [36 new audits and independent checks](../reviews/C012.md).
+
+## One depth for every closed input
+
+[Tail.lean](FrontierResearch/Tail.lean) uses both simultaneous replay from Probes and the earlier open perpendicular argument in Recurrence. Its namespace is FrontierResearch.Tail.
+
+* `deep F X` asks for a predecessor of X at every finite depth. `twiceDeep F Z` requires such an X as a predecessor of Z at each depth. `periodDeep` handles periodic points, `injectiveDeep` handles cancellation. `settles F H W` puts the depth **before** the quantifier over inputs.
+* `truncClosed` checks the cut on arbitrary closed inputs. `truncLift` lets a term be substituted under binders. `openLeft` and `openRight` leave one variable genuinely free. `uniformCut` plugs the two cut expressions into a single context and applies `perpendicular`. `collisionBound` uses `Probes.axes` at an earlier, independent depth.
+* `observation`, `direct`, `normalPoint` and `properCycle` prove the general statement and three consequences. The existential natural number may be zero. Once the equation holds at one depth, it holds at every larger depth by precomposition. `twoSteps`, `oneStepFails`, `shiftUnique`, `swapInfinite` and `identityNotConstant` check the boundaries. The [review](../reviews/C013.md) covers the 33 new declarations.

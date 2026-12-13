@@ -58,7 +58,7 @@ Choose $X$ before $t$. We never assume that arbitrary finite histories can be co
 \[
  \exists k\ \forall Y\in\mathcal C\qquad H(F^k Y)\beq W. \tag{2}
 \]
-The second conclusion makes $H$ constant on $D_1$. With $H=I$ it gives (1), since a bound may always be increased. A normal form is recurrent. Also (1) implies $F Z\beq Z$ even if fixedness was not assumed. Compute $F^{k+1}Y$ as $F(F^kY)$ and as $F^k(FY)$. This proves the assertion about proper cycles on page 1.
+The second conclusion makes $H$ constant on $D_1$. Input $FY$ in (2) increases $k$ by one for any $H$. With $H=I$ this gives (1). A normal form is recurrent. Also (1) implies $F Z\beq Z$ even if fixedness was not assumed. Compute $F^{k+1}Y$ as $F(F^kY)$ and as $F^k(FY)$. This proves the assertion about proper cycles on page 1.
 
 \sect{4\quad Two ingredients from earlier proofs}
 Take the \prior{probes}{tagged construction}, pages 3 and 4. We recall the details needed here. Compile $F$ into closed normal $P,Q$, with $B(z)=\lambda y.y\,z$ and $L(t)=t\,P\,Q$, so that $L(B(z))\many F z$. This forward reduction follows by bracket abstraction, as in the \prior{generator}{proof about missing subterms}, page 2.
@@ -95,21 +95,21 @@ We need to replace $S_i,S_j$ by expressions with a free variable. Merely knowing
 \newpage
 \topline{The uniform bound \quad 4}
 \sect{7\quad Cutting both recursions}
-In $V[X,S_j]$ track the seed of the displayed $S_j=L(R_j w_j)$. Join with $W$, then reduce further to a term with no $R_j$. No marked copy remains. In this finite path give each marked copy depth zero initially and increase depth on unfolding. Copy or erase depths with the syntax.
+In $V[X,S_j]$ mark only the seed of the displayed $S_j=L(R_j w_j)$, ignoring accidental occurrences. Join with $W$, then reduce further to a term with no $R_j$. No marked copy remains. In this finite path give each marked copy depth zero initially and increase depth on unfolding. Copy and erase marks with the syntax. Count depths even on paths later erased.
 
 Write $G t=B(L(t))$ and $K z=\lambda p.z$. At depth $d$ substitute $K(G^{N-d} B(y))$ for each marked seed, with $N$ at least the greatest depth reached. Outside steps still work, even under binders. At a marked unfolding both sides are convertible, since $K(G z)\beq\lambda p.B(L((K z)w_j))$. The final term is unchanged. Therefore
 \[
  V[X,C_j(y)]\beq W,\qquad
  C_j(y)=L\big((K(G^N B(y)))w_j\big).
 \]
-Here $y$ is \emph{free}. Likewise $V[C_i(x),X]\beq W$ with $x$ free. Take the same sufficiently large $N$ for both paths. For every closed $Y$, $C_i(Y)\beq C_j(Y)\beq F^t Y$ with $t=N+1$.
+Use fresh $x,y$ throughout, renaming binders to avoid capture. Here $y$ is \emph{free}. Likewise $V[C_i(x),X]\beq W$ with $x$ free. Take the same sufficiently large $N$ for both paths. For every closed $Y$, $C_i(Y)\beq C_j(Y)\beq F^t Y$ with $t=N+1$.
 
 \sect{8\quad One depth for all inputs}
 Now choose $U$ with $F^t U\beq X$, possible since $X\in D_1$. The term
 \[
  A[x,y]=V[C_i(x),C_j(y)]
 \]
-satisfies $A[U,y]\beq W$ and $A[x,U]\beq W$. By the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf\#page=11}{open perpendicular lines lemma}, all its closed fillings are equal. To recall the proof, project reductions to closed reducts of $W$ back to $A$, allowing a spine headed by the substituted variable to hide any subterm. Join the projections by confluence. The matches persist to the join, since reductions inside an exceptional spine preserve its head. An outermost exception headed by $x$ would expose that free head in the match hiding only $y$, which has closed target. The other case is symmetric. Thus no free variable remains.
+satisfies $A[U,y]\beq W$ and $A[x,U]\beq W$, each with the other variable still free. By the \href{https://joerg.endrullis.de/assets/papers/lambda-reduction-under-substitution-2008.pdf\#page=11}{open perpendicular lines lemma}, all its closed fillings are equal. To recall the proof, project reductions to closed reducts of $W$ back to $A$, allowing a spine headed by the substituted variable to hide any subterm. Join the projections by confluence. The matches persist to the join, since reductions inside an exceptional spine preserve its head. An outermost exception headed by $x$ would expose that free head in the match hiding only $y$, which has closed target. The other case is symmetric. Thus no free variable remains.
 
 In particular $A[Y,S_j]\beq W$ for every closed $Y$. Since $S_j$ is fixed, (3) gives $A[Y,S_j]\beq H(F^n(F^t Y))$. This proves (2) at $k=t+n$. \hfill$\square$
 

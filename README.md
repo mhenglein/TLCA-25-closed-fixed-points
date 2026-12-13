@@ -1,8 +1,10 @@
 # TLCA 25 · Closed fixed points
 
-[Left inverses](output/pdf/probes.pdf) · [Injective combinators](output/pdf/injective.pdf) · [Normal preimages](output/pdf/anchors.pdf) · [Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
+[Constant iterates](output/pdf/tail.pdf) · [Left inverses](output/pdf/probes.pdf) · [Injective combinators](output/pdf/injective.pdf) · [Normal preimages](output/pdf/anchors.pdf) · [Stable positions](output/pdf/address.pdf) · [Observer theorem](output/pdf/contexts.pdf) · [Limits of the criteria](output/pdf/allpoints.pdf) · [Universal generation](output/pdf/generator.pdf) · [Finite observations](output/pdf/bohm.pdf) · [Recurrent points](output/pdf/recurrence.pdf) · [Normal encoding](output/pdf/factor.pdf) · [First argument](output/pdf/head.pdf) · [Lean guide](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Status](STATE.md)
 
 **The verified sizes are 1 and ℵ₀.** Can the number of closed fixed classes under β be finite and greater than one? If so, **every reduct of every solution must generate every closed term**. Given any closed term D, some further reduction must produce D exactly as a subtree. See the [three-page proof](output/pdf/generator.pdf).
+
+**If a fixed point is normal and there are only finitely many fixed classes, some iterate sends every closed input to that point.** The number of steps is the same for all inputs. A normal point on a longer cycle forces infinitely many fixed classes. The [four-page proof](output/pdf/tail.pdf) also treats recurrent points and terms missing a closed subterm in all their reducts.
 
 **A closed left inverse gives infinitely many classes.** If one closed J satisfies J(F X) =β X, checking just Ω and I as inputs suffices. A collision between tagged solutions would make one context return the free input along two different lines. The [four-page proof](output/pdf/probes.pdf) rules this out.
 

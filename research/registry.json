@@ -419,6 +419,27 @@
       "reviews": [
         "reviews/C012.md"
       ]
+    },
+    {
+      "id": "C013",
+      "title": "A constant iterate or infinitely many fixed classes",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "unassigned",
+      "next_step": "Test an arbitrary late iterate at an inert input without assuming any predecessors.",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C012"
+      ],
+      "evidence": [
+        "output/pdf/tail.pdf",
+        "formal/FrontierResearch/Tail.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C013.md"
+      ]
     }
   ]
 }
