@@ -46,6 +46,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test a joint dependence on two inputs, with an upper bound on all closed solutions.
 
+- [A011: Delaying a finite identification until smaller proofs have been checked](../research/approaches/A011.md) (blocked)
+  - Owner: unassigned
+  - Next: Determine whether the syntax of a fixedness proof bounds the shortest witness of membership in an anchor class.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
