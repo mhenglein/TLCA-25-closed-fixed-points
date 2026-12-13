@@ -99,6 +99,8 @@ import FrontierResearch.DuplicationGroups.Reader
 import FrontierResearch.DuplicationGroups.Rigidity
 import FrontierResearch.DuplicationGroups.Slow
 import FrontierResearch.DuplicationGroups.Together
+import FrontierResearch.DeedBox.Missed
+import FrontierResearch.StreamGap
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2211,3 +2213,78 @@ import FrontierResearch.DuplicationGroups.Together
 #print axioms FrontierResearch.DuplicationGroups.Together.start
 #print axioms FrontierResearch.DuplicationGroups.Together.abs
 #print axioms FrontierResearch.DuplicationGroups.Together.inert
+#print axioms FrontierResearch.DeedBox.Missed.Hit
+#print axioms FrontierResearch.DeedBox.Missed.Listed
+#print axioms FrontierResearch.DeedBox.Missed.ClosedUnder
+#print axioms FrontierResearch.DeedBox.Missed.hitClosed
+#print axioms FrontierResearch.DeedBox.Missed.listClosed
+#print axioms FrontierResearch.DeedBox.Missed.listSearch
+#print axioms FrontierResearch.DeedBox.Missed.tagCode
+#print axioms FrontierResearch.DeedBox.Missed.tagBuild
+#print axioms FrontierResearch.DeedBox.Missed.tagCorrect
+#print axioms FrontierResearch.DeedBox.Missed.halfBuild
+#print axioms FrontierResearch.DeedBox.Missed.candidateBuild
+#print axioms FrontierResearch.DeedBox.Missed.hitSearch
+#print axioms FrontierResearch.DeedBox.Missed.Route
+#print axioms FrontierResearch.DeedBox.Missed.routeSearch
+#print axioms FrontierResearch.DeedBox.Missed.Gap
+#print axioms FrontierResearch.DeedBox.Missed.diagonal
+#print axioms FrontierResearch.DeedBox.Missed.Outside
+#print axioms FrontierResearch.DeedBox.Missed.CleanList
+#print axioms FrontierResearch.DeedBox.Missed.disjoint
+#print axioms FrontierResearch.DeedBox.Missed.transport
+#print axioms FrontierResearch.DeedBox.Missed.hitFixed
+#print axioms FrontierResearch.DeedBox.Missed.listFixed
+#print axioms FrontierResearch.DeedBox.Missed.post
+#print axioms FrontierResearch.DeedBox.Missed.applyPost
+#print axioms FrontierResearch.DeedBox.Missed.iterateMap
+#print axioms FrontierResearch.DeedBox.Missed.challenge
+#print axioms FrontierResearch.DeedBox.Missed.Routes
+#print axioms FrontierResearch.DeedBox.Missed.extra
+#print axioms FrontierResearch.DeedBox.Missed.obstruction
+#print axioms FrontierResearch.DeedBox.Missed.finiteCover
+#print axioms FrontierResearch.DeedBox.Missed.partition
+#print axioms FrontierResearch.DeedBox.Missed.constantFamily
+#print axioms FrontierResearch.DeedBox.Missed.halfAt
+#print axioms FrontierResearch.DeedBox.Missed.loopAt
+#print axioms FrontierResearch.DeedBox.Missed.halfSubAt
+#print axioms FrontierResearch.DeedBox.Missed.loopAtFixed
+#print axioms FrontierResearch.DeedBox.Missed.family
+#print axioms FrontierResearch.DeedBox.Missed.familyRun
+#print axioms FrontierResearch.DeedBox.Missed.prog
+#print axioms FrontierResearch.DeedBox.Missed.familyFixed
+#print axioms FrontierResearch.DeedBox.Missed.exactTag
+#print axioms FrontierResearch.DeedBox.Missed.allHitEqual
+#print axioms FrontierResearch.DeedBox.Missed.actualHit
+#print axioms FrontierResearch.DeedBox.Missed.someMiss
+#print axioms FrontierResearch.DeedBox.Missed.finiteObstruction
+#print axioms FrontierResearch.DeedBox.Missed.routedInfinite
+#print axioms FrontierResearch.DeedBox.Missed.identityMiss
+#print axioms FrontierResearch.DeedBox.Missed.identityControl
+#print axioms FrontierResearch.DeedBox.Missed.growMisses
+#print axioms FrontierResearch.DeedBox.Missed.infinitelyMissed
+#print axioms FrontierResearch.DeedBox.Missed.interpolate
+#print axioms FrontierResearch.StreamGap.step
+#print axioms FrontierResearch.StreamGap.run
+#print axioms FrontierResearch.StreamGap.repeatOf
+#print axioms FrontierResearch.StreamGap.unroll
+#print axioms FrontierResearch.StreamGap.stable
+#print axioms FrontierResearch.StreamGap.split
+#print axioms FrontierResearch.StreamGap.heads
+#print axioms FrontierResearch.StreamGap.select
+#print axioms FrontierResearch.StreamGap.selectRun
+#print axioms FrontierResearch.StreamGap.tailAt
+#print axioms FrontierResearch.StreamGap.atIndex
+#print axioms FrontierResearch.StreamGap.readAt
+#print axioms FrontierResearch.StreamGap.constantAt
+#print axioms FrontierResearch.StreamGap.AnyOf
+#print axioms FrontierResearch.StreamGap.searchList
+#print axioms FrontierResearch.StreamGap.finiteGap
+#print axioms FrontierResearch.StreamGap.stream
+#print axioms FrontierResearch.StreamGap.everyIndex
+#print axioms FrontierResearch.StreamGap.CanReturn
+#print axioms FrontierResearch.StreamGap.infinite
+#print axioms FrontierResearch.StreamGap.StreamReturn
+#print axioms FrontierResearch.StreamGap.more
+#print axioms FrontierResearch.StreamGap.identityControl
+#print axioms FrontierResearch.StreamGap.constantControl
