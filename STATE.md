@@ -337,3 +337,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Direct replacement at every depth
 
 [Issue 79](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/79) · TLCA25 / delay · base d726166. [A047](research/approaches/A047.md) shows all padded Sᵢ can represent one class with infinitely many other fixed classes. Thus each finite set of indices can support direct changes at the shared class, separately for each index. The proof uses an estimate on parallel rounds on one side of a classifier comparison. [Review](reviews/A047.md) records the argument beyond the Lean ingredients. Q001 stays open. Ownership passes to the issue 82 integration at handoff.
+
+## A finite list cannot guarantee a second class
+
+[Issue 82](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/82) · TLCA25 / selection · base d726166, integrating [A047 at cc1582a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/cc1582a41f7cf3dab97d239374bd89e862912b28). [A048](research/approaches/A048.md) proves a uniform selection obstruction by a diagonal construction. [Article](output/pdf/selection.pdf) · [Review and limits](reviews/A048.md). These results are ordinary mathematics. No finite count above one is obtained or ruled out. The approach leaves the two-supplied-solutions question open. Release shared records to issue 84 at handoff.

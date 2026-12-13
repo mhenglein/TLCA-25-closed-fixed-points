@@ -194,6 +194,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a cost bound be obtained when the list entries are selected by arbitrary proof certificates?
 
+- [A048: No uniform finite list can guarantee a second closed fixed class](../research/approaches/A048.md) (completed)
+  - Owner: unassigned
+  - Next: Can a program choose a third class given two inequivalent fixed points?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

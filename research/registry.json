@@ -1583,6 +1583,29 @@
       "reviews": [
         "reviews/A047.md"
       ]
+    },
+    {
+      "id": "A048",
+      "title": "No uniform finite list can guarantee a second closed fixed class",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "unassigned",
+      "next_step": "Can a program choose a third class given two inequivalent fixed points?",
+      "depends_on": [
+        "A047",
+        "C021",
+        "C023",
+        "A043"
+      ],
+      "evidence": [
+        "research/approaches/A048.md",
+        "paper/selection.tex",
+        "output/pdf/selection.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A048.md"
+      ]
     }
   ]
 }

@@ -4,7 +4,9 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**New result.** Every attainable count occurs for a closed β-normal function in which one binder has two uses, one has none and every other binder has one. The function has a simple type of order three. This reduction is an ordinary proof. [Four-page PDF](output/pdf/once.pdf) · [LaTeX](paper/once.tex) · [Review](reviews/A044.md)
+**Choosing a second solution.** Even with a promise of infinitely many classes and one solution in hand, no program can always halt with a finite list guaranteed to include a different fixed class. This is an ordinary proof. It leaves open what one can do with two inequivalent solutions. [Paper](output/pdf/selection.pdf) · [LaTeX](paper/selection.tex) · [Review](reviews/A048.md)
+
+**Reduction to a smaller family.** Every attainable count occurs for a closed β-normal function in which one binder has two uses, one has none and every other binder has one. The function has a simple type of order three. This reduction is an ordinary proof. [Four-page PDF](output/pdf/once.pdf) · [LaTeX](paper/once.tex) · [Review](reviews/A044.md)
 
 **Lean result.** For `F = λx y₁…yₘ.T`, suppose `x` occurs at most once in `T` and each binder inside `T` binds at most one occurrence. The other outer parameters may repeat. The count is **one** if some iterate erases a fresh input and **infinite** otherwise. Lean checks this criterion. A separate proof shows that no algorithm can always choose the case. [Paper](output/pdf/affine.pdf) · [LaTeX](paper/affine.tex) · [Lean](formal/FrontierResearch/AffineIterates.lean#L341) · [Checks](reviews/C024.md)
 
@@ -19,6 +21,8 @@ Intrigila and Biasone proved the one-or-infinite alternative when a normal fixed
 In a finite counterexample, [every solution would have to generate each closed term as a subterm of some reduct](research/claims/C006.md). The [stream](research/approaches/A033.md) and [orbit](research/approaches/A034.md) arguments explain why restricted counts and infinite orbits still leave the question open. These are reviewed mathematical arguments outside Lean. [Current state](STATE.md) · [Research index](research/INDEX.md) · [Open question](research/questions/Q001.md) · [Plan](research/PLAN.md)
 
 A [two-class construction](research/approaches/A045.md) has exactly two fixed classes on its intended subset. The [full count](notes/two-classes.md#3-the-exact-kernel) is infinite. [Lean](formal/FrontierResearch/TwoClasses/Gate.lean#L123) checks the implication under explicit hypotheses. [Review](reviews/A045.md)
+
+A [directed comparison](research/approaches/A047.md) shows that the entire sequence of tagged solutions used for the test below can agree even when infinitely many other classes exist. [Proof checks](reviews/A047.md)
 
 A [test using two solutions](research/approaches/A046.md) tracks selected occurrences through reduction. [Lean](formal/FrontierResearch/FixedDescent/Descent.lean#L77) also checks why generation and nonrecurrence alone cannot force smaller common reducts. [Review](reviews/A046.md)
 
@@ -39,10 +43,11 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 Each PDF is built from the linked LaTeX. The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 24 working papers, editable sources and Lean coverage</summary>
+<summary>All 25 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [Choosing a second closed fixed point](research/approaches/A048.md) | [TeX](paper/selection.tex) | [PDF](output/pdf/selection.pdf) | [Stage reductions](formal/FrontierResearch/Stages.lean). The selection proof is outside Lean. |
 | [One doubled variable suffices](research/approaches/A043.md) | [TeX](paper/once.tex) | [PDF](output/pdf/once.pdf) | [Background compiler](formal/FrontierResearch/Factor.lean#L82). The reduction is outside Lean. |
 | [When an iterate forgets its input](research/claims/C024.md) | [TeX](paper/affine.tex) | [PDF](output/pdf/affine.pdf) | [Erasure criterion](formal/FrontierResearch/AffineIterates.lean). The undecidability proof is outside Lean. |
 | [Counting closed fixed points at orders two and three](research/claims/C023.md) | [TeX](paper/order.tex) | [PDF](output/pdf/order.pdf) | [Decision](formal/FrontierResearch/Order.lean) and [bijection](formal/FrontierResearch/Dispatch.lean) |
@@ -84,15 +89,15 @@ Use Tectonic 0.17.0 from the repository root. The first build may download stand
 
 ```sh
 mkdir -p work/TLCA-25-papers
-tectonic --outdir work/TLCA-25-papers paper/canonical.tex
+SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-Or build all 24 papers in sequence with
+Or build all 25 papers in sequence with
 
 ```sh
 mkdir -p work/TLCA-25-papers
 for source in paper/*.tex; do
-  tectonic --outdir work/TLCA-25-papers "$source" || exit 1
+  SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers "$source" || exit 1
 done
 ```
 
