@@ -63,6 +63,12 @@ import FrontierResearch.DuplicationGroups.Retention
 import FrontierResearch.DuplicationGroups.Transfer
 import FrontierResearch.DuplicationGroups.Uniform
 import FrontierResearch.DuplicationGroups.Width
+import FrontierResearch.Directed.Budget
+import FrontierResearch.Directed.Control
+import FrontierResearch.Directed.Criteria
+import FrontierResearch.Directed.Delay
+import FrontierResearch.Directed.Project
+import FrontierResearch.Directed.Separate
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1507,3 +1513,105 @@ import FrontierResearch.DuplicationGroups.Width
 #print axioms FrontierResearch.DuplicationGroups.Width.collisionAxes
 #print axioms FrontierResearch.DuplicationGroups.Width.twoIff
 #print axioms FrontierResearch.DuplicationGroups.Width.identity
+#print axioms FrontierResearch.Directed.Budget.Steps
+#print axioms FrontierResearch.Directed.Budget.Rounds
+#print axioms FrontierResearch.Directed.Budget.Inner
+#print axioms FrontierResearch.Directed.Budget.erase
+#print axioms FrontierResearch.Directed.Budget.count
+#print axioms FrontierResearch.Directed.Budget.append
+#print axioms FrontierResearch.Directed.Budget.pad
+#print axioms FrontierResearch.Directed.Budget.map
+#print axioms FrontierResearch.Directed.Budget.rectangle
+#print axioms FrontierResearch.Directed.Budget.Compare
+#print axioms FrontierResearch.Directed.Budget.Compare.left
+#print axioms FrontierResearch.Directed.Budget.Compare.right
+#print axioms FrontierResearch.Directed.Budget.Compare.sound
+#print axioms FrontierResearch.Directed.Budget.compareIff
+#print axioms FrontierResearch.Directed.Budget.factor
+#print axioms FrontierResearch.Directed.Budget.innerApp
+#print axioms FrontierResearch.Directed.Budget.innerLam
+#print axioms FrontierResearch.Directed.Budget.binder
+#print axioms FrontierResearch.Directed.Budget.inertApp
+#print axioms FrontierResearch.Directed.Control.vacant
+#print axioms FrontierResearch.Directed.Control.noFixedEnd
+#print axioms FrontierResearch.Directed.Control.setup
+#print axioms FrontierResearch.Directed.Control.program
+#print axioms FrontierResearch.Directed.Control.run
+#print axioms FrontierResearch.Directed.Control.anchor
+#print axioms FrontierResearch.Directed.Control.live
+#print axioms FrontierResearch.Directed.Control.pool
+#print axioms FrontierResearch.Directed.Control.atAnchor
+#print axioms FrontierResearch.Directed.Control.fixedAnchor
+#print axioms FrontierResearch.Directed.Control.idStep
+#print axioms FrontierResearch.Directed.Control.tower
+#print axioms FrontierResearch.Directed.Control.compress
+#print axioms FrontierResearch.Directed.Control.everyEnd
+#print axioms FrontierResearch.Directed.Control.bounded
+#print axioms FrontierResearch.Directed.Control.nonzero
+#print axioms FrontierResearch.Directed.Control.fixedListInfinite
+#print axioms FrontierResearch.Directed.Control.impossible
+#print axioms FrontierResearch.Directed.Criteria.extend
+#print axioms FrontierResearch.Directed.Criteria.finiteCost
+#print axioms FrontierResearch.Directed.Criteria.finiteCover
+#print axioms FrontierResearch.Directed.Criteria.finiteInfinite
+#print axioms FrontierResearch.Directed.Criteria.Equation
+#print axioms FrontierResearch.Directed.Criteria.openCost
+#print axioms FrontierResearch.Directed.Criteria.openCover
+#print axioms FrontierResearch.Directed.Criteria.openInfinite
+#print axioms FrontierResearch.Directed.Delay.chain
+#print axioms FrontierResearch.Directed.Delay.suspend
+#print axioms FrontierResearch.Directed.Delay.subChain
+#print axioms FrontierResearch.Directed.Delay.neutral
+#print axioms FrontierResearch.Directed.Delay.suspendNormal
+#print axioms FrontierResearch.Directed.Delay.call
+#print axioms FrontierResearch.Directed.Delay.half
+#print axioms FrontierResearch.Directed.Delay.code
+#print axioms FrontierResearch.Directed.Delay.seed
+#print axioms FrontierResearch.Directed.Delay.point
+#print axioms FrontierResearch.Directed.Delay.codeNormal
+#print axioms FrontierResearch.Directed.Delay.halfNormal
+#print axioms FrontierResearch.Directed.Delay.seedNormal
+#print axioms FrontierResearch.Directed.Delay.restart
+#print axioms FrontierResearch.Directed.Delay.chainRed
+#print axioms FrontierResearch.Directed.Delay.strip
+#print axioms FrontierResearch.Directed.Delay.unfoldPoint
+#print axioms FrontierResearch.Directed.Delay.fixed
+#print axioms FrontierResearch.Directed.Delay.Tick
+#print axioms FrontierResearch.Directed.Delay.Tick.arg
+#print axioms FrontierResearch.Directed.Delay.Tick.spine
+#print axioms FrontierResearch.Directed.Delay.tick
+#print axioms FrontierResearch.Directed.Delay.Tick.spend
+#print axioms FrontierResearch.Directed.Delay.cost
+#print axioms FrontierResearch.Directed.Delay.spent
+#print axioms FrontierResearch.Directed.Project.End
+#print axioms FrontierResearch.Directed.Project.Source
+#print axioms FrontierResearch.Directed.Project.Found
+#print axioms FrontierResearch.Directed.Project.Stored
+#print axioms FrontierResearch.Directed.Project.moved
+#print axioms FrontierResearch.Directed.Project.Seen
+#print axioms FrontierResearch.Directed.Project.stopBudget
+#print axioms FrontierResearch.Directed.Project.AtStage
+#print axioms FrontierResearch.Directed.Project.AtTail
+#print axioms FrontierResearch.Directed.Project.Before
+#print axioms FrontierResearch.Directed.Project.current
+#print axioms FrontierResearch.Directed.Project.stageStep
+#print axioms FrontierResearch.Directed.Project.expose
+#print axioms FrontierResearch.Directed.Project.itemStep
+#print axioms FrontierResearch.Directed.Project.tailStep
+#print axioms FrontierResearch.Directed.Project.descend
+#print axioms FrontierResearch.Directed.Project.project
+#print axioms FrontierResearch.Directed.Separate.Covers
+#print axioms FrontierResearch.Directed.Separate.fresh
+#print axioms FrontierResearch.Directed.Separate.cheaper
+#print axioms FrontierResearch.Directed.Separate.avoid
+#print axioms FrontierResearch.Directed.Separate.outside
+#print axioms FrontierResearch.Directed.Separate.enlarge
+#print axioms FrontierResearch.Directed.Separate.Family
+#print axioms FrontierResearch.Directed.Separate.take
+#print axioms FrontierResearch.Directed.Separate.takeFixed
+#print axioms FrontierResearch.Directed.Separate.next
+#print axioms FrontierResearch.Directed.Separate.grow
+#print axioms FrontierResearch.Directed.Separate.keeps
+#print axioms FrontierResearch.Directed.Separate.earlier
+#print axioms FrontierResearch.Directed.Separate.escape
+#print axioms FrontierResearch.Directed.Separate.infinite
