@@ -1049,6 +1049,34 @@
       "reviews": [
         "reviews/A029.md"
       ]
+    },
+    {
+      "id": "A030",
+      "title": "One request at each depth and a limit on computable delays",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "unassigned",
+      "next_step": "Can assignments use only delays chosen after the relevant comparison has been certified, with enough coverage for every solution?",
+      "depends_on": [
+        "A011",
+        "A016",
+        "A017",
+        "A019",
+        "A023",
+        "A026",
+        "A027",
+        "A028",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/approaches/A030.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A030.md"
+      ]
     }
   ]
 }

@@ -200,3 +200,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A029 · Enumerate the open equation itself
 
 13 December 2026 · [issue 54](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/54) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/92490d1e710338ab236c073d8d07838a0ff7f2e2/research/approaches/A029.md). [A029](approaches/A029.md) links all open periodic choices to one anchor, then exchanges the two classifiers to exhibit infinitely many other classes. Next check the canonical case in Lean with an ordinary wrapper in place of the outer classifier. For Q001 one needs an argument reaching beyond all canonical choices.
+
+### A030 · A request at each depth
+
+13 December 2026 · [issue 55](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/55) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/72917593bf9bdda402064042b17217b9bc6bd9ee/research/approaches/A030.md). [A030](approaches/A030.md) reads a finite part of the list from each endpoint and separately reserves parallel rounds for known joins. A fixed computable schedule for all old inputs failed by Ershov's theorem. Can a safe assignment require delays only after some smaller comparison has been certified?

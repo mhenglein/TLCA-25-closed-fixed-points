@@ -122,6 +122,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the canonical instance be checked directly in Lean? What forces solutions beyond such uniform choices for an arbitrary function?
 
+- [A030: One request at each depth and a limit on computable delays](../research/approaches/A030.md) (completed)
+  - Owner: unassigned
+  - Next: Can assignments use only delays chosen after the relevant comparison has been certified, with enough coverage for every solution?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
