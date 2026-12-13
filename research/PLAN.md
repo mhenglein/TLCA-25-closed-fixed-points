@@ -10,6 +10,12 @@
 
 No finite search can discharge step 4. The main risk is confusing pairwise distinct parameters or fixed point combinators with distinct values after application to F.
 
+## Standing publication requirement
+
+[Issue 59](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/59) · 13 December 2026. Keep **every** current paper on public main as editable LaTeX in `paper/` with its matching compiled file in `output/pdf/`. Include any local dependencies. Link both files directly from the [README](../README.md) with a build command. Continue this for each revision and new paper while the problem is open. Mark working results and the remaining question clearly. Credit the sources and distinguish Lean coverage from conditional and ordinary arguments.
+
+Before closing a publication task, compile from clean source with bounded serial jobs, inspect the rendering, and verify the files and links on GitHub at the public main commit. Leave existing matched pairs intact. Publish only this project's own material in this repository. The [verification record](../reviews/latex.md) covers the first full collection check.
+
 ## Follow-up
 
 [A002](approaches/A002.md) records why simple disjointness is insufficient. The next test restricts the head variable of F, while leaving arbitrary computations in its arguments.
