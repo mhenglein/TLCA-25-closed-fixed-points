@@ -533,3 +533,12 @@ Thus the soundness condition above cannot simply be weakened to the
 original promise in this proof. What remains is to handle lists with
 no independently sound separation certificate, without linking the
 two supplied classes. No conclusion about Q001 follows.
+
+## Fourth follow-up outline: every canonical choice at exposed cuts
+
+The replacement witnesses above are themselves uniform at the rotated
+operator. For a stronger test change the construction. Present C as a
+composition of any prescribed positive number of factors. In the test
+on open terms expose each factor as its own symbol. Put the protecting
+classifier inside the last factor. Check every cyclic cut by tracking
+the next free head, and locate the remaining internal cut explicitly.
