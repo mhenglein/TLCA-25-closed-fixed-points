@@ -14,6 +14,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Rule out sequential access to both sets along a head run.
 
+- [A003: A partition for exactly two fixed classes](../research/approaches/A003.md) (blocked)
+  - Owner: unassigned
+  - Next: Find a label on fixed proofs that respects conversion and separates the seeds.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

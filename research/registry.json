@@ -95,6 +95,21 @@
       "reviews": [
         "reviews/C003.md"
       ]
+    },
+    {
+      "id": "A003",
+      "title": "A partition for exactly two fixed classes",
+      "status": "blocked",
+      "path": "research/approaches/A003.md",
+      "owner": "unassigned",
+      "next_step": "Find a label on fixed proofs that respects conversion and separates the seeds.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "research/approaches/A003.md"
+      ],
+      "reviews": []
     }
   ]
 }

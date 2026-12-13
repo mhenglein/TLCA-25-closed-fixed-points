@@ -17,4 +17,5 @@ The later-head case can encode an arbitrary equation even when the input occurs 
 
 * [Issue 4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/4) integrated at 38fc20c after [two reviews](reviews/C002.md). Scope limited to the first head variable.
 * [Issue 5](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/5), base 38fc20c, proof a77dff1. [Two independent readers](reviews/C003.md) verified the reduction. A clean checkout at 3396d86 passed 112 exact declaration audits and kernel replay. The handoff releases the issue 5 paths.
-* Separate read-only attacks on [enumerated partitions](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/6) and [disjoint replacements](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/7) are tracked independently. No general solution or priority claim.
+* [A003](research/approaches/A003.md) shows what a finite partition would have to prove. Its proposed enumeration might put equivalent terms in different blocks. [Issue 6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/6) records the read-only attack and handoff.
+* [Issue 7](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/7) tracks the separate disjoint replacement attack.
