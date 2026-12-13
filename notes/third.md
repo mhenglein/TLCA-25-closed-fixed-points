@@ -1080,3 +1080,12 @@ would suffice for the diagonal. So would excluding such points only
 from this run's answers. Neither exclusion follows from the ordered
 path: at an unlisted input it projects equality to equality, with
 no reason for a distinct preimage to exist.
+
+## Eighth follow-up outline: a surviving recursive call under a binder
+
+At revision 930297c test a one-argument recursion with the recursive
+call placed under a fresh binder and applied to its bound variable.
+Compare at the application before the final variable is consumed.
+Use last arguments against pending list programs. If it survives,
+add these points to the list in the same classifier. Test general
+tags and whether the repair also rules out all other unlisted points.
