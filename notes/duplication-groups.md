@@ -22,6 +22,8 @@ There is another G under the same restrictions with countably infinitely many cl
 
 **For the unchanged A043 image of C022 the answer is zero at the lifted canonical class.** [Section 8](#8-no-padded-tag-of-the-unchanged-image-is-canonical) proves that no actual padded solution projects to that class. [Section 9](#9-testing-the-known-escape-classes) excludes the known escape family too, even with arbitrary closed tags. [Section 12](#12-the-projected-padded-points-are-pairwise-distinct) proves that different indices give different projections. At each hit the sharp bound for direct groups is one. [Section 13](#13-testing-the-projection-against-direct-c022-tags) shows that the projected family and C022's own direct padded family are disjoint.
 
+**Both maps are unique on fixed classes.** [Section 16](#16-changing-the-inverse-maps) proves that every pair of closed inverse maps gives the same answer at each index, and indeed on every closed fixed input. The reason is specific to C022. Any closed term that reaches every C022 fixed class from fixed inputs acts as identity on those inputs. [Section 20](#20-exact-seeds-and-controls) gives the exact criterion across programs and an injective counterexample when coverage is dropped.
+
 Sections 1 and 2 give a general test and the sharp bound for the identity example. Sections 3 and 4 construct the unbounded example. Section 5 tests C022 itself. Proofs use pure β, capture-free substitution, fresh bound names and finite terms up to renaming. Application associates left. Arrows →* allow zero or more steps anywhere. Write ≃ for β-conversion.
 
 ## 1. Which sites count together?
@@ -224,7 +226,7 @@ From a clean committed checkout with Python 3.12.5 and Lean 4.33.1 run
     LEAN_NUM_THREADS=1 python3.12 experiments/duplication-groups/check_formal.py
     LEAN_NUM_THREADS=1 python3.12 scripts/reproduce.py --formal --output "$out/base"
 
-The last command checks the existing shared inventory in a new checkout and records source hashes. The two finite tests and the scoped Lean check cover the new paths separately. Sections 10 and 14 give the inventories at the later handoffs. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the revision and handoff.
+The last command checks the existing shared inventory in a new checkout and records source hashes. The two finite tests and the scoped Lean check cover the new paths separately. Sections 10, 14 and 21 give the inventories at the later handoffs. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the revision and handoff.
 
 **Question from the first handoff.** Does any actual padded solution of the unchanged A043 image of C022 project into C022's canonical class? See §§7–9 for the answer. The general finite case of [Q001](../research/questions/Q001.md) remains open.
 
@@ -494,7 +496,7 @@ Assume the seeds differ. Then the sets are disjoint. Roots at the same position 
 
 We must still start at D and X. In M abstract exactly the remaining selected Rⱼ(G) sites by A(z) for fresh z, giving a context v. By §1, v(Tⱼ(G)) ≃ M ≃ D and v(V) = B. Join v(Tⱼ(G)) with D by ordinary β. The direct change on the padded point in v can be replayed at the join, since V is fixed. Its result is convertible to v(V) by [Bridge.replay](../formal/FrontierResearch/FixedDescent/Bridge.lean#L54). Thus D has an edited path to a term convertible to B. The same argument starting at X uses the remaining Rᵢ(F) sites of N with target U. [Across.changeFrom](../formal/FrontierResearch/DuplicationGroups/Across.lean#L50) checks this step, including changes under binders. Join the two results by ordinary β. Each rule preserves the observations from §8 by its own pair of maps. The separation lemma in §12 rules out this common endpoint, proving (8).
 
-Inspect the normal halves of equal seeds. Their tag arguments coincide, hence i = j. The normal Church codes of the two padded programs also coincide. Applying the same decoder to that code yields both padded programs up to β by [decode and compileSound](../formal/FrontierResearch/Factor.lean#L121). Removing the unused padding gives F ≃ G. This is a necessary condition. It requires no injectivity assumption on the compiler.
+Inspect the normal halves of equal seeds. Their tag arguments coincide, hence i = j. The normal Church codes of the two padded programs also coincide. Applying the same decoder to that code yields both padded programs up to β by [decode and compileSound](../formal/FrontierResearch/Factor.lean#L121). Removing the unused padding gives F ≃ G. This direction requires no injectivity assumption on the compiler. Section 20 proves the converse to (8).
 
 ## 14. Verification and scope for distinct indices
 
@@ -504,6 +506,180 @@ The Lean statements quantify over any [Choices.Menu](../formal/FrontierResearch/
 
 **Controls and limits.** [Distinct.noBridge](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L33) excludes (7) at the specified pair for every i,j, even i = j. In the same G, [Distinct.control](../formal/FrontierResearch/DuplicationGroups/Distinct.lean#L140) verifies a bridge for the distinct pair Tⱼ,Tᵢ when i ≠ j. The first can be changed to the second up to β, and the second allows the empty change. Thus a meeting after edits alone cannot establish β-equality. [Width.single](../formal/FrontierResearch/DuplicationGroups/Width.lean#L170) witnesses the attained bound of one. The finite controls of §§6 and 10 check supply paths and literal site formation. They give no evidence of separation by exhaustion. Bounded failures stay UNKNOWN.
 
-**Checks.** The [scoped readback](../results/duplication-groups/declarations.txt) has 339 declarations in 20 modules, including 270 theorems. The three new modules add 27 theorems and one inductive definition. The earlier 311 statements and axiom reports are unchanged. Of the new declarations two use only `propext`, 12 use it with `Quot.sound` and 14 also use `Classical.choice`. Run both fixture comparisons and the scoped replay in §6. For this handoff the clean repository check uses `python3.12 scripts/reproduce.py --output "$out/base"` without the shared Lean audit. The lead owns the combined replay. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the exact worker revision.
+**Checks.** The [scoped readback at 83f9379](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/83f937993a046dbae768b83463b63d0b2abaf5ea/results/duplication-groups/declarations.txt) has 339 declarations in 20 modules, including 270 theorems. The three new modules add 27 theorems and one inductive definition. The earlier 311 statements and axiom reports are unchanged. Of the new declarations two use only `propext`, 12 use it with `Quot.sound` and 14 also use `Classical.choice`. Run both fixture comparisons and the scoped replay in §6. For this handoff the clean repository check uses `python3.12 scripts/reproduce.py --output "$out/base"` without the shared Lean audit. The lead owns the combined replay. See [issue 80](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80) for the exact worker revision.
 
-**Next question.** For the same G and the same index, do two different pairs of closed inverse maps always give the same projected class? Equation (8) gives only a necessary condition. We have not classified all solutions of C or G. Their total count was already infinite. [Q001](../research/questions/Q001.md) remains open.
+**Question from the distinct-index handoff.** For the same G and the same index, do two different pairs of closed inverse maps always give the same projected class? The argument for (8) gives only a necessary condition. Sections 15–21 answer this question.
+
+## 15. Route for changing both maps
+
+13 December 2026 · [same-index claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/80#issuecomment-7679318635) · the scoped branch advanced without changes to the [integrated A055 base](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b94b602770e1a0a99e622b57e4bf9c70ebaae293).
+
+Compose one projection with the other lift. Test whether **every surjection** on the C022 fixed classes given by a closed term acts as identity. Compare two evaluations of that term. Represent each input using C once. Pair the two computations outside the hidden classifier bodies. At contact with such a body, try to recover its input by comparing the recursion in F with a fresh index. Test whether the enumeration E covers arbitrary fixed points on unrestricted arguments by looking at the Turing and Curry choices at a fresh head.
+
+Away from contact, keep the left budget of [A047](../research/approaches/A047.md) and follow a delayed point inside the outer box. Force one arbitrary fixed output on the right to agree with its unfolding at finite cost. Handle the canonical entries individually by their forced weak head paths, without assuming a uniform bound on their costs. Test constant maps and different representatives of the identity. An equation in the wrong direction, or a bijection given only as a set map, would leave a gap.
+
+## 16. Changing the inverse maps
+
+**Yes, including on all other fixed inputs.** Take any menu in [C022](../research/claims/C022.md) and its original C. Use the unchanged A043 image G or any closed G. Suppose (P,Q) and (P′,Q′) are two pairs of **closed terms** satisfying the [inverse laws of §8](../formal/FrontierResearch/DuplicationGroups/Transfer.lean#L11), with the projections first. Then
+
+    P X ≃ P′ X   for every X in Fix(G),
+    Q Y ≃ Q′ Y   for every Y in Fix(C).                           (9)
+
+By (5) both projections of the actual padded sequence are C-fixed and
+
+    P Tᵢ(G) ≃ P′ Tⱼ(G)    if and only if    i = j.                (10)
+
+[Lean proves (9)](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L73), [the same-index statement with fixedness](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L85) and [both directions of (10)](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L94). Equality is finite pure β throughout. The maps can be different as terms. Neither their behavior off the fixed sets nor any transport of sites is required.
+
+### The stronger theorem used in the proof
+
+Say K **covers** the fixed classes of B from A if for every Z in Fix(B) there is a Y in Fix(A) with K Y ≃ Z. This definition permits extra outputs. The [rigidity theorem](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L38) says
+
+    If a closed K covers C from C, then K Y ≃ Y for every Y in Fix(C).   (11)
+
+To see why this suffices, compose any projection P with any lift Q′. The closed term λy.P(Q′ y) covers C from C. Thus P(Q′ y) ≃ y on Fix(C), and likewise for P′. Every X in Fix(G) is equivalent to such a Q′ y. This gives the first half of (9). Applying Q′ to P′(Q Y) ≃ P(Q Y) ≃ Y gives the other half. In fact, [uniqueness of the projection](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L60) needs only coverage for two projections and one lift.
+
+Here is the main step in (11). Write O = E t₀ for the canonical point. Suppose Y is C-fixed, Y ≄ O and K Y ≃ S for some C-fixed S. A single further fixed input X giving a sufficiently delayed output forces **Y ≃ S**. Section 19 constructs that output from any finite comparison of S with its own unfolding. Coverage gives the required X.
+
+Now take a fixed preimage of O. The main step forces this preimage to be equivalent to O, hence K O ≃ O. For any fixed S take a fixed preimage Y. If Y ≃ O the result just proved gives Y ≃ S. Otherwise use the main step. Thus every fixed S satisfies K S ≃ K Y ≃ S. This proves (11) even without assuming beforehand that every K Y is fixed.
+
+## 17. How a hidden input can be recovered
+
+### The enumerator on unrestricted arguments
+
+The two literal ends at every numbered position represent O. Nevertheless
+
+    for every Y in Fix(C) there is a closed t with E t ≃ Y.          (12)
+
+Here t ranges over all closed terms. For the exact [menu](../formal/FrontierResearch/Choices.lean#L117) write p for its chooser. [Canonical.run](../formal/FrontierResearch/Canonical.lean#L137) gives E t →* p t C. We prove (12) using just two outputs required by coverage of the fixed point combinators.
+
+Take fresh x,f and consider p x f. Put δ = λz.f(z z). On a word for Curry's combinator the call reduces to some fⁿ(δ δ) by confluence, since these are all reducts of δ δ. On a word for Turing's Θ = D D with D = λu v.v(u u v), the call is convertible to Θ f. It cannot also be convertible to δ δ. Indeed before the two head contractions of Θ f the last argument is f. No fⁿ(δ δ) has this form. After both steps the head is f applied to a reduct of Θ f. Strip one f and induct on n, with δ δ impossible at n = 0.
+
+Pull the Curry reduction back to p x f by [Mask.pullRed](../formal/FrontierResearch/BohmView.lean#L112). We get an open reduct matching fⁿ(δ δ) except that some subterms may have been replaced by x applied to zero or more arguments. It cannot match literally, since then specializing at the Turing word contradicts the preceding paragraph.
+
+Every such departure lets us obtain Y. Whenever x heads the desired result, fill it by the constant function with exactly the displayed number of arguments returning Y. Each enclosing unary f is harmless after f is filled by C. For clarity, strip the unchanged leading f's and consider the two halves. A changed left half either has head x or has a binder. Apply the binder to the right half. A change in the head f, its whole argument or the first z of z z exposes an x head, possibly under f. If only the second z changes, the right half is now applied to an x-headed term. Even if that right half also changed, it either gives an x head directly or exposes one under f by using its first z. Finally, when the left half is exact and the right changed, one step gives f applied to two copies of the changed half, reducing to the preceding cases. This covers simultaneous changes inside and outside binders. See [the two halves](../formal/FrontierResearch/DuplicationGroups/Chooser.lean#L105), [the induction](../formal/FrontierResearch/DuplicationGroups/Chooser.lean#L158) and [the range theorem](../formal/FrontierResearch/DuplicationGroups/Chooser.lean#L215).
+
+### A substituted stage
+
+Use §8's stage notation. Write Fᵤ and Gᵤ for the [two recursive terms](../formal/FrontierResearch/Stages.lean#L149) with u in place of the free name a. Here Gᵤ is local to the stage calculation. For any t,p,q put
+
+    Hᵤ(t,p,q) = Fᵤ t p q,             Bᵤ(t) = u (E t).
+
+Allow u to be arbitrary. In particular u Y may erase Y. From a common reduct of Hᵤ(t,p,q) and Hᵥ(s,r,d), we can recover Fᵤ ≃ Fᵥ. If p = Bᵤ(t) and r = Bᵥ(s), we also recover p ≃ r. Here the equalities in the hypotheses are syntactic.
+
+**Proof.** The first six head steps of Fᵤ t give
+
+    λy z.Fᵤ t Bᵤ(t) (Fᵤ (step t) y (Gᵤ (step t)) z).
+
+In H the next two steps consume p and q. The full block resets the current argument to Bᵤ(t). It leaves the arbitrary tail at the end of the new tail. These paths never inspect u. Factor both reductions to the specified endpoint. At any stop before step seven of the next block, the last two operands are reducts of the current argument and the tail. At step seven the operator on the tail is a pending binder. The two shapes cannot match. If both are pending, open their bodies, naming the new variable a on both sides by renaming. We have another comparison of H terms at the same indices with the reset arguments, at a strictly smaller endpoint. Thus we reach two visible current arguments and a common reduct of Fᵤ t and Fᵥ s, strictly smaller than the original endpoint. This also proves the assertion on p and r when resetting leaves them unchanged.
+
+For the comparison of Fᵤ t and Fᵥ s, an application endpoint still has the last operand on both sides. Its operator joins Fᵤ and Fᵥ. An abstraction endpoint must descend from the two displayed six-step results. Open both binders by renaming to a. Apply the preceding visible comparison to the smaller body. This gives a smaller comparison of Fᵤ t and Fᵥ s. Induction proves [recovery](../formal/FrontierResearch/DuplicationGroups/Reader.lean#L174). The renamings preserve size and fix the outer name. We make no inference from a count of initial binders.
+
+Now apply Fᵤ ≃ Fₐ to any common t and two common operands. Take one full block on each side. The reset arguments agree by [the visible comparison](../formal/FrontierResearch/DuplicationGroups/Reader.lean#L85). Thus u (E t) ≃ a (E t) for every t, and by (12)
+
+    u Y ≃ a Y   for every closed Y in Fix(C).                      (13)
+
+This is the reason for first recovering the recursive operator. The numbered entries alone would test only O.
+
+## 18. Running the same context on two inputs
+
+One complication remains. The two outputs of K are generally inequivalent. We need to compare their reductions while allowing exactly the possible differences between the two hidden inputs.
+
+Fix X,Y in Fix(C). In K X and K Y expand the inputs once to box(L(X)) and box(L(Y)), where L(M) = λa.item 0 M. Call any reduct of **item 0 M after an arbitrary substitution for a** a marked body for M. It can have free names. Pair terms built with matching variables, applications and abstractions. Also allow a marked body for X on the left to pair with one for Y on the right. Their substitutions can differ. This relation records no arbitrary equation between marked bodies.
+
+[One parallel round](../formal/FrontierResearch/DuplicationGroups/Together.lean#L69) on either side can be matched by one round on the other, preserving the relation. Within a marked body take an idle round on the other side. No new operator can be exposed across its boundary, by the hiding property of §8. Outside use the matching rule, with paired substitutions at a root contraction. This includes copying, erasure and changes under binders. In particular a λ on one side requires a λ on the other, and reachability of a λ agrees.
+
+Write U ~ᵢ V if U reduces in i parallel rounds to a term paired with some reduct of V. Idle rounds are allowed, and there is no bound on the right. Three consequences will be used.
+
+1. If K X ≃ U and K Y ≃ V then U ~ᵢ V for some i. Join each expanded call to its specified representative. Simulate the first reduction on the second call, join that reduct with the second path and simulate the extra reduction back. See [Together.start](../formal/FrontierResearch/DuplicationGroups/Together.lean#L129).
+2. If U →* U′, then U′ ~ᵢ V. Complete the left paths by the parallel diamond and simulate any extra steps on the right.
+3. If V reaches a common reduct with V′ in b rounds from V, then U ~ᵢ₊ᵦ V′. The [rectangle argument](../formal/FrontierResearch/Directed/Budget.lean#L45) adds at most b rounds at the right endpoint, which we can [match on the left](../formal/FrontierResearch/DuplicationGroups/Together.lean#L121).
+
+### Contact with a marked body
+
+For a right source R allow the literal inputs R and all ends E tₖ and E (d tₖ). Right stages have an allowed current input and a tail of items with allowed inputs ending at a final gₖ or the opened tail variable. Complete blocks preserve this condition.
+
+If a right stage of this kind reduces to a marked body for Y, **Y is convertible to an allowed input**. Indeed we have a common reduct of this stage and a substituted item 0 Y. In the notation of §17 the latter is Hᵤ(t₀,u Y,q) for some u,q. The right stage is an Hₐ. Recover Fᵤ ≃ Fₐ, then (13). Thus the endpoint is convertible to the ordinary stage Fₐ t₀ (a Y) q with the **same arbitrary q**. No recovery of q is needed. Join that stage with the original right stage and apply the ordinary payload comparison below, tracking Y on the left. This proves [CompareRows.contact](../formal/FrontierResearch/DuplicationGroups/CompareRows.lean#L131).
+
+### Payload comparison
+
+Suppose Y is inequivalent to every allowed input for R. If L(M) ~ᵢ L(R), then M ~ᵢ N for some allowed N. For literal equality at the endpoints in place of pairing, the same conclusion with literal equality holds without the hypothesis on Y. The ordinary case is proved first, by disabling marked bodies. It therefore has no dependence on the contact conclusion.
+
+Strip the binders. Follow M as in [A047 §2](../research/approaches/A047.md#2-follow-one-input-of-a-list-classifier). The levels on the two sides can differ. Only the left path is charged. Exact head factorization leaves at most i inside rounds on each left child by [the budget lemma](../formal/FrontierResearch/Directed/Project.lean#L39). Recurse on the size of the **left** endpoint.
+
+- At a stage the whole comparison cannot be a pair of marked bodies by contact on the right. Its operator cannot itself be a marked body since it can reach an abstraction. A visible selected argument has head a, so the payloads pair. Remove the enclosing name by substituting I on both sides. The payload sources were closed and the cost is unchanged. At a pending binder open both bodies as in §17. The selection is now stored in the first item.
+- At a stored position pass to the matching tail. A nonempty left tail is an item applied to a tail. Its operator cannot reach an abstraction, whereas the operator of a whole marked body can. Thus the tail comparison splits. The right cannot be a final variable. An early final gₖ would have an operator reaching an abstraction, also impossible by simulation. Otherwise take its sixth step to expose an item. Follow the selected item or the remaining tail with the same budget.
+
+These alternatives cover all stops. See [CompareRows.find](../formal/FrontierResearch/DuplicationGroups/CompareRows.lean#L121) and [the conclusion for L](../formal/FrontierResearch/DuplicationGroups/CompareRows.lean#L148). Removing a pair of outer boxes also preserves the budget because each has one visible argument.
+
+## 19. A delay that forces agreement
+
+Fix S in Fix(C) and choose any ordinary common reduct of S and box(L(S)). Let b count the parallel rounds from S to it. No common b over all S is needed.
+
+Use the [delayed point](../formal/FrontierResearch/Directed/Delay.lean#L48) for J = λz.L(box(z)) at delay h = b+1. Write W for this point and Dᵦ = box(W). Thus
+
+    W →* J W → L(Dᵦ),                 C Dᵦ ≃ Dᵦ.
+
+Specifically use the normal code q(J), I the identity and S₀,K₀ the usual S and K combinators inside the decoder. Put
+
+    A = λv q.q J₀ S₀ K₀ I (v I … I v q),     J₀ = λu v.u v,
+    V = λx₁ … xₕ.A,                         W = V I … I V q(J).
+
+Each row of identities has length h. The h unused binders of V must be consumed before W can become an abstraction. Initially the only redex is the next contraction on the spine and that remains true through these h steps. Thus any path to a λ [spends h rounds](../formal/FrontierResearch/Directed/Delay.lean#L146). After removing those rounds the source is A V q(J), which [restarts](../formal/FrontierResearch/Directed/Delay.lean#L59) to J W without evaluating W.
+
+**Forcing lemma.** Suppose K X ≃ Dᵦ and K Y ≃ S for fixed X,Y, with Y ≄ O. Then Y ≃ S.
+
+Suppose otherwise. Choose the least i such that Dᵦ ~ᵢ R, where R is S or any [generic call](../formal/FrontierResearch/Canonical.lean#L36) at C. Such an i exists by §18. A generic call has a weak head prefix to p with C substituted for f, where p ≃ f p. Abstracting f gives a fixed point combinator, so every such call represents O. Both kinds of literal ends are generic calls.
+
+For R = S use the chosen comparison of cost b on the right. This gives Dᵦ ~ᵢ₊ᵦ box(L(S)). For a generic R, the left endpoint is a λ, so the right endpoint is a λ as well. The [prefix](../formal/FrontierResearch/Canonical.lean#L69) to box(L(N)) for a new generic N can therefore be [forced](../formal/FrontierResearch/Canonical.lean#L25) on the way to that very endpoint. This adds no cost to the left. Allow b idle rounds. In either case, removing the boxes gives W ~ᵢ₊ᵦ L(N) for N equal to S or generic.
+
+The right endpoint is now a λ, forcing a λ on the left. Remove the h compulsory rounds and restart the remaining source to L(Dᵦ). By §18 we have L(Dᵦ) ~ⱼ L(N) with j+h = i+b, hence j < i. If i is zero the compulsory rounds were already impossible. Y is inequivalent to N and every end by hypothesis. The payload comparison gives Dᵦ ~ⱼ R′ with R′ either N or an end. This contradicts minimality. See [preparation](../formal/FrontierResearch/DuplicationGroups/Slow.lean#L46), [payment](../formal/FrontierResearch/DuplicationGroups/Slow.lean#L58) and [the forcing lemma](../formal/FrontierResearch/DuplicationGroups/Slow.lean#L84).
+
+The proof uses two evaluations of one closed term K. An arbitrary permutation of the quotient gives no such simulation. Together with §16 this proves (9)–(11).
+
+## 20. Exact seeds and controls
+
+### Across programs
+
+For F,G with closed inverse pairs to the same C as in §13 we now have
+
+    π₁(Tᵢ(F)) ≃ π₂(Tⱼ(G))    if and only if    Rᵢ(F) = Rⱼ(G) as syntax.   (14)
+
+Necessity is (8). Conversely, equal seeds have the same index and code. Hence [the candidates are literally equal](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L103) and [F ≃ G](../formal/FrontierResearch/DuplicationGroups/Across.lean#L93). Thus the two fixed sets coincide. Apply (9) on this common set to prove [sufficiency](../formal/FrontierResearch/DuplicationGroups/Rigidity.lean#L110). Equal indices alone suffice for one program. Section 13 gives a failure across programs even at equal indices.
+
+### Two genuinely different pairs
+
+For C itself the pairs (I,I) and (C,C) satisfy all six laws. They agree on fixed points although C ≄ I by [Controls.positive](../formal/FrontierResearch/DuplicationGroups/Controls.lean#L16).
+
+For the unchanged G take the actual maps π,ι of §8 and put
+
+    π′ = λx.C(π x),              ι′ = λz.ι(C z).
+
+On their respective fixed inputs these agree with π,ι by fixedness. Thus the new pair again satisfies all six laws. In fact **both closed terms have changed β-class**. Here is an ordinary check using [A043](../research/approaches/A043.md).
+
+- The expression for π x applies x to a fixed string of arguments. There are ℓ+7, counting Q₄₃, the ℓ identities, the two arguments of U₄₃ and the four of R₄₃. Set n = ℓ+7 and take x = λx₁ … xₙ.I. Then π x ≃ I but π′ x ≃ C I. The latter has [no normal form](../formal/FrontierResearch/DuplicationGroups/Normal.lean#L80).
+- Expand ι(z) as λt V.t (P(V) (B₄₃(A₄₃(z)))). Here P(V) is the [open code of Q₄₃](../research/approaches/A041.md#2-make-the-function-normal-and-of-order-three). It is normal with variable head. The bodies of B₄₃ and A₄₃ use only variable heads and normal constants around the argument. Thus ι(I) has a normal form, while in this expansion of ι(C I) every step stays inside C I. Hence ι I ≄ ι′ I.
+
+These tests distinguish terms off the fixed sets. The answer at every padded index is unchanged.
+
+### Why an injection is insufficient
+
+The constant function returning O preserves fixedness and misses every noncanonical class. Even requiring injectivity leaves a counterexample. Use the escapes of §9 and set D = λt.D[t]. For **all closed t,u** we have
+
+    D t in Fix(C),      D t ≃ D u  if and only if  t ≃ u.
+
+Only reflection needs proof. Choose a smallest common reduct of D[t] and D[u]. Strip the boxes. On each side the [first two head steps](../formal/FrontierResearch/DuplicationGroups/Controls.lean#L36) leave two possibilities. An early stop is an application with a reduct of the tag as last argument. A later stop is a reduct of L of that escape, hence a λ. If both stops are early the last arguments join. If both are late, D[t] is [outside the list](../formal/FrontierResearch/DuplicationGroups/Controls.lean#L26) by §12 applied with no edits. Thus [Payload.shorten](../formal/FrontierResearch/Payload.lean#L156) gives a smaller common reduct of the same escapes, a contradiction. This [argument](../formal/FrontierResearch/DuplicationGroups/Controls.lean#L45) needs no normal form of either tag.
+
+D [misses every direct padded class](../formal/FrontierResearch/DuplicationGroups/Controls.lean#L69). For G and any projection π as in §16 take H = λx.D(π x). The inverse laws and reflection show that H maps fixed classes injectively into Fix(C). Yet by §9
+
+    H X ≄ π(Tᵢ(G))     for every closed X and every i.
+
+Thus H [moves every projected padded point](../formal/FrontierResearch/DuplicationGroups/Controls.lean#L91) when used in place of π. Its failure of coverage precludes an inverse pair.
+
+## 21. Verification and remaining scope
+
+**Lean.** The seven new modules prove (9)–(14) and the controls for direct C and for H. They use the actual [menu](../formal/FrontierResearch/Choices.lean#L117) and [fixed-class inverse laws](../formal/FrontierResearch/DuplicationGroups/Transfer.lean#L11). The statements quantify over all such menus and closed maps. The [enumeration theorem](../formal/FrontierResearch/Choices.lean#L124) supplies a menu. The use of the unchanged A043 construction to supply a pair in §8, and the explicit distinction of its two pairs off the fixed sets in §20, are ordinary proofs. The Lean result requires no normality, order bound or assumption about site histories.
+
+**Checks.** The [scoped inventory](../results/duplication-groups/declarations.txt) now covers 451 declarations in 27 modules, including 355 theorems. All 339 prior declarations keep their types and axiom reports. The 112 additions include 85 theorems, 24 definitions and three inductive types. Of these, 41 use no axioms, four use only `propext`, 32 use it with `Quot.sound` and 35 also use `Classical.choice`. Use §6's two fixture comparisons and scoped check, with one Lean worker and fresh build outputs. The clean repository check for this handoff uses `python3.12 scripts/reproduce.py --output "$out/base"` as in §14. The lead owns the combined audit and integration. The bounded tests contribute no premise to the proof. A bounded failure remains UNKNOWN.
+
+**Remaining scope.** This settles the same-index question on all fixed inputs. It does not enumerate all fixed classes or decide [Q001](../research/questions/Q001.md). For a narrower remaining question, can an injective closed self-map of Fix(C) fix one direct padded class and move another? By (11) such a map would have to miss some classes. The example D misses every direct padded class.
