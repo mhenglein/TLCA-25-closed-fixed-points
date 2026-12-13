@@ -1,30 +1,11 @@
-# Research plan
+# Proof plan for Q001
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+13 December 2026 · Codex TLCA25 · base 671250c · exploratory
 
-## Priority order
+1. Use D = λx.F (x x). Then D D → F (D D). Count finite trees by natural codes. Check constants and the identity, with an infinite family of distinct closed normal forms. Formalize β itself, including reduction under binders, so a stronger theory cannot enter the proof.
+2. Import the normal-point result with the exact scope in [A001](approaches/A001.md). For the remainder suppose there are finitely many classes, at least two. All representatives fail to normalize.
+3. Put V = λv p f.f (v v p f), T(P) = V V P F. Each closed P gives a closed fixed point by three contractions. Finite range forces a single class for this entire family by the β range theorem applied to λp.T(p). Conversely two values suffice for infinity. To extract an injection one can choose the least syntax code outside each finite prefix of classes, without a decision algorithm.
+4. Try to force a second value from two arbitrary fixed classes. MPSS Lemma 3.2 only forces a persistent free variable. Test against Plotkin terms that absorb all closed substitutions. If separation fails, try to construct F by encoding identifications of selected inputs. Verify both inclusion and exclusion, including noncanonical points.
+5. A finite example would refute the dichotomy. Extend to every desired finite size or prove the missing exclusions. Stop only at a general proof or a verified classification. Seek separate paper and definition reviews and replay each Lean result from clean sources.
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
-
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+No finite search can discharge step 4. The main risk is confusing pairwise distinct parameters or fixed point combinators with distinct values after application to F.

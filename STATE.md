@@ -1,37 +1,5 @@
-# Current research state
+# Current state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[Q001](research/questions/Q001.md) is unresolved here. The unclassified case has no normalizing fixed point. A fresh variable can separate open solutions even when all closed substitutions coincide.
 
-## Problem
-
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+[Source audit](sources/README.md) by Codex TLCA25, [issue 1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/1), base 671250c. No new theorem claimed. Template formal checks still test infrastructure only. Next investigate whether closed canonical points can collapse when a second class exists. See the [plan](research/PLAN.md).

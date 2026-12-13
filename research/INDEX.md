@@ -6,7 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Source audit and scope](../research/approaches/A001.md) (completed)
+  - Owner: unassigned
+  - Next: Refresh before any priority claim.
 
 ## Claims
 
@@ -18,4 +20,6 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: Can a finite closed fixed set contain two classes?](../research/questions/Q001.md) (open)
+  - Owner: unassigned
+  - Next: Prove separation or construct a finite example.

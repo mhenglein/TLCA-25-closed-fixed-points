@@ -1,4 +1,31 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Source audit and scope",
+      "status": "completed",
+      "path": "research/approaches/A001.md",
+      "owner": "unassigned",
+      "next_step": "Refresh before any priority claim.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q001",
+      "title": "Can a finite closed fixed set contain two classes?",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "unassigned",
+      "next_step": "Prove separation or construct a finite example.",
+      "depends_on": [],
+      "evidence": [
+        "research/problem.md"
+      ],
+      "reviews": []
+    }
+  ]
 }
