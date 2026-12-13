@@ -567,6 +567,27 @@
       "reviews": [
         "reviews/A014.md"
       ]
+    },
+    {
+      "id": "A015",
+      "title": "Reading a label from the time to expose successive layers",
+      "status": "blocked",
+      "path": "research/approaches/A015.md",
+      "owner": "unassigned",
+      "next_step": "Does every fixed class of the wrapper admit the repeating open pattern, or can the test miss a class?",
+      "depends_on": [
+        "C001",
+        "C009",
+        "C012",
+        "A014"
+      ],
+      "evidence": [
+        "research/approaches/A015.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A015.md"
+      ]
     }
   ]
 }

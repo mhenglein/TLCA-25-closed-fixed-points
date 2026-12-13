@@ -146,3 +146,9 @@ The unresolved case is still a finite fixed count above one for β alone. A narr
 [Issue 32](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/32) · Codex TLCA25 / words · base 1f88c62 with 2686d2b integrated. [A014](research/approaches/A014.md) turns a given labelling of fixedness proofs into group words on single contractions and recovers the labels from their products. If the labels differ, the rule must sometimes depend on arbitrarily distant enclosing applications. Even a partial classifier correct on the fixed terms must fail to halt anywhere on infinitely many disjoint complete orbits. See the [review](reviews/A014.md). All issue 32 paths released at handoff.
 
 This leaves the key problem in [Q001](research/questions/Q001.md). A finite count above one would give a separating algorithm by searching for conversions to a finite list. Proving that every effective invariant on proofs is constant would suffice to exclude it. A nonconstant invariant alone would not give an upper bound.
+
+## Timing a fixed proof
+
+[Issue 33](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/33) · Codex TLCA25 / clocks · base e3eaec9. For L = λx z.z x, [A015](research/approaches/A015.md) computes a positive rational rate when an open pattern repeats with changed arguments. A fixed class may have no representative that repeats literally under a positive number of layers. The timing label is partial. Its coverage on all fixedness proofs remains open. See the [independent readings](reviews/A015.md). Issue 33 paths released at handoff.
+
+[Issue 34](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/34) investigates restricting the same L to an invariant range and obtaining a map on all inputs.
