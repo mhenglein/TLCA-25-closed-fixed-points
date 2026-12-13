@@ -274,3 +274,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Reading copy and integrated branches
 
 [Issue 62](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/62) · Codex TLCA25 / catalog · base 2d7c556 with 48cc579 integrated. The [working paper](output/pdf/canonical.pdf) and [editable LaTeX](paper/canonical.tex) lead the [catalogue](README.md#working-papers). The [inventory](reviews/catalog.md) covers all merged branches, retained notes and the new clean build of the main article. No mathematical claim changes. [Q001](research/questions/Q001.md) remains open. All issue 62 paths released at handoff.
+
+## An exact test for functions of low order
+
+[Issue 63](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/63) · Codex TLCA25 / arity · base 35cd3f1. [A035](research/approaches/A035.md) proves that a normal function at order at most two has infinitely many closed fixed classes exactly when its first binder is used. One fixed type of order three realizes every attainable count. [The review](reviews/A035.md) covers the ordinary result. [Issue 64](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/64) owns the separate Lean and paper check. All issue 63 paths released at handoff.

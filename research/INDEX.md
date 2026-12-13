@@ -142,6 +142,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find a constraint on complete orbits using two fixed classes which fails for the injective lift of a constant. Embedding the shift alone cannot suffice.
 
+- [A035: Deciding closed counts up to order two and realizing every count at order three](../research/approaches/A035.md) (completed)
+  - Owner: unassigned
+  - Next: Check the stronger marker argument and both quotient maps in Lean. Which restrictions on the input calls still realize every count?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
