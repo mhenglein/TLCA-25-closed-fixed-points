@@ -1384,6 +1384,28 @@
       "reviews": [
         "reviews/A040.md"
       ]
+    },
+    {
+      "id": "A041",
+      "title": "Two repeated binders and one unused binder",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "unassigned",
+      "next_step": "Does a single doubled variable still realize every attainable count?",
+      "depends_on": [
+        "A037",
+        "A040",
+        "C003",
+        "C017",
+        "C024"
+      ],
+      "evidence": [
+        "research/approaches/A041.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A041.md"
+      ]
     }
   ]
 }

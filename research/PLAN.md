@@ -266,3 +266,7 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A040 · Lower the order bound
 
 13 December 2026 · [issue 72](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/72) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/b0c8d048be1fe65935d83fe6d0e5d24807051541/research/approaches/A040.md). [A040](approaches/A040.md) proves undecidability for normal functions at a single type of order three with an affine body and one use of the input. It allows several repeated outer parameters. Can a bound on the total number of repeated binders reduce the unrestricted fixed-count question?
+
+### A041 · Count the repeated binders
+
+13 December 2026 · [issue 73](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/73) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dc591bd0b97bd687d4d80e689be8c7cf88413ca2/research/approaches/A041.md). [A041](approaches/A041.md) preserves all counts with one binder used twice, one three times and one unused. Can a single doubled variable force normalization? See [issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74). Can it still encode every count? See [issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75).
