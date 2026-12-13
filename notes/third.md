@@ -6,20 +6,26 @@
 
 ## Current answer for issue 88
 
-**Partial result.** A point with only itself as a preimage can survive.
-There are infinitely many even on the [single classifier](#one-classifier-with-no-additional-layer)
-built for the program that returns B beside the first example.
-See the [direct counterexample](#a-genuine-self-only-answer-on-the-previous-construction).
-Every use of “self-only” here refers to β-classes of closed terms.
+**Uniform obstruction for this method.** One program produces
+three pairwise inequivalent fixed points on every single-classifier
+version in this note. At least one differs from any two supplied
+classes. Read [the stage-tail construction](#the-obstruction-to-testing-the-final-arguments-alone)
+first. It also defeats comparison methods that exclude a simultaneous
+match of the five arguments of the initial protected stage. It does
+not defeat every possible test of the operator together with its
+arguments. The unrestricted #88 question remains open.
 
-Changing the classifier [collapses that family](#a-repair-for-arbitrary-mixtures-of-the-two-recursive-calls)
-while keeping A and B distinct. The [pair test](#simultaneous-repair-by-finite-cycles-of-pairs)
-and [mixed tests](#mixed-finite-tests-collapse-the-identity-mediated-answers)
-handle further escapes. The [final numerical example](#a-numerical-escape-from-both-forms)
-still works on the mixed version. A program that reads these literal
-templates can produce the example. No selector on arbitrary syntax
-has been established or excluded. The sections below retain the
-sequence of attempts. Each changed operator has its own A and B.
+The [missing-string theorem](#a-common-obstruction-independent-of-the-selector)
+explains the proof by a smallest common reduct. The
+[shape count](#a-necessary-application-shape-for-any-further-repair)
+and [effective test](#unbounded-sets-of-tags-an-effective-obstruction)
+give additional obstructions. A [single unbounded repair](#one-repair-for-every-length-of-both-families)
+shows why the shape count alone cannot suffice. The stage-tail
+construction survives that repair.
+
+Earlier attempts are retained below. Every changed operator has
+its own A and B. “Self-only” means the only closed preimage class
+of a fixed class is that class itself, at every positive iterate.
 
 ## Question and approach
 
