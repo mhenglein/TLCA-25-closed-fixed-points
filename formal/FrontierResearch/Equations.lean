@@ -110,4 +110,103 @@ theorem complete (e : Extend x y a b) : Seen x y a b := by
     refine ⟨p i j,p (p z z) (p s t),a ·ₗ c,b ·ₗ d,?_,.app u g,.app v h⟩
     simp only [run,l,r,e,f]; rfl
 
+/-- A search may accept one representative and reject another. Only its
+    action on equal inputs and on the pairs to be protected will matter. -/
+def Checked (f : D → D → D) (w : Closed) :=
+  ∃ i s j, f (run i (p (syntaxOf w) s)) j = z
+
+theorem checkedSearch {f : D → D → D} (g : Build (pack2 f)) :
+    Search (Checked f) := by
+  let test := fun x d => f (run (l d) (p x (l (r d)))) (r (r d))
+  refine ⟨test, g.two (runBuild.two (.left (.right .input))
+    (.pair (.left .input) (.left (.right (.right .input))))) (.right (.right (.right .input))),?_⟩
+  intro X
+  constructor
+  · rintro ⟨i,s,j,h⟩
+    exact ⟨p i (p s j),h⟩
+  · rintro ⟨d,h⟩
+    exact ⟨l d,l (r d),r (r d),h⟩
+
+/-- No hypothesis on computability of the *negative* answers. -/
+def Separated (F : Closed) :=
+  ∃ P : Closed → Prop, Search P ∧
+    (∀ a b : Closed, Beta a b → ¬ P (a ·ₗ b)) ∧
+    ∀ a b : Closed, Fixed F a → Fixed F b → ¬ Beta a b → P (a ·ₗ b)
+
+def Keeps (F x : Closed) :=
+  ∀ y a b : Closed, Fixed F a → Fixed F b → Extend x y a b → Beta a b
+
+theorem replace (e : Beta y c) (h : Extend x y a b) : Extend x c a b := by
+  refine least (generated _) ?_ h
+  rintro _ _ ⟨rfl,rfl⟩
+  exact .chain (.add ⟨rfl,rfl⟩) (.base e.symm)
+
+/-- A simultaneous obstruction to all chains, for every assignment.
+    An accepted certificate would force its own equation in pure β. -/
+theorem keep (k : Separated F) : ∃ x, Keeps F x := by
+  obtain ⟨P,⟨f,g,test⟩,dis,all⟩ := k
+  have no (x y : Closed) (e : Beta x y) : ¬ Checked f (x ·ₗ y) := by
+    rintro ⟨i,s,j,h⟩
+    obtain ⟨a,b,u,v⟩ := sound x y i s
+    rw [u] at h
+    exact dis a b (collapse e v) ((test _).mpr ⟨_,h⟩)
+  obtain ⟨x,m⟩ := Flexible.avoidPair (checkedSearch g) no
+  refine ⟨x,?_⟩
+  intro y a b fa fb e
+  obtain ⟨d,w⟩ := Interpret.covers y
+  obtain ⟨i,s,u,v,q,h,l⟩ := complete (replace w.symm e)
+  apply Classical.byContradiction
+  intro n
+  have bad := all u v (transport h.symm fa) (transport l.symm fb)
+    (fun uv => n (h.symm.trans (uv.trans l)))
+  obtain ⟨j,t⟩ := (test _).mp bad
+  exact m d ⟨i,s,j,by rw [q]; exact t⟩
+
+/-- The finite cover supplies the positive test without deciding β.
+    It is harmless to accept some unequal pairs outside the fixed set. -/
+theorem separated (fin : ¬ Infinite F) : Separated F := by
+  obtain ⟨l,all⟩ := finiteCover fin
+  let P := fun y : Closed => Listed [y]
+  have parts (y : Closed) := partition fin (P := P y) (listClosed _)
+  let rest := fun y => Classical.choose (parts y)
+  let Q := fun y => Listed (rest y)
+  let test := fun y => Flexible.Split (P y) (Q y)
+  refine ⟨StreamGap.AnyOf l test, StreamGap.searchList l (fun y =>
+    Flexible.splitSearch (listSearch _) (listSearch _) (listClosed _) (listClosed _)),?_,?_⟩
+  · rintro a b e ⟨y,_,u,v,h,t,p,w,i,q⟩
+    obtain ⟨rfl,rfl⟩ := T.app.inj h
+    exact ((Classical.choose_spec (parts y)).1 _ i).2
+      (listClosed _ ((Beta.app (m := t) .refl e).trans q) p)
+  · intro a b fa fb n
+    obtain ⟨y,i,u⟩ := all _ fa
+    have r : P y a := (Pointwise.one _ _).mpr u
+    have v : Q y b := ((Classical.choose_spec (parts y)).2 b fb).resolve_left
+      (fun h => n (u.trans ((Pointwise.one _ _).mp h).symm))
+    exact ⟨y,i,a,b,rfl,ident,listClosed _ (identFixed a).symm r,
+      listClosed _ (identFixed b).symm v⟩
+
+theorem finite (fin : ¬ Infinite F) : ∃ x, Keeps F x := keep (separated fin)
+
+theorem infinite (h : ∀ x, ¬ Keeps F x) : Infinite F := by
+  apply Classical.byContradiction
+  intro fin
+  obtain ⟨x,k⟩ := finite fin
+  exact h x k
+
+theorem oneInput (k : Keeps F x) : Flexible.OnlyOneAt F x := by
+  intro h y u v
+  exact k y _ _ u v (.apply (.base .refl) (.add ⟨rfl,rfl⟩))
+
+theorem constant (a x : Closed) : Keeps (const a) x := by
+  intro y b c u v _
+  exact (u.symm.trans (constApply _ _)).trans ((constApply _ _).symm.trans v)
+
+theorem identity (x : Closed) : ¬ Keeps ident x := by
+  obtain ⟨h,y,u,v,n⟩ := Flexible.identity x
+  exact fun k => n (oneInput k h y u v)
+
+theorem omega (x : Closed) : ¬ Keeps Factor.omegaTerm x := by
+  obtain ⟨h,y,u,v,n⟩ := Flexible.omegaControl.1 x
+  exact fun k => n (oneInput k h y u v)
+
 end FrontierResearch.Equations
