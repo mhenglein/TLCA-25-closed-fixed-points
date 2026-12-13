@@ -1880,3 +1880,19 @@ split projections would already prove the universal obstruction.
 Disproving it would exhibit an injective two-class program with a
 bounded family, hence in particular realize the count two. Neither
 is established here.
+
+## The split projection on whole families · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· follow-up from a2c21e676aec5c8a2218aaa12e8ebe4aea466411.
+
+Do not lift a finished table by applying the section to its outputs.
+Instead describe a configuration by one colored expression. At a
+shared site store the set of paths having that mark. Erasing paths
+should preserve conversion, and a compatible expression should
+be realizable by genuine paths using confluence. Test substitution
+of formal fixed points into these expressions. For matching anchors,
+try to lift a whole F family by choosing the left component from
+F and an independent right component from H. Check the reverse
+projection, copies, prefixing and one-path alignments. Keep projected
+bounds separate from ordinary bounds.
