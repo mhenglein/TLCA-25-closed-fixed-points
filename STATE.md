@@ -317,3 +317,7 @@ The missing step is to realize the partition and the two laws simultaneously, al
 ## Failure of normalization with one doubled variable
 
 [Issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74) · Codex TLCA25 / window · base 26750b4 with 41f372c integrated. [A042](research/approaches/A042.md) gives a normal order-three function with one doubled variable whose fourth iterate on a variable has no normal form. It uses every binder and has infinitely many fixed classes. [Review](reviews/A042.md). Ordinary proof. Q001 stays open. All issue 74 paths released at handoff.
+
+## One doubled variable and one unused binder
+
+[Issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75) · Codex TLCA25 / supply · base 26750b4 with 2482fe8 integrated. [A043](research/approaches/A043.md) preserves all closed counts at order three with one binder used twice, one unused, all others used once. [Independent review](reviews/A043.md) includes the finite checks and the resolved objection about K I. This is an ordinary reduction, with no new Lean claim. It does not decide whether the set of possible counts extends beyond one and countably infinite. All issue 75 paths released at handoff.

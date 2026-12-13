@@ -1429,6 +1429,30 @@
       "reviews": [
         "reviews/A042.md"
       ]
+    },
+    {
+      "id": "A043",
+      "title": "A single doubled variable suffices",
+      "status": "completed",
+      "path": "research/approaches/A043.md",
+      "owner": "unassigned",
+      "next_step": "Can two distinct classes force an infinite family with one doubled variable and one unused binder?",
+      "depends_on": [
+        "A036",
+        "A037",
+        "A041",
+        "A042",
+        "C003",
+        "C017",
+        "C024"
+      ],
+      "evidence": [
+        "research/approaches/A043.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A043.md"
+      ]
     }
   ]
 }

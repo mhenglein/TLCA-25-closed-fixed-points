@@ -174,6 +174,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can duplicating one pair encode the entire fixed-count question?
 
+- [A043: A single doubled variable suffices](../research/approaches/A043.md) (completed)
+  - Owner: unassigned
+  - Next: Can two distinct classes force an infinite family with one doubled variable and one unused binder?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

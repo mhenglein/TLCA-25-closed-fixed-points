@@ -417,3 +417,7 @@ Checked 13 December 2026 for [A041](../research/approaches/A041.md). The [bracke
 ### Copying a pair
 
 Checked 13 December 2026 for [A042](../research/approaches/A042.md). The argument uses ordinary confluence as in [C001](../research/claims/C001.md) and the order-three translation in [A041 §§2–3](../research/approaches/A041.md). The [affine normalization references](#affine-bodies) apply when a contraction is affine. A042 demonstrates how one other contraction can duplicate two free variables of its argument. The fixed count of the counterexample to normalization follows from [C017](../research/claims/C017.md). It does not refute the classification conjecture.
+
+### One doubled variable
+
+Checked 13 December 2026 for [A043](../research/approaches/A043.md). The proof uses [SK bracket abstraction](#a-normal-combinator-can-carry-any-fixed-set) as in [C003](../research/claims/C003.md). [A036](../research/approaches/A036.md) already uses the fact that a solution can supply S. [A042](../research/approaches/A042.md) explains why duplicating a pair can change two multiplicities at once. The final normal operator uses [A041 §§2–3](../research/approaches/A041.md), including the two-step equations of [A037](../research/approaches/A037.md). A043 supplies a fresh pair of values with two copies restored at each step. This is a syntactic reduction for [Intrigila’s closed question](https://tlca.di.unito.it/opltlca/problem25.pdf), with the point convention of MPSS. The literature checks above do not establish priority or a new attainable cardinality.
