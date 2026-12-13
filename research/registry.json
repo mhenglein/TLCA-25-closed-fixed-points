@@ -681,6 +681,27 @@
       "reviews": [
         "reviews/A018.md"
       ]
+    },
+    {
+      "id": "A019",
+      "title": "Guard the transport at each proof of label equality",
+      "status": "blocked",
+      "path": "research/approaches/A019.md",
+      "owner": "unassigned",
+      "next_step": "Test a closed inverse on a single faithful range. The first direct return link can already merge all labels.",
+      "depends_on": [
+        "A006",
+        "C015",
+        "C016",
+        "A017"
+      ],
+      "evidence": [
+        "research/approaches/A019.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A019.md"
+      ]
     }
   ]
 }

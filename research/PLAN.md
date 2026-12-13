@@ -136,3 +136,7 @@ No finite search can discharge step 4. The main risk is confusing pairwise disti
 ### A018 · Preserve inequations when adjoining fixed equations
 
 13 December 2026 · [issue 38](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/38) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/11163be35eb756cf83ed091778eacc0bfe784ea7/research/approaches/A018.md). [A018](approaches/A018.md) keeps a separate list for every pair of proved fixed terms, without testing whether they differ. For each list, a collision forces the first two terms to agree. The increasing union gives the dichotomy for all combinators in an extension that preserves specified inequations. Even the new fixed equations for a surviving pair can all be false under β.
+
+### A019 · Wait on an equality before extending the history
+
+13 December 2026 · [issue 39](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/39) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/c61ecb183b9b76fefabca79b8f8c7a6e62cd58cb/research/approaches/A019.md). [A019](approaches/A019.md) adds a search for an abstraction to a waiting program. A permanent wait would force injectivity at the stalled position. This gives a two-sided sequence with exactly the intended equalities. Linking the first two levels directly can collapse all labels there even if a later check waits forever.

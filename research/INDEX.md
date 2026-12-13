@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use only actual β-proofs of fixedness for the original problem. Test whether the guarded history can return to its starting class.
 
+- [A019: Guard the transport at each proof of label equality](../research/approaches/A019.md) (blocked)
+  - Owner: unassigned
+  - Next: Test a closed inverse on a single faithful range. The first direct return link can already merge all labels.
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

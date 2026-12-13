@@ -212,3 +212,13 @@ Checked 13 December 2026 for [A018](../research/approaches/A018.md).
 * The [closed term totalizer](#computable-maps-of-β-classes) and the [effective recursion theorem](#simultaneous-labels-and-retraction) apply to programs on finite syntax. The search uses positive consequences of the provisional theory. It can also inspect proofs in a different, explicitly named theory such as the original β. The output of the search, if any, is identified with its designated term by β alone.
 
 The search included enumerable extensions of λ-theories, preservation of inequations, finite fixed sets, solution sets of equations and recent preprints. The available published abstract does not address all the qualifiers used here. No conclusion about novelty or the unrestricted question.
+
+### Guarding a history
+
+Checked 13 December 2026 for [A019](../research/approaches/A019.md).
+
+* The [precompleteness source](#computable-maps-of-β-classes) and [Kleene theorem](#simultaneous-labels-and-retraction) concern two different operations. The latter supplies one index for the sequence of programs. The former supplies closed terms for individual programs, with no prescribed form on divergence. The search for an abstraction forces the only fact needed in that case. See also the independent construction of [C015](../research/claims/C015.md) for finite tests executed directly on syntax.
+* [MPSS, pp. 14–15](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=14), Proposition 4.4, treats the fixed points of a term with no abstraction reduct. Here such a term would occur as a parameter of a different operation. Only the elementary injectivity of its application is needed. A zero term need not satisfy the recurrence hypothesis of [C005](../research/claims/C005.md). For instance (λu.u u u)(λu.u u u) can only add further arguments by reducing the leftmost pair.
+* Rechecked [Statman and Barendregt, pp. 7 and 9–10](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=7), Definition 2.3, Propositions 2.4 and 2.9, against the same PDF hash as before. The paper supplies the classifier for a fixed enumerable input relation. In the return test of A019, use its [effective form](#simultaneous-labels-and-retraction) after equivalence closure for **each** input index. The two compilers then use the same classifier at the index chosen. The paper imposes no leastness requirement on program fixed points.
+
+These are dependencies of an ordinary proof. The formal proof of C015 does not cover a program which waits on membership in a separate enumerable relation. No priority claim.
