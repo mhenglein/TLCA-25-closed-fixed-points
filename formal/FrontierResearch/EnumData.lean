@@ -21,37 +21,20 @@ def eqD : D → D → D
   | z, b => pick b z nz
   | p _ _, z => nz
   | p a b, p c d => andD (eqD a c) (eqD b d)
-termination_by a _ => sizeOf a
 
 def eqG (t : D) : D :=
   pick (r (l t)) nz (andD (l (r t)) (r (r t)))
 
 theorem eqBuild : Build (pack2 eqD) := by
-  have bAndR : Build (fun x : D => pick (r (r x)) z nz) := by
-    exact Build.casesD (Build.right (Build.right Build.input))
-      (Build.fixed z) (Build.fixed nz)
-  have bAnd : Build (fun x : D => andD (l (r x)) (r (r x))) := by
-    simpa [andD] using
-      (Build.casesD (Build.left (Build.right Build.input)) bAndR
-        (Build.fixed nz))
-  have bG : Build eqG := by
-    change Build (fun x : D =>
-      pick (r (l x)) nz (andD (l (r x)) (r (r x))))
-    simpa [eqG] using
-      (Build.casesD (Build.right (Build.left Build.input))
-        (Build.fixed nz) bAnd)
-  have bU : Build (fun x : D => l (r x)) :=
-    Build.left (Build.right Build.input)
-  have bV : Build (fun x : D => r (r x)) :=
-    Build.right (Build.right Build.input)
-  refine Build.tree eqD (fun x => l (r x)) (fun x => r (r x)) eqG ?_ bU
-    bV bG ?_
-  · rw [show eqD z = (fun b : D => pick b z nz) by
-      funext b
-      simp [eqD]]
-    exact Build.casesD Build.input (Build.fixed z) (Build.fixed nz)
+  apply Build.tree _ (fun x => l (r x)) (fun x => r (r x)) eqG
+  · exact .casesD .input (.fixed _) (.fixed _)
+  · exact .left (.right .input)
+  · exact .right (.right .input)
+  · exact .casesD (.right (.left .input)) (.fixed _)
+      (.casesD (.left (.right .input))
+        (.casesD (.right (.right .input)) (.fixed _) (.fixed _)) (.fixed _))
   · intro a b e
-    cases e <;> simp [eqD, eqG, andD, pick, l, r]
+    cases e <;> rfl
 
 theorem and_ok (a b : D) : andD a b = z ↔ a = z ∧ b = z := by
   cases a <;> cases b <;>
@@ -73,12 +56,6 @@ theorem eq_ok (a b : D) : eqD a b = z ↔ a = b := by
 def nextH : D → D → D
   | z, _ => bit0 z
   | p a b, _ => pick b (bit1 a) (bit0 (nextH a z))
-termination_by a _ => sizeOf a
-
-theorem nextH_param (a e : D) : nextH a e = nextH a z := by
-  induction a with
-  | z => simp [nextH]
-  | p a b ih => simp [nextH]
 
 def nextG (t : D) : D :=
   pick (r (l (l t)))
@@ -86,33 +63,15 @@ def nextG (t : D) : D :=
     (bit0 (l (r t)))
 
 theorem nextPack : Build (pack2 nextH) := by
-  have bG : Build nextG := by
-    change Build (fun x : D =>
-      pick (r (l (l x)))
-        (bit1 (l (l (l x))))
-        (bit0 (l (r x))))
-    have bTail : Build (fun x : D => l (l (l x))) :=
-      Build.left (Build.left (Build.left Build.input))
-    have bBit : Build (fun x : D => r (l (l x))) :=
-      Build.right (Build.left (Build.left Build.input))
-    have bRec : Build (fun x : D => bit0 (l (r x))) :=
-      Build.pair (Build.left (Build.right Build.input)) (Build.fixed z)
-    have bOne : Build (fun x : D => bit1 (l (l (l x)))) := by
-      exact Build.pair bTail (Build.fixed nz)
-    simpa using (Build.casesD bBit bOne bRec)
-  refine Build.tree nextH r r
-    nextG (by
-      rw [show nextH z = (fun _ : D => bit0 z) by
-        funext x
-        simp [nextH, bit0]]
-      exact Build.fixed (bit0 z))
-    (Build.right Build.input)
-    (Build.right Build.input) bG ?_
-  intro a b e
-  cases b with
-  | z => simp [nextH, nextG, bit0, bit1, pick, l, r]
-  | p c d =>
-      simp [nextH, nextG, bit0, bit1, pick, l, r, nextH_param]
+  apply Build.tree _ (fun _ => z) (fun _ => z) nextG
+  · exact .fixed _
+  · exact .fixed _
+  · exact .fixed _
+  · exact .casesD (.right (.left (.left .input)))
+      (.pair (.left (.left (.left .input))) (.fixed _))
+      (.pair (.left (.right .input)) (.fixed _))
+  · intro _ _ _
+    rfl
 
 def nextWord (d : D) : D := nextH d z
 
@@ -128,24 +87,15 @@ theorem word_pair (n : Nat) :
     word (2 * n + 1) = p (word n) z ∧
     word (2 * n + 2) = p (word n) nz := by
   induction n with
-  | zero =>
-      constructor <;> simp [word, nextWord, nextH, bit0, bit1, nz, pick]
+  | zero => exact ⟨rfl,rfl⟩
   | succ n ih =>
-      have hodd : word (2 * (Nat.succ n) + 1) = p (word (Nat.succ n)) z := by
-        rw [show 2 * (Nat.succ n) + 1 = (2 * n + 2) + 1 by rfl]
-        rw [show word (2 * n + 2 + 1) = nextWord (word (2 * n + 2)) by rfl]
-        rw [ih.2]
-        simp [word, nextWord, nextH, bit0, nz, pick]
-      have heven : word (2 * (Nat.succ n) + 2) = p (word (Nat.succ n)) nz := by
-        rw [show 2 * (Nat.succ n) + 2 = (2 * n + 2 + 1) + 1 by rfl]
-        rw [show word (2 * n + 2 + 1 + 1) =
-          nextWord (word (2 * n + 2 + 1)) by rfl]
-        have hodd' : word (2 * n + 2 + 1) = p (word (Nat.succ n)) z := by
-          rw [← show 2 * (Nat.succ n) + 1 = 2 * n + 2 + 1 by rfl]
-          exact hodd
-        rw [hodd']
-        simp [word, nextWord, nextH, bit1, nz, pick]
-      exact ⟨hodd, heven⟩
+    have a : word (2*n+2+1) = p (word (n+1)) z := by
+      rw [word, ih.2]
+      rfl
+    refine ⟨a,?_⟩
+    change word (2*n+2+1+1) = _
+    rw [word,a]
+    rfl
 
 theorem word_odd (n : Nat) : word (2 * n + 1) = p (word n) z :=
   (word_pair n).1
@@ -161,8 +111,7 @@ inductive BitWord : D → Prop where
 def rank : D → Nat
   | z => 0
   | p w z => 2 * rank w + 1
-  | p w (p a b) => 2 * rank w + 2
-termination_by w => sizeOf w
+  | p w (p _ _) => 2 * rank w + 2
 
 theorem word_rank {w : D} (h : BitWord w) : word (rank w) = w := by
   induction h with
@@ -195,7 +144,6 @@ def singleton1 : D := p z nz
 def code : D → D
   | z => singleton0
   | p a b => append (append (code a) (code b)) singleton1
-termination_by d => sizeOf d
 
 theorem code_word (d : D) : BitWord (code d) := by
   induction d with
@@ -211,40 +159,19 @@ def stepD (bit stack : D) : D :=
 def run : D → D → D
   | z, stack => stack
   | p tail bit, stack => stepD bit (run tail stack)
-termination_by w _ => sizeOf w
 
 def runG (t : D) : D := stepD (r (l (l t))) (l (r t))
 
 theorem runPack : Build (pack2 run) := by
-  have bBit : Build (fun x : D => r (l (l x))) :=
-    Build.right (Build.left (Build.left Build.input))
-  have bStack : Build (fun x : D => l (r x)) :=
-    Build.left (Build.right Build.input)
-  have bTop : Build (fun x : D => l (r (l (r x)))) :=
-    Build.left (Build.right bStack)
-  have bSecond : Build (fun x : D => l (l (r x))) :=
-    Build.left bStack
-  have bRest : Build (fun x : D => r (r (l (r x)))) :=
-    Build.right (Build.right bStack)
-  have bInner : Build (fun x : D => p (l (r (l (r x)))) (l (l (r x)))) :=
-    Build.pair bTop bSecond
-  have bNonzero : Build (fun x : D =>
-      p (p (l (r (l (r x)))) (l (l (r x)))) (r (r (l (r x))))) :=
-    Build.pair bInner bRest
-  have bZero : Build (fun x : D => p z (l (r x))) :=
-    Build.pair (Build.fixed z) bStack
-  have bG : Build runG := by
-    change Build (fun x : D => stepD (r (l (l x))) (l (r x)))
-    simpa [stepD] using Build.casesD bBit bZero bNonzero
-  refine Build.tree run r r
-    runG (by
-      rw [show run z = (fun x : D => x) by
-        funext x
-        simp [run]]
-      exact Build.input)
-    (Build.right Build.input) (Build.right Build.input) bG ?_
-  intro a b e
-  simp [run, runG, stepD, pick, l, r]
+  apply Build.tree _ r r runG
+  · exact .input
+  · exact .right .input
+  · exact .right .input
+  · have top : Build (fun x => l (r x)) := .left (.right .input)
+    exact .casesD (.right (.left (.left .input))) (.pair (.fixed _) top)
+      (.pair (.pair top.right.left top.left) top.right.right)
+  · intro _ _ _
+    rfl
 
 theorem runBuild : Build (fun w : D => run w z) := by
   exact Build.two runPack Build.input (Build.fixed z)
