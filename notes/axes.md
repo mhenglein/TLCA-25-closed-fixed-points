@@ -917,3 +917,20 @@ arbitrarily many distinguishable bad ones. The next question is
 whether one can select a restricted family of paths with small row
 counts while retaining the prefix and alignment operations used in
 the counting proof.
+
+## Restricted histories · approach before proof
+
+13 December 2026 · [issue 89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89)
+· continuation from 0cbb40bddc0775f8a4826e66b4032b291c9d1320.
+
+Distinguish closure under all continuations from permission to select
+a single alignment. For the latter try to rule out **every** good
+history of the preceding lift. Decorate each seed unfolding with an
+erasable wrapper recording the whole next closed call. Force many
+levels of the right classifier on both paths by confluence with
+these decorations. Late wrappers from distinct colors should be
+disjoint. Read the visible payload positions in any classifier
+reduct, including under pending binders. If the two distinguished
+positions separate, test the mixed weight. If they coincide, descend
+to the next pair and repeat. Check the final readout, prefix growth,
+and exactly what closure is needed for a row bound.
