@@ -129,3 +129,12 @@ here can keep adding ends of unbounded cost. The supplied points then
 always coincide. This is **failure of the full diagonal**, not a
 counterexample to p. The next question is whether one can preserve an
 inequivalent pair while still neutralizing every correct guess.
+
+## Follow-up outline: protect B by a directed open equation
+
+Start from [A029](../research/approaches/A029.md) with two prescribed
+points. In open syntax allow f a = a but only b ≤ f b. Test f M ≤ M.
+Prove this prevents any finite chain of f heads ending at b. Enumerate
+the proofs inside the inner classifier. Extend the two-column descent to
+all tails, including those ending at a. Check B itself, a changing argument
+and the limits for arbitrary closed guesses.
