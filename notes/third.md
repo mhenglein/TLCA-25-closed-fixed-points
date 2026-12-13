@@ -2085,3 +2085,11 @@ very program, including any response to its output. It would be
 invalid to inspect the resulting operator, enlarge the menu, and
 assume the operator stays unchanged. Nor does the counting argument
 prove that a finite lambda program cannot generate every shape.
+
+## Eighteenth follow-up outline: no finite bound on the number of tags
+
+Use self-reference on the tag parameter, not on the selector code.
+Check whether a partial program that changes every seen tag can
+supply an unseen one. Use the fixed family again to avoid two
+arbitrary anchors without recognizing their tags. Keep track of
+which guarantees must remain true on a self-referential input.
