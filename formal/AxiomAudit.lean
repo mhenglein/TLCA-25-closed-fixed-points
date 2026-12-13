@@ -110,6 +110,7 @@ import FrontierResearch.LiteralReturn
 import FrontierResearch.LiteralReturn.Compare
 import FrontierResearch.LiteralReturn.Dispatch
 import FrontierResearch.Pointwise
+import FrontierResearch.Rigid
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -2516,3 +2517,37 @@ import FrontierResearch.Pointwise
 #print axioms FrontierResearch.Pointwise.twoNotEnough
 #print axioms FrontierResearch.Pointwise.infinite
 #print axioms FrontierResearch.Pointwise.escape
+#print axioms FrontierResearch.Rigid.Return.shape
+#print axioms FrontierResearch.Rigid.Return.Token
+#print axioms FrontierResearch.Rigid.Return.Token.subst
+#print axioms FrontierResearch.Rigid.Return.Token.step
+#print axioms FrontierResearch.Rigid.Return.Token.passive
+#print axioms FrontierResearch.Rigid.Return.Token.large
+#print axioms FrontierResearch.Rigid.Return.Mark
+#print axioms FrontierResearch.Rigid.Return.Mark.same
+#print axioms FrontierResearch.Rigid.Return.Mark.rename
+#print axioms FrontierResearch.Rigid.Return.Mark.subst
+#print axioms FrontierResearch.Rigid.Return.Mark.step
+#print axioms FrontierResearch.Rigid.Return.Mark.red
+#print axioms FrontierResearch.Rigid.Return.Mark.small
+#print axioms FrontierResearch.Rigid.Return.suffix
+#print axioms FrontierResearch.Rigid.Return.openAt
+#print axioms FrontierResearch.Rigid.Return.specialize
+#print axioms FrontierResearch.Rigid.Return.classify
+#print axioms FrontierResearch.Rigid.Return.powers
+#print axioms FrontierResearch.Rigid.Return.tailRed
+#print axioms FrontierResearch.Rigid.Return.cancelOmega
+#print axioms FrontierResearch.Rigid.Return.fixedPower
+#print axioms FrontierResearch.Rigid.Return.exactTest
+#print axioms FrontierResearch.Rigid.Return.noReturn
+#print axioms FrontierResearch.Rigid.Return.negative
+#print axioms FrontierResearch.Rigid.Return.coincident
+#print axioms FrontierResearch.Rigid.Return.family
+#print axioms FrontierResearch.Rigid.Return.familyFixed
+#print axioms FrontierResearch.Rigid.Return.manyGood
+#print axioms FrontierResearch.Rigid.Return.positive
+#print axioms FrontierResearch.Rigid.Return.firstIsMissed
+#print axioms FrontierResearch.Rigid.Return.hitMissFailure
+#print axioms FrontierResearch.Rigid.Return.lastArgument
+#print axioms FrontierResearch.Rigid.Return.trailing
+#print axioms FrontierResearch.Rigid.Return.listFailure
