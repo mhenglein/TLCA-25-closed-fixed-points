@@ -1383,3 +1383,38 @@ are again O and V up to β. This includes n = 1 with no initial
 binders. The argument is used as the head of the next operator,
 not merely carried along. Both controls work with one test and
 without a bound on n.
+
+## Twelfth follow-up: test the argument before returning the binders
+
+**Approach.** Insert a variable-headed test before the two binders.
+At an early stop compare the number and shape of arguments with a
+fresh index. At a later stop compare the still-pending branch itself.
+Try a single numerical recursion for all lengths of this test.
+
+**Survivor at 9aec6f0.** Write t I^q for t applied to q copies of I,
+with q ≥ 1. Define, with fresh names,
+
+    W_q = λr t.t I^q (λb d.B_b(λc.r r t c (c c)))
+    Y = W_q W_q vₙ
+    X = λc.Y c (c c).
+
+Here vₙ = λx.x x … x has n+1 copies of x, with n ≥ 1. The head
+calculation of vₙ I^q reaches literally I, so Y exposes λb d.B_b(X)
+and X reduces to H(X). For a fixed q give distinct new colors to
+the X for different n.
+
+The pending comparison again reaches either a smaller conflict or
+a comparison of Y at an application endpoint. At an early stop Y
+retains vₙ. These tags differ from each other and from numerals.
+Against a pending O* T* of the pair test the operators cannot meet:
+W_q W_q exposes λt with variable head t inside, whereas O* exposes
+two more binders. At later application stops the last argument of
+Y is a reduct of the branch λb d.B_b(X). The operator reduces to
+I and so cannot meet O* or i. The branch cannot meet an early tag.
+Two late stops comparing different n supply a smaller comparison of
+H(X) records by dropping the unused binder of the branches. This
+exhausts stops because the prefix reaches literally I before its
+last application. The one-argument pending forms have last argument
+c rather than c c. As before the fully exposed stages give smaller
+conflicts. Thus these are distinct self-only fixed classes, and the
+program returning B and the case q = n = 1 succeeds on this family.
