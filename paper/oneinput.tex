@@ -1,0 +1,234 @@
+% Standalone source. Build in this directory with Tectonic 0.17.0.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode oneinput.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Testing closed fixed classes at one input},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eqb}{=_{\beta}}
+\newcommand{\neqb}{\ne_{\beta}}
+\newcommand{\red}{\longrightarrow_{\beta}^{*}}
+\newcommand{\sF}{S(F)}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{a2a2e3fb1d99e9d382a2b2e68b205180218aaad8}
+\newcommand{\lean}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\flex}[2]{\lean{Flexible}{#1}{#2}}
+\newcommand{\rig}[2]{\lean{Rigid}{#1}{#2}}
+\title{Testing closed fixed classes at one input}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 13 December 2026}
+\begin{document}
+\maketitle
+
+\section{A necessary condition for finiteness}
+
+For a closed untyped $\lambda$-term $F$, let $\sF$ consist of the classes of closed
+$X$ satisfying $F X\eqb X$. We write $X\in\sF$ for membership of its class.
+Terms are finite, up to renaming bound variables. Use capture-avoiding
+$\beta$-conversion, including under binders. All quantified terms below are
+closed, unless a fresh variable is specified.
+
+\begin{theorem}\label{th:one}
+If $\sF$ is finite, there is a single $Z$ such that for all $H,W$,
+\begin{equation}\label{eq:one}
+        H Z\in\sF\quad\text{and}\quad H W\in\sF
+        \quad\Longrightarrow\quad H Z\eqb H W .
+\end{equation}
+\end{theorem}
+
+Thus, if a map $H$ takes two different fixed values anywhere, it must
+miss the fixed set at this same $Z$. The map may have arbitrary nonfixed
+values. Both the map and the second input can be chosen after $Z$.
+
+\begin{proof}
+Choose one representative of each fixed class. On input the syntax of a
+closed term $T$, search for $H,W$ and two different entries $A,B$ in
+this finite table, with certificates for
+\[
+                     H T\eqb A,\qquad H W\eqb B .
+\]
+All syntax and finite conversion proofs can be enumerated. The table
+is a fixed parameter of the search. We assume no way to compute it
+from $F$, or to decide inequivalence in general.
+
+On the first success output $W$. By the diagonal construction below
+there is a closed $Z$ such that if the search on its code outputs $W$,
+then $Z\eqb W$. Success would therefore give
+$A\eqb H Z\eqb H W\eqb B$. Hence no certificate succeeds. A failure
+of~\eqref{eq:one} would supply just such a certificate.
+\end{proof}
+
+\textbf{The open step.}
+Intrigila asks which counts can occur~\cite{tlca}. Intrigila and Biasone proved the dichotomy when a fixed point has a normal form~\cite{ib}. Constants have one fixed class and identity has infinitely many. Every $F$ has a fixed point
+by self-application, and syntax is countable. To prove the dichotomy
+it would suffice, given two different fixed classes, to find $H,W$
+violating~\eqref{eq:one} for each $Z$. We do not know how to do this.
+
+\newpage
+\section{How a successful search supplies its own answer}
+
+The argument uses Ershov’s recursion theorem for precomplete numberings
+in its familiar closed-term setting~\cite[pp.~2--4]{bt}. Here is the
+direct construction, to specify exactly which input is quoted.
+
+\begin{lemma}\label{lem:code}
+Given a search on the syntax of a closed term that returns a closed term
+on success, one can construct $Z$ as in the proof of Theorem~\ref{th:one}.
+\end{lemma}
+\begin{proof}
+Use finite trees for data and write $\overline d$ for the closed literal
+encoding $d$. A program $M$ receives a pair $(d,i)$ of a program code and
+a search state. From $d$ it computes the syntax of the application of the
+term coded by $d$ to $\overline{(d,0)}$. All it needs is the constructor for
+application and the code of a literal.
+
+The program runs the test at state $i$ on this computed syntax. At a
+miss it calls itself on $(d,i+1)$. At a hit it interprets the proposed
+answer. This is ordinary recursion. For the recursive call, a body $V$
+taking its own continuation first may use $P P$ with
+$P=\lambda p.V(p p)$, since $P P\red V(P P)$. The finite tests are
+computations on codes. All of these finite operations are representable on binary data. The answer can be given as a finite tree of
+applications over a combinator basis, evaluated by recursion on that
+tree. Bracket abstraction supplies a representative for each closed
+term. Both output equations are invariant under changing
+representatives.
+
+Now let $d$ be the code of $M$ and set $Z=M\,\overline{(d,0)}$.
+Every state tests the syntax of this very $Z$. After $i$ consecutive
+misses $Z\eqb M\,\overline{(d,i)}$. At a hit the latter converts to the
+chosen answer. No evaluation of $Z$ is needed to obtain its code.
+\end{proof}
+
+\section{Consequences for the same input}
+
+\textbf{Different delays.}
+Suppose $F^i(H Z)$ and $F^j(H W)$ are fixed, with $F^0 X=X$.
+Postcompose $H$ with $F^{\max(i,j)}$. Both values have already become
+fixed, so~\eqref{eq:one} equates them. If $\sF$ has at least two elements,
+no iterate of $Z$ can be fixed. Indeed, if $F^i Z$ is fixed, use $H=\lambda x.F^i x$ directly in~\eqref{eq:one} with $W$ in a different fixed class.
+
+\textbf{Two independent changes.}
+Let $p=\lambda x y.x$, $q=\lambda x y.y$. Assume $C(Zp)(Zq)$ is fixed.
+If $C U V$ is also fixed, the two results agree. Indeed take
+$H=\lambda w.C(w p)(w q)$ and $W=\lambda s.s\,U\,V$. This works
+because the two slots have different selectors. It gives no rule for
+changing repeated copies of $Zp$ independently.
+
+\newpage
+\section{Why prescribing a pair can fail}
+
+A stronger requirement for chosen fixed points $A\neqb B$ is
+\begin{equation}\label{eq:preserve}
+   \forall T\;\exists H\quad
+       H A\eqb A,\quad H B\eqb B,\quad H T\in\sF .
+\end{equation}
+If it holds, take $T=Z$. At least one of $A,B$ is an alternative input
+with a fixed output different from $H Z$, contradicting~\eqref{eq:one}.
+Thus~\eqref{eq:preserve} suffices for infinitude.
+
+Put $I=\lambda x.x$ and $\Omega=(\lambda x.x x)(\lambda x.x x)$.
+The infinite count for $\Omega$ already follows from
+Manzonetto, Polonsky, Saurin and Simonsen~\cite[Prop.~4.4]{mpss}.
+We show that the answer to~\eqref{eq:preserve} depends on the chosen
+pair even for this one operator. Take
+\[
+   D=\lambda d.\Omega(d d),\quad A=D D,\qquad
+   L=\lambda d.\Omega(d I d),\quad B=L(\lambda u.L).
+\]
+The first term unfolds to $\Omega A$. With $E=\lambda u.L$ the second
+unfolds to $\Omega(E I E)$ and then $\Omega B$. Every reduct of $A$
+is $\Omega^k A$. Every reduct of $B$ is $\Omega^k B$ or
+$\Omega^k(E I E)$. These descriptions follow by one-step inspection,
+since $\Omega$ only reproduces itself. The second path always contains
+an abstraction whose body is an abstraction, and the first never does.
+Confluence gives $A\neqb B$.
+
+\begin{proposition}\label{prop:rigid}
+If $H A\eqb A$ and $H B\eqb B$, there is a single $n$ such that
+$H x\red\Omega^n x$ for a fresh variable $x$.
+\end{proposition}
+\begin{proof}
+By confluence reduce $H A$ to $\Omega^k A$. Mark the input $A$ alone.
+Maintain disjoint marks, each enclosing a reduct of $A$. Replacing
+each by $x$ gives a simultaneous reduct of $H x$.
+
+Indeed a step inside a mark, including its root, merely advances that
+copy. For any other redex $(\lambda y.M)N$, the operator cannot be a
+mark, since no reduct of $A$ is an abstraction. Replacement commutes
+with this substitution. In a marked part of $M$ both results are $x$
+by closedness. At a free $y$ both insert the replaced $N$. Applications
+and fresh binders follow by induction. Copies enter at disjoint variable
+leaves outside the old marks.
+
+Each mark is at least as large as $A$. At the endpoint it cannot fit
+inside a left $\Omega$ or in either half $D$. The only possible positions
+are nested suffixes $\Omega^j A$, so at most one mark remains. With none,
+$H x\red\Omega^k A$, contradicting $H B\eqb B$. With one, replacing
+that suffix gives the assertion with $n=k-j$.
+\end{proof}
+
+\newpage
+Every reduct of $\Omega U$ is $\Omega U'$ for $U\red U'$. Comparing
+a common reduct therefore cancels a left $\Omega$. Substitute $T$ in
+Proposition~\ref{prop:rigid} and cancel $n$ times to get
+\[
+             H T\in S(\Omega)\quad\Longleftrightarrow\quad T\in S(\Omega).
+\]
+Now take $T=\Omega$. Both $\Omega\Omega$ and $\Omega$ reduce only to
+themselves, and they differ. This disproves~\eqref{eq:preserve} for $A,B$.
+
+\section{A different choice for the very same operator}
+
+Let $G$ be any closed $\lambda I$-term, meaning that each binder is
+used. This includes $\Omega$. Put $S=\lambda r t.G(r r t)$ and $J=S S$.
+Then $J t\red G(J t)$ for every $t$. The term $J$ is itself $\lambda I$.
+We give the short argument that it has infinitely many fixed classes.
+
+Set $s_0(t)=t$, $s_{i+1}(t)=t\,s_i(t)$ and $e_i=\lambda t.s_i(t)$. Set $P_i=\Omega(\lambda z.e_i)$,
+$R=\lambda r t.J(r r t)$ and $U_i=R R P_i$. Thus $U_i\red J U_i$.
+Every reduct of $R R x$ still uses $x$ and is $\lambda I$. Indeed in a
+redex each bound variable is used, so substitution preserves the free
+variables of the redex and the uses of all enclosing binders. Each
+copied abstraction keeps its uses.
+
+Since $P_i$ reduces only to itself and never to an abstraction, each
+reduct of $U_i$ comes from a reduct of $R R x$ by plugging in $P_i$.
+No redex can cross the boundary by applying the inserted term. Thus the
+only unused binders are the outer binders of the inserted $\lambda z.e_i$,
+and at least one remains. In a common reduct the body of any such
+binder identifies $i$. This proves pairwise inequivalence. As
+$U_i\eqb J U_i$, each $U_i$ is $G$-fixed. The one map $J$ witnesses
+\eqref{eq:preserve} for every pair of these points.
+
+\section{Lean verification}
+
+The proof files use Lean 4.33.1 and the prelude. The links point to
+the declarations for \flex{59}{steps}, \flex{96}{avoidPair},
+\flex{145}{finite}, \flex{163}{infinite}, \flex{179}{settle},
+\flex{230}{twoSlots}, \rig{171}{classify}, \rig{228}{exactTest}
+and \rig{266}{manyGood}. The \flex{261}{omegaControl} theorem
+checks both tests. Lean implements the finite syntax operations and
+the specific search directly. The unrestricted conjecture remains open.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{tlca} B. Intrigila.
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{How many fixed points can a combinator have?}
+TLCA List of Open Problems, 25 (2014).
+\bibitem{ib} B. Intrigila and E. Biasone. \href{https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/on-the-number-of-fixed-points-of-a-combinator-in-lambda-calculus/54D130CA960CB5E191A7C6FB9B97181D}{On the number of fixed points of a combinator in lambda calculus}. \emph{Math. Struct. Comput. Sci.} 10 (2000), 595--615.
+\bibitem{bt} H. Barendregt and S. A. Terwijn.
+\href{https://www.math.ru.nl/~terwijn/publications/fixthm-addition.pdf}{Fixed point theorems for precomplete numberings}.
+Author copy (2020), Def.~2.1 and Thm.~3.1.
+\bibitem{mpss} G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf}{The fixed point property and a technique to harness double fixed point combinators}.
+\emph{J. Logic Comput.} 29 (2019), 831--880.
+\end{thebibliography}
+\end{document}
