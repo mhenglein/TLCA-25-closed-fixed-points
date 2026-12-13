@@ -1,0 +1,203 @@
+% Standalone source. The references and all definitions are included.
+% From the directory containing this file run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode selection.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Choosing a second closed fixed point},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\red}{\longrightarrow_{\beta}^{*}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{d726166ec9ef48ca8252fef555a16a527b99747e}
+\newcommand{\file}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\core}[2]{\href{\repo/blob/\rev/formal/FrontierResearch.lean\#L#1}{\texttt{#2}}}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ii}{\mathcal I}
+\title{Choosing a second closed fixed point\\[3pt]
+  \large Why a promise of infinitely many solutions is insufficient}
+\author{}
+\date{TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a closed operator with infinitely many closed fixed points modulo $\beta$ and one fixed point, a program cannot always produce a second class. Even a finite list of guesses of unrestricted length cannot guarantee success. The proof counts parallel reduction steps on one side of a common reduct.
+\end{abstract}
+
+\section{The selection problem}
+For a closed $\lambda$-term $F$, call a closed $X$ a solution if $F X\beq X$. Count one solution per $\beta$-class. One solution is always computable. Take $D=\lambda x\,y.y\,(x\,x\,y)$ and $\Theta=D\,D$. Then $\Theta F\red F(\Theta F)$.
+
+Use finite terms up to renaming bound variables. Closed means no free variables. Application associates left. A step contracts $(\lambda x.M)N$ by capture-avoiding substitution anywhere, even under binders. Write $\red$ for zero or more steps and $\beq$ for conversion. No types or $\eta$-rule are used.
+
+\begin{theorem}\label{thm:choice}
+There is no partial computable procedure $p$ with the following property. For every closed $F$ with infinitely many solution classes and every closed solution $A$, the run on the two syntax codes $(\code F,\code A)$ halts with a finite list containing some closed $M$ with $F M\beq M$ and $M\ne_\beta A$.
+\end{theorem}
+
+Use any effective coding of finite syntax with binder indices and finite lists. Read a malformed list as empty and discard invalid or open entries. The list may have any finite length and may include wrong guesses. There is no requirement off the promise.
+
+In particular no algorithm on $F$ alone can always choose two different classes on this promise. At least one of the two would differ from $A$.
+
+\begin{example}
+For $F=\lambda u.u$ and $A=F$, a list containing $\lambda u.u\,u$ succeeds. Both terms are fixed and their distinct normal forms rule out conversion. The obstruction concerns a \emph{single} program that must work on every promised input.
+\end{example}
+
+\textbf{Idea.} Given the proposed program, make a function $C$ that identifies its guesses with $A=\Theta C$. If a guess is fixed, it then equals $A$ up to $\beta$. The difficulty is to keep $C$ inside the promise. We force other solutions to take a long time before exposing their first binder. A comparison with any fixed guess would then give a strictly cheaper comparison. Only the time on the new solution's side matters.
+
+\textbf{Why finite?} An endless stream can enumerate all solutions. Dovetail the closed terms and finite reduction proofs of their equations. Any such stream eventually includes two classes on the promise. The theorem rules out a computable stopping rule guaranteeing this much.
+
+\href{https://tlca.di.unito.it/opltlca/problem25.pdf}{Intrigila's question}~\cite{tlca} asks whether any finite count above one occurs. It remains open here. A construction starting with two inequivalent points would have more information. \href{https://doi.org/10.1017/S0960129500003091}{Intrigila and Biasone}~\cite{ib} treated a normal fixed point. \href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf\#page=7}{Manzonetto, Polonsky, Saurin and Simonsen}~\cite{mpss} distinguish open and closed points.
+
+\paragraph{Proof guide.}
+Section~2 defines the list of equations that $C$ enforces. Section~3 proves that a uniform bound on the cost of comparing the list entries with their images leaves infinitely many classes outside the list. Section~4 supplies that bound even though the program may take arbitrarily long to halt.
+
+\section{Time on one side of a comparison}
+A parallel round acts recursively in the children, leaving variables alone. It can also contract an original redex after acting inside its body and argument. New redexes must wait. Identity rounds are allowed. These rounds generate $\red$ by expanding each round from the inside out.
+
+Say $M$ compares with $N$ at cost $n$ if $M\red Z\leftarrow_\beta^* N$ in at most $n$ rounds from $M$. The right path is unrestricted. By parallel diamond (\core{166}{Par.diamond}), two paths from one source complete to a rectangle, with opposite sides bounded by the same lengths. Tile it by single diamonds. Hence we can first reduce $M$ arbitrarily without increasing cost. Replacing $N$ by a term it compares with at cost $b$ costs at most $b$ more. Complete the rectangle at $N$ and extend the old endpoint.
+
+\begin{lemma}[Factorization]
+A path of $n$ rounds factors to its exact endpoint into a weak head prefix and at most $n$ restricted rounds. A head step contracts the redex on the left spine, stopping at an abstraction or variable head. Restricted rounds act only in spine arguments and inside the head abstraction.
+\end{lemma}
+\begin{proof}
+For one round use \file{WeakHead}{262}{split}. A restricted round followed by a head step is one parallel round, so split it again. Thus \file{WeakHead}{275}{Inside.postpone} moves a restricted round past any head prefix. Writing $H^*$ for head paths and $I$ for restricted rounds gives $I H^*\subseteq H^* I$ in execution order. If $n$ rounds factor through $H^* I^n$, then $1+n$ factor through $H^* I H^* I^n\subseteq H^* I^{n+1}$. The empty path starts the induction. In particular, any path to an abstraction has a head prefix ending at an abstraction. A restricted suffix preserves the outer constructor.
+\end{proof}
+
+\subsection{The list classifier}
+Take arbitrary closed $E,s,d,t_0$. Set $t_{k+1}=s\,t_k$, $P_k=E\,t_k$ and $Q_k=E\,(d\,t_k)$. Use the \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=7}{construction of Statman and Barendregt}~\cite[Definition 2.3]{sb}. Expand the templates with fresh binders. Keep $a$ free until $L$ binds it.
+\[
+\begin{aligned}
+ A_1&=\lambda f\,g\,x\,y\,z.f\,x\,(a\,(E\,x))\,(f\,(s\,x)\,y\,(g\,(s\,x))\,z),\\
+ B_1&=\lambda f\,g\,x.f\,(s\,x)\,(a\,(E\,(d\,x)))\,(g\,(s\,x))\,(g\,x),\\
+ G&=\Theta\,(\lambda u.B_1\,(\Theta\,(\lambda v.A_1\,v\,u))\,u),\quad F=\Theta\,(\lambda u.A_1\,u\,G),\\
+ \hh_k(M,T)&=F\,t_k\,(a\,M)\,T,\qquad \ii_k(M)=\hh_k(M,G\,t_k),\\
+ L(M)&=\lambda a.\ii_0(M),\qquad C=C_E=\lambda x.L(x).
+\end{aligned}
+\]
+Use literal insertion in $L$. Each $L(P_k)\beq L(Q_k)$ by \file{Links}{226}{realize}. To see the link, one head block at level $k$ sends $\hh_k(M,T)$ to $\hh_k(P_k,\ii_{k+1}(M)\,T)$. Also $G\,t_k\red\ii_{k+1}(Q_k)\,(G\,t_k)$. Thus $\ii_k(P_k)$ and $\ii_k(Q_k)$ meet by expanding the tail on the first side and taking a block on the second. At each earlier level take one block on both sides to carry this equality back to level zero.
+
+\section{A solution outside the list}
+\begin{lemma}\label{lem:direct}
+For closed $M,N$, if $L(M)$ compares with $L(N)$ at cost $n$, then $M$ compares at cost at most $n$ with $N$ or a literal end $P_k$ or $Q_k$.
+\end{lemma}
+\begin{proof}
+Remove the common binder, opening it at fresh $a$. Here are the projections used below. In $n$ restricted rounds from $f\,T$, the operator takes $n$ restricted rounds and the argument takes $n$ parallel rounds. Under a head binder the body takes $n$ parallel rounds. Both assertions follow by induction on $n$ from the definition. In $n$ parallel rounds from $f\,T$ where $f$ has no abstraction reduct, both children take $n$ parallel rounds. Indeed the root can never contract. In particular this applies to $a\,U$. Opening binders preserves each round by renaming, and a reduct of a closed insertion stays closed.
+
+We compare two stages at the same level $k$, or two tails at that level, by simultaneous induction on the size of their common endpoint. A tail consists of zero or more applications $\ii_{k+1}(U)\,T$ with $T$ the rest, ending in $G\,t_k$ or a fresh variable. At a stage track $M$ either as current input or as input to one specified item of its tail. At a tail track just such an item. On the right every input must be $N$ or a literal end. Given a path of at most $n$ rounds on the left and any path on the right, the conclusion in both cases is that of the lemma. Initially the two stages are $\ii_0(M)$ and $\ii_0(N)$.
+
+\emph{Stages.} Factor both paths by Lemma~1. Direct substitution gives the head block
+\[
+ \hh_k(U,T)\longrightarrow_h^8 \hh_k(P_k,\ii_{k+1}(U)\,T).
+\]
+Three steps expose $A_1\,F\,G$ and five supply its arguments. Each block moves the current input to the front of the tail and preserves the old tail once. The invariant therefore holds after any number of blocks, even if the two numbers differ. The possible stops before the next block ends are
+\[
+\begin{array}{ll}
+ 0,\ldots,6 & v\,(a\,U)\,T,\\
+ 7 & (\lambda z.\hh_k(P_k,\ii_{k+1}(U)\,z))\,T.
+\end{array}
+\]
+Restricted rounds preserve the final application and the operator's outer constructor. Thus a stage has no abstraction reduct, and the two operators are both applications or both abstractions.
+
+If the mark lies in the tail, recurse on the common last argument. Otherwise, in the first row, the common operator's last argument is $a\,U'$ on both sides. Projection gives the required comparison at $U'$. In the second row open the two operator bodies at the same fresh $z$. Recurse on their common body as a stage, with $M$ now in the first item before $z$. Projection under the binder retains the left bound.
+
+\emph{Tails.} The left tail is nonempty. Its first item is a stage, so all rounds act separately on item and rest. A right terminal variable cannot match an application. For a terminal $G\,t_k$, factor the right path. In the first six steps, until the argument $t_k$ is consumed, the operator still reduces to an abstraction. This persists through a restricted suffix by confluence and cannot match a reduct of the left item. The sixth step gives
+\[
+ G\,t_k\longrightarrow_h^6\ii_{k+1}(Q_k)\,(G\,t_k).
+\]
+Indeed three steps expose $B_1\,F\,G$, then three consume its arguments. We thus have a nonempty right tail too. Recurse on the common operators if the selected item is first, and on the common arguments otherwise.
+
+All calls use proper subterms and at most the original left bound. No replacement of a right source by a convertible term is needed. Compare the shape calculations \file{Stages}{282}{stageCases} and \file{Stages}{320}{gCases}.
+\end{proof}
+
+\begin{proposition}[Separation]\label{prop:delay}
+Let $B$ be a set of closed terms containing all literal ends. Suppose each fixed $Z\in B$ compares with $L(U)$ for some $U\in B$ at a common cost bound $b$. Then $C$ has infinitely many pairwise inequivalent closed fixed points outside the classes represented in $B$.
+\end{proposition}
+\begin{proof}
+Take $h=b+1$. Use the normal tree code $Q$ of $C$ from Section~4. Put
+\[
+ V=\lambda x_1\ldots x_h\,q\,v.q\,J\,S\,K\,I\,(v\,x_1\ldots x_h\,q\,v),
+ \qquad X=V\,\underbrace{I\ldots I}_{h}\,Q\,V .
+\]
+The first $h$ nonempty rounds are forced head steps. After $j<h$ of them the head is
+\[
+ \lambda x_{j+1}\ldots x_h\,q\,v.q\,J\,S\,K\,I\,
+ (v\,\underbrace{I\ldots I}_{j}\,x_{j+1}\ldots x_h\,q\,v),
+\]
+with $h-j$ identities, $Q$ and $V$ pending. Both spines in the body have variable heads and normal arguments. The only redex consumes the next identity, proving the formula inductively. The remainder reduces to $Q\,J\,S\,K\,I\,X\red C X\red L(X)$. Thus $X$ is fixed.
+
+If $X$ is convertible to a member of $B$, choose a comparison of least left cost $n$ among all such members. Its competitor is fixed. Compare with $L(U)$ at cost $n+b$. The endpoint is an abstraction, so discard the $h$ forced rounds. If $n=0$ there were too few. Reduce the remainder first to $L(X)$ at no extra left cost. Lemma~\ref{lem:direct} gives cost at most $n+b-h<n$ against $B$, impossible. Adjoin $X$ to $B$, take $U=X$ for this new member, increase $b$ to cover its finite unfolding, and repeat for infinitely many distinct classes.
+\end{proof}
+
+\section{The program meets its own list}
+Use $J=\lambda u\,v.u\,v$, $S=\lambda u\,v\,w.u\,w\,(v\,w)$, $K=\lambda u\,v.u$, $I=\lambda u.u$. Compile a closed term to an application tree on $S,K,I$ by eliminating each binder inside out. Use $I$ for the bound variable, $K$ applied to other leaves, and $S$ on the two results at an application. The code $Q$ binds four handlers and folds the tree by using the first for nodes and the others for leaves. It is normal since the body has only variable-headed spines. $Q\,J\,S\,K\,I$ reduces to the term by \file{Generator}{70}{decodeRed} and \file{Generator}{52}{compileRed}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:choice}]
+Fix a proposed program $p$. Use $t_0=\lambda z\,f.z$, $s=\lambda n\,z\,f.f\,n$, $d=\lambda t.t_0$. We will run $p$ on $C_E$ and $A_E=\Theta C_E$. Write $\code T$ for the Church numeral coding the finite syntax of $T$, using binder indices. Set
+\[
+ B_0=\lambda b\,t.R\,b\,0\,t,\qquad E=B_0\,\code{B_0}.
+\]
+Given $b=\code T$, construct the syntax of $C_{T\,\code T}$ and $\Theta C_{T\,\code T}$ by inserting the application of the given text to its numeral. At $\code{B_0}$ these are the actual inputs. This calculation needs no constant for the code of $B_0$ inside $R$.
+
+For specificity encode variable $i$, abstraction on $u$ and application of $u$ to $v$ by $3i$, $3u+1$ and $3\langle u,v\rangle+2$ with Cantor pairing. Lists use $0$ and $1+\langle u,v\rangle$. Unpair by bounded search. Check closure using the binder depth. To write a numeral, build two binders and the prescribed number of applications. All templates insert closed syntax. Give invalid input a fixed default. These operations use numeral iteration and recursion on smaller codes, implemented by $\Theta$ with a conditional selecting the case before each recursive call. Induction on the code proves that each constructor returns its prescribed syntax. The same recursion produces the compiled tree, decreasing the other free indices when removing a binder. To obtain the normal $Q$ itself, fold that tree under its four binders. Each leaf returns its variable and a node applies the first variable to its two children.
+
+Let $H\,b\,n$ test if $p$ has halted on those codes within $n$ transitions. Encode the two sides of the tape by lists. One transition is a finite case split, with a push and a pop for a move. Keep halted configurations unchanged. Iterating the transition $n$ times therefore gives the required flag and, on success, the output list. With Church booleans, Church successor $s_c$ and the answer function $W$ below, put
+\[
+ R=\Theta\,(\lambda r\,b\,n.H\,b\,n\,(W\,b\,n)\,(r\,b\,(s_c\,n))).
+\]
+The test applied to fresh variables $u,v$ head reduces to the chosen variable. Indeed confluence and factorization give this, since a restricted suffix cannot create a bare variable. Substituting the branches preserves every preceding head step since its redex was already on the spine. On divergence each false test forces another nonempty head prefix, with $t$ pending. The head path is deterministic and infinite, so Lemma~1 excludes a reduct to an abstraction for either end. A fixed end would be convertible to $L$ of itself, hence would have such a reduct by confluence. Thus no end is fixed, so Proposition~\ref{prop:delay} applies with just the ends and cost bound zero.
+
+On halt, discard invalid guesses, reindex the survivors as $M_1,\ldots,M_m$, and compute their normal tree codes. Write $Z'$ for the unevaluated decoder applied to the compiled code of $Z$. With $A=A_E$, define
+\[
+\begin{aligned}
+ D_{m+1}&=\lambda v.A', &D_j&=\lambda v.v\,M'_j\,D_{j+1}\quad (1\le j\le m),\\
+ W\,b\,n&\red\lambda t.t\,A'\,D_1. &&
+\end{aligned}
+\]
+The last reduction is implemented by folding the finite list of codes from the right. The initial value is $\lambda v.A'$ and the step sends $Q,h$ to $\lambda v.v\,(Q\,J\,S\,K\,I)\,h$. Induction on the list gives the displayed branches. Reduce the fold before supplying $t$, leaving every decoder untouched. This finite cost depends on the successful run alone.
+
+The indices here are Scott numerals. Church numerals are used separately for the syntax codes and step counter. At zero, $t_0\,u\,v$ selects $u$ in two steps. At a successor, $(s\,t_k)\,u\,v$ reaches $v\,t_k$ in three steps without touching $t_k$. Allow one more step for the branch application. At most $m+1$ tests suffice because the last branch ignores its input. With two guesses even index $100$ needs only three tests. For the other ends allow one extra step $d\,t_k\red t_0$. Add the fixed simulation and compilation cost, the cost of building the branches, one step each for supplying $t$ and dropping $d$, $4(m+1)$ and the largest decoding cost, including that for $A'$. This gives a common bound $r$, also when $m=0$. Indeed, the selector returns $A'$ at zero, consumes one successor per entry up to $M'_m$, then falls back to $A'$ for $k>m$.
+
+Let $B$ consist of the ends and those results. For each fixed result $Z$ choose a join with $L(Z)$ by confluence. Take the maximum cost on the $Z$ sides, or zero for an empty maximum, plus $r$. Any fixed end reduces to a fixed result, so this bound suffices for the entire set $B$. Proposition~\ref{prop:delay} again gives infinitely many classes.
+
+Thus $p$ must halt. Yet each fixed guess satisfies
+\[
+ M_j\beq C_E M_j\beq C_E(E\,t_j)\beq C_E(E\,t_0)\beq A_E .
+\]
+Indeed $E\,t_j\beq M_j$ for $1\le j\le m$, while $E\,(d\,t_j)\beq E\,t_0\beq A_E$. Apply the link at $j$ and fixedness of $A_E$. This contradicts the required output.
+\end{proof}
+
+\section{Lean verification}
+This is an ordinary proof. The \href{\repo/blob/d27299a50db56f95efed086c67b18f8845517803/research/approaches/A047.md}{comparison argument} and \href{\repo/blob/3b91e69c5d463611e499a1ab08be1a05e253dff8/research/approaches/A048.md}{selection theorem} are outside Lean.
+The linked proofs in Lean 4.33.1 check parallel diamond, the one-round factorization and postponement, the list links, the stage and tail cases, and forward decoding. The round bound, delay argument and simulation of the program are mathematical proofs here.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. How many fixed points can a combinator have?
+\emph{TLCA List of Open Problems}, problem 25, submitted 2000, updated 5 February 2014.
+
+\bibitem{ib}
+B. Intrigila and E. Biasone. On the number of fixed points of a combinator in lambda calculus.
+\emph{Mathematical Structures in Computer Science} 10 (2000), 595--615.
+
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+The fixed point property and a technique to harness double fixed point combinators.
+\emph{Journal of Logic and Computation} 29 (2019), 831--880.
+
+\bibitem{sb}
+R. Statman and H. Barendregt. Applications of Plotkin-terms: partitions and morphisms for closed terms.
+\emph{Journal of Functional Programming} 9 (1999), 565--575.
+\end{thebibliography}
+\end{document}
