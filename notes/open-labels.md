@@ -154,7 +154,14 @@ underlying wrapper calculation see [marked replay](../formal/FrontierResearch/Pa
 In particular U varies on slot inputs by the first two assumptions.
 Every reduct of U T(a,b) retains a mark, since an empty history at the
 endpoint gives one value for all a′,b′. Each shape contains W W, even
-under pending binders. It follows that no c(p) has a normal form.
+under pending binders. It follows that no c(p) has a normal form. There is a second argument
+using just the checked comparison to T(I,I). At an endpoint without
+W W, every matched endpoint is literally identical. Otherwise some
+matched shape would contain W W. Thus an endpoint without W W from
+one U T(a,b) can be reached from U T(I,I), then from every other
+U T(a′,b′). This would identify the two exceptional labels.
+[Retention](../formal/FrontierResearch/OpenLabels/Retention.lean)
+checks the second argument in Lean.
 
 For a different history start at c(u,v) with u,v closed zeros, marking
 the two individual arguments. Each surviving mark is a reduct of its
@@ -178,8 +185,9 @@ for every i. Dovetail the following finite certificate searches with
 any fixed tie rule. They run on the original syntax throughout.
 
 1. If U Bᵢ = c(q) and the first argument of q reaches an abstraction,
-   choose (Ω,I) at every position, where Ω = e₁ e₁. For the second
-   argument use (I,Ω).
+   choose (Ω,I) at every position, where Ω = e₁ e₁. Independently,
+   if U Bᵢ = c(q) and the **second** argument of q reaches an
+   abstraction, choose (I,Ω) at every position.
 2. If U Bᵢ = c(q) and q is diagonal or in the selected transposition,
    choose (I,e₂) everywhere. Make the same choice if either argument of
    q converts to w or to **any** bₗ.
@@ -188,7 +196,8 @@ any fixed tie rule. They run on the original syntax throughout.
 Neither 1 nor 2 can win. A win forces q E rᵢ by the data equation
 and the exact kernel. All the proposed rᵢ in these tests are singletons.
 In 1, Ω never reaches an abstraction. In 2, I and e₂ are distinct
-normal forms, neither equal to a label. After this choice every bₗ
+normal forms. By §3 no label has a normal form, since U returns the
+labels on all data and distinguishes two of them. After this choice every bₗ
 is a label. Also w is a tuple with 2m arguments at the bound head.
 I has none and e₂ has one. These head arities persist under reduction.
 The scheduled choice therefore contradicts the certificate that
