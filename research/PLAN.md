@@ -270,3 +270,11 @@ Before closing a publication task, compile from clean source with bounded serial
 ### A041 · Count the repeated binders
 
 13 December 2026 · [issue 73](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/73) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dc591bd0b97bd687d4d80e689be8c7cf88413ca2/research/approaches/A041.md). [A041](approaches/A041.md) preserves all counts with one binder used twice, one three times and one unused. Can a single doubled variable force normalization? See [issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74). Can it still encode every count? See [issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75).
+
+### A042 · A pair in one duplicated slot
+
+13 December 2026 · [issue 74](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/74) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/be9b3b14532866f959f6595f7eb40d5fa48c3839/research/approaches/A042.md). [A042](approaches/A042.md) refutes normalization of all open iterates for a single duplicated variable. It also proves the positive case where only the input repeats. [Issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75) tests the resulting simultaneous substitution for the unrestricted counting question.
+
+### A043 · One repeated variable suffices
+
+13 December 2026 · [issue 75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/75) · [outline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/859814bdc6091d739ebb6a8ba5cb8c7bb1cd3cc1/research/approaches/A043.md). [A043](approaches/A043.md) transports all counts and all positive periods with exactly one doubled variable and one unused binder. The position of the doubled variable matters to C024. [Issue 76](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/76) covers the editable LaTeX paper, PDF and a separate reconstruction. The remaining mathematical question is whether a second fixed class can always be used to produce infinitely many in this syntax.
