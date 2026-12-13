@@ -2,7 +2,7 @@ import FrontierResearch.WeakHead
 
 /-! A comparison counts parallel rounds on the first path only.
     Idle rounds are permitted. Factorization preserves the exact endpoint. -/
-namespace FrontierResearch.Directed
+namespace FrontierResearch.Directed.Budget
 open T WeakHead
 variable {A B : Type} {m n p q : T A} {i j : Nat}
 
@@ -132,4 +132,4 @@ theorem inertApp (h : Rounds i (app m n) p)
       obtain ⟨_,_,e,t,u⟩ := ih (fun d => inert (.step l d)) rfl
       exact ⟨_,_,e,.more l t,.more r u⟩
 
-end FrontierResearch.Directed
+end FrontierResearch.Directed.Budget

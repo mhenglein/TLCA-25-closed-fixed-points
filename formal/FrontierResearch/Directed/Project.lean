@@ -4,7 +4,8 @@ import FrontierResearch.Payload
 /-! The left output has a budget, the right output has an ordinary path.
     On the right we retain the actual source term, even at a list entry.
     The recursive measure is the size of the common endpoint. -/
-namespace FrontierResearch.Directed
+namespace FrontierResearch.Directed.Project
+open Budget
 open T Stages Recurrence
 open Payload (Has onLeft)
 local infixl:70 " ·ₗ " => T.app
@@ -150,4 +151,4 @@ theorem project (h : Compare i (Shorten.out (body c) X) (Shorten.out (body c) Y)
   cases lam.inj e
   exact (descend c i X Y u).1 (.inl rfl) (.inl rfl) .nil p q
 
-end FrontierResearch.Directed
+end FrontierResearch.Directed.Project
