@@ -192,6 +192,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.
 
+- [C021: The exact classifier kernel and a path of smaller common reducts](../research/claims/C021.md) (established)
+  - Owner: unassigned
+  - Next: Can the joining subterms be made disjoint, and can their ordering be recovered?
+
 ## Experiments
 
 No records yet.

@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{teal}{HTML}{086967}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Which inputs does a Plotkin term identify?}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\red}{\longrightarrow^{*}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{80ff2712db43bb62d699b18b72c471e21ed584f4}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Links.lean\#L#1}{\texttt{#2}}}
+\newcommand{\topline}[1]{{\small\color{teal}\textsc{TLCA 25}\hfill #1}\par{\color{teal}\hrule}\vspace{3mm}}
+\newcommand{\app}[1]{\overline C(#1)}
+\newcommand{\sz}[1]{\lvert#1\rvert}
+\begin{document}
+\topline{Closed fixed points under $\beta$ \quad 13 December 2026}
+{\LARGE\bfseries\color{ink}Which inputs does a Plotkin term identify?\par}
+
+Consider a list of pairs of closed untyped $\lambda$-terms. The \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=7}{construction of Statman and Barendregt} gives equal outputs on linked inputs. We prove a bound in the reverse direction. Each comparison of outputs gives a path using only list links and strictly smaller common reducts. We use $\beta$ alone.
+
+\sect{1\quad The theorem}
+Fix closed terms $E,s,d,t_0$. Put $t_{k+1}=s\,t_k$ and
+\[
+                P_k=E\,t_k,\qquad Q_k=E\,(d\,t_k)\qquad(k\ge0).
+\]
+Use $C$ defined on page 2. Write $\app X$ for the literal abstraction after its outermost application to $X$. Count one node per variable occurrence, application or binder, and work up to renaming bound variables. All substitutions avoid capture. Reductions may take place under binders.
+
+\textbf{Theorem.} Suppose $\app X\red R\leftarrow^{*}\app Y$ for closed $X,Y$. Then there is a finite path from $X$ to $Y$ with vertices among $X,Y$ and the literal $P_k,Q_k$. Each step in either direction is one of
+\[
+  P_k\longleftrightarrow Q_k,\qquad
+  U\red S\leftarrow^{*}V\quad\text{with}\quad\sz S<\sz R.
+\]
+Conversely any such path, even without the size bound, gives $C\,X\beq C\,Y$. Hence equality of outputs is exactly the least equivalence containing $\beta$ and the listed pairs. No arithmetic on the parameters is assumed.
+
+\textbf{Idea.} Give a source term weight one if it is reachable from $X$ by the allowed steps, zero otherwise. A stage moves the current term into its tail and introduces a listed one. Subtracting the latter's weight at the new position preserves the sum. At the given endpoint we can compare two visible terms by a smaller common reduct. We never need to decide reachability.
+
+\textbf{Example.} Let $e_i=\lambda x.x(x(\ldots x))$ with $i+1$ copies. Take $E=t_0=e_0$, $s=\lambda z.e_2$ and $d=\lambda z.e_1$. The list starts, up to conversion, with $(e_0,e_1)$ and $(e_2,e_1)$. The distinct normal forms $e_0,e_2$ have equal outputs by walking one link forward and the other backward.
+
+{\small\color{ink}Lean\quad \lean{152}{Vertex}\quad \lean{160}{Chain}\quad \lean{188}{extract}\quad \lean{239}{kernel}\quad \lean{289}{connected}}
+
+\newpage
+\topline{The reductions that generate the links}
+\sect{2\quad The term and the two expansions}
+Use left association and expand abbreviations before binding $a$. We follow \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=7}{Definition 2.3 and Proposition 2.4}, allowing arbitrary closed parameters.
+\[
+\begin{aligned}
+ A&=\lambda f\,g\,x\,y\,z.f\,x\,(a\,(E\,x))\,(f\,(s\,x)\,y\,(g\,(s\,x))\,z),\\
+ B&=\lambda f\,g\,x.f\,(s\,x)\,(a\,(E\,(d\,x)))\,(g\,(s\,x))\,(g\,x),\\
+ D&=\lambda x\,y.y\,(x\,x\,y),\qquad L=D\,D,\\
+ G&=L\,(\lambda u.B\,(L\,(\lambda v.A\,v\,u))\,u),\qquad F=L\,(\lambda u.A\,u\,G),\\
+ H_k(M,T)&=F\,t_k\,(a\,M)\,T,\qquad J_k(M)=H_k(M,G\,t_k),\\
+ C&=\lambda m\,a.J_0(m),\qquad \app X=\lambda a.J_0(X).
+\end{aligned}
+\]
+Call $H_k(M,T)$ a stage, with input $M$ and tail $T$. At level $k$ a tail may be $G\,t_k$, a variable, or $J_{k+1}(N)\,T$ with $T$ a tail at level $k$. All input terms in the comparison are closed vertices of the graph on page 1.
+
+In weak head reduction contract the first head redex, stopping at an exposed abstraction. The term $L\,V$ takes two steps to $V\,(L\,V)$, so $F,G$ take three steps to $A\,F\,G$ and $B\,F\,G$. The following paths take eight and six steps in total.
+\[
+\begin{aligned}
+ H_k(M,T)&\red H_k(P_k,J_{k+1}(M)\,T),\\
+ G\,t_k&\red J_{k+1}(Q_k)\,(G\,t_k).
+\end{aligned}
+\]
+Expanding the tail in $J_k(P_k)$ gives exactly the result of expanding the stage in $J_k(Q_k)$. Equality of $J_{k+1}(U)$ and $J_{k+1}(V)$ also gives equality at level $k$ by one stage expansion on each side. Descend to zero to realize every link. Congruence handles the other edges, proving the converse.
+
+\sect{3\quad The weight}
+Let $w$ be the weight on page 1. In particular $w(P_k)=w(Q_k)$. Give a variable or $G\,t_k$ value zero. A stage has value
+\[
+       w(M)-b_k+\operatorname{value}(T),\qquad b_0=0,\quad b_{k+1}=w(P_k).
+\]
+For a nonempty tail add the values of its first stage and the rest. Both expansions preserve value by substitution into this formula.
+
+{\small\color{ink}Lean\quad \lean{199}{advance}\quad \lean{205}{meet}\quad \lean{210}{lower}\quad \lean{226}{realize}\quad \lean{34}{travel}}
+
+\newpage
+\topline{Comparing two reductions to one endpoint}
+\sect{4\quad Why the two values agree}
+Take two stages or two tails at the same level with a common reduct $Z$ smaller than $R$. We prove equality of their source values by simultaneous induction on $\sz Z$. The statement includes open terms and any level. The source records keep the original inputs even when their reducts have changed.
+
+Use \href{\repo/blob/\rev/output/pdf/shorten.pdf}{exact weak head factorization}. A path to the specified $Z$ can take a weak head prefix followed by reductions only in the arguments and the body of the head abstraction. For a variable head only the arguments reduce. Each smaller comparison starts from a source, so we may factor its path again.
+
+\textbf{Stages.} Discard any complete blocks of eight steps on either side. The remaining outside level is still $k$. The stage endpoint has form $V\,T'$. By induction on the common last argument $T'$ the current tails have equal values.
+
+After zero to six steps of the next block the operator $V$ is an application with last argument $a\,S$. After seven it is an abstraction. These cases cannot mix. In the first case the two current inputs reduce to the same $S$ since the head $a$ cannot contract. This $S$ is closed and smaller than $R$. Hence these inputs are joined by an allowed edge and have equal weights.
+
+In the other case the operator before internal steps is
+\[
+               \lambda z.H_k(P_k,J_{k+1}(M)\,z).
+\]
+Open both operators with the same fresh variable. Their common body is smaller than $Z$. Each source body has value $w(P_k)-b_k+w(M)-b_{k+1}=w(M)-b_k$. Induction gives equal contributions. Adding the tail values finishes the stage case.
+
+\textbf{Tails.} A stage cannot reach an abstraction by the preceding head calculation. Thus a nonempty tail keeps its root. A variable meets only a variable. Before six steps on $G\,t_k$ its operator can still reach an abstraction, even after internal reductions by confluence. Such a stop cannot meet a nonempty tail. At six or more steps use the displayed expansion on page 2, preserving value. In two nonempty tails compare the smaller operators at $k+1$ and arguments at $k$. Add the results.
+
+Now $R=\lambda a.Z$ with $Z$ a common reduct of $J_0(X),J_0(Y)$. Thus $w(X)=w(Y)$. The empty path gives $w(X)=1$, so $Y$ is reachable. \hfill$\square$
+
+The bound applies to the individual joins. It gives no bound of the same size on a join obtained by combining a path, and no count of all fixed classes.
+
+{\small\color{ink}Lean\quad \lean{54}{readOp}\quad \lean{94}{split}\quad \lean{132}{compare}\quad \lean{140}{read}\quad \lean{252}{least}}
+\end{document}

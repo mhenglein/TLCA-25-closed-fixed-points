@@ -948,6 +948,31 @@
       "reviews": [
         "reviews/A026.md"
       ]
+    },
+    {
+      "id": "C021",
+      "title": "The exact classifier kernel and a path of smaller common reducts",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "unassigned",
+      "next_step": "Can the joining subterms be made disjoint, and can their ordering be recovered?",
+      "depends_on": [
+        "A022",
+        "A024",
+        "A025",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Links.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/audit.json",
+        "output/pdf/links.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C021.md"
+      ]
     }
   ]
 }
