@@ -287,3 +287,142 @@ seeks, a contradiction. Thus it succeeds and pᵢ = rᵢ coordinatewise.
 Conversion in the certified equations finishes the proof. This second
 search avoids any inference of a particular representative from E at
 a diagonal or transposed pair.
+
+## 6. The equations in the other direction
+
+There is also one term G with possible free variables a,b and m
+pairs of raw arguments rᵢ = (xᵢ,yᵢ). It satisfies
+
+    G(a,b; p₁,…,pₘ)                     = U T(a,b)     with a,b free,
+    G(dᵢ; p₁,…,pᵢ₋₁,(x,y),pᵢ₊₁,…,pₘ) = c(x,y)       with x,y free, for each i.
+
+Both families of equations can be supplied for the same arbitrary
+p₁,…,pₘ. Here dᵢ in the first two positions means the two components
+of dᵢ. All occurrences of a,b can again be taken inside disjoint raw T
+blocks in either order.
+
+First use the v of §4 with its search never succeeding. Take H of §1.
+For each i leave only group i free, with variables a,b, and substitute
+its defaults in all other groups. Fill x,y by the two terms of pᵢ,
+marking the individual occurrences so filled. Call the result Eᵢ.
+By §1 it converts to U T(a,b) as an open term. By confluence take
+a common reduct of all Eᵢ and U T(a,b), still open. Throughout the
+paths from Eᵢ the marked occurrences are zeros. Replacing their residuals
+by x,y replays the paths as in §3.
+
+These m histories can be separated. Choose outermost marked occurrences
+and reduce each one to some Sⱼ Kₗ for v. No other color can coincide
+with the outer one or remain inside, since a different selector term
+is equivalent to neither v nor v Kₗ, by the argument in §4. Propagate
+the open a,b blocks from U T(a,b) as well. A mark for a raw coordinate
+is closed so it cannot contain a shape with free slots. Conversely
+a shape with a,b as slots has no closed zero subterm. For the raw row
+use normality of W and the abstraction reducts of the application
+prefixes. The pending rows add only abstractions, applications ending in
+bare variables, and wrappers around shapes with variable slots. An
+application to a bare variable is open at its own root. The same is true
+of the variable application under a wrapper. This proves the exclusion
+by induction on the shape. Thus replacing the shapes by raw T in
+their corresponding order preserves each of the raw-coordinate groups.
+
+Replace the displayed raw-coordinate marks by their own xᵢ,yᵢ to get G.
+Restoring the pᵢ gives the common term up to conversion. Changing one
+pair of raw arguments to x,y replays the reduction from Eᵢ with that
+change. At a,b = dᵢ this is H with all groups at their defaults and
+x,y free, hence c(x,y). Finally use §5's outer search, now for both
+finite families of open equations. This proves the assertion for
+arbitrary pᵢ.
+
+## 7. Consequences and controls
+
+**A closed operation with an identity at any chosen datum.** Assume
+both C016 laws. For m = 2 choose p₁ = p₂ = p. Combine the §1 terms
+for U and V at raw arguments p into a T with those two slots. To give
+each of the two groups a single input X, replace its raw T blocks by X
+or L X according to their orientation, where L X = λz.z X. On slot
+inputs the replacements agree with the original blocks by reversal.
+Postcompose by R X = T(U X,V X), which lands in the data and fixes it.
+
+This gives a closed binary operation with values in the data on all
+closed inputs. With either input set to Z(p) the result at **any**
+other slot input T(a,b) is R T(a,b), since R is idempotent on closed
+inputs. In particular Z(p) is a two-sided identity on the data.
+One does not get a common operation with multiple distinct identities.
+The operation can depend on p. Likewise §6 at two equal p gives a
+term B with B(x,y,p) = c(x,y) = B(p,x,y), writing p as two arguments.
+These are open equations at a specified anchor. No value for a
+simultaneous change of two groups follows from the proof.
+
+**Why one cannot drop the equations away from the data.** Consider
+any C with the exact kernel and take U to be constant at c(I,I).
+The restricted range law holds, but even §1 for m = 1 at (I,e₁)
+is impossible. The two equations at their intersection would identify
+the two exceptional labels. Conversely the
+[finite test construction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/8eba123614b8df1ed27293840a8af3d371885c8b/notes/general-return.md)
+already warns against replacing the range premise by a fixed finite
+set of slot tests. That construction has the exact kernel and all
+the data equations, passes any prescribed finite tests after choosing
+its tag, and still gives infinitely many fixed classes overall.
+
+**A check on scope.** If the exact kernel is removed, the constant
+classifier and two maps all returning I have constant H and G and
+satisfy both return laws. In the other direction a single H at a
+single p cannot certify either law on all inputs. The argument has
+proved necessary equations. It has not proved that C016 is impossible,
+constructed a classifier with both laws or settled Q001.
+
+## 8. Verification boundary
+
+The three [scoped modules](../formal/FrontierResearch/OpenLabels/)
+at [170e891](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/170e8915e3a039184efbd056b9c1ff0ee84cd1d1)
+passed a clean one-worker build and individual kernel replay with Lean
+4.33.1. Of the 41 theorem statements, five require no axioms, four
+use only `propext` and 32 use `propext` and `Quot.sound`.
+The modules also have twelve definitions, one structure and one inductive
+relation. They are outside the shared audit at the base revision.
+
+* [Wait](../formal/FrontierResearch/OpenLabels/Wait.lean) gives the literal
+  reduction to F D P j, cofinality, zero and selector preservation.
+  `Continues` assumes normal counters and **directed** advance from the
+  decoded program. A repeating program satisfies it. An immediate
+  return of I fails for every counter sequence.
+* [Parts](../formal/FrontierResearch/OpenLabels/Parts.lean) proves
+  `cleanZero` for every finite number of wrappers and independently
+  advanced slots. `hasCore` locates W W in every shape. `erase` proves
+  that each reduct of a selected waiting term can reach a term with no
+  W W. It does not assert that the first reduct lacks this subterm.
+* [Fill](../formal/FrontierResearch/OpenLabels/Fill.lean) checks both
+  directions of replay with independently reduced zero arguments,
+  including substitution and reduction under binders. `labels` starts
+  with any finite family of reduction paths from instances of an
+  arbitrary C and gives one common open reduct of c(x,y), with separate
+  extensions of the paths and separate fillings of every occurrence.
+  There is no assumption that any occurrence survives.
+
+The program-index construction, λ-representation of bounded simulation,
+the interaction of the two sets of marks, the activation argument,
+and the open-equation theorems in §§1 and 6 are ordinary mathematics.
+No bounded search proves any of them. To repeat the scoped checks from
+`formal/` run
+
+```sh
+set -e
+export LEAN_NUM_THREADS=1
+lake env lean --version
+lake build +FrontierResearch.OpenLabels.Parts
+lake build +FrontierResearch.OpenLabels.Fill
+for unit in Wait Parts Fill
+do
+  mod="FrontierResearch.OpenLabels.$unit"
+  lake env leanchecker "$mod"
+  {
+    printf 'import %s\n' "$mod"
+    awk -v m="$mod" '/^theorem / {print "#check " m "." $2; print "#print axioms " m "." $2}' "FrontierResearch/OpenLabels/$unit.lean"
+  } | lake env lean --stdin
+done
+```
+
+See [issue 95](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/95)
+for source revisions and repository checks. Can the two open families
+force an equality between *different* labels, even though each individual
+intersection only says U Z(p) = c(p)?
