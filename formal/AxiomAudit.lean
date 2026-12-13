@@ -42,6 +42,11 @@ import FrontierResearch.TwoClasses.Range
 import FrontierResearch.TwoClasses.Gate
 import FrontierResearch.TwoClasses.Data
 import FrontierResearch.TwoClasses.Selectors
+import FrontierResearch.FixedDescent.Bridge
+import FrontierResearch.FixedDescent.CanonicalSeeds
+import FrontierResearch.FixedDescent.Descent
+import FrontierResearch.FixedDescent.Live
+import FrontierResearch.FixedDescent.Saturation
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -1173,3 +1178,72 @@ import FrontierResearch.TwoClasses.Selectors
 #print axioms FrontierResearch.TwoClasses.Selectors.fourInputs
 #print axioms FrontierResearch.TwoClasses.Selectors.rawAnchors
 #print axioms FrontierResearch.TwoClasses.Selectors.anyInput
+
+#print axioms FrontierResearch.FixedDescent.Bridge.Change
+#print axioms FrontierResearch.FixedDescent.Bridge.unchanged
+#print axioms FrontierResearch.FixedDescent.Bridge.changeTrack
+#print axioms FrontierResearch.FixedDescent.Bridge.CanReach
+#print axioms FrontierResearch.FixedDescent.Bridge.replay
+#print axioms FrontierResearch.FixedDescent.Bridge.Bridge
+#print axioms FrontierResearch.FixedDescent.Bridge.collision
+#print axioms FrontierResearch.FixedDescent.Bridge.separate
+#print axioms FrontierResearch.FixedDescent.Bridge.same
+#print axioms FrontierResearch.FixedDescent.Bridge.packUnder
+#print axioms FrontierResearch.FixedDescent.Bridge.abstractSites
+#print axioms FrontierResearch.FixedDescent.Bridge.oneChange
+#print axioms FrontierResearch.FixedDescent.Bridge.endpointIff
+#print axioms FrontierResearch.FixedDescent.Bridge.tagged
+#print axioms FrontierResearch.FixedDescent.Bridge.rigidWitness
+#print axioms FrontierResearch.FixedDescent.Bridge.noChangeNormal
+#print axioms FrontierResearch.FixedDescent.Bridge.identityNoBridge
+#print axioms FrontierResearch.FixedDescent.Bridge.identityHasBridge
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.step
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.program
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.choice
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.asFunction
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.isFpc
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.eval
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.iterate
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.e
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.required
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.fromSeed
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.allTerms
+#print axioms FrontierResearch.FixedDescent.CanonicalSeeds.constant
+#print axioms FrontierResearch.FixedDescent.Descent.arm
+#print axioms FrontierResearch.FixedDescent.Descent.diag
+#print axioms FrontierResearch.FixedDescent.Descent.choose
+#print axioms FrontierResearch.FixedDescent.Descent.unroll
+#print axioms FrontierResearch.FixedDescent.Descent.diagSub
+#print axioms FrontierResearch.FixedDescent.Descent.chooseFpc
+#print axioms FrontierResearch.FixedDescent.Descent.armAt
+#print axioms FrontierResearch.FixedDescent.Descent.specialize
+#print axioms FrontierResearch.FixedDescent.Descent.fails
+#print axioms FrontierResearch.FixedDescent.Descent.together
+#print axioms FrontierResearch.FixedDescent.Live.Paint
+#print axioms FrontierResearch.FixedDescent.Live.Ready
+#print axioms FrontierResearch.FixedDescent.Live.advance
+#print axioms FrontierResearch.FixedDescent.Live.live
+#print axioms FrontierResearch.FixedDescent.Live.Batch
+#print axioms FrontierResearch.FixedDescent.Live.collect
+#print axioms FrontierResearch.FixedDescent.Live.direct
+#print axioms FrontierResearch.FixedDescent.Live.simple
+#print axioms FrontierResearch.FixedDescent.Live.padded
+#print axioms FrontierResearch.FixedDescent.Live.recover
+#print axioms FrontierResearch.FixedDescent.Live.exactClass
+#print axioms FrontierResearch.FixedDescent.Live.generates
+#print axioms FrontierResearch.FixedDescent.Live.repeated
+#print axioms FrontierResearch.FixedDescent.Live.necessary
+#print axioms FrontierResearch.FixedDescent.Live.finitePaint
+#print axioms FrontierResearch.FixedDescent.Live.byDepthChoice
+#print axioms FrontierResearch.FixedDescent.Live.collapsed
+#print axioms FrontierResearch.FixedDescent.Saturation.reflectRen
+#print axioms FrontierResearch.FixedDescent.Saturation.preserveLacks
+#print axioms FrontierResearch.FixedDescent.Saturation.reflectLacks
+#print axioms FrontierResearch.FixedDescent.Saturation.Retains
+#print axioms FrontierResearch.FixedDescent.Saturation.InStage
+#print axioms FrontierResearch.FixedDescent.Saturation.InTail
+#print axioms FrontierResearch.FixedDescent.Saturation.retain
+#print axioms FrontierResearch.FixedDescent.Saturation.front
+#print axioms FrontierResearch.FixedDescent.Saturation.unavoidable
+#print axioms FrontierResearch.FixedDescent.Saturation.allFixed
+#print axioms FrontierResearch.FixedDescent.Saturation.exampleExists
