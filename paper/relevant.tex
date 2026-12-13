@@ -25,7 +25,7 @@ A $\lambda I$-term is a finite untyped term in which every abstraction uses its 
 
 \textbf{Theorem.} Let $F$ be closed and $F\beq G$ for some closed $\lambda I$-term $G$. Then there are countably infinitely many closed $X$ up to $\beta$-conversion satisfying $F\,X\beq X$.
 
-The restriction is on $G$. Our points belong to the full calculus. We allow reduction under binders, use capture-avoiding substitution and take bound names up to renaming. No $\eta$-rule is used. See \lean{15}{LambdaI} and \lean{273}{infiniteOfLambdaI}.
+The condition is syntactic and applies to the representative $G$. For instance $(\lambda u.I)\,I$ erases $u$ but reduces to $I=\lambda t.t$. Our points belong to the full calculus. We allow reduction under binders, use capture-avoiding substitution and take bound names up to renaming. No $\eta$-rule is used. See \lean{15}{LambdaI} and \lean{273}{infiniteOfLambdaI}.
 
 \sect{2\quad Put a label inside a fixed point}
 Let $s_0(t)=t$ and $s_{i+1}(t)=t\,s_i(t)$. Choose
@@ -62,13 +62,13 @@ Simply using different free variables as labels would leave the points open. Usi
 \]
 This is also the set before contraction. Substitution keeps every use of an inner binder, after renaming it away from the argument. Every copied abstraction of $A$ keeps its own uses. Binders outside the redex still see the same free variables. By induction, every reduct of $M$ is a $\lambda I$-term still using $x$. See \lean{49}{preserve} and \lean{72}{retained}.
 
-\textbf{Lift a reduction.} Follow the copies of $P_i$ inserted for $x$. A step inside such a copy leaves it unchanged. A step cannot use that copy as an abstraction to consume an outside argument. Every other step can be taken with the copies restored to $x$. In particular, a contraction containing copies in its body or argument lifts by the substitution identity
+\textbf{Lift a reduction.} Induct on its length, starting with $M[P_i/x]$. At a term $N[P_i/x]$, mark all the copies inserted for $x$. A step inside a mark leaves it unchanged. A disjoint step is already a step of $N$. A redex cannot use a mark as an abstraction to consume an outside argument. The only remaining case is a redex containing marks in its body or argument. Its contraction lifts by
 \[
    B[P_i/x]\,[A[P_i/x]/y]=(B[A/y])[P_i/x]
 \]
-with $y$ fresh for $x,P_i$. Thus every reduct of $M[P_i/x]$ is $N[P_i/x]$ for some $M\many N$. The \lean{132}{Filling.step} and \lean{160}{Filling.pull} proofs allow simultaneous contractions too.
+with $y$ fresh for $x,P_i$. Each use of $y$ receives a whole copy of the marked argument. This gives the next lifted term, even with duplication. Thus every reduct is $N[P_i/x]$ for some $M\many N$. The \lean{132}{Filling.step} and \lean{160}{Filling.pull} proofs allow simultaneous contractions too.
 
-\textbf{Read the label.} By \core{244}{churchRosser}, take a common reduct. It has two descriptions $N[P_i/x]$ and $N'[P_j/x]$. The first contains a whole copy of $P_i$, hence an occurrence of $\lambda z.e_i$ with unused binder. In the second description every abstraction outside inserted copies still uses its variable. Inside $P_j$ the \emph{only} unused binder is the one in $\lambda z.e_j$. Hence $e_i$ and $e_j$ coincide up to renaming. Counting their applications gives $i=j$. See \lean{181}{Filling.noVacuous}, \lean{200}{compare} and \lean{223}{separate}.
+\textbf{Read the label.} By \core{244}{churchRosser}, take a common reduct. It has two descriptions $N[P_i/x]$ and $N'[P_j/x]$. Since $N$ still uses $x$, the first contains a whole copy of $P_i$, hence an occurrence of $\lambda z.e_i$ with unused binder. In the second, $N'$ is in $\lambda I$ and inserting a closed term for $x$ destroys no bound occurrence. Inside $P_j$ the \emph{only} unused binder is the one in $\lambda z.e_j$. Hence $e_i$ and $e_j$ coincide up to renaming. Counting their applications gives $i=j$. See \lean{181}{Filling.noVacuous}, \lean{200}{compare} and \lean{223}{separate}.
 
 Apply the lemma to $D\,D\,x$. It uses $x$, and $D$ is in $\lambda I$. This proves \lean{257}{solutionInj}. Finite syntax gives the \core{415}{countable} upper bound. \hfill$\square$
 
