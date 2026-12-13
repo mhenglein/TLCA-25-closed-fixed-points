@@ -18,7 +18,7 @@
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\cg}{\mathcal{C}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
-\newcommand{\rev}{56ed795a60beab249c69897e8b92373d7296ac04}
+\newcommand{\rev}{a50a778eaf4fc20c8fb712338b8c772967f45e28}
 \newcommand{\lean}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\eh}[2]{\lean{EquationHistories}{#1}{#2}}
 \newcommand{\es}[2]{\lean{EquationStreams}{#1}{#2}}
@@ -46,8 +46,11 @@ distinct normal forms give infinitely many classes.
 
 For equations $E$, write $\cg(E)$ for the least equivalence on closed terms
 containing $\beta$ and $E$ and compatible with application in both arguments.
-This permits all closed contexts by abstraction of the hole. A pair is
-\emph{protected} if its two terms stay unequal in this relation.
+For a context $U$ with at most $z$ free,
+an equality $a=b$ in this relation gives $(\lambda z.U)a=(\lambda z.U)b$.
+Contract both applications to get $U[z:=a]=U[z:=b]$. This works even
+for repeated occurrences under binders because $a,b$ are closed.
+A pair is \emph{protected} if its terms stay unequal in this relation.
 
 A history $x_0,x_1,\ldots$ satisfies $F x_{j+1}\beq x_j$. Its complete orbit
 includes all forward iterates $F^m x_0$, with $F^0 x=x$. Two orbits meet
@@ -101,8 +104,9 @@ for the returned $W$. Here is the precise recursion principle. Use the
 precomplete numbering $n\mapsto[E\bar n]_\beta$ of closed classes
 \cite[pp.~3--4, Thm.~3.3]{bt}, with Church numerals $\bar n$. On input $n$
 form the syntax of $E\bar n$, perform the search, then find an index $m$
-for the answer by enumerating conversion proofs. The cited theorem gives
-$n$ whose class equals that of the output if defined. Put $Z=E\bar n$.
+for the answer by enumerating conversion proofs. Let $\psi$ be this partial
+program and $b$ an index of it. With $f$ from Theorem~3.3 take $n=f(b)$.
+If $\psi(n)$ is defined, $E\bar n\beq E\,\overline{\psi(n)}$. Put $Z=E\bar n$.
 A success would make the added equation a $\beta$-equality, contradicting
 the choice of $D$. Hence there is no success.
 \end{proof}
@@ -172,7 +176,8 @@ Backward induction gives $G T_i\beq T_i$, using $F w_i\beq w_i$.
 For $t=R T_0$ we get $H t\beq t$. In $\cg(s_0=t)$, the equation $e$
 follows. Also $s_j=q^j t=t$ for all $j$, so $x_{ij}=c_i(T_0)=w_i$ for
 $i<N$. This realizes every premise of the proof and contradicts
-Lemma~\ref{delay}. No computability of the assignment is needed.
+Lemma~\ref{delay}. The sequence $w$ can be noncomputable. The term $t$
+depends on the finite proof. No one term must encode the entire assignment.
 
 If two different rows were equal in $\cg(\{e\})$, assigning them $A$ and
 $B$ would identify the protected pair. A meeting in pure $\beta$ would
@@ -231,14 +236,15 @@ the premise of Corollary~\ref{criterion} in general nor a finite example above o
 
 \section{Lean verification}
 
-The Lean 4.33.1 proofs at \texttt{56ed795} use a concrete tree checker
+The Lean 4.33.1 proofs at \texttt{a50a778} use a concrete tree checker
 (\eqn{55}{sound}, \eqn{87}{complete}) and an explicit search in place of
 the abstract numbering theorem. See \eqn{220}{shield}, \eqn{261}{finite},
 \eh{66}{history} and \eh{120}{realize}. Theorem~\ref{main} uses
 \eh{198}{pair} and \eh{214}{finite} in \texttt{EquationHistories}.
 The corollary, the restriction and the example are
 \eh{249}{infinite}, \eh{228}{conflict} and \es{195}{omegaExample}.
-The two-input application is \eh{261}{returning}.
+See also \eh{261}{returning} and \eh{278}{inContext}. The implication
+from $e$ to $p s_0=G(p s_0)$ is \eh{284}{firstColumn}.
 Finiteness here excludes an infinite sequence of pairwise inequivalent
 solutions. This agrees with finite cardinality since syntax is countable.
 
