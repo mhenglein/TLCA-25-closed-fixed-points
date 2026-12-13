@@ -8,6 +8,7 @@ import FrontierResearch.Recurrence
 import FrontierResearch.Generator
 import FrontierResearch.AllPoints
 import FrontierResearch.Contexts
+import FrontierResearch.Address
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -361,3 +362,36 @@ import FrontierResearch.Contexts
 #print axioms FrontierResearch.Contexts.restore
 #print axioms FrontierResearch.Contexts.projectionSeparates
 #print axioms FrontierResearch.Contexts.strictExample
+#print axioms FrontierResearch.Address.inertStep
+#print axioms FrontierResearch.Address.atUnique
+#print axioms FrontierResearch.Address.atSub
+#print axioms FrontierResearch.Address.atStep
+#print axioms FrontierResearch.Address.atRed
+#print axioms FrontierResearch.Address.insertSub
+#print axioms FrontierResearch.Address.applyBody
+#print axioms FrontierResearch.Address.callSub
+#print axioms FrontierResearch.Address.startFixed
+#print axioms FrontierResearch.Address.lamRed
+#print axioms FrontierResearch.Address.armRed
+#print axioms FrontierResearch.Address.enter
+#print axioms FrontierResearch.Address.stateStep
+#print axioms FrontierResearch.Address.stateRed
+#print axioms FrontierResearch.Address.cannotLayer
+#print axioms FrontierResearch.Address.pairActive
+#print axioms FrontierResearch.Address.readTag
+#print axioms FrontierResearch.Address.stateUnique
+#print axioms FrontierResearch.Address.startInj
+#print axioms FrontierResearch.Address.infinite
+#print axioms FrontierResearch.Address.applied
+#print axioms FrontierResearch.Address.inertRen
+#print axioms FrontierResearch.Address.inertAppStep
+#print axioms FrontierResearch.Address.inertApp
+#print axioms FrontierResearch.Address.inertVar
+#print axioms FrontierResearch.Address.etaInsert
+#print axioms FrontierResearch.Address.lastArgument
+#print axioms FrontierResearch.Address.zeroFunction
+#print axioms FrontierResearch.Address.omegaInert
+#print axioms FrontierResearch.Address.hiddenExample
+#print axioms FrontierResearch.Address.twiceProtected
+#print axioms FrontierResearch.Address.twiceInfinite
+#print axioms FrontierResearch.Address.erasedControl
