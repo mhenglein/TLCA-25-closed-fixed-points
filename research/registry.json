@@ -3012,6 +3012,43 @@
       ]
     },
     {
+      "id": "A129",
+      "title": "The cost of joining delayed fixed points",
+      "status": "completed",
+      "path": "research/approaches/A129.md",
+      "owner": "unassigned",
+      "next_step": "Can one literal classifier have a repeated delayed class and an unlisted fixed class with only finitely many fixed classes overall?",
+      "depends_on": [
+        "A046",
+        "A047",
+        "A048",
+        "A062",
+        "A080",
+        "A106",
+        "A107",
+        "A120",
+        "C014",
+        "C021",
+        "C025"
+      ],
+      "evidence": [
+        "notes/join-cost.md",
+        "formal/FrontierResearch/JoinCost/Zero.lean",
+        "formal/FrontierResearch/JoinCost/Delay.lean",
+        "formal/FrontierResearch/JoinCost/Expose.lean",
+        "formal/FrontierResearch/JoinCost/Restart.lean",
+        "formal/FrontierResearch/JoinCost/Pair.lean",
+        "formal/FrontierResearch/JoinCost/Grid.lean",
+        "formal/FrontierResearch/JoinCost/Loss.lean",
+        "formal/FrontierResearch/JoinCost/Test.lean",
+        "formal/FrontierResearch/JoinCost/Ends.lean",
+        "formal/FrontierResearch/JoinCost/Average.lean"
+      ],
+      "reviews": [
+        "reviews/A129.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

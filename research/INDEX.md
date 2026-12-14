@@ -502,6 +502,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For finite fixed count must the entire fixed tree appear at some finite power on Ω?
 
+- [A129: The cost of joining delayed fixed points](../research/approaches/A129.md) (completed)
+  - Owner: unassigned
+  - Next: Can one literal classifier have a repeated delayed class and an unlisted fixed class with only finitely many fixed classes overall?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
