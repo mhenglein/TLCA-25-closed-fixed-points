@@ -233,3 +233,13 @@ Even this closure misses infinitely many spellings. Consider
 with n identity arguments. It converts to C by restoration. Every proper subterm is normal. No instance of a base can be normal since it converts to C, whose stage under the two binders continues head reduction indefinitely. A qualifying W must contain z since reduction cannot introduce a free variable. Consequently a closed base instance must occur literally, and the only possible occurrence is the root. But each open base already reaches a first abstraction in a fixed number of weak-head steps, unchanged by closed substitution. Finitely many bases give a uniform bound. The displayed term needs at least n+2 such steps, excluding a root match for large n.
 
 This proves a limitation of the menu description. It says nothing about whether a binary call using one of the missing spellings actually escapes A. The unrestricted count remains open.
+
+### Why a delay in the spelling need not pay for the next comparison
+
+A tempting way to escape A is to set
+
+    Rₕ x = (λu₁ … uₕ t a.a t) Iʰ x,        Gₕ = λx.H(Rₕ x).
+
+Then Gₕ =β C, and the binary point T at Gₕ reduces to H(Rₕ T) by §2. But after paying h rounds on Rₕ T a, the tag T may already have advanced in parallel to T′. Stripping a gives a smaller comparison from T′. To repeat the same argument we need it from T. Unlike §8, the tag here is the entire next point. There is no fresh delayed head around the reduced tag.
+
+The proposed general cost rule is false. For h ≥ 3 take t = (λu₁ … uₕ v.v) Iʰ I. Then Rₕ t a ≼ₕ₊₃ a I. Contract the h successive unused binders of each spine in parallel with their counterparts, then take three single steps. Yet t does **not** satisfy t ≼₃ I. Its only redex at each stage is the next spine contraction, and I is normal, so it needs h+1 rounds. This refutes subtracting h from the budget while retaining the literal tag. The [control](../experiments/records/E004.md) checks both orders for disjoint steps. It does not refute a more specific invariant on actual binary points.

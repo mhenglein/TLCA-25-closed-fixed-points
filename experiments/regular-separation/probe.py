@@ -430,11 +430,32 @@ def wrapper_control():
     return rows
 
 
+def simultaneous_control():
+    # Each pair of paths contracts disjoint redexes from the same source.
+    rows = []
+    for h in range(3, 8):
+        ids = [I] * h
+        tag = app(lam(h + 1, 0), *ids, I)
+        t = app(lam(h + 2, app(0, 1)), *ids, tag, 0)
+        for n in range(h, 0, -1):
+            p = (0,) * (n + 1)
+            q = (0, 1) + (0,) * n
+            need(p[:2] != q[:2], "overlap")
+            v = one(one(t, p), q)
+            need(v == one(one(t, q), p), "commutation")
+            t = v
+        need(head(one(t, (0, 1)), 2) == app(0, I), "stripped tag")
+        need(head(tag, h + 1) == I, "tag delay")
+        rows.append([h, h + 3, h + 1])
+    return rows
+
+
 def run():
     counts = exercise()
     return {"cases": counts, "regular": regular_control(5), "switch_lengths": flip_control(),
             "folds": loop_control(), "driver": driver_control(),
-            "restart": restart_control(), "wrappers": wrapper_control()}
+            "restart": restart_control(), "wrappers": wrapper_control(),
+            "simultaneous": simultaneous_control()}
 
 
 if __name__ == "__main__":
