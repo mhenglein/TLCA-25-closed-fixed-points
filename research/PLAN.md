@@ -562,3 +562,9 @@ Use a single repeated transposition to separate the anchors, then an enumerable 
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Result](approaches/A106.md) · [Checks](../reviews/A106.md)
 
 Double the number of rounds per iteration at a C012 collision and transfer the estimate to the second deep image. Test whether a collision can force one bound for every observation. Parallel times agree asymptotically at periodic points. Differences hidden under inactive heads still require another argument.
+
+### A107 · A fastest fixed class
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Result](approaches/A107.md) · [Review](../reviews/A107.md)
+
+Use complete developments to compare the times on four fillings of a context. A repeated probe value matches every other solution up to additive overhead. Any proposed exhaustive pair must contain a fastest point. Can one of the two fall arbitrarily far behind the other? The two-counter test shows why the ratio estimate alone would not answer this.

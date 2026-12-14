@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [A fastest class](research/approaches/A107.md) · [Proof](notes/fastest-point.md) · [Lean](formal/FrontierResearch/FastestPoint/Main.lean) · [Checks](reviews/A107.md)
+
+A finite count requires one fixed point matching all finite observations on each point in the second deep image within a constant extra time. The constant may depend on the point. If two fixed points each fall arbitrarily far behind the other, every three consecutive C012 probes contain a third class. A107 also adds a time bound to A106's depth theorem.
+
 14 December 2026 · [Observation depth](research/approaches/A106.md) · [Proof](notes/visible-recursion.md) · [Lean](formal/FrontierResearch/VisibleRecursion/Main.lean) · [Checks](reviews/A106.md)
 
 A finite fixed count forces sublinear iteration depth for finite observations at points in the second deep image. At periodic points it forces asymptotic agreement of minimum parallel times, uniformly in the observer and the view. An observer producing the two programs of §6 rules out finiteness. A single depth for all observations remains open.

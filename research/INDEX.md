@@ -426,6 +426,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does finiteness force one finite iterate on Ω to supply all observations, independently of the time required?
 
+- [A107: A fastest fixed class and three candidates for a third solution](../research/approaches/A107.md) (completed)
+  - Owner: unassigned
+  - Next: Can one solution fall arbitrarily far behind the fastest one when there are only finitely many fixed classes?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

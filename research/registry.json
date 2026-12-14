@@ -3352,6 +3352,37 @@
       "reviews": [
         "reviews/A106.md"
       ]
+    },
+    {
+      "id": "A107",
+      "title": "A fastest fixed class and three candidates for a third solution",
+      "status": "completed",
+      "path": "research/approaches/A107.md",
+      "owner": "unassigned",
+      "next_step": "Can one solution fall arbitrarily far behind the fastest one when there are only finitely many fixed classes?",
+      "depends_on": [
+        "A106",
+        "C004",
+        "C007",
+        "C008",
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "notes/fastest-point.md",
+        "formal/FrontierResearch/FastestPoint/Development.lean",
+        "formal/FrontierResearch/FastestPoint/Disjoint.lean",
+        "formal/FrontierResearch/FastestPoint/Grid.lean",
+        "formal/FrontierResearch/FastestPoint/Prepare.lean",
+        "formal/FrontierResearch/FastestPoint/Rectangle.lean",
+        "formal/FrontierResearch/FastestPoint/Speed.lean",
+        "formal/FrontierResearch/FastestPoint/Main.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A107.md"
+      ]
     }
   ]
 }
