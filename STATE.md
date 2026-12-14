@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · **Draft paused on codex/tlca25-coverage** · [How many programs are needed?](research/approaches/A102.md) · [Checks](reviews/A102.md) · Ordinary proof
+
+Take an enumerable family covering every single input of the local test. If r+1 is the shortest tuple with no common program, then n distinct sufficiently late A083 positions need exactly ⌈n/r⌉ program classes. This is a cover count. It does not give a new count of fixed classes. Requiring success at one extra position also lets the retraction test use a finite number of successful β-classes at a fixed tuple.
+
 14 December 2026 · [One context and two local inputs](research/approaches/A101.md) · [Ordinary proof](notes/one-context.md) · [Lean](formal/FrontierResearch/TwoInputs.lean#L60) · [Checks](reviews/A101.md)
 
 A retraction in C016 exists precisely when an enumerable family covers all zero inputs by the local test with only finitely many successful written programs at one input. In the A076 example each input admits a program, yet two explicit inputs exclude every common program. [Lean also gives a pair of zeros](formal/FrontierResearch/TwoZeros.lean#L117) with this property. On one tail of the A083 sequence, covering k distinct positions takes exactly k programs. This last inference is ordinary. No suitable family for an exact classifier is known here.

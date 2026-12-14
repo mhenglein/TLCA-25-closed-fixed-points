@@ -3232,6 +3232,30 @@
       "reviews": [
         "reviews/A101.md"
       ]
+    },
+    {
+      "id": "A102",
+      "title": "Counting the programs needed for a finite test",
+      "status": "proposed",
+      "path": "research/approaches/A102.md",
+      "owner": "unassigned",
+      "next_step": "Resume with clean reproduction and link checks before integration. With all programs admitted, can an exact classifier pass every pair by one program per pair but have a triple with no common program?",
+      "depends_on": [
+        "C016",
+        "A076",
+        "A083",
+        "A101"
+      ],
+      "evidence": [
+        "notes/zero-return.md",
+        "notes/one-context.md",
+        "formal/FrontierResearch/OneContext/Local.lean",
+        "formal/FrontierResearch/TwoZeros.lean",
+        "research/approaches/A101.md"
+      ],
+      "reviews": [
+        "reviews/A102.md"
+      ]
     }
   ]
 }

@@ -410,6 +410,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can an exact classifier admit a computably enumerable set of programs covering every pair of inputs by one program per pair, with only finitely many passing at one pair?
 
+- [A102: Counting the programs needed for a finite test](../research/approaches/A102.md) (proposed)
+  - Owner: unassigned
+  - Next: Resume with clean reproduction and link checks before integration. With all programs admitted, can an exact classifier pass every pair by one program per pair but have a triple with no common program?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

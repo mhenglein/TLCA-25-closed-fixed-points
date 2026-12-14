@@ -544,3 +544,9 @@ For finite solution sets, combine any finite list of parameter changes into one 
 14 December 2026 · [#133](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/133#issuecomment-7691407321) · [#135](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/135) · [Proof](approaches/A101.md) · [Checks](../reviews/A101.md)
 
 One directed change on data can realize a whole path under the return laws. Testing all tables certified on raw pairs remains insufficient. Use the local test at Ω to split the candidate, then use a fixed point to combine a mixed input with the second fixation. A second check lifts common success on every pair of zeros to every closed pair. A083 gives one cutoff for all programs in the example. The lead retains the question of covering pairs everywhere with finitely many successful codes at one pair.
+
+### A102 · Counting programs on a finite sample
+
+14 December 2026 · [#137](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/137) · [Proof](approaches/A102.md) · [Checks](../reviews/A102.md)
+
+Use a first failed simultaneous test to obtain one tail for all sample sizes in any enumerable family. In the other direction, append one argument while keeping a tuple fixed. With only finitely many successful program classes on that tuple, joint success infinitely often gives a retraction. Seek an exact classifier for which every pair admits a program.
