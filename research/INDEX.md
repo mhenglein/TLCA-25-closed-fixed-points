@@ -438,6 +438,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can two fixed classes force a return on every array satisfying the syntax cutoffs without a given test for distinct alternatives?
 
+- [A110: No finite list can guarantee a third fixed point](../research/approaches/A110.md) (completed)
+  - Owner: unassigned
+  - Next: Can one decide whether p f a b is an iterate of f on b given a symmetric proof of fixedness under f a = a and f b = b?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

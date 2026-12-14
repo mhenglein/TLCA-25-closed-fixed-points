@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Finite lists of guesses](research/approaches/A110.md) · [Proof](notes/finite-templates.md) · [Lean](formal/FrontierResearch/FiniteTemplates/Main.lean) · [Checks](reviews/A110.md)
+
+Given any finite list of programs p, a single F fixing distinct A,B sends every p F A B to A or B in one step while fixing infinitely many other classes. A method choosing programs from the syntax of the triple remains possible.
+
 14 December 2026 · [One array across operators](research/approaches/A109.md) · [Proof](notes/choice-orbits.md) · [Lean](formal/FrontierResearch/ChoiceOrbits/Main.lean) · [Checks](reviews/A109.md)
 
 Two distinct fixed classes give disjoint components from the same programs at every operator fixing both. An exact criterion permits independent assignments even at different operators. Forcing a return on every such array would make equality among fixed terms Turing complete. The latter implication is an ordinary proof. No general return is known.

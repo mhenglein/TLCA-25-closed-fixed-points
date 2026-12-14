@@ -36,6 +36,8 @@ A fixed point combinator Y makes a uniform choice for each F, satisfying `Y f =�
 
 **Two closed tests suffice for a related construction.** Suppose Y Ω and Y (Ω Ω) are each periodic under their respective inputs. All such Y agree at a single constructed operator C. Infinitely many other C-fixed classes remain out of reach even with arbitrarily long unary unfoldings. [Proof and strictness](notes/closed-choices.md) · [Lean](formal/FrontierResearch/ClosedChoices/Main.lean) · [Review](reviews/A108.md)
 
+Given two distinct fixed points, [no finite list of programs](notes/finite-templates.md) applied to the operator and both points can guarantee a third, even when infinitely many exist. [Lean](formal/FrontierResearch/FiniteTemplates/Main.lean#L96)
+
 Intrigila and Biasone proved the one-or-infinite alternative when a normal fixed point exists. Manzonetto, Polonsky, Saurin and Simonsen separated the open and closed questions. Their finite examples use sensible theories, which identify all unsolvable terms. They leave pure β open. Our construction uses a classifier based on Statman and Barendregt’s work on Plotkin terms. [Sources and scope](sources/README.md)
 
 In a finite counterexample, [every solution would have to generate each closed term as a subterm of some reduct](research/claims/C006.md). The [stream](research/approaches/A033.md) and [orbit](research/approaches/A034.md) arguments explain why restricted counts and infinite orbits still leave the question open. These are reviewed mathematical arguments outside Lean. [Current state](STATE.md) · [Research index](research/INDEX.md) · [Open question](research/questions/Q001.md) · [Plan](research/PLAN.md)

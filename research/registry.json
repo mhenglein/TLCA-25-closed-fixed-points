@@ -3437,6 +3437,35 @@
       "reviews": [
         "reviews/A109.md"
       ]
+    },
+    {
+      "id": "A110",
+      "title": "No finite list can guarantee a third fixed point",
+      "status": "completed",
+      "path": "research/approaches/A110.md",
+      "owner": "unassigned",
+      "next_step": "Can one decide whether p f a b is an iterate of f on b given a symmetric proof of fixedness under f a = a and f b = b?",
+      "depends_on": [
+        "C021",
+        "A052",
+        "A108"
+      ],
+      "evidence": [
+        "notes/finite-templates.md",
+        "formal/FrontierResearch/FiniteTemplates/Guard.lean",
+        "formal/FrontierResearch/FiniteTemplates/Mask.lean",
+        "formal/FrontierResearch/FiniteTemplates/Expose.lean",
+        "formal/FrontierResearch/FiniteTemplates/Term.lean",
+        "formal/FrontierResearch/FiniteTemplates/Program.lean",
+        "formal/FrontierResearch/FiniteTemplates/Descent.lean",
+        "formal/FrontierResearch/FiniteTemplates/Separate.lean",
+        "formal/FrontierResearch/FiniteTemplates/Print.lean",
+        "formal/FrontierResearch/FiniteTemplates/Family.lean",
+        "formal/FrontierResearch/FiniteTemplates/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A110.md"
+      ]
     }
   ]
 }
