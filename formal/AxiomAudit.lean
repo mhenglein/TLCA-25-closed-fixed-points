@@ -315,6 +315,13 @@ import FrontierResearch.VisibleRecursion.Rigidity
 import FrontierResearch.VisibleRecursion.Rates
 import FrontierResearch.VisibleRecursion.Main
 import FrontierResearch.VisibleRecursion.Layers
+import FrontierResearch.FastestPoint.Development
+import FrontierResearch.FastestPoint.Disjoint
+import FrontierResearch.FastestPoint.Grid
+import FrontierResearch.FastestPoint.Prepare
+import FrontierResearch.FastestPoint.Rectangle
+import FrontierResearch.FastestPoint.Speed
+import FrontierResearch.FastestPoint.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5701,3 +5708,78 @@ import FrontierResearch.VisibleRecursion.Layers
 #print axioms FrontierResearch.VisibleRecursion.Layers.distinct
 #print axioms FrontierResearch.VisibleRecursion.Layers.detects
 #print axioms FrontierResearch.VisibleRecursion.Layers.excludes
+#print axioms FrontierResearch.FastestPoint.Development.dev
+#print axioms FrontierResearch.FastestPoint.Development.devRen
+#print axioms FrontierResearch.FastestPoint.Development.all
+#print axioms FrontierResearch.FastestPoint.Development.finish
+#print axioms FrontierResearch.FastestPoint.Development.first
+#print axioms FrontierResearch.FastestPoint.Development.swap
+#print axioms FrontierResearch.FastestPoint.Development.separate
+#print axioms FrontierResearch.FastestPoint.Development.forkRen
+#print axioms FrontierResearch.FastestPoint.Development.forkUp
+#print axioms FrontierResearch.FastestPoint.Development.forkSub
+#print axioms FrontierResearch.FastestPoint.Development.contract
+#print axioms FrontierResearch.FastestPoint.Disjoint.top
+#print axioms FrontierResearch.FastestPoint.Disjoint.topRen
+#print axioms FrontierResearch.FastestPoint.Disjoint.Good
+#print axioms FrontierResearch.FastestPoint.Disjoint.exchange
+#print axioms FrontierResearch.FastestPoint.Disjoint.liftDev
+#print axioms FrontierResearch.FastestPoint.Disjoint.weaken
+#print axioms FrontierResearch.FastestPoint.Disjoint.exposed
+#print axioms FrontierResearch.FastestPoint.Disjoint.single
+#print axioms FrontierResearch.FastestPoint.Disjoint.put
+#print axioms FrontierResearch.FastestPoint.Disjoint.atPlug
+#print axioms FrontierResearch.FastestPoint.Disjoint.atUp
+#print axioms FrontierResearch.FastestPoint.Disjoint.insert
+#print axioms FrontierResearch.FastestPoint.Disjoint.takeOne
+#print axioms FrontierResearch.FastestPoint.Disjoint.follow
+#print axioms FrontierResearch.FastestPoint.Disjoint.branch
+#print axioms FrontierResearch.FastestPoint.Disjoint.advance
+#print axioms FrontierResearch.FastestPoint.Disjoint.preserve
+#print axioms FrontierResearch.FastestPoint.Grid.redex
+#print axioms FrontierResearch.FastestPoint.Grid.now
+#print axioms FrontierResearch.FastestPoint.Grid.advanceTime
+#print axioms FrontierResearch.FastestPoint.Grid.bothTimes
+#print axioms FrontierResearch.FastestPoint.Grid.cell
+#print axioms FrontierResearch.FastestPoint.Grid.row
+#print axioms FrontierResearch.FastestPoint.Grid.grid
+#print axioms FrontierResearch.FastestPoint.Prepare.act
+#print axioms FrontierResearch.FastestPoint.Prepare.actSub
+#print axioms FrontierResearch.FastestPoint.Prepare.actPar
+#print axioms FrontierResearch.FastestPoint.Prepare.actRed
+#print axioms FrontierResearch.FastestPoint.Prepare.actLift
+#print axioms FrontierResearch.FastestPoint.Prepare.fillMask
+#print axioms FrontierResearch.FastestPoint.Prepare.actMask
+#print axioms FrontierResearch.FastestPoint.Prepare.project
+#print axioms FrontierResearch.FastestPoint.Prepare.hole
+#print axioms FrontierResearch.FastestPoint.Prepare.fillHole
+#print axioms FrontierResearch.FastestPoint.Prepare.useHole
+#print axioms FrontierResearch.FastestPoint.Prepare.pullImage
+#print axioms FrontierResearch.FastestPoint.Prepare.free
+#print axioms FrontierResearch.FastestPoint.Rectangle.holdLeft
+#print axioms FrontierResearch.FastestPoint.Rectangle.holdRight
+#print axioms FrontierResearch.FastestPoint.Rectangle.leftFill
+#print axioms FrontierResearch.FastestPoint.Rectangle.rightFill
+#print axioms FrontierResearch.FastestPoint.Rectangle.pairHole
+#print axioms FrontierResearch.FastestPoint.Rectangle.bothFill
+#print axioms FrontierResearch.FastestPoint.Rectangle.expand
+#print axioms FrontierResearch.FastestPoint.Rectangle.Image
+#print axioms FrontierResearch.FastestPoint.Rectangle.corners
+#print axioms FrontierResearch.FastestPoint.Rectangle.diagonal
+#print axioms FrontierResearch.FastestPoint.Speed.Ahead
+#print axioms FrontierResearch.FastestPoint.Speed.equivalent
+#print axioms FrontierResearch.FastestPoint.Speed.trans
+#print axioms FrontierResearch.FastestPoint.Speed.observe
+#print axioms FrontierResearch.FastestPoint.Speed.fastest
+#print axioms FrontierResearch.FastestPoint.Speed.transport
+#print axioms FrontierResearch.FastestPoint.Speed.timed
+#print axioms FrontierResearch.FastestPoint.Main.Fast
+#print axioms FrontierResearch.FastestPoint.Main.collision
+#print axioms FrontierResearch.FastestPoint.Main.repeated
+#print axioms FrontierResearch.FastestPoint.Main.necessary
+#print axioms FrontierResearch.FastestPoint.Main.noFast
+#print axioms FrontierResearch.FastestPoint.Main.sparse
+#print axioms FrontierResearch.FastestPoint.Main.indices
+#print axioms FrontierResearch.FastestPoint.Main.outside
+#print axioms FrontierResearch.FastestPoint.Main.third
+#print axioms FrontierResearch.FastestPoint.Main.remaining
