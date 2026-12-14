@@ -163,6 +163,13 @@ def mismatch(s, t, depth=3, fuel=32, nodes=256):
 
 def compare(s, t, limit=128, nodes=256, depth=3, fuel=32):
     """Return status and witness: two paths, a Böhm address or closure sizes."""
+    try:
+        return _compare(s, t, limit, nodes, depth, fuel)
+    except RecursionError:
+        return "UNKNOWN", "Python recursion limit"
+
+
+def _compare(s, t, limit, nodes, depth, fuel):
     if s == t:
         return "JOIN", ((), ())
     p = mismatch(s, t, depth, fuel, nodes)

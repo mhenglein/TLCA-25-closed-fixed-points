@@ -47,6 +47,8 @@ def check_basics():
     assert compare(((0, o),), ((0, I),)) == ("HEAD_CONFLICT", (0,))
     assert compare((I, I), I, limit=1)[0] == "UNKNOWN"
     assert compare((I, I), I, nodes=3)[0] == "UNKNOWN"
+    # A large explicit cap can exceed Python's stack before the search cutoff.
+    assert compare(I, diagonal(I, 720), limit=1, nodes=5000, depth=0)[0] == "UNKNOWN"
     assert head((I, I), 0, 256) is None
     assert head((I, I), 1, 256) == (1, 0, ())
     # A repeated head with a growing stack. Explicit independent replay.

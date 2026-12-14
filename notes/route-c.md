@@ -5,7 +5,8 @@ Start from the [problem](../research/problem.md) and [board](../STATE.md).
 
 **Main restriction.** In a [finite counterexample](#what-any-finite-counterexample-must-contain),
 all but at most one fixed class must eventually retain arbitrarily many
-copies of every closed normal term. This does not settle the problem.
+copies of every closed normal term. The [stress test](#stress-test-for-the-restriction)
+shows why this condition alone cannot settle the problem.
 If two fixed classes exist, no Fⁿ x can lose the free x by reduction.
 Substituting either solution into an x-free reduct would identify them.
 
@@ -219,16 +220,23 @@ use distinct normal tags Nⱼ containing all of them, for example
 If X and Y are inequivalent fixed points with avoidable A and B
 respectively, put both A and B in every tag. Suppose two different
 Pⱼ have a common reduct R. Retain the two disjoint groups of marks
-as above. **Replacing a group by a fixed point preserves the class
-obtained by making that change at the start of its path.** Indeed a
-marked contraction replays modulo β by Z =β F Z, and all other steps
-simply transport, erase or copy the replacements.
+as above. For **any finite path** starting with disjoint selected
+Pⱼ sites, replace just the tracked sites at each stage by a fixed Z.
+Consecutive modified terms are β-equivalent. An external step still
+contracts by the substitution argument above. At a marked root the
+change is Z to Hⱼ Q Nⱼ V I Z, equivalent by Z =β F Z. The new mark
+is immediately the whole Pⱼ in the last argument. Any lambda later
+exposed by the surrounding computation lies outside this leaf.
+No forward step out of Z is required. This proves the assertion by
+induction on the path, even when every site disappears.
 
-Replace the first group by X. The result R₁ equals X modulo β and
-still has the second group. Join R₁ with X, then reduce on to avoid A.
-No mark in the second group survives, since each tracked Pⱼ literally
-contains A. Replay that path replacing the second group by Y. It
-ends in the same class X. Thus replacing both groups in R gives X.
+On the first path alone replace the first group by X. The result R₁
+equals X modulo β. Its disjoint second group is intact. Start a **new**
+path at R₁ marking only these second sites. Join R₁ with X, then reduce
+on to avoid A. No mark survives, since each tracked Pⱼ contains A.
+Apply the stagewise argument with Z = Y to this new path. Its modified
+start is the simultaneous replacement in R and its end is unchanged.
+Thus replacing both groups in R gives X.
 Reversing the roles, using B, the very same simultaneous replacement
 gives Y. This contradicts X ≠β Y. Hence the Pⱼ are pairwise distinct.
 
@@ -236,9 +244,9 @@ Now let just X avoid A, with no lambda reduct. Take tags containing A.
 In the path from R₁ to the A-free term, distinguish the inserted X
 copies from the second group. Steps in these copies cannot expose
 a lambda to the surrounding term. Skip those steps and replay all
-outer steps starting instead from R with its first group unchanged,
-leaving the original first calls untouched except for copying or
-erasure. The second group still disappears. Replacing the second
+outer steps starting instead from R with the original first calls.
+We ignore any newly enabled redexes in or across these calls. The
+second group still disappears. Replacing the second
 group at the start by **any** fixed Z therefore gives the same class
 as R. The replay on the original second path gives Z, forcing a
 singleton. Thus here also two different Pⱼ cannot join.
@@ -260,3 +268,60 @@ Two controls change V to manufacture the other program via its v
 parameter. The resulting common term either duplicates and erases
 both calls or swaps them forever. These are tests for the marking
 argument, not collisions for the specific V encoding F above.
+
+## Stress test for the restriction
+
+Suppose again 1 < |S(F)| < ∞. The restriction on normal patterns also
+applies to the distinct images C[X] under any one closed context C
+with at least two fixed-point images. Put the two groups in C[R]. For distinct
+images, join to C[X] and C[Y] and continue to the missing patterns.
+Double replacement would give both images. If X has no lambda reduct,
+lifting through X instead gives C[Z] =β C[R] for every fixed Z.
+Thus a class whose image fails the restriction cannot have such a
+preimage if there are two distinct images.
+
+**Countertest.** The following F meets the normal-pattern requirement
+even after every such observation, yet has infinitely many fixed classes.
+Use H = T T, T = λt x y.t t y x as above. Let K = λx y.x and
+S = λx y z.x z (y z). Build L as a tree of stacks. A node beginning
+λk.k has four arguments, the stack top and three children which push
+S, push K or replace the top two by the second applied to the first.
+Use Church pairs, start with I as the empty tail, and leave malformed
+paths unrestricted. The [exact closed term](../experiments/route-c/patterns.py)
+uses self-application. Each postfix SK program has a finite address.
+Every closed normal A has one by bracket abstraction (identity SKK,
+constant K, application S). Its value reduces to A by confluence.
+The node and its ancestors have bound variable heads, so that occurrence
+of A is permanent once exposed. This is a **subterm**, not a reduct of
+the whole L. Every reduct of the exposed root still begins λk.k with
+four arguments. By confluence no reduct of L can have two initial lambdas.
+
+    E = Ω K             D = λa b.H (a a b) (a a b)
+    U = D D (E L)       F = λx.H x U
+    B = λa b.H (a a b) U
+    Xⱼ = B B (E Nⱼ)     Nⱼ = λb₁…bⱼ v.v,  j ≥ 1
+
+U →* H U U and Xⱼ →* H Xⱼ U. All solutions lack lambda reducts by
+the head cycle of H X U. To see persistence, use X =β H X (D D (E L)).
+In H x (D D z) every binder is used. This property and the free names
+survive every step, since no substitution discards an argument. The
+fillings X and E L cannot supply a lambda. By path replay, each reduct
+retains a copy of a reduct of E L. Pre-expose A in L first. This proves
+persistence. For C with two different fixed images, C[x] cannot reduce
+to an x-free term. Lifting through X thus retains a copy in C[X] too.
+
+To separate Xⱼ, replace E L and E Nⱼ throughout by two distinct free
+names. Again every binder is used and both fillers are inert. Every
+reduct retains both kinds. Its outermost subterms of shape E M are
+exactly the surviving fillers. Indeed an extra occurrence outside them
+would require the unused binder in the literal K of Ω K. The open term
+cannot supply K. Neither K nor Ω K can itself be a whole filler, and
+K is normal so cannot contain one. Thus the only possible outermost
+payloads are Nⱼ and reducts of L, and Nⱼ must occur. Since Nⱼ starts
+with at least two lambdas, two different indices have no common reduct.
+
+`python3 -B experiments/route-c/patterns.py` tests four stack addresses,
+four fixed-point joins and 96 reducts with independent one-step replay.
+This refutes sufficiency of the pattern test. It does not exhibit a
+finite counterexample. The remaining problem is to separate a genuine
+input dependency from arbitrary syntax manufactured inside F.
