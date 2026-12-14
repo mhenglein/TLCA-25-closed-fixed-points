@@ -454,6 +454,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Which periodic actions admit a representative given by a closed combinator?
 
+- [A114: A universal proper injection with n fixed anchors on codes](../research/approaches/A114.md) (completed)
+  - Owner: unassigned
+  - Next: Which unions of components containing both anchors at n = 2 admit a closed representative up to computable conjugacy?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

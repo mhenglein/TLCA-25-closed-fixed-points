@@ -3528,6 +3528,28 @@
       "reviews": [
         "reviews/A113.md"
       ]
+    },
+    {
+      "id": "A114",
+      "title": "A universal proper injection with n fixed anchors on codes",
+      "status": "completed",
+      "path": "research/approaches/A114.md",
+      "owner": "unassigned",
+      "next_step": "Which unions of components containing both anchors at n = 2 admit a closed representative up to computable conjugacy?",
+      "depends_on": [
+        "A006",
+        "A010",
+        "A014",
+        "C010",
+        "A111",
+        "A113"
+      ],
+      "evidence": [
+        "notes/universal-shift.md"
+      ],
+      "reviews": [
+        "reviews/A114.md"
+      ]
     }
   ]
 }

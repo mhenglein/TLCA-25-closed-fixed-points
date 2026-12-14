@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [A universal injection on codes](research/approaches/A114.md) · [Proof](notes/universal-shift.md) · [Checks](reviews/A114.md)
+
+One computable injection with n fixed points contains every computable injection on a c.e. quotient with that count as a union of whole components. Projecting the entire action while separating two fixed colors forces infinitely many cycles of every squarefree order above one. The count problem does not require this universality. The proof is ordinary.
+
 14 December 2026 · [Extending a periodic match](research/approaches/A113.md) · [Proof](notes/equivariant-numberings.md) · [Checks](reviews/A113.md)
 
 For proper injections a computable conjugacy on periodic classes extends to all closed β-classes. The extended map acts on syntax. Even when both operators are closed, no closed combinator need give the conjugacy. The example and extension theorem are ordinary arguments.

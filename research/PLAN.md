@@ -604,3 +604,9 @@ Require paired links on two copies of every slot. Allow one action on each infin
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697742767) · [Result](approaches/A113.md) · [Review](../reviews/A113.md)
 
 Alternate source and target names, preserving relative times through later identifications. Test mixed orientations by commanding a missed point, and test the need for surjectivity in the direct limit by diagonalizing against the time returned. Which periodic actions have any representative given by a closed combinator?
+
+### A114 · One computable injection for each count
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697963896) · [Result](approaches/A114.md) · [Review](../reviews/A114.md)
+
+Allow program columns of declared modulus, collapsing exactly the gcd-one directed cycles. Simulate a growing weighted graph with minimum height zero on free components. Check later changes of period, late fixed colors and what survives a projection. Which unions of components containing both anchors admit closed representatives?
