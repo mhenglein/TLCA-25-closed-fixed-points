@@ -103,8 +103,8 @@ may themselves contain $z$.
 Choose reductions to a common term. On the first path mark each
 inserted $zU$. Induct along the path. A step inside $zU'$ can only
 reduce $U'$ and leaves $U'\beq U$. Every other step lifts to the
-tree by the substitution fact. Marks thus stay disjoint and cover all
-free $z$'s. Reading each as $y$ instead projects to a reduction of
+tree by the substitution fact. Marks stay disjoint. All free $z$'s are covered,
+including those inside $U'$ which stay inside the enclosing mark. Reading each as $y$ instead projects to a reduction of
 $C[y]$, with internal steps omitted. At least one mark survives,
 since otherwise the projected reduct would be closed.
 
@@ -135,8 +135,7 @@ In the resulting tree encode application by a variable $b$ applied
 to the two codes, and the three leaves by variables $s,k,i$.
 Abstract $b,s,k,i$ to obtain $Q$. Take
 $P=\lambda a q.q\,(\lambda v w.vw)\,\mathrm S\,\mathrm K\,I\,a$.
-The code is normal since its applications have variable heads.
-Decoding follows by induction on the tree.
+Variable heads ensure normality of the code. Induction gives decoding.
 
 Put $V=\lambda v r y.y(vv\,I\,P\,Q)$, $B=VV$ and $D_L=B\,I\,P\,Q$.
 Then $B$ contracts to $\lambda r y.y(D_L)$, giving
@@ -160,9 +159,8 @@ even at marks later erased. Use a fresh $u$ and put
 Replace each mark of depth $e$ by $B_{d-e}$ throughout. An unfolding
 at depth $e$ has $e+1\le d$, so the unfolding rule becomes literal
 equality. Tree contractions still work by the substitution fact,
-since binders avoid $u$. At the start $B_d\,I\,P\,Q\beq L^{d+1}u$ by induction.
-The end still lacks $x$, even if marks survived. Substitute $I$ for
-$x$ along the same comparison to get (2).
+since binders avoid $u$. Ignore any extra redex a new abstraction creates. At the start $B_d\,I\,P\,Q\beq L^{d+1}u$ by induction.
+The end still lacks $x$. Substituting $I$ for $x$ thus gives (2).
 \end{proof}
 
 \section{A sequence of distinct closed solutions}
@@ -210,7 +208,7 @@ $E$ on Church numerals. Given $i$, search for a closed $c$ and a
 finite proof identifying $U,W$ under $E\bar i=c$. This is effective
 by enumerating conversion certificates and proof trees. If found,
 search for $j$ with $E\bar j\beq c$ and return $j$. For this partial
-computable map $\psi$, fix an index $e$ and let $f$ be the total
+computable map $\psi$, fix an index $e$ for $\psi$ and let $f$ be the total
 computable function of \cite[Thm.~3.3]{bt}. Set $i=f(e)$ and
 $b=E\bar i$. If the search succeeds then $\psi(i)$ is defined,
 so $\gamma(i)=\gamma(\psi(i))=[c]_\beta$. Hence $b\beq c$,
