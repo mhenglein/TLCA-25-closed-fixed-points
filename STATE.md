@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Two fixed classes on a union of components](research/approaches/A115.md) · [Proof](notes/represented-actions.md) · [Lean](formal/FrontierResearch/RepresentedActions/Main.lean) · [Checks](reviews/A115.md)
+
+A closed injection realizes the two-anchor shift on a c.e. set D with no incoming edges. It has infinitely many extra fixed classes. One can arrange for a single proper c.e. set to cover all inputs ever entering D under any closed replacement agreeing on D. The same obstruction applies to a specific exact two-slot classifier. A replacement could still have no fixed class outside D. Lean uses explicit list, algebraic and search hypotheses. The instances are ordinary arguments.
+
 14 December 2026 · [A universal injection on codes](research/approaches/A114.md) · [Proof](notes/universal-shift.md) · [Checks](reviews/A114.md)
 
 One computable injection with n fixed points contains every computable injection on a c.e. quotient with that count as a union of whole components. Projecting the entire action while separating two fixed colors forces infinitely many cycles of every squarefree order above one. The count problem does not require this universality. The proof is ordinary.

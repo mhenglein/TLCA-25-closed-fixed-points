@@ -3550,6 +3550,40 @@
       "reviews": [
         "reviews/A114.md"
       ]
+    },
+    {
+      "id": "A115",
+      "title": "Represented components and a single test covering collective return",
+      "status": "completed",
+      "path": "research/approaches/A115.md",
+      "owner": "unassigned",
+      "next_step": "Can another closed extension of the two-anchor shift have no fixed point on the complement?",
+      "depends_on": [
+        "A006",
+        "C016",
+        "C021",
+        "A083",
+        "A095",
+        "A113"
+      ],
+      "evidence": [
+        "notes/represented-actions.md",
+        "formal/FrontierResearch/RepresentedActions/Tags.lean",
+        "formal/FrontierResearch/RepresentedActions/Read.lean",
+        "formal/FrontierResearch/RepresentedActions/Cover.lean",
+        "formal/FrontierResearch/RepresentedActions/Range.lean",
+        "formal/FrontierResearch/RepresentedActions/Outside.lean",
+        "formal/FrontierResearch/RepresentedActions/TestPair.lean",
+        "formal/FrontierResearch/RepresentedActions/Trial.lean",
+        "formal/FrontierResearch/RepresentedActions/Barrier.lean",
+        "formal/FrontierResearch/RepresentedActions/Choice.lean",
+        "formal/FrontierResearch/RepresentedActions/Delay.lean",
+        "formal/FrontierResearch/RepresentedActions/Paths.lean",
+        "formal/FrontierResearch/RepresentedActions/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A115.md"
+      ]
     }
   ]
 }

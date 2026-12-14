@@ -610,3 +610,9 @@ Alternate source and target names, preserving relative times through later ident
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697963896) · [Result](approaches/A114.md) · [Review](../reviews/A114.md)
 
 Allow program columns of declared modulus, collapsing exactly the gcd-one directed cycles. Simulate a growing weighted graph with minimum height zero on free components. Check later changes of period, late fixed colors and what survives a projection. Which unions of components containing both anchors admit closed representatives?
+
+### A115 · Realizing actions on components
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7698114086) · [Result](approaches/A115.md) · [Review](../reviews/A115.md)
+
+Add unary and binary calls to the literal list and descend on common reducts. Test retractions by finite selection at a binary operation with readable solution cycles. Transfer to the two-slot range and test entry at arbitrary times, including zeros. Can an extension have no fixed point on the components it leaves outside?

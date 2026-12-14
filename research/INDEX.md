@@ -458,6 +458,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Which unions of components containing both anchors at n = 2 admit a closed representative up to computable conjugacy?
 
+- [A115: Represented components and a single test covering collective return](../research/approaches/A115.md) (completed)
+  - Owner: unassigned
+  - Next: Can another closed extension of the two-anchor shift have no fixed point on the complement?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
