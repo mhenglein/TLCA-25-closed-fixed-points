@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Recognizable differences](research/approaches/A112.md) · [Proof](notes/joint-transversals.md) · [Checks](reviews/A112.md)
+
+Two closed injections can have infinitely many common fixed classes and no computable infinite list of distinct ones. This persists with a closed operation pairing all answers and the positive alternative test of A109. The example concerns two equations. A bound on the size of induced matchings in the test gives a computable list. These are ordinary results.
+
 14 December 2026 · [Prescribed orbit meetings](research/approaches/A111.md) · [Proof](notes/orbit-equivalences.md) · [Checks](reviews/A111.md)
 
 Any computably enumerable equivalence can occur exactly as meeting of complete orbits of any F fixing two different classes. In a finite counterexample the orbits can also avoid any given uniform family of partial procedures for getting back to fixed classes, subject to the invariance and variation conditions in §2. The exact displacement result in §3 requires a periodic realization and, for a free vertex, a nonrepeating input. These are ordinary arguments.

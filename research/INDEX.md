@@ -446,6 +446,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Do two different fixed classes force some uniform family of partial procedures as in §2 to meet every complete orbit?
 
+- [A112: Recognizable differences without a computable transversal](../research/approaches/A112.md) (completed)
+  - Owner: unassigned
+  - Next: Can the entire fixed set of a single operator be infinite with no computable infinite list of distinct classes?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

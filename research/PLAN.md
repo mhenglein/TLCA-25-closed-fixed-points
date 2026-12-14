@@ -592,3 +592,9 @@ Choose a fresh rigid head for an arbitrary finite list, project reductions of th
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697542977) · [Result](approaches/A111.md) · [Review](../reviews/A111.md)
 
 Use finite approximations with one current term per component. Test early mergers with incompatible assignments and change to a supplied periodic realization on detecting a cycle. Check exact phases and partial procedures for producing fixed terms. Can a uniform family of such procedures meet every complete orbit?
+
+### A112 · Computing an infinite list of answers
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697830527) · [Result](approaches/A112.md) · [Review](../reviews/A112.md)
+
+Require paired links on two copies of every slot. Allow one action on each infinite c.e. set and prevent a return to the opposite slot using an acyclic graph between groups. Compare a bound on degree with a bound on induced matchings. Can an infinite fixed set of a single operator have no computable transversal?
