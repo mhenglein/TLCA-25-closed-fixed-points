@@ -29008,6 +29008,111 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.Reads",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.readFromOmega",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.pair",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.pairAt",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.fixes",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.separate",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Compare.cutoff",
+      "module": "FrontierResearch.Opposite.Compare",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.Stable",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.Reflects",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.individual",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.later",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.together",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.offData",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.many",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Opposite.Control.prevents",
+      "module": "FrontierResearch.Opposite.Control",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
