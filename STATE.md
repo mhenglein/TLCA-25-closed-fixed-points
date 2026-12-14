@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Predicting on slots](research/approaches/A141.md) · [Proof](notes/evaluation-in-slots.md) · [Lean](formal/FrontierResearch/SlotEvaluation/Completion.lean) · [Checks](reviews/A141.md)
+
+Both finite interpolation and existence of a return reduce to tests on slots. One closed term predicting an A118 run infinitely often at a suitably timed sequence of moving slots suffices for a return. Existence of such a predictor for some run at positive n is open.
+
 14 December 2026 · [Equations at a free fixed point](research/approaches/A140.md) · [Proof](notes/open-fixed-equations.md) · [Lean](formal/FrontierResearch/OpenFixedEquations/Runs.lean) · [Checks](reviews/A140.md)
 
 A uniform tagged call tests equations at every open solution. On the auxiliary image obtained by precomposing with that call, two local tests imply a retraction. At any positive n those tests eventually fail throughout an A118 run. The implication to the original data is open.

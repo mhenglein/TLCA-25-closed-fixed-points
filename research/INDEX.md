@@ -562,6 +562,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?
 
+- [A141: Prediction and evaluation at passive slots](../research/approaches/A141.md) (completed)
+  - Owner: unassigned
+  - Next: Can finite coverage force a predictor for one run on suitably timed universal slots?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
