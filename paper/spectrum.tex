@@ -36,16 +36,15 @@ implement this count, under one condition on a binary term $Q$.
 
 Use finite untyped $\lambda$-terms. All parameters and solutions are
 closed. Write $\fix(F)$ for the classes of $X$ with $F X\beq X$ under
-$\beta$-conversion alone, including reduction under binders. We use
-representatives to name classes and call $Q\,a$ the row at $a$. Write $Q\,a\,x$ for $(Q\,a)\,x$.
+$\beta$-conversion alone, including reduction under binders. We name classes by representatives. The row at $a$ is $Q\,a$, and $Q\,a\,x$ means $(Q\,a)\,x$.
 
 \begin{theorem}\label{main}
-Let $A\bne B$. Suppose
+Let $Q,A,B$ be closed, with $A\bne B$. Suppose
 \begin{equation}\label{rows}
     \fix(Q\,A)=\{A,B\},\qquad \fix(Q\,B)=\{B\}.
 \end{equation}
-For every $m\ge 0$ a closed term has precisely $m+1$ fixed classes.
-They encode the words $A^jB^{m-j}$ for $0\le j\le m$.
+For each $m\ge 0$ the closed term $C_m\,A$ of Section~2 has precisely
+$m+1$ fixed classes. They encode the words $A^jB^{m-j}$ for $0\le j\le m$.
 \end{theorem}
 
 For example, length two gives $AA,AB,BB$. The missing word $BA$
@@ -64,12 +63,15 @@ open solutions.
 
 We do not know if \eqref{rows} is realizable. An example with two
 fixed classes alone would give powers of two by taking independent
-products. Indeed, update each component of an $r$-tuple
-independently by that same term, using the projections of Section~2
-on nested pairs with a fixed end marker. Every fixed input is a tuple
-because it equals its output. Each of its $r$ letters has two choices,
-and projection separates all $2^r$ possibilities. This calculation
-alone misses three.
+products. For example, if $F$ has
+two fixed classes, use the pairs and projections of Section~2 to put
+\[
+ D_0=\lambda z.\id,\qquad D_{r+1}=\lambda z.\pair{F(pz)}{D_r(qz)}.
+\]
+Every solution for $D_{r+1}$ is a pair of a solution for $F$ and one
+for $D_r$, and conversely, by projection and congruence. Since $D_0$
+has one solution class, $D_r$ has $2^r$. This misses three and all
+other positive integers that are not powers of two.
 
 The second equality in \eqref{rows} is extra information.
 A positive answer for these two rows would settle the entire count
@@ -86,8 +88,7 @@ corresponding entries are convertible. Let $\id=\lambda x.x$. Define $C_m$ by th
  C_0 &= \lambda a z.\id,\\
  C_{m+1} &= \lambda a z.\pair{Q\,a\,(p z)}{C_m\,(p z)\,(q z)}.
 \end{align*}
-Encode the empty word by $\id$. Write $\pair{x}{t}$ for the word
-with first letter $x$ and encoded tail $t$.
+Encode the empty word by $\id$. Prepend $x$ to an encoded tail $t$ with $\pair{x}{t}$.
 
 \begin{lemma}\label{step}
 For every closed $a$ and $z$, we have $z\in\fix(C_{m+1}\,a)$ exactly
@@ -97,12 +98,12 @@ when there are $x,t$ such that
 \]
 \end{lemma}
 \begin{proof}
-A solution is convertible to its displayed output pair. Applying $p$
-and $q$ shows that $x=p z$ and $t=q z$ satisfy the two equations.
+Apply $p$ and $q$ to the equation between $z$ and its output pair.
+This shows that $x=p z$ and $t=q z$ satisfy the two equations.
 Substituting these equations back into the output shows
 $z\beq\pair{x}{t}$. Conversely the two equations reduce the output
 on the pair to that pair up to conversion. Congruence transfers
-fixedness to $z$. The projection argument requires fixedness of the input.
+fixedness to $z$. We do not assume $z\beq\pair{p z}{q z}$ for arbitrary $z$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
@@ -134,7 +135,7 @@ follows from the same two tests.
 \newpage
 \section{A test using iterates}
 
-Write $F^0z=z$ and $F^{j+1}z=F(F^jz)$. Suppose $A\bne B$ and a
+For a closed $F$ write $F^0z=z$ and $F^{j+1}z=F(F^jz)$. Suppose $A\bne B$ and a
 closed $P$ satisfies, for some $d,n\ge 0$ and every closed $z$,
 \begin{equation}\label{delay}
  P\,A\,z\beq F^d z,\qquad P\,B\,(F^n z)\beq B.
