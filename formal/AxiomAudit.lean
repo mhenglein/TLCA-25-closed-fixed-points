@@ -347,6 +347,18 @@ import FrontierResearch.FiniteTemplates.Separate
 import FrontierResearch.FiniteTemplates.Print
 import FrontierResearch.FiniteTemplates.Family
 import FrontierResearch.FiniteTemplates.Main
+import FrontierResearch.RepresentedActions.Tags
+import FrontierResearch.RepresentedActions.Read
+import FrontierResearch.RepresentedActions.Cover
+import FrontierResearch.RepresentedActions.Range
+import FrontierResearch.RepresentedActions.Outside
+import FrontierResearch.RepresentedActions.TestPair
+import FrontierResearch.RepresentedActions.Trial
+import FrontierResearch.RepresentedActions.Barrier
+import FrontierResearch.RepresentedActions.Choice
+import FrontierResearch.RepresentedActions.Delay
+import FrontierResearch.RepresentedActions.Paths
+import FrontierResearch.RepresentedActions.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6090,3 +6102,130 @@ import FrontierResearch.FiniteTemplates.Main
 #print axioms FrontierResearch.FiniteTemplates.Main.after
 #print axioms FrontierResearch.FiniteTemplates.Main.periodic
 #print axioms FrontierResearch.FiniteTemplates.Main.defeat
+#print axioms FrontierResearch.RepresentedActions.Tags.dataTag
+#print axioms FrontierResearch.RepresentedActions.Tags.stepTag
+#print axioms FrontierResearch.RepresentedActions.Tags.pairTag
+#print axioms FrontierResearch.RepresentedActions.Tags.lab
+#print axioms FrontierResearch.RepresentedActions.Tags.copy
+#print axioms FrontierResearch.RepresentedActions.Tags.inside
+#print axioms FrontierResearch.RepresentedActions.Tags.action
+#print axioms FrontierResearch.RepresentedActions.Tags.binary
+#print axioms FrontierResearch.RepresentedActions.Tags.unary
+#print axioms FrontierResearch.RepresentedActions.Tags.binaryAt
+#print axioms FrontierResearch.RepresentedActions.Tags.congrJ
+#print axioms FrontierResearch.RepresentedActions.Tags.boxed
+#print axioms FrontierResearch.RepresentedActions.Tags.Lower
+#print axioms FrontierResearch.RepresentedActions.Tags.exposed
+#print axioms FrontierResearch.RepresentedActions.Read.Source
+#print axioms FrontierResearch.RepresentedActions.Read.vertex
+#print axioms FrontierResearch.RepresentedActions.Read.split
+#print axioms FrontierResearch.RepresentedActions.Read.walk
+#print axioms FrontierResearch.RepresentedActions.Read.same
+#print axioms FrontierResearch.RepresentedActions.Read.reflect
+#print axioms FrontierResearch.RepresentedActions.Read.faithful
+#print axioms FrontierResearch.RepresentedActions.Cover.present
+#print axioms FrontierResearch.RepresentedActions.Cover.label
+#print axioms FrontierResearch.RepresentedActions.Cover.eq
+#print axioms FrontierResearch.RepresentedActions.Cover.step
+#print axioms FrontierResearch.RepresentedActions.Cover.combine
+#print axioms FrontierResearch.RepresentedActions.Cover.power
+#print axioms FrontierResearch.RepresentedActions.Cover.iterate
+#print axioms FrontierResearch.RepresentedActions.Cover.periodic
+#print axioms FrontierResearch.RepresentedActions.Range.ToData
+#print axioms FrontierResearch.RepresentedActions.Range.listed
+#print axioms FrontierResearch.RepresentedActions.Range.route
+#print axioms FrontierResearch.RepresentedActions.Range.tagsApart
+#print axioms FrontierResearch.RepresentedActions.Range.reached
+#print axioms FrontierResearch.RepresentedActions.Range.backward
+#print axioms FrontierResearch.RepresentedActions.Range.forward
+#print axioms FrontierResearch.RepresentedActions.Range.along
+#print axioms FrontierResearch.RepresentedActions.Range.component
+#print axioms FrontierResearch.RepresentedActions.Range.cancelOutside
+#print axioms FrontierResearch.RepresentedActions.Range.preimage
+#print axioms FrontierResearch.RepresentedActions.Range.injection
+#print axioms FrontierResearch.RepresentedActions.Outside.template
+#print axioms FrontierResearch.RepresentedActions.Outside.seed
+#print axioms FrontierResearch.RepresentedActions.Outside.out
+#print axioms FrontierResearch.RepresentedActions.Outside.seedFixed
+#print axioms FrontierResearch.RepresentedActions.Outside.past
+#print axioms FrontierResearch.RepresentedActions.Outside.disjoint
+#print axioms FrontierResearch.RepresentedActions.Outside.miss
+#print axioms FrontierResearch.RepresentedActions.Outside.diff
+#print axioms FrontierResearch.RepresentedActions.Outside.distinct
+#print axioms FrontierResearch.RepresentedActions.Outside.outsideComponent
+#print axioms FrontierResearch.RepresentedActions.TestPair.Code
+#print axioms FrontierResearch.RepresentedActions.TestPair.Find
+#print axioms FrontierResearch.RepresentedActions.TestPair.first
+#print axioms FrontierResearch.RepresentedActions.TestPair.second
+#print axioms FrontierResearch.RepresentedActions.TestPair.lit
+#print axioms FrontierResearch.RepresentedActions.TestPair.app
+#print axioms FrontierResearch.RepresentedActions.TestPair.run
+#print axioms FrontierResearch.RepresentedActions.TestPair.eq
+#print axioms FrontierResearch.RepresentedActions.TestPair.both
+#print axioms FrontierResearch.RepresentedActions.TestPair.each
+#print axioms FrontierResearch.RepresentedActions.TestPair.existsRight
+#print axioms FrontierResearch.RepresentedActions.TestPair.avoid
+#print axioms FrontierResearch.RepresentedActions.Trial.Fixes
+#print axioms FrontierResearch.RepresentedActions.Trial.Reach
+#print axioms FrontierResearch.RepresentedActions.Trial.Sends
+#print axioms FrontierResearch.RepresentedActions.Trial.Selects
+#print axioms FrontierResearch.RepresentedActions.Trial.Accept
+#print axioms FrontierResearch.RepresentedActions.Trial.Fail
+#print axioms FrontierResearch.RepresentedActions.Trial.identity
+#print axioms FrontierResearch.RepresentedActions.Trial.fixedComp
+#print axioms FrontierResearch.RepresentedActions.Trial.moves
+#print axioms FrontierResearch.RepresentedActions.Trial.success
+#print axioms FrontierResearch.RepresentedActions.Trial.transfer
+#print axioms FrontierResearch.RepresentedActions.Trial.swap
+#print axioms FrontierResearch.RepresentedActions.Trial.Good
+#print axioms FrontierResearch.RepresentedActions.Trial.swapMoves
+#print axioms FrontierResearch.RepresentedActions.Trial.goodClosed
+#print axioms FrontierResearch.RepresentedActions.Trial.goodSearch
+#print axioms FrontierResearch.RepresentedActions.Barrier.Small
+#print axioms FrontierResearch.RepresentedActions.Barrier.shrink
+#print axioms FrontierResearch.RepresentedActions.Barrier.Try
+#print axioms FrontierResearch.RepresentedActions.Barrier.diagonal
+#print axioms FrontierResearch.RepresentedActions.Barrier.change
+#print axioms FrontierResearch.RepresentedActions.Barrier.find
+#print axioms FrontierResearch.RepresentedActions.Barrier.response
+#print axioms FrontierResearch.RepresentedActions.Barrier.answer
+#print axioms FrontierResearch.RepresentedActions.Barrier.start
+#print axioms FrontierResearch.RepresentedActions.Barrier.barrier
+#print axioms FrontierResearch.RepresentedActions.Barrier.tail
+#print axioms FrontierResearch.RepresentedActions.Choice.Solution
+#print axioms FrontierResearch.RepresentedActions.Choice.Unequal
+#print axioms FrontierResearch.RepresentedActions.Choice.stable
+#print axioms FrontierResearch.RepresentedActions.Choice.insideClosed
+#print axioms FrontierResearch.RepresentedActions.Choice.special
+#print axioms FrontierResearch.RepresentedActions.Choice.rows
+#print axioms FrontierResearch.RepresentedActions.Choice.rowsAt
+#print axioms FrontierResearch.RepresentedActions.Choice.useRow
+#print axioms FrontierResearch.RepresentedActions.Choice.read
+#print axioms FrontierResearch.RepresentedActions.Choice.three
+#print axioms FrontierResearch.RepresentedActions.Choice.small
+#print axioms FrontierResearch.RepresentedActions.Delay.restore
+#print axioms FrontierResearch.RepresentedActions.Delay.restoreAt
+#print axioms FrontierResearch.RepresentedActions.Delay.Preserves
+#print axioms FrontierResearch.RepresentedActions.Delay.restores
+#print axioms FrontierResearch.RepresentedActions.Delay.entered
+#print axioms FrontierResearch.RepresentedActions.Delay.Correct
+#print axioms FrontierResearch.RepresentedActions.Delay.Reversible
+#print axioms FrontierResearch.RepresentedActions.Delay.Basin
+#print axioms FrontierResearch.RepresentedActions.Delay.reaches
+#print axioms FrontierResearch.RepresentedActions.Delay.covered
+#print axioms FrontierResearch.RepresentedActions.Delay.uniform
+#print axioms FrontierResearch.RepresentedActions.Delay.follows
+#print axioms FrontierResearch.RepresentedActions.Delay.along
+#print axioms FrontierResearch.RepresentedActions.Paths.Hit
+#print axioms FrontierResearch.RepresentedActions.Paths.check
+#print axioms FrontierResearch.RepresentedActions.Paths.safe
+#print axioms FrontierResearch.RepresentedActions.Paths.meetsData
+#print axioms FrontierResearch.RepresentedActions.Paths.miss
+#print axioms FrontierResearch.RepresentedActions.Paths.family
+#print axioms FrontierResearch.RepresentedActions.Paths.free
+#print axioms FrontierResearch.RepresentedActions.Main.Pair
+#print axioms FrontierResearch.RepresentedActions.Main.copyFixed
+#print axioms FrontierResearch.RepresentedActions.Main.insideIff
+#print axioms FrontierResearch.RepresentedActions.Main.targets
+#print axioms FrontierResearch.RepresentedActions.Main.criterion
+#print axioms FrontierResearch.RepresentedActions.Main.actual
