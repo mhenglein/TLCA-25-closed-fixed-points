@@ -538,6 +538,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can both slots be computed indirectly while preserving strict descent and covering all other fixed classes?
 
+- [A135: Finite agreement on an entire copy of the inputs](../research/approaches/A135.md) (completed)
+  - Owner: unassigned
+  - Next: Can finite coverage force a run with a common finite bound on distinct answers at infinitely many A083 zeros?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

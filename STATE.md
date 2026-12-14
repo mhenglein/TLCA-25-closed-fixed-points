@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Finite agreement on copied inputs](research/approaches/A135.md) · [Proof](notes/interpolation-kernel.md) · [Lean](formal/FrontierResearch/InterpolationKernel/Limit.lean) · [Checks](reviews/A135.md)
+
+Given any pointwise settled A118 run, another such run has at most i distinct copied input classes where program i agrees arbitrarily late. This strengthens A122. For a different image even a common constant square permits such sequences. Whether some run for an exact classifier with two fixed data can have a representative is open.
+
 14 December 2026 · [Tagged calls at one anchor](research/approaches/A134.md) · [Proof](notes/anchored-tags.md) · [Lean](formal/FrontierResearch/AnchoredTags/Result.lean) · [Checks](reviews/A134.md)
 
 One exact list sends all direct tagged calls and every program passing A108 to the diagonal while keeping both anchors distinct. There are infinitely many fixed classes outside every productive component. Two inputs exclude any return to these data. The list construction and two-input proof are ordinary.

@@ -49582,6 +49582,835 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.cat",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.catBuild",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.atDepth",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.depthBuild",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.nonempty",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.raw",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.more",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.term",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.row",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.payload",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.termBuild",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.payloadBuild",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.pair",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.pairApply",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.run",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.applyRun",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.key",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.Prints",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.build",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Print.grow",
+      "module": "FrontierResearch.InterpolationKernel.Print",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.rowAt",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.same",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.retains",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.Earliest",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.existsEarliest",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.Has",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.change",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.hasBox",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.printed",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.tag",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Read.rowEq",
+      "module": "FrontierResearch.InterpolationKernel.Read",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.Board",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.bit",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.code",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.packRows",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.length",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.extract",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.keep",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.line",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.grid",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.cell",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.read",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.rows",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.sameGrid",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.Tends",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Matrix.stabilizes",
+      "module": "FrontierResearch.InterpolationKernel.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.Feed",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.goal",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.works",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.answer",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.approx",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.converges",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.Embeds",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.result",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Diagonal.rejects",
+      "module": "FrontierResearch.InterpolationKernel.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.put",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.get",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.faithful",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.view",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.gate",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.gateAt",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.opened",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.closed",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.encode",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.embeds",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.quote",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.quoteAt",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.request",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.requestAt",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.current",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.Settles",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.quoteLimit",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.requestLimit",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.every",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Gate.onCopy",
+      "module": "FrontierResearch.InterpolationKernel.Gate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.Keeps",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.comp",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.compAt",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.composed",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.test",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.localRun",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.mix",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.schedule",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.limit",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Compose.fixes",
+      "module": "FrontierResearch.InterpolationKernel.Compose",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Bounds.Limited",
+      "module": "FrontierResearch.InterpolationKernel.Bounds",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Bounds.fixedAnswer",
+      "module": "FrontierResearch.InterpolationKernel.Bounds",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Bounds.limited",
+      "module": "FrontierResearch.InterpolationKernel.Bounds",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Bounds.fresh",
+      "module": "FrontierResearch.InterpolationKernel.Bounds",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Bounds.noSingle",
+      "module": "FrontierResearch.InterpolationKernel.Bounds",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Limit.beforeAfter",
+      "module": "FrontierResearch.InterpolationKernel.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Limit.save",
+      "module": "FrontierResearch.InterpolationKernel.Limit",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Limit.Strong",
+      "module": "FrontierResearch.InterpolationKernel.Limit",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Limit.make",
+      "module": "FrontierResearch.InterpolationKernel.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Limit.criterion",
+      "module": "FrontierResearch.InterpolationKernel.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Limit.retracts",
+      "module": "FrontierResearch.InterpolationKernel.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.pack",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.reflects",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.start",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.enter",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.stage",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.apply",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.copied",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.choose",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.action",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.image",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.fixed",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.liftCount",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.maps",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.Bound",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.avoids",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.answers",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.all",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.control",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.returns",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.InterpolationKernel.Plain.single",
+      "module": "FrontierResearch.InterpolationKernel.Plain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
