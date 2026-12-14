@@ -6,7 +6,7 @@
 
 14 December 2026 · [Selected returns](research/approaches/A095.md) · [Ordinary construction](notes/anchor-rows.md) · [Lean](formal/FrontierResearch/AnchorRows/Alternatives.lean#L18) · [Checks](reviews/A095.md)
 
-For the two selected blocks, every closed fixed class is represented by A or B. This gives two precisely if A ≠β B. One allowed priority order forces A =β B. Whether another order separates them is open. Omitting even one block prevents a retraction onto all data for this family, even if both maps change.
+For the two selected blocks, every closed fixed class is represented by A or B. This gives two precisely if A ≠β B. One allowed priority order forces A =β B. Whether another order separates them is open. Omitting even one block prevents a retraction onto all data for this family, even if both maps change. [A separate test](research/approaches/A095.md#which-expressions-could-vary) excludes building a required varying family from the specified list operations. It leaves general binary terms open.
 
 14 December 2026 · [One pair for all later equations](research/approaches/A094.md) · [Lean](formal/FrontierResearch/GuardChain.lean#L108) · [Checks](reviews/A094.md)
 
