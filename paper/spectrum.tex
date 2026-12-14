@@ -413,9 +413,9 @@ Call an index safe if
 \end{equation}
 
 \begin{lemma}\label{glue}
-Let $i\ne j$ be safe. Give a term $M$ separate $i$- and $j$-markings,
-allowing overlap between the two systems. Write $M_i,M_j$ for their
-separate edits. With fresh variables $r,s$ there is an expression
+Let $i\ne j$ be safe. Give $M$ two markings. Marks of the same
+index are disjoint. An $i$-mark and a $j$-mark may be nested.
+Write $M_i,M_j$ for the separate edits. With fresh variables $r,s$ there is an expression
 $W(r,s)$ such that
 \[
  W(A,A)\beq M,\qquad W(B,A)\beq M_i,\qquad W(A,B)\beq M_j.
@@ -440,7 +440,8 @@ There are no further $i$-marks inside this one.
 
 Write $a',b'$ for the parameters after the $j$-edit. For $d=a,b$
 let $G_d=\lambda v.d_v$ where $d_v$ replaces each internal $j$-mark
-in $d$ by $E(v)$, with $v$ fresh. Each such mark $L_j(c,e)$ has
+in $d$ by $E(v)$, with $v$ fresh. Since both parameters are closed,
+$G_d$ is closed even when the surrounding term is open. Each such mark $L_j(c,e)$ has
 $c,e\beq A$. By \eqref{mix} it is convertible to
 $E(Q\,A\,(h_j(A)))\beq E(A)$. Thus $G_d A\beq d\beq A$ and
 $G_d B\beq d'$. Both new parameters are reachable.
@@ -479,8 +480,9 @@ $x\in\mathcal C\setminus\{A,B\}$ and a selector $k$ with
 $k(A)\beq k(B)\beq A$ such that $k(x)$ is outside $\mathcal D$ and
 fixed by $Q(H x)$. We have $H x\in\mathcal C$ by composition and
 $H x\bne B$ because $A\in\mathcal D$. If $H x\bne A$, we obtain the
-required other row within the image of $H$. But if $H x\beq A$, then
-$k(x)\beq B$. In that case the selector distinguishes two inputs
+required other row within the image of $H$. If $H x\beq A$, then
+$k(x)\in\fix(Q\,A)=\{A,B\}$. Since $A\in\mathcal D$ and
+$k(x)\notin\mathcal D$, we have $k(x)\beq B$. The selector then distinguishes two inputs
 of $H$ with the same image. One cannot drop this alternative in
 the argument. For instance, it is excluded if the only reachable
 preimage of $A$ is $A$ itself.
