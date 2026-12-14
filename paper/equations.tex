@@ -404,11 +404,13 @@ $s_i$. For each pair with cutoff $k\le i$, take all sets
  E=\{s_{r0}=t_r\mid k\le r<i\},\qquad t_r\text{ periodic for }H.
 \]
 Use $k=0$ for the additional finite list. There are finitely many
-tests because the syntax code is injective. For each, the choices of
-$E$ can be enumerated by finite period certificates. The premise
+pair tests at each stage because the syntax code is injective. For
+one test the family of finite sets $E$ may be infinite. Enumerate it
+using finite period certificates. The premise
 holds by the preceding stage, or by $a\bne b$ when $k=i$. The two
-searches preserve it through row $i$. Choosing which pairs are
-unequal here is classical.
+searches preserve it through row $i$. We use classical choice to
+select the true inequalities. No algorithm for this selection is
+assumed.
 
 Set $x_{ij}=p s_{ij}$. As in \S3, $q s_{ij}\beq s_{i,j+1}$ and
 $F x_{i,j+1}\beq x_{ij}$. On each assigned row choose its own $d>0$
@@ -420,6 +422,8 @@ all assignment equations on that row. A proof of collapse uses
 only finitely many rows. Use the invariant up to its last row,
 filling any gaps from $k$ with an $H$-fixed value. This contradicts
 the invariant. With no rows a collapse would already hold in $\beta$.
+The phase argument requires periodic histories. It makes no claim
+for arbitrary substitutions.
 \end{proof}
 
 \begin{corollary}\label{effective}
@@ -430,9 +434,10 @@ starts of such an array cannot be computable.
 For any computably enumerable $\beta$-closed set $P$ missing a
 periodic point $b$, only finitely many rows can meet $P$, even
 including all forward iterates. Otherwise take $a\in P$.
-By Statman and Barendregt \cite[Thm.~1.5(i)]{sb}, applied to the
-single block $P$, there is a closed $K$ with $K u\beq K a$ on $P$
-and $K b\bne K a$. Beyond the cutoff for $K a,K b$, a hit would
+We use the external partition theorem of Statman and Barendregt
+\cite[Thm.~1.5(i)]{sb}. A single enumerable $\beta$-closed block
+$P$ meets its hypotheses. The resulting closed $K$ has
+$K u\beq K a$ on $P$ and $K b\bne K a$. Beyond the cutoff for $K a,K b$, a hit would
 allow us to assign $b$ at the hitting time by rotating its cycle.
 Congruence would identify the protected pair.
 
@@ -449,7 +454,8 @@ Theorem~\ref{pure} then gives disjoint orbits outside their components.
 Every computably enumerable set of closed terms meeting infinitely
 many of these orbits must contain, up to conversion, every periodic
 point. This restricts which orbits can occur together in the array.
-It does not supply a new fixed class.
+It does not supply a new fixed class or decide whether a finite
+fixed set with more than one member is possible.
 
 \newpage
 \section{Lean verification}
