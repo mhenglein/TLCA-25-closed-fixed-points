@@ -490,6 +490,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does equation (4) hold for the literal image with a visible projection?
 
+- [A125: One depth for changes above a fixed tree](../research/approaches/A125.md) (completed)
+  - Owner: unassigned
+  - Next: For finite fixed count must the entire fixed tree appear at some finite power on Ω?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

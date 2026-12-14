@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [One depth above the fixed tree](research/approaches/A125.md) · [Proof](notes/uniform-views.md) · [Lean](formal/FrontierResearch/UniformViews/Cone.lean) · [Checks](reviews/A125.md)
+
+With finite fixed count, one power maps every extension of the fixed Lévy–Longo tree to that tree. The general tree statement is ordinary. Lean checks uniform times on the indicated parameter families and the arity test. The common depth from Ω for an infinite fixed tree remains open.
+
 14 December 2026 · [Settled ordinary answers](research/approaches/A122.md) · [Proof](notes/ordinary-limits.md) · [Lean](formal/FrontierResearch/OrdinaryLimits/Width.lean) · [Checks](reviews/A122.md)
 
 One finite bound on the answers over an A118 run at infinitely many A083 zeros forces a retraction among the entries. If any settled run exists, some settled runs have no closed representative. Coding and the change bound are ordinary proofs. No such settled run is known for an exact classifier with two fixed data.
