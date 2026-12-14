@@ -326,6 +326,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can all inputs be covered without any conflicting data hits, even after adding the proposed row?
 
+- [A081: Simultaneous assignments to cycles](../research/approaches/A081.md) (completed)
+  - Owner: unassigned
+  - Next: Can a protected pair selected after the array be identified by a periodic assignment?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -439,6 +443,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C028: Counting with a reversed singleton](../research/claims/C028.md) (established)
   - Owner: unassigned
   - Next: If only B occurs as a unit, can a map fixing both letters bring one value of T(A,A) to either letter?
+
+- [C029: Assigning cycles to complete orbits](../research/claims/C029.md) (established)
+  - Owner: unassigned
+  - Next: Can the common return-time restriction force a fixed class outside a proposed finite list?
 
 ## Experiments
 
