@@ -3012,6 +3012,107 @@
       ]
     },
     {
+      "id": "A126",
+      "title": "First uses of a recursive input",
+      "status": "completed",
+      "path": "research/approaches/A126.md",
+      "owner": "unassigned",
+      "next_step": "Can actual histories require many head contractions reproducing the opposite tag?",
+      "depends_on": [
+        "A031",
+        "A125"
+      ],
+      "evidence": [
+        "notes/first-uses.md"
+      ],
+      "reviews": [
+        "reviews/A126.md"
+      ]
+    },
+    {
+      "id": "A127",
+      "title": "Unequal entries at every depth of a diagonal classifier",
+      "status": "completed",
+      "path": "research/approaches/A127.md",
+      "owner": "unassigned",
+      "next_step": "Can a single closed term return the slow entries on the fast entries of one row without an open equation?",
+      "depends_on": [
+        "A027",
+        "A047",
+        "A080",
+        "C019",
+        "C021"
+      ],
+      "evidence": [
+        "notes/diagonal-test.md",
+        "formal/FrontierResearch/DiagonalTest/Steps.lean",
+        "formal/FrontierResearch/DiagonalTest/Cost.lean",
+        "formal/FrontierResearch/DiagonalTest/Stop.lean",
+        "formal/FrontierResearch/DiagonalTest/History.lean",
+        "formal/FrontierResearch/DiagonalTest/Distinct.lean",
+        "formal/FrontierResearch/DiagonalTest/Build.lean",
+        "formal/FrontierResearch/DiagonalTest/Compare.lean",
+        "formal/FrontierResearch/DiagonalTest/List.lean",
+        "formal/FrontierResearch/DiagonalTest/Family.lean",
+        "formal/FrontierResearch/DiagonalTest/Observer.lean"
+      ],
+      "reviews": [
+        "reviews/A127.md"
+      ]
+    },
+    {
+      "id": "A128",
+      "title": "A quadratic lower bound on demanded arguments",
+      "status": "completed",
+      "path": "research/approaches/A128.md",
+      "owner": "unassigned",
+      "next_step": "Can the repeated spines be forced with the terminal parameter still free?",
+      "depends_on": [
+        "A126"
+      ],
+      "evidence": [
+        "notes/demanded-seeds.md"
+      ],
+      "reviews": [
+        "reviews/A128.md"
+      ]
+    },
+    {
+      "id": "A130",
+      "title": "Forced arguments with the terminal variable free",
+      "status": "completed",
+      "path": "research/approaches/A130.md",
+      "owner": "unassigned",
+      "next_step": "Can the count require whole fixed point calls and cover permanently hidden arguments?",
+      "depends_on": [
+        "A128"
+      ],
+      "evidence": [
+        "notes/open-demand.md"
+      ],
+      "reviews": [
+        "reviews/A130.md"
+      ]
+    },
+    {
+      "id": "A131",
+      "title": "Complete calls and inputs hidden behind divergence",
+      "status": "completed",
+      "path": "research/approaches/A131.md",
+      "owner": "unassigned",
+      "next_step": "Can projection follow repeated consumption and return of a hidden argument?",
+      "depends_on": [
+        "A106",
+        "A130"
+      ],
+      "evidence": [
+        "notes/hidden-demand.md"
+      ],
+      "reviews": [
+        "reviews/A131.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

@@ -502,6 +502,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For finite fixed count must the entire fixed tree appear at some finite power on Ω?
 
+- [A126: First uses of a recursive input](../research/approaches/A126.md) (completed)
+  - Owner: unassigned
+  - Next: Can actual histories require many head contractions reproducing the opposite tag?
+
+- [A127: Unequal entries at every depth of a diagonal classifier](../research/approaches/A127.md) (completed)
+  - Owner: unassigned
+  - Next: Can a single closed term return the slow entries on the fast entries of one row without an open equation?
+
+- [A128: A quadratic lower bound on demanded arguments](../research/approaches/A128.md) (completed)
+  - Owner: unassigned
+  - Next: Can the repeated spines be forced with the terminal parameter still free?
+
+- [A130: Forced arguments with the terminal variable free](../research/approaches/A130.md) (completed)
+  - Owner: unassigned
+  - Next: Can the count require whole fixed point calls and cover permanently hidden arguments?
+
+- [A131: Complete calls and inputs hidden behind divergence](../research/approaches/A131.md) (completed)
+  - Owner: unassigned
+  - Next: Can projection follow repeated consumption and return of a hidden argument?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

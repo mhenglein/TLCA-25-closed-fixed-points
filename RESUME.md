@@ -1,12 +1,12 @@
 # TLCA 25 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/a502eb01f5a9d47bbecfdf7a8b2d610fba968819) · [Research issue](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Previous snapshot](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/9c8105ea4f3c8aaaa3f9bbb7fb7869b52e74920d)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/4c08b6662f87b152d15bd06aec66b9fe8d1aa37a) · [Research issue](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Previous snapshot](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/5bfd4353be51f37a02f10f9bb62cbb2f7e46d0a0)
 
-Main includes the verified work through `7e0af7ce256b8364a4c3f82e60857567e73f42f2` and supersedes the earlier draft for those results. This snapshot uses research revision `d0db9665710d0797ab5568b8747a056d0683050b` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `692f15741b0dd370040d6ca172394da65f69edc1` and supersedes the earlier draft for those results. This snapshot uses research revision `692f15741b0dd370040d6ca172394da65f69edc1`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Main includes A122, A124 and A125. Check the A126 finite-word bound against both substitutions, then verify what the infinite-stream control rules out. Rebuild the combined audit including the two-coordinate and periodic contributions. Reconcile the PLAN, STATE, registry and index from the research branch before integration. The original count is open.
+A131 proves a conditional tree bound. Trace an argument repeatedly consumed and returned by a divergent head. Test whether the position survives arbitrary reductions and rule out false descent through erasure. Audit the new ReturnedArguments files against the merged inventory including A127. The count remains open.
 
 ## Verification
 
@@ -20,11 +20,7 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/AxiomAudit.lean`
-- `formal/FrontierResearch/FirstUses/Enclosure.lean`
-- `formal/FrontierResearch/FirstUses/Labels.lean`
-- `formal/FrontierResearch/FirstUses/Rows.lean`
-- `formal/audit.json`
-- `notes/first-uses.md`
-- `research/approaches/A126.md`
-- `reviews/A126.md`
+- `formal/FrontierResearch/ReturnedArguments/Cycle.lean`
+- `formal/FrontierResearch/ReturnedArguments/Last.lean`
+- `formal/FrontierResearch/ReturnedArguments/Read.lean`
+- `formal/FrontierResearch/ReturnedArguments/Slots.lean`
