@@ -423,6 +423,15 @@ import FrontierResearch.AnchoredTags.Edge
 import FrontierResearch.AnchoredTags.Escape
 import FrontierResearch.AnchoredTags.Result
 import FrontierResearch.AnchoredTags.Image
+import FrontierResearch.InterpolationKernel.Print
+import FrontierResearch.InterpolationKernel.Read
+import FrontierResearch.InterpolationKernel.Matrix
+import FrontierResearch.InterpolationKernel.Diagonal
+import FrontierResearch.InterpolationKernel.Gate
+import FrontierResearch.InterpolationKernel.Compose
+import FrontierResearch.InterpolationKernel.Bounds
+import FrontierResearch.InterpolationKernel.Limit
+import FrontierResearch.InterpolationKernel.Plain
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6967,3 +6976,119 @@ import FrontierResearch.AnchoredTags.Image
 #print axioms FrontierResearch.AnchoredTags.Image.atAnchor
 #print axioms FrontierResearch.AnchoredTags.Image.hit
 #print axioms FrontierResearch.AnchoredTags.Image.iffData
+#print axioms FrontierResearch.InterpolationKernel.Print.cat
+#print axioms FrontierResearch.InterpolationKernel.Print.catBuild
+#print axioms FrontierResearch.InterpolationKernel.Print.atDepth
+#print axioms FrontierResearch.InterpolationKernel.Print.depthBuild
+#print axioms FrontierResearch.InterpolationKernel.Print.nonempty
+#print axioms FrontierResearch.InterpolationKernel.Print.raw
+#print axioms FrontierResearch.InterpolationKernel.Print.more
+#print axioms FrontierResearch.InterpolationKernel.Print.term
+#print axioms FrontierResearch.InterpolationKernel.Print.row
+#print axioms FrontierResearch.InterpolationKernel.Print.payload
+#print axioms FrontierResearch.InterpolationKernel.Print.termBuild
+#print axioms FrontierResearch.InterpolationKernel.Print.payloadBuild
+#print axioms FrontierResearch.InterpolationKernel.Print.pair
+#print axioms FrontierResearch.InterpolationKernel.Print.pairApply
+#print axioms FrontierResearch.InterpolationKernel.Print.run
+#print axioms FrontierResearch.InterpolationKernel.Print.applyRun
+#print axioms FrontierResearch.InterpolationKernel.Print.key
+#print axioms FrontierResearch.InterpolationKernel.Print.Prints
+#print axioms FrontierResearch.InterpolationKernel.Print.build
+#print axioms FrontierResearch.InterpolationKernel.Print.grow
+#print axioms FrontierResearch.InterpolationKernel.Read.rowAt
+#print axioms FrontierResearch.InterpolationKernel.Read.same
+#print axioms FrontierResearch.InterpolationKernel.Read.retains
+#print axioms FrontierResearch.InterpolationKernel.Read.Earliest
+#print axioms FrontierResearch.InterpolationKernel.Read.existsEarliest
+#print axioms FrontierResearch.InterpolationKernel.Read.Has
+#print axioms FrontierResearch.InterpolationKernel.Read.change
+#print axioms FrontierResearch.InterpolationKernel.Read.hasBox
+#print axioms FrontierResearch.InterpolationKernel.Read.printed
+#print axioms FrontierResearch.InterpolationKernel.Read.tag
+#print axioms FrontierResearch.InterpolationKernel.Read.rowEq
+#print axioms FrontierResearch.InterpolationKernel.Matrix.Board
+#print axioms FrontierResearch.InterpolationKernel.Matrix.bit
+#print axioms FrontierResearch.InterpolationKernel.Matrix.code
+#print axioms FrontierResearch.InterpolationKernel.Matrix.packRows
+#print axioms FrontierResearch.InterpolationKernel.Matrix.length
+#print axioms FrontierResearch.InterpolationKernel.Matrix.extract
+#print axioms FrontierResearch.InterpolationKernel.Matrix.keep
+#print axioms FrontierResearch.InterpolationKernel.Matrix.line
+#print axioms FrontierResearch.InterpolationKernel.Matrix.grid
+#print axioms FrontierResearch.InterpolationKernel.Matrix.cell
+#print axioms FrontierResearch.InterpolationKernel.Matrix.read
+#print axioms FrontierResearch.InterpolationKernel.Matrix.rows
+#print axioms FrontierResearch.InterpolationKernel.Matrix.sameGrid
+#print axioms FrontierResearch.InterpolationKernel.Matrix.Tends
+#print axioms FrontierResearch.InterpolationKernel.Matrix.stabilizes
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.Feed
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.goal
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.works
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.answer
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.approx
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.converges
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.Embeds
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.result
+#print axioms FrontierResearch.InterpolationKernel.Diagonal.rejects
+#print axioms FrontierResearch.InterpolationKernel.Gate.put
+#print axioms FrontierResearch.InterpolationKernel.Gate.get
+#print axioms FrontierResearch.InterpolationKernel.Gate.faithful
+#print axioms FrontierResearch.InterpolationKernel.Gate.view
+#print axioms FrontierResearch.InterpolationKernel.Gate.gate
+#print axioms FrontierResearch.InterpolationKernel.Gate.gateAt
+#print axioms FrontierResearch.InterpolationKernel.Gate.opened
+#print axioms FrontierResearch.InterpolationKernel.Gate.closed
+#print axioms FrontierResearch.InterpolationKernel.Gate.encode
+#print axioms FrontierResearch.InterpolationKernel.Gate.embeds
+#print axioms FrontierResearch.InterpolationKernel.Gate.quote
+#print axioms FrontierResearch.InterpolationKernel.Gate.quoteAt
+#print axioms FrontierResearch.InterpolationKernel.Gate.request
+#print axioms FrontierResearch.InterpolationKernel.Gate.requestAt
+#print axioms FrontierResearch.InterpolationKernel.Gate.current
+#print axioms FrontierResearch.InterpolationKernel.Gate.Settles
+#print axioms FrontierResearch.InterpolationKernel.Gate.quoteLimit
+#print axioms FrontierResearch.InterpolationKernel.Gate.requestLimit
+#print axioms FrontierResearch.InterpolationKernel.Gate.every
+#print axioms FrontierResearch.InterpolationKernel.Gate.onCopy
+#print axioms FrontierResearch.InterpolationKernel.Compose.Keeps
+#print axioms FrontierResearch.InterpolationKernel.Compose.comp
+#print axioms FrontierResearch.InterpolationKernel.Compose.compAt
+#print axioms FrontierResearch.InterpolationKernel.Compose.composed
+#print axioms FrontierResearch.InterpolationKernel.Compose.test
+#print axioms FrontierResearch.InterpolationKernel.Compose.localRun
+#print axioms FrontierResearch.InterpolationKernel.Compose.mix
+#print axioms FrontierResearch.InterpolationKernel.Compose.schedule
+#print axioms FrontierResearch.InterpolationKernel.Compose.limit
+#print axioms FrontierResearch.InterpolationKernel.Compose.fixes
+#print axioms FrontierResearch.InterpolationKernel.Bounds.Limited
+#print axioms FrontierResearch.InterpolationKernel.Bounds.fixedAnswer
+#print axioms FrontierResearch.InterpolationKernel.Bounds.limited
+#print axioms FrontierResearch.InterpolationKernel.Bounds.fresh
+#print axioms FrontierResearch.InterpolationKernel.Bounds.noSingle
+#print axioms FrontierResearch.InterpolationKernel.Limit.beforeAfter
+#print axioms FrontierResearch.InterpolationKernel.Limit.save
+#print axioms FrontierResearch.InterpolationKernel.Limit.Strong
+#print axioms FrontierResearch.InterpolationKernel.Limit.make
+#print axioms FrontierResearch.InterpolationKernel.Limit.criterion
+#print axioms FrontierResearch.InterpolationKernel.Limit.retracts
+#print axioms FrontierResearch.InterpolationKernel.Plain.pack
+#print axioms FrontierResearch.InterpolationKernel.Plain.reflects
+#print axioms FrontierResearch.InterpolationKernel.Plain.start
+#print axioms FrontierResearch.InterpolationKernel.Plain.enter
+#print axioms FrontierResearch.InterpolationKernel.Plain.stage
+#print axioms FrontierResearch.InterpolationKernel.Plain.apply
+#print axioms FrontierResearch.InterpolationKernel.Plain.copied
+#print axioms FrontierResearch.InterpolationKernel.Plain.choose
+#print axioms FrontierResearch.InterpolationKernel.Plain.action
+#print axioms FrontierResearch.InterpolationKernel.Plain.image
+#print axioms FrontierResearch.InterpolationKernel.Plain.fixed
+#print axioms FrontierResearch.InterpolationKernel.Plain.liftCount
+#print axioms FrontierResearch.InterpolationKernel.Plain.maps
+#print axioms FrontierResearch.InterpolationKernel.Plain.Bound
+#print axioms FrontierResearch.InterpolationKernel.Plain.avoids
+#print axioms FrontierResearch.InterpolationKernel.Plain.answers
+#print axioms FrontierResearch.InterpolationKernel.Plain.all
+#print axioms FrontierResearch.InterpolationKernel.Plain.control
+#print axioms FrontierResearch.InterpolationKernel.Plain.returns
+#print axioms FrontierResearch.InterpolationKernel.Plain.single
