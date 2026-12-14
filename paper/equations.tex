@@ -224,7 +224,8 @@ $x_{ij}$ such that for every array $w_{ij}$ of periodic histories,
    \quad\text{protects }D.
 \]
 When $D$ contains the pair $A,B$ from Theorem~\ref{main}, the same
-rows work there too. Here we impose no equation $e$.
+rows work there too. For the finite-set conclusion include all pairs
+of distinct fixed classes in $D$. Here we impose no equation $e$.
 \end{theorem}
 \begin{proof}
 Take the construction on page~3 with this $D$. In a proposed
@@ -245,21 +246,33 @@ themselves. Equality of all stream observations would be insufficient.
 
 Put $t_0=t$ and $t_{j+1}=H^{d-1}t_j$. Then $H t_{j+1}\beq t_j$,
 so $q t_j\beq t_{j+1}$. In $\cg(s_0=t)$ this gives $s_j=t_j$.
-The terms $c_i(p t_j)$ form a periodic history in pure $\beta$, since
-$H^d t_j\beq t_j$ and the projections commute with iteration. For
-$i<N$ its start is $w_{i0}$ up to conversion. Uniqueness of the
+Write $b_{ij}=c_i(p t_j)$. Since $c_i(p (H u))\beq F(c_i(p u))$,
+\[
+   F b_{i,j+1}\beq c_i(p(H t_{j+1}))\beq b_{ij},\qquad
+   F^d b_{ij}\beq c_i(p(H^d t_j))\beq b_{ij}.
+\]
+These are periodic histories in pure $\beta$. For $i<N$ we have
+$b_{i0}\beq w_{i0}$. Uniqueness of the
 periodic predecessor in $\beta$ gives $c_i(p t_j)\beq w_{ij}$ for every
 $j$. Thus the one equation supplies all premises used, contradicting
 Lemma~\ref{delay}. No common period for infinitely many rows was used.
 \end{proof}
 
-For finite $S$ with at least two classes, protect all distinct pairs in
-$S$. Corollary~\ref{criterion} still holds if we allow periodic targets
-and test only disjoint arrays that never reach a fixed class. Indeed, under finiteness Theorem~\ref{main} gives such an array and
-Theorem~\ref{moving} excludes every such collapse on it.
+Corollary~\ref{criterion} still holds if we allow periodic targets and
+test only disjoint arrays that never reach a fixed class. Indeed, if
+$S$ is finite with at least two classes, protect all its distinct pairs.
+Theorem~\ref{main} gives such an array and Theorem~\ref{moving}
+excludes every such collapse on it.
 
 \newpage
 \section{Return times under beta-conversion}
+
+Two classes are in the same component if their forward orbits meet.
+This is transitive, since after a meeting all later iterates agree
+with the corresponding time shift. It is also connectivity in the
+undirected graph of $F$. Every edge lies within a component and a
+meeting gives a path. All terms of a history are in the
+component of its start.
 
 \begin{theorem}\label{pure}
 Let $L$ be a finite list of periodic points with at least two distinct
@@ -275,16 +288,18 @@ avoiding every component meeting $L$. For each start $x$ of these orbits,
 Close $L$ under $F$ modulo $\beta$. This takes finitely many classes.
 In Theorem~\ref{moving} protect every pair of distinct representatives
 of this finite set. At any chosen forward time $m$ of a row we can
-prescribe any $z$ on these cycles. Start the target row $m$ predecessor
-steps back from $z$, and continue backwards around its cycle. The row
-equations then imply $F^m x=z$ in the extension.
+prescribe any $z$ on these cycles. Choose $w_{i0}$ on the cycle of $z$
+with $F^m w_{i0}\beq z$ and continue backwards around that cycle.
+Fill unmentioned rows with any constant fixed history. The chosen row
+equation implies $F^m x=z$ in the extension.
 
 If two rows met, choose different protected values at the two meeting
 times. If a row met the orbit of a listed point, prescribe a value
 different from that point's value at the meeting. Either would identify
 a protected pair. Finally, at a repeat prescribe $z$ at time $m$.
-The repeat forces $z=F^d z$ in this extension. Both belong to the finite
-set, so protection implies $z\beq F^d z$ already in pure $\beta$.
+The repeat forces $z=F^d z$ in this extension. Both classes belong to
+the finite closure of $L$. Protection of its representatives gives
+$z\beq F^d z$ already in pure $\beta$.
 \end{proof}
 
 For instance, listing a two-cycle and a three-cycle forces all eventual
@@ -295,7 +310,7 @@ since a repeat would reach a listed class.
 
 \paragraph{A worked example of the role of $e$.}
 Let $F=\lambda s.\pair{q s}{p s}$, and let $a=\pair{U}{V}$ with
-$U\bne V$. Now $F^2 a\beq a$ and $F a\bne a$ by projection.
+closed $U\bne V$. Now $F^2 a\beq a$ and $F a\bne a$ by projection.
 Protect the pair $(F a,a)$. For any set $P$ of indices, impose only
 the equations $F x_{ij}=x_{ij}$ for $i\in P$ and all $j$. In that
 congruence $F x_{i0}=x_{i0}$ holds exactly for $i\in P$.
