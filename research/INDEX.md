@@ -482,6 +482,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Are eventual ordinary values at every closed input sufficient for representation?
 
+- [A123: Finite payloads at a zero](../research/approaches/A123.md) (completed)
+  - Owner: unassigned
+  - Next: Does equation (4) hold for the literal image with a visible projection?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

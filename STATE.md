@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Finite payloads at a zero](research/approaches/A123.md) · [Proof](notes/finite-without-return.md) · [Checks](reviews/A123.md)
+
+With normal recursive generators and only the prescribed raw blocks, two local tests already fail. A second example gives a computable pointwise limit without a closed realizer. A proposed general image passes every finite test, but the exclusion of retractions has a gap at the unbounded list partners. Ordinary proofs.
+
 14 December 2026 · [Prescribing ordinary answers](research/approaches/A121.md) · [Proof](notes/ordinary-interpolation.md) · [Lean](formal/FrontierResearch/OrdinaryInterpolation/Main.lean) · [Checks](reviews/A121.md)
 
 Finite A101 coverage permits any table of data on a fixed list of arguments in an A118 run. Some tables exclude every ordinary representative, even if the stages can all be genuine retractions. Existence of one representable run is still open.
