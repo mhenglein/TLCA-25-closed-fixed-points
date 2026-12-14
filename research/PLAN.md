@@ -628,3 +628,9 @@ Make a single block of periodic inputs whose first component stays fixed. Put a 
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7698212133) · [Result](approaches/A117.md) · [Review](../reviews/A117.md)
 
 Protect two slots at the least vertex, then realize the same two answers per parameter by simultaneous equations and a prefix operation on names. Compare the selector costs with a joint family from a hypothetical finite example. Does the version with one closed default admit a single closed realization?
+
+### A118 · Finite return tests and a varying parameter
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7699918092) · [Result](approaches/A118.md) · [Review](../reviews/A118.md)
+
+Force the map to answer its own probes, stabilize finite comparisons, and test which agreements suffice for recovery of one closed operator. Transfer the open diagrams and the identity argument to a sequence with partial computable witnesses. Can all finite tests pass without a retraction?

@@ -470,6 +470,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one closed family force the second answer to elude all computable invariant selectors?
 
+- [A118: Finite return tests and a count with a varying parameter](../research/approaches/A118.md) (completed)
+  - Owner: unassigned
+  - Next: Can every finite tuple pass for an exact classifier admitting no retraction?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
