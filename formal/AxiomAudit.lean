@@ -598,6 +598,10 @@ import FrontierResearch.GuardedOccurrences.Basic
 import FrontierResearch.GuardedOccurrences.Overlay
 import FrontierResearch.GuardedOccurrences.Cut
 import FrontierResearch.GuardedOccurrences.Collision
+import FrontierResearch.GuardedOccurrences.Exterior
+import FrontierResearch.GuardedOccurrences.Separation
+import FrontierResearch.GuardedOccurrences.Change
+import FrontierResearch.GuardedOccurrences.Copies
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8939,3 +8943,45 @@ import FrontierResearch.GuardedOccurrences.Collision
 #print axioms FrontierResearch.GuardedOccurrences.Collision.uniform
 #print axioms FrontierResearch.GuardedOccurrences.Collision.diverge
 #print axioms FrontierResearch.GuardedOccurrences.Collision.forced
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.refl
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.symm
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.small
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.unique
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.trans
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.rename
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.subst
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.fillSafe
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.applied
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.step
+#print axioms FrontierResearch.GuardedOccurrences.Exterior.Same.red
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree.ofBeta
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree.skip
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree.symm
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree.trans
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree.app
+#print axioms FrontierResearch.GuardedOccurrences.Separation.Agree.lam
+#print axioms FrontierResearch.GuardedOccurrences.Separation.instances
+#print axioms FrontierResearch.GuardedOccurrences.Separation.powers
+#print axioms FrontierResearch.GuardedOccurrences.Separation.deepAgree
+#print axioms FrontierResearch.GuardedOccurrences.Separation.separate
+#print axioms FrontierResearch.GuardedOccurrences.Separation.fixed
+#print axioms FrontierResearch.GuardedOccurrences.Separation.unavoidable
+#print axioms FrontierResearch.GuardedOccurrences.Change.normalEq
+#print axioms FrontierResearch.GuardedOccurrences.Change.seedEq
+#print axioms FrontierResearch.GuardedOccurrences.Change.carryClear
+#print axioms FrontierResearch.GuardedOccurrences.Change.avoidAgree
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Outside
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Prints
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Outside.rename
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Prints.renamed
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Prints.back
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Prints.left
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Prints.right
+#print axioms FrontierResearch.GuardedOccurrences.Copies.Prints.under
+#print axioms FrontierResearch.GuardedOccurrences.Copies.padded
+#print axioms FrontierResearch.GuardedOccurrences.Copies.missing
+#print axioms FrontierResearch.GuardedOccurrences.Copies.omitOne
+#print axioms FrontierResearch.GuardedOccurrences.Copies.all
+#print axioms FrontierResearch.GuardedOccurrences.Copies.onFixed
