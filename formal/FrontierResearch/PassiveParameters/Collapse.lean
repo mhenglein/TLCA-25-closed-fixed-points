@@ -42,7 +42,7 @@ theorem collision (s : Pool S) (p : Plain S G) (ne : ¬ Beta X Y)
   obtain ⟨_,l,r⟩ := churchRosser.mp h
   obtain ⟨_,f,i⟩ := follow s l a u
   obtain ⟨_,g,_⟩ := follow s r d v
-  exact project s s ne f i g rfl
+  exact project s.zero s.zero ne f i g rfl
 
 theorem other (X : Closed) : ∃ Y, ¬ Beta X Y := by
   by_cases h : Beta X (witness 0)

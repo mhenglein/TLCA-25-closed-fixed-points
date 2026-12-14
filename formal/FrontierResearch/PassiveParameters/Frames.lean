@@ -10,6 +10,8 @@ set_option autoImplicit false
 variable {A B : Type} {S : Closed → Prop} {X Y U V : Closed}
 variable {m n : T A} {b c : Prop}
 
+def Zeros (S : Closed → Prop) := ∀ {U}, S U → Zero U
+
 structure Pool (S : Closed → Prop) : Prop where
   zero : ∀ {U}, S U → Zero U
   stays : ∀ {U V}, S U → Red U V → S V
@@ -64,11 +66,11 @@ theorem tagStep (p : Par (tag U : T A) n) :
       obtain ⟨V,t,rfl⟩ := Recurrence.unrenameStep _ p
       exact ⟨V,t,rfl⟩
 
-theorem slotApp (s : Pool S) (u : S U) :
+theorem slotApp (s : Zeros S) (u : S U) :
     ∃ l r : T A, closedIn U = l ·ₗ r := by
   cases U with
   | var x => cases x
-  | lam _ => exact (s.zero u _ .refl).elim
+  | lam _ => exact (s u _ .refl).elim
   | app _ _ => exact ⟨_,_,rfl⟩
 
 theorem tagZero (U : Closed) : Zero (tag U) := by

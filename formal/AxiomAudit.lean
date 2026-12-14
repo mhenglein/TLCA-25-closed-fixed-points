@@ -538,6 +538,8 @@ import FrontierResearch.PassiveParameters.Frames
 import FrontierResearch.PassiveParameters.Preserve
 import FrontierResearch.PassiveParameters.Project
 import FrontierResearch.PassiveParameters.Collapse
+import FrontierResearch.PassiveParameters.Budget
+import FrontierResearch.PassiveParameters.Finite
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8327,6 +8329,7 @@ import FrontierResearch.PassiveParameters.Collapse
 #print axioms FrontierResearch.FixedTraces.Result.pointwise
 #print axioms FrontierResearch.FixedTraces.Result.infinite
 #print axioms FrontierResearch.FixedTraces.Result.ofOpen
+#print axioms FrontierResearch.PassiveParameters.Frames.Zeros
 #print axioms FrontierResearch.PassiveParameters.Frames.Pool
 #print axioms FrontierResearch.PassiveParameters.Frames.tag
 #print axioms FrontierResearch.PassiveParameters.Frames.Frame
@@ -8345,6 +8348,7 @@ import FrontierResearch.PassiveParameters.Collapse
 #print axioms FrontierResearch.PassiveParameters.Preserve.rename
 #print axioms FrontierResearch.PassiveParameters.Preserve.fill
 #print axioms FrontierResearch.PassiveParameters.Preserve.lamView
+#print axioms FrontierResearch.PassiveParameters.Preserve.advance
 #print axioms FrontierResearch.PassiveParameters.Preserve.preserve
 #print axioms FrontierResearch.PassiveParameters.Preserve.follow
 #print axioms FrontierResearch.PassiveParameters.Project.closeInj
@@ -8360,3 +8364,19 @@ import FrontierResearch.PassiveParameters.Collapse
 #print axioms FrontierResearch.PassiveParameters.Collapse.other
 #print axioms FrontierResearch.PassiveParameters.Collapse.covered
 #print axioms FrontierResearch.PassiveParameters.Collapse.infinite
+#print axioms FrontierResearch.PassiveParameters.Budget.closure
+#print axioms FrontierResearch.PassiveParameters.Budget.after
+#print axioms FrontierResearch.PassiveParameters.Budget.pool
+#print axioms FrontierResearch.PassiveParameters.Budget.atRound
+#print axioms FrontierResearch.PassiveParameters.Budget.track
+#print axioms FrontierResearch.PassiveParameters.Budget.Returns
+#print axioms FrontierResearch.PassiveParameters.Budget.Hit
+#print axioms FrontierResearch.PassiveParameters.Budget.cheaper
+#print axioms FrontierResearch.PassiveParameters.Budget.immediate
+#print axioms FrontierResearch.PassiveParameters.Finite.limit
+#print axioms FrontierResearch.PassiveParameters.Finite.bounded
+#print axioms FrontierResearch.PassiveParameters.Finite.invisible
+#print axioms FrontierResearch.PassiveParameters.Finite.freshFor
+#print axioms FrontierResearch.PassiveParameters.Finite.late
+#print axioms FrontierResearch.PassiveParameters.Finite.misses
+#print axioms FrontierResearch.PassiveParameters.Finite.infiniteOfReturns

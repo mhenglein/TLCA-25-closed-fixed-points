@@ -55445,6 +55445,11 @@
       ]
     },
     {
+      "name": "FrontierResearch.PassiveParameters.Frames.Zeros",
+      "module": "FrontierResearch.PassiveParameters.Frames",
+      "allowed_axioms": []
+    },
+    {
       "name": "FrontierResearch.PassiveParameters.Frames.Pool",
       "module": "FrontierResearch.PassiveParameters.Frames",
       "allowed_axioms": []
@@ -55554,6 +55559,14 @@
       "name": "FrontierResearch.PassiveParameters.Preserve.lamView",
       "module": "FrontierResearch.PassiveParameters.Preserve",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Preserve.advance",
+      "module": "FrontierResearch.PassiveParameters.Preserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "name": "FrontierResearch.PassiveParameters.Preserve.preserve",
@@ -55666,6 +55679,125 @@
     {
       "name": "FrontierResearch.PassiveParameters.Collapse.infinite",
       "module": "FrontierResearch.PassiveParameters.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.closure",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.after",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.pool",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.atRound",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.track",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.Returns",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.Hit",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.cheaper",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Budget.immediate",
+      "module": "FrontierResearch.PassiveParameters.Budget",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.limit",
+      "module": "FrontierResearch.PassiveParameters.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.bounded",
+      "module": "FrontierResearch.PassiveParameters.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.invisible",
+      "module": "FrontierResearch.PassiveParameters.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.freshFor",
+      "module": "FrontierResearch.PassiveParameters.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.late",
+      "module": "FrontierResearch.PassiveParameters.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.misses",
+      "module": "FrontierResearch.PassiveParameters.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Finite.infiniteOfReturns",
+      "module": "FrontierResearch.PassiveParameters.Finite",
       "allowed_axioms": [
         "propext",
         "Classical.choice",

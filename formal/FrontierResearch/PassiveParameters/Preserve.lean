@@ -61,7 +61,7 @@ theorem fill (f : Frame S X m b) {s : A → T B} {P : A → Prop}
     obtain ⟨_,a,d,e⟩ := ih lift
     exact ⟨_,.bind (h.subst (s := up s) (y := none) rfl) a,d,fun x => e (some x)⟩
 
-theorem lamView (s : Pool S) {t : T (Option A)}
+theorem lamView (s : Zeros S) {t : T (Option A)}
     (f : Frame S X (lam t) b) : Uses none t ∧ Frame S X t b := by
   generalize eq : lam t = u at f
   cases f with
@@ -71,13 +71,14 @@ theorem lamView (s : Pool S) {t : T (Option A)}
     cases eq.trans r
   | leaf | ap | ink => cases eq
 
-theorem preserve (s : Pool S) (f : Frame S X m b) (p : Par m n) :
-    ∃ d, Frame S X n d ∧ (b → d) ∧ ∀ x, Uses x m → Uses x n := by
+theorem advance (zr : Zeros R) (go : ∀ {U V}, S U → Par U V → R V)
+    (f : Frame S X m b) (p : Par m n) :
+    ∃ d, Frame R X n d ∧ (b → d) ∧ ∀ x, Uses x m → Uses x n := by
   induction f with
   | leaf => cases p; exact ⟨_,.leaf _,id,fun _ => id⟩
   | slot h =>
     obtain ⟨_,q,rfl⟩ := Recurrence.unrenameStep _ p
-    exact ⟨_,.slot (s.stays h (.step q .refl)),id,fun x v => (closedUnused _ x v).elim⟩
+    exact ⟨_,.slot (go h q),id,fun x v => (closedUnused _ x v).elim⟩
   | ink h =>
     obtain ⟨_,q,rfl⟩ := tagStep p
     exact ⟨_,.ink (h.trans (Red.step q .refl).sound),id,fun x v => (tagUnused _ x v).elim⟩
@@ -94,10 +95,10 @@ theorem preserve (s : Pool S) (f : Frame S X m b) (p : Par m n) :
       exact ⟨_,.ap g h,Or.imp a d,fun x => Or.imp (u x) (v x)⟩
     | @root _ _ _ _ t p q =>
       obtain ⟨_,g,a,u⟩ := l (.lam p)
-      obtain ⟨uses,body⟩ := lamView s g
+      obtain ⟨uses,body⟩ := lamView zr g
       obtain ⟨w,h,d,v⟩ := r q
       let P : Option C → Prop := fun y => y.elim w (fun _ => False)
-      have plugFrame : ∀ y, Frame S X (plug t y) (P y) := by
+      have plugFrame : ∀ y, Frame R X (plug t y) (P y) := by
         rintro (_ | x)
         · exact h
         · exact .leaf _
@@ -107,6 +108,10 @@ theorem preserve (s : Pool S) (f : Frame S X m b) (p : Par m n) :
       rcases k with k | k
       · exact Uses.subst (x := some x) (s := plug t) (u x k) rfl
       · exact uses.subst (s := plug t) (v x k)
+
+theorem preserve (s : Pool S) (f : Frame S X m b) (p : Par m n) :
+    ∃ d, Frame S X n d ∧ (b → d) ∧ ∀ x, Uses x m → Uses x n :=
+  advance s.zero (fun h q => s.stays h (.step q .refl)) f p
 
 theorem follow (s : Pool S) (p : Red m n) (f : Frame S X m b) (k : b) :
     ∃ d, Frame S X n d ∧ d := by

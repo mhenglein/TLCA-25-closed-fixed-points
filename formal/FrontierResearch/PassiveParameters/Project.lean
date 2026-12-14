@@ -18,14 +18,14 @@ theorem tagInj (e : (tag U : T A) = tag V) : U = V := by
   rw [closeRen,closeRen] at q
   exact closeInj q
 
-theorem noSplit (s : Pool S) (g : Frame S X n c) (e : m ·ₗ n = tag V) : False := by
+theorem noSplit (s : Zeros S) (g : Frame S X n c) (e : m ·ₗ n = tag V) : False := by
   have u : n = lam (ren some (closedIn V : T A)) := (app.inj e).2
   rw [u] at g
   have v := (lamView s g).1
   rw [closeRen] at v
   exact closedUnused _ _ v
 
-theorem read (s : Pool S) (f : Frame S X m b) (k : b) (e : m = tag V) :
+theorem read (s : Zeros S) (f : Frame S X m b) (k : b) (e : m = tag V) :
     Beta X V := by
   cases f with
   | leaf | slot => exact k.elim
@@ -35,7 +35,7 @@ theorem read (s : Pool S) (f : Frame S X m b) (k : b) (e : m = tag V) :
 
 /-- At the first opposing parameter boundary, the entire marked
 subframe is a presentation of the opposing closed parameter. -/
-theorem project (s : Pool S) (r : Pool R) (ne : ¬ Beta X Y)
+theorem project (s : Zeros S) (r : Zeros R) (ne : ¬ Beta X Y)
     (f : Frame S X m b) (k : b) (g : Frame R Y n c) (e : m = n) :
     ∃ U, R U ∧ Visible S X U := by
   induction f generalizing c with
