@@ -205,7 +205,8 @@ substitution in a term with at most two free variables.
 
 \begin{theorem}\label{reversed}
 Under \eqref{back} a binary term with unit $A$ or unit $B$ always
-exists. Every positive finite count occurs if either
+exists. For each $n\ge1$ some closed $F_n$ has exactly $n$ fixed
+classes if either
 \begin{enumerate}
 \item some such term has unit $A$, or
 \item some $T$ with unit $B$ admits a closed $J$ fixing $A,B$ for
@@ -214,13 +215,19 @@ which $J(T(A,A))$ is fixed by $Q\,A$.
 \end{theorem}
 
 \begin{proof}
-For existence use the project's
-\href{\repo/blob/\frev/output/pdf/probes.pdf}{collision lemma}
-for $F=Q\,A$. Three tagged solutions of $F$ include two convertible
-ones, say with class $U$. The lemma supplies a binary term $T$ and a
-positive depth $d$ with $T(U,x)\beq F^d x\beq T(x,U)$ for all closed
-$x$. On the two fixed letters this gives the unit. We cannot choose
-which letter occurs.
+We use the following collision lemma from the project's
+\href{\repo/blob/\frev/output/pdf/probes.pdf}{left inverse paper,
+equation (1) and Sections~5--8}. For every closed $F$ there is a
+sequence $(S_i)$ of closed fixed points. If $S_i\beq S_j$ with $i\ne j$,
+then for each sufficiently large positive $d$ some binary term $T$
+satisfies
+\[
+ T(S_i,x)\beq F^d x\beq T(x,S_j)\quad\text{for every closed }x.
+\]
+Use $F=Q\,A$. Among $S_0,S_1,S_2$ two are convertible. Their common
+class is a unit since $F^d$ fixes both letters. We cannot choose
+which letter occurs. In Lean the sequence is built for a term
+convertible to $F$, so these same equations apply.
 
 For a closed $H$, record the counts for $H\,A$ and $H\,B$ as $(m,k)$.
 Start with $\lambda a z.\id$ and $(1,1)$. For a row family $R$ and
@@ -271,11 +278,19 @@ twice. The counts are
 \[
  (1,1)\longmapsto(2,1)\longmapsto(4,3)\longmapsto(8,7).
 \]
-A dependency on just one parent cannot do this in a forest. Give
-each root the dummy parent $A$, and require each label to be fixed
-by the row of its parent. Encode the labels as a tuple with one
-output $Q\,a\,x$ for each label $x$ with parent $a$. Projection
-again forces exactly these equations. Starting at the roots, the
+This construction can update the parameter using \emph{both} the old
+parameter and the chosen head. Consider instead a finite rooted forest
+with each vertex using only its parent as the row parameter. Give
+each root the dummy parent $A$. Require each label to be fixed by the
+row of its parent.
+
+Order the vertices and encode their labels by $[\,]=\id$ and
+$[x_1,\ldots,x_v]=\pair{x_1}{[x_2,\ldots,x_v]}$. For input $z$
+use $x_i=p(q^{i-1}z)$ and let $a_i$ be the corresponding parent label
+or the dummy. Output $[Q\,a_1\,x_1,\ldots,Q\,a_v\,x_v]$. Every fixed
+input is convertible to this tuple, hence its labels obey the equations
+by projection. Every solution tuple is fixed, with distinct assignments
+separated by projection. Starting at the roots, the
 vertices labelled $B$ form an independent set, and every independent
 set, including the empty one, works. Counts multiply over components,
 so seven would require a tree with count seven. Trees of orders one,

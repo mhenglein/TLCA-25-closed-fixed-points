@@ -97,3 +97,11 @@ The [#108 verification](https://github.com/mhenglein/TLCA-25-closed-fixed-points
 | Owner and pin | Evidence and status | Remaining question |
 | --- | --- | --- |
 | Lead · [#112](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112) · [cf8ff2a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/cf8ff2aa68ffd3a14aa95e55f1cfc71e1c092cd4) | [C027](../research/claims/C027.md) and [independent checks](A078.md). Two prescribed fixed sets of two rows imply all positive finite counts. The converse concerns the three specified length-two words. A table on two inputs alone fails. The issue records public verification. | Could an arbitrary two-class example give such rows, even if the second row is nonconstant? |
+
+## The other singleton
+
+14 December 2026 · [#112 integrated at 7ff180d](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112#issuecomment-7683623857) · [#113 checked proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113#issuecomment-7683929977)
+
+| Owner and release | Verification and main record | Next question |
+| --- | --- | --- |
+| Lead · [5d10872](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/5d108727d8c5acc5d4248368097f6aeef37276c7) and [a24012e](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a24012ea0ac064ff3f457a11f9ed3419e25b075a) | [C028](../research/claims/C028.md), [reviews and proof checks](A079.md), [main receipt on #113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113). Conditional on exact rows with reversed singleton. | Does any unit at B admit the specified map for the A,A value if there is no unit at A? |

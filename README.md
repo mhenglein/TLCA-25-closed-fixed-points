@@ -4,7 +4,7 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**A condition for all finite sizes.** Suppose Q A fixes exactly A and B, and Q B fixes only B. Then a chain of length m gives exactly m+1 fixed classes. We have no such Q. The right answers on A and B alone can still leave infinitely many other solutions. [Four-page paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](formal/FrontierResearch/Spectrum.lean#L117) · [Review](reviews/A078.md)
+**A condition for all finite sizes.** Suppose Q A fixes exactly A and B, and Q B fixes only B. A chain of length m then gives exactly m+1 classes. If Q B fixes only A instead, a [second construction](research/claims/C028.md) works under an extra condition. We have no example of either pair of rows. Testing only A and B can miss infinitely many solutions. [Working paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Chain proof](formal/FrontierResearch/Spectrum.lean#L117) · [Binary count](formal/FrontierResearch/Forests.lean#L161) · [Reviews](reviews/A079.md)
 
 **Orbit assignments.** Given any two distinct fixed classes, there are infinitely many disjoint orbits with predecessors at every depth. Assign one old fixed value to each entire orbit. Even adding all these equations together keeps the chosen pair distinct, whatever values you choose. Under finiteness we can protect every old pair at once. The orbits need not be fixed under β. [Four-page PDF](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Lean](formal/FrontierResearch/EquationHistories.lean#L198) · [Exact gap](research/claims/C026.md#exact-gap)
 
@@ -115,7 +115,7 @@ mkdir -p work/TLCA-25-papers
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-To rebuild all 27 papers in sequence and compare the bytes with the reading copies, run
+To rebuild all 28 papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers
@@ -126,6 +126,6 @@ for source in paper/*.tex; do
 done
 ```
 
-[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md) · [Orbit assignments](reviews/A075.md) · [Dependent choices](reviews/A078.md)
+[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md) · [Orbit assignments](reviews/A075.md) · [Dependent choices](reviews/A078.md) · [Reversed row](reviews/A079.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.
