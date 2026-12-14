@@ -2,11 +2,15 @@
 
 **Open.** How many closed solutions of `F X =β X` can a closed λ-term F have, counting each β-equivalence class once? The possible counts include **one** and **countably infinite**. Constants have one. The identity fixes every closed term. Every F has a solution and finite syntax gives a countable upper bound. **Can any finite number above one occur?** [Original question](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Exact definitions](research/problem.md) · [Endpoint proof](research/claims/C001.md)
 
+**[Start with the guide to the open problem (PDF)](output/pdf/overview.pdf)** · [Editable LaTeX](paper/overview.tex) · [All sources (ZIP)](output/latex/TLCA-25-sources.zip) · [Build instructions](#build-the-papers)
+
+The guide distinguishes a count of all closed solutions from a count on a chosen family or range. It links to the [29 specialist papers](#working-papers), the formal statements and the ordinary arguments. See the [current state](STATE.md) for developments since the guide.
+
 [A cycle test for returns](research/approaches/A145.md) gives a new restriction under the specified classifier and data hypotheses. If each tested input has only finitely many possible return values, no nontrivial selector cycle can occur. The general count remains open.
 
 If the total is finite and greater than one, [every representative of every fixed class must expose exact copies of arbitrary closed terms](research/approaches/A144.md) in the specified developments. [The slot test](research/approaches/A142.md) relates collisions to erasure. These necessary conditions leave the total count open.
 
-**[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
+**[Why fixed point combinators can miss infinitely many solutions (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
 [A necessary condition for finite count](research/approaches/A139.md) now covers every closed fixed-point combinator applied to the specified classifier. Its value must agree with a listed entry. [Two tests on tagged solutions](research/approaches/A140.md) also suffice under the stated interpolation hypotheses. Neither result classifies every closed solution.
 
@@ -46,7 +50,7 @@ Under finite count, [one power suffices on the upper cone](research/approaches/A
 
 For a β-normal function of simple type of order at most two, its first variable decides the count. If it occurs in the body, the count is infinite. Otherwise it is one. A single type of order three already realizes every attainable count. All solutions remain untyped. [Paper](output/pdf/order.pdf) · [LaTeX](paper/order.tex) · [Lean test](formal/FrontierResearch/Order.lean#L121) · [Order-three theorem](formal/FrontierResearch/Dispatch.lean#L281) · [Checks](reviews/C023.md)
 
-## What the paper proves
+## What the canonical choice paper proves
 
 A fixed point combinator Y makes a uniform choice for each F, satisfying `Y f =β f (Y f)` at a fresh variable f. We construct one closed C where **all choices Y C agree, yet infinitely many other closed fixed classes exist**. Counting these choices alone can miss infinitely many solutions. [C022](research/claims/C022.md) checks all closed Y in Lean. The paper handles open Y with a closed output class by substitution.
 
@@ -90,10 +94,10 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 
 ## Working papers
 
-Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
+The [overview](output/pdf/overview.pdf) links the arguments below to later results. Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 29 working papers, editable sources and Lean coverage</summary>
+<summary>All 29 specialist papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
@@ -139,14 +143,14 @@ For F = λx.x x and D = λu p.(u u p)(u u p), the term D D P reduces to (D D P)(
 
 ### Build the papers
 
-Use Tectonic 0.17.0 from the repository root. Each source also gives the command for a standalone build. The first build may download standard packages. Build the main article with
+Use Tectonic 0.17.0 from the repository root. Each source also gives the command for a standalone build. The first build may download standard packages. Build the overview with
 
 ```sh
 mkdir -p work/TLCA-25-papers
-SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
+SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/overview.tex
 ```
 
-To rebuild all 29 papers in sequence and compare the bytes with the reading copies, run
+To rebuild the overview and all 29 specialist papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers
@@ -157,6 +161,8 @@ for source in paper/*.tex; do
 done
 ```
 
+For an independent build, extract the [standalone LaTeX package](output/latex/TLCA-25-sources.zip) and follow [the instructions](paper/README.md) in its `paper/` directory. After changing a source, update the matching reading copy and run `python3 paper/package.py` to refresh the ZIP.
+
 [Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md) · [Orbit assignments](reviews/A075.md) · [Dependent choices](reviews/A078.md) · [Reversed row](reviews/A079.md)
 
-Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.
+Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [canonical choice review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.

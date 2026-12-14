@@ -1,0 +1,274 @@
+% Standalone. Run in this directory with Tectonic 0.17.0.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode overview.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={How many closed fixed points can one operator have?},
+  pdfauthor={TLCA 25 project},pdflang={en}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{8e2ba1453c799c043d7fdcf5c40db0000e1e5531}
+\newcommand{\record}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\paper}[2]{\href{\repo/blob/main/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\lean}[3]{\record{formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\red}{\longrightarrow_{\beta}^{*}}
+\newcommand{\cl}[1]{[#1]_{\beta}}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{How many closed fixed points can one operator have?}
+\author{TLCA 25 project\thanks{AI-assisted reading guide to the project's working papers.
+The project has not received external peer review.}}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A closed untyped lambda term can have one or countably infinitely many
+closed fixed points modulo $\beta$. Whether any finite number greater than
+one occurs remains open. We explain how a finite count can appear when
+only certain solutions are considered, what an exhaustive count would
+require, and which parts of the recent arguments have Lean proofs.
+\end{abstract}
+
+\section{Which solutions count?}
+For a closed term $F$ put
+\[
+  S(F)=\{\cl{X}\mid X\text{ is closed and } F X\beq X\}.
+\]
+We use finite terms up to renaming bound variables. Application associates
+to the left. A step substitutes an argument for a bound variable without
+capture, at any position. Write $\red$ for zero or more steps and $\beq$
+for conversion. We use no $\eta$-rule. Closed means that all variables
+are bound. We count even solutions that never reach a normal form.
+This is the closed reading of Intrigila's question~\cite{tlca,mpss}.
+
+Every $F$ has a solution. Put $U=\lambda x.F(x\,x)$. Then
+$U\,U\red F(U\,U)$. Finite syntax bounds the count by $\aleph_0$.
+A constant operator $\lambda x.A$ with $A$ closed fixes just $\cl{A}$.
+The identity $I=\lambda x.x$ fixes everything, including the infinitely
+many distinct Church numerals in normal form.
+
+For a count of two, for example, one must exhibit a closed $F$ and two
+closed solutions $A,B$ with $A\ne_\beta B$, and prove
+\[
+  \text{for every closed }X,\qquad
+  F X\beq X \ \Longrightarrow\ X\beq A\ \text{or}\ X\beq B.
+\]
+The last step is the difficulty. Even a program producing fixed points
+for every operator may miss solutions at the particular $F$ under study.
+
+\paragraph{Two uses of normality.}
+If one \emph{solution} normalizes, the count is one or infinite by
+Intrigila and Biasone~\cite{ib}. A normal reduct is still a solution by
+congruence. See the \paper{bohm}{finite observation proof} and
+\lean{Bohm}{296}{normalizablePoint}. Normality of the \emph{operator}
+leaves the entire problem. Every attainable count occurs at a normal
+operator of one fixed simple type, with the solutions still untyped
+(\paper{factor}{representation proof}, \lean{Factor}{281}{representation}).
+
+\section{Three ways of asking for another solution}
+\paragraph{A uniform choice.}
+A closed fixed point combinator $Y$ satisfies $Yf\beq f(Yf)$ at a fresh
+variable $f$. Substitution gives a fixed point $Y C$ for every closed $C$.
+The \paper{canonical}{canonical choice paper} constructs one closed $C$
+for which \emph{every} such $Y$ gives the same class. Yet $S(C)$ has
+infinitely many other members. The Lean theorem
+\lean{Canonical}{314}{collapse} includes a sequence of pairwise inequivalent
+solutions and proves that each differs from every $Y C$.
+
+\paragraph{A specified family.}
+A \record{notes/rotating-seeds.md}{related construction} realizes each
+positive finite count on a restricted family. Its members are terms
+$M(f)\beq f M(f)$ with a finite presentation. This means that for some
+term $P$ with auxiliary parameters and some substitutions fixing $f$,
+\[
+  M\beq P\theta,\qquad P\red f^p(P\sigma),\qquad p\geq 1,
+\]
+where $f^p$ means $p$ nested applications of $f$. Only $f$ can remain
+free after $\theta$, while $\sigma$ can reuse the parameters. Count
+the distinct results of substituting a single operator for $f$ in
+all such $M$. For each requested size the constructed operator also
+has infinitely many other closed fixed classes. The construction and
+recognition algorithm are ordinary proofs. Lean checks
+\lean{RotatingSeeds/Trace}{72}{recognized} under the stated substitution
+hypotheses and \lean{RotatingSeeds/Colors}{67}{distinct} for the separation
+argument. See the \record{reviews/A138.md}{division of the proof}.
+
+\paragraph{An algorithm given one solution.}
+The \paper{selection}{selection paper} asks a different question.
+Given codes of $F$ and one closed solution $A$, even with the promise
+that $S(F)$ is infinite, no single program always halts with a finite
+list containing a fixed point outside $\cl A$. It may include wrong
+guesses and behave arbitrarily off the promise. This is an ordinary
+proof. Enumerating solutions forever by searching finite conversion
+proofs gives no guaranteed stopping rule.
+
+\section{Two tests for a proposed finite example}
+\paragraph{Every representative matters.}
+Suppose $1<|S(F)|<\infty$. For each fixed class there is one expression
+$m(z)$ with the following property. For every closed representative $V$
+of that class and every closed term $T$,
+\[
+  V\red D_j(m)[T/z]\qquad\text{for all sufficiently large } j.
+\]
+Here $D_j$ applies $j$ complete developments, each contracting the
+current redexes from the inside out. The threshold may depend on $V,T$.
+One threshold works for any prescribed finite list of requests. Each
+target contains the chosen $T$ literally, even when $T$ itself is a
+redex. The \record{notes/literal-coverage.md}{proof of exact copies}
+and \lean{LiteralCoverage/Result}{38}{fixed} strengthen the earlier
+\paper{generator}{subterm test}. This condition alone gives no
+identification of two classes.
+
+\paragraph{Choices at a list classifier.}
+A \paper{links}{list classifier} identifies inputs using a list of pairs.
+For the specific implementation in that paper, assume the classifier
+$C$ has finitely many closed fixed classes. If a closed $Y$ satisfies
+$F(Y F)\beq Y F$ for every closed $F$, then $Y C$ must be convertible
+to an endpoint of a listed pair. This
+\record{notes/fixed-traces.md}{necessary condition}
+(\lean{FixedTraces/Result}{30}{pointwise}) needs no finite presentation.
+It leaves open which arbitrary solutions can be obtained as choices.
+
+\section{When would a restricted count extend to all inputs?}
+The \paper{slots}{invariant range paper} gives a useful test case.
+Let $n\geq 0$. Work on closed classes, writing terms for representatives.
+Use an exact classifier $c(a,b)$ on pairs. It identifies all diagonal
+pairs with each other. For each $1\leq i\leq n$ it identifies $(I,e_i)$
+with $(e_i,I)$, where $e_0=I$ and $e_i$ abstracts the right-nested
+application of $i+1$ copies of its variable. These are the only
+identifications. The existence argument uses the partition theorem
+of Statman and Barendregt~\cite{sb}. The Lean count takes this exact
+equality criterion as a hypothesis.
+
+Set $L=\lambda xz.z\,x$ and $W=\lambda uabz.z(u\,u\,b\,a)$. A
+\emph{slot} is a term $T(a,b)=W\,W\,a\,b$ up to conversion. Then
+$L\,T(a,b)\beq T(b,a)$, and equality of slots recovers both entries.
+Put
+\[
+ Z(a,b)=T(c(a,b),c(b,a)),\qquad D=\{Z(a,b)\mid a,b\text{ closed}\}.
+\]
+On $D$ the fixed classes of $L$ are exactly the $n+1$ classes
+$Z(I,e_i)$ for $0\leq i\leq n$. Indeed the two labels must agree,
+and the equality criterion exhausts the possibilities.
+
+Now suppose one closed term $R$ maps \emph{every} closed input into $D$
+and fixes $D$ pointwise. Call it a return. Every fixed point of
+$\lambda x.L(Rx)$ then lies in $D$ because $L$ preserves $D$.
+There it is fixed by $L$, and conversely each listed point is fixed.
+See \lean{Projection}{79}{restricted} and
+\lean{Projection}{166}{unrestricted}. The existence of such a return
+for any positive $n$ remains open. At $n=1$ it would give exactly two
+closed fixed classes.
+
+\paragraph{A test for returns.}
+Suppose $R$ exists and, for each $d\in D$, some closed binary operation
+on $D$ has $d$ as a two-sided identity. The operation may depend on $d$.
+For $\alpha=c(I,I)$, $X(q)=T(\alpha,q)$ and a closed $H$, put
+\[
+ \Phi_H(q)=c\bigl(H\,q\,(R\,(X(q))),\,H\,q\,(X(q))\bigr).
+\]
+If the possible returns give only finitely many distinct classes at each
+$X(q)$, each nonempty composition of the $\Phi_H$ fixes exactly
+$\alpha$. This is a restriction on the auxiliary maps. It supplies
+no return. See the \record{notes/slot-returns.md}{cycle argument},
+\lean{SlotReturns/Fiber}{51}{quiet} and
+\lean{SlotReturns/Cycles}{41}{closedIff}.
+
+A separate \record{notes/slot-depth.md}{transfer test} concerns fixed
+points $X,Y$ of any $F$ with finite count. Every closed observation
+$H$ taking $X$ to a slot also takes $Y$ to a slot if and only if every
+context $G$ for which $G(X,z)$ has a closed representative also gives
+$G(Y,z)$ a closed representative, with $z$ free
+(\lean{SlotDepth/Transfer}{53}{iffErasure}).
+
+\section{What remains open}
+A second conditional route, the \paper{spectrum}{chain construction},
+assumes closed $A\ne_\beta B$ and one closed $Q$ such that
+\[
+  S(Q A)=\{\cl A,\cl B\},\qquad S(Q B)=\{\cl B\}.
+\]
+The chain of length $m$ then has exactly $m+1$ fixed classes, one for
+each cut between an initial run of $A$'s and the remaining $B$'s
+(\lean{Spectrum}{117}{every}). Its first hypothesis already requires
+a two-class example. Checking only the values at $A$ and $B$ cannot
+establish either set equality.
+
+The question is still whether \emph{any} finite count above one occurs.
+A positive example needs exhaustive coverage. A negative answer must
+also cover solutions indistinguishable by finite observations.
+
+\section{Guide to the specialist papers}
+Each italic entry links to a standalone paper. The papers treat different
+operators and hypotheses. Their conclusions cannot simply be combined
+for one proposed example.
+
+\begin{description}
+\item[Shape of the operator.]
+\paper{head}{First head variable},
+\paper{factor}{one fixed type},
+\paper{order}{orders two and three},
+\paper{relevant}{nonerasing terms},
+\paper{oneerase}{one unused binder},
+\paper{once}{one doubled variable},
+\paper{affine}{affine bodies} and
+\paper{composition}{two-sided composition}.
+\item[Evidence of infinitude.]
+\paper{bohm}{Finite observations},
+\paper{recurrence}{recurrent points},
+\paper{contexts}{observers},
+\paper{address}{following an argument},
+\paper{probes}{a left inverse} and
+\paper{oneinput}{one input}.
+\item[What solutions must contain.]
+\paper{generator}{Universal generation},
+\paper{allpoints}{its limits},
+\paper{iterates}{iterates at a divergent input} and
+\paper{tail}{a constant iterate}.
+\item[Orbits and counting.]
+\paper{histories}{Disjoint orbits},
+\paper{equations}{cycle assignments},
+\paper{injective}{injective maps},
+\paper{anchors}{extra preimages},
+\paper{slots}{an invariant range} and
+\paper{spectrum}{conditional finite counts}.
+\item[Lists and choices.]
+\paper{links}{Identifications},
+\paper{shorten}{smaller common reducts},
+\paper{payload}{a list without a fixed entry},
+\paper{canonical}{canonical choices} and
+\paper{selection}{choosing a second solution}.
+\end{description}
+
+\paragraph{Finding the evidence.}
+Paper links open the current reading copies. Proof links use the \record{README.md}{catalogue} at
+\record{research/INDEX.md}{revision \texttt{8e2ba14}}.
+For subsequent work see the \href{\repo/blob/main/STATE.md}{current state}.
+Each specialist paper has a standalone source. The
+\record{formal/README.md}{formal guide} describes the Lean checks.
+The \record{sources/README.md}{source notes} distinguish the results
+for pure $\beta$ from those for other theories.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+B. Intrigila. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{How
+many fixed points can a combinator have?} \emph{TLCA List of Open
+Problems}, problem 25, submitted 2000, updated 5 February 2014.
+\bibitem{ib}
+B. Intrigila and E. Biasone.
+\href{https://doi.org/10.1017/S0960129500003091}{On the number of fixed
+points of a combinator in lambda calculus}.
+\emph{Mathematical Structures in Computer Science} 10 (2000), 595--615.
+\bibitem{mpss}
+G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf}{The
+fixed point property and a technique to harness double fixed point
+combinators}. \emph{Journal of Logic and Computation} 29 (2019), 831--880.
+\bibitem{sb}
+R. Statman and H. Barendregt.
+\href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf}{Applications of
+Plotkin-terms: partitions and morphisms for closed terms}.
+\emph{Journal of Functional Programming} 9 (1999), 565--575.
+\end{thebibliography}
+\end{document}
