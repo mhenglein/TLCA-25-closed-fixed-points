@@ -534,6 +534,10 @@ import FrontierResearch.FixedTraces.Family
 import FrontierResearch.FixedTraces.Bridge
 import FrontierResearch.FixedTraces.Variation
 import FrontierResearch.FixedTraces.Result
+import FrontierResearch.PassiveParameters.Frames
+import FrontierResearch.PassiveParameters.Preserve
+import FrontierResearch.PassiveParameters.Project
+import FrontierResearch.PassiveParameters.Collapse
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8323,3 +8327,36 @@ import FrontierResearch.FixedTraces.Result
 #print axioms FrontierResearch.FixedTraces.Result.pointwise
 #print axioms FrontierResearch.FixedTraces.Result.infinite
 #print axioms FrontierResearch.FixedTraces.Result.ofOpen
+#print axioms FrontierResearch.PassiveParameters.Frames.Pool
+#print axioms FrontierResearch.PassiveParameters.Frames.tag
+#print axioms FrontierResearch.PassiveParameters.Frames.Frame
+#print axioms FrontierResearch.PassiveParameters.Frames.Visible
+#print axioms FrontierResearch.PassiveParameters.Frames.Seen
+#print axioms FrontierResearch.PassiveParameters.Frames.closeRen
+#print axioms FrontierResearch.PassiveParameters.Frames.tagRen
+#print axioms FrontierResearch.PassiveParameters.Frames.tagSub
+#print axioms FrontierResearch.PassiveParameters.Frames.omegaRigid
+#print axioms FrontierResearch.PassiveParameters.Frames.tagStep
+#print axioms FrontierResearch.PassiveParameters.Frames.slotApp
+#print axioms FrontierResearch.PassiveParameters.Frames.tagZero
+#print axioms FrontierResearch.PassiveParameters.Preserve.fresh
+#print axioms FrontierResearch.PassiveParameters.Preserve.closedUnused
+#print axioms FrontierResearch.PassiveParameters.Preserve.tagUnused
+#print axioms FrontierResearch.PassiveParameters.Preserve.rename
+#print axioms FrontierResearch.PassiveParameters.Preserve.fill
+#print axioms FrontierResearch.PassiveParameters.Preserve.lamView
+#print axioms FrontierResearch.PassiveParameters.Preserve.preserve
+#print axioms FrontierResearch.PassiveParameters.Preserve.follow
+#print axioms FrontierResearch.PassiveParameters.Project.closeInj
+#print axioms FrontierResearch.PassiveParameters.Project.tagInj
+#print axioms FrontierResearch.PassiveParameters.Project.noSplit
+#print axioms FrontierResearch.PassiveParameters.Project.read
+#print axioms FrontierResearch.PassiveParameters.Project.project
+#print axioms FrontierResearch.PassiveParameters.Collapse.Plain
+#print axioms FrontierResearch.PassiveParameters.Collapse.run
+#print axioms FrontierResearch.PassiveParameters.Collapse.fixed
+#print axioms FrontierResearch.PassiveParameters.Collapse.framed
+#print axioms FrontierResearch.PassiveParameters.Collapse.collision
+#print axioms FrontierResearch.PassiveParameters.Collapse.other
+#print axioms FrontierResearch.PassiveParameters.Collapse.covered
+#print axioms FrontierResearch.PassiveParameters.Collapse.infinite
