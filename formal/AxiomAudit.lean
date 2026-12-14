@@ -322,6 +322,13 @@ import FrontierResearch.FastestPoint.Prepare
 import FrontierResearch.FastestPoint.Rectangle
 import FrontierResearch.FastestPoint.Speed
 import FrontierResearch.FastestPoint.Main
+import FrontierResearch.ClosedChoices.Peel
+import FrontierResearch.ClosedChoices.List
+import FrontierResearch.ClosedChoices.Escape
+import FrontierResearch.ClosedChoices.Orbit
+import FrontierResearch.ClosedChoices.Mark
+import FrontierResearch.ClosedChoices.Strict
+import FrontierResearch.ClosedChoices.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5783,3 +5790,88 @@ import FrontierResearch.FastestPoint.Main
 #print axioms FrontierResearch.FastestPoint.Main.outside
 #print axioms FrontierResearch.FastestPoint.Main.third
 #print axioms FrontierResearch.FastestPoint.Main.remaining
+#print axioms FrontierResearch.ClosedChoices.Peel.second
+#print axioms FrontierResearch.ClosedChoices.Peel.Pass
+#print axioms FrontierResearch.ClosedChoices.Peel.atTest
+#print axioms FrontierResearch.ClosedChoices.Peel.Both
+#print axioms FrontierResearch.ClosedChoices.Peel.inert
+#print axioms FrontierResearch.ClosedChoices.Peel.different
+#print axioms FrontierResearch.ClosedChoices.Peel.stable
+#print axioms FrontierResearch.ClosedChoices.Peel.toBody
+#print axioms FrontierResearch.ClosedChoices.Peel.toTerm
+#print axioms FrontierResearch.ClosedChoices.Peel.ofFixed
+#print axioms FrontierResearch.ClosedChoices.Peel.defaultPass
+#print axioms FrontierResearch.ClosedChoices.Peel.predecessor
+#print axioms FrontierResearch.ClosedChoices.Peel.tail
+#print axioms FrontierResearch.ClosedChoices.Peel.normalPart
+#print axioms FrontierResearch.ClosedChoices.Peel.operator
+#print axioms FrontierResearch.ClosedChoices.Peel.head
+#print axioms FrontierResearch.ClosedChoices.Peel.peel
+#print axioms FrontierResearch.ClosedChoices.List.periodIff
+#print axioms FrontierResearch.ClosedChoices.List.periodSearch
+#print axioms FrontierResearch.ClosedChoices.List.search
+#print axioms FrontierResearch.ClosedChoices.List.Covers
+#print axioms FrontierResearch.ClosedChoices.List.get
+#print axioms FrontierResearch.ClosedChoices.List.tied
+#print axioms FrontierResearch.ClosedChoices.List.unchanged
+#print axioms FrontierResearch.ClosedChoices.List.first
+#print axioms FrontierResearch.ClosedChoices.List.partner
+#print axioms FrontierResearch.ClosedChoices.List.covered
+#print axioms FrontierResearch.ClosedChoices.List.paired
+#print axioms FrontierResearch.ClosedChoices.List.agrees
+#print axioms FrontierResearch.ClosedChoices.List.fixed
+#print axioms FrontierResearch.ClosedChoices.List.same
+#print axioms FrontierResearch.ClosedChoices.Escape.stream
+#print axioms FrontierResearch.ClosedChoices.Escape.unfoldOnce
+#print axioms FrontierResearch.ClosedChoices.Escape.From
+#print axioms FrontierResearch.ClosedChoices.Escape.called
+#print axioms FrontierResearch.ClosedChoices.Escape.step
+#print axioms FrontierResearch.ClosedChoices.Escape.first
+#print axioms FrontierResearch.ClosedChoices.Escape.partner
+#print axioms FrontierResearch.ClosedChoices.Escape.Rival
+#print axioms FrontierResearch.ClosedChoices.Escape.exposeBoth
+#print axioms FrontierResearch.ClosedChoices.Escape.shorter
+#print axioms FrontierResearch.ClosedChoices.Escape.disjoint
+#print axioms FrontierResearch.ClosedChoices.Escape.unequal
+#print axioms FrontierResearch.ClosedChoices.Escape.distinct
+#print axioms FrontierResearch.ClosedChoices.Orbit.core
+#print axioms FrontierResearch.ClosedChoices.Orbit.half
+#print axioms FrontierResearch.ClosedChoices.Orbit.run
+#print axioms FrontierResearch.ClosedChoices.Orbit.subRun
+#print axioms FrontierResearch.ClosedChoices.Orbit.enter
+#print axioms FrontierResearch.ClosedChoices.Orbit.leave
+#print axioms FrontierResearch.ClosedChoices.Orbit.one
+#print axioms FrontierResearch.ClosedChoices.Orbit.congr
+#print axioms FrontierResearch.ClosedChoices.Orbit.separate
+#print axioms FrontierResearch.ClosedChoices.Orbit.cancelArg
+#print axioms FrontierResearch.ClosedChoices.Orbit.active
+#print axioms FrontierResearch.ClosedChoices.Orbit.split
+#print axioms FrontierResearch.ClosedChoices.Orbit.liftStep
+#print axioms FrontierResearch.ClosedChoices.Orbit.earlier
+#print axioms FrontierResearch.ClosedChoices.Orbit.merge
+#print axioms FrontierResearch.ClosedChoices.Orbit.expand
+#print axioms FrontierResearch.ClosedChoices.Orbit.cancelIter
+#print axioms FrontierResearch.ClosedChoices.Orbit.after
+#print axioms FrontierResearch.ClosedChoices.Orbit.period
+#print axioms FrontierResearch.ClosedChoices.Orbit.periodic
+#print axioms FrontierResearch.ClosedChoices.Orbit.fixed
+#print axioms FrontierResearch.ClosedChoices.Orbit.cancelOp
+#print axioms FrontierResearch.ClosedChoices.Mark.tag
+#print axioms FrontierResearch.ClosedChoices.Mark.zero
+#print axioms FrontierResearch.ClosedChoices.Mark.good
+#print axioms FrontierResearch.ClosedChoices.Mark.necessary
+#print axioms FrontierResearch.ClosedChoices.Mark.allSteps
+#print axioms FrontierResearch.ClosedChoices.Mark.underBinder
+#print axioms FrontierResearch.ClosedChoices.Mark.choose
+#print axioms FrontierResearch.ClosedChoices.Mark.works
+#print axioms FrontierResearch.ClosedChoices.Mark.mark
+#print axioms FrontierResearch.ClosedChoices.Mark.transfer
+#print axioms FrontierResearch.ClosedChoices.Mark.realizes
+#print axioms FrontierResearch.ClosedChoices.Strict.noConstant
+#print axioms FrontierResearch.ClosedChoices.Strict.flat
+#print axioms FrontierResearch.ClosedChoices.Strict.strong
+#print axioms FrontierResearch.ClosedChoices.Strict.weak
+#print axioms FrontierResearch.ClosedChoices.Main.prepend
+#print axioms FrontierResearch.ClosedChoices.Main.missed
+#print axioms FrontierResearch.ClosedChoices.Main.collapse
+#print axioms FrontierResearch.ClosedChoices.Main.pointwise
