@@ -522,6 +522,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can finite coverage force a run with a common finite bound on distinct answers at infinitely many A083 zeros?
 
+- [A137: Independent changes after every reduction](../research/approaches/A137.md) (completed)
+  - Owner: unassigned
+  - Next: Can one return respect the open representatives at distinct data while fixing the entire range?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

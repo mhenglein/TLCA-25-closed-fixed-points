@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Surviving free arguments](research/approaches/A137.md) · [Proof](notes/finite-sections.md) · [Lean](formal/FrontierResearch/FiniteSections/Results.lean) · [Checks](reviews/A137.md)
+
+Under finite count every varying observation at a doubly deep point has an open representative whose free variable survives every reduction. Filling occurrences independently by arbitrary closed terms always gives the same class. For C016 data and labels ten local positions suffice by an ordinary argument. The Lean proof there uses all finite tests and a prescribed finite menu. Choosing raw names at both anchors is impossible. General returns remain open.
+
 14 December 2026 · [Finite agreement on copied inputs](research/approaches/A135.md) · [Proof](notes/interpolation-kernel.md) · [Lean](formal/FrontierResearch/InterpolationKernel/Limit.lean) · [Checks](reviews/A135.md)
 
 Given any pointwise settled A118 run, another such run has at most i distinct copied input classes where program i agrees arbitrarily late. This strengthens A122. For a different image even a common constant square permits such sequences. Whether some run for an exact classifier with two fixed data can have a representative is open.
