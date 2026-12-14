@@ -337,6 +337,16 @@ import FrontierResearch.ChoiceOrbits.Bridge
 import FrontierResearch.ChoiceOrbits.Rows
 import FrontierResearch.ChoiceOrbits.Separation
 import FrontierResearch.ChoiceOrbits.Main
+import FrontierResearch.FiniteTemplates.Guard
+import FrontierResearch.FiniteTemplates.Mask
+import FrontierResearch.FiniteTemplates.Expose
+import FrontierResearch.FiniteTemplates.Term
+import FrontierResearch.FiniteTemplates.Program
+import FrontierResearch.FiniteTemplates.Descent
+import FrontierResearch.FiniteTemplates.Separate
+import FrontierResearch.FiniteTemplates.Print
+import FrontierResearch.FiniteTemplates.Family
+import FrontierResearch.FiniteTemplates.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5955,3 +5965,128 @@ import FrontierResearch.ChoiceOrbits.Main
 #print axioms FrontierResearch.ChoiceOrbits.Main.Returns
 #print axioms FrontierResearch.ChoiceOrbits.Main.notDetected
 #print axioms FrontierResearch.ChoiceOrbits.Main.sufficient
+#print axioms FrontierResearch.FiniteTemplates.Guard.guard
+#print axioms FrontierResearch.FiniteTemplates.Guard.guardRen
+#print axioms FrontierResearch.FiniteTemplates.Guard.guardSub
+#print axioms FrontierResearch.FiniteTemplates.Guard.inert
+#print axioms FrontierResearch.FiniteTemplates.Guard.rigid
+#print axioms FrontierResearch.FiniteTemplates.Guard.parts
+#print axioms FrontierResearch.FiniteTemplates.Guard.f
+#print axioms FrontierResearch.FiniteTemplates.Guard.a
+#print axioms FrontierResearch.FiniteTemplates.Guard.b
+#print axioms FrontierResearch.FiniteTemplates.Guard.args
+#print axioms FrontierResearch.FiniteTemplates.Guard.call
+#print axioms FrontierResearch.FiniteTemplates.Guard.fill
+#print axioms FrontierResearch.FiniteTemplates.Guard.High
+#print axioms FrontierResearch.FiniteTemplates.Guard.Bad
+#print axioms FrontierResearch.FiniteTemplates.Guard.Safe
+#print axioms FrontierResearch.FiniteTemplates.Guard.safeBeta
+#print axioms FrontierResearch.FiniteTemplates.Guard.tail
+#print axioms FrontierResearch.FiniteTemplates.Guard.fv
+#print axioms FrontierResearch.FiniteTemplates.Guard.mismatch
+#print axioms FrontierResearch.FiniteTemplates.Guard.unique
+#print axioms FrontierResearch.FiniteTemplates.Guard.bound
+#print axioms FrontierResearch.FiniteTemplates.Guard.fresh
+#print axioms FrontierResearch.FiniteTemplates.Mask.rename
+#print axioms FrontierResearch.FiniteTemplates.Mask.subst
+#print axioms FrontierResearch.FiniteTemplates.Mask.self
+#print axioms FrontierResearch.FiniteTemplates.Mask.pull
+#print axioms FrontierResearch.FiniteTemplates.Mask.lift
+#print axioms FrontierResearch.FiniteTemplates.Mask.clean
+#print axioms FrontierResearch.FiniteTemplates.Mask.whole
+#print axioms FrontierResearch.FiniteTemplates.Mask.origin
+#print axioms FrontierResearch.FiniteTemplates.Mask.project
+#print axioms FrontierResearch.FiniteTemplates.Expose.Pending
+#print axioms FrontierResearch.FiniteTemplates.Expose.pending
+#print axioms FrontierResearch.FiniteTemplates.Expose.through
+#print axioms FrontierResearch.FiniteTemplates.Expose.root
+#print axioms FrontierResearch.FiniteTemplates.Expose.same
+#print axioms FrontierResearch.FiniteTemplates.Term.shell
+#print axioms FrontierResearch.FiniteTemplates.Term.operator
+#print axioms FrontierResearch.FiniteTemplates.Term.arm
+#print axioms FrontierResearch.FiniteTemplates.Term.seed
+#print axioms FrontierResearch.FiniteTemplates.Term.subShell
+#print axioms FrontierResearch.FiniteTemplates.Term.subOperator
+#print axioms FrontierResearch.FiniteTemplates.Term.subSeed
+#print axioms FrontierResearch.FiniteTemplates.Term.out
+#print axioms FrontierResearch.FiniteTemplates.Term.map
+#print axioms FrontierResearch.FiniteTemplates.Term.first
+#print axioms FrontierResearch.FiniteTemplates.Term.state
+#print axioms FrontierResearch.FiniteTemplates.Term.extra
+#print axioms FrontierResearch.FiniteTemplates.Term.env
+#print axioms FrontierResearch.FiniteTemplates.Term.use
+#print axioms FrontierResearch.FiniteTemplates.Term.literal
+#print axioms FrontierResearch.FiniteTemplates.Term.expose
+#print axioms FrontierResearch.FiniteTemplates.Term.eqUse
+#print axioms FrontierResearch.FiniteTemplates.Term.mid
+#print axioms FrontierResearch.FiniteTemplates.Term.enter
+#print axioms FrontierResearch.FiniteTemplates.Term.exit
+#print axioms FrontierResearch.FiniteTemplates.Term.fixed
+#print axioms FrontierResearch.FiniteTemplates.Term.split
+#print axioms FrontierResearch.FiniteTemplates.Program.key
+#print axioms FrontierResearch.FiniteTemplates.Program.strip
+#print axioms FrontierResearch.FiniteTemplates.Program.wrap
+#print axioms FrontierResearch.FiniteTemplates.Program.keySub
+#print axioms FrontierResearch.FiniteTemplates.Program.stripSub
+#print axioms FrontierResearch.FiniteTemplates.Program.openKey
+#print axioms FrontierResearch.FiniteTemplates.Program.wrapped
+#print axioms FrontierResearch.FiniteTemplates.Program.mismatch
+#print axioms FrontierResearch.FiniteTemplates.Program.record
+#print axioms FrontierResearch.FiniteTemplates.Program.recordSub
+#print axioms FrontierResearch.FiniteTemplates.Program.bodyAt
+#print axioms FrontierResearch.FiniteTemplates.Program.bind
+#print axioms FrontierResearch.FiniteTemplates.Program.tied
+#print axioms FrontierResearch.FiniteTemplates.Program.showAt
+#print axioms FrontierResearch.FiniteTemplates.Program.ready
+#print axioms FrontierResearch.FiniteTemplates.Program.print
+#print axioms FrontierResearch.FiniteTemplates.Program.run
+#print axioms FrontierResearch.FiniteTemplates.Program.pending
+#print axioms FrontierResearch.FiniteTemplates.Program.idx
+#print axioms FrontierResearch.FiniteTemplates.Program.dbl
+#print axioms FrontierResearch.FiniteTemplates.Descent.apart
+#print axioms FrontierResearch.FiniteTemplates.Descent.two
+#print axioms FrontierResearch.FiniteTemplates.Descent.smallerOut
+#print axioms FrontierResearch.FiniteTemplates.Descent.Smaller
+#print axioms FrontierResearch.FiniteTemplates.Descent.fromUse
+#print axioms FrontierResearch.FiniteTemplates.Descent.lower
+#print axioms FrontierResearch.FiniteTemplates.Descent.smaller
+#print axioms FrontierResearch.FiniteTemplates.Separate.Sound
+#print axioms FrontierResearch.FiniteTemplates.Separate.callBeta
+#print axioms FrontierResearch.FiniteTemplates.Separate.onLeft
+#print axioms FrontierResearch.FiniteTemplates.Separate.onRight
+#print axioms FrontierResearch.FiniteTemplates.Separate.classify
+#print axioms FrontierResearch.FiniteTemplates.Separate.cross
+#print axioms FrontierResearch.FiniteTemplates.Separate.disjoint
+#print axioms FrontierResearch.FiniteTemplates.Separate.unlike
+#print axioms FrontierResearch.FiniteTemplates.Separate.anchors
+#print axioms FrontierResearch.FiniteTemplates.Separate.infinite
+#print axioms FrontierResearch.FiniteTemplates.Separate.outside
+#print axioms FrontierResearch.FiniteTemplates.Print.firstProgram
+#print axioms FrontierResearch.FiniteTemplates.Print.defaultProgram
+#print axioms FrontierResearch.FiniteTemplates.Print.firstRun
+#print axioms FrontierResearch.FiniteTemplates.Print.defaultRun
+#print axioms FrontierResearch.FiniteTemplates.Print.firstSafe
+#print axioms FrontierResearch.FiniteTemplates.Print.defaultSafe
+#print axioms FrontierResearch.FiniteTemplates.Print.answer
+#print axioms FrontierResearch.FiniteTemplates.Print.congr
+#print axioms FrontierResearch.FiniteTemplates.Print.input
+#print axioms FrontierResearch.FiniteTemplates.Print.printed
+#print axioms FrontierResearch.FiniteTemplates.Print.All
+#print axioms FrontierResearch.FiniteTemplates.Print.sound
+#print axioms FrontierResearch.FiniteTemplates.Print.same
+#print axioms FrontierResearch.FiniteTemplates.Print.hit
+#print axioms FrontierResearch.FiniteTemplates.Print.keeps
+#print axioms FrontierResearch.FiniteTemplates.Family.Rich
+#print axioms FrontierResearch.FiniteTemplates.Family.Away
+#print axioms FrontierResearch.FiniteTemplates.Family.second
+#print axioms FrontierResearch.FiniteTemplates.Family.full
+#print axioms FrontierResearch.FiniteTemplates.Family.family
+#print axioms FrontierResearch.FiniteTemplates.Main.Rule
+#print axioms FrontierResearch.FiniteTemplates.Main.Low
+#print axioms FrontierResearch.FiniteTemplates.Main.necessary
+#print axioms FrontierResearch.FiniteTemplates.Main.criterion
+#print axioms FrontierResearch.FiniteTemplates.Main.finiteSearch
+#print axioms FrontierResearch.FiniteTemplates.Main.portfolio
+#print axioms FrontierResearch.FiniteTemplates.Main.after
+#print axioms FrontierResearch.FiniteTemplates.Main.periodic
+#print axioms FrontierResearch.FiniteTemplates.Main.defeat
