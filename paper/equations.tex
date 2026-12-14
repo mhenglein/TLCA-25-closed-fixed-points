@@ -6,7 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Assigning fixed values to complete orbits},pdflang={en}}
+\hypersetup{pdftitle={Assigning cycles to complete orbits},pdflang={en}}
 \widowpenalty=10000
 \clubpenalty=10000
 \setlength{\emergencystretch}{1.5em}
@@ -23,9 +23,10 @@
 \newcommand{\eh}[2]{\lean{EquationHistories}{#1}{#2}}
 \newcommand{\es}[2]{\lean{EquationStreams}{#1}{#2}}
 \newcommand{\eqn}[2]{\lean{Equations}{#1}{#2}}
-\title{Assigning fixed values to complete orbits}
+\newcommand{\pr}[2]{\href{\repo/blob/f297a007bad907807adf9bc65e834ccdf8612530/formal/FrontierResearch/PeriodicRows.lean\#L#1}{\texttt{#2}}}
+\title{Assigning cycles to complete orbits}
 \author{}
-\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 13 December 2026}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 14 December 2026}
 \begin{document}
 \maketitle
 
@@ -75,10 +76,11 @@ $S$ at once. In that case no row meets an original fixed point, even in
 $\cg(\{e\})$ before assigning the $w_i$.
 \end{theorem}
 
-The key is to test a proposed identification against a genuine fixed
-stream with a prescribed finite prefix. Every proof uses only finitely
-many rows. The histories themselves satisfy their equations in pure
-$\beta$. Their constancy in the first assertion uses $e$.
+The same rows also accept assignments to cycles of different lengths
+when we omit $e$ (Theorem~\ref{moving}). One consequence in pure
+$\beta$ is that, beyond any finite list of periodic points containing two
+different classes, infinitely many disjoint complete orbits can repeat
+only at return times common to the list (Theorem~\ref{pure}).
 
 \newpage
 \section{Avoiding a finite list of identifications}
@@ -118,10 +120,10 @@ for every closed $K$. This recovers the
 
 \begin{lemma}\label{delay}
 For any closed $H$ there is an $H$-history $s_j$ such that
-$\cg(s_0=t)$ protects $D$ for every $t$ with $H t\beq t$.
+$\cg(s_0=t)$ protects $D$ whenever $H^k t\beq t$ for some $k\ge1$.
 \end{lemma}
 \begin{proof}
-Enumerate certificates that some $t$ is $H$-fixed and that $\cg(s_0=t)$
+Enumerate $t$, a proof of $H^k t\beq t$ with $k>0$, and a proof that $\cg(s_0=t)$
 identifies a listed pair. At stage $j$ return $Z$ on a hit and $H s_{j+1}$
 on a miss. To implement this, let $L$ take arguments $r,k,j$. It tests
 certificate $j$ on the syntax coded by the application of the term with
@@ -131,14 +133,16 @@ The test uses finite syntax operations and a bounded proof check, all
 representable by recursion on naturals. With $d$ the code of $L$ put
 $s_j=L\,L\,\bar d\,\bar j$. Thus every test concerns the very same $s_0$.
 
-A first hit at $j$ gives $s_0\beq H^j Z$. In $\cg(Z=t)$ we would have
-$s_0=H^j t=t$. The offending proof would therefore hold in $\cg(Z=t)$,
-contrary to Lemma~\ref{one}. Every test misses. This proves both claims.
+A first hit gives $s_0\beq H^j Z$. Take $v=H^{(k-1)j}t$. Since
+$H^j v\beq H^{kj}t\beq t$, in $\cg(Z=v)$ we get $s_0=H^j v=t$.
+The offending proof holds there, contrary to Lemma~\ref{one}. Every
+test misses. Thus the history equations hold and no such proof exists.
 \end{proof}
 
-The right side $t$ is restricted here. For arbitrary $t$ the same delay
-would give only $s_0=H^j t$ in $\cg(Z=t)$. That does not justify using
-$s_0=t$ as a premise.
+For an $H$-fixed $t$ take $k=1$. More generally any computably enumerable,
+$\beta$-closed set of targets admitting preimages of every finite depth
+works. The proof needs a depth-$j$ preimage only after a hypothetical
+hit. An arbitrary $t$ may lack one.
 
 \newpage
 \section{A stream of histories}
@@ -204,10 +208,110 @@ array. Requiring the same pair for every array would contradict
 Theorem~\ref{main}.
 
 \newpage
+\section{Assignments that move around a cycle}
+
+Call $z$ periodic if $F^d z\beq z$ for some $d>0$. A periodic history
+has a periodic point at each time. Within the periodic classes, $F$ is
+a bijection. Each cycle supplies predecessors. For injectivity, if
+$F u\beq F v$, take a common positive multiple $r$ of their periods
+and apply $F^{r-1}$.
+
+\begin{theorem}\label{moving}
+Given any finite list $D$ of $\beta$-inequations, there are histories
+$x_{ij}$ such that for every array $w_{ij}$ of periodic histories,
+\[
+   \cg\bigl(\{x_{ij}=w_{ij}\mid i,j\ge0\}\bigr)
+   \quad\text{protects }D.
+\]
+When $D$ contains the pair $A,B$ from Theorem~\ref{main}, the same
+rows work there too. Here we impose no equation $e$.
+\end{theorem}
+\begin{proof}
+Take the construction on page~3 with this $D$. In a proposed
+identification choose $N$ above every row index used. Fill $T_0$ as
+there with $w_{i0}$ for $i<N$ on the tail $Y G$. Let $d$ be a product
+of positive periods of those entries, taking $d=1$ for an empty prefix.
+Then $G^d T_0\beq T_0$. Indeed, for one pair $G^d\pair{u}{v}\beq
+\pair{F^d u}{G^d v}$ by induction on $d$. Apply this only to the
+finite prefix. The tail is $G$-fixed.
+
+Construct $t$ by self-application so that
+\[
+ t\beq\pair{T_0}{H^{d-1}t}.
+\]
+Since $p(H^k t)\beq G^k(p t)$, we get $H^d t\beq
+\pair{G^d T_0}{H^{d-1}t}\beq t$. This proves conversion of the terms
+themselves. Equality of all stream observations would be insufficient.
+
+Put $t_0=t$ and $t_{j+1}=H^{d-1}t_j$. Then $H t_{j+1}\beq t_j$,
+so $q t_j\beq t_{j+1}$. In $\cg(s_0=t)$ this gives $s_j=t_j$.
+The terms $c_i(p t_j)$ form a periodic history in pure $\beta$, since
+$H^d t_j\beq t_j$ and the projections commute with iteration. For
+$i<N$ its start is $w_{i0}$ up to conversion. Uniqueness of the
+periodic predecessor in $\beta$ gives $c_i(p t_j)\beq w_{ij}$ for every
+$j$. Thus the one equation supplies all premises used, contradicting
+Lemma~\ref{delay}. No common period for infinitely many rows was used.
+\end{proof}
+
+For finite $S$ with at least two classes, protect all distinct pairs in
+$S$. Corollary~\ref{criterion} still holds if we allow periodic targets
+and test only disjoint arrays that never reach a fixed class. Indeed, under finiteness Theorem~\ref{main} gives such an array and
+Theorem~\ref{moving} excludes every such collapse on it.
+
+\newpage
+\section{Return times under beta-conversion}
+
+\begin{theorem}\label{pure}
+Let $L$ be a finite list of periodic points with at least two distinct
+classes. There are infinitely many pairwise disjoint complete orbits
+avoiding every component meeting $L$. For each start $x$ of these orbits,
+\[
+ F^{m+d}x\beq F^m x\quad\Longrightarrow\quad
+ F^d z\beq z \text{ for every } z\in L
+ \qquad(m\ge0,\ d>0).
+\]
+\end{theorem}
+\begin{proof}
+Close $L$ under $F$ modulo $\beta$. This takes finitely many classes.
+In Theorem~\ref{moving} protect every pair of distinct representatives
+of this finite set. At any chosen forward time $m$ of a row we can
+prescribe any $z$ on these cycles. Start the target row $m$ predecessor
+steps back from $z$, and continue backwards around its cycle. The row
+equations then imply $F^m x=z$ in the extension.
+
+If two rows met, choose different protected values at the two meeting
+times. If a row met the orbit of a listed point, prescribe a value
+different from that point's value at the meeting. Either would identify
+a protected pair. Finally, at a repeat prescribe $z$ at time $m$.
+The repeat forces $z=F^d z$ in this extension. Both belong to the finite
+set, so protection implies $z\beq F^d z$ already in pure $\beta$.
+\end{proof}
+
+For instance, listing a two-cycle and a three-cycle forces all eventual
+return times on the new orbits to be multiples of six. The new orbits
+might never repeat. If the periodic classes are finite in number and
+there is more than one, list them all. No new orbit can repeat at all,
+since a repeat would reach a listed class.
+
+\paragraph{A worked example of the role of $e$.}
+Let $F=\lambda s.\pair{q s}{p s}$, and let $a=\pair{U}{V}$ with
+$U\bne V$. Now $F^2 a\beq a$ and $F a\bne a$ by projection.
+Protect the pair $(F a,a)$. For any set $P$ of indices, impose only
+the equations $F x_{ij}=x_{ij}$ for $i\in P$ and all $j$. In that
+congruence $F x_{i0}=x_{i0}$ holds exactly for $i\in P$.
+Indeed, assign rows in $P$ the fixed value $\pair{U}{U}$ and the
+others the alternating history $a,F a,a,\ldots$. The larger system
+implies the imposed equations and protects $(F a,a)$. Fixing even
+one other start would identify that pair. Thus the equation $e$
+from page~3 cannot be included for arbitrary moving targets.
+This argument works for every proper cycle, using any fixed point
+for the selected rows and the backwards cycle elsewhere.
+
+\newpage
 \section{Tests and limits}
 
-Why only one value per row? If $x_j$ is assigned $U\in S$, then
-$x_0=F^j x_j=F^j U=U$. Two values at two times in one row would
+Why only one fixed value per row? If $x_j$ is assigned $U\in S$, then
+$x_0=F^j x_j=F^j U=U$. Two fixed values at different times in one row would
 therefore be identified.
 
 \paragraph{Example.}
@@ -241,12 +345,18 @@ The Lean 4.33.1 proofs at \texttt{a50a778} use a concrete tree checker
 the abstract numbering theorem. See \eqn{220}{shield}, \eqn{261}{finite},
 \eh{66}{history} and \eh{120}{realize}. Theorem~\ref{main} uses
 \eh{198}{pair} and \eh{214}{finite} in \texttt{EquationHistories}.
-The corollary, the restriction and the example are
+Corollary~\ref{criterion}, the fixed restriction and the $\Omega$ example use
 \eh{249}{infinite}, \eh{228}{conflict} and \es{195}{omegaExample}.
 See also \eh{261}{returning} and \eh{278}{inContext}. The implication
 from $e$ to $p s_0=G(p s_0)$ is \eh{284}{firstColumn}.
 Finiteness here excludes an infinite sequence of pairwise inequivalent
 solutions. This agrees with finite cardinality since syntax is countable.
+
+At \texttt{f297a00} see \pr{83}{history}, \pr{140}{pack}, \pr{179}{matchTime},
+\pr{217}{independent} and \pr{229}{prescribed} for Theorem~\ref{moving}.
+See \pr{237}{finite}, \pr{247}{infinite}, \pr{339}{beyond} (Theorem~\ref{pure}),
+\pr{381}{finitePeriodic}, \pr{397}{selectable}, \pr{431}{swapControl} and
+\pr{442}{incompatible}.
 
 \begin{thebibliography}{9}
 \small
