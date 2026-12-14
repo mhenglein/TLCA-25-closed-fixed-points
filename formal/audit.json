@@ -47115,6 +47115,462 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.M",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.plain",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.top",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.peak",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.bump",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.rename",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.lift",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.fill",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.slot",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.eraseBump",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.eraseRen",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.eraseLift",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.eraseFill",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.eraseSlot",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.rootBound",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.bumpBound",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.peakRen",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.peakFill",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Marks.peakSlot",
+      "module": "FrontierResearch.BareSeed.Marks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Origin.records",
+      "module": "FrontierResearch.BareSeed.Origin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Origin.start",
+      "module": "FrontierResearch.BareSeed.Origin",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Origin.shift",
+      "module": "FrontierResearch.BareSeed.Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Origin.exchange",
+      "module": "FrontierResearch.BareSeed.Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Origin.copy",
+      "module": "FrontierResearch.BareSeed.Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Origin.step",
+      "module": "FrontierResearch.BareSeed.Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Half.delta",
+      "module": "FrontierResearch.BareSeed.Half",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Half.sizeGap",
+      "module": "FrontierResearch.BareSeed.Half",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Half.positive",
+      "module": "FrontierResearch.BareSeed.Half",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Half.small",
+      "module": "FrontierResearch.BareSeed.Half",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Half.uniquely",
+      "module": "FrontierResearch.BareSeed.Half",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.Call",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.op",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.term",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.size",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.next",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.opLe",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.argLe",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.budget",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.grow",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.maximal",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.preserve",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.read",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.stable",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Growth.eventual",
+      "module": "FrontierResearch.BareSeed.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Trace.natural",
+      "module": "FrontierResearch.BareSeed.Trace",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Trace.same",
+      "module": "FrontierResearch.BareSeed.Trace",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Trace.both",
+      "module": "FrontierResearch.BareSeed.Trace",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Trace.tail",
+      "module": "FrontierResearch.BareSeed.Trace",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Trace.forced",
+      "module": "FrontierResearch.BareSeed.Trace",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.diag",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.half",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.base",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.out",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.opens",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.fixed",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.Pending",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.split",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.Other",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.Test",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.apart",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.Smaller",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.read",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.avoid",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.different",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.BareSeed.Descent.unlisted",
+      "module": "FrontierResearch.BareSeed.Descent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
