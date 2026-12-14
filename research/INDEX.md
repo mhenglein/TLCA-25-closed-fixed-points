@@ -482,6 +482,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Are eventual ordinary values at every closed input sufficient for representation?
 
+- [A122: A common bound gives one closed representative](../research/approaches/A122.md) (completed)
+  - Owner: unassigned
+  - Next: Can any exact classifier have a run with uniformly bounded numbers of answers at infinitely many A083 zeros?
+
 - [A123: Finite payloads at a zero](../research/approaches/A123.md) (completed)
   - Owner: unassigned
   - Next: Does equation (4) hold for the literal image with a visible projection?

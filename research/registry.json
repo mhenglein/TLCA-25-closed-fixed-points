@@ -3703,6 +3703,26 @@
       ]
     },
     {
+      "id": "A122",
+      "title": "A common bound gives one closed representative",
+      "status": "completed",
+      "path": "research/approaches/A122.md",
+      "owner": "unassigned",
+      "next_step": "Can any exact classifier have a run with uniformly bounded numbers of answers at infinitely many A083 zeros?",
+      "depends_on": [
+        "A083",
+        "A118",
+        "A121",
+        "A123"
+      ],
+      "evidence": [
+        "notes/ordinary-limits.md"
+      ],
+      "reviews": [
+        "reviews/A122.md"
+      ]
+    },
+    {
       "id": "A123",
       "title": "Finite payloads at a zero",
       "status": "completed",

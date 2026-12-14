@@ -647,6 +647,12 @@ Compare ordinary paths after erasing rigid terminal blocks. Transport dates both
 
 Make one reader per program that fixes all slots. Impose an arbitrary table before the self-tests and avoid each ordinary program on a final segment of rows. Would ordinary values at every ground input force a single closed representative?
 
+### A122 · Settled ordinary answers
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7702537421) · [Result](approaches/A122.md) · [Review](../reviews/A122.md)
+
+Interpolate the limit itself, recover two operations on two copies, and compare a common bound on answers with an unbounded allowance using least input codes. Can one force the common bound on a successful run?
+
 ### A123 · Finite payloads at a zero
 
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7702409259) · [Result](approaches/A123.md) · [Review](../reviews/A123.md)

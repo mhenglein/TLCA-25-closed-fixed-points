@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Settled ordinary answers](research/approaches/A122.md) · [Proof](notes/ordinary-limits.md) · [Lean](formal/FrontierResearch/OrdinaryLimits/Width.lean) · [Checks](reviews/A122.md)
+
+One finite bound on the answers over an A118 run at infinitely many A083 zeros forces a retraction among the entries. If any settled run exists, some settled runs have no closed representative. Coding and the change bound are ordinary proofs. No such settled run is known for an exact classifier with two fixed data.
+
 14 December 2026 · [Finite payloads at a zero](research/approaches/A123.md) · [Proof](notes/finite-without-return.md) · [Checks](reviews/A123.md)
 
 With normal recursive generators and only the prescribed raw blocks, two local tests already fail. A second example gives a computable pointwise limit without a closed realizer. A proposed general image passes every finite test, but the exclusion of retractions has a gap at the unbounded list partners. Ordinary proofs.
