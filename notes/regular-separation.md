@@ -4,7 +4,7 @@
 
 **Ordinary theorem.** Suppose closed F fixes closed A and B modulo β. If representatives of A and B belong to disjoint forward-reduction-closed regular tree languages, F has infinitely many closed fixed classes. The same conclusion holds if a common closed observer applied to the two points supplies such representatives. No condition on any other solution is needed.
 
-The proof gives an explicit generator and a quantitative bound. Section 5 gives two distinct zeros on which the proposed general separation principle fails, even after a common observer. Section 6 still handles those two zeros directly. Section 7 constructs an operator defeating the binary family for **every** pair of exits, even on any prescribed computably enumerable finite menu of operator spellings. Section 8 puts the common answer inside a closed injection of all β-classes into the fixed set. The [unrestricted count](../research/problem.md) remains open.
+The proof gives an explicit generator and a quantitative bound. Section 5 gives two distinct zeros on which the proposed general separation principle fails, even after a common observer. Section 6 still handles those two zeros directly. Section 7 constructs an operator defeating the binary family for **every** pair of exits, even on any prescribed computably enumerable finite menu of operator spellings. Section 8 puts the common answer inside a closed injection of all β-classes into the fixed set. Section 9 extends the menu to arbitrary closed substitutions in finitely many open bases and arbitrary surrounding terms that reduce to their hole. The [unrestricted count](../research/problem.md) remains open.
 
 ## 1. What the separator sees
 
@@ -145,7 +145,7 @@ For the other branch Dᵢ z =β L_E(z). Its head calculation reaches a first abs
 
 The second branch gives fixed ends. In the first branch the value of the end is C(q(C)), where λf.q(f) passes the tests, so q(C) occurs up to β as an end. C is not identity since C Ω reaches an abstraction. All end images coincide. Thus every end represents that common image. This proves parts 1 and 2. A136 gives part 3. Now a regular separator for any pair of distinct fixed points would make §3 separate two equal-state halves, contradicting part 1 with G = C.
 
-A finite list containing A and any finitely many other fixed classes covers all the displayed answers for every pair drawn from it. **It fails actual exhaustion.** This example defeats a use of finiteness confined to covering those answers. It leaves open whether covering *all* closed solutions forces separation. It also leaves open what happens for arbitrary β-equivalent spellings without a finite menu.
+A finite list containing A and any finitely many other fixed classes covers all the displayed answers for every pair drawn from it. **It fails actual exhaustion.** This example defeats a use of finiteness confined to covering those answers. It leaves open whether covering *all* closed solutions forces separation. Section 9 enlarges the menu. Arbitrary β-equivalent spellings remain an open case.
 
 ## 8. What a search using actual exhaustion would add
 
@@ -199,3 +199,37 @@ This contradiction proves that J = λt.Xₕ(t) is injective. In a comparison of 
 The descent has a converse use. For any literal classifier suppose its ends fall into a set with the A136 bound b and successors therein, or have first abstractions H(P′(u)) of the displayed kind at arbitrary delays, now allowing arbitrary last tags u. Assume the same uniform decoder bound c′. **Every single omitted tag class t gives infinitely many closed fixed classes.** Indeed use only left tags convertible to t in the minimum, and compare against any Xₕ(v) with v ≠β t. The right tag u in every exceptional comparison differs from t. The same strict decrease proves Xₕ(t) ≠β Xₕ(v). The closed map v ↦ Xₕ(v) always returns a fixed point, so its nonconstant range is infinite by the [finite range theorem](../sources/README.md). Thus finite count would require every tag class in this presentation. There is no claim that an arbitrary list admits the indicated split.
 
 **Limit.** For the original question one needs an argument producing a failure of classification, or a new fixed point, from arbitrary inequivalent fixed points. This construction chooses the operator and arranges a specific comparison on its outputs. A finite exhaustive list is impossible for that operator. We have no corresponding argument for an arbitrary F.
+
+## 9. Infinitely many literal programs
+
+The operator in §§7–8 can defeat a larger set of binary calls. Let the menu supply finitely many **open** expressions G per operator, with ordered free variables z₁,…,zₖ. Keep only expressions with G =β C in the open calculus. Include C itself. Now part 1 of §7 holds simultaneously at every literal spelling
+
+    W[G[U₁,…,Uₖ]/z]
+
+where the Uᵢ are arbitrary closed terms and W has at most z free with W =β z. All substitutions avoid capture. Both the unused computations and the number of occurrences of z under binders may be unbounded. For example one may use G = λx.K (C x) z₁ with K = λu v.u, then W = K z (λv.v z). Here G reduces to C by contracting C x under the binder, since C is literally an abstraction. All previous conclusions, including the injection in §8, hold for the same enlarged construction.
+
+Add to the binary records the Uᵢ, W and a finite certificate for W =β z. The accumulator still records just the base index. Let Qᵢ compute the §2 code of λz₁…zₖ.G from that index. Let q₁,…,qₖ and q compute the codes of the Uᵢ and λz.W respectively. With j fresh replace the computation in the equality leaf by
+
+    Q* = λj.q j (Qᵢ j (q₁ j) … (qₖ j)).
+
+Under binders first compute all the codes. Contracting the displayed applications of those codes and the resulting abstractions performs substitution **in delayed syntax**. The translation of an application is j applied to its two translated children, so translation commutes with substitution by induction, with fresh binders in the abstraction case. Thus Q* reduces to the exact normal code of the required spelling.
+
+For the other calculation write J = λx y.x y as in §2. The head path from d Q* T reaches
+
+    q J (Qᵢ J (q₁ J) … (qₖ J)) T.
+
+For fresh u we have q J u =β u. By confluence and exact weak-head factorization it reaches bare u by head steps. Substituting the displayed argument and keeping T pending therefore reaches Qᵢ J (q₁ J) … (qₖ J) T with all the arguments unchanged. At distinct fresh variables we have
+
+    Qᵢ J a₁ … aₖ y =β L_E(y).
+
+Its first abstraction has a finite join with the right side. No free variable can be used as head before that abstraction. Substitute qᵣ J for aᵣ and T for y throughout. The head prefix is preserved and the join costs no extra parallel rounds. Hence the maximum b is still over the finite **base** indices for the enlarged classifier. The rest of §8 applies with the constants for this classifier.
+
+### A spelling still outside the menu
+
+Even this closure misses infinitely many spellings. Consider
+
+    (λk.k I … I ⌜C⌝) (λu₁ … uₙ a.a J)
+
+with n identity arguments. It converts to C by restoration. Every proper subterm is normal. No instance of a base can be normal since it converts to C, whose stage under the two binders continues head reduction indefinitely. A qualifying W must contain z since reduction cannot introduce a free variable. Consequently a closed base instance must occur literally, and the only possible occurrence is the root. But each open base already reaches a first abstraction in a fixed number of weak-head steps, unchanged by closed substitution. Finitely many bases give a uniform bound. The displayed term needs at least n+2 such steps, excluding a root match for large n.
+
+This proves a limitation of the menu description. It says nothing about whether a binary call using one of the missing spellings actually escapes A. The unrestricted count remains open.
