@@ -43591,9 +43591,17 @@
       "allowed_axioms": []
     },
     {
-      "name": "FrontierResearch.UniformViews.Spine.Stack",
+      "name": "FrontierResearch.UniformViews.Spine.Stack.instantiate",
       "module": "FrontierResearch.UniformViews.Spine",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.UniformViews.Spine.Stack.drop",
+      "module": "FrontierResearch.UniformViews.Spine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "name": "FrontierResearch.UniformViews.Spine.less",
@@ -43895,7 +43903,7 @@
       "allowed_axioms": []
     },
     {
-      "name": "FrontierResearch.UniformViews.Cone.Below",
+      "name": "FrontierResearch.UniformViews.Cone.Below.trans",
       "module": "FrontierResearch.UniformViews.Cone",
       "allowed_axioms": []
     },

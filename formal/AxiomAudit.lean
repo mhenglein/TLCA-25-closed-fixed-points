@@ -6506,7 +6506,8 @@ import FrontierResearch.UniformViews.Cone
 #print axioms FrontierResearch.UniformViews.Spine.beta
 #print axioms FrontierResearch.UniformViews.Spine.omega
 #print axioms FrontierResearch.UniformViews.Spine.Stack
-#print axioms FrontierResearch.UniformViews.Spine.Stack
+#print axioms FrontierResearch.UniformViews.Spine.Stack.instantiate
+#print axioms FrontierResearch.UniformViews.Spine.Stack.drop
 #print axioms FrontierResearch.UniformViews.Spine.less
 #print axioms FrontierResearch.UniformViews.Spine.over
 #print axioms FrontierResearch.UniformViews.Spine.meter
@@ -6549,7 +6550,7 @@ import FrontierResearch.UniformViews.Cone
 #print axioms FrontierResearch.UniformViews.Cone.Below
 #print axioms FrontierResearch.UniformViews.Cone.Like
 #print axioms FrontierResearch.UniformViews.Cone.Family
-#print axioms FrontierResearch.UniformViews.Cone.Below
+#print axioms FrontierResearch.UniformViews.Cone.Below.trans
 #print axioms FrontierResearch.UniformViews.Cone.twice
 #print axioms FrontierResearch.UniformViews.Cone.atAnchor
 #print axioms FrontierResearch.UniformViews.Cone.left
