@@ -466,6 +466,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a change to the one-block test yield a unique fixed class and a nonempty finite family of two-cycles?
 
+- [A117: Two answers per row and the cost of choosing one](../research/approaches/A117.md) (completed)
+  - Owner: unassigned
+  - Next: Can one closed family force the second answer to elude all computable invariant selectors?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

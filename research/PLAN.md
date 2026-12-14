@@ -622,3 +622,9 @@ Add unary and binary calls to the literal list and descend on common reducts. Te
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7698212133) · [Result](approaches/A116.md) · [Review](../reviews/A116.md)
 
 Make a single block of periodic inputs whose first component stays fixed. Put a marker on one phase of a stream and test every comparison of cells by following successive tails. Can a proper cycle survive over a fixed projection if the exceptional set is reduced?
+
+### A117 · Choosing one of two answers
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7698212133) · [Result](approaches/A117.md) · [Review](../reviews/A117.md)
+
+Protect two slots at the least vertex, then realize the same two answers per parameter by simultaneous equations and a prefix operation on names. Compare the selector costs with a joint family from a hypothetical finite example. Does the version with one closed default admit a single closed realization?

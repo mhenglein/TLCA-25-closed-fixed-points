@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Two answers per row](research/approaches/A117.md) · [Proof](notes/two-valued-families.md) · [Checks](reviews/A117.md)
+
+Two simultaneous closed equations and one operation on codes give the same two answers at every parameter. Any invariant selector computes the halting set, excluding one closed family on those answers. A second example has one closed selector and every deviation computes the halting set. These ordinary results leave the individual count open.
+
 14 December 2026 · [Preserving fixed classes and amplifying proper periods](research/approaches/A116.md) · [Proof](notes/period-amplification.md) · [Lean](formal/FrontierResearch/PeriodAmplification/Main.lean) · [Checks](reviews/A116.md)
 
 One closed transformation sends every F to an injection with the same fixed count. The new operator has a cycle of length m > 1 exactly when some nonfixed input returns at time m under F. Then it has infinitely many such cycles, even when the original input returned sooner. Taking powers of this construction cannot raise the fixed count to a larger finite number.

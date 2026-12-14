@@ -3611,6 +3611,27 @@
       "reviews": [
         "reviews/A116.md"
       ]
+    },
+    {
+      "id": "A117",
+      "title": "Two answers per row and the cost of choosing one",
+      "status": "completed",
+      "path": "research/approaches/A117.md",
+      "owner": "unassigned",
+      "next_step": "Can one closed family force the second answer to elude all computable invariant selectors?",
+      "depends_on": [
+        "A006",
+        "A083",
+        "A105",
+        "A113",
+        "A116"
+      ],
+      "evidence": [
+        "notes/two-valued-families.md"
+      ],
+      "reviews": [
+        "reviews/A117.md"
+      ]
     }
   ]
 }
