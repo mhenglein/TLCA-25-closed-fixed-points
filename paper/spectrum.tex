@@ -19,6 +19,8 @@
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
 \newcommand{\rev}{cf8ff2aa68ffd3a14aa95e55f1cfc71e1c092cd4}
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Spectrum.lean\#L#1}{\texttt{#2}}}
+\newcommand{\frev}{5d108727d8c5acc5d4248368097f6aeef37276c7}
+\newcommand{\forest}[2]{\href{\repo/blob/\frev/formal/FrontierResearch/Forests.lean\#L#1}{\texttt{#2}}}
 \newcommand{\fix}{\operatorname{Fix}}
 \newcommand{\id}{\mathrm{I}}
 \title{A condition for all positive finite fixed-point counts}
@@ -74,8 +76,7 @@ has one solution class, $D_r$ has $2^r$. This misses three and all
 other positive integers that are not powers of two.
 
 The second equality in \eqref{rows} is extra information.
-A positive answer for these two rows would settle the entire count
-question.
+A positive answer for these two rows would settle the entire count question. Section~4 treats the reversed singleton and gives a second construction, with an explicit gap.
 
 \newpage
 \section{The construction and its converse}
@@ -192,6 +193,105 @@ $H=\lambda x.Q\,x\,B$. Mere uniqueness of a fixed point of $Q\,B$
 does not say what $Q\,B\,B$ is.
 
 \newpage
+\section{When only the first letter is fixed in the second row}
+
+For the rest of this section assume instead
+\begin{equation}\label{back}
+ A\bne B,\qquad \fix(Q\,A)=\{A,B\},\qquad \fix(Q\,B)=\{A\}.
+\end{equation}
+A binary term $T$ has \emph{unit} $U$ on these letters if
+$T(U,x)\beq x\beq T(x,U)$ for $x=A,B$. Here $T(a,x)$ means
+substitution in a term with at most two free variables.
+
+\begin{theorem}\label{reversed}
+Under \eqref{back} a binary term with unit $A$ or unit $B$ always
+exists. Every positive finite count occurs if either
+\begin{enumerate}
+\item some such term has unit $A$, or
+\item some $T$ with unit $B$ admits a closed $J$ fixing $A,B$ for
+which $J(T(A,A))$ is fixed by $Q\,A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For existence use the project's
+\href{\repo/blob/\frev/output/pdf/probes.pdf}{collision lemma}
+for $F=Q\,A$. Three tagged solutions of $F$ include two convertible
+ones, say with class $U$. The lemma supplies a binary term $T$ and a
+positive depth $d$ with $T(U,x)\beq F^d x\beq T(x,U)$ for all closed
+$x$. On the two fixed letters this gives the unit. We cannot choose
+which letter occurs.
+
+For a closed $H$, record the counts for $H\,A$ and $H\,B$ as $(m,k)$.
+Start with $\lambda a z.\id$ and $(1,1)$. For a row family $R$ and
+a binary term $L$, define a new family
+\[
+ E(R,L,H)=\lambda a z.\pair{R\,a\,(p z)}{H\,(L(a,p z))\,(q z)}.
+\]
+By the projection proof of Lemma~\ref{step}, solutions at $a$ are
+precisely the pairs $\pair{x}{y}$ with $x\in\fix(R\,a)$ and
+$y\in\fix(H\,(L(a,x)))$. Thus we add one tail count for each
+distinct head. The first projection separates heads and the second
+separates choices within a head.
+
+With unit $A$ take $R=Q$ and $L=T$. From $A$ the two heads lead to
+$A,B$, respectively. From $B$ the only head is $A$ and the new
+parameter is $B$. Thus $(m,k)$ becomes $(m+k,k)$, and iteration
+gives $(n+1,1)$. This never tests $T(B,B)$.
+
+With unit $B$ replace $T$ by $L(a,x)=J(T(a,x))$. The unit remains
+$B$. The value $L(A,A)$ is $A$ or $B$ up to conversion. If it is $B$,
+the map $\lambda x.L(x,A)$ interchanges the letters, so Section~3
+applies. It remains to handle $L(A,A)\beq A$.
+
+\newpage
+\noindent
+The two operations below implement a binary choice of count.
+\[
+\begin{array}{c|c|c}
+\text{row family}&\text{next parameter}&\text{new counts}\\ \hline
+ Q & a & (2m,k)\\
+ \lambda a.Q\,A & L(a,x) & (2m,m+k)
+\end{array}
+\]
+In the first line we keep the old parameter, with two choices at $A$
+and one at $B$. In the second line either head is available at either
+parameter. From $A$ both heads lead to $A$. From $B$ the next
+parameter equals the chosen head.
+
+Inductively, after $n$ steps we can obtain $(2^n,k)$ for every
+$1\le k\le 2^n$. At zero steps $k=1$. From level $n$ the first line
+covers the lower half of the new interval and the second line adds
+$2^n$, giving its upper half. Now take the resulting family at $B$.
+\end{proof}
+
+\paragraph{Example.}
+To obtain seven, use the first line once and then the second line
+twice. The counts are
+\[
+ (1,1)\longmapsto(2,1)\longmapsto(4,3)\longmapsto(8,7).
+\]
+A dependency on just one parent cannot do this in a forest. Give
+each root the dummy parent $A$, and require each label to be fixed
+by the row of its parent. Encode the labels as a tuple with one
+output $Q\,a\,x$ for each label $x$ with parent $a$. Projection
+again forces exactly these equations. Starting at the roots, the
+vertices labelled $B$ form an independent set, and every independent
+set, including the empty one, works. Counts multiply over components,
+so seven would require a tree with count seven. Trees of orders one,
+two and three give $2,3,5$. For $v\ge4$ vertices the empty set,
+singletons and nonadjacent pairs already give
+$1+v+\binom v2-(v-1)\ge8$ choices.
+
+\paragraph{The unresolved case.}
+If \eqref{back} holds and any positive count is missing, no term has
+unit $A$ on the two letters. Some term has unit $B$, but for
+\emph{every} such $T$ and \emph{every} closed $J$ fixing both letters,
+$J(T(A,A))$ lies outside $\fix(Q\,A)$. This includes every iterate
+of $Q\,A$. We have no proof excluding this case. We also have no
+example satisfying \eqref{back}.
+
+\newpage
 \section{Why the two-letter table is insufficient}
 
 Let $B=\lambda u v.u$, $A=\lambda u v.v$ and $Q=\lambda x.x\,B$.
@@ -214,7 +314,7 @@ distinct classes. This example also checks the converse in
 Lemma~\ref{converse}. Testing only the four pairs of letters overlooks
 additional first entries.
 
-The remaining problem is to construct two exact rows or to rule them
+It remains to construct the exact rows in \eqref{rows} or to rule them
 out. Ruling them out would exclude this construction alone. The
 argument supplies no reduction from an arbitrary two-class example
 to these rows.
@@ -238,6 +338,15 @@ The explicit counterexample uses
 family uses the normal forms $\lambda x.x(x(\cdots x))$ with different
 numbers of occurrences of $x$. The file constructs the chains and
 checks the implications. It does not construct a witness to \eqref{rows}.
+
+For Section~4, at revision \texttt{5d10872},
+\forest{35}{solutions} and \forest{54}{sum} check the pair decomposition
+and disjoint sum. The declarations \forest{136}{flag},
+\forest{161}{binary}, \forest{185}{fromB}, \forest{201}{observed},
+\forest{220}{aUnit} and \forest{238}{required} give the two constructions,
+the unit and the remaining condition. The forest comparison is an
+ordinary counting argument. The Lean control
+\forest{262}{control} tests the reversed table with an infinite first row.
 
 \begin{thebibliography}{9}
 \small
