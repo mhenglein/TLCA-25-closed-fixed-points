@@ -498,6 +498,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can actual histories require many head contractions reproducing the opposite tag?
 
+- [A128: A quadratic lower bound on demanded arguments](../research/approaches/A128.md) (completed)
+  - Owner: unassigned
+  - Next: Can the repeated spines be forced with the terminal parameter still free?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

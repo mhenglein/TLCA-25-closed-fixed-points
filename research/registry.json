@@ -3781,6 +3781,23 @@
       "reviews": [
         "reviews/A126.md"
       ]
+    },
+    {
+      "id": "A128",
+      "title": "A quadratic lower bound on demanded arguments",
+      "status": "completed",
+      "path": "research/approaches/A128.md",
+      "owner": "unassigned",
+      "next_step": "Can the repeated spines be forced with the terminal parameter still free?",
+      "depends_on": [
+        "A126"
+      ],
+      "evidence": [
+        "notes/demanded-seeds.md"
+      ],
+      "reviews": [
+        "reviews/A128.md"
+      ]
     }
   ]
 }

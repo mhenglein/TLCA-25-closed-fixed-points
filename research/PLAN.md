@@ -670,3 +670,9 @@ Compare the visible heads of both axes, vary a parameter through a second-deep t
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7703951404) · [Result](approaches/A126.md) · [Review](../reviews/A126.md)
 
 Vary a single address before its first use. Test whether both open equations alone force the lower bound. Follow a required recursive name through a common reduct, including possible displacements inside a nested bracket. Can the head steps themselves be counted?
+
+### A128 · A quadratic lower bound on demanded arguments
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7704544783) · [Result](approaches/A128.md) · [Review](../reviews/A128.md)
+
+Swap two unused tags and project the corresponding head prefixes to a common reduct. Sum dates at the same observable positions. Can the earlier spines be forced with the terminal parameter still free?

@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Demanded arguments](research/approaches/A128.md) · [Proof](notes/demanded-seeds.md) · [Lean](formal/FrontierResearch/DemandedSeeds/Growth.lean) · [Checks](reviews/A128.md)
+
+With finite fixed count, a head path in Fⁿ z reaching z must have quadratically many earlier contractions whose argument gives a prescribed closed β-class after filling z by the specified solution. The tag equations, collision and list bound are kernel checked. The projection of head computations is an ordinary proof.
+
 14 December 2026 · [First uses](research/approaches/A126.md) · [Proof](notes/first-uses.md) · [Lean](formal/FrontierResearch/FirstUses/Enclosure.lean) · [Checks](reviews/A126.md)
 
 Open equations on both axes at a fixed stream can coexist with a smaller tree at every finite iterate on Ω. Actual collisions force two chains of brackets around a deep recursive name. The word theorem is kernel checked. The application to reduction histories is ordinary.
