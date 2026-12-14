@@ -193,4 +193,23 @@ theorem inaccessible (c : Realizes n C)
     ((comp L K V).trans ((Beta.app .refl v).trans (anchor b).2))
     ((comp L K Z).trans (.app .refl eq))
 
+/-- Equality at any two depths, including before entry, would give an
+    equality after m additional steps. Absorb those steps into K. -/
+theorem disjoint (c : Realizes n C)
+    (x : Protects C (pointAt C a) (pointAt C b) Z X)
+    {H : Closed} {m : Nat} {sign : Bool} (act : Acts C H sign)
+    (hit : InRange C (it H m X))
+    (u : Beta (K ·ₗ U) (pointAt C a)) (v : Beta (K ·ₗ V) (pointAt C b))
+    (i j : Nat) : ¬ Beta (it H i (K ·ₗ Z)) (it H j X) := by
+  intro eq
+  have keep {q : Closed} {l : Fin (n+1)} (e : Beta (K ·ₗ q) (pointAt C l)) :=
+    (comp (power H (i+m)) K q).trans ((Beta.app .refl e).trans
+      (FeedbackReturn.Cutoff.powersAnchor c act l (i+m)))
+  have w := advanceRange act hit (show m ≤ j+m by omega)
+  apply (inaccessible c x act w (keep u) (keep v)).1
+  apply (comp _ _ _).trans
+  apply (powerApply _ _ _).trans
+  rw [itAdd,itAdd]
+  exact itCongr .refl m eq
+
 end FrontierResearch.GuardChain
