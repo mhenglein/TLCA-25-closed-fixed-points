@@ -365,6 +365,10 @@ import FrontierResearch.PeriodAmplification.Cell
 import FrontierResearch.PeriodAmplification.Packets
 import FrontierResearch.PeriodAmplification.Cycle
 import FrontierResearch.PeriodAmplification.Main
+import FrontierResearch.PeriodicOpen.Bounds
+import FrontierResearch.PeriodicOpen.Powers
+import FrontierResearch.PeriodicOpen.Block
+import FrontierResearch.PeriodicOpen.Lift
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6317,3 +6321,79 @@ import FrontierResearch.PeriodAmplification.Main
 #print axioms FrontierResearch.PeriodAmplification.Main.iff
 #print axioms FrontierResearch.PeriodAmplification.Main.allFixed
 #print axioms FrontierResearch.PeriodAmplification.Main.uniform
+#print axioms FrontierResearch.PeriodicOpen.Bounds.positive
+#print axioms FrontierResearch.PeriodicOpen.Bounds.subBound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.monoPow
+#print axioms FrontierResearch.PeriodicOpen.Bounds.parBound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.bound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.roundsBound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.pullRounds
+#print axioms FrontierResearch.PeriodicOpen.Bounds.Clear
+#print axioms FrontierResearch.PeriodicOpen.Bounds.clearSpine
+#print axioms FrontierResearch.PeriodicOpen.Bounds.clearBody
+#print axioms FrontierResearch.PeriodicOpen.Bounds.clearMark
+#print axioms FrontierResearch.PeriodicOpen.Bounds.sizeClear
+#print axioms FrontierResearch.PeriodicOpen.Bounds.manufactured
+#print axioms FrontierResearch.PeriodicOpen.Bounds.avoid
+#print axioms FrontierResearch.PeriodicOpen.Bounds.carries
+#print axioms FrontierResearch.PeriodicOpen.Bounds.upInj
+#print axioms FrontierResearch.PeriodicOpen.Bounds.noMatch
+#print axioms FrontierResearch.PeriodicOpen.Bounds.smallInj
+#print axioms FrontierResearch.PeriodicOpen.Bounds.atMark
+#print axioms FrontierResearch.PeriodicOpen.Bounds.fillMark
+#print axioms FrontierResearch.PeriodicOpen.Bounds.Meet
+#print axioms FrontierResearch.PeriodicOpen.Bounds.test
+#print axioms FrontierResearch.PeriodicOpen.Bounds.uniform
+#print axioms FrontierResearch.PeriodicOpen.Bounds.disappears
+#print axioms FrontierResearch.PeriodicOpen.Bounds.directed
+#print axioms FrontierResearch.PeriodicOpen.Bounds.directedIff
+#print axioms FrontierResearch.PeriodicOpen.Powers.power
+#print axioms FrontierResearch.PeriodicOpen.Powers.applied
+#print axioms FrontierResearch.PeriodicOpen.Powers.openLaw
+#print axioms FrontierResearch.PeriodicOpen.Powers.observation
+#print axioms FrontierResearch.PeriodicOpen.Powers.sample
+#print axioms FrontierResearch.PeriodicOpen.Powers.observed
+#print axioms FrontierResearch.PeriodicOpen.Powers.detects
+#print axioms FrontierResearch.PeriodicOpen.Powers.delay
+#print axioms FrontierResearch.PeriodicOpen.Powers.deep
+#print axioms FrontierResearch.PeriodicOpen.Powers.finiteTest
+#print axioms FrontierResearch.PeriodicOpen.Powers.periodicTest
+#print axioms FrontierResearch.PeriodicOpen.Block.source
+#print axioms FrontierResearch.PeriodicOpen.Block.listAll
+#print axioms FrontierResearch.PeriodicOpen.Block.Hit
+#print axioms FrontierResearch.PeriodicOpen.Block.change
+#print axioms FrontierResearch.PeriodicOpen.Block.advance
+#print axioms FrontierResearch.PeriodicOpen.Block.forward
+#print axioms FrontierResearch.PeriodicOpen.Block.enters
+#print axioms FrontierResearch.PeriodicOpen.Block.periodic
+#print axioms FrontierResearch.PeriodicOpen.Block.accept
+#print axioms FrontierResearch.PeriodicOpen.Block.stable
+#print axioms FrontierResearch.PeriodicOpen.Block.pair
+#print axioms FrontierResearch.PeriodicOpen.Block.words
+#print axioms FrontierResearch.PeriodicOpen.Block.search
+#print axioms FrontierResearch.PeriodicOpen.Block.Book
+#print axioms FrontierResearch.PeriodicOpen.Block.existsBook
+#print axioms FrontierResearch.PeriodicOpen.Lift.op
+#print axioms FrontierResearch.PeriodicOpen.Lift.key
+#print axioms FrontierResearch.PeriodicOpen.Lift.read
+#print axioms FrontierResearch.PeriodicOpen.Lift.cancelBefore
+#print axioms FrontierResearch.PeriodicOpen.Lift.printed
+#print axioms FrontierResearch.PeriodicOpen.Lift.canonical
+#print axioms FrontierResearch.PeriodicOpen.Lift.liftBack
+#print axioms FrontierResearch.PeriodicOpen.Lift.returns
+#print axioms FrontierResearch.PeriodicOpen.Lift.after
+#print axioms FrontierResearch.PeriodicOpen.Lift.Outside
+#print axioms FrontierResearch.PeriodicOpen.Lift.rewind
+#print axioms FrontierResearch.PeriodicOpen.Lift.entryTime
+#print axioms FrontierResearch.PeriodicOpen.Lift.start
+#print axioms FrontierResearch.PeriodicOpen.Lift.outside
+#print axioms FrontierResearch.PeriodicOpen.Lift.Early
+#print axioms FrontierResearch.PeriodicOpen.Lift.oneStart
+#print axioms FrontierResearch.PeriodicOpen.Lift.noEarly
+#print axioms FrontierResearch.PeriodicOpen.Lift.late
+#print axioms FrontierResearch.PeriodicOpen.Lift.noReturn
+#print axioms FrontierResearch.PeriodicOpen.Lift.noLaw
+#print axioms FrontierResearch.PeriodicOpen.Lift.settles
+#print axioms FrontierResearch.PeriodicOpen.Lift.eventual
+#print axioms FrontierResearch.PeriodicOpen.Lift.fixed
+#print axioms FrontierResearch.PeriodicOpen.Lift.uniform
