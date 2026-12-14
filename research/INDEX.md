@@ -514,6 +514,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the repeated spines be forced with the terminal parameter still free?
 
+- [A129: The cost of joining delayed fixed points](../research/approaches/A129.md) (completed)
+  - Owner: unassigned
+  - Next: Can one literal classifier have a repeated delayed class and an unlisted fixed class with only finitely many fixed classes overall?
+
 - [A130: Forced arguments with the terminal variable free](../research/approaches/A130.md) (completed)
   - Owner: unassigned
   - Next: Can the count require whole fixed point calls and cover permanently hidden arguments?

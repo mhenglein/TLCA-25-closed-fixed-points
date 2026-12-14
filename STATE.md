@@ -28,6 +28,10 @@ With finite fixed count, a head path in Fⁿ z reaching z must have quadraticall
 
 Open equations on both axes at a fixed stream can coexist with a smaller tree at every finite iterate on Ω. Actual collisions force two chains of brackets around a deep recursive name. The word theorem is kernel checked. The application to reduction histories is ordinary.
 
+14 December 2026 · [The cost of joining delayed fixed points](research/approaches/A129.md) · [Proof](notes/join-cost.md) · [Lean](formal/FrontierResearch/JoinCost/Grid.lean) · [List test](formal/FrontierResearch/JoinCost/Average.lean) · [Checks](reviews/A129.md)
+
+For an operator taking two values and moving some input, applying it to two matching delayed solutions saves each side's own delay up to one uniform error. For literal list classifiers, finite fixed count forces one class whose actual ends defeat every bound on average comparison costs over initial segments. An ordinary example shows the same failure even with infinitely many fixed classes.
+
 14 December 2026 · [One depth above the fixed tree](research/approaches/A125.md) · [Proof](notes/uniform-views.md) · [Lean](formal/FrontierResearch/UniformViews/Cone.lean) · [Checks](reviews/A125.md)
 
 With finite fixed count, one power maps every extension of the fixed Lévy–Longo tree to that tree. The general tree statement is ordinary. Lean checks uniform times on the indicated parameter families and the arity test. The common depth from Ω for an infinite fixed tree remains open.
