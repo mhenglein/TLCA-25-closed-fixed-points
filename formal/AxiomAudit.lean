@@ -301,6 +301,12 @@ import FrontierResearch.TwoImages.Separate
 import FrontierResearch.TwoImages.Kernel
 import FrontierResearch.TwoImages.Mirror
 import FrontierResearch.TwoImages.Main
+import FrontierResearch.JointImages.Block
+import FrontierResearch.JointImages.Test
+import FrontierResearch.JointImages.Lift
+import FrontierResearch.JointImages.Main
+import FrontierResearch.JointImages.Rows
+import FrontierResearch.JointImages.Limits
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5503,3 +5509,79 @@ import FrontierResearch.TwoImages.Main
 #print axioms FrontierResearch.TwoImages.Main.two
 #print axioms FrontierResearch.TwoImages.Main.counts
 #print axioms FrontierResearch.TwoImages.Main.existsPair
+#print axioms FrontierResearch.JointImages.Block.chooseBody
+#print axioms FrontierResearch.JointImages.Block.choice
+#print axioms FrontierResearch.JointImages.Block.success
+#print axioms FrontierResearch.JointImages.Block.fallback
+#print axioms FrontierResearch.JointImages.Block.menu
+#print axioms FrontierResearch.JointImages.Block.Exact
+#print axioms FrontierResearch.JointImages.Block.partition
+#print axioms FrontierResearch.JointImages.Test.test
+#print axioms FrontierResearch.JointImages.Test.accept
+#print axioms FrontierResearch.JointImages.Test.raw
+#print axioms FrontierResearch.JointImages.Test.tag
+#print axioms FrontierResearch.JointImages.Test.base
+#print axioms FrontierResearch.JointImages.Test.iffOf
+#print axioms FrontierResearch.JointImages.Test.testIff
+#print axioms FrontierResearch.JointImages.Test.stable
+#print axioms FrontierResearch.JointImages.Test.reads
+#print axioms FrontierResearch.JointImages.Test.checks
+#print axioms FrontierResearch.JointImages.Test.always
+#print axioms FrontierResearch.JointImages.Test.different
+#print axioms FrontierResearch.JointImages.Test.compare
+#print axioms FrontierResearch.JointImages.Test.firstD
+#print axioms FrontierResearch.JointImages.Test.secondD
+#print axioms FrontierResearch.JointImages.Test.fstBuild
+#print axioms FrontierResearch.JointImages.Test.sndBuild
+#print axioms FrontierResearch.JointImages.Test.search
+#print axioms FrontierResearch.JointImages.Test.classifier
+#print axioms FrontierResearch.JointImages.Lift.tagged
+#print axioms FrontierResearch.JointImages.Lift.op
+#print axioms FrontierResearch.JointImages.Lift.mark
+#print axioms FrontierResearch.JointImages.Lift.showAt
+#print axioms FrontierResearch.JointImages.Lift.Shared
+#print axioms FrontierResearch.JointImages.Lift.taggedApp
+#print axioms FrontierResearch.JointImages.Lift.opens
+#print axioms FrontierResearch.JointImages.Lift.over
+#print axioms FrontierResearch.JointImages.Lift.many
+#print axioms FrontierResearch.JointImages.Lift.inj
+#print axioms FrontierResearch.JointImages.Lift.display
+#print axioms FrontierResearch.JointImages.Lift.present
+#print axioms FrontierResearch.JointImages.Lift.accepts
+#print axioms FrontierResearch.JointImages.Lift.Selected
+#print axioms FrontierResearch.JointImages.Lift.crossing
+#print axioms FrontierResearch.JointImages.Lift.fixes
+#print axioms FrontierResearch.JointImages.Lift.shared
+#print axioms FrontierResearch.JointImages.Lift.common
+#print axioms FrontierResearch.JointImages.Lift.family
+#print axioms FrontierResearch.JointImages.Lift.familyApp
+#print axioms FrontierResearch.JointImages.Main.either
+#print axioms FrontierResearch.JointImages.Main.taggedSearch
+#print axioms FrontierResearch.JointImages.Main.taggedStable
+#print axioms FrontierResearch.JointImages.Main.equation
+#print axioms FrontierResearch.JointImages.Main.Code
+#print axioms FrontierResearch.JointImages.Main.select
+#print axioms FrontierResearch.JointImages.Main.equivalent
+#print axioms FrontierResearch.JointImages.Main.universal
+#print axioms FrontierResearch.JointImages.Main.sample
+#print axioms FrontierResearch.JointImages.Main.counted
+#print axioms FrontierResearch.JointImages.Main.every
+#print axioms FrontierResearch.JointImages.Rows.row
+#print axioms FrontierResearch.JointImages.Rows.atRow
+#print axioms FrontierResearch.JointImages.Rows.subTagged
+#print axioms FrontierResearch.JointImages.Rows.applyRow
+#print axioms FrontierResearch.JointImages.Rows.sectionIff
+#print axioms FrontierResearch.JointImages.Rows.uniformRows
+#print axioms FrontierResearch.JointImages.Rows.three
+#print axioms FrontierResearch.JointImages.Rows.firstRow
+#print axioms FrontierResearch.JointImages.Rows.secondRow
+#print axioms FrontierResearch.JointImages.Rows.simultaneous
+#print axioms FrontierResearch.JointImages.Limits.graph
+#print axioms FrontierResearch.JointImages.Limits.singleton
+#print axioms FrontierResearch.JointImages.Limits.flip
+#print axioms FrontierResearch.JointImages.Limits.reader
+#print axioms FrontierResearch.JointImages.Limits.read
+#print axioms FrontierResearch.JointImages.Limits.noChoice
+#print axioms FrontierResearch.JointImages.Limits.decode
+#print axioms FrontierResearch.JointImages.Limits.observe
+#print axioms FrontierResearch.JointImages.Limits.noFiniteDecoder
