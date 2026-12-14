@@ -3679,6 +3679,28 @@
       "reviews": [
         "reviews/A119.md"
       ]
+    },
+    {
+      "id": "A121",
+      "title": "Prescribing answers on a copy outside the slots",
+      "status": "completed",
+      "path": "research/approaches/A121.md",
+      "owner": "unassigned",
+      "next_step": "Are eventual ordinary values at every closed input sufficient for representation?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A101",
+        "A115",
+        "A118"
+      ],
+      "evidence": [
+        "notes/ordinary-interpolation.md",
+        "formal/FrontierResearch/OrdinaryInterpolation/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A121.md"
+      ]
     }
   ]
 }

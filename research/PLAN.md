@@ -640,3 +640,9 @@ Force the map to answer its own probes, stabilize finite comparisons, and test w
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7700362646) · [Result](approaches/A119.md) · [Review](../reviews/A119.md)
 
 Compare ordinary paths after erasing rigid terminal blocks. Transport dates both to the terminal application and to its head variable. Does every infinite case admit a finite certificate of exclusion?
+
+### A121 · Prescribing answers on a copy
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7701869195) · [Result](approaches/A121.md) · [Review](../reviews/A121.md)
+
+Make one reader per program that fixes all slots. Impose an arbitrary table before the self-tests and avoid each ordinary program on a final segment of rows. Would ordinary values at every ground input force a single closed representative?

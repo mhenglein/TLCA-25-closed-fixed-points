@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Prescribing ordinary answers](research/approaches/A121.md) · [Proof](notes/ordinary-interpolation.md) · [Lean](formal/FrontierResearch/OrdinaryInterpolation/Main.lean) · [Checks](reviews/A121.md)
+
+Finite A101 coverage permits any table of data on a fixed list of arguments in an A118 run. Some tables exclude every ordinary representative, even if the stages can all be genuine retractions. Existence of one representable run is still open.
+
 14 December 2026 · [Symmetric proofs](research/approaches/A119.md) · [Proof](notes/symmetric-proofs.md) · [Checks](reviews/A119.md)
 
 A finite inequality on reduction labels bounds normalization time for a family of symmetric proofs. The related exclusion test reaches an infinite example with no directed proof on the three rigid variables. This enlarges the family of third-class guesses defeated at one operator, with no general completeness or upper bound. Ordinary proofs.
