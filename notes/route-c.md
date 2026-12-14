@@ -3,17 +3,11 @@
 [Issue 151](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151).
 Start from the [problem](../research/problem.md) and [board](../STATE.md).
 
-**Proposed global test.** If F has two closed fixed classes, no iterate
-Fⁿ x can lose the free x by reduction. Substituting either solution into
-an x-free reduct would identify them. Can a surviving x always be recovered
-in an unfolding, even when all head observations agree? Try the leftmost
-variable of a term, following lambda bodies and function children without
-contracting. Vary the number of binders between that variable and its binder
-in a self-application. If every reduct retains this number, confluence gives
-infinitely many classes. Attack this first under binders and with erasing
-arguments, then check whether the hypothesis covers all nonconstant iterates.
-In parallel, attack any proposed two-class cover with explicit generators.
-A search miss is UNKNOWN.
+**Main restriction.** In a [finite counterexample](#what-any-finite-counterexample-must-contain),
+all but at most one fixed class must eventually retain arbitrarily many
+copies of every closed normal term. This does not settle the problem.
+If two fixed classes exist, no Fⁿ x can lose the free x by reduction.
+Substituting either solution into an x-free reduct would identify them.
 
 ## What survived
 
@@ -28,7 +22,8 @@ a,b₁,…,bₙ, put R = a a b₁ … bₙ and define
     Pₙ = Hₙ Hₙ I … I           (n copies of I = λu.u)
 
 Both Pₙ and F Pₙ reduce to λy₁…yₘ. Pₙ A₁[Pₙ/x] … Aₖ[Pₙ/x].
-All reducts of Hₙ retain the displayed binders and head R because only
+Use the exposed right side to construct Hₙ. Inlining a version of F
+before its head is exposed can give other initial indices. In Hₙ only
 the trailing Aᵢ[R/x] can reduce.
 
 Follow lambda bodies and left children of applications from the root.
@@ -87,3 +82,181 @@ closed terms through nine nodes with an independent named substitution
 algorithm, replay 36 generator joins and stress the left index on four
 operators at arities 0–3 with 80 states per cone. Finite tests only
 challenge the proofs. They do not establish the universal statements.
+
+## A necessary condition for any finite count
+
+**Ordinary argument.** For every closed F construct a sequence of closed
+fixed points Pⱼ. If any k ≥ 2 distinct indices have the same class P,
+then for some d ≥ 1 there is a k-variable term W such that, at each
+coordinate j, the following is an **open** β-equation in a fresh x.
+
+    W(P,…,P,x,P,…,P) =β Fᵈ x                              (1)
+
+Here F⁰ x = x and Fⁿ⁺¹ x = F (Fⁿ x). Thus finite count requires a
+single P for which (1) holds for every finite k, with W,d allowed to
+depend on k. Use an infinite fiber of j ↦ [Pⱼ]. With two fixed classes,
+every coordinate matters, since an x-free reduct of Fᵈ x is impossible.
+
+**Construction.** Keep variables of F, including its binders, fresh for
+the following names. Replace each application M N in F recursively by
+i Mⁱ Nⁱ, leaving variables and lambda constructors in place. Fⁱ is
+normal and Fⁱ[I/i] →* F by reducing just the inserted identities. Take
+pairwise different closed normal Nⱼ, e.g. λb₁…bⱼ z.z, and put
+
+    Q = λq n v w r.v w                    V = λi n v w.Fⁱ
+    Hⱼ = λa.a Q Nⱼ V I (a a)              Pⱼ = Hⱼ Hⱼ
+
+The only redex in Pⱼ is the root. It reproduces Pⱼ once.
+
+    Pⱼ → Hⱼ Q Nⱼ V I Pⱼ
+    Hⱼ Q → Q Q Nⱼ V I (Q Q) →* V I
+    V I Nⱼ V I →* F
+
+**Path replay.** View disjoint selected closed subterms as labelled
+leaves in a term with holes. Contracting an ordinary redex outside the
+leaves works with any fillings, taking binders fresh for their free
+names. Indeed for (λu.M) N, filling M[u:=N] gives the filled M with
+the filled N substituted for u. This follows by induction on M. A hole
+is unchanged because its filling omits u. Each occurrence of u takes
+a separate copy of N with its labels, including zero copies if u is
+absent. The only possible redex across a leaf boundary would apply
+a leaf whose filling is itself a lambda.
+
+We use two kinds of leaves. Start a Pⱼ leaf at level 0. It has no
+internal step below the root. At its root step, retain the displayed
+outer expression Hⱼ Q Nⱼ V I and put a new Pⱼ leaf one level higher
+in the final argument. Alternatively, a leaf filled by Z with **no
+lambda reduct** can take internal steps. Record only its current
+reduct in that copy, leaving the term with holes unchanged. Neither
+kind can supply a lambda at the boundary. These cases inductively
+lift any finite reduction. In particular we can skip internal Z steps
+and replay every outer step with new fillings, even ones that enable
+extra redexes, since the replay need never contract those extra redexes.
+
+**Independent inputs.** By confluence take finite paths from the k
+points to one R, initially marking the whole source on each path.
+Take d at least 1 and at least every level reached along these finite
+paths, including marks later erased. On path j replace every level-h
+mark in a term by F^(d−h) x, renaming binders to avoid capture. An
+unmarked step still contracts in the modified term because replacement
+commutes with that substitution. At a marked step the modified **new**
+term reduces to the modified **old** one by the displayed computation.
+Thus the modified endpoint equals Fᵈ x modulo β.
+
+In R, marks from different paths cannot coincide because the Pⱼ
+are distinct syntax. They cannot nest because a marked root is a redex
+with no proper redex below it. Make all replacements at once with a
+separate variable per path. This gives W. Filling another variable by P
+restores its marked subterms up to β since F^(d−h) P =β P =β Pⱼ.
+That proves (1) by congruence at R alone. No path needs to transport
+another path's markings backwards.
+
+## What (1) rules out
+
+**Left inverses.** If closed L satisfies L (F x) =β x openly, applying L
+d times to the binary W would give M(x,P) =β x and M(P,y) =β y.
+Run weak head reduction on M(x,y). Until it sees a lambda or variable
+at the head with no pending head redex, every step contracts a lambda
+already on the function spine. It remains the same weak head step
+after either substitution. An infinite run would contradict head
+normalization of M(x,P). A leading lambda cannot yield a bare variable.
+For head x, the first equation forces zero arguments since a free x
+cannot consume them. But then M(P,y) =β P. Head y is symmetric. Hence the
+constructed Pⱼ are pairwise distinct. This covers λx y.y x with
+L = λu.u I, where the first index test failed.
+
+**When P has no reduct beginning with lambda.** For any chosen reduct U
+of Fᵈ x, (1) forces two further reducts of U of the forms
+
+    R(x,B)    and    R(B,x)                                (2)
+
+for the same R and some P →* B. Join U with W(x,P), then with W(P,x)
+in a separate diagram. By path replay, ignoring internal P steps
+yields W(u,v) →* S₁(u,v) and W(u,v) →* S₂(u,v). The first join fills
+u with x and each v with a possibly different reduct of P. The second
+fills v with x and each u with a reduct of P. Join S₁ and S₂ openly
+to R. Take a common reduct B of all finitely many P fillings, or P if
+none survive. Reduce them separately in the two joins. This yields
+S₁(x,B) and S₂(B,x). Substitute in the open paths to R to get (2).
+
+Positions are words of child indices from the root. The free x leaves
+in (2) are at the u and v positions of R respectively, which are
+disjoint because B is closed. No address is followed across a step. So
+if all solutions lack lambda reducts and for each d ≥ 1 one can reduce
+Fᵈ x so every two descendants share a free x position, all the Pⱼ are
+distinct. Examples include any closed F with no lambda reduct (take
+the right child d times) and F = λx.Ω (x I). In the latter case use
+U₀ = x and Uₙ₊₁ = Ω (Uₙ I), whose only steps repeat Ω. All solutions
+in both cases lack lambda reducts since F applied to anything does.
+
+**Failed shortcut.** Even an unsolvable fixed P can satisfy (1) with
+nonconstant iterates. Let T = λt x y.t t y x and H = T T. The head
+cycle H x y →* H y x swaps the inputs. With D = λa.H (a a) (a a),
+P = D D and F = λx.H x P, we have P → H P P and (1) for W = H
+applied to its two variables. A balanced tree of height d using H
+works for any k ≤ 2ᵈ after padding spare leaves with P. Every binder
+in these terms is used, so β-reduction cannot erase the free x of
+Fᵈ x. This tests the equation alone. It does not establish a collision
+of the constructed Pⱼ or a finite count. The remaining obstacle is to
+control the positions exchanged by reductions of arbitrary iterates.
+
+## What any finite counterexample must contain
+
+**Ordinary theorem.** Suppose 1 < |S(F)| < ∞. In all but at most
+one fixed class the following holds. For each closed β-normal term A
+and positive integer r, there is a representative **all** of whose
+reducts contain at least r disjoint literal copies of A, up to α.
+The exceptional class, if present, has a reduct beginning with lambda.
+One can start from any representative and reduce to such a witness
+by confluence. A, r are chosen before the witness.
+
+**Proof.** First use r = 1. Call A avoidable for X if every reduct of
+X can reduce further to a term without A. This is independent of the
+representative by confluence. For any finite list of closed normal terms,
+use distinct normal tags Nⱼ containing all of them, for example
+λb₁…bⱼ k.k A B for two terms A,B. Use the same Pⱼ as above.
+
+If X and Y are inequivalent fixed points with avoidable A and B
+respectively, put both A and B in every tag. Suppose two different
+Pⱼ have a common reduct R. Retain the two disjoint groups of marks
+as above. **Replacing a group by a fixed point preserves the class
+obtained by making that change at the start of its path.** Indeed a
+marked contraction replays modulo β by Z =β F Z, and all other steps
+simply transport, erase or copy the replacements.
+
+Replace the first group by X. The result R₁ equals X modulo β and
+still has the second group. Join R₁ with X, then reduce on to avoid A.
+No mark in the second group survives, since each tracked Pⱼ literally
+contains A. Replay that path replacing the second group by Y. It
+ends in the same class X. Thus replacing both groups in R gives X.
+Reversing the roles, using B, the very same simultaneous replacement
+gives Y. This contradicts X ≠β Y. Hence the Pⱼ are pairwise distinct.
+
+Now let just X avoid A, with no lambda reduct. Take tags containing A.
+In the path from R₁ to the A-free term, distinguish the inserted X
+copies from the second group. Steps in these copies cannot expose
+a lambda to the surrounding term. Skip those steps and replay all
+outer steps starting instead from R with its first group unchanged,
+leaving the original first calls untouched except for copying or
+erasure. The second group still disappears. Replacing the second
+group at the start by **any** fixed Z therefore gives the same class
+as R. The replay on the original second path gives Z, forcing a
+singleton. Thus here also two different Pⱼ cannot join.
+
+For r > 1 use the single closed normal pattern λk.k A … A with r
+arguments. Avoiding r disjoint copies implies avoiding that pattern.
+This proves the stated restriction without assuming a separator or
+a normal fixed point.
+
+**Limit.** An occurrence can come from computation inside F itself.
+It need not be a call surviving from the input. The proof uses only
+the two tracked groups. It remains to handle solutions whose reducts
+permanently accumulate all normal patterns.
+
+**Tests.** Run [collision.py](../experiments/route-c/collision.py) with
+`python3 -B experiments/route-c/collision.py`. It checks six operators
+with two tags, unequal levels under binders and an inert replay.
+Two controls change V to manufacture the other program via its v
+parameter. The resulting common term either duplicates and erases
+both calls or swaps them forever. These are tests for the marking
+argument, not collisions for the specific V encoding F above.
