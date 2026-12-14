@@ -325,3 +325,69 @@ four fixed-point joins and 96 reducts with independent one-step replay.
 This refutes sufficiency of the pattern test. It does not exhibit a
 finite counterexample. The remaining problem is to separate a genuine
 input dependency from arbitrary syntax manufactured inside F.
+
+## Changing both inputs at once
+
+**Falsified inference.** A common reduct can give individually fixed
+replacements whose simultaneous replacement has an infinite orbit of
+**nonfixed** classes. This happens even for two normal self-application
+halves with a single redex and the exact open unfolding property.
+The test changes the halves from the earlier universal compiler. It
+does not assume or establish a finite exhaustive cover.
+
+Use fresh local notation. For i = 0,1 define
+
+    s₀ = λh x y.h x y                 s₁ = λh x y.h y x
+    T = λt w x y.t t w y x            R(q,s) = λa.a q s (a a)
+    M(q,l) = R(q, λh x y.l h y x)
+    C = λq s r l u.s I T T r u (l I M(q,l) M(q,l))
+    H = T T (C C)                     Pᵢ = R(C,sᵢ) R(C,sᵢ)
+    F = λx.H x P₀
+
+The first step of Pᵢ gives R(C,sᵢ) C sᵢ Pᵢ. For an open final input z,
+
+    R(C,sᵢ) C sᵢ z → C C sᵢ (C C) sᵢ z →* H z P₁₋ᵢ
+
+since sᵢ I B B →* B B and the lambda in M reverses the mode.
+As H a b →* H b a, both Pᵢ reach H P₀ P₁, with the original recursive
+calls at opposite children. Hence P₀ =β P₁ and both open unfoldings
+give F z. Changing either call alone to any fixed X yields X.
+
+**Cancellation.** H a b =β H c e iff the two unordered pairs of
+β-classes agree, including multiplicity. To see necessity start with
+T T w x y, marking T T as h and treating w,x,y as single leaves
+holding the three actual arguments. Contracting h introduces
+λw x y.h w y x with fresh names. Every application outside h and
+the leaves has a single variable as argument in this open skeleton.
+Every variable occurs once, only in argument position. Thus outer
+contractions just substitute one name for another. No supplied value
+can become the function of a redex there.
+
+On an unmarked common reduct take weak head steps until the head
+starts with the literal pair T T. An intervening lambda cannot be T
+since its body still contains the marked T T on the left path.
+Ignoring h as an atom, the remaining head steps strictly decrease
+the skeleton size and stop with h and three arguments. Their order
+is w,x,y up to swapping x,y. Indeed replacing h by λw x y.h w y x
+in a fully applied occurrence swaps only the last two arguments after
+the pending substitutions. This remains true under binders by first
+performing the pending outer substitutions, which only rename leaves.
+The same deterministic stop on both sides therefore joins the two
+pairs up to exchange. Sufficiency follows by the head swap.
+
+For fixed X,Y different from P₀ put Z = H X Y, allowing X =β Y.
+Cancellation makes F injective. Any repetition among Fⁿ Z would give
+Z =β H (Fᵐ Z) P₀ for some m ≥ 0, forcing X or Y equivalent to P₀.
+
+Such X,Y exist. With E,Nⱼ from the preceding stress test take
+B = λa b.H (a a b) P₀ and Xⱼ = B B (E Nⱼ). Then Xⱼ →* H Xⱼ P₀.
+All binders in P₀ are used. The same holds in Xⱼ after replacing
+E Nⱼ by a variable, which survives every step. The same outermost
+E test as above separates the Xⱼ from P₀ and one another.
+
+[Replay](../experiments/route-c/mixed.py) with
+`python3 -B experiments/route-c/mixed.py`. The join takes 21 and 25
+steps. Two reducers check the paths and 300 reducts of the open pair.
+Only the ordinary cancellation proof covers all reduction orders.
+A finite cover of fixed points could constrain a mixed change only
+after a separate argument about how the mixture returns to that set.
