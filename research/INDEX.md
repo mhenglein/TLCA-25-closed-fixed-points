@@ -398,6 +398,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one operation prevent the responses of §6 at two different targets for infinitely many indices?
 
+- [A099: Selecting a common solution on the selected data](../research/approaches/A099.md) (completed)
+  - Owner: unassigned
+  - Next: If two symmetric selected data survive, must either strict chain return to symmetric data infinitely often?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

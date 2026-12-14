@@ -3155,6 +3155,30 @@
       "reviews": [
         "reviews/A098.md"
       ]
+    },
+    {
+      "id": "A099",
+      "title": "Selecting a common solution on the selected data",
+      "status": "completed",
+      "path": "research/approaches/A099.md",
+      "owner": "unassigned",
+      "next_step": "If two symmetric selected data survive, must either strict chain return to symmetric data infinitely often?",
+      "depends_on": [
+        "C016",
+        "A095",
+        "A098"
+      ],
+      "evidence": [
+        "notes/anchor-rows.md",
+        "notes/axis-weight.md",
+        "formal/FrontierResearch/LiteralReturn/Kernel.lean",
+        "formal/FrontierResearch/LiteralReturn/Range.lean",
+        "formal/FrontierResearch/AxisWeight/Insert.lean",
+        "formal/FrontierResearch/AnchorRows/Feedback.lean"
+      ],
+      "reviews": [
+        "reviews/A099.md"
+      ]
     }
   ]
 }

@@ -526,3 +526,9 @@ Combine two independent copies of any calculation and test which inputs still ma
 14 December 2026 · [#130](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/130#issuecomment-7690378921) · [Result](approaches/A098.md) · [Checks](../reviews/A098.md)
 
 Stop searching priority orders for A095. Its additional feedback rule forces the wrong diagonal identifications. Outside this list, test whether a single closed operation on the data can exclude extra responses for two distinct targets. For the original slots and the exposed pairs keep the operations on their own data. A function on one representation need not transfer to the other.
+
+### A099 · Simultaneous equations
+
+14 December 2026 · [#132](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/132) · [Proof](approaches/A099.md) · [Checks](../reviews/A099.md)
+
+Use the two oriented reader links to test any prescribed datum. Assemble fixed-point tests with the two old tags. With at least one selected solution, feedback excludes every extraneous solution at every positive period. If two distinct selected data survive, the [two-target obstruction](approaches/A099.md#why-the-target-has-to-be-fixed) prevents one selector for arbitrary bare targets. Test symmetry of the [two chains](approaches/A099.md#strict-chains-from-two-selected-data) under the full selection.

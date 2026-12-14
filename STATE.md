@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Simultaneous equations](research/approaches/A099.md) · [Checks](reviews/A099.md) · Ordinary proof
+
+For the A095 list, fix finitely many equations g(X) = X or g(X) = d with prescribed data d. If any selected solution exists, one closed map has exactly the selected solutions at every positive period. Given two distinct selected data, the targets cannot in general be supplied to a single selector as arguments. Those two data also generate strict infinite chains. It remains unknown whether two distinct symmetric data survive and whether either chain then meets infinitely many symmetric data.
+
 14 December 2026 · [The priority obstruction](research/approaches/A098.md) · [Proof](notes/axis-weight.md) · [Lean](formal/FrontierResearch/AxisWeight/Main.lean#L23) · [Checks](reviews/A098.md)
 
 Every priority order allowed in A095 merges the two intended fixed classes when those two blocks are selected. The resulting map has **one** fixed class on all closed inputs. Selecting every pair gives the return laws but infinitely many false label identifications. This uses an extra rule of that list. [The general response test](research/approaches/A098.md#a-test-that-does-not-assume-the-list) uses no such rule and leaves C016 open.
