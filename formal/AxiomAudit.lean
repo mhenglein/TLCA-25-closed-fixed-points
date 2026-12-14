@@ -329,6 +329,14 @@ import FrontierResearch.ClosedChoices.Orbit
 import FrontierResearch.ClosedChoices.Mark
 import FrontierResearch.ClosedChoices.Strict
 import FrontierResearch.ClosedChoices.Main
+import FrontierResearch.ChoiceOrbits.Stream
+import FrontierResearch.ChoiceOrbits.Scan
+import FrontierResearch.ChoiceOrbits.Delay
+import FrontierResearch.ChoiceOrbits.Criterion
+import FrontierResearch.ChoiceOrbits.Bridge
+import FrontierResearch.ChoiceOrbits.Rows
+import FrontierResearch.ChoiceOrbits.Separation
+import FrontierResearch.ChoiceOrbits.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5875,3 +5883,75 @@ import FrontierResearch.ClosedChoices.Main
 #print axioms FrontierResearch.ClosedChoices.Main.missed
 #print axioms FrontierResearch.ClosedChoices.Main.collapse
 #print axioms FrontierResearch.ClosedChoices.Main.pointwise
+#print axioms FrontierResearch.ChoiceOrbits.Stream.link
+#print axioms FrontierResearch.ChoiceOrbits.Stream.roll
+#print axioms FrontierResearch.ChoiceOrbits.Stream.read
+#print axioms FrontierResearch.ChoiceOrbits.Stream.linkAt
+#print axioms FrontierResearch.ChoiceOrbits.Stream.rollAt
+#print axioms FrontierResearch.ChoiceOrbits.Stream.evaluate
+#print axioms FrontierResearch.ChoiceOrbits.Stream.commute
+#print axioms FrontierResearch.ChoiceOrbits.Stream.store
+#print axioms FrontierResearch.ChoiceOrbits.Stream.applyRead
+#print axioms FrontierResearch.ChoiceOrbits.Stream.heads
+#print axioms FrontierResearch.ChoiceOrbits.Stream.unfolding
+#print axioms FrontierResearch.ChoiceOrbits.Stream.productive
+#print axioms FrontierResearch.ChoiceOrbits.Scan.Deep
+#print axioms FrontierResearch.ChoiceOrbits.Scan.Later
+#print axioms FrontierResearch.ChoiceOrbits.Scan.make
+#print axioms FrontierResearch.ChoiceOrbits.Scan.makeBuild
+#print axioms FrontierResearch.ChoiceOrbits.Scan.check
+#print axioms FrontierResearch.ChoiceOrbits.Scan.checkBuild
+#print axioms FrontierResearch.ChoiceOrbits.Scan.scanner
+#print axioms FrontierResearch.ChoiceOrbits.Scan.allCases
+#print axioms FrontierResearch.ChoiceOrbits.Delay.absorb
+#print axioms FrontierResearch.ChoiceOrbits.Delay.history
+#print axioms FrontierResearch.ChoiceOrbits.Delay.advance
+#print axioms FrontierResearch.ChoiceOrbits.Delay.schedule
+#print axioms FrontierResearch.ChoiceOrbits.Criterion.starts
+#print axioms FrontierResearch.ChoiceOrbits.Criterion.Protect
+#print axioms FrontierResearch.ChoiceOrbits.Criterion.noBlock
+#print axioms FrontierResearch.ChoiceOrbits.Criterion.suffice
+#print axioms FrontierResearch.ChoiceOrbits.Criterion.miss
+#print axioms FrontierResearch.ChoiceOrbits.Criterion.criterion
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.iterCode
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.iterBuild
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.verify
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.periodBuild
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.verifies
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.op
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.goal
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.opBuild
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.goalBuild
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.turn
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.turnAt
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.book
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.deep
+#print axioms FrontierResearch.ChoiceOrbits.Bridge.cover
+#print axioms FrontierResearch.ChoiceOrbits.Rows.Cycle
+#print axioms FrontierResearch.ChoiceOrbits.Rows.oneRow
+#print axioms FrontierResearch.ChoiceOrbits.Rows.assign
+#print axioms FrontierResearch.ChoiceOrbits.Rows.programs
+#print axioms FrontierResearch.ChoiceOrbits.Rows.Safe
+#print axioms FrontierResearch.ChoiceOrbits.Rows.block
+#print axioms FrontierResearch.ChoiceOrbits.Rows.Works
+#print axioms FrontierResearch.ChoiceOrbits.Rows.family
+#print axioms FrontierResearch.ChoiceOrbits.Rows.later
+#print axioms FrontierResearch.ChoiceOrbits.Rows.Cutoff
+#print axioms FrontierResearch.ChoiceOrbits.Rows.together
+#print axioms FrontierResearch.ChoiceOrbits.Separation.shifted
+#print axioms FrontierResearch.ChoiceOrbits.Separation.place
+#print axioms FrontierResearch.ChoiceOrbits.Separation.forbid
+#print axioms FrontierResearch.ChoiceOrbits.Separation.apart
+#print axioms FrontierResearch.ChoiceOrbits.Separation.iterated
+#print axioms FrontierResearch.ChoiceOrbits.Separation.settled
+#print axioms FrontierResearch.ChoiceOrbits.Separation.gap
+#print axioms FrontierResearch.ChoiceOrbits.Separation.differentTimes
+#print axioms FrontierResearch.ChoiceOrbits.Main.Separate
+#print axioms FrontierResearch.ChoiceOrbits.Main.universal
+#print axioms FrontierResearch.ChoiceOrbits.Main.Avoid
+#print axioms FrontierResearch.ChoiceOrbits.Main.detected
+#print axioms FrontierResearch.ChoiceOrbits.Main.finite
+#print axioms FrontierResearch.ChoiceOrbits.Main.components
+#print axioms FrontierResearch.ChoiceOrbits.Main.Returns
+#print axioms FrontierResearch.ChoiceOrbits.Main.notDetected
+#print axioms FrontierResearch.ChoiceOrbits.Main.sufficient
