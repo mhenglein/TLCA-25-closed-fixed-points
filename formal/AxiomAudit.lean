@@ -296,6 +296,11 @@ import FrontierResearch.RestrictedFeedback.Insert
 import FrontierResearch.RestrictedFeedback.Column
 import FrontierResearch.RestrictedFeedback.Test
 import FrontierResearch.RestrictedFeedback.Main
+import FrontierResearch.TwoImages.Terms
+import FrontierResearch.TwoImages.Separate
+import FrontierResearch.TwoImages.Kernel
+import FrontierResearch.TwoImages.Mirror
+import FrontierResearch.TwoImages.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5410,3 +5415,91 @@ import FrontierResearch.RestrictedFeedback.Main
 #print axioms FrontierResearch.RestrictedFeedback.Main.collapse
 #print axioms FrontierResearch.RestrictedFeedback.Main.count
 #print axioms FrontierResearch.RestrictedFeedback.Main.full
+#print axioms FrontierResearch.TwoImages.Terms.exchange
+#print axioms FrontierResearch.TwoImages.Terms.swapIndex
+#print axioms FrontierResearch.TwoImages.Terms.book
+#print axioms FrontierResearch.TwoImages.Terms.leftPath
+#print axioms FrontierResearch.TwoImages.Terms.firstPath
+#print axioms FrontierResearch.TwoImages.Terms.secondPath
+#print axioms FrontierResearch.TwoImages.Terms.through
+#print axioms FrontierResearch.TwoImages.Terms.liftBody
+#print axioms FrontierResearch.TwoImages.Terms.liftSub
+#print axioms FrontierResearch.TwoImages.Terms.liftSelf
+#print axioms FrontierResearch.TwoImages.Terms.label
+#print axioms FrontierResearch.TwoImages.Terms.labelSub
+#print axioms FrontierResearch.TwoImages.Terms.literal
+#print axioms FrontierResearch.TwoImages.Terms.data
+#print axioms FrontierResearch.TwoImages.Terms.dataSub
+#print axioms FrontierResearch.TwoImages.Terms.core
+#print axioms FrontierResearch.TwoImages.Terms.bodyAt
+#print axioms FrontierResearch.TwoImages.Terms.half
+#print axioms FrontierResearch.TwoImages.Terms.rootAt
+#print axioms FrontierResearch.TwoImages.Terms.state
+#print axioms FrontierResearch.TwoImages.Terms.output
+#print axioms FrontierResearch.TwoImages.Terms.coreSub
+#print axioms FrontierResearch.TwoImages.Terms.stepOne
+#print axioms FrontierResearch.TwoImages.Terms.stepTwo
+#print axioms FrontierResearch.TwoImages.Terms.opens
+#print axioms FrontierResearch.TwoImages.Terms.casesAt
+#print axioms FrontierResearch.TwoImages.Separate.rightBox
+#print axioms FrontierResearch.TwoImages.Separate.earlier
+#print axioms FrontierResearch.TwoImages.Separate.stops
+#print axioms FrontierResearch.TwoImages.Separate.openBoth
+#print axioms FrontierResearch.TwoImages.Separate.descend
+#print axioms FrontierResearch.TwoImages.Separate.separate
+#print axioms FrontierResearch.TwoImages.Separate.inject
+#print axioms FrontierResearch.TwoImages.Separate.anchors
+#print axioms FrontierResearch.TwoImages.Kernel.End
+#print axioms FrontierResearch.TwoImages.Kernel.Rel
+#print axioms FrontierResearch.TwoImages.Kernel.carry
+#print axioms FrontierResearch.TwoImages.Kernel.flip
+#print axioms FrontierResearch.TwoImages.Kernel.compose
+#print axioms FrontierResearch.TwoImages.Kernel.underlying
+#print axioms FrontierResearch.TwoImages.Kernel.labelCongr
+#print axioms FrontierResearch.TwoImages.Kernel.reflects
+#print axioms FrontierResearch.TwoImages.Kernel.transposition
+#print axioms FrontierResearch.TwoImages.Kernel.endpoint
+#print axioms FrontierResearch.TwoImages.Kernel.kernel
+#print axioms FrontierResearch.TwoImages.Kernel.dataCongr
+#print axioms FrontierResearch.TwoImages.Kernel.reverse
+#print axioms FrontierResearch.TwoImages.Kernel.rightEnd
+#print axioms FrontierResearch.TwoImages.Kernel.leftEnd
+#print axioms FrontierResearch.TwoImages.Kernel.sameLeft
+#print axioms FrontierResearch.TwoImages.Kernel.sameRight
+#print axioms FrontierResearch.TwoImages.Kernel.cross
+#print axioms FrontierResearch.TwoImages.Mirror.bodyAt
+#print axioms FrontierResearch.TwoImages.Mirror.half
+#print axioms FrontierResearch.TwoImages.Mirror.rootAt
+#print axioms FrontierResearch.TwoImages.Mirror.mirror
+#print axioms FrontierResearch.TwoImages.Mirror.view
+#print axioms FrontierResearch.TwoImages.Mirror.first
+#print axioms FrontierResearch.TwoImages.Mirror.second
+#print axioms FrontierResearch.TwoImages.Mirror.opensMirror
+#print axioms FrontierResearch.TwoImages.Mirror.casesMirror
+#print axioms FrontierResearch.TwoImages.Mirror.stops
+#print axioms FrontierResearch.TwoImages.Mirror.Against
+#print axioms FrontierResearch.TwoImages.Mirror.unequal
+#print axioms FrontierResearch.TwoImages.Mirror.alternatives
+#print axioms FrontierResearch.TwoImages.Mirror.avoid
+#print axioms FrontierResearch.TwoImages.Mirror.inject
+#print axioms FrontierResearch.TwoImages.Mirror.cutoff
+#print axioms FrontierResearch.TwoImages.Main.F
+#print axioms FrontierResearch.TwoImages.Main.G
+#print axioms FrontierResearch.TwoImages.Main.left
+#print axioms FrontierResearch.TwoImages.Main.right
+#print axioms FrontierResearch.TwoImages.Main.fInj
+#print axioms FrontierResearch.TwoImages.Main.gInj
+#print axioms FrontierResearch.TwoImages.Main.crossing
+#print axioms FrontierResearch.TwoImages.Main.fStates
+#print axioms FrontierResearch.TwoImages.Main.fMany
+#print axioms FrontierResearch.TwoImages.Main.gStates
+#print axioms FrontierResearch.TwoImages.Main.gMany
+#print axioms FrontierResearch.TwoImages.Main.Anchors
+#print axioms FrontierResearch.TwoImages.Main.Shared
+#print axioms FrontierResearch.TwoImages.Main.fixedCongr
+#print axioms FrontierResearch.TwoImages.Main.fixes
+#print axioms FrontierResearch.TwoImages.Main.shared
+#print axioms FrontierResearch.TwoImages.Main.common
+#print axioms FrontierResearch.TwoImages.Main.two
+#print axioms FrontierResearch.TwoImages.Main.counts
+#print axioms FrontierResearch.TwoImages.Main.existsPair
