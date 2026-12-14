@@ -676,3 +676,9 @@ Vary a single address before its first use. Test whether both open equations alo
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7704544783) · [Result](approaches/A128.md) · [Review](../reviews/A128.md)
 
 Swap two unused tags and project the corresponding head prefixes to a common reduct. Sum dates at the same observable positions. Can the earlier spines be forced with the terminal parameter still free?
+
+### A130 · Forced arguments with the terminal variable free
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7705465458) · [Result](approaches/A130.md) · [Review](../reviews/A130.md)
+
+Delay internal redexes even for divergent payloads. Compare the cost of reaching the target components with the dates that survive. Cut at the first terminal call. Can a whole call be required as often as the open triple?

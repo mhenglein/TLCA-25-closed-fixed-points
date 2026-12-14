@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Arguments before substitution](research/approaches/A130.md) · [Proof](notes/open-demand.md) · [Lean](formal/FrontierResearch/OpenDemand/Transport.lean) · [Checks](reviews/A130.md)
+
+A130 gets the quadratic bound with z **free**, for any prescribed closed argument including nonnormal ones. At high depth, reaching z with only z-free arguments of bounded reduct size is impossible under finite count. The semantics of the projected histories are ordinary proofs.
+
 14 December 2026 · [Demanded arguments](research/approaches/A128.md) · [Proof](notes/demanded-seeds.md) · [Lean](formal/FrontierResearch/DemandedSeeds/Growth.lean) · [Checks](reviews/A128.md)
 
 With finite fixed count, a head path in Fⁿ z reaching z must have quadratically many earlier contractions whose argument gives a prescribed closed β-class after filling z by the specified solution. The tag equations, collision and list bound are kernel checked. The projection of head computations is an ordinary proof.

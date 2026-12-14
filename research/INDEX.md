@@ -502,6 +502,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the repeated spines be forced with the terminal parameter still free?
 
+- [A130: Forced arguments with the terminal variable free](../research/approaches/A130.md) (completed)
+  - Owner: unassigned
+  - Next: Can the count require whole fixed point calls and cover permanently hidden arguments?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

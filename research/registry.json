@@ -3798,6 +3798,23 @@
       "reviews": [
         "reviews/A128.md"
       ]
+    },
+    {
+      "id": "A130",
+      "title": "Forced arguments with the terminal variable free",
+      "status": "completed",
+      "path": "research/approaches/A130.md",
+      "owner": "unassigned",
+      "next_step": "Can the count require whole fixed point calls and cover permanently hidden arguments?",
+      "depends_on": [
+        "A128"
+      ],
+      "evidence": [
+        "notes/open-demand.md"
+      ],
+      "reviews": [
+        "reviews/A130.md"
+      ]
     }
   ]
 }
