@@ -291,6 +291,7 @@ import FrontierResearch.OneContext.Certificate
 import FrontierResearch.OneContext.Control
 import FrontierResearch.OneContext.Local
 import FrontierResearch.TwoInputs
+import FrontierResearch.TwoZeros
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5335,3 +5336,11 @@ import FrontierResearch.TwoInputs
 #print axioms FrontierResearch.TwoInputs.incompatible
 #print axioms FrontierResearch.TwoInputs.individually
 #print axioms FrontierResearch.TwoInputs.together
+#print axioms FrontierResearch.TwoZeros.Joint
+#print axioms FrontierResearch.TwoZeros.transport
+#print axioms FrontierResearch.TwoZeros.test
+#print axioms FrontierResearch.TwoZeros.search
+#print axioms FrontierResearch.TwoZeros.miss
+#print axioms FrontierResearch.TwoZeros.flip
+#print axioms FrontierResearch.TwoZeros.criterion
+#print axioms FrontierResearch.TwoZeros.incompatible

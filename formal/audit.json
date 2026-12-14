@@ -35969,6 +35969,64 @@
       "name": "FrontierResearch.TwoInputs.together",
       "module": "FrontierResearch.TwoInputs",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.Joint",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.transport",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.test",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.search",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.miss",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.flip",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.criterion",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoZeros.incompatible",
+      "module": "FrontierResearch.TwoZeros",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
