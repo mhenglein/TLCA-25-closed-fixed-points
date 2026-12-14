@@ -3659,6 +3659,71 @@
       "reviews": [
         "reviews/A118.md"
       ]
+    },
+    {
+      "id": "A119",
+      "title": "A normalization bound for symmetric fixedness proofs",
+      "status": "completed",
+      "path": "research/approaches/A119.md",
+      "owner": "unassigned",
+      "next_step": "Does every infinite case have a certificate excluding a terminal b block?",
+      "depends_on": [
+        "A015",
+        "A031",
+        "A052",
+        "A110"
+      ],
+      "evidence": [
+        "notes/symmetric-proofs.md"
+      ],
+      "reviews": [
+        "reviews/A119.md"
+      ]
+    },
+    {
+      "id": "A121",
+      "title": "Prescribing answers on a copy outside the slots",
+      "status": "completed",
+      "path": "research/approaches/A121.md",
+      "owner": "unassigned",
+      "next_step": "Are eventual ordinary values at every closed input sufficient for representation?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A101",
+        "A115",
+        "A118"
+      ],
+      "evidence": [
+        "notes/ordinary-interpolation.md",
+        "formal/FrontierResearch/OrdinaryInterpolation/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A121.md"
+      ]
+    },
+    {
+      "id": "A123",
+      "title": "Finite payloads at a zero",
+      "status": "completed",
+      "path": "research/approaches/A123.md",
+      "owner": "unassigned",
+      "next_step": "Does equation (4) hold for the literal image with a visible projection?",
+      "depends_on": [
+        "A006",
+        "C016",
+        "C019",
+        "C021",
+        "A027",
+        "A101",
+        "A121"
+      ],
+      "evidence": [
+        "notes/finite-without-return.md"
+      ],
+      "reviews": [
+        "reviews/A123.md"
+      ]
     }
   ]
 }

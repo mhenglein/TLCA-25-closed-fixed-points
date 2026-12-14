@@ -371,6 +371,12 @@ import FrontierResearch.FiniteInterpolation.Sequence
 import FrontierResearch.FiniteInterpolation.Count
 import FrontierResearch.FiniteInterpolation.Reach
 import FrontierResearch.FiniteInterpolation.Main
+import FrontierResearch.OrdinaryInterpolation.Stream
+import FrontierResearch.OrdinaryInterpolation.Copy
+import FrontierResearch.OrdinaryInterpolation.Prefix
+import FrontierResearch.OrdinaryInterpolation.Table
+import FrontierResearch.OrdinaryInterpolation.Diagonal
+import FrontierResearch.OrdinaryInterpolation.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6378,3 +6384,50 @@ import FrontierResearch.FiniteInterpolation.Main
 #print axioms FrontierResearch.FiniteInterpolation.Main.recovery
 #print axioms FrontierResearch.FiniteInterpolation.Main.exactCount
 #print axioms FrontierResearch.FiniteInterpolation.Main.representable
+#print axioms FrontierResearch.OrdinaryInterpolation.Stream.body
+#print axioms FrontierResearch.OrdinaryInterpolation.Stream.loop
+#print axioms FrontierResearch.OrdinaryInterpolation.Stream.advance
+#print axioms FrontierResearch.OrdinaryInterpolation.Stream.Feeds
+#print axioms FrontierResearch.OrdinaryInterpolation.Stream.existsStream
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.key
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.more
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.feed
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.shift
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.odd
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.copy
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.useCopy
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.Works
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.universal
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.protect
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.injective
+#print axioms FrontierResearch.OrdinaryInterpolation.Copy.disjoint
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.get
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.lookup
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.At
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.On
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.closedUnder
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.searchable
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.through
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.extend
+#print axioms FrontierResearch.OrdinaryInterpolation.Prefix.prescribe
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.Writes
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.raw
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.data
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.reverse
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.agrees
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.fullPrefix
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.full
+#print axioms FrontierResearch.OrdinaryInterpolation.Table.choose
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.cell
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.decode
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.distinct
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.disjoint
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.bound
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.many
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.Avoids
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.Separate
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.targets
+#print axioms FrontierResearch.OrdinaryInterpolation.Diagonal.rejected
+#print axioms FrontierResearch.OrdinaryInterpolation.Main.prescribe
+#print axioms FrontierResearch.OrdinaryInterpolation.Main.badRun
+#print axioms FrontierResearch.OrdinaryInterpolation.Main.bothRuns
