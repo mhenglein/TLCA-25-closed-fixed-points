@@ -494,6 +494,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For finite fixed count must the entire fixed tree appear at some finite power on Ω?
 
+- [A126: First uses of a recursive input](../research/approaches/A126.md) (completed)
+  - Owner: unassigned
+  - Next: Can actual histories require many head contractions reproducing the opposite tag?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -3763,6 +3763,24 @@
       "reviews": [
         "reviews/A125.md"
       ]
+    },
+    {
+      "id": "A126",
+      "title": "First uses of a recursive input",
+      "status": "completed",
+      "path": "research/approaches/A126.md",
+      "owner": "unassigned",
+      "next_step": "Can actual histories require many head contractions reproducing the opposite tag?",
+      "depends_on": [
+        "A031",
+        "A125"
+      ],
+      "evidence": [
+        "notes/first-uses.md"
+      ],
+      "reviews": [
+        "reviews/A126.md"
+      ]
     }
   ]
 }

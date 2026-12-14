@@ -664,3 +664,9 @@ Finish the two normal generator blocks in waves, then follow zero marks and coun
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7703247042) · [Result](approaches/A125.md) · [Review](../reviews/A125.md)
 
 Compare the visible heads of both axes, vary a parameter through a second-deep tree and replay the same queries for two compatible inputs. Can the lower approximations on Ω attain the entire fixed tree at finite depth?
+
+### A126 · First uses of a recursive input
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7703951404) · [Result](approaches/A126.md) · [Review](../reviews/A126.md)
+
+Vary a single address before its first use. Test whether both open equations alone force the lower bound. Follow a required recursive name through a common reduct, including possible displacements inside a nested bracket. Can the head steps themselves be counted?

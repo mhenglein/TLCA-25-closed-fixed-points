@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [First uses](research/approaches/A126.md) · [Proof](notes/first-uses.md) · [Lean](formal/FrontierResearch/FirstUses/Enclosure.lean) · [Checks](reviews/A126.md)
+
+Open equations on both axes at a fixed stream can coexist with a smaller tree at every finite iterate on Ω. Actual collisions force two chains of brackets around a deep recursive name. The word theorem is kernel checked. The application to reduction histories is ordinary.
+
 14 December 2026 · [One depth above the fixed tree](research/approaches/A125.md) · [Proof](notes/uniform-views.md) · [Lean](formal/FrontierResearch/UniformViews/Cone.lean) · [Checks](reviews/A125.md)
 
 With finite fixed count, one power maps every extension of the fixed Lévy–Longo tree to that tree. The general tree statement is ordinary. Lean checks uniform times on the indicated parameter families and the arity test. The common depth from Ω for an infinite fixed tree remains open.
