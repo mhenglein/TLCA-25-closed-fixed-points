@@ -2,6 +2,8 @@
 
 14 December 2026 · [Issue 127](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/127) · base `fdabda5b1bfa1754daa4629db94495b79ef9111b`
 
+**Update of 14 December 2026.** [A098](../research/approaches/A098.md) resolves the priority question below. For the same links and feedback search, every allowed order merges the two distinguished blocks when only those two are selected. There is one fixed class. Selecting all pairs violates exactness. The statements of open cases below describe the earlier investigation. General C016 remains open.
+
 ## Plan before implementation
 
 The target is [C016](../research/claims/C016.md) at n = 1 in [closed λβ](../research/problem.md). The [previous construction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d36c54f2fb26fd560929afb01ebff7f9cc478d2f/notes/label-fibers.md#6-a-single-classifier-with-two-different-pairs-of-maps) gives both kinds of maps separately. The pair that gives genuine opposite labels on all inputs misses one of the two distinguished data. Test the same pair on both data first, then on the whole data range.

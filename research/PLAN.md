@@ -505,7 +505,7 @@ One chosen X protects the same pair after any later depth in each separate test.
 
 14 December 2026 · [#127](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/127) · [Result](approaches/A095.md) · [Checks](../reviews/A095.md)
 
-The fixed count needs only the two selected blocks and separation of A,B. Full return requires all blocks in this family. Check a common rule for answers at convertible inputs against [the two valid but incompatible choices](../notes/anchor-rows.md#forcing-a-merger-with-two-valid-choices). To use size induction, keep the same reduct of the printed inputs. Extending it by confluence loses the size bound. Keep the [entry question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) separate.
+[A098](approaches/A098.md) excludes separation of A,B in the two-block attempt below. Full return requires all blocks in this family. Check a common rule for answers at convertible inputs against [the two valid but incompatible choices](../notes/anchor-rows.md#forcing-a-merger-with-two-valid-choices). To use size induction, keep the same reduct of the printed inputs. Extending it by confluence loses the size bound. Keep the [entry question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) separate.
 
 [The parameter test](approaches/A095.md#which-expressions-could-vary) rules out varying one anchor while keeping the other fixed in the stated grammar. Even a varying tag has only five values at the preserved anchor. Any further attempt with that test must allow more general dependence on both inputs and still justify the equation at **every** closed parameter. If both directions vary, [one map separates all their values](approaches/A095.md#one-map-separates-all-attainable-values). Test whether even one variation can reach an image of a guarded input under a map attaining both anchors.
 
@@ -520,3 +520,9 @@ Separate finding the reverse label on genuine inputs from returning a genuine pa
 14 December 2026 · [#131](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/131) · [Result](approaches/A097.md) · [Review](../reviews/A097.md)
 
 Combine two independent copies of any calculation and test which inputs still matter. If neither of the two idempotent operations adds an essential input, the explicit partner formula works. Under the stronger assumption of no partner, [the signed count](../notes/arity.md#5-from-identities-to-actual-cycles) uses k sources chosen after a cutoff for that k. To get infinitely many cycles from one finite set of sources would require a further argument. Neither claim rules out a finite number of fixed classes.
+
+### A098 · The priority obstruction
+
+14 December 2026 · [#130](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/130#issuecomment-7690378921) · [Result](approaches/A098.md) · [Checks](../reviews/A098.md)
+
+Stop searching priority orders for A095. Its additional feedback rule forces the wrong diagonal identifications. Outside this list, test whether a single closed operation on the data can exclude extra responses for two distinct targets. For the original slots and the exposed pairs keep the operations on their own data. A function on one representation need not transfer to the other.

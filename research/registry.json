@@ -3020,7 +3020,7 @@
       "status": "completed",
       "path": "research/approaches/A095.md",
       "owner": "unassigned",
-      "next_step": "Can a priority order keep the two selected data in different closed β-classes?",
+      "next_step": "Every allowed priority fails by A098. Test the remaining constraints on the full selection.",
       "depends_on": [
         "C016",
         "C021",
@@ -3118,6 +3118,42 @@
       ],
       "reviews": [
         "reviews/A097.md"
+      ]
+    },
+    {
+      "id": "A098",
+      "title": "Why every priority fails in the selected list",
+      "status": "completed",
+      "path": "research/approaches/A098.md",
+      "owner": "unassigned",
+      "next_step": "Can one operation prevent the responses of §6 at two different targets for infinitely many indices?",
+      "depends_on": [
+        "A017",
+        "A062",
+        "A083",
+        "A095",
+        "A096",
+        "C016"
+      ],
+      "evidence": [
+        "notes/axis-weight.md",
+        "formal/FrontierResearch/AxisWeight/Diagonal.lean",
+        "formal/FrontierResearch/AxisWeight/Escape.lean",
+        "formal/FrontierResearch/AxisWeight/General.lean",
+        "formal/FrontierResearch/AxisWeight/Guard.lean",
+        "formal/FrontierResearch/AxisWeight/Insert.lean",
+        "formal/FrontierResearch/AxisWeight/Leak.lean",
+        "formal/FrontierResearch/AxisWeight/Main.lean",
+        "formal/FrontierResearch/AxisWeight/Nested.lean",
+        "formal/FrontierResearch/AxisWeight/Responses.lean",
+        "formal/FrontierResearch/AxisWeight/Selection.lean",
+        "formal/FrontierResearch/AxisWeight/Term.lean",
+        "formal/FrontierResearch/AxisWeight/Test.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A098.md"
       ]
     }
   ]

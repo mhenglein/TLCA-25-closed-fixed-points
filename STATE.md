@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [The priority obstruction](research/approaches/A098.md) · [Proof](notes/axis-weight.md) · [Lean](formal/FrontierResearch/AxisWeight/Main.lean#L23) · [Checks](reviews/A098.md)
+
+Every priority order allowed in A095 merges the two intended fixed classes when those two blocks are selected. The resulting map has **one** fixed class on all closed inputs. Selecting every pair gives the return laws but infinitely many false label identifications. This uses an extra rule of that list. [The general response test](research/approaches/A098.md#a-test-that-does-not-assume-the-list) uses no such rule and leaves C016 open.
+
 14 December 2026 · [Repeated correction](research/approaches/A097.md) · [Proof](notes/arity.md) · [Lean](formal/FrontierResearch/Arity/Main.lean#L71) · [Checks](reviews/A097.md)
 
 If one explicit formula for the opposite label fails, a depth-d calculation can depend on at least d+1 labels. If no partner exists, the ordinary proof gives at least k(2ᵏ−1) further proper two-cycles from k sufficiently late source cycles. Both conclusions assume an exact classifier and an all-input correction. Existence remains open. These cycles do not give additional fixed classes.
@@ -14,7 +18,7 @@ For an exact classifier it would suffice to map every input into the Church pair
 
 14 December 2026 · [Selected returns](research/approaches/A095.md) · [Ordinary construction](notes/anchor-rows.md) · [Lean](formal/FrontierResearch/AnchorRows/Alternatives.lean#L18) · [Checks](reviews/A095.md)
 
-For the two selected blocks, every closed fixed class is represented by A or B. This gives two precisely if A ≠β B. One allowed priority order forces A =β B. Whether another order separates them is open. Omitting even one block prevents a retraction onto all data for this family, even if both maps change. [A separate test](research/approaches/A095.md#which-expressions-could-vary) excludes building a required varying family from the specified list operations. It leaves general binary terms open.
+For the two selected blocks, every closed fixed class is represented by A or B. This gives two precisely if A ≠β B. [All allowed priority orders force equality](research/approaches/A098.md). Omitting even one block prevents a retraction onto all data for this family, even if both maps change. [A separate test](research/approaches/A095.md#which-expressions-could-vary) excludes building a required varying family from the specified list operations. It leaves general binary terms open.
 
 14 December 2026 · [One pair for all later equations](research/approaches/A094.md) · [Lean](formal/FrontierResearch/GuardChain.lean#L108) · [Checks](reviews/A094.md)
 

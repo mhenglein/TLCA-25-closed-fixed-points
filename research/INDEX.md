@@ -384,7 +384,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A095: Fixed classes under selected returns](../research/approaches/A095.md) (completed)
   - Owner: unassigned
-  - Next: Can a priority order keep the two selected data in different closed β-classes?
+  - Next: Every allowed priority fails by A098. Test the remaining constraints on the full selection.
 
 - [A096: Reading one label and counting mixed inputs](../research/approaches/A096.md) (completed)
   - Owner: unassigned
@@ -393,6 +393,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A097: How many inputs can affect repeated correction?](../research/approaches/A097.md) (completed)
   - Owner: unassigned
   - Next: Must a finite set of opposite label pairs generate infinitely many pairs by correction?
+
+- [A098: Why every priority fails in the selected list](../research/approaches/A098.md) (completed)
+  - Owner: unassigned
+  - Next: Can one operation prevent the responses of §6 at two different targets for infinitely many indices?
 
 ## Claims
 
