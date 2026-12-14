@@ -726,3 +726,7 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ### 14 December 2026 · Guarded equations
 
 [A149](approaches/A149.md) supplies exact classifiers with unique guarded solutions. The first unguarded coordinate can preserve arbitrary counts. Try varying it with a guarded parameter, requiring a second solution only at the distinguished value and congruence to the canonical solution everywhere else.
+
+### 14 December 2026 · Route A
+
+[A151](approaches/A151.md) gives a binary generator under a finite-state separation hypothesis. The universal zero pair refutes that general hypothesis, including after a common observation. The whole-redex version handles this test case. No separation argument covers arbitrary closed solutions. Further attempts should first address a possible collision at one of the targets.

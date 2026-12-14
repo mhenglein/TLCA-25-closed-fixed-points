@@ -3453,6 +3453,24 @@
       ]
     },
     {
+      "id": "A151",
+      "title": "Binary fixed points and the state cost of separating two reduction cones",
+      "status": "completed",
+      "path": "research/approaches/A151.md",
+      "owner": "unassigned",
+      "next_step": "Can one force a new class when the binary generator repeatedly hits one of the prescribed targets?",
+      "depends_on": [
+        "A046",
+        "C001"
+      ],
+      "evidence": [
+        "notes/regular-separation.md"
+      ],
+      "reviews": [
+        "reviews/A151.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
@@ -4245,6 +4263,25 @@
       ],
       "reviews": [
         "reviews/A055.md"
+      ]
+    },
+    {
+      "id": "E004",
+      "title": "Do the binary programs take both exits and retain the matched recursive call?",
+      "status": "completed",
+      "path": "experiments/records/E004.md",
+      "owner": "unassigned",
+      "next_step": "Keep the unequal bit and proper-prefix branches as independent tests of any new generator.",
+      "depends_on": [
+        "A151",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/regular-separation/probe.py",
+        "results/regular-separation/traces.json"
+      ],
+      "reviews": [
+        "reviews/A151.md"
       ]
     },
     {

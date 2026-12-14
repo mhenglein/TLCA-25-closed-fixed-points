@@ -27,6 +27,15 @@
       ],
       "mode": "diagnostic",
       "timeout_seconds": 120
+    },
+    {
+      "id": "E004",
+      "command": [
+        "{python}",
+        "experiments/regular-separation/probe.py"
+      ],
+      "mode": "diagnostic",
+      "timeout_seconds": 120
     }
   ]
 }

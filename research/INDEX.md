@@ -582,6 +582,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a guarded test distinguish an exceptional parameter with extra fixed classes?
 
+- [A151: Binary fixed points and the state cost of separating two reduction cones](../research/approaches/A151.md) (completed)
+  - Owner: unassigned
+  - Next: Can one force a new class when the binary generator repeatedly hits one of the prescribed targets?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -725,6 +729,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E003: Can two internal reductions assemble a new seed?](../experiments/records/E003.md) (completed)
   - Owner: unassigned
   - Next: Retain both step orders as a control on claims about literal seed sites.
+
+- [E004: Do the binary programs take both exits and retain the matched recursive call?](../experiments/records/E004.md) (completed)
+  - Owner: unassigned
+  - Next: Keep the unequal bit and proper-prefix branches as independent tests of any new generator.
 
 ## Questions
 

@@ -1,0 +1,1 @@
+{"cases":{"identity":{"checked_steps":1226,"equal":7,"higher":21,"lower":21},"zero":{"checked_steps":2024,"equal":7,"higher":21,"lower":21}},"regular":{"depth":5,"edges":100,"states":[20,20]},"switch_lengths":[14,15,15,14]}
