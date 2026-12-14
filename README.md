@@ -4,7 +4,7 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-[Every positive finite count occurs on a restricted family of fixed points](research/approaches/A138.md). The same operators have infinitely many other fixed points. The [proof](notes/rotating-seeds.md) combines ordinary arguments with Lean lemmas. Related work gives [a limit on interpolation](research/approaches/A135.md) and [bounds on delay after the first abstraction](research/approaches/A136.md). The total count remains open.
+[Every positive finite count occurs on a restricted family of fixed points](research/approaches/A138.md). The same operators have infinitely many other fixed points. The [proof](notes/rotating-seeds.md) combines ordinary arguments with Lean lemmas. Related work gives [a limit on interpolation](research/approaches/A135.md), [bounds on delay after the first abstraction](research/approaches/A136.md) and [a necessary condition on surviving arguments](research/approaches/A137.md). The total count remains open.
 
 [Two tests defeat the enlarged list](research/approaches/A134.md) even with separate anchors and the [returned arguments](research/approaches/A132.md) in place. Other results bound [the cost of joining delayed terms](research/approaches/A129.md) and characterize [Curry’s choice under a literal classifier](research/approaches/A133.md). The count for general operators remains open.
 

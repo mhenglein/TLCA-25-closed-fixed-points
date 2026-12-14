@@ -3256,6 +3256,32 @@
       ]
     },
     {
+      "id": "A137",
+      "title": "Independent changes after every reduction",
+      "status": "completed",
+      "path": "research/approaches/A137.md",
+      "owner": "unassigned",
+      "next_step": "Can one return respect the open representatives at distinct data while fixing the entire range?",
+      "depends_on": [
+        "A118",
+        "A061",
+        "A062",
+        "A132",
+        "C012",
+        "C013",
+        "C016",
+        "C021",
+        "A089",
+        "A123"
+      ],
+      "evidence": [
+        "notes/finite-sections.md"
+      ],
+      "reviews": [
+        "reviews/A137.md"
+      ]
+    },
+    {
       "id": "A138",
       "title": "Prescribing which fixed point choices agree",
       "status": "completed",

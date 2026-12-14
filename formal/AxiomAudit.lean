@@ -489,6 +489,21 @@ import FrontierResearch.RotatingSeeds.Trace
 import FrontierResearch.RotatingSeeds.Partition
 import FrontierResearch.RotatingSeeds.Pending
 import FrontierResearch.RotatingSeeds.Colors
+import FrontierResearch.FiniteSections.Live
+import FrontierResearch.FiniteSections.Tag
+import FrontierResearch.FiniteSections.Guard
+import FrontierResearch.FiniteSections.Refine
+import FrontierResearch.FiniteSections.Codes
+import FrontierResearch.FiniteSections.Batch
+import FrontierResearch.FiniteSections.Deep
+import FrontierResearch.FiniteSections.Budget
+import FrontierResearch.FiniteSections.Cycles
+import FrontierResearch.FiniteSections.Reach
+import FrontierResearch.FiniteSections.Labels
+import FrontierResearch.FiniteSections.Ambient
+import FrontierResearch.FiniteSections.Raw
+import FrontierResearch.FiniteSections.Menu
+import FrontierResearch.FiniteSections.Results
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -7740,3 +7755,138 @@ import FrontierResearch.RotatingSeeds.Colors
 #print axioms FrontierResearch.RotatingSeeds.Colors.early
 #print axioms FrontierResearch.RotatingSeeds.Colors.cutOf
 #print axioms FrontierResearch.RotatingSeeds.Colors.distinct
+#print axioms FrontierResearch.FiniteSections.Live.useAt
+#print axioms FrontierResearch.FiniteSections.Live.Live
+#print axioms FrontierResearch.FiniteSections.Live.splitIt
+#print axioms FrontierResearch.FiniteSections.Live.weakenIt
+#print axioms FrontierResearch.FiniteSections.Live.upper
+#print axioms FrontierResearch.FiniteSections.Live.keepLeft
+#print axioms FrontierResearch.FiniteSections.Live.keepRight
+#print axioms FrontierResearch.FiniteSections.Live.lsub
+#print axioms FrontierResearch.FiniteSections.Live.rsub
+#print axioms FrontierResearch.FiniteSections.Live.either
+#print axioms FrontierResearch.FiniteSections.Live.atSolution
+#print axioms FrontierResearch.FiniteSections.Tag.wing
+#print axioms FrontierResearch.FiniteSections.Tag.call
+#print axioms FrontierResearch.FiniteSections.Tag.wingSub
+#print axioms FrontierResearch.FiniteSections.Tag.callSub
+#print axioms FrontierResearch.FiniteSections.Tag.wingTag
+#print axioms FrontierResearch.FiniteSections.Tag.literal
+#print axioms FrontierResearch.FiniteSections.Tag.unfoldWing
+#print axioms FrontierResearch.FiniteSections.Tag.fixed
+#print axioms FrontierResearch.FiniteSections.Tag.picker
+#print axioms FrontierResearch.FiniteSections.Tag.applyPicker
+#print axioms FrontierResearch.FiniteSections.Tag.same
+#print axioms FrontierResearch.FiniteSections.Tag.changed
+#print axioms FrontierResearch.FiniteSections.Tag.cong
+#print axioms FrontierResearch.FiniteSections.Tag.Retained
+#print axioms FrontierResearch.FiniteSections.Tag.needs
+#print axioms FrontierResearch.FiniteSections.Guard.packet
+#print axioms FrontierResearch.FiniteSections.Guard.Safe
+#print axioms FrontierResearch.FiniteSections.Guard.shiftSafe
+#print axioms FrontierResearch.FiniteSections.Guard.assign
+#print axioms FrontierResearch.FiniteSections.Guard.contract
+#print axioms FrontierResearch.FiniteSections.Guard.generic
+#print axioms FrontierResearch.FiniteSections.Guard.shield
+#print axioms FrontierResearch.FiniteSections.Guard.code
+#print axioms FrontierResearch.FiniteSections.Guard.applyCall
+#print axioms FrontierResearch.FiniteSections.Guard.print
+#print axioms FrontierResearch.FiniteSections.Guard.inert
+#print axioms FrontierResearch.FiniteSections.Guard.step
+#print axioms FrontierResearch.FiniteSections.Guard.along
+#print axioms FrontierResearch.FiniteSections.Guard.secure
+#print axioms FrontierResearch.FiniteSections.Refine.invApp
+#print axioms FrontierResearch.FiniteSections.Refine.invLam
+#print axioms FrontierResearch.FiniteSections.Refine.invVar
+#print axioms FrontierResearch.FiniteSections.Refine.spread
+#print axioms FrontierResearch.FiniteSections.Refine.invWing
+#print axioms FrontierResearch.FiniteSections.Refine.discard
+#print axioms FrontierResearch.FiniteSections.Refine.middle
+#print axioms FrontierResearch.FiniteSections.Refine.Compatible
+#print axioms FrontierResearch.FiniteSections.Refine.openCall
+#print axioms FrontierResearch.FiniteSections.Refine.merge
+#print axioms FrontierResearch.FiniteSections.Refine.packetEq
+#print axioms FrontierResearch.FiniteSections.Refine.higher
+#print axioms FrontierResearch.FiniteSections.Refine.independent
+#print axioms FrontierResearch.FiniteSections.Refine.Independent
+#print axioms FrontierResearch.FiniteSections.Refine.allNames
+#print axioms FrontierResearch.FiniteSections.Codes.driver
+#print axioms FrontierResearch.FiniteSections.Codes.operator
+#print axioms FrontierResearch.FiniteSections.Codes.driven
+#print axioms FrontierResearch.FiniteSections.Codes.padded
+#print axioms FrontierResearch.FiniteSections.Codes.ask
+#print axioms FrontierResearch.FiniteSections.Codes.literalAsk
+#print axioms FrontierResearch.FiniteSections.Codes.branch
+#print axioms FrontierResearch.FiniteSections.Codes.branchBuild
+#print axioms FrontierResearch.FiniteSections.Codes.source
+#print axioms FrontierResearch.FiniteSections.Codes.bodyBuild
+#print axioms FrontierResearch.FiniteSections.Codes.wordBuild
+#print axioms FrontierResearch.FiniteSections.Codes.halfBuild
+#print axioms FrontierResearch.FiniteSections.Codes.askBuild
+#print axioms FrontierResearch.FiniteSections.Batch.Task
+#print axioms FrontierResearch.FiniteSections.Batch.Finds
+#print axioms FrontierResearch.FiniteSections.Batch.both
+#print axioms FrontierResearch.FiniteSections.Batch.every
+#print axioms FrontierResearch.FiniteSections.Batch.bind
+#print axioms FrontierResearch.FiniteSections.Batch.testPoint
+#print axioms FrontierResearch.FiniteSections.Batch.given
+#print axioms FrontierResearch.FiniteSections.Batch.Meets
+#print axioms FrontierResearch.FiniteSections.Batch.choose
+#print axioms FrontierResearch.FiniteSections.Deep.single
+#print axioms FrontierResearch.FiniteSections.Deep.mandatory
+#print axioms FrontierResearch.FiniteSections.Deep.allTerms
+#print axioms FrontierResearch.FiniteSections.Deep.list
+#print axioms FrontierResearch.FiniteSections.Deep.wide
+#print axioms FrontierResearch.FiniteSections.Deep.variesOn
+#print axioms FrontierResearch.FiniteSections.Budget.Covered
+#print axioms FrontierResearch.FiniteSections.Budget.split
+#print axioms FrontierResearch.FiniteSections.Budget.allowance
+#print axioms FrontierResearch.FiniteSections.Cycles.tested
+#print axioms FrontierResearch.FiniteSections.Cycles.step
+#print axioms FrontierResearch.FiniteSections.Cycles.turn
+#print axioms FrontierResearch.FiniteSections.Cycles.raw
+#print axioms FrontierResearch.FiniteSections.Cycles.requests
+#print axioms FrontierResearch.FiniteSections.Cycles.Fit
+#print axioms FrontierResearch.FiniteSections.Cycles.fit
+#print axioms FrontierResearch.FiniteSections.Cycles.pool
+#print axioms FrontierResearch.FiniteSections.Cycles.observes
+#print axioms FrontierResearch.FiniteSections.Reach.Persists
+#print axioms FrontierResearch.FiniteSections.Reach.persists
+#print axioms FrontierResearch.FiniteSections.Reach.Sees
+#print axioms FrontierResearch.FiniteSections.Reach.Carries
+#print axioms FrontierResearch.FiniteSections.Reach.chosen
+#print axioms FrontierResearch.FiniteSections.Reach.shared
+#print axioms FrontierResearch.FiniteSections.Reach.Large
+#print axioms FrontierResearch.FiniteSections.Reach.large
+#print axioms FrontierResearch.FiniteSections.Reach.excludes
+#print axioms FrontierResearch.FiniteSections.Reach.noReturn
+#print axioms FrontierResearch.FiniteSections.Reach.strict
+#print axioms FrontierResearch.FiniteSections.Labels.extract
+#print axioms FrontierResearch.FiniteSections.Labels.measured
+#print axioms FrontierResearch.FiniteSections.Labels.separates
+#print axioms FrontierResearch.FiniteSections.Labels.every
+#print axioms FrontierResearch.FiniteSections.Ambient.alternative
+#print axioms FrontierResearch.FiniteSections.Ambient.growth
+#print axioms FrontierResearch.FiniteSections.Ambient.isolate
+#print axioms FrontierResearch.FiniteSections.Ambient.unbounded
+#print axioms FrontierResearch.FiniteSections.Raw.rigid
+#print axioms FrontierResearch.FiniteSections.Raw.arg
+#print axioms FrontierResearch.FiniteSections.Raw.project
+#print axioms FrontierResearch.FiniteSections.Raw.constant
+#print axioms FrontierResearch.FiniteSections.Raw.HasNF
+#print axioms FrontierResearch.FiniteSections.Raw.forced
+#print axioms FrontierResearch.FiniteSections.Raw.freeze
+#print axioms FrontierResearch.FiniteSections.Raw.Chooses
+#print axioms FrontierResearch.FiniteSections.Raw.incompatible
+#print axioms FrontierResearch.FiniteSections.Menu.wait
+#print axioms FrontierResearch.FiniteSections.Menu.SameOn
+#print axioms FrontierResearch.FiniteSections.Menu.synch
+#print axioms FrontierResearch.FiniteSections.Menu.onData
+#print axioms FrontierResearch.FiniteSections.Results.Immune
+#print axioms FrontierResearch.FiniteSections.Results.Allows
+#print axioms FrontierResearch.FiniteSections.Results.specialize
+#print axioms FrontierResearch.FiniteSections.Results.immune
+#print axioms FrontierResearch.FiniteSections.Results.infinite
+#print axioms FrontierResearch.FiniteSections.Results.fromMenu
+#print axioms FrontierResearch.FiniteSections.Results.data
+#print axioms FrontierResearch.FiniteSections.Results.label
