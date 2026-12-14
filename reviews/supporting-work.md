@@ -4,7 +4,7 @@
 
 **Q001 remains open.** All inputs and solutions below are closed unless a proof explicitly introduces a free test variable. Equality of classes means β-conversion. A sequence of different terms alone does not establish infinitely many classes. The [issue log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the exact integrated main commit and its public verification separately from the earlier branch checks.
 
-[Current integration](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
+[Current integration](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
 
 ## Scope and ownership at the first review
 
@@ -127,3 +127,15 @@ The revised [article on counting](../output/pdf/spectrum.pdf) does not assume th
 | Return laws · [#114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114#issuecomment-7684469616) · [0fd17e6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0fd17e6025cdfaed4d7815aa6a0d8356985d3f74) | [A083](../research/approaches/A083.md), [checks](A083.md). Seven proof files unchanged. One sequence works for all proposals, with a separate cutoff for each finite list. | The return-laws worker on [#116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) tests the raw tree under a single closed map. The general [#86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) stays open. |
 
 None of these steps constructs a classifier with both laws, supplies an unrestricted count above one and below infinity, or assumes that syntactically different solutions are inequivalent. The #116 and #117 files remain outside this integration.
+
+
+## One cutoff per inequality
+
+14 December 2026 · [Prior combined release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7684971792) · [Integration record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99)
+
+| Owner and release | Scope and checks | Remaining question |
+| --- | --- | --- |
+| Lead · [#117](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/117) · [2650fbd](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2650fbd371311234cc050704b313a08689fcb745) | [A084](../research/approaches/A084.md) and [review](A084.md). Every enumerable β-closed predicate missing a periodic class hits at most finitely many of the chosen rows. This is an ordinary argument using the block theorem. | Finite fixedness above one would have to give a test on infinitely many rows without assuming their starts can be enumerated. |
+| Lead · [#118](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/118) · [7afc538](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/7afc5387a59ca546750e9270678f7a94b61bd151) | [C030](../research/claims/C030.md) and [checks](C030.md). Simultaneous cutoffs in Lean. No common cutoff in the two-cycle control. All equations in the assignment are auxiliary. | The lead retains the question of an actual additional fixed class in [Q001](../research/questions/Q001.md). |
+
+The return-laws worker on [#116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) has a separate [tree argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6dc58905864a8c7264a349c07c04c191537082ae). It is outside the two proofs and their audits here.

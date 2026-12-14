@@ -150,6 +150,7 @@ import FrontierResearch.FiniteReturn.Wait
 import FrontierResearch.FiniteReturn.Late
 import FrontierResearch.FiniteReturn.Selective
 import FrontierResearch.PeriodicRows
+import FrontierResearch.TailAssignments
 import FrontierResearch.ZeroReturn.Search
 import FrontierResearch.ZeroReturn.Probes
 import FrontierResearch.ZeroReturn.Returns
@@ -3411,3 +3412,32 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.ZeroReturn.Coordinates.collision
 #print axioms FrontierResearch.ZeroReturn.Coordinates.adverse
 #print axioms FrontierResearch.ZeroReturn.Coordinates.noMap
+#print axioms FrontierResearch.TailAssignments.Test
+#print axioms FrontierResearch.TailAssignments.Hit
+#print axioms FrontierResearch.TailAssignments.either
+#print axioms FrontierResearch.TailAssignments.move
+#print axioms FrontierResearch.TailAssignments.Fails
+#print axioms FrontierResearch.TailAssignments.scanFailure
+#print axioms FrontierResearch.TailAssignments.ctor
+#print axioms FrontierResearch.TailAssignments.packEq
+#print axioms FrontierResearch.TailAssignments.Later
+#print axioms FrontierResearch.TailAssignments.scanLater
+#print axioms FrontierResearch.TailAssignments.advance
+#print axioms FrontierResearch.TailAssignments.schedule
+#print axioms FrontierResearch.TailAssignments.Table
+#print axioms FrontierResearch.TailAssignments.suffix
+#print axioms FrontierResearch.TailAssignments.starts
+#print axioms FrontierResearch.TailAssignments.noBlock
+#print axioms FrontierResearch.TailAssignments.oneRow
+#print axioms FrontierResearch.TailAssignments.block
+#print axioms FrontierResearch.TailAssignments.family
+#print axioms FrontierResearch.TailAssignments.laterRows
+#print axioms FrontierResearch.TailAssignments.cutoff
+#print axioms FrontierResearch.TailAssignments.atCode
+#print axioms FrontierResearch.TailAssignments.detectCode
+#print axioms FrontierResearch.TailAssignments.ProtectsTails
+#print axioms FrontierResearch.TailAssignments.together
+#print axioms FrontierResearch.TailAssignments.allPairs
+#print axioms FrontierResearch.TailAssignments.intersection
+#print axioms FrontierResearch.TailAssignments.noCommon
+#print axioms FrontierResearch.TailAssignments.swap

@@ -2623,6 +2623,50 @@
       "reviews": [
         "reviews/A083.md"
       ]
+    },
+    {
+      "id": "A084",
+      "title": "Computable cutoffs and the obstruction to computable starts",
+      "status": "completed",
+      "path": "research/approaches/A084.md",
+      "owner": "unassigned",
+      "next_step": "Under a finite fixed set above one, can an enumerable test missing a periodic value be forced on infinitely many rows?",
+      "depends_on": [
+        "A018",
+        "C015",
+        "C029"
+      ],
+      "evidence": [
+        "research/approaches/A084.md",
+        "paper/equations.tex",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A084.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "One array and a cutoff for each inequality",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "unassigned",
+      "next_step": "Can actual β-reductions force a collapse under some periodic assignment despite the cutoff for each pair?",
+      "depends_on": [
+        "C026",
+        "C029",
+        "A084"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailAssignments.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/C030.md"
+      ]
     }
   ]
 }

@@ -338,6 +338,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a single closed map force a positive test to succeed at incomparable raw arguments where syntax alone cannot?
 
+- [A084: Computable cutoffs and the obstruction to computable starts](../research/approaches/A084.md) (completed)
+  - Owner: unassigned
+  - Next: Under a finite fixed set above one, can an enumerable test missing a periodic value be forced on infinitely many rows?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -455,6 +459,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C029: Assigning cycles to complete orbits](../research/claims/C029.md) (established)
   - Owner: unassigned
   - Next: Can the common return-time restriction force a fixed class outside a proposed finite list?
+
+- [C030: One array and a cutoff for each inequality](../research/claims/C030.md) (established)
+  - Owner: unassigned
+  - Next: Can actual β-reductions force a collapse under some periodic assignment despite the cutoff for each pair?
 
 ## Experiments
 

@@ -440,3 +440,9 @@ Both exact rows, binary axes on every element and an extensional operation choos
 14 December 2026 · [Issue 114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) · [Result](approaches/A083.md) · [Checks](../reviews/A083.md)
 
 Choose the sequence before all classifiers. For each fixed finite list of proposals, unboundedly many joint hits force one proposal to work at every slot. Recover all closed inputs using exactness and the first data equation. There is still no triple with the required unbounded hits. [Issue 116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) tests what a closed map must reveal on repeated raw arguments.
+
+### A084 and C030 · One array for all inequalities
+
+14 December 2026 · [Ordinary proof](approaches/A084.md) · [Theorem](claims/C030.md) · [Paper, §7](../output/pdf/equations.pdf#page=6) · [Lean](../formal/FrontierResearch/TailAssignments.lean#L286) · [Checks](../reviews/C030.md)
+
+At each row test the next inequality and keep every old test valid by storing the earlier equations in pairs. This gives an explicit computable upper bound on how many rows to drop for any given pair. The starts of such an array cannot be computable if F has two periodic classes. A proposed argument using an enumeration of the starts would therefore fail. The missing step is to obtain a positive test from the actual reductions that holds on infinitely many rows and misses some periodic target, assuming finitely many fixed classes above one.

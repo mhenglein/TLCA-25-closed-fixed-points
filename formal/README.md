@@ -315,3 +315,7 @@ The [FiniteReturn modules](FrontierResearch/FiniteReturn/) support [A080](../res
 ## A sequence of zero arguments
 
 [Sequence](FrontierResearch/ZeroReturn/Sequence.lean#L91) supplies an existential sequence using classical choice. [oftenIff](FrontierResearch/ZeroReturn/Sequence.lean#L134) concerns a fixed finite list, with the orientation allowed to change. The [two-class count](FrontierResearch/ZeroReturn/Returns.lean#L103) requires exactness, the data law and coverage. [Controls](FrontierResearch/ZeroReturn/Controls.lean#L51) keeps the specific list premises. [Coordinates](FrontierResearch/ZeroReturn/Coordinates.lean#L58) checks the adverse pair and the implication for extraction. The effective filtering and the full argument on raw trees are ordinary proofs. See [A083](../research/approaches/A083.md) and [the review](../reviews/A083.md).
+
+## A cutoff for each pair
+
+[TailAssignments](FrontierResearch/TailAssignments.lean#L220) gives one array for any sequence of relations with their own searchable tests. [allPairs](FrontierResearch/TailAssignments.lean#L286) has no test premise. [intersection](FrontierResearch/TailAssignments.lean#L292) allows changing the prescribed values with the cutoff. [swap](FrontierResearch/TailAssignments.lean#L310) excludes a common bound for a concrete example. Choosing the array uses classical choice. The impossibility of computable starts in [Corollary 8](../output/pdf/equations.pdf#page=7) is an ordinary argument. [C030](../research/claims/C030.md) · [Checks](../reviews/C030.md).
