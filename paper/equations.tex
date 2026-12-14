@@ -24,6 +24,7 @@
 \newcommand{\es}[2]{\lean{EquationStreams}{#1}{#2}}
 \newcommand{\eqn}[2]{\lean{Equations}{#1}{#2}}
 \newcommand{\pr}[2]{\href{\repo/blob/f297a007bad907807adf9bc65e834ccdf8612530/formal/FrontierResearch/PeriodicRows.lean\#L#1}{\texttt{#2}}}
+\newcommand{\ta}[2]{\href{\repo/blob/7afc5387a59ca546750e9270678f7a94b61bd151/formal/FrontierResearch/TailAssignments.lean\#L#1}{\texttt{#2}}}
 \title{Assigning cycles to complete orbits}
 \author{}
 \date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 14 December 2026}
@@ -81,6 +82,7 @@ when we omit $e$ (Theorem~\ref{moving}). One consequence in pure
 $\beta$ is that, beyond any finite list of periodic points containing two
 different classes, infinitely many disjoint complete orbits can repeat
 only at return times common to the list (Theorem~\ref{pure}).
+Section~7 gives one array for all inequalities, with a cutoff for each.
 
 \newpage
 \section{Avoiding a finite list of identifications}
@@ -355,6 +357,101 @@ The example separates two notions of fixedness. Intrigila and Statman
 \cite{is} study counts in other theories. For pure $\beta$ we have neither
 the premise of Corollary~\ref{criterion} in general nor a finite example above one.
 
+\section{One array for every inequality}
+
+Call two terms protected beyond $n$ if they stay distinct under
+\emph{every} assignment starting at row $n$. More precisely, let
+\[
+ T(n,w)=\cg\bigl(\{x_{ij}=w_{ij}\mid i\ge n,\ j\ge0\}\bigr),
+\]
+where each row of $w$ is a periodic history. The assignments may
+depend on $n$.
+
+\begin{theorem}\label{cutoff}
+Given $F$ and a finite list of true inequalities, there is one array
+of histories $x$ protecting that list from row zero. For each $a\bne b$ there is a cutoff $N(a,b)$ such that
+$a,b$ are protected beyond every $n\ge N(a,b)$. One can take
+$N(a,b)=1+\operatorname{code}(a\,b)$, using an injective syntax code.
+For arbitrary choices $w^{(n)}$,
+\[
+                 a\beq b\quad\Longleftrightarrow\quad
+          (a,b)\in\bigcap_{n\ge0} T(n,w^{(n)}).
+\]
+\end{theorem}
+
+\begin{proof}
+We use the two searches of \S2 with one change. A test now specifies
+a pair $a\bne b$ and a computably enumerable family of finite sets
+$E$ of equations. Its premise is that $\cg(E)$ protects the pair
+for every member $E$. Take finitely many such tests at once.
+We will not have to decide their premises.
+
+For a closed $H$, we need an $H$-history $s$ such that every test
+still protects its pair in $\cg(E\cup\{s_0=t\})$ for every
+$H$-periodic $t$. In Lemma~\ref{one} search over tests, members $E$,
+terms $v$, and proofs of failure from $E\cup\{Z=v\}$. A first hit
+gives $Z\beq v$, contradicting the premise for that same $E$.
+In Lemma~\ref{delay} include the test and $E$ in each certificate.
+A first hit at time $j$ gives $s_0\beq H^j Z$. With
+$H^d t\beq t$, $d>0$, put $v=H^{(d-1)j}t$. The equation $Z=v$
+implies $s_0=t$. Keeping $E$ unchanged now contradicts the first
+search. Thus all stages miss and we obtain the required history.
+
+\newpage
+For this construction alone take $H s=\pair{F(p s)}{s}$. At stage $i$ add one new $H$-history
+$s_i$. For each pair with cutoff $k\le i$, take all sets
+\[
+ E=\{s_{r0}=t_r\mid k\le r<i\},\qquad t_r\text{ periodic for }H.
+\]
+Use $k=0$ for the additional finite list. There are finitely many
+tests because the syntax code is injective. For each, the choices of
+$E$ can be enumerated by finite period certificates. The premise
+holds by the preceding stage, or by $a\bne b$ when $k=i$. The two
+searches preserve it through row $i$. Choosing which pairs are
+unequal here is classical.
+
+Set $x_{ij}=p s_{ij}$. As in \S3, $q s_{ij}\beq s_{i,j+1}$ and
+$F x_{i,j+1}\beq x_{ij}$. On each assigned row choose its own $d>0$
+with $F^d w_{i0}\beq w_{i0}$. A fixed point $t_i$ of
+$u\mapsto\pair{w_{i0}}{H^{d-1}u}$ has $H^d t_i\beq t_i$.
+On this cycle $q$ inverts $H$, so $p(q^j t_i)\beq w_{ij}$
+by the periodic cancellation of \S4. Thus $s_{i0}=t_i$ implies
+all assignment equations on that row. A proof of collapse uses
+only finitely many rows. Use the invariant up to its last row,
+filling any gaps from $k$ with an $H$-fixed value. This contradicts
+the invariant. With no rows a collapse would already hold in $\beta$.
+\end{proof}
+
+\begin{corollary}\label{effective}
+If $F$ has two different periodic classes, even the sequence of
+starts of such an array cannot be computable.
+\end{corollary}
+\begin{proof}
+For any computably enumerable $\beta$-closed set $P$ missing a
+periodic point $b$, only finitely many rows can meet $P$, even
+including all forward iterates. Otherwise take $a\in P$.
+By Statman and Barendregt \cite[Thm.~1.5(i)]{sb}, applied to the
+single block $P$, there is a closed $K$ with $K u\beq K a$ on $P$
+and $K b\bne K a$. Beyond the cutoff for $K a,K b$, a hit would
+allow us to assign $b$ at the hitting time by rotating its cycle.
+Congruence would identify the protected pair.
+
+Now take a periodic class as $P$, missing a second one. Past some
+row, all starts avoid $P$. If the starts were computable, the
+$\beta$-closure of these later starts would be an enumerable set
+missing the first class but meeting every later row. This contradicts
+the same argument.
+\end{proof}
+
+For two different periodic points, protect the unequal pairs in
+their finite forward closure from row zero. The argument in
+Theorem~\ref{pure} then gives disjoint orbits outside their components.
+Every computably enumerable set of closed terms meeting infinitely
+many of these orbits must contain, up to conversion, every periodic
+point. This restricts which orbits can occur together in the array.
+It does not supply a new fixed class.
+
+\newpage
 \section{Lean verification}
 
 The Lean 4.33.1 proofs at \texttt{a50a778} use a concrete tree checker
@@ -375,6 +472,20 @@ See \pr{237}{finite}, \pr{247}{infinite}, \pr{339}{beyond} (Theorem~\ref{pure}),
 \pr{381}{finitePeriodic}, \pr{397}{selectable}, \pr{431}{swapControl} and
 \pr{442}{incompatible}.
 
+At \texttt{7afc538}, \ta{220}{family} handles a sequence of relations
+with separate searchable tests. To retain earlier requirements,
+\ta{114}{advance} pairs a start equation with one equation for the
+remaining rows. See \ta{166}{noBlock} and \ta{196}{block} for finite use.
+The implementation takes the first coordinate of the stored stream
+of \S4 for each row (\ta{185}{oneRow}).
+Theorem~\ref{cutoff} uses \ta{239}{cutoff}, \ta{266}{together},
+\ta{286}{allPairs} and \ta{292}{intersection}.
+The coordinate swap separates the quantifiers. A single cutoff
+for every inequality would force the first remaining start to
+equal both members of a two-cycle, by \ta{299}{noCommon} and
+\ta{310}{swap}. The block theorem and Corollary~\ref{effective}
+are used only in the ordinary argument.
+
 \begin{thebibliography}{9}
 \small
 \bibitem{tlca} B. Intrigila. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{How many fixed points can a combinator have?}
@@ -385,5 +496,6 @@ TLCA 25 (2014).
 \emph{J. Logic Comput.} 29 (2019), 831--880.
 \bibitem{bt} H. Barendregt and S. A. Terwijn. \href{https://www.math.ru.nl/~terwijn/publications/fixthm-addition.pdf}{Fixed point theorems for precomplete numberings}. Author copy (2020), Def.~2.1 and Thm.~3.3.
 \bibitem{is} B. Intrigila and R. Statman. \href{https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/lambda-theories-allowing-terms-with-a-finite-number-of-fixed-points/A0A2C202F8EB9D6AD67C7A97FB30AE9E}{Lambda theories allowing terms with a finite number of fixed points}. \emph{MSCS} 27 (2017), 405--427.
+\bibitem{sb} R. Statman and H. Barendregt. \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Applications of Plotkin-terms}. Author copy (1999), Thm.~1.5(i), p.~2.
 \end{thebibliography}
 \end{document}
