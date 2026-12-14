@@ -44971,6 +44971,239 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Agreement.Includes",
+      "module": "FrontierResearch.HiddenDemand.Agreement",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Agreement.monotone",
+      "module": "FrontierResearch.HiddenDemand.Agreement",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Agreement.ordinary",
+      "module": "FrontierResearch.HiddenDemand.Agreement",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Agreement.Together",
+      "module": "FrontierResearch.HiddenDemand.Agreement",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Agreement.same",
+      "module": "FrontierResearch.HiddenDemand.Agreement",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Agreement.pair",
+      "module": "FrontierResearch.HiddenDemand.Agreement",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Segments.Path",
+      "module": "FrontierResearch.HiddenDemand.Segments",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Segments.add",
+      "module": "FrontierResearch.HiddenDemand.Segments",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Segments.cost",
+      "module": "FrontierResearch.HiddenDemand.Segments",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Segments.quadratic",
+      "module": "FrontierResearch.HiddenDemand.Segments",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Segments.read",
+      "module": "FrontierResearch.HiddenDemand.Segments",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.Stuck",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.later",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.change",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.At",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.unique",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.par",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.red",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.head",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.path",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.compare",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Slot.meet",
+      "module": "FrontierResearch.HiddenDemand.Slot",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.Form",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.Solves",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.before",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.bind",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.start",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.lift",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.stack",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.stop",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.body",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.pull",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.below",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.found",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.arity",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.HiddenDemand.Arity.terminal",
+      "module": "FrontierResearch.HiddenDemand.Arity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

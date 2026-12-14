@@ -400,6 +400,10 @@ import FrontierResearch.OpenDemand.Transport
 import FrontierResearch.OpenDemand.Shield
 import FrontierResearch.OpenDemand.Program
 import FrontierResearch.OpenDemand.Cut
+import FrontierResearch.HiddenDemand.Agreement
+import FrontierResearch.HiddenDemand.Segments
+import FrontierResearch.HiddenDemand.Slot
+import FrontierResearch.HiddenDemand.Arity
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6715,3 +6719,39 @@ import FrontierResearch.OpenDemand.Cut
 #print axioms FrontierResearch.OpenDemand.Cut.noLayer
 #print axioms FrontierResearch.OpenDemand.Cut.another
 #print axioms FrontierResearch.OpenDemand.Cut.decode
+#print axioms FrontierResearch.HiddenDemand.Agreement.Includes
+#print axioms FrontierResearch.HiddenDemand.Agreement.monotone
+#print axioms FrontierResearch.HiddenDemand.Agreement.ordinary
+#print axioms FrontierResearch.HiddenDemand.Agreement.Together
+#print axioms FrontierResearch.HiddenDemand.Agreement.same
+#print axioms FrontierResearch.HiddenDemand.Agreement.pair
+#print axioms FrontierResearch.HiddenDemand.Segments.Path
+#print axioms FrontierResearch.HiddenDemand.Segments.add
+#print axioms FrontierResearch.HiddenDemand.Segments.cost
+#print axioms FrontierResearch.HiddenDemand.Segments.quadratic
+#print axioms FrontierResearch.HiddenDemand.Segments.read
+#print axioms FrontierResearch.HiddenDemand.Slot.Stuck
+#print axioms FrontierResearch.HiddenDemand.Slot.later
+#print axioms FrontierResearch.HiddenDemand.Slot.change
+#print axioms FrontierResearch.HiddenDemand.Slot.At
+#print axioms FrontierResearch.HiddenDemand.Slot.unique
+#print axioms FrontierResearch.HiddenDemand.Slot.par
+#print axioms FrontierResearch.HiddenDemand.Slot.red
+#print axioms FrontierResearch.HiddenDemand.Slot.head
+#print axioms FrontierResearch.HiddenDemand.Slot.path
+#print axioms FrontierResearch.HiddenDemand.Slot.compare
+#print axioms FrontierResearch.HiddenDemand.Slot.meet
+#print axioms FrontierResearch.HiddenDemand.Arity.Form
+#print axioms FrontierResearch.HiddenDemand.Arity.Solves
+#print axioms FrontierResearch.HiddenDemand.Arity.before
+#print axioms FrontierResearch.HiddenDemand.Arity.bind
+#print axioms FrontierResearch.HiddenDemand.Arity.start
+#print axioms FrontierResearch.HiddenDemand.Arity.lift
+#print axioms FrontierResearch.HiddenDemand.Arity.stack
+#print axioms FrontierResearch.HiddenDemand.Arity.stop
+#print axioms FrontierResearch.HiddenDemand.Arity.body
+#print axioms FrontierResearch.HiddenDemand.Arity.pull
+#print axioms FrontierResearch.HiddenDemand.Arity.below
+#print axioms FrontierResearch.HiddenDemand.Arity.found
+#print axioms FrontierResearch.HiddenDemand.Arity.arity
+#print axioms FrontierResearch.HiddenDemand.Arity.terminal
