@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Contractive classifiers](research/approaches/A149.md) · [Proof](notes/congruence-feedback.md) · [Lean](formal/FrontierResearch/CongruenceFeedback/Universal.lean) · [Checks](reviews/A149.md)
+
+Searchable β-stable link rules admit a classifier J with the exact least kernel and a unique periodic class for every operator with some positive iterate guarded by J. One unguarded coordinate can retain every fixed class and every period. This gives a direct Lean proof of the injective representation in C010.
+
 14 December 2026 · [Reverse equations](research/approaches/A147.md) · [Proof](notes/reverse-edge.md) · [Lean](formal/FrontierResearch/ReverseEdge/Count.lean) · [Checks](reviews/A147.md)
 
 One searchable congruence identifies all periodic points of each finite-count operator while separating slots with normal entries. A single sequence excludes reverse equations at all but one possible index per classifier passing finite tests. With a return, data units and quietness at the grandchild, the equation at that grandchild is strictly weaker than at the nondata root.

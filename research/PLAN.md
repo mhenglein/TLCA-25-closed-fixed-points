@@ -722,3 +722,7 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ### 14 December 2026 · Reverse equations
 
 [A147](approaches/A147.md) excludes reverse chains after two steps under a return, data units and quietness at the last slot. Before using this for an obstruction, test whether printing links justified by reverse proofs can enforce uniform strictness with no return. Can the same method preserve exactly two exceptional solutions while excluding all others?
+
+### 14 December 2026 · Guarded equations
+
+[A149](approaches/A149.md) supplies exact classifiers with unique guarded solutions. The first unguarded coordinate can preserve arbitrary counts. Try varying it with a guarded parameter, requiring a second solution only at the distinguished value and congruence to the canonical solution everywhere else.

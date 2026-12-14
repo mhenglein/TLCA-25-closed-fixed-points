@@ -3432,6 +3432,27 @@
       ]
     },
     {
+      "id": "A149",
+      "title": "Contractive classifiers and one unguarded coordinate",
+      "status": "completed",
+      "path": "research/approaches/A149.md",
+      "owner": "unassigned",
+      "next_step": "Can a guarded test distinguish an exceptional parameter with extra fixed classes?",
+      "depends_on": [
+        "A147",
+        "A048",
+        "C021",
+        "C010",
+        "A103"
+      ],
+      "evidence": [
+        "notes/congruence-feedback.md"
+      ],
+      "reviews": [
+        "reviews/A149.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

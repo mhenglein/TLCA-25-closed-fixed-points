@@ -578,6 +578,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can feedback on congruence proofs leave exactly two fixed classes?
 
+- [A149: Contractive classifiers and one unguarded coordinate](../research/approaches/A149.md) (completed)
+  - Owner: unassigned
+  - Next: Can a guarded test distinguish an exceptional parameter with extra fixed classes?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

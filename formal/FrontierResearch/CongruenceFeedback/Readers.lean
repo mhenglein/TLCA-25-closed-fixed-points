@@ -37,4 +37,3 @@ theorem missed (p : Contractive C) (h : Guarded C f) (r : Realizes n E)
   FiniteSections.Labels.separates r (recover (two p h m m t u)).1
 
 end FrontierResearch.CongruenceFeedback.Readers
-
