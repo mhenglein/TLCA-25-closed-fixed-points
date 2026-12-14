@@ -369,3 +369,11 @@ The [FiniteReturn modules](FrontierResearch/FiniteReturn/) support [A080](../res
 ## One label and mixed inputs
 
 [Main.criterion](FrontierResearch/MixedGrid/Main.lean#L15) tests the two return laws by a reader and a map into ordinary pairs. [Count.graphCount](FrontierResearch/MixedGrid/Count.lean#L54) needs the two-input correction and exactness. It gives a conditional count for all closed inputs. [Main.necessary](FrontierResearch/MixedGrid/Main.lean#L36) keeps the actual return maps. Its grid depends on them. Its extra row solutions use any sequence satisfying the universal property, with a later cutoff. [Signed.Large](FrontierResearch/MixedGrid/Signed.lean#L88) checks the indexed separations. The arithmetic, common sequence for term observations and extra conditional counts in [A096](../research/approaches/A096.md) are ordinary. [Verification limits](../reviews/A096.md).
+
+## Local inputs and changes between data
+
+[Local.criterion](FrontierResearch/OneContext/Local.lean#L74) uses a finite list and a search for the other programs. [Directed.required](FrontierResearch/OneContext/Directed.lean#L52) and [Tree.criterion](FrontierResearch/OneContext/Tree.lean#L102) use explicit identity operations. [Distance.exactCost](FrontierResearch/OneContext/Distance.lean#L71) counts raw steps. [Control.gap](FrontierResearch/OneContext/Control.lean#L47) separates raw certificates from actual data equations under the list and row assumptions.
+
+[TwoInputs.incompatible](FrontierResearch/TwoInputs.lean#L60) rules out two local successes by the same program for the specified list. [Controls](FrontierResearch/TwoInputs.lean#L71) handle a single input and any genuine retraction. The [tuple and cutoff results](../research/approaches/A101.md#a-single-cutoff-for-all-programs) use an ordinary proof beyond the formal obstruction.
+
+[TwoZeros.search](FrontierResearch/TwoZeros.lean#L67) checks both arguments with the same program. [TwoZeros.criterion](FrontierResearch/TwoZeros.lean#L106) lifts success on every pair of zeros to every closed pair for any classifier. [TwoZeros.incompatible](FrontierResearch/TwoZeros.lean#L117) derives a second zero inequivalent to Ω in the list example.

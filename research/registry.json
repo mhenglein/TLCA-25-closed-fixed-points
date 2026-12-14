@@ -3203,6 +3203,35 @@
       "reviews": [
         "reviews/A100.md"
       ]
+    },
+    {
+      "id": "A101",
+      "title": "One context and two local inputs",
+      "status": "completed",
+      "path": "research/approaches/A101.md",
+      "owner": "unassigned",
+      "next_step": "Can an exact classifier admit a computably enumerable set of programs covering every pair of inputs by one program per pair, with only finitely many passing at one pair?",
+      "depends_on": [
+        "C016",
+        "A062",
+        "A074",
+        "A076",
+        "A083",
+        "A087"
+      ],
+      "evidence": [
+        "notes/one-context.md",
+        "formal/FrontierResearch/OneContext/Local.lean",
+        "formal/FrontierResearch/OneContext/Tree.lean",
+        "formal/FrontierResearch/OneContext/Distance.lean",
+        "formal/FrontierResearch/OneContext/Control.lean",
+        "formal/FrontierResearch/TwoInputs.lean",
+        "formal/FrontierResearch/TwoZeros.lean",
+        "notes/zero-return.md"
+      ],
+      "reviews": [
+        "reviews/A101.md"
+      ]
     }
   ]
 }

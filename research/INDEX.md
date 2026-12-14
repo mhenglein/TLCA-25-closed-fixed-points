@@ -406,6 +406,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For full selection with two distinct symmetric data, can one find P,Q agreeing at one such datum while their outputs at the specified c₀ give a nondiagonal label?
 
+- [A101: One context and two local inputs](../research/approaches/A101.md) (completed)
+  - Owner: unassigned
+  - Next: Can an exact classifier admit a computably enumerable set of programs covering every pair of inputs by one program per pair, with only finitely many passing at one pair?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

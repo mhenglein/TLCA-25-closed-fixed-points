@@ -538,3 +538,9 @@ Use the two oriented reader links to test any prescribed datum. Assemble fixed-p
 14 December 2026 · [#134](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/134) · [Proof](approaches/A100.md) · [Checks](../reviews/A100.md)
 
 For finite solution sets, combine any finite list of parameter changes into one selector with separate inputs. Apply the β-range theorem to each change, keeping the others neutral. Use stream projections to test the resulting infinite square of raw identifications. For the full list seek a failed [diagonal test at c₀](approaches/A100.md#a-common-starting-expression-for-the-diagonal). This would give a single nonconstant family in the solution set and a sequence with pairwise inequivalent tail by A083.
+
+### A101 · One context and two local inputs
+
+14 December 2026 · [#133](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/133#issuecomment-7691407321) · [#135](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/135) · [Proof](approaches/A101.md) · [Checks](../reviews/A101.md)
+
+One directed change on data can realize a whole path under the return laws. Testing all tables certified on raw pairs remains insufficient. Use the local test at Ω to split the candidate, then use a fixed point to combine a mixed input with the second fixation. A second check lifts common success on every pair of zeros to every closed pair. A083 gives one cutoff for all programs in the example. The lead retains the question of covering pairs everywhere with finitely many successful codes at one pair.
