@@ -386,6 +386,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a priority order keep the two selected data in different closed β-classes?
 
+- [A096: Reading one label and counting mixed inputs](../research/approaches/A096.md) (completed)
+  - Owner: unassigned
+  - Next: Can an exact classifier admit a closed correction on exposed pairs even without a reader?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

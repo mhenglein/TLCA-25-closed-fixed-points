@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [One label and mixed inputs](research/approaches/A096.md) · [Proof](notes/mixed-grid.md) · [Lean](formal/FrontierResearch/MixedGrid/Main.lean#L15) · [Checks](reviews/A096.md)
+
+For an exact classifier it would suffice to map every input into the Church pairs of opposite labels and reverse every genuine pair. This alone would give two closed fixed classes. No such map has been constructed. In the absence of a term finding the opposite label, a solution would produce at least 2k² − k further proper two-cycles from k sampled cycles. [Ordinary refinement](research/approaches/A096.md#counting-the-entire-square-of-labels-and-partners) gives the three exact counts on the full sampled grid, with a sequence fixed before the maps and a cutoff depending on them.
+
 14 December 2026 · [Selected returns](research/approaches/A095.md) · [Ordinary construction](notes/anchor-rows.md) · [Lean](formal/FrontierResearch/AnchorRows/Alternatives.lean#L18) · [Checks](reviews/A095.md)
 
 For the two selected blocks, every closed fixed class is represented by A or B. This gives two precisely if A ≠β B. One allowed priority order forces A =β B. Whether another order separates them is open. Omitting even one block prevents a retraction onto all data for this family, even if both maps change. [A separate test](research/approaches/A095.md#which-expressions-could-vary) excludes building a required varying family from the specified list operations. It leaves general binary terms open.

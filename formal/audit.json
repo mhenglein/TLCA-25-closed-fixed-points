@@ -32362,6 +32362,1338 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.Reads",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.cell",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.Corrects",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.Single",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.Partner",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.fork",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.forkApply",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.repair",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.repairApply",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.retract",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.expose",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.exposeApply",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.exposed",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.equivalent",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.count",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.unary",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.unaryApply",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.fromPartner",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.projectFirst",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.ignoreRight",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.ignoreApply",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.fromSingle",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.getPartner",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Graph.singleIff",
+      "module": "FrontierResearch.MixedGrid.Graph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.packed",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.bundle",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.bundleApply",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.exactBundle",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.Splits",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.normalized",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.normalApply",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.split",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.gather",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.pairApply",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.scalar",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.recoverGraph",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.equivalence",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Packing.substitution",
+      "module": "FrontierResearch.MixedGrid.Packing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.Flips",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.singleFlip",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.flipSingle",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.acts",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.fixed",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.exactly",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.graphCount",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Count.replacement",
+      "module": "FrontierResearch.MixedGrid.Count",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.Raw",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.Obs",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.respects",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.atIndex",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.Reflects",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.Pattern",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.witnessPair",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.Bad",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.protect",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.four",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.patterns",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.covers",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.codeAt",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.encode",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.specialize",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Sample.choose",
+      "module": "FrontierResearch.MixedGrid.Sample",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.name",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.dataAt",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.result",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.invert",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.OnGraph",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.LeftOnly",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.RightOnly",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.onPairs",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.transport",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.mirror",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.rightAction",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.direct",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.atAnchor",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.diagonal",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.transpose",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.projectionsExclusive",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.scalarLeft",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cells.scalarRight",
+      "module": "FrontierResearch.MixedGrid.Cells",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.Identity",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.flip",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.awayFirst",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.awaySecond",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.diagEq",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.noTranspose",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.endpoints",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.positions",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.Grid",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.Square",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.Oriented",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.square",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.oriented",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Support.collision",
+      "module": "FrontierResearch.MixedGrid.Support",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.original",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.Free",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.Outside",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.originalTransport",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.free",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.outside",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.Separated",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.Repeats",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.separated",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.achieves",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.Cases",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.Certificate",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.probes",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.probesOk",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.readback",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.grid",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Grid.noSingle",
+      "module": "FrontierResearch.MixedGrid.Grid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.cross",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.side",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.respectsCross",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.straight",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.through",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.doubled",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.viaSide",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.needed",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.directOrder",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.noReverse",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Cross.unlike",
+      "module": "FrontierResearch.MixedGrid.Cross",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.tests",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.Recorded",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.testsOk",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.base",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.one",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.two",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.extra",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.Apart",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.fromOriginal",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.fromSquare",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.same",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.opposite",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.off",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.Large",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Signed.dichotomy",
+      "module": "FrontierResearch.MixedGrid.Signed",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.forward",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.back",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.atRoot",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.other",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.correct",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.forwardApply",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.backApply",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.test",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.failure",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.eventual",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.criterion",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Tail.finite",
+      "module": "FrontierResearch.MixedGrid.Tail",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.mark",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.bodyOf",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.template",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.partner",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.pointAtIndex",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.term",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.eval",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.works",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.fixed",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.stages",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.notApplication",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.noFront",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.outside",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.distinct",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Extra.infinite",
+      "module": "FrontierResearch.MixedGrid.Extra",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.turnPair",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.turnApply",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.reversal",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.unchanged",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.layers",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.invariant",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.exactLayers",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.reader",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.fails",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.separation",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Controls.constant",
+      "module": "FrontierResearch.MixedGrid.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.row",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.rowApply",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.response",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.companion",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.responds",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.agrees",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.avoids",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.Additional",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.late",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.transpose",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.swapped",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.both",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Rows.succeeds",
+      "module": "FrontierResearch.MixedGrid.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Main.criterion",
+      "module": "FrontierResearch.MixedGrid.Main",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Main.splits",
+      "module": "FrontierResearch.MixedGrid.Main",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Main.necessary",
+      "module": "FrontierResearch.MixedGrid.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MixedGrid.Main.counts",
+      "module": "FrontierResearch.MixedGrid.Main",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

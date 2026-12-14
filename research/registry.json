@@ -3053,6 +3053,45 @@
       "reviews": [
         "reviews/A095.md"
       ]
+    },
+    {
+      "id": "A096",
+      "title": "Reading one label and counting mixed inputs",
+      "status": "completed",
+      "path": "research/approaches/A096.md",
+      "owner": "unassigned",
+      "next_step": "Can an exact classifier admit a closed correction on exposed pairs even without a reader?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A077",
+        "A083",
+        "A087",
+        "A088",
+        "A093"
+      ],
+      "evidence": [
+        "notes/mixed-grid.md",
+        "formal/FrontierResearch/MixedGrid/Cells.lean",
+        "formal/FrontierResearch/MixedGrid/Controls.lean",
+        "formal/FrontierResearch/MixedGrid/Count.lean",
+        "formal/FrontierResearch/MixedGrid/Cross.lean",
+        "formal/FrontierResearch/MixedGrid/Extra.lean",
+        "formal/FrontierResearch/MixedGrid/Graph.lean",
+        "formal/FrontierResearch/MixedGrid/Grid.lean",
+        "formal/FrontierResearch/MixedGrid/Main.lean",
+        "formal/FrontierResearch/MixedGrid/Packing.lean",
+        "formal/FrontierResearch/MixedGrid/Rows.lean",
+        "formal/FrontierResearch/MixedGrid/Sample.lean",
+        "formal/FrontierResearch/MixedGrid/Signed.lean",
+        "formal/FrontierResearch/MixedGrid/Support.lean",
+        "formal/FrontierResearch/MixedGrid/Tail.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A096.md"
+      ]
     }
   ]
 }
