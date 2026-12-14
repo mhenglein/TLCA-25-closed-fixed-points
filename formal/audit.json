@@ -57321,6 +57321,1178 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.anchor",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.cong",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.reflect",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.same",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.test",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.cancelFirst",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.cancelSecond",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.side",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.mark",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.either",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.isDefault",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Reset.read",
+      "module": "FrontierResearch.SlotReturns.Reset",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.Exp",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.Code",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.input",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.self",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.lit",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.apply",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.pair",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.tag",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.data",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.feed",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.feedAt",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Program.tie",
+      "module": "FrontierResearch.SlotReturns.Program",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.Listed",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.wires",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.coded",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.short",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.gate",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.circuit",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.reset",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Mask.identify",
+      "module": "FrontierResearch.SlotReturns.Mask",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.UnitAt",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.row",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.Units",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.distinctRows",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.neutral",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.replace",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.protect",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.covers",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.other",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Units.fresh",
+      "module": "FrontierResearch.SlotReturns.Units",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.signal",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.combine",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.coded",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.lands",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.skip",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.agrees",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Change.atRow",
+      "module": "FrontierResearch.SlotReturns.Change",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Rows.room",
+      "module": "FrontierResearch.SlotReturns.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Rows.missed",
+      "module": "FrontierResearch.SlotReturns.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Rows.Response",
+      "module": "FrontierResearch.SlotReturns.Rows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Rows.response",
+      "module": "FrontierResearch.SlotReturns.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Rows.changes",
+      "module": "FrontierResearch.SlotReturns.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Rows.separate",
+      "module": "FrontierResearch.SlotReturns.Rows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.requests",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.Meets",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.Lands",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.Fails",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.meets",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.cancelAfter",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Demand.choose",
+      "module": "FrontierResearch.SlotReturns.Demand",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Pace.Tends",
+      "module": "FrontierResearch.SlotReturns.Pace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Pace.pull",
+      "module": "FrontierResearch.SlotReturns.Pace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Pace.above",
+      "module": "FrontierResearch.SlotReturns.Pace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Pace.many",
+      "module": "FrontierResearch.SlotReturns.Pace",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Pace.maximum",
+      "module": "FrontierResearch.SlotReturns.Pace",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Pace.slow",
+      "module": "FrontierResearch.SlotReturns.Pace",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.search",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.loses",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.Misses",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.Free",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.bound",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.thin",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Avoid.denies",
+      "module": "FrontierResearch.SlotReturns.Avoid",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.Settles",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.Imitates",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.same",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.runs",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.pullMeets",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.initial",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.defeat",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.ordinary",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.adapt",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Limit.passes",
+      "module": "FrontierResearch.SlotReturns.Limit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Schedule.Ready",
+      "module": "FrontierResearch.SlotReturns.Schedule",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Schedule.prepare",
+      "module": "FrontierResearch.SlotReturns.Schedule",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Schedule.noReturn",
+      "module": "FrontierResearch.SlotReturns.Schedule",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Schedule.criterion",
+      "module": "FrontierResearch.SlotReturns.Schedule",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Genuine.Few",
+      "module": "FrontierResearch.SlotReturns.Genuine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Genuine.Actual",
+      "module": "FrontierResearch.SlotReturns.Genuine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Genuine.recurrent",
+      "module": "FrontierResearch.SlotReturns.Genuine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Genuine.varies",
+      "module": "FrontierResearch.SlotReturns.Genuine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Genuine.iffFew",
+      "module": "FrontierResearch.SlotReturns.Genuine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.Scarce",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.scarce",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.test",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.constant",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.Quiet",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.quiet",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Fiber.invariant",
+      "module": "FrontierResearch.SlotReturns.Fiber",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.Maps",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.AllUnits",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.errorAt",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.respects",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.shift",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.variation",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.agreement",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.forced",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.firstRaw",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.secondRaw",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.clear",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Perturb.rigid",
+      "module": "FrontierResearch.SlotReturns.Perturb",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.excludes",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.alpha",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.source",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.reply",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.selector",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.unique",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.feedback",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.unfoldAt",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.whenAlpha",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.fixedIff",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.singleton",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Selector.manyAnswers",
+      "module": "FrontierResearch.SlotReturns.Selector",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.Diff",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.Family",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.differs",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.spreads",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.reject",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.Exclude",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.finitely",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.Lost",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.AllLate",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.undo",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.scatter",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.noRepresentative",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.noSchedule",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.runs",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Scatter.alternative",
+      "module": "FrontierResearch.SlotReturns.Scatter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cancel.record",
+      "module": "FrontierResearch.SlotReturns.Cancel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cancel.atPair",
+      "module": "FrontierResearch.SlotReturns.Cancel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cancel.dataIff",
+      "module": "FrontierResearch.SlotReturns.Cancel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cancel.evaluate",
+      "module": "FrontierResearch.SlotReturns.Cancel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cancel.injective",
+      "module": "FrontierResearch.SlotReturns.Cancel",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.Preserves",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.node",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.sourceMap",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.nodeMap",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.diagonal",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.off",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.outside",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.separate",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.noBack",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.preserves",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.periods",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Branches.implement",
+      "module": "FrontierResearch.SlotReturns.Branches",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cycles.walk",
+      "module": "FrontierResearch.SlotReturns.Cycles",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cycles.factor",
+      "module": "FrontierResearch.SlotReturns.Cycles",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cycles.closedIff",
+      "module": "FrontierResearch.SlotReturns.Cycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotReturns.Cycles.anyCycle",
+      "module": "FrontierResearch.SlotReturns.Cycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
