@@ -574,6 +574,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can agreement of all closed tagged calls force comparison bounds for further literal list entries?
 
+- [A145: Selector cycles and predictions for varying returns on slots](../research/approaches/A145.md) (completed)
+  - Owner: unassigned
+  - Next: For Y = Bᵢ x outside the data, can any closed h return x at Y and R x at R Y? Can one force such a pair or show all returns are quiet on these slots?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
