@@ -81,5 +81,4 @@ theorem applyOnce (p : Path P) (h : observe D P (const omegaTerm) omegaTerm) :
   · exact .inl fun H a q => u _ _ _ (r H a q)
   exact .inr ⟨K,fun H a q => u _ _ _ (r H a q)⟩
 
-
 end FrontierResearch.SlotEvaluation.Observe

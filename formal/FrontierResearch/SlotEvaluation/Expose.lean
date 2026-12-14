@@ -75,5 +75,4 @@ theorem inspect (e : Edit f m n) (u : Beta m (enc a b)) :
   obtain ⟨d,r⟩ := Slots.recover ((t.trans j).sound.trans p)
   exact ⟨_,_,_,_,d,r,x,y,fun s _ _ q => v s ((instantiate w.sound s).symm.trans q)⟩
 
-
 end FrontierResearch.SlotEvaluation.Expose

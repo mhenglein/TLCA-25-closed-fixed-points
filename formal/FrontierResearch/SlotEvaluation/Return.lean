@@ -1,7 +1,7 @@
 import FrontierResearch.SlotEvaluation.Data
 
 /-! Both finite coverage and a single return can be tested on slots alone.
-The two finite requests in the reverse direction are independent. -/
+The second finite request uses readers supplied by the first. -/
 namespace FrontierResearch.SlotEvaluation.Return
 open T Factor Projection Slots SwapLabels FiniteInterpolation Route Action
 set_option autoImplicit false

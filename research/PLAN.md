@@ -706,3 +706,11 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ### 14 December 2026 · Equations at a free fixed point
 
 [A140](approaches/A140.md) gives one closed family for varying operators. Two tests on the auxiliary image suffice for a global return, and at each missed anchor two tests already exclude evaluation. Direct transport of these probes through slots fails. Can a closed encoding inside the original range force a closed tag from evaluation at a missed anchor without requiring an observable decoder? Check both the arbitrary operator case and the original A118 [recovery criterion](../notes/finite-interpolation.md#1-result).
+
+### 14 December 2026 · A prediction at moving slots
+
+[A141](approaches/A141.md) needs a single correct prediction infinitely often on a schedule meeting the range tests on universal slots. Can a choice of finite interpolants force infinitely many agreements with a fixed finite list? In parallel, test [the slot structure theorem](../notes/evaluation-in-slots.md#3-what-one-slot-input-forces) on a collision of two fixed point choices for an unrestricted operator. Check for binder dependencies before removing a slot layer.
+
+### 14 December 2026 · Slot prefixes and erasing a parameter
+
+[A142](approaches/A142.md) reduces full slot transfer under a collision to one free-variable erasure test. Investigate the cofinal nesting forced around every occurrence that cannot be erased. To address identical erasures on all slots, vary the retraction action in the [moving prediction test](../notes/evaluation-in-slots.md#1-a-sufficient-test-for-one-ordinary-operator). Does a single retraction force infinitely many actions already on slots?

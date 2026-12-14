@@ -84,5 +84,4 @@ theorem extend (s : Readable S) (p : Path P) (x : S X) (v : P X Y) :
     obtain ⟨U,V,k⟩ := lift s x (D := D) ⟨_,_,unique d (h _ x) j⟩
     exact ⟨V,fun z a => ⟨_,stable d (h z a) .refl (k z a)⟩⟩
 
-
 end FrontierResearch.SlotEvaluation.Route

@@ -82,5 +82,4 @@ theorem mask (e : Link f g (closedIn X) n) :
   rw [subId] at d
   exact d
 
-
 end FrontierResearch.SlotEvaluation.Hide

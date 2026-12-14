@@ -64,8 +64,6 @@ theorem Link.contract {l r : T (Option A)} (e : Link (ren some f) (ren some g) l
   rw [cancel,cancel] at v
   exact v
 
-
-
 theorem enter {u z : T (Option A)} (s : Shape a b (lam u)) (r : Par u z)
     (d : T A) : ∃ c e v, sub (plug d) z = d ·ₗ v ∧ Shape c e v := by
   obtain ⟨_,_,_,_,v⟩ := s.move (.lam r)

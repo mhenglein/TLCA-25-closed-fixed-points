@@ -74,5 +74,4 @@ theorem two :
   obtain ⟨_,u⟩ := realize h h
   exact ⟨_,⟨_,u _⟩,⟨_,u _⟩⟩
 
-
 end FrontierResearch.SlotEvaluation.Pair

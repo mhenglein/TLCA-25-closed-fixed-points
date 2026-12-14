@@ -63,5 +63,4 @@ theorem choose (u : Beta (D ·ₗ const omegaTerm) (enc omegaTerm Y)) :
   intro H a b t
   exact (read H a b t).trans (.app .refl Beta.root.symm)
 
-
 end FrontierResearch.SlotEvaluation.Choice

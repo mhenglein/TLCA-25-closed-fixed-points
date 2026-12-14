@@ -73,5 +73,4 @@ theorem fixed (h : Slot (D ·ₗ enc X Y)) : ∃ Z, Fixed D Z ∧ Slot Z := by
   · exact ⟨_,c X X,_,_,.refl⟩
   exact ⟨_,(reduction a _).mp (pointFixed _)⟩
 
-
 end FrontierResearch.SlotEvaluation.Action

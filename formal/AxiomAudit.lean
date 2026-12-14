@@ -534,6 +534,46 @@ import FrontierResearch.FixedTraces.Family
 import FrontierResearch.FixedTraces.Bridge
 import FrontierResearch.FixedTraces.Variation
 import FrontierResearch.FixedTraces.Result
+import FrontierResearch.SlotEvaluation.Change
+import FrontierResearch.SlotEvaluation.Expose
+import FrontierResearch.SlotEvaluation.Choice
+import FrontierResearch.SlotEvaluation.Pair
+import FrontierResearch.SlotEvaluation.Observe
+import FrontierResearch.SlotEvaluation.Replace
+import FrontierResearch.SlotEvaluation.Hide
+import FrontierResearch.SlotEvaluation.Split
+import FrontierResearch.SlotEvaluation.Action
+import FrontierResearch.SlotEvaluation.Route
+import FrontierResearch.SlotEvaluation.Detection
+import FrontierResearch.SlotEvaluation.Data
+import FrontierResearch.SlotEvaluation.Return
+import FrontierResearch.SlotEvaluation.Forecast
+import FrontierResearch.SlotEvaluation.Completion
+import FrontierResearch.SlotDepth.Carry
+import FrontierResearch.SlotDepth.Arches
+import FrontierResearch.SlotDepth.Frame
+import FrontierResearch.SlotDepth.Meet
+import FrontierResearch.SlotDepth.Depth
+import FrontierResearch.SlotDepth.Collision
+import FrontierResearch.SlotDepth.Strip
+import FrontierResearch.SlotDepth.Single
+import FrontierResearch.SlotDepth.Erase
+import FrontierResearch.SlotDepth.Ground
+import FrontierResearch.SlotDepth.Transfer
+import FrontierResearch.SlotDepth.Axes
+import FrontierResearch.LiteralCoverage.Exact
+import FrontierResearch.LiteralCoverage.Range
+import FrontierResearch.LiteralCoverage.Spine
+import FrontierResearch.LiteralCoverage.Develop
+import FrontierResearch.LiteralCoverage.Open
+import FrontierResearch.LiteralCoverage.Menus
+import FrontierResearch.LiteralCoverage.Packets
+import FrontierResearch.LiteralCoverage.Result
+import FrontierResearch.LiteralCoverage.Window
+import FrontierResearch.LiteralCoverage.Moving
+import FrontierResearch.LiteralCoverage.Diagonal
+import FrontierResearch.LiteralCoverage.Forks
+import FrontierResearch.LiteralCoverage.Tail
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8323,3 +8363,357 @@ import FrontierResearch.FixedTraces.Result
 #print axioms FrontierResearch.FixedTraces.Result.pointwise
 #print axioms FrontierResearch.FixedTraces.Result.infinite
 #print axioms FrontierResearch.FixedTraces.Result.ofOpen
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.refl
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.rename
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.assign
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.subst
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.contract
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.step
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.along
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.normalEq
+#print axioms FrontierResearch.SlotEvaluation.Change.Edit.zero
+#print axioms FrontierResearch.SlotEvaluation.Expose.Recovers
+#print axioms FrontierResearch.SlotEvaluation.Expose.next
+#print axioms FrontierResearch.SlotEvaluation.Expose.expose
+#print axioms FrontierResearch.SlotEvaluation.Expose.strip
+#print axioms FrontierResearch.SlotEvaluation.Expose.reverse
+#print axioms FrontierResearch.SlotEvaluation.Expose.fields
+#print axioms FrontierResearch.SlotEvaluation.Expose.extract
+#print axioms FrontierResearch.SlotEvaluation.Expose.inspect
+#print axioms FrontierResearch.SlotEvaluation.Choice.Body
+#print axioms FrontierResearch.SlotEvaluation.Choice.expand
+#print axioms FrontierResearch.SlotEvaluation.Choice.expandSub
+#print axioms FrontierResearch.SlotEvaluation.Choice.abstraction
+#print axioms FrontierResearch.SlotEvaluation.Choice.Call
+#print axioms FrontierResearch.SlotEvaluation.Choice.callEq
+#print axioms FrontierResearch.SlotEvaluation.Choice.start
+#print axioms FrontierResearch.SlotEvaluation.Choice.readers
+#print axioms FrontierResearch.SlotEvaluation.Choice.toZero
+#print axioms FrontierResearch.SlotEvaluation.Choice.choose
+#print axioms FrontierResearch.SlotEvaluation.Pair.item
+#print axioms FrontierResearch.SlotEvaluation.Pair.Range
+#print axioms FrontierResearch.SlotEvaluation.Pair.applyItem
+#print axioms FrontierResearch.SlotEvaluation.Pair.constItem
+#print axioms FrontierResearch.SlotEvaluation.Pair.extra
+#print axioms FrontierResearch.SlotEvaluation.Pair.At
+#print axioms FrontierResearch.SlotEvaluation.Pair.focus
+#print axioms FrontierResearch.SlotEvaluation.Pair.extract
+#print axioms FrontierResearch.SlotEvaluation.Pair.evaluate
+#print axioms FrontierResearch.SlotEvaluation.Pair.evaluateAt
+#print axioms FrontierResearch.SlotEvaluation.Pair.realize
+#print axioms FrontierResearch.SlotEvaluation.Pair.two
+#print axioms FrontierResearch.SlotEvaluation.Observe.Realizes
+#print axioms FrontierResearch.SlotEvaluation.Observe.Active
+#print axioms FrontierResearch.SlotEvaluation.Observe.left
+#print axioms FrontierResearch.SlotEvaluation.Observe.right
+#print axioms FrontierResearch.SlotEvaluation.Observe.recoverLeft
+#print axioms FrontierResearch.SlotEvaluation.Observe.recoverRight
+#print axioms FrontierResearch.SlotEvaluation.Observe.Field
+#print axioms FrontierResearch.SlotEvaluation.Observe.Path
+#print axioms FrontierResearch.SlotEvaluation.Observe.observe
+#print axioms FrontierResearch.SlotEvaluation.Observe.follow
+#print axioms FrontierResearch.SlotEvaluation.Observe.applyOnce
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link.refl
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link.rename
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link.assign
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link.contract
+#print axioms FrontierResearch.SlotEvaluation.Replace.enter
+#print axioms FrontierResearch.SlotEvaluation.Replace.push
+#print axioms FrontierResearch.SlotEvaluation.Replace.stay
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link.par
+#print axioms FrontierResearch.SlotEvaluation.Replace.Link.along
+#print axioms FrontierResearch.SlotEvaluation.Hide.congr
+#print axioms FrontierResearch.SlotEvaluation.Hide.peel
+#print axioms FrontierResearch.SlotEvaluation.Hide.build
+#print axioms FrontierResearch.SlotEvaluation.Hide.mask
+#print axioms FrontierResearch.SlotEvaluation.Split.Split
+#print axioms FrontierResearch.SlotEvaluation.Split.move
+#print axioms FrontierResearch.SlotEvaluation.Split.flip
+#print axioms FrontierResearch.SlotEvaluation.Split.normalEq
+#print axioms FrontierResearch.SlotEvaluation.Split.ground
+#print axioms FrontierResearch.SlotEvaluation.Split.groundWrap
+#print axioms FrontierResearch.SlotEvaluation.Split.raw
+#print axioms FrontierResearch.SlotEvaluation.Split.read
+#print axioms FrontierResearch.SlotEvaluation.Split.atOne
+#print axioms FrontierResearch.SlotEvaluation.Action.Acts
+#print axioms FrontierResearch.SlotEvaluation.Action.output
+#print axioms FrontierResearch.SlotEvaluation.Action.opposite
+#print axioms FrontierResearch.SlotEvaluation.Action.Slot
+#print axioms FrontierResearch.SlotEvaluation.Action.casesAt
+#print axioms FrontierResearch.SlotEvaluation.Action.many
+#print axioms FrontierResearch.SlotEvaluation.Action.total
+#print axioms FrontierResearch.SlotEvaluation.Action.compute
+#print axioms FrontierResearch.SlotEvaluation.Action.reduction
+#print axioms FrontierResearch.SlotEvaluation.Action.finite
+#print axioms FrontierResearch.SlotEvaluation.Action.fixed
+#print axioms FrontierResearch.SlotEvaluation.Route.Readable
+#print axioms FrontierResearch.SlotEvaluation.Route.Implement
+#print axioms FrontierResearch.SlotEvaluation.Route.compose
+#print axioms FrontierResearch.SlotEvaluation.Route.comp
+#print axioms FrontierResearch.SlotEvaluation.Route.lift
+#print axioms FrontierResearch.SlotEvaluation.Route.stable
+#print axioms FrontierResearch.SlotEvaluation.Route.unique
+#print axioms FrontierResearch.SlotEvaluation.Route.extend
+#print axioms FrontierResearch.SlotEvaluation.Detection.force
+#print axioms FrontierResearch.SlotEvaluation.Detection.Detects
+#print axioms FrontierResearch.SlotEvaluation.Detection.detects
+#print axioms FrontierResearch.SlotEvaluation.Detection.late
+#print axioms FrontierResearch.SlotEvaluation.Detection.unique
+#print axioms FrontierResearch.SlotEvaluation.Data.readers
+#print axioms FrontierResearch.SlotEvaluation.Data.localPath
+#print axioms FrontierResearch.SlotEvaluation.Data.globalPath
+#print axioms FrontierResearch.SlotEvaluation.Data.demands
+#print axioms FrontierResearch.SlotEvaluation.Return.Pass
+#print axioms FrontierResearch.SlotEvaluation.Return.Covers
+#print axioms FrontierResearch.SlotEvaluation.Return.transport
+#print axioms FrontierResearch.SlotEvaluation.Return.outside
+#print axioms FrontierResearch.SlotEvaluation.Return.split
+#print axioms FrontierResearch.SlotEvaluation.Return.fixes
+#print axioms FrontierResearch.SlotEvaluation.Return.range
+#print axioms FrontierResearch.SlotEvaluation.Return.fixBoth
+#print axioms FrontierResearch.SlotEvaluation.Return.globalIff
+#print axioms FrontierResearch.SlotEvaluation.Return.forward
+#print axioms FrontierResearch.SlotEvaluation.Return.coords
+#print axioms FrontierResearch.SlotEvaluation.Return.back
+#print axioms FrontierResearch.SlotEvaluation.Return.finiteIff
+#print axioms FrontierResearch.SlotEvaluation.Forecast.MatchAt
+#print axioms FrontierResearch.SlotEvaluation.Forecast.transport
+#print axioms FrontierResearch.SlotEvaluation.Forecast.search
+#print axioms FrontierResearch.SlotEvaluation.Forecast.Predicts
+#print axioms FrontierResearch.SlotEvaluation.Forecast.all
+#print axioms FrontierResearch.SlotEvaluation.Forecast.passes
+#print axioms FrontierResearch.SlotEvaluation.Forecast.iffReturn
+#print axioms FrontierResearch.SlotEvaluation.Forecast.Timely
+#print axioms FrontierResearch.SlotEvaluation.Forecast.Agrees
+#print axioms FrontierResearch.SlotEvaluation.Forecast.schedule
+#print axioms FrontierResearch.SlotEvaluation.Forecast.sample
+#print axioms FrontierResearch.SlotEvaluation.Forecast.fromSample
+#print axioms FrontierResearch.SlotEvaluation.Forecast.escape
+#print axioms FrontierResearch.SlotEvaluation.Completion.SameSlots
+#print axioms FrontierResearch.SlotEvaluation.Completion.acts
+#print axioms FrontierResearch.SlotEvaluation.Completion.complete
+#print axioms FrontierResearch.SlotEvaluation.Completion.broad
+#print axioms FrontierResearch.SlotEvaluation.Completion.applyBroad
+#print axioms FrontierResearch.SlotEvaluation.Completion.broadSame
+#print axioms FrontierResearch.SlotEvaluation.Completion.broadInfinite
+#print axioms FrontierResearch.SlotEvaluation.Completion.samePrediction
+#print axioms FrontierResearch.SlotDepth.Carry.Has
+#print axioms FrontierResearch.SlotDepth.Carry.Has.move
+#print axioms FrontierResearch.SlotDepth.Carry.Has.subst
+#print axioms FrontierResearch.SlotDepth.Carry.Has.ready
+#print axioms FrontierResearch.SlotDepth.Carry.raw
+#print axioms FrontierResearch.SlotDepth.Carry.peel
+#print axioms FrontierResearch.SlotDepth.Carry.carry
+#print axioms FrontierResearch.SlotDepth.Carry.AtPower
+#print axioms FrontierResearch.SlotDepth.Carry.cut
+#print axioms FrontierResearch.SlotDepth.Carry.usePower
+#print axioms FrontierResearch.SlotDepth.Carry.higher
+#print axioms FrontierResearch.SlotDepth.Carry.atDeep
+#print axioms FrontierResearch.SlotDepth.Carry.criterion
+#print axioms FrontierResearch.SlotDepth.Arches.same
+#print axioms FrontierResearch.SlotDepth.Arches.literal
+#print axioms FrontierResearch.SlotDepth.Arches.noHead
+#print axioms FrontierResearch.SlotDepth.Arches.takeApp
+#print axioms FrontierResearch.SlotDepth.Arches.giveApp
+#print axioms FrontierResearch.SlotDepth.Arches.raw
+#print axioms FrontierResearch.SlotDepth.Frame.add
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix
+#print axioms FrontierResearch.SlotDepth.Frame.Intermediate
+#print axioms FrontierResearch.SlotDepth.Frame.Reaches
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix.subst
+#print axioms FrontierResearch.SlotDepth.Frame.simple
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix.start
+#print axioms FrontierResearch.SlotDepth.Frame.Intermediate.par
+#print axioms FrontierResearch.SlotDepth.Frame.Intermediate.follows
+#print axioms FrontierResearch.SlotDepth.Frame.finish
+#print axioms FrontierResearch.SlotDepth.Frame.Reaches.move
+#print axioms FrontierResearch.SlotDepth.Frame.Reaches.subst
+#print axioms FrontierResearch.SlotDepth.Frame.ofSlot
+#print axioms FrontierResearch.SlotDepth.Frame.sameVar
+#print axioms FrontierResearch.SlotDepth.Frame.liftHead
+#print axioms FrontierResearch.SlotDepth.Frame.liftRaw
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix.lift
+#print axioms FrontierResearch.SlotDepth.Frame.lift
+#print axioms FrontierResearch.SlotDepth.Meet.noHead
+#print axioms FrontierResearch.SlotDepth.Meet.tail
+#print axioms FrontierResearch.SlotDepth.Meet.raw
+#print axioms FrontierResearch.SlotDepth.Meet.binder
+#print axioms FrontierResearch.SlotDepth.Meet.together
+#print axioms FrontierResearch.SlotDepth.Meet.perpendicular
+#print axioms FrontierResearch.SlotDepth.Depth.carry
+#print axioms FrontierResearch.SlotDepth.Depth.At
+#print axioms FrontierResearch.SlotDepth.Depth.cut
+#print axioms FrontierResearch.SlotDepth.Depth.usePower
+#print axioms FrontierResearch.SlotDepth.Depth.higher
+#print axioms FrontierResearch.SlotDepth.Depth.atDeep
+#print axioms FrontierResearch.SlotDepth.Depth.liftPower
+#print axioms FrontierResearch.SlotDepth.Depth.overlay
+#print axioms FrontierResearch.SlotDepth.Collision.collision
+#print axioms FrontierResearch.SlotDepth.Collision.sequence
+#print axioms FrontierResearch.SlotDepth.Collision.diverge
+#print axioms FrontierResearch.SlotDepth.Collision.uniform
+#print axioms FrontierResearch.SlotDepth.Collision.transfer
+#print axioms FrontierResearch.SlotDepth.Collision.separate
+#print axioms FrontierResearch.SlotDepth.Collision.fixed
+#print axioms FrontierResearch.SlotDepth.Strip.drop
+#print axioms FrontierResearch.SlotDepth.Strip.congr
+#print axioms FrontierResearch.SlotDepth.Strip.next
+#print axioms FrontierResearch.SlotDepth.Strip.substitute
+#print axioms FrontierResearch.SlotDepth.Strip.once
+#print axioms FrontierResearch.SlotDepth.Strip.keep
+#print axioms FrontierResearch.SlotDepth.Strip.later
+#print axioms FrontierResearch.SlotDepth.Strip.strip
+#print axioms FrontierResearch.SlotDepth.Strip.enough
+#print axioms FrontierResearch.SlotDepth.Strip.common
+#print axioms FrontierResearch.SlotDepth.Strip.fail
+#print axioms FrontierResearch.SlotDepth.Single.node
+#print axioms FrontierResearch.SlotDepth.Single.stream
+#print axioms FrontierResearch.SlotDepth.Single.unroll
+#print axioms FrontierResearch.SlotDepth.Single.fixed
+#print axioms FrontierResearch.SlotDepth.Single.Shape
+#print axioms FrontierResearch.SlotDepth.Single.Shape.subst
+#print axioms FrontierResearch.SlotDepth.Single.Shape.par
+#print axioms FrontierResearch.SlotDepth.Single.Shape.red
+#print axioms FrontierResearch.SlotDepth.Single.disjoint
+#print axioms FrontierResearch.SlotDepth.Single.outside
+#print axioms FrontierResearch.SlotDepth.Single.separated
+#print axioms FrontierResearch.SlotDepth.Single.many
+#print axioms FrontierResearch.SlotDepth.Single.control
+#print axioms FrontierResearch.SlotDepth.Erase.ClosedValue
+#print axioms FrontierResearch.SlotDepth.Erase.sample
+#print axioms FrontierResearch.SlotDepth.Erase.Preserves
+#print axioms FrontierResearch.SlotDepth.Erase.ClosedValue.rename
+#print axioms FrontierResearch.SlotDepth.Erase.reflect
+#print axioms FrontierResearch.SlotDepth.Erase.Change
+#print axioms FrontierResearch.SlotDepth.Erase.Change.bind
+#print axioms FrontierResearch.SlotDepth.Erase.fold
+#print axioms FrontierResearch.SlotDepth.Erase.combine
+#print axioms FrontierResearch.SlotDepth.Erase.extend
+#print axioms FrontierResearch.SlotDepth.Ground.Ground
+#print axioms FrontierResearch.SlotDepth.Ground.move
+#print axioms FrontierResearch.SlotDepth.Ground.closed
+#print axioms FrontierResearch.SlotDepth.Ground.fields
+#print axioms FrontierResearch.SlotDepth.Ground.layer
+#print axioms FrontierResearch.SlotDepth.Ground.change
+#print axioms FrontierResearch.SlotDepth.Ground.transfer
+#print axioms FrontierResearch.SlotDepth.Ground.fixed
+#print axioms FrontierResearch.SlotDepth.Transfer.Transfers
+#print axioms FrontierResearch.SlotDepth.Transfer.check
+#print axioms FrontierResearch.SlotDepth.Transfer.value
+#print axioms FrontierResearch.SlotDepth.Transfer.reading
+#print axioms FrontierResearch.SlotDepth.Transfer.rename
+#print axioms FrontierResearch.SlotDepth.Transfer.detects
+#print axioms FrontierResearch.SlotDepth.Transfer.necessary
+#print axioms FrontierResearch.SlotDepth.Transfer.sufficient
+#print axioms FrontierResearch.SlotDepth.Transfer.iffErasure
+#print axioms FrontierResearch.SlotDepth.Transfer.positive
+#print axioms FrontierResearch.SlotDepth.Transfer.alternative
+#print axioms FrontierResearch.SlotDepth.Transfer.least
+#print axioms FrontierResearch.SlotDepth.Transfer.minimum
+#print axioms FrontierResearch.SlotDepth.Transfer.missed
+#print axioms FrontierResearch.SlotDepth.Transfer.disagreement
+#print axioms FrontierResearch.SlotDepth.Axes.compose
+#print axioms FrontierResearch.SlotDepth.Axes.v
+#print axioms FrontierResearch.SlotDepth.Axes.eta
+#print axioms FrontierResearch.SlotDepth.Axes.returns
+#print axioms FrontierResearch.SlotDepth.Axes.idempotent
+#print axioms FrontierResearch.SlotDepth.Axes.axes
+#print axioms FrontierResearch.SlotDepth.Axes.lines
+#print axioms FrontierResearch.SlotDepth.Axes.atConst
+#print axioms FrontierResearch.SlotDepth.Axes.misses
+#print axioms FrontierResearch.SlotDepth.Axes.weak
+#print axioms FrontierResearch.SlotDepth.Axes.both
+#print axioms FrontierResearch.SlotDepth.Axes.boundary
+#print axioms FrontierResearch.LiteralCoverage.Exact.unpackAt
+#print axioms FrontierResearch.LiteralCoverage.Exact.zeroAt
+#print axioms FrontierResearch.LiteralCoverage.Exact.peel
+#print axioms FrontierResearch.LiteralCoverage.Exact.restore
+#print axioms FrontierResearch.LiteralCoverage.Exact.Hit
+#print axioms FrontierResearch.LiteralCoverage.Exact.test
+#print axioms FrontierResearch.LiteralCoverage.Exact.ancestor
+#print axioms FrontierResearch.LiteralCoverage.Exact.all
+#print axioms FrontierResearch.LiteralCoverage.Range.unbounded
+#print axioms FrontierResearch.LiteralCoverage.Range.Written
+#print axioms FrontierResearch.LiteralCoverage.Range.testWritten
+#print axioms FrontierResearch.LiteralCoverage.Range.literal
+#print axioms FrontierResearch.LiteralCoverage.Range.onto
+#print axioms FrontierResearch.LiteralCoverage.Spine.NoBinder
+#print axioms FrontierResearch.LiteralCoverage.Spine.lift
+#print axioms FrontierResearch.LiteralCoverage.Spine.raised
+#print axioms FrontierResearch.LiteralCoverage.Spine.pass
+#print axioms FrontierResearch.LiteralCoverage.Spine.insert
+#print axioms FrontierResearch.LiteralCoverage.Spine.sync
+#print axioms FrontierResearch.LiteralCoverage.Spine.meet
+#print axioms FrontierResearch.LiteralCoverage.Develop.step
+#print axioms FrontierResearch.LiteralCoverage.Develop.path
+#print axioms FrontierResearch.LiteralCoverage.Develop.finishAt
+#print axioms FrontierResearch.LiteralCoverage.Develop.after
+#print axioms FrontierResearch.LiteralCoverage.Develop.monotone
+#print axioms FrontierResearch.LiteralCoverage.Open.closeName
+#print axioms FrontierResearch.LiteralCoverage.Open.close
+#print axioms FrontierResearch.LiteralCoverage.Open.closeRed
+#print axioms FrontierResearch.LiteralCoverage.Open.codeSub
+#print axioms FrontierResearch.LiteralCoverage.Open.search
+#print axioms FrontierResearch.LiteralCoverage.Menus.ConstantOnZeros
+#print axioms FrontierResearch.LiteralCoverage.Menus.exactAt
+#print axioms FrontierResearch.LiteralCoverage.Menus.eventually
+#print axioms FrontierResearch.LiteralCoverage.Menus.Reaches
+#print axioms FrontierResearch.LiteralCoverage.Menus.together
+#print axioms FrontierResearch.LiteralCoverage.Menus.allClosed
+#print axioms FrontierResearch.LiteralCoverage.Packets.Shows
+#print axioms FrontierResearch.LiteralCoverage.Packets.mapped
+#print axioms FrontierResearch.LiteralCoverage.Packets.find
+#print axioms FrontierResearch.LiteralCoverage.Packets.keep
+#print axioms FrontierResearch.LiteralCoverage.Packets.marked
+#print axioms FrontierResearch.LiteralCoverage.Packets.position
+#print axioms FrontierResearch.LiteralCoverage.Packets.written
+#print axioms FrontierResearch.LiteralCoverage.Result.Realizes
+#print axioms FrontierResearch.LiteralCoverage.Result.base
+#print axioms FrontierResearch.LiteralCoverage.Result.observed
+#print axioms FrontierResearch.LiteralCoverage.Result.fixed
+#print axioms FrontierResearch.LiteralCoverage.Result.infinite
+#print axioms FrontierResearch.LiteralCoverage.Result.stable
+#print axioms FrontierResearch.LiteralCoverage.Result.self
+#print axioms FrontierResearch.LiteralCoverage.Window.advance
+#print axioms FrontierResearch.LiteralCoverage.Window.add
+#print axioms FrontierResearch.LiteralCoverage.Window.inside
+#print axioms FrontierResearch.LiteralCoverage.Window.slide
+#print axioms FrontierResearch.LiteralCoverage.Window.cover
+#print axioms FrontierResearch.LiteralCoverage.Moving.Can
+#print axioms FrontierResearch.LiteralCoverage.Moving.search
+#print axioms FrontierResearch.LiteralCoverage.Moving.choose
+#print axioms FrontierResearch.LiteralCoverage.Moving.moving
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.Printed
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.boxCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.boxCode_correct
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.indexCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.entryCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.twiceCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.endpointCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.check
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.itIndex
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.entryCode_correct
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.twiceCode_correct
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.endpointCode_entry
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.endpointCode_twice
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.search
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.Diagonal
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.notIdentity
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.printed
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.zeroPrinted
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.zero
+#print axioms FrontierResearch.LiteralCoverage.Forks.splitBox
+#print axioms FrontierResearch.LiteralCoverage.Forks.every
+#print axioms FrontierResearch.LiteralCoverage.Forks.fork
+#print axioms FrontierResearch.LiteralCoverage.Forks.sources
+#print axioms FrontierResearch.LiteralCoverage.Forks.criterion
+#print axioms FrontierResearch.LiteralCoverage.Tail.skip
+#print axioms FrontierResearch.LiteralCoverage.Tail.advance
+#print axioms FrontierResearch.LiteralCoverage.Tail.past
+#print axioms FrontierResearch.LiteralCoverage.Tail.same
+#print axioms FrontierResearch.LiteralCoverage.Tail.rare
+#print axioms FrontierResearch.LiteralCoverage.Tail.early
+#print axioms FrontierResearch.LiteralCoverage.Tail.every
+#print axioms FrontierResearch.LiteralCoverage.Tail.late

@@ -562,6 +562,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?
 
+- [A141: Prediction and evaluation at passive slots](../research/approaches/A141.md) (completed)
+  - Owner: unassigned
+  - Next: Can finite coverage force a predictor for one run on suitably timed universal slots?
+
+- [A142: Slot prefixes at deep inputs and erasure at fixed points](../research/approaches/A142.md) (completed)
+  - Owner: unassigned
+  - Next: Can nested protection occur under finite count, and what excludes identical erasure behavior?
+
+- [A144: Exact copies in every representative of a fixed class](../research/approaches/A144.md) (completed)
+  - Owner: unassigned
+  - Next: Can agreement of all closed tagged calls force comparison bounds for further literal list entries?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

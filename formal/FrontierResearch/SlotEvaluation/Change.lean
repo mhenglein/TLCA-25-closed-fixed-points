@@ -113,5 +113,4 @@ theorem Edit.zero (e : Edit f loopZero m) : m = loopZero ∨ ∃ x, m = f ·ₗ 
   | mark => exact .inr ⟨_,rfl⟩
   | ap l r => left; rw [l.normalEq rfl,r.normalEq rfl]; rfl
 
-
 end FrontierResearch.SlotEvaluation.Change

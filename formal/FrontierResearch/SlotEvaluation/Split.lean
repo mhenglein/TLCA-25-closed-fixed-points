@@ -95,5 +95,4 @@ theorem atOne {D : Closed} (h : Beta (D ·ₗ enc X Y) (enc U V)) (f g : T A) :
     rw [ground,closedSub,closedSelf]
   rw [renAsSub]; exact k.subst _
 
-
 end FrontierResearch.SlotEvaluation.Split
