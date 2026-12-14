@@ -607,6 +607,8 @@ import FrontierResearch.GuardedOccurrences.Control
 import FrontierResearch.GuardedOccurrences.Observers
 import FrontierResearch.GuardedOccurrences.Terminal
 import FrontierResearch.GuardedOccurrences.Align
+import FrontierResearch.GuardedOccurrences.Replay
+import FrontierResearch.GuardedOccurrences.Paths
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -9047,3 +9049,49 @@ import FrontierResearch.GuardedOccurrences.Align
 #print axioms FrontierResearch.GuardedOccurrences.Align.different
 #print axioms FrontierResearch.GuardedOccurrences.Align.normalEnd
 #print axioms FrontierResearch.GuardedOccurrences.Align.tags
+#print axioms FrontierResearch.GuardedOccurrences.Replay.body
+#print axioms FrontierResearch.GuardedOccurrences.Replay.start
+#print axioms FrontierResearch.GuardedOccurrences.Replay.mid
+#print axioms FrontierResearch.GuardedOccurrences.Replay.first
+#print axioms FrontierResearch.GuardedOccurrences.Replay.second
+#print axioms FrontierResearch.GuardedOccurrences.Replay.liftHead
+#print axioms FrontierResearch.GuardedOccurrences.Replay.power
+#print axioms FrontierResearch.GuardedOccurrences.Replay.powerSub
+#print axioms FrontierResearch.GuardedOccurrences.Replay.rest
+#print axioms FrontierResearch.GuardedOccurrences.Replay.Sim
+#print axioms FrontierResearch.GuardedOccurrences.Replay.plain
+#print axioms FrontierResearch.GuardedOccurrences.Replay.mapRest
+#print axioms FrontierResearch.GuardedOccurrences.Replay.rename
+#print axioms FrontierResearch.GuardedOccurrences.Replay.subRest
+#print axioms FrontierResearch.GuardedOccurrences.Replay.replace
+#print axioms FrontierResearch.GuardedOccurrences.Replay.emit
+#print axioms FrontierResearch.GuardedOccurrences.Replay.Later
+#print axioms FrontierResearch.GuardedOccurrences.Replay.Later.same
+#print axioms FrontierResearch.GuardedOccurrences.Replay.Later.join
+#print axioms FrontierResearch.GuardedOccurrences.Replay.openCall
+#print axioms FrontierResearch.GuardedOccurrences.Replay.redex
+#print axioms FrontierResearch.GuardedOccurrences.Replay.head
+#print axioms FrontierResearch.GuardedOccurrences.Replay.path
+#print axioms FrontierResearch.GuardedOccurrences.Paths.Matches
+#print axioms FrontierResearch.GuardedOccurrences.Paths.pending
+#print axioms FrontierResearch.GuardedOccurrences.Paths.Reaches
+#print axioms FrontierResearch.GuardedOccurrences.Paths.before
+#print axioms FrontierResearch.GuardedOccurrences.Paths.projectAll
+#print axioms FrontierResearch.GuardedOccurrences.Paths.leaf
+#print axioms FrontierResearch.GuardedOccurrences.Paths.rightPart
+#print axioms FrontierResearch.GuardedOccurrences.Paths.spineMatch
+#print axioms FrontierResearch.GuardedOccurrences.Paths.tagMatch
+#print axioms FrontierResearch.GuardedOccurrences.Paths.turn
+#print axioms FrontierResearch.GuardedOccurrences.Paths.closedLeaf
+#print axioms FrontierResearch.GuardedOccurrences.Paths.Turns
+#print axioms FrontierResearch.GuardedOccurrences.Paths.powerAt
+#print axioms FrontierResearch.GuardedOccurrences.Paths.collision
+#print axioms FrontierResearch.GuardedOccurrences.Paths.action
+#print axioms FrontierResearch.GuardedOccurrences.Paths.eventual
+#print axioms FrontierResearch.GuardedOccurrences.Paths.plainPower
+#print axioms FrontierResearch.GuardedOccurrences.Paths.openPower
+#print axioms FrontierResearch.GuardedOccurrences.Paths.infinite
+#print axioms FrontierResearch.GuardedOccurrences.Paths.under
+#print axioms FrontierResearch.GuardedOccurrences.Paths.underSub
+#print axioms FrontierResearch.GuardedOccurrences.Paths.keeps
+#print axioms FrontierResearch.GuardedOccurrences.Paths.underInfinite
