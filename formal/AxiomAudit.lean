@@ -359,6 +359,12 @@ import FrontierResearch.RepresentedActions.Choice
 import FrontierResearch.RepresentedActions.Delay
 import FrontierResearch.RepresentedActions.Paths
 import FrontierResearch.RepresentedActions.Main
+import FrontierResearch.PeriodAmplification.Book
+import FrontierResearch.PeriodAmplification.Base
+import FrontierResearch.PeriodAmplification.Cell
+import FrontierResearch.PeriodAmplification.Packets
+import FrontierResearch.PeriodAmplification.Cycle
+import FrontierResearch.PeriodAmplification.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6229,3 +6235,85 @@ import FrontierResearch.RepresentedActions.Main
 #print axioms FrontierResearch.RepresentedActions.Main.targets
 #print axioms FrontierResearch.RepresentedActions.Main.criterion
 #print axioms FrontierResearch.RepresentedActions.Main.actual
+#print axioms FrontierResearch.PeriodAmplification.Book.keeps
+#print axioms FrontierResearch.PeriodAmplification.Book.accept
+#print axioms FrontierResearch.PeriodAmplification.Book.Roles
+#print axioms FrontierResearch.PeriodAmplification.Book.stable
+#print axioms FrontierResearch.PeriodAmplification.Book.pair
+#print axioms FrontierResearch.PeriodAmplification.Book.periodSearch
+#print axioms FrontierResearch.PeriodAmplification.Book.search
+#print axioms FrontierResearch.PeriodAmplification.Book.existsBook
+#print axioms FrontierResearch.PeriodAmplification.Book.second
+#print axioms FrontierResearch.PeriodAmplification.Book.member
+#print axioms FrontierResearch.PeriodAmplification.Book.kernel
+#print axioms FrontierResearch.PeriodAmplification.Book.smaller
+#print axioms FrontierResearch.PeriodAmplification.Base.run
+#print axioms FrontierResearch.PeriodAmplification.Base.key
+#print axioms FrontierResearch.PeriodAmplification.Base.put
+#print axioms FrontierResearch.PeriodAmplification.Base.step
+#print axioms FrontierResearch.PeriodAmplification.Base.misses
+#print axioms FrontierResearch.PeriodAmplification.Base.first
+#print axioms FrontierResearch.PeriodAmplification.Base.accepted
+#print axioms FrontierResearch.PeriodAmplification.Base.injective
+#print axioms FrontierResearch.PeriodAmplification.Base.periodic
+#print axioms FrontierResearch.PeriodAmplification.Base.fixed
+#print axioms FrontierResearch.PeriodAmplification.Base.form
+#print axioms FrontierResearch.PeriodAmplification.Base.putFixed
+#print axioms FrontierResearch.PeriodAmplification.Base.fixedIso
+#print axioms FrontierResearch.PeriodAmplification.Cell.data
+#print axioms FrontierResearch.PeriodAmplification.Cell.shell
+#print axioms FrontierResearch.PeriodAmplification.Cell.inside
+#print axioms FrontierResearch.PeriodAmplification.Cell.half
+#print axioms FrontierResearch.PeriodAmplification.Cell.build
+#print axioms FrontierResearch.PeriodAmplification.Cell.state
+#print axioms FrontierResearch.PeriodAmplification.Cell.output
+#print axioms FrontierResearch.PeriodAmplification.Cell.shellSub
+#print axioms FrontierResearch.PeriodAmplification.Cell.start
+#print axioms FrontierResearch.PeriodAmplification.Cell.finish
+#print axioms FrontierResearch.PeriodAmplification.Cell.unfolds
+#print axioms FrontierResearch.PeriodAmplification.Cell.casesAt
+#print axioms FrontierResearch.PeriodAmplification.Cell.value
+#print axioms FrontierResearch.PeriodAmplification.Cell.dataCongr
+#print axioms FrontierResearch.PeriodAmplification.Cell.cellCongr
+#print axioms FrontierResearch.PeriodAmplification.Cell.advance
+#print axioms FrontierResearch.PeriodAmplification.Cell.pass
+#print axioms FrontierResearch.PeriodAmplification.Cell.expose
+#print axioms FrontierResearch.PeriodAmplification.Cell.shorter
+#print axioms FrontierResearch.PeriodAmplification.Cell.disjoint
+#print axioms FrontierResearch.PeriodAmplification.Packets.stack
+#print axioms FrontierResearch.PeriodAmplification.Packets.stackSub
+#print axioms FrontierResearch.PeriodAmplification.Packets.head
+#print axioms FrontierResearch.PeriodAmplification.Packets.stream
+#print axioms FrontierResearch.PeriodAmplification.Packets.prev
+#print axioms FrontierResearch.PeriodAmplification.Packets.mark
+#print axioms FrontierResearch.PeriodAmplification.Packets.nonzero
+#print axioms FrontierResearch.PeriodAmplification.Packets.openStream
+#print axioms FrontierResearch.PeriodAmplification.Packets.tail
+#print axioms FrontierResearch.PeriodAmplification.Packets.get
+#print axioms FrontierResearch.PeriodAmplification.Packets.distinguish
+#print axioms FrontierResearch.PeriodAmplification.Packets.encode
+#print axioms FrontierResearch.PeriodAmplification.Packets.encodeAt
+#print axioms FrontierResearch.PeriodAmplification.Packets.inRange
+#print axioms FrontierResearch.PeriodAmplification.Packets.undo
+#print axioms FrontierResearch.PeriodAmplification.Packets.valueStep
+#print axioms FrontierResearch.PeriodAmplification.Packets.shifted
+#print axioms FrontierResearch.PeriodAmplification.Cycle.atPhase
+#print axioms FrontierResearch.PeriodAmplification.Cycle.label
+#print axioms FrontierResearch.PeriodAmplification.Cycle.Different
+#print axioms FrontierResearch.PeriodAmplification.Cycle.keep
+#print axioms FrontierResearch.PeriodAmplification.Cycle.apart
+#print axioms FrontierResearch.PeriodAmplification.Cycle.advance
+#print axioms FrontierResearch.PeriodAmplification.Cycle.wrap
+#print axioms FrontierResearch.PeriodAmplification.Cycle.iter
+#print axioms FrontierResearch.PeriodAmplification.Cycle.closes
+#print axioms FrontierResearch.PeriodAmplification.Cycle.position
+#print axioms FrontierResearch.PeriodAmplification.Cycle.away
+#print axioms FrontierResearch.PeriodAmplification.Cycle.distinct
+#print axioms FrontierResearch.PeriodAmplification.Main.Full
+#print axioms FrontierResearch.PeriodAmplification.Main.Exact
+#print axioms FrontierResearch.PeriodAmplification.Main.exact
+#print axioms FrontierResearch.PeriodAmplification.Main.over
+#print axioms FrontierResearch.PeriodAmplification.Main.only
+#print axioms FrontierResearch.PeriodAmplification.Main.iff
+#print axioms FrontierResearch.PeriodAmplification.Main.allFixed
+#print axioms FrontierResearch.PeriodAmplification.Main.uniform
