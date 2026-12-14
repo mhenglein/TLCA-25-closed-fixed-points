@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Selector cycles](research/approaches/A145.md) · [Proof](notes/slot-returns.md) · [Lean](formal/FrontierResearch/SlotReturns/Cycles.lean) · [Checks](reviews/A145.md)
+
+Given a return and the data units, a nontrivial feedback cycle forces infinitely many possible returns at one slot. Finitely many answers there exclude that cycle. A stable run settling to a return on each input can still defeat every predictor throughout countably many prescribed sampling windows.
+
 14 December 2026 · [Slot prefixes at deep inputs](research/approaches/A142.md) · [Proof](notes/slot-depth.md) · [Lean](formal/FrontierResearch/SlotDepth/Transfer.lean) · [Checks](reviews/A142.md)
 
 One tagged collision transfers a slot prefix from a doubly deep observation to an open power. Genuine slot transfer between fixed points is then equivalent to preservation of erasure of one free variable. The case of identical erasures includes every pair of slots.

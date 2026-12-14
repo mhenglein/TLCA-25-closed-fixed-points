@@ -714,3 +714,7 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ### 14 December 2026 · Slot prefixes and erasing a parameter
 
 [A142](approaches/A142.md) reduces full slot transfer under a collision to one free-variable erasure test. Investigate the cofinal nesting forced around every occurrence that cannot be erased. To address identical erasures on all slots, vary the retraction action in the [moving prediction test](../notes/evaluation-in-slots.md#1-a-sufficient-test-for-one-ordinary-operator). Does a single retraction force infinitely many actions already on slots?
+
+### 14 December 2026 · Varying returns
+
+[A145](approaches/A145.md) reduces a nontrivial feedback cycle to variation in a closed family of returns. Test [the two equations](../notes/slot-returns.md#6-next-question) for a single edge and compare with arbitrary congruence proofs. Separately, can the selector method give a restriction on the fixed classes of an arbitrary closed operator without assuming a return?
