@@ -4,7 +4,9 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
-**New result.** Given any two distinct fixed classes, there are infinitely many disjoint orbits with predecessors at every depth. Assign one old fixed value to each entire orbit. Even adding all these equations together keeps the chosen pair distinct, whatever values you choose. Under finiteness we can protect every old pair at once. The orbits need not be fixed under β. [Four-page PDF](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Lean](formal/FrontierResearch/EquationHistories.lean#L198) · [Exact gap](research/claims/C026.md#exact-gap)
+**A condition for all finite sizes.** Suppose Q A fixes exactly A and B, and Q B fixes only B. Then a chain of length m gives exactly m+1 fixed classes. We have no such Q. The right answers on A and B alone can still leave infinitely many other solutions. [Four-page paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](formal/FrontierResearch/Spectrum.lean#L117) · [Review](reviews/A078.md)
+
+**Orbit assignments.** Given any two distinct fixed classes, there are infinitely many disjoint orbits with predecessors at every depth. Assign one old fixed value to each entire orbit. Even adding all these equations together keeps the chosen pair distinct, whatever values you choose. Under finiteness we can protect every old pair at once. The orbits need not be fixed under β. [Four-page PDF](output/pdf/equations.pdf) · [LaTeX](paper/equations.tex) · [Lean](formal/FrontierResearch/EquationHistories.lean#L198) · [Exact gap](research/claims/C026.md#exact-gap)
 
 **One input.** If F has finitely many fixed classes, there is one closed Z with this property. Whenever H Z and H W are fixed, they are β-equivalent. This holds for every closed H and W. Can two different fixed classes alone force a violation for each Z? [Four-page PDF](output/pdf/oneinput.pdf) · [LaTeX](paper/oneinput.tex) · [Lean](formal/FrontierResearch/Flexible.lean#L145) · [Review](reviews/oneinput.md)
 
@@ -61,10 +63,11 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 27 working papers, editable sources and Lean coverage</summary>
+<summary>All 28 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [A condition for all positive finite fixed-point counts](research/claims/C027.md) | [TeX](paper/spectrum.tex) | [PDF](output/pdf/spectrum.pdf) | [Exact conditional count](formal/FrontierResearch/Spectrum.lean#L117), [converse for three words](formal/FrontierResearch/Spectrum.lean#L142) and [checks](reviews/A078.md) |
 | [Assigning fixed values to complete orbits](research/claims/C026.md) | [TeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) | [One pair](formal/FrontierResearch/EquationHistories.lean#L198), [all pairs under finiteness](formal/FrontierResearch/EquationHistories.lean#L214) and [checks](reviews/A075.md) |
 | [Testing closed fixed classes at one input](research/approaches/A073.md) | [TeX](paper/oneinput.tex) | [PDF](output/pdf/oneinput.pdf) | [Finite obstruction](formal/FrontierResearch/Flexible.lean#L145) and [both tests for Ω](formal/FrontierResearch/Flexible.lean#L261) |
 | [Choosing a second closed fixed point](research/approaches/A048.md) | [TeX](paper/selection.tex) | [PDF](output/pdf/selection.pdf) | [Directed separation](formal/FrontierResearch/Directed/Separate.lean#L88). The selection proof is outside Lean. |
@@ -123,6 +126,6 @@ for source in paper/*.tex; do
 done
 ```
 
-[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md) · [Orbit assignments](reviews/A075.md)
+[Previous edition of the first 21 papers](reviews/latex.md) · [Order paper](reviews/C023.md) · [Affine paper](reviews/C024.md) · [Single doubled variable](reviews/A044.md) · [Catalogue checks](reviews/catalog.md) · [One input](reviews/oneinput.md) · [Orbit assignments](reviews/A075.md) · [Dependent choices](reviews/A078.md)
 
 Codex produced the research drafts and Lean code. Separate Codex agents reviewed the proofs. See the [main paper’s review](reviews/C022.md) and the reviews linked from each result. These are working papers without external peer review.

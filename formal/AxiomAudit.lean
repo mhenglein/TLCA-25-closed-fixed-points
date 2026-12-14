@@ -134,6 +134,7 @@ import FrontierResearch.SuffixReturn.Controls
 import FrontierResearch.SuffixReturn.Tail
 import FrontierResearch.SuffixReturn.First
 import FrontierResearch.CycleInputs
+import FrontierResearch.Spectrum
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -3013,3 +3014,37 @@ import FrontierResearch.CycleInputs
 #print axioms FrontierResearch.CycleInputs.zeroControl
 #print axioms FrontierResearch.CycleInputs.firstMiss
 #print axioms FrontierResearch.CycleInputs.secondHit
+#print axioms FrontierResearch.Spectrum.Two
+#print axioms FrontierResearch.Spectrum.Rows
+#print axioms FrontierResearch.Spectrum.fixedCongr
+#print axioms FrontierResearch.Spectrum.step
+#print axioms FrontierResearch.Spectrum.stepApply
+#print axioms FrontierResearch.Spectrum.stepIff
+#print axioms FrontierResearch.Spectrum.chain
+#print axioms FrontierResearch.Spectrum.empty
+#print axioms FrontierResearch.Spectrum.full
+#print axioms FrontierResearch.Spectrum.stop
+#print axioms FrontierResearch.Spectrum.cut
+#print axioms FrontierResearch.Spectrum.distinct
+#print axioms FrontierResearch.Spectrum.classify
+#print axioms FrontierResearch.Spectrum.every
+#print axioms FrontierResearch.Spectrum.onPair
+#print axioms FrontierResearch.Spectrum.lengthTwo
+#print axioms FrontierResearch.Spectrum.Three
+#print axioms FrontierResearch.Spectrum.criterion
+#print axioms FrontierResearch.Spectrum.Delay
+#print axioms FrontierResearch.Spectrum.atDepth
+#print axioms FrontierResearch.Spectrum.depthApply
+#print axioms FrontierResearch.Spectrum.depthIff
+#print axioms FrontierResearch.Spectrum.odd
+#print axioms FrontierResearch.Spectrum.fromCube
+#print axioms FrontierResearch.Spectrum.reversal
+#print axioms FrontierResearch.Spectrum.change
+#print axioms FrontierResearch.Spectrum.changeApply
+#print axioms FrontierResearch.Spectrum.otherWay
+#print axioms FrontierResearch.Spectrum.infiniteHead
+#print axioms FrontierResearch.Spectrum.selector
+#print axioms FrontierResearch.Spectrum.rowAll
+#print axioms FrontierResearch.Spectrum.rowOne
+#print axioms FrontierResearch.Spectrum.parameters
+#print axioms FrontierResearch.Spectrum.tableControl

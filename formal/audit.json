@@ -20703,6 +20703,244 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.Two",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.Rows",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.fixedCongr",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.step",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.stepApply",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.stepIff",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.chain",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.empty",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.full",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.stop",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.cut",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.distinct",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.classify",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.every",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.onPair",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.lengthTwo",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.Three",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.criterion",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.Delay",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.atDepth",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.depthApply",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.depthIff",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.odd",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.fromCube",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.reversal",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.change",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.changeApply",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.otherWay",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.infiniteHead",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.selector",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Spectrum.rowAll",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.rowOne",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.parameters",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Spectrum.tableControl",
+      "module": "FrontierResearch.Spectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

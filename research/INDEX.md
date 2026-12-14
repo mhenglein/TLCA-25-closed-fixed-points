@@ -314,6 +314,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can an input without a genuine first label force failure for every classifier that passes the mixed tests?
 
+- [A078: Counting closed solutions along a chain of dependent choices](../research/approaches/A078.md) (completed)
+  - Owner: unassigned
+  - Next: Can a two-class example supply both rows with an exhaustive upper bound even if the second row depends on its input?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -419,6 +423,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C026: Assigning fixed values to complete orbits](../research/claims/C026.md) (established)
   - Owner: unassigned
   - Next: Find an assignment on every disjoint array that identifies some two different original classes, allowing the pair to vary.
+
+- [C027: A condition for all positive finite fixed-point counts](../research/claims/C027.md) (established)
+  - Owner: unassigned
+  - Next: Construct or rule out the exact row hypothesis, including inputs outside the two specified classes.
 
 ## Experiments
 

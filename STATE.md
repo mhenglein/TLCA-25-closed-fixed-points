@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Dependent choices](output/pdf/spectrum.pdf) · [Source](paper/spectrum.tex) · [Checks](reviews/A078.md) · [Release record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112)
+
+[C027](research/claims/C027.md) gives a sufficient condition for every positive finite count. For distinct A and B require exactly A,B fixed by Q A and just B fixed by Q B, over all closed inputs. At length two the solutions encode AA, AB and BB. Checking the four table entries alone can miss infinitely many solutions. [A078](research/approaches/A078.md) leaves construction of these rows open. The result does not derive them from an arbitrary two-class example.
+
 [A077](research/approaches/A077.md) chooses mixed inputs before any proposed maps for [C016](research/claims/C016.md). For every exact classifier with at least two fixed data, successful returns under maps fixing those data must occupy disjoint proper two-cycles at distinct indices. Even the maps can differ. One of the two lists below passes this whole test, so a global obstruction is still missing. [Lean statement](formal/FrontierResearch/CycleInputs.lean#L150) · [Checks](reviews/A077.md) · [Issue 111](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/111)
 
 [A076](research/approaches/A076.md) tests a separate route to exactly two classes. The first classifier defeats every replacement at a mixed input. A second one passes all those mixed tests and fails at another input. Each direct proposal has infinitely many fixed classes outside its intended range. [Independent checks and the limits of Lean coverage](reviews/A076.md) · [Release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/108)

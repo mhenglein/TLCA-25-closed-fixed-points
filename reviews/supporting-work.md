@@ -89,3 +89,11 @@ The [#108 verification](https://github.com/mhenglein/TLCA-25-closed-fixed-points
 | Owner and pin | Evidence and status | Remaining question |
 | --- | --- | --- |
 | Lead · [#111](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/111) · [150f307](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/150f307a42cad5c35b9ef20f693f30c4b67aa683) | [A077](../research/approaches/A077.md) combines independent assignments with the two different classifier tests. [Review and kernel evidence](A077.md). The separation works for every exact C016 classifier with n ≥ 1. A period-two output requires successful return at that input. The issue records public integration separately. | Can one force failure on another input even when the first label test always succeeds? The general test belongs to [#86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86). |
+
+## Dependent chains
+
+14 December 2026 · The [#111 receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/111#issuecomment-7683034017) records public main [abaa7f4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/abaa7f41ecc28ef256c83ffd1149c78d08fcbe20) and the fresh formal and source checks.
+
+| Owner and pin | Evidence and status | Remaining question |
+| --- | --- | --- |
+| Lead · [#112](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112) · [cf8ff2a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/cf8ff2aa68ffd3a14aa95e55f1cfc71e1c092cd4) | [C027](../research/claims/C027.md) and [independent checks](A078.md). Two prescribed fixed sets of two rows imply all positive finite counts. The converse concerns the three specified length-two words. A table on two inputs alone fails. The issue records public verification. | Could an arbitrary two-class example give such rows, even if the second row is nonconstant? |

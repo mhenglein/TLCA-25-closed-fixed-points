@@ -2409,6 +2409,52 @@
       "reviews": [
         "reviews/A077.md"
       ]
+    },
+    {
+      "id": "A078",
+      "title": "Counting closed solutions along a chain of dependent choices",
+      "status": "completed",
+      "path": "research/approaches/A078.md",
+      "owner": "unassigned",
+      "next_step": "Can a two-class example supply both rows with an exhaustive upper bound even if the second row depends on its input?",
+      "depends_on": [
+        "A010",
+        "C016",
+        "A053",
+        "C008",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spectrum.lean",
+        "notes/axes.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A078.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "A condition for all positive finite fixed-point counts",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "unassigned",
+      "next_step": "Construct or rule out the exact row hypothesis, including inputs outside the two specified classes.",
+      "depends_on": [
+        "A078",
+        "C001",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spectrum.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A078.md"
+      ]
     }
   ]
 }

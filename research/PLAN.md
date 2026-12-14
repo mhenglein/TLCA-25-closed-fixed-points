@@ -404,3 +404,9 @@ Accepting inputs by searching an entire later suffix gives incoming maps to the 
 13 December 2026 · [Issue 111](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/111) · [Proof](approaches/A077.md) · [Checks](../reviews/A077.md)
 
 Use the finite inequation theorem of [A075](approaches/A075.md) on every pair of distinct reversal-fixed data. Read different coordinates of the same protected term. Duplicate the first label of each raw pair to obtain inputs fixed by reversal. Every successful image under a map sending two anchors to distinct anchors lies on a proper two-cycle. Distinct indices cannot meet even when the maps and orientations differ. The second list in [A076](approaches/A076.md) succeeds on the entire sequence and still fails elsewhere. The next test for [C016](claims/C016.md) needs to handle inputs without a genuine first label or exclude such a map by another argument.
+
+### A078 · Finite counts from two exact rows
+
+14 December 2026 · [Issue 112](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112) · [Claim C027](claims/C027.md) · [Checks](../reviews/A078.md)
+
+Independent products in [A010](approaches/A010.md) would give powers of two from a two-class example. The dependent chain gives every positive finite size if Q A fixes precisely A and B while Q B fixes only B. All solutions must be accounted for in both rows. A normal example passes the four table tests and fails the upper bound. Look for such a Q without demanding a constant second row. A two-class example, the second row and the global equations used in the iterate test remain separate obligations.
