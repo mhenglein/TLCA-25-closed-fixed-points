@@ -399,6 +399,14 @@ import FrontierResearch.TwoCoordinate.Cells
 import FrontierResearch.TwoCoordinate.Control
 import FrontierResearch.TwoCoordinate.Rings
 import FrontierResearch.TwoCoordinate.Shift
+import FrontierResearch.JoinCost.Zero
+import FrontierResearch.JoinCost.Delay
+import FrontierResearch.JoinCost.Expose
+import FrontierResearch.JoinCost.Restart
+import FrontierResearch.JoinCost.Pair
+import FrontierResearch.JoinCost.Grid
+import FrontierResearch.JoinCost.Loss
+import FrontierResearch.JoinCost.Test
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6765,3 +6773,68 @@ import FrontierResearch.TwoCoordinate.Shift
 #print axioms FrontierResearch.TwoCoordinate.Shift.amplify
 #print axioms FrontierResearch.TwoCoordinate.Shift.exampleSwap
 #print axioms FrontierResearch.TwoCoordinate.Shift.result
+#print axioms FrontierResearch.JoinCost.Zero.Genuine
+#print axioms FrontierResearch.JoinCost.Zero.genuine
+#print axioms FrontierResearch.JoinCost.Zero.Clear
+#print axioms FrontierResearch.JoinCost.Zero.clean
+#print axioms FrontierResearch.JoinCost.Zero.combine
+#print axioms FrontierResearch.JoinCost.Zero.fixedOrPart
+#print axioms FrontierResearch.JoinCost.Zero.noChange
+#print axioms FrontierResearch.JoinCost.Zero.rootOrSame
+#print axioms FrontierResearch.JoinCost.Zero.exclude
+#print axioms FrontierResearch.JoinCost.Delay.cleanChain
+#print axioms FrontierResearch.JoinCost.Delay.pending
+#print axioms FrontierResearch.JoinCost.Delay.clearLeft
+#print axioms FrontierResearch.JoinCost.Delay.Blocks
+#print axioms FrontierResearch.JoinCost.Delay.zeroBlock
+#print axioms FrontierResearch.JoinCost.Delay.lambdaBlock
+#print axioms FrontierResearch.JoinCost.Delay.step
+#print axioms FrontierResearch.JoinCost.Delay.spent
+#print axioms FrontierResearch.JoinCost.Delay.shorter
+#print axioms FrontierResearch.JoinCost.Expose.lift
+#print axioms FrontierResearch.JoinCost.Expose.upDev
+#print axioms FrontierResearch.JoinCost.Expose.commute
+#print axioms FrontierResearch.JoinCost.Expose.Shows
+#print axioms FrontierResearch.JoinCost.Expose.faster
+#print axioms FrontierResearch.JoinCost.Expose.advance
+#print axioms FrontierResearch.JoinCost.Expose.pull
+#print axioms FrontierResearch.JoinCost.Expose.before
+#print axioms FrontierResearch.JoinCost.Expose.least
+#print axioms FrontierResearch.JoinCost.Expose.proceed
+#print axioms FrontierResearch.JoinCost.Expose.allInputs
+#print axioms FrontierResearch.JoinCost.Expose.uniform
+#print axioms FrontierResearch.JoinCost.Restart.start
+#print axioms FrontierResearch.JoinCost.Restart.parallel
+#print axioms FrontierResearch.JoinCost.Restart.initial
+#print axioms FrontierResearch.JoinCost.Restart.decoder
+#print axioms FrontierResearch.JoinCost.Restart.upper
+#print axioms FrontierResearch.JoinCost.Restart.blocked
+#print axioms FrontierResearch.JoinCost.Pair.leading
+#print axioms FrontierResearch.JoinCost.Pair.leadingRen
+#print axioms FrontierResearch.JoinCost.Pair.length
+#print axioms FrontierResearch.JoinCost.Pair.distinguish
+#print axioms FrontierResearch.JoinCost.Pair.phase
+#print axioms FrontierResearch.JoinCost.Pair.Safe
+#print axioms FrontierResearch.JoinCost.Grid.column
+#print axioms FrontierResearch.JoinCost.Grid.fill
+#print axioms FrontierResearch.JoinCost.Grid.move
+#print axioms FrontierResearch.JoinCost.Grid.past
+#print axioms FrontierResearch.JoinCost.Grid.both
+#print axioms FrontierResearch.JoinCost.Grid.Shift
+#print axioms FrontierResearch.JoinCost.Grid.shift
+#print axioms FrontierResearch.JoinCost.Loss.slow
+#print axioms FrontierResearch.JoinCost.Loss.Least
+#print axioms FrontierResearch.JoinCost.Loss.minimum
+#print axioms FrontierResearch.JoinCost.Loss.le
+#print axioms FrontierResearch.JoinCost.Loss.Drop
+#print axioms FrontierResearch.JoinCost.Loss.measured
+#print axioms FrontierResearch.JoinCost.Loss.powers
+#print axioms FrontierResearch.JoinCost.Loss.Band
+#print axioms FrontierResearch.JoinCost.Loss.uniform
+#print axioms FrontierResearch.JoinCost.Loss.target
+#print axioms FrontierResearch.JoinCost.Test.Losses
+#print axioms FrontierResearch.JoinCost.Test.repeated
+#print axioms FrontierResearch.JoinCost.Test.envelope
+#print axioms FrontierResearch.JoinCost.Test.infinite
+#print axioms FrontierResearch.JoinCost.Test.Total
+#print axioms FrontierResearch.JoinCost.Test.total
