@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Selected returns](research/approaches/A095.md) · [Ordinary construction](notes/anchor-rows.md) · [Lean](formal/FrontierResearch/AnchorRows/Alternatives.lean#L18) · [Checks](reviews/A095.md)
+
+For the two selected blocks, every closed fixed class is represented by A or B. This gives two precisely if A ≠β B. One allowed priority order forces A =β B. Whether another order separates them is open. Omitting even one block prevents a retraction onto all data for this family, even if both maps change.
+
 14 December 2026 · [One pair for all later equations](research/approaches/A094.md) · [Lean](formal/FrontierResearch/GuardChain.lean#L108) · [Checks](reviews/A094.md)
 
 One visit to the data at the selected zero gives one pair that stays distinct when we add any one later test equation. A proof may use that equation repeatedly. Two such equations together can identify the pair. If the map fixes or reverses all data, the orbits of the selected zero and the protected input never meet, even at different depths. We still lack a reversal that brings every zero into the exact data.

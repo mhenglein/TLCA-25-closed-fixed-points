@@ -382,6 +382,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one reversing map supply a cycle outside every family at each protected input?
 
+- [A095: Fixed classes under selected returns](../research/approaches/A095.md) (completed)
+  - Owner: unassigned
+  - Next: Can a priority order keep the two selected data in different closed β-classes?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -3013,6 +3013,46 @@
       "reviews": [
         "reviews/A094.md"
       ]
+    },
+    {
+      "id": "A095",
+      "title": "Fixed classes under selected returns",
+      "status": "completed",
+      "path": "research/approaches/A095.md",
+      "owner": "unassigned",
+      "next_step": "Can a priority order keep the two selected data in different closed β-classes?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A017",
+        "A019",
+        "A026",
+        "A027",
+        "A080",
+        "A083",
+        "A087",
+        "A093"
+      ],
+      "evidence": [
+        "notes/anchor-rows.md",
+        "formal/FrontierResearch/AnchorRows/Alternatives.lean",
+        "formal/FrontierResearch/AnchorRows/Count.lean",
+        "formal/FrontierResearch/AnchorRows/Coverage.lean",
+        "formal/FrontierResearch/AnchorRows/Dynamics.lean",
+        "formal/FrontierResearch/AnchorRows/Feedback.lean",
+        "formal/FrontierResearch/AnchorRows/Invariant.lean",
+        "formal/FrontierResearch/AnchorRows/Markers.lean",
+        "formal/FrontierResearch/AnchorRows/NormalTests.lean",
+        "formal/FrontierResearch/AnchorRows/Orbit.lean",
+        "formal/FrontierResearch/AnchorRows/Pins.lean",
+        "formal/FrontierResearch/AnchorRows/Support.lean",
+        "formal/FrontierResearch/AnchorRows/Table.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A095.md"
+      ]
     }
   ]
 }
