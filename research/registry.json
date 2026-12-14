@@ -3701,6 +3701,29 @@
       "reviews": [
         "reviews/A121.md"
       ]
+    },
+    {
+      "id": "A123",
+      "title": "Finite payloads at a zero",
+      "status": "completed",
+      "path": "research/approaches/A123.md",
+      "owner": "unassigned",
+      "next_step": "Does equation (4) hold for the literal image with a visible projection?",
+      "depends_on": [
+        "A006",
+        "C016",
+        "C019",
+        "C021",
+        "A027",
+        "A101",
+        "A121"
+      ],
+      "evidence": [
+        "notes/finite-without-return.md"
+      ],
+      "reviews": [
+        "reviews/A123.md"
+      ]
     }
   ]
 }

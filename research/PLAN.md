@@ -646,3 +646,9 @@ Compare ordinary paths after erasing rigid terminal blocks. Transport dates both
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7701869195) · [Result](approaches/A121.md) · [Review](../reviews/A121.md)
 
 Make one reader per program that fixes all slots. Impose an arbitrary table before the self-tests and avoid each ordinary program on a final segment of rows. Would ordinary values at every ground input force a single closed representative?
+
+### A123 · Finite payloads at a zero
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7702409259) · [Result](approaches/A123.md) · [Review](../reviews/A123.md)
+
+Finish the two normal generator blocks in waves, then follow zero marks and count the payloads. Test normal raw values, a least-code reader and the image with a visible projection. Can the unbounded end of a link make equation (4) possible?
