@@ -574,6 +574,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For Y = Bᵢ x outside the data, can any closed h return x at Y and R x at R Y? Can one force such a pair or show all returns are quiet on these slots?
 
+- [A147: One congruence for all finite counts and two tests for reverse equations](../research/approaches/A147.md) (completed)
+  - Owner: unassigned
+  - Next: Can feedback on congruence proofs leave exactly two fixed classes?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

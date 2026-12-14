@@ -718,3 +718,7 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ### 14 December 2026 · Varying returns
 
 [A145](approaches/A145.md) reduces a nontrivial feedback cycle to variation in a closed family of returns. Test [the two equations](../notes/slot-returns.md#6-next-question) for a single edge and compare with arbitrary congruence proofs. Separately, can the selector method give a restriction on the fixed classes of an arbitrary closed operator without assuming a return?
+
+### 14 December 2026 · Reverse equations
+
+[A147](approaches/A147.md) excludes reverse chains after two steps under a return, data units and quietness at the last slot. Before using this for an obstruction, test whether printing links justified by reverse proofs can enforce uniform strictness with no return. Can the same method preserve exactly two exceptional solutions while excluding all others?

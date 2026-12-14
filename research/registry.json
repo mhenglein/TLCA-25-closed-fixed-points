@@ -3411,6 +3411,27 @@
       ]
     },
     {
+      "id": "A147",
+      "title": "One congruence for all finite counts and two tests for reverse equations",
+      "status": "completed",
+      "path": "research/approaches/A147.md",
+      "owner": "unassigned",
+      "next_step": "Can feedback on congruence proofs leave exactly two fixed classes?",
+      "depends_on": [
+        "A083",
+        "A101",
+        "A118",
+        "A137",
+        "A145"
+      ],
+      "evidence": [
+        "notes/reverse-edge.md"
+      ],
+      "reviews": [
+        "reviews/A147.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
