@@ -245,7 +245,8 @@ Since $p(H^k t)\beq G^k(p t)$, we get $H^d t\beq
 themselves. Equality of all stream observations would be insufficient.
 
 Put $t_0=t$ and $t_{j+1}=H^{d-1}t_j$. Then $H t_{j+1}\beq t_j$,
-so $q t_j\beq t_{j+1}$. In $\cg(s_0=t)$ this gives $s_j=t_j$.
+so $q t_j\beq t_{j+1}$. In the auxiliary congruence $\cg(s_0=t)$ this
+gives $s_j=t_j$. We use it only to replay the given finite proof.
 Write $b_{ij}=c_i(p t_j)$. Since $c_i(p (H u))\beq F(c_i(p u))$,
 \[
    F b_{i,j+1}\beq c_i(p(H t_{j+1}))\beq b_{ij},\qquad
@@ -261,8 +262,9 @@ Lemma~\ref{delay}. No common period for infinitely many rows was used.
 Corollary~\ref{criterion} still holds if we allow periodic targets and
 test only disjoint arrays that never reach a fixed class. Indeed, if
 $S$ is finite with at least two classes, protect all its distinct pairs.
-Theorem~\ref{main} gives such an array and Theorem~\ref{moving}
-excludes every such collapse on it.
+The common construction for Theorems~\ref{main} and~\ref{moving}
+gives a single such array on which every such collapse fails. See
+\pr{237}{PeriodicRows.finite} for the combined assertion.
 
 \newpage
 \section{Return times under beta-conversion}
