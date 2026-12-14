@@ -20,6 +20,10 @@ A finite inequality on reduction labels bounds normalization time for a family o
 
 If an exact C016 classifier passes every finite A101 tuple, a sequence of maps gives exactly two fixed classes on closed expressions in the varying map modulo eventual β. One closed operator agreeing arbitrarily late at each ordinary input would settle the count. No such classifier or representative is known. The larger algebra, open identity and simultaneous switch arguments are ordinary proofs.
 
+14 December 2026 · [Equal powers and arbitrarily late returns](research/approaches/A120.md) · [Proof](notes/periodic-open.md) · [Lean](formal/FrontierResearch/PeriodicOpen/Lift.lean) · [Checks](reviews/A120.md)
+
+A single closed transformation preserves all fixed classes, periods and comparisons of sufficiently late iterates, yet no two powers of the result agree on every closed input. This holds even for a constant starting operator, where all orbits eventually reach the same fixed class. Separate bounded reduction tests distinguish open equations from closed ones.
+
 14 December 2026 · [Two answers per row](research/approaches/A117.md) · [Proof](notes/two-valued-families.md) · [Checks](reviews/A117.md)
 
 Two simultaneous closed equations and one operation on codes give the same two answers at every parameter. Any invariant selector computes the halting set, excluding one closed family on those answers. A second example has one closed selector and every deviation computes the halting set. These ordinary results leave the individual count open.

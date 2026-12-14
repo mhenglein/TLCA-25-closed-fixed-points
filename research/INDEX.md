@@ -478,6 +478,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does every infinite case have a certificate excluding a terminal b block?
 
+- [A120: Equal powers and arbitrarily late returns](../research/approaches/A120.md) (completed)
+  - Owner: unassigned
+  - Next: If every complete orbit has period dividing two, do two fixed classes force infinitely many?
+
 - [A121: Prescribing answers on a copy outside the slots](../research/approaches/A121.md) (completed)
   - Owner: unassigned
   - Next: Are eventual ordinary values at every closed input sufficient for representation?
