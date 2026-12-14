@@ -319,3 +319,7 @@ The [FiniteReturn modules](FrontierResearch/FiniteReturn/) support [A080](../res
 ## A cutoff for each pair
 
 [TailAssignments](FrontierResearch/TailAssignments.lean#L220) gives one array for any sequence of relations with their own searchable tests. [allPairs](FrontierResearch/TailAssignments.lean#L286) has no test premise. [intersection](FrontierResearch/TailAssignments.lean#L292) allows changing the prescribed values with the cutoff. [swap](FrontierResearch/TailAssignments.lean#L310) excludes a common bound for a concrete example. Choosing the array uses classical choice. The impossibility of computable starts in [Corollary 8](../output/pdf/equations.pdf#page=7) is an ordinary argument. [C030](../research/claims/C030.md) · [Checks](../reviews/C030.md).
+
+## Partitions of a response tree
+
+[Criterion](FrontierResearch/TreeReturn/Criterion.lean#L124) requires `Avoid` on all prefixes, an exact classifier, all steps from one closed term and separation of all siblings. The label test in `Avoid` is for globally split, stable partitions. See [§8](../notes/tree-return.md#8-what-lean-checks) for the finite argument. [Contrast](FrontierResearch/TreeReturn/Contrast.lean#L78) assumes the stronger `Free` property and rules out two hits on one tree. The construction and transfer to all sufficiently late trees are ordinary proofs. [A085](../research/approaches/A085.md) · [Checks](../reviews/A085.md).

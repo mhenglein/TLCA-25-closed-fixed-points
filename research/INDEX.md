@@ -342,6 +342,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Under a finite fixed set above one, can an enumerable test missing a periodic value be forced on infinitely many rows?
 
+- [A085: Identifying vertices in a tree of responses](../research/approaches/A085.md) (completed)
+  - Owner: unassigned
+  - Next: Can a compatible assignment make both labels respect every equation between two inputs?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

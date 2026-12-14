@@ -4,7 +4,7 @@
 
 **Q001 remains open.** All inputs and solutions below are closed unless a proof explicitly introduces a free test variable. Equality of classes means β-conversion. A sequence of different terms alone does not establish infinitely many classes. The [issue log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the exact integrated main commit and its public verification separately from the earlier branch checks.
 
-[Current integration](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
+[Current integration](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
 
 ## Scope and ownership at the first review
 
@@ -138,4 +138,13 @@ None of these steps constructs a classifier with both laws, supplies an unrestri
 | Lead · [#117](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/117) · [2650fbd](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2650fbd371311234cc050704b313a08689fcb745) | [A084](../research/approaches/A084.md) and [review](A084.md). Every enumerable β-closed predicate missing a periodic class hits at most finitely many of the chosen rows. This is an ordinary argument using the block theorem. | Finite fixedness above one would have to give a test on infinitely many rows without assuming their starts can be enumerated. |
 | Lead · [#118](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/118) · [7afc538](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/7afc5387a59ca546750e9270678f7a94b61bd151) | [C030](../research/claims/C030.md) and [checks](C030.md). Simultaneous cutoffs in Lean. No common cutoff in the two-cycle control. All equations in the assignment are auxiliary. | The lead retains the question of an actual additional fixed class in [Q001](../research/questions/Q001.md). |
 
-The return-laws worker on [#116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) has a separate [tree argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6dc58905864a8c7264a349c07c04c191537082ae). It is outside the two proofs and their audits here.
+The return-laws worker on [#116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) has a separate [tree argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6dc58905864a8c7264a349c07c04c191537082ae). The later [release](#response-trees-and-assignments-on-tails) is independent of the two assignment proofs.
+
+
+## Response trees and assignments on tails
+
+14 December 2026 · [Release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116#issuecomment-7685214667) · [Integration log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99)
+
+The return-laws worker released [295b2fe](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/295b2fe53c3ddb426779335fd6f7362ca0ef7a31) including six modules at [e5b4cca](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/e5b4ccab4cf4f3f0f87f8bb21ac6126fd67ac3f5). [A085](../research/approaches/A085.md) and [the independent checks](A085.md) distinguish two assertions. For one closed map answering on every slot, a partition separating siblings preserves label equality precisely when children respect the partition. For the constructed algorithm on syntax, one closed term cannot give even one of the prescribed labels at two positions on sufficiently late trees. The two-class count for that algorithm is outside the closed-combinator question.
+
+The same worker has [#119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) on a different completion respecting every input equation. Its paths are excluded here. [#86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) stays open. The lead retains [Q001](../research/questions/Q001.md). The tree tests use A083 and finite derivations. Neither the code completion nor the assignment results above provide the missing closed maps.

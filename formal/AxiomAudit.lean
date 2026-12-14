@@ -151,6 +151,12 @@ import FrontierResearch.FiniteReturn.Late
 import FrontierResearch.FiniteReturn.Selective
 import FrontierResearch.PeriodicRows
 import FrontierResearch.TailAssignments
+import FrontierResearch.TreeReturn.Codes
+import FrontierResearch.TreeReturn.Cycles
+import FrontierResearch.TreeReturn.Diagram
+import FrontierResearch.TreeReturn.Tests
+import FrontierResearch.TreeReturn.Criterion
+import FrontierResearch.TreeReturn.Contrast
 import FrontierResearch.ZeroReturn.Search
 import FrontierResearch.ZeroReturn.Probes
 import FrontierResearch.ZeroReturn.Returns
@@ -3441,3 +3447,102 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.TailAssignments.intersection
 #print axioms FrontierResearch.TailAssignments.noCommon
 #print axioms FrontierResearch.TailAssignments.swap
+#print axioms FrontierResearch.TreeReturn.Codes.probe
+#print axioms FrontierResearch.TreeReturn.Codes.skip
+#print axioms FrontierResearch.TreeReturn.Codes.see
+#print axioms FrontierResearch.TreeReturn.Codes.tag
+#print axioms FrontierResearch.TreeReturn.Codes.pack
+#print axioms FrontierResearch.TreeReturn.Codes.parent
+#print axioms FrontierResearch.TreeReturn.Codes.unpack
+#print axioms FrontierResearch.TreeReturn.Codes.select
+#print axioms FrontierResearch.TreeReturn.Codes.last
+#print axioms FrontierResearch.TreeReturn.Codes.data
+#print axioms FrontierResearch.TreeReturn.Codes.value
+#print axioms FrontierResearch.TreeReturn.Codes.hidden
+#print axioms FrontierResearch.TreeReturn.Codes.address
+#print axioms FrontierResearch.TreeReturn.Codes.visible
+#print axioms FrontierResearch.TreeReturn.Codes.make
+#print axioms FrontierResearch.TreeReturn.Codes.makeEq
+#print axioms FrontierResearch.TreeReturn.Codes.arguments
+#print axioms FrontierResearch.TreeReturn.Codes.same
+#print axioms FrontierResearch.TreeReturn.Codes.notI
+#print axioms FrontierResearch.TreeReturn.Codes.notTag
+#print axioms FrontierResearch.TreeReturn.Codes.notWitness
+#print axioms FrontierResearch.TreeReturn.Codes.unique
+#print axioms FrontierResearch.TreeReturn.Cycles.TermOf
+#print axioms FrontierResearch.TreeReturn.Cycles.given
+#print axioms FrontierResearch.TreeReturn.Cycles.apply
+#print axioms FrontierResearch.TreeReturn.Cycles.boxed
+#print axioms FrontierResearch.TreeReturn.Cycles.read
+#print axioms FrontierResearch.TreeReturn.Cycles.encoded
+#print axioms FrontierResearch.TreeReturn.Cycles.vector
+#print axioms FrontierResearch.TreeReturn.Cycles.simultaneous
+#print axioms FrontierResearch.TreeReturn.Cycles.solve
+#print axioms FrontierResearch.TreeReturn.Diagram.l
+#print axioms FrontierResearch.TreeReturn.Diagram.r
+#print axioms FrontierResearch.TreeReturn.Diagram.Seq
+#print axioms FrontierResearch.TreeReturn.Diagram.Step
+#print axioms FrontierResearch.TreeReturn.Diagram.Form
+#print axioms FrontierResearch.TreeReturn.Diagram.Table
+#print axioms FrontierResearch.TreeReturn.Diagram.existsTable
+#print axioms FrontierResearch.TreeReturn.Diagram.childBounds
+#print axioms FrontierResearch.TreeReturn.Diagram.fromLabel
+#print axioms FrontierResearch.TreeReturn.Diagram.Tests
+#print axioms FrontierResearch.TreeReturn.Diagram.propagate
+#print axioms FrontierResearch.TreeReturn.Diagram.follow
+#print axioms FrontierResearch.TreeReturn.Diagram.readback
+#print axioms FrontierResearch.TreeReturn.Diagram.compare
+#print axioms FrontierResearch.TreeReturn.Diagram.distinct
+#print axioms FrontierResearch.TreeReturn.Tests.State
+#print axioms FrontierResearch.TreeReturn.Tests.A
+#print axioms FrontierResearch.TreeReturn.Tests.raw
+#print axioms FrontierResearch.TreeReturn.Tests.name
+#print axioms FrontierResearch.TreeReturn.Tests.small
+#print axioms FrontierResearch.TreeReturn.Tests.selected
+#print axioms FrontierResearch.TreeReturn.Tests.E
+#print axioms FrontierResearch.TreeReturn.Tests.mark
+#print axioms FrontierResearch.TreeReturn.Tests.impose
+#print axioms FrontierResearch.TreeReturn.Tests.BaseTest
+#print axioms FrontierResearch.TreeReturn.Tests.SlotTest
+#print axioms FrontierResearch.TreeReturn.Tests.OnAtoms
+#print axioms FrontierResearch.TreeReturn.Tests.OnLabels
+#print axioms FrontierResearch.TreeReturn.Tests.apart
+#print axioms FrontierResearch.TreeReturn.Tests.noIndex
+#print axioms FrontierResearch.TreeReturn.Tests.atoms
+#print axioms FrontierResearch.TreeReturn.Tests.soft
+#print axioms FrontierResearch.TreeReturn.Tests.reflect
+#print axioms FrontierResearch.TreeReturn.Tests.hard
+#print axioms FrontierResearch.TreeReturn.Criterion.Split
+#print axioms FrontierResearch.TreeReturn.Criterion.Stable
+#print axioms FrontierResearch.TreeReturn.Criterion.Avoid
+#print axioms FrontierResearch.TreeReturn.Criterion.Eqns
+#print axioms FrontierResearch.TreeReturn.Criterion.Add
+#print axioms FrontierResearch.TreeReturn.Criterion.With
+#print axioms FrontierResearch.TreeReturn.Criterion.LabelEq
+#print axioms FrontierResearch.TreeReturn.Criterion.larger
+#print axioms FrontierResearch.TreeReturn.Criterion.cut
+#print axioms FrontierResearch.TreeReturn.Criterion.bound
+#print axioms FrontierResearch.TreeReturn.Criterion.inside
+#print axioms FrontierResearch.TreeReturn.Criterion.includeEqns
+#print axioms FrontierResearch.TreeReturn.Criterion.rawForward
+#print axioms FrontierResearch.TreeReturn.Criterion.atoms
+#print axioms FrontierResearch.TreeReturn.Criterion.plain
+#print axioms FrontierResearch.TreeReturn.Criterion.labelForward
+#print axioms FrontierResearch.TreeReturn.Criterion.preserve
+#print axioms FrontierResearch.TreeReturn.Criterion.forced
+#print axioms FrontierResearch.TreeReturn.Criterion.necessary
+#print axioms FrontierResearch.TreeReturn.Criterion.criterion
+#print axioms FrontierResearch.TreeReturn.Contrast.preset
+#print axioms FrontierResearch.TreeReturn.Contrast.assign
+#print axioms FrontierResearch.TreeReturn.Contrast.Free
+#print axioms FrontierResearch.TreeReturn.Contrast.allEq
+#print axioms FrontierResearch.TreeReturn.Contrast.join
+#print axioms FrontierResearch.TreeReturn.Contrast.near
+#print axioms FrontierResearch.TreeReturn.Contrast.reply
+#print axioms FrontierResearch.TreeReturn.Contrast.farther
+#print axioms FrontierResearch.TreeReturn.Contrast.different
+#print axioms FrontierResearch.TreeReturn.Contrast.once
+#print axioms FrontierResearch.TreeReturn.Contrast.side
+#print axioms FrontierResearch.TreeReturn.Contrast.sides
+#print axioms FrontierResearch.TreeReturn.Contrast.positive
+#print axioms FrontierResearch.TreeReturn.Contrast.negative

@@ -2667,6 +2667,32 @@
       "reviews": [
         "reviews/C030.md"
       ]
+    },
+    {
+      "id": "A085",
+      "title": "Identifying vertices in a tree of responses",
+      "status": "completed",
+      "path": "research/approaches/A085.md",
+      "owner": "unassigned",
+      "next_step": "Can a compatible assignment make both labels respect every equation between two inputs?",
+      "depends_on": [
+        "C016",
+        "A017",
+        "A083"
+      ],
+      "evidence": [
+        "notes/tree-return.md",
+        "formal/FrontierResearch/TreeReturn/Codes.lean",
+        "formal/FrontierResearch/TreeReturn/Cycles.lean",
+        "formal/FrontierResearch/TreeReturn/Diagram.lean",
+        "formal/FrontierResearch/TreeReturn/Tests.lean",
+        "formal/FrontierResearch/TreeReturn/Criterion.lean",
+        "formal/FrontierResearch/TreeReturn/Contrast.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A085.md"
+      ]
     }
   ]
 }

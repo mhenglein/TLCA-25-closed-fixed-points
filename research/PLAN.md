@@ -446,3 +446,9 @@ Choose the sequence before all classifiers. For each fixed finite list of propos
 14 December 2026 · [Ordinary proof](approaches/A084.md) · [Theorem](claims/C030.md) · [Paper, §7](../output/pdf/equations.pdf#page=6) · [Lean](../formal/FrontierResearch/TailAssignments.lean#L286) · [Checks](../reviews/C030.md)
 
 At each row test the next inequality and keep every old test valid by storing the earlier equations in pairs. This gives an explicit computable upper bound on how many rows to drop for any given pair. The starts of such an array cannot be computable if F has two periodic classes. A proposed argument using an enumeration of the starts would therefore fail. The missing step is to obtain a positive test from the actual reductions that holds on infinitely many rows and misses some periodic target, assuming finitely many fixed classes above one.
+
+### A085 · The tree of repeated responses
+
+14 December 2026 · [Issue 116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) · [Result](approaches/A085.md) · [Review](../reviews/A085.md)
+
+Use a finite cyclic prescription to test partitions of the tree. For one closed answering map, preservation of the pair equations requires equal parents to have corresponding equal children when siblings are separated. The constructed algorithm on codes permits every partition, so the same closed term cannot match it twice. This leaves a different completion open. [Issue 119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) asks whether both labels of a compatible rule can respect every added input equation.

@@ -358,7 +358,9 @@ can cover at most m positions.
 Write νᵢ for the normal Church numeral and let uᵢ = z νᵢ for one
 self-referential z. Choose b,d with H b ≠ H d in β. Use conversion
 saturation for the original graph's domain. Let z run the following
-parallel searches on its own syntax, taking just the first win.
+parallel searches on its own syntax by dovetailing bounded steps.
+Take the first win, breaking ties by the order below (in particular
+3 before 4), then by certificate code.
 
 1. If H uᵢ is in that domain, return λv.a.
 2. If H uᵢ = H uⱼ for distinct indices, return a function on the
@@ -385,7 +387,11 @@ one function directly. The only check is the implication from
 derived label equality to Eₛ on those entries. There is no q yet,
 and the displayed B terms need not give steps to the other entries.
 
-Hence every uᵢ is a zero, since a zero cannot consume an argument.
+No branch can win, by its own contradiction. In particular, if z
+had an abstraction reduct, a certificate in 3 would eventually
+force some win, possibly an earlier one in another branch. So z
+is a zero. Hence every uᵢ is a zero, since a zero cannot consume
+an argument.
 Distinct indices give different classes by 2. The H uᵢ are all
 outside the original domain. The label test succeeds for all s on
 the uᵢ, by finite use. Add the countably many instructions
@@ -401,12 +407,19 @@ Use the [earlier input calculation](../research/approaches/A017.md#the-code-calc
 Enumerate closed syntax Y₀,Y₁,… effectively. For each j totalize a
 search for an instruction at a convertible input or for Yⱼ = Yₖ
 with k < j, returning the instructed Church pair or the term already
-constructed at k. Compute the term codes recursively in j.
-Set q(Yⱼ) to the two projections. On an instructed class each
-search succeeds, and induction down earlier pointers proves the
-required E-class. On an uninstructed class every later name points
-down to the least name, whose totalization is still a closed term.
-Thus q is total, computable and invariant up to E.
+constructed at k. In detail, the totalizer gives closed syntax Nⱼ
+even if the search runs forever. Compute these codes recursively
+in j using only the codes Nₖ for k < j. Output the ordered pair
+q(Yⱼ) = (Nⱼ K,Nⱼ K′), encoded when needed as ⟨Nⱼ K,Nⱼ K′⟩.
+The term Nⱼ itself need not be a Church pair. If the search later
+succeeds, Nⱼ is convertible to the result of that search. No
+decision that the class will remain unassigned is involved.
+
+On an instructed class every search succeeds, and induction down
+earlier pointers proves the required E-class. On an uninstructed
+class every later name points down to the least name, whose
+totalization is still a closed term. Thus q is total, computable
+and invariant up to E.
 
 In particular the entire tree at u₀ is forced up to conversion.
 Each pair of prescribed children is distinct and consists of zeros,
@@ -416,23 +429,33 @@ so every such pair belongs to a singleton E-class.
 ### Transfer to all late roots
 
 Now search at an arbitrary root for both a finite prefix following
-the completed q on H up to E and a violation of the implication in
-4 on those same vertices. This is a positive unary test.
+the completed q on H up to E and a violation of **item 4 of the
+search in §5** on those same vertices. The test ranges over all
+ordered pairs of atoms on both sides of the proposed label
+equation. In particular, at two positions choose the order of the
+children independently on each side. All four choices occur. The
+search is a positive unary test.
 At u₀ every such prefix is pointwise convertible to a prefix
 of the uᵢ. Changing representatives preserves the extra equations
 in the generated theory and the derivation at its endpoints. Thus
 the test misses u₀. The sequence property gives the stated result
 on the entire tree at every sufficiently late wₕ.
 
+In particular, use the discrete partition. A diagonal or special
+child pair would have the label of (I,I) or (I,δ), respectively,
+against the label test. Thus each child pair lies in a singleton
+E-class. For a fixed q the tree at each late root is unique up to
+conversion, by induction on the address.
+
 Here is why this prevents two hits. For i < j join just i and j,
 naming the joint class i. If J succeeds at both vertices then
-the two labels agree in that extension by congruence. The children
-of j have distinct states larger than both indices and larger than
-either state at the children of i. Thus the pairs cannot agree in
-either order, cannot both be diagonal and do not involve the special
-indices. The label test forbids this. This argument includes i and
-j that are siblings, since it only needs the children of j to have
-different names.
+the two labels in the chosen orders agree in that extension by
+congruence. The children of j have distinct states larger than
+both indices and larger than either state at the children of i.
+Thus the pairs cannot agree in either order, cannot both be
+diagonal and do not involve the special indices. The label test
+forbids this. This argument includes i and j that are siblings,
+since it only needs the children of j to have different names.
 
 To include two different roots, use the positive binary test that
 two finite q trees have a common J succeeding at one position
@@ -526,15 +549,17 @@ For Y and Y′ let A(Y,Y′) mean both
 
 in the theory generated by Y = Y′. Equivalently the corresponding
 label equalities hold in every theory identifying the two inputs.
-Compare these existence conditions, allowing the rule to change.
+Write A_q for this predicate. Compare the following conditions.
 
-1. A holds on all closed inputs.
-2. A holds on all slot inputs.
-3. A(X(wₕ),X(wₕ₊₁)) holds for infinitely many h.
+1. There exists a rule q with A_q(Y,Y′) for all closed Y,Y′.
+2. There exists a rule q with A_q(S,S′) for all slot inputs S,S′.
+3. There exists a rule q with A_q(X(wₕ),X(wₕ₊₁)) for infinitely many h.
 
-They are equivalent. Only the implications back up the list need
-checking. The binary predicate A(X(x),X(y)) is positive by finite
-proof search. The rule is invariant up to E, and convertible inputs
+Each line uses one rule, fixed before choosing inputs or h.
+Different lines may use different rules. They are equivalent.
+Only the implications back up the list need checking. For fixed q
+the binary predicate A_q(X(x),X(y)) is positive by finite proof
+search. The rule is invariant up to E, and convertible inputs
 generate the same theory and give convertible answers in both
 orders. The binary property in §2 makes 3 imply 2 since X reaches
 all slots on Church pairs. From 2 define the new rule at Y by
@@ -569,7 +594,8 @@ code assignment meeting this two-input condition.
 
 ## 8. What Lean checks
 
-The new files are separate from the shared imports and audit.
+At release these files were separate from the shared imports and audit.
+The [integration review](../reviews/A085.md) records the combined checks.
 The formal claims use the repository's `Beta`, `SwapLabels.Realizes 1`,
 `RawChange.Ground.Gen` and `EquationStreams`. They cover the following
 steps.
@@ -580,23 +606,31 @@ steps.
 * [Cycles](../formal/FrontierResearch/TreeReturn/Cycles.lean) solves the
   simultaneous β-equations with arbitrary child indices by a tuple
   fixed point. [Diagram](../formal/FrontierResearch/TreeReturn/Diagram.lean)
-  checks the finite table given the child functions and bounds.
+  checks the finite table given child functions, bounds, transitions
+  and sibling separation. The choice of those functions from the
+  finite partition in §2 is an ordinary argument.
   `follow` propagates from the root using only the specified steps
   and individual data certificates.
 * [Tests](../formal/FrontierResearch/TreeReturn/Tests.lean) checks the
   two contradictions after an activation. `soft` uses a map with
-  First and the table with distinct address tags. `hard` uses
+  First. Its table uses the address i as the hidden tag and the
+  block s(i) in the visible mark, which can repeat. `hard` uses
   exactness and the table indexed by states.
 * [Criterion](../formal/FrontierResearch/TreeReturn/Criterion.lean)
-  assumes `Avoid C x`, precisely the two finite tests for all prefixes
-  with the indicated hypotheses on s. It proves the raw statement
-  with the extra equations, kernel preservation for Split and Stable,
-  and the equivalence for Gₛ with one closed map giving every step.
+  assumes `Avoid C x`. Its raw test covers every prefix and every s.
+  Its label test uses **global** Split and Stable. The search in §3
+  tests just the expanded parents. A global s restricts to such a
+  prefix, which is the only direction needed. No extension of
+  arbitrary finite partitions is assumed. `atoms` includes the
+  generators of P, the block equations and the see equations.
+  With just the first two groups the raw test follows by inclusion.
+  `plain` treats Gₛ alone. The label criterion for Gₛ assumes one
+  closed map giving every step and separation of all siblings.
 * [Contrast](../formal/FrontierResearch/TreeReturn/Contrast.lean)
-  checks activation 4, the arbitrary-partition consequence and the
-  at-most-one theorem `once` for one tree under `Free C x`. This
-  premise says every finite prefix preserves labels even without
-  Split or Stable. `positive` and `negative` check both §4 controls
+  checks the preset children I,I of activation 4 in `assign`, the
+  arbitrary-partition consequence and the at-most-one theorem
+  `once` for one tree under `Free C x`. This premise says every
+  finite prefix preserves labels even without Split or Stable. `positive` and `negative` check both §4 controls
   under their explicit assumptions.
 
 The existence of the late roots with the needed tests, the

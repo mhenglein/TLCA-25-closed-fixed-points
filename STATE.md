@@ -4,13 +4,17 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Identifying vertices in a tree of responses](research/approaches/A085.md) · [Conditional Lean result](formal/FrontierResearch/TreeReturn/Criterion.lean#L124) · [Checks](reviews/A085.md)
+
+An algorithm on syntax can satisfy the data instructions and still have answers that no single closed term matches twice on the specified trees. This does not exclude a different algorithm. [Issue 119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) asks about respecting every equation between two inputs.
+
 14 December 2026 · [A cutoff for every inequality](research/claims/C030.md) · [Lean](formal/FrontierResearch/TailAssignments.lean#L286) · [Working paper, §7](output/pdf/equations.pdf#page=6) · [LaTeX](paper/equations.tex) · [Readers](reviews/C030.md)
 
 One array of histories protects every β-inequality on a sufficiently late tail under arbitrary periodic assignments. The proof gives a computable cutoff for each pair. The [ordinary proof](research/approaches/A084.md) rules out computable starts when two periodic classes exist. These statements still allow the new orbits to contain no fixed class.
 
 14 December 2026 · [One sequence for the return laws](research/approaches/A083.md) · [Lean criterion](formal/FrontierResearch/ZeroReturn/Sequence.lean#L158) · [Review](reviews/A083.md) · [Issue 114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114)
 
-Under exactness and the first data equation, unboundedly many successes on one sequence suffice for the two return laws. The sequence is chosen before the maps. We have no construction that passes this test yet. The worker on [#116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) is testing the tree of raw inputs separately.
+Under exactness and the first data equation, unboundedly many successes on one sequence suffice for the two return laws. The sequence is chosen before the maps. We have no construction that passes this test yet. [A085](research/approaches/A085.md) checks the tree of raw inputs.
 
 14 December 2026 · [Recursive choices for reversed rows](research/approaches/A082.md) · [Checks](reviews/A082.md) · [Issue 113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113)
 

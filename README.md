@@ -58,7 +58,7 @@ python3 scripts/check_formal.py
 
 To include the [finite controls](experiments/records/E001.md) and the repository tests in a clean clone, use `python3 scripts/reproduce.py --formal --output ../TLCA-25-check` with a fresh output path.
 
-[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/94)
+[Formal guide](formal/README.md) · [Core definitions](formal/FrontierResearch.lean) · [Latest formal checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/actions/workflows/formal.yml?query=branch%3Amain) · [Earlier range tests](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/94)
 
 ## Working papers
 
