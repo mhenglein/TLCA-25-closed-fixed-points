@@ -399,6 +399,22 @@ import FrontierResearch.TwoCoordinate.Cells
 import FrontierResearch.TwoCoordinate.Control
 import FrontierResearch.TwoCoordinate.Rings
 import FrontierResearch.TwoCoordinate.Shift
+import FrontierResearch.FirstUses.Labels
+import FrontierResearch.FirstUses.Rows
+import FrontierResearch.FirstUses.Enclosure
+import FrontierResearch.DemandedSeeds.Balance
+import FrontierResearch.DemandedSeeds.Growth
+import FrontierResearch.DemandedSeeds.Tags
+import FrontierResearch.DemandedSeeds.Collision
+import FrontierResearch.OpenDemand.Reserve
+import FrontierResearch.OpenDemand.Transport
+import FrontierResearch.OpenDemand.Shield
+import FrontierResearch.OpenDemand.Program
+import FrontierResearch.OpenDemand.Cut
+import FrontierResearch.HiddenDemand.Agreement
+import FrontierResearch.HiddenDemand.Segments
+import FrontierResearch.HiddenDemand.Slot
+import FrontierResearch.HiddenDemand.Arity
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6765,3 +6781,179 @@ import FrontierResearch.TwoCoordinate.Shift
 #print axioms FrontierResearch.TwoCoordinate.Shift.amplify
 #print axioms FrontierResearch.TwoCoordinate.Shift.exampleSwap
 #print axioms FrontierResearch.TwoCoordinate.Shift.result
+#print axioms FrontierResearch.FirstUses.Labels.W
+#print axioms FrontierResearch.FirstUses.Labels.cat
+#print axioms FrontierResearch.FirstUses.Labels.height
+#print axioms FrontierResearch.FirstUses.Labels.width
+#print axioms FrontierResearch.FirstUses.Labels.read
+#print axioms FrontierResearch.FirstUses.Labels.subst
+#print axioms FrontierResearch.FirstUses.Labels.Bounded
+#print axioms FrontierResearch.FirstUses.Labels.heightCat
+#print axioms FrontierResearch.FirstUses.Labels.lower
+#print axioms FrontierResearch.FirstUses.Labels.upper
+#print axioms FrontierResearch.FirstUses.Labels.heightRead
+#print axioms FrontierResearch.FirstUses.Labels.readLt
+#print axioms FrontierResearch.FirstUses.Labels.right
+#print axioms FrontierResearch.FirstUses.Labels.left
+#print axioms FrontierResearch.FirstUses.Labels.place
+#print axioms FrontierResearch.FirstUses.Labels.order
+#print axioms FrontierResearch.FirstUses.Labels.image
+#print axioms FrontierResearch.FirstUses.Labels.preimage
+#print axioms FrontierResearch.FirstUses.Rows.Chain
+#print axioms FrontierResearch.FirstUses.Rows.present
+#print axioms FrontierResearch.FirstUses.Rows.long
+#print axioms FrontierResearch.FirstUses.Rows.before
+#print axioms FrontierResearch.FirstUses.Rows.after
+#print axioms FrontierResearch.FirstUses.Rows.reflectOrder
+#print axioms FrontierResearch.FirstUses.Rows.move
+#print axioms FrontierResearch.FirstUses.Rows.walk
+#print axioms FrontierResearch.FirstUses.Rows.Split
+#print axioms FrontierResearch.FirstUses.Rows.twoSides
+#print axioms FrontierResearch.FirstUses.Rows.eitherWay
+#print axioms FrontierResearch.FirstUses.Rows.broad
+#print axioms FrontierResearch.FirstUses.Enclosure.Part
+#print axioms FrontierResearch.FirstUses.Enclosure.Has
+#print axioms FrontierResearch.FirstUses.Enclosure.shorter
+#print axioms FrontierResearch.FirstUses.Enclosure.transPart
+#print axioms FrontierResearch.FirstUses.Enclosure.under
+#print axioms FrontierResearch.FirstUses.Enclosure.Miss
+#print axioms FrontierResearch.FirstUses.Enclosure.Spread
+#print axioms FrontierResearch.FirstUses.Enclosure.lift
+#print axioms FrontierResearch.FirstUses.Enclosure.atTop
+#print axioms FrontierResearch.FirstUses.Enclosure.subMiss
+#print axioms FrontierResearch.FirstUses.Enclosure.nested
+#print axioms FrontierResearch.FirstUses.Enclosure.main
+#print axioms FrontierResearch.FirstUses.Enclosure.distances
+#print axioms FrontierResearch.DemandedSeeds.Balance.Event
+#print axioms FrontierResearch.DemandedSeeds.Balance.date
+#print axioms FrontierResearch.DemandedSeeds.Balance.Projects
+#print axioms FrontierResearch.DemandedSeeds.Balance.charge
+#print axioms FrontierResearch.DemandedSeeds.Balance.demand
+#print axioms FrontierResearch.DemandedSeeds.Balance.hits
+#print axioms FrontierResearch.DemandedSeeds.Balance.low
+#print axioms FrontierResearch.DemandedSeeds.Balance.high
+#print axioms FrontierResearch.DemandedSeeds.Balance.cancel
+#print axioms FrontierResearch.DemandedSeeds.Balance.bound
+#print axioms FrontierResearch.DemandedSeeds.Balance.full
+#print axioms FrontierResearch.DemandedSeeds.Growth.Reached
+#print axioms FrontierResearch.DemandedSeeds.Growth.tri
+#print axioms FrontierResearch.DemandedSeeds.Growth.twice
+#print axioms FrontierResearch.DemandedSeeds.Growth.sum
+#print axioms FrontierResearch.DemandedSeeds.Growth.generations
+#print axioms FrontierResearch.DemandedSeeds.Growth.quadratic
+#print axioms FrontierResearch.DemandedSeeds.Growth.length
+#print axioms FrontierResearch.DemandedSeeds.Growth.both
+#print axioms FrontierResearch.DemandedSeeds.Tags.send
+#print axioms FrontierResearch.DemandedSeeds.Tags.pack
+#print axioms FrontierResearch.DemandedSeeds.Tags.half
+#print axioms FrontierResearch.DemandedSeeds.Tags.call
+#print axioms FrontierResearch.DemandedSeeds.Tags.packSub
+#print axioms FrontierResearch.DemandedSeeds.Tags.halfSub
+#print axioms FrontierResearch.DemandedSeeds.Tags.applySub
+#print axioms FrontierResearch.DemandedSeeds.Tags.fire
+#print axioms FrontierResearch.DemandedSeeds.Tags.yieldTerm
+#print axioms FrontierResearch.DemandedSeeds.Tags.fixed
+#print axioms FrontierResearch.DemandedSeeds.Tags.vary
+#print axioms FrontierResearch.DemandedSeeds.Tags.varyLast
+#print axioms FrontierResearch.DemandedSeeds.Tags.first
+#print axioms FrontierResearch.DemandedSeeds.Tags.last
+#print axioms FrontierResearch.DemandedSeeds.Collision.Covers
+#print axioms FrontierResearch.DemandedSeeds.Collision.test
+#print axioms FrontierResearch.DemandedSeeds.Collision.range
+#print axioms FrontierResearch.DemandedSeeds.Collision.family
+#print axioms FrontierResearch.DemandedSeeds.Collision.any
+#print axioms FrontierResearch.DemandedSeeds.Collision.swap
+#print axioms FrontierResearch.OpenDemand.Reserve.Earn
+#print axioms FrontierResearch.OpenDemand.Reserve.maximum
+#print axioms FrontierResearch.OpenDemand.Reserve.score
+#print axioms FrontierResearch.OpenDemand.Reserve.attained
+#print axioms FrontierResearch.OpenDemand.Reserve.greatest
+#print axioms FrontierResearch.OpenDemand.Reserve.positive
+#print axioms FrontierResearch.OpenDemand.Reserve.initial
+#print axioms FrontierResearch.OpenDemand.Reserve.Deleted
+#print axioms FrontierResearch.OpenDemand.Reserve.Kept
+#print axioms FrontierResearch.OpenDemand.Reserve.deleted
+#print axioms FrontierResearch.OpenDemand.Reserve.forward
+#print axioms FrontierResearch.OpenDemand.Reserve.backward
+#print axioms FrontierResearch.OpenDemand.Reserve.prices
+#print axioms FrontierResearch.OpenDemand.Transport.Source
+#print axioms FrontierResearch.OpenDemand.Transport.eval
+#print axioms FrontierResearch.OpenDemand.Transport.value
+#print axioms FrontierResearch.OpenDemand.Transport.measured
+#print axioms FrontierResearch.OpenDemand.Transport.Replay
+#print axioms FrontierResearch.OpenDemand.Transport.price
+#print axioms FrontierResearch.OpenDemand.Transport.project
+#print axioms FrontierResearch.OpenDemand.Transport.witness
+#print axioms FrontierResearch.OpenDemand.Transport.Seen
+#print axioms FrontierResearch.OpenDemand.Transport.reached
+#print axioms FrontierResearch.OpenDemand.Transport.quadratic
+#print axioms FrontierResearch.OpenDemand.Shield.pad
+#print axioms FrontierResearch.OpenDemand.Shield.head
+#print axioms FrontierResearch.OpenDemand.Shield.clean
+#print axioms FrontierResearch.OpenDemand.Shield.recover
+#print axioms FrontierResearch.OpenDemand.Shield.commute
+#print axioms FrontierResearch.OpenDemand.Shield.wrap
+#print axioms FrontierResearch.OpenDemand.Shield.wrapSub
+#print axioms FrontierResearch.OpenDemand.Shield.wrapClean
+#print axioms FrontierResearch.OpenDemand.Shield.wrapId
+#print axioms FrontierResearch.OpenDemand.Program.erase
+#print axioms FrontierResearch.OpenDemand.Program.gate
+#print axioms FrontierResearch.OpenDemand.Program.block
+#print axioms FrontierResearch.OpenDemand.Program.bound
+#print axioms FrontierResearch.OpenDemand.Program.half
+#print axioms FrontierResearch.OpenDemand.Program.seed
+#print axioms FrontierResearch.OpenDemand.Program.call
+#print axioms FrontierResearch.OpenDemand.Program.cleanHalf
+#print axioms FrontierResearch.OpenDemand.Program.subGate
+#print axioms FrontierResearch.OpenDemand.Program.subBlock
+#print axioms FrontierResearch.OpenDemand.Program.subBound
+#print axioms FrontierResearch.OpenDemand.Program.subHalf
+#print axioms FrontierResearch.OpenDemand.Program.subCall
+#print axioms FrontierResearch.OpenDemand.Program.fire
+#print axioms FrontierResearch.OpenDemand.Program.unroll
+#print axioms FrontierResearch.OpenDemand.Program.useBound
+#print axioms FrontierResearch.OpenDemand.Program.fixed
+#print axioms FrontierResearch.OpenDemand.Program.familyMap
+#print axioms FrontierResearch.OpenDemand.Program.collision
+#print axioms FrontierResearch.OpenDemand.Cut.layers
+#print axioms FrontierResearch.OpenDemand.Cut.stopAt
+#print axioms FrontierResearch.OpenDemand.Cut.subLayers
+#print axioms FrontierResearch.OpenDemand.Cut.noLayer
+#print axioms FrontierResearch.OpenDemand.Cut.another
+#print axioms FrontierResearch.OpenDemand.Cut.decode
+#print axioms FrontierResearch.HiddenDemand.Agreement.Includes
+#print axioms FrontierResearch.HiddenDemand.Agreement.monotone
+#print axioms FrontierResearch.HiddenDemand.Agreement.ordinary
+#print axioms FrontierResearch.HiddenDemand.Agreement.Together
+#print axioms FrontierResearch.HiddenDemand.Agreement.same
+#print axioms FrontierResearch.HiddenDemand.Agreement.pair
+#print axioms FrontierResearch.HiddenDemand.Segments.Path
+#print axioms FrontierResearch.HiddenDemand.Segments.add
+#print axioms FrontierResearch.HiddenDemand.Segments.cost
+#print axioms FrontierResearch.HiddenDemand.Segments.quadratic
+#print axioms FrontierResearch.HiddenDemand.Segments.read
+#print axioms FrontierResearch.HiddenDemand.Slot.Stuck
+#print axioms FrontierResearch.HiddenDemand.Slot.later
+#print axioms FrontierResearch.HiddenDemand.Slot.change
+#print axioms FrontierResearch.HiddenDemand.Slot.At
+#print axioms FrontierResearch.HiddenDemand.Slot.unique
+#print axioms FrontierResearch.HiddenDemand.Slot.par
+#print axioms FrontierResearch.HiddenDemand.Slot.red
+#print axioms FrontierResearch.HiddenDemand.Slot.head
+#print axioms FrontierResearch.HiddenDemand.Slot.path
+#print axioms FrontierResearch.HiddenDemand.Slot.compare
+#print axioms FrontierResearch.HiddenDemand.Slot.meet
+#print axioms FrontierResearch.HiddenDemand.Arity.Form
+#print axioms FrontierResearch.HiddenDemand.Arity.Solves
+#print axioms FrontierResearch.HiddenDemand.Arity.before
+#print axioms FrontierResearch.HiddenDemand.Arity.bind
+#print axioms FrontierResearch.HiddenDemand.Arity.start
+#print axioms FrontierResearch.HiddenDemand.Arity.lift
+#print axioms FrontierResearch.HiddenDemand.Arity.stack
+#print axioms FrontierResearch.HiddenDemand.Arity.stop
+#print axioms FrontierResearch.HiddenDemand.Arity.body
+#print axioms FrontierResearch.HiddenDemand.Arity.pull
+#print axioms FrontierResearch.HiddenDemand.Arity.below
+#print axioms FrontierResearch.HiddenDemand.Arity.found
+#print axioms FrontierResearch.HiddenDemand.Arity.arity
+#print axioms FrontierResearch.HiddenDemand.Arity.terminal

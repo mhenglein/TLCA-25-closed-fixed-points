@@ -4,6 +4,22 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Hidden arguments](research/approaches/A131.md) · [Proof](notes/hidden-demand.md) · [Lean](formal/FrontierResearch/HiddenDemand/Arity.lean) · [Checks](reviews/A131.md)
+
+Under finite count, one unsolvable fixed point forces all inputs to have the same Berarducci tree after one common number of iterations. A131 also counts complete calls before visible or permanently preserved uses. Label transport and the tree proof are ordinary. Arguments repeatedly consumed and returned can still escape the test.
+
+14 December 2026 · [Arguments before substitution](research/approaches/A130.md) · [Proof](notes/open-demand.md) · [Lean](formal/FrontierResearch/OpenDemand/Transport.lean) · [Checks](reviews/A130.md)
+
+A130 gets the quadratic bound with z **free**, for any prescribed closed argument including nonnormal ones. At high depth, reaching z with only z-free arguments of bounded reduct size is impossible under finite count. The semantics of the projected histories are ordinary proofs.
+
+14 December 2026 · [Demanded arguments](research/approaches/A128.md) · [Proof](notes/demanded-seeds.md) · [Lean](formal/FrontierResearch/DemandedSeeds/Growth.lean) · [Checks](reviews/A128.md)
+
+With finite fixed count, a head path in Fⁿ z reaching z must have quadratically many earlier contractions whose argument gives a prescribed closed β-class after filling z by the specified solution. The tag equations, collision and list bound are kernel checked. The projection of head computations is an ordinary proof.
+
+14 December 2026 · [First uses](research/approaches/A126.md) · [Proof](notes/first-uses.md) · [Lean](formal/FrontierResearch/FirstUses/Enclosure.lean) · [Checks](reviews/A126.md)
+
+Open equations on both axes at a fixed stream can coexist with a smaller tree at every finite iterate on Ω. Actual collisions force two chains of brackets around a deep recursive name. The word theorem is kernel checked. The application to reduction histories is ordinary.
+
 14 December 2026 · [One depth above the fixed tree](research/approaches/A125.md) · [Proof](notes/uniform-views.md) · [Lean](formal/FrontierResearch/UniformViews/Cone.lean) · [Checks](reviews/A125.md)
 
 With finite fixed count, one power maps every extension of the fixed Lévy–Longo tree to that tree. The general tree statement is ordinary. Lean checks uniform times on the indicated parameter families and the arity test. The common depth from Ω for an infinite fixed tree remains open.
