@@ -602,6 +602,9 @@ import FrontierResearch.GuardedOccurrences.Exterior
 import FrontierResearch.GuardedOccurrences.Separation
 import FrontierResearch.GuardedOccurrences.Change
 import FrontierResearch.GuardedOccurrences.Copies
+import FrontierResearch.GuardedOccurrences.Relevant
+import FrontierResearch.GuardedOccurrences.Control
+import FrontierResearch.GuardedOccurrences.Observers
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8985,3 +8988,35 @@ import FrontierResearch.GuardedOccurrences.Copies
 #print axioms FrontierResearch.GuardedOccurrences.Copies.omitOne
 #print axioms FrontierResearch.GuardedOccurrences.Copies.all
 #print axioms FrontierResearch.GuardedOccurrences.Copies.onFixed
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.noK
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.after
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.misses
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.missingTerm
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.power
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.allDeep
+#print axioms FrontierResearch.GuardedOccurrences.Relevant.fixed
+#print axioms FrontierResearch.GuardedOccurrences.Control.row
+#print axioms FrontierResearch.GuardedOccurrences.Control.spineI
+#print axioms FrontierResearch.GuardedOccurrences.Control.tagI
+#print axioms FrontierResearch.GuardedOccurrences.Control.loopI
+#print axioms FrontierResearch.GuardedOccurrences.Control.simple
+#print axioms FrontierResearch.GuardedOccurrences.Control.hidden
+#print axioms FrontierResearch.GuardedOccurrences.Control.move
+#print axioms FrontierResearch.GuardedOccurrences.Control.run
+#print axioms FrontierResearch.GuardedOccurrences.Control.split
+#print axioms FrontierResearch.GuardedOccurrences.Control.shape
+#print axioms FrontierResearch.GuardedOccurrences.Control.arg
+#print axioms FrontierResearch.GuardedOccurrences.Control.distinct
+#print axioms FrontierResearch.GuardedOccurrences.Control.infinite
+#print axioms FrontierResearch.GuardedOccurrences.Control.generator
+#print axioms FrontierResearch.GuardedOccurrences.Control.every
+#print axioms FrontierResearch.GuardedOccurrences.Control.hiddenDifferent
+#print axioms FrontierResearch.GuardedOccurrences.Observers.Varies
+#print axioms FrontierResearch.GuardedOccurrences.Observers.occurrence
+#print axioms FrontierResearch.GuardedOccurrences.Observers.survives
+#print axioms FrontierResearch.GuardedOccurrences.Observers.NoReturn
+#print axioms FrontierResearch.GuardedOccurrences.Observers.NoReturn.follows
+#print axioms FrontierResearch.GuardedOccurrences.Observers.pass
+#print axioms FrontierResearch.GuardedOccurrences.Observers.escape
+#print axioms FrontierResearch.GuardedOccurrences.Observers.nonrecurrent
+#print axioms FrontierResearch.GuardedOccurrences.Observers.test
