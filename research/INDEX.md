@@ -368,7 +368,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A091: One zero for every family with two symmetric values](../research/approaches/A091.md) (completed)
   - Owner: unassigned
-  - Next: Can comparing two words with opposite actions exclude a map that passes every individual symmetry test?
+  - Next: A092 separates the two tests. Check the original A071 list separately.
+
+- [A092: Opposite actions can detect a permanent miss](../research/approaches/A092.md) (completed)
+  - Owner: unassigned
+  - Next: Can a reversal with a first-label map pass all opposite-action comparisons from a common depth while some input misses forever?
 
 ## Claims
 

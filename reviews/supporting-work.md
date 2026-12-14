@@ -4,7 +4,7 @@
 
 **Q001 remains open.** All inputs and solutions below are closed unless a proof explicitly introduces a free test variable. Equality of classes means β-conversion. A sequence of different terms alone does not establish infinitely many classes. The [issue log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the exact integrated main commit and its public verification separately from the earlier branch checks.
 
-[Current integration](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
+[Current integration](#opposite-actions) · [Response trees](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
 
 ## Scope and ownership at the first review
 
@@ -178,3 +178,9 @@ The return-laws worker separately released the [#122 note and modules](https://g
 | [#125](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/125#issuecomment-7687634064) · [A091](../research/approaches/A091.md) | [724d128](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/724d1282e719d27f623c070f50c6e7d7d2dcb3af), [387bee7](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/387bee7c3f9c81fd4d16bfe00699cfbb24cee55e) and [final note](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/dd458f2333037ba71efcb235cb0d1a1a42cbbfb4). One selected hit controls all mixed indices. [The reverse implication fails](../research/approaches/A091.md#passing-the-tests-without-entry) for the linked example under its list hypotheses. | The lead keeps the stronger comparison between words with opposite actions, within #122. |
 
 The proofs are pinned independently of the later work. The [shared readback](A090.md#verification) checks 4,044 names. [The integration receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the public merge and hosted checks. Neither result depends on extracting a third fixed point or retaining arbitrary histories in [#88](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/88) or [#89](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/89).
+
+## Opposite actions
+
+14 December 2026 · Lead [#126](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/126) · [A092](../research/approaches/A092.md) · [ordinary proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/da8216946bc7e26139eef2a5e42381e5af1d3949) · [Lean](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/660c7e3f22e35848736a773ca754112cbb112e43) · [verification](A092.md) · [integration log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99).
+
+The [previous update](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7687911395) integrated the one-output test. A different literal list now passes that test at every positive depth but fails the comparison of two opposite actions, even at one fixed index. It has two fixed classes on its data and infinitely many outside. The lead keeps [#122](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) open for actual entry. The [label-range work](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124) remains separate.

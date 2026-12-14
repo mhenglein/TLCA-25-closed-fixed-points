@@ -482,3 +482,9 @@ One additional equation can impose prescribed identifications on all acceptable 
 14 December 2026 · [#122](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) · [#125](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/125) · [Checks](../reviews/A090.md)
 
 [Repeated application](approaches/A090.md) gives the required count if one exact classifier admits reversal and entry for every zero. [The simultaneous test](approaches/A091.md) shows that the first hit at one selected zero has consequences for all indices. The linked classifier of A071 passes all the individual asymmetry tests while missing every outside input forever. Test the stronger inequalities between opposite words under the same hypotheses. Keep [#124](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124) on possible maps between label ranges separate.
+
+### A092 · Comparing two actions after the same number of steps
+
+14 December 2026 · [#126](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/126) · [Proof](approaches/A092.md) · [Checks](../reviews/A092.md)
+
+The further test in [#122, §2](../notes/feedback-return.md#2-a-uniform-cutoff-for-symmetry) can exclude a map passing all individual asymmetry tests. Given a first-label map, one protected mixed input whose first image is fixed already prevents the selected zero from entering. Next look for a reversal which passes all comparisons by opposite maps from some common depth, and check for a permanent miss on a different input.
