@@ -4,6 +4,14 @@
 
 ## Latest supporting results
 
+14 December 2026 · [A necessary third row](research/claims/C031.md) · [Theorem 7](output/pdf/spectrum.pdf#page=6) · [LaTeX](paper/spectrum.tex) · [Lean](formal/FrontierResearch/RowSeeds/Necessary.lean#L49) · [Review](reviews/A086.md)
+
+If Q A fixes exactly A and B, Q B fixes only A and a positive finite count is missing, some third parameter x must give a reachable fixed point of Q x that fails a three-value test. This point may be B. The [two earlier algebras](research/approaches/A086.md#test-on-both-earlier-algebras) have no such obstruction. We have no proof excluding it for actual λ-terms.
+
+14 December 2026 · [One label in two separate theories](research/approaches/A087.md) · [Proof](notes/theory-return.md) · [Independent checks](reviews/A087.md)
+
+Both classifiers in A076 fail to supply even one label satisfying two separate equations at every input. The second passes every mixed test of the first. The direct proposals have infinitely many fixed classes off the data. [Issue 121](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/121) examines arbitrary exact classifiers.
+
 14 December 2026 · [Identifying vertices in a tree of responses](research/approaches/A085.md) · [Conditional Lean result](formal/FrontierResearch/TreeReturn/Criterion.lean#L124) · [Checks](reviews/A085.md)
 
 An algorithm on syntax can satisfy the data instructions and still have answers that no single closed term matches twice on the specified trees. This does not exclude a different algorithm. [Issue 119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) asks about respecting every equation between two inputs.

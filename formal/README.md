@@ -323,3 +323,11 @@ The [FiniteReturn modules](FrontierResearch/FiniteReturn/) support [A080](../res
 ## Partitions of a response tree
 
 [Criterion](FrontierResearch/TreeReturn/Criterion.lean#L124) requires `Avoid` on all prefixes, an exact classifier, all steps from one closed term and separation of all siblings. The label test in `Avoid` is for globally split, stable partitions. See [§8](../notes/tree-return.md#8-what-lean-checks) for the finite argument. [Contrast](FrontierResearch/TreeReturn/Contrast.lean#L78) assumes the stronger `Free` property and rules out two hits on one tree. The construction and transfer to all sufficiently late trees are ordinary proofs. [A085](../research/approaches/A085.md) · [Checks](../reviews/A085.md).
+
+## A selector on every row
+
+[RowSeeds](FrontierResearch/RowSeeds/) uses the two exact fixed sets in [Reverse](FrontierResearch/Forests.lean#L14). [Three](FrontierResearch/RowSeeds/Three.lean#L107) specifies three values of one expression. [Call](FrontierResearch/RowSeeds/Call.lean#L87) distinguishes the two parameters of one recursive call. [Trace](FrontierResearch/RowSeeds/Trace.lean#L135) and [Overlap](FrontierResearch/RowSeeds/Overlap.lean#L74) combine two marks even under binders. If a positive finite size is missing, [outside](FrontierResearch/RowSeeds/Necessary.lean#L49) gives another parameter. Its chosen fixed class may be B. [imageOrSplit](FrontierResearch/RowSeeds/Necessary.lean#L71) keeps the case of distinct preimages of A. See [C031](../research/claims/C031.md).
+
+## A single label under two different assumptions
+
+[TheoryReturn](FrontierResearch/TheoryReturn/) uses two separate extensions of β. [paths](FrontierResearch/TheoryReturn/Exact.lean#L109) characterizes the consequences of one slot equation. [criterion](FrontierResearch/TheoryReturn/Scalar.lean#L68) assumes exactness, the two equations on the chosen data and a universal sequence. [joint](FrontierResearch/TheoryReturn/Consequences.lean#L23) excludes both schedules of A076 under their list hypotheses. [wideCount](FrontierResearch/TheoryReturn/Count.lean#L94) separates the two on-data classes from the infinite total. The [conditional full count](FrontierResearch/TheoryReturn/Consequences.lean#L86) needs both return laws on top of exactness. See [A087](../research/approaches/A087.md).

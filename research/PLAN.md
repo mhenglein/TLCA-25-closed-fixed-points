@@ -452,3 +452,15 @@ At each row test the next inequality and keep every old test valid by storing th
 14 December 2026 · [Issue 116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) · [Result](approaches/A085.md) · [Review](../reviews/A085.md)
 
 Use a finite cyclic prescription to test partitions of the tree. For one closed answering map, preservation of the pair equations requires equal parents to have corresponding equal children when siblings are separated. The constructed algorithm on codes permits every partition, so the same closed term cannot match it twice. This leaves a different completion open. [Issue 119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) asks whether both labels of a compatible rule can respect every added input equation.
+
+### A086 · Nested choices on the other rows
+
+14 December 2026 · [#120](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/120) · [C031](claims/C031.md) · [Review](../reviews/A086.md)
+
+Assuming the reversed rows, failure of any count forces a third parameter outside the two letters. Test the [local version](approaches/A086.md#where-a-failed-test-occurs) next. When two selector calls are nested, a change in the right parameter must sometimes yield a third value. Try to choose a join avoiding such changes at every stop. A claim about fresh tags alone needs a proof covering arbitrary reducts of the parameters.
+
+### A087 · Comparing one label under two equations
+
+14 December 2026 · [#119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) · [A087](approaches/A087.md) · [Review](../reviews/A087.md)
+
+The two lists of A076 fail even when the two input equations are used separately. The [next test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/121) asks for one exact classifier whose label range meets the two congruence classes at every input. Success would leave simultaneous realization by closed terms open.

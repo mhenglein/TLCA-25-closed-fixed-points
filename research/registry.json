@@ -2693,6 +2693,96 @@
       "reviews": [
         "reviews/A085.md"
       ]
+    },
+    {
+      "id": "A086",
+      "title": "Choosing a row before a collision",
+      "status": "completed",
+      "path": "research/approaches/A086.md",
+      "owner": "unassigned",
+      "next_step": "Can two choices at A be joined so the right parameter at every overlap still gives a letter after the opposite edit?",
+      "depends_on": [
+        "C028",
+        "C008",
+        "A079",
+        "A082"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RowSeeds/Three.lean",
+        "formal/FrontierResearch/RowSeeds/Call.lean",
+        "formal/FrontierResearch/RowSeeds/Trace.lean",
+        "formal/FrontierResearch/RowSeeds/Overlap.lean",
+        "formal/FrontierResearch/RowSeeds/Necessary.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf"
+      ],
+      "reviews": [
+        "reviews/A086.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "A necessary third row",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "unassigned",
+      "next_step": "Must some two uniform selectors send all reachable parameters into the set defined by the three prescribed values?",
+      "depends_on": [
+        "A086",
+        "C027",
+        "C028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RowSeeds/Three.lean",
+        "formal/FrontierResearch/RowSeeds/Call.lean",
+        "formal/FrontierResearch/RowSeeds/Trace.lean",
+        "formal/FrontierResearch/RowSeeds/Overlap.lean",
+        "formal/FrontierResearch/RowSeeds/Necessary.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf"
+      ],
+      "reviews": [
+        "reviews/A086.md"
+      ]
+    },
+    {
+      "id": "A087",
+      "title": "Comparing one label in two separate theories",
+      "status": "completed",
+      "path": "research/approaches/A087.md",
+      "owner": "unassigned",
+      "next_step": "Can an exact classifier with a first map on the data meet the two congruence tests at every closed input?",
+      "depends_on": [
+        "C016",
+        "A076",
+        "A083",
+        "A085"
+      ],
+      "evidence": [
+        "notes/theory-return.md",
+        "formal/FrontierResearch/TheoryReturn/Edge.lean",
+        "formal/FrontierResearch/TheoryReturn/Transport.lean",
+        "formal/FrontierResearch/TheoryReturn/Path.lean",
+        "formal/FrontierResearch/TheoryReturn/Exact.lean",
+        "formal/FrontierResearch/TheoryReturn/Read.lean",
+        "formal/FrontierResearch/TheoryReturn/Weight.lean",
+        "formal/FrontierResearch/TheoryReturn/Boundary.lean",
+        "formal/FrontierResearch/TheoryReturn/Stops.lean",
+        "formal/FrontierResearch/TheoryReturn/Separate.lean",
+        "formal/FrontierResearch/TheoryReturn/Wide.lean",
+        "formal/FrontierResearch/TheoryReturn/Anchors.lean",
+        "formal/FrontierResearch/TheoryReturn/Search.lean",
+        "formal/FrontierResearch/TheoryReturn/Scalar.lean",
+        "formal/FrontierResearch/TheoryReturn/Consequences.lean",
+        "formal/FrontierResearch/TheoryReturn/Count.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A087.md"
+      ]
     }
   ]
 }

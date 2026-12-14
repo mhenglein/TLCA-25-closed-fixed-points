@@ -346,6 +346,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a compatible assignment make both labels respect every equation between two inputs?
 
+- [A086: Choosing a row before a collision](../research/approaches/A086.md) (completed)
+  - Owner: unassigned
+  - Next: Can two choices at A be joined so the right parameter at every overlap still gives a letter after the opposite edit?
+
+- [A087: Comparing one label in two separate theories](../research/approaches/A087.md) (completed)
+  - Owner: unassigned
+  - Next: Can an exact classifier with a first map on the data meet the two congruence tests at every closed input?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -467,6 +475,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C030: One array and a cutoff for each inequality](../research/claims/C030.md) (established)
   - Owner: unassigned
   - Next: Can actual β-reductions force a collapse under some periodic assignment despite the cutoff for each pair?
+
+- [C031: A necessary third row](../research/claims/C031.md) (established)
+  - Owner: unassigned
+  - Next: Must some two uniform selectors send all reachable parameters into the set defined by the three prescribed values?
 
 ## Experiments
 
