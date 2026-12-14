@@ -1,30 +1,37 @@
-# Draft · TLCA 25 · Finite interpolation and fixed classes
+# TLCA 25 · Research checkpoint
 
-14 Dec 2026, 13:28 UTC · [Coordination issue #138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Published results](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/main)
+14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/07a8d05d8d09321eab5202bd0114824801ba7bba) · [Coordination issue](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Previous draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/4c4bbae34a0559e1f5c534c7ce1a73478f8f4318)
 
-**Work in progress.** The last reviewed research commit is `1f5d8763fd5c2f00b509ed0d43055505ff6b958b`. This snapshot uses `1f5d8763fd5c2f00b509ed0d43055505ff6b958b` plus the working changes listed below, if any. Treat all additions as provisional. Use the published results for citations.
+Main is at `07a8d05d8d09321eab5202bd0114824801ba7bba`. The research checkout was at `2946a8404d42ca170a157ea2a08b5368b8e710bf` when these files were selected. Use main for citations. Treat any additions below as provisional.
 
 ## Where to resume
 
-Begin with research/approaches/A117.md and the subsequent discussion of A118 and A119 in #138. Check whether the finite interpolation argument survives the extra idempotence requirement. A family of equations alone does not exhibit one closed operator with exactly two fixed classes.
-
-Read the latest issue comments and check ownership before editing. Compare with the latest main branch and any subsequent drafts. Work on a fresh branch. Carry forward only the intended changes.
+Start with research/approaches/A118.md. Check the combined clean replay for the six FiniteInterpolation modules and the review of the ordinary extension in issue 138. The individual checks do not supply a closed representative. Test whether every proposed representative must eventually disagree on some ordinary input.
 
 ## Verification
 
-Run from the repository root with the project's pinned toolchain.
+Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-These are the starting checks. Include any new modules in the relevant audit and replay them before publication. Verify the exact theorem hypotheses, record independent review and update the issue with evidence and limitations. A successful test of the base does not validate unfinished additions.
+The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
 
-## Snapshot contents
+## Differences from main
 
-The following files differ from the last reviewed research commit. Some modules may be incomplete or missing imports, audit entries or tests.
-
+- `STATE.md`
+- `formal/AxiomAudit.lean`
 - `formal/FrontierResearch/FiniteInterpolation/Count.lean`
+- `formal/FrontierResearch/FiniteInterpolation/Main.lean`
+- `formal/FrontierResearch/FiniteInterpolation/Reach.lean`
 - `formal/FrontierResearch/FiniteInterpolation/Sequence.lean`
 - `formal/FrontierResearch/FiniteInterpolation/Thin.lean`
 - `formal/FrontierResearch/FiniteInterpolation/Trial.lean`
+- `formal/audit.json`
+- `notes/finite-interpolation.md`
+- `research/INDEX.md`
+- `research/PLAN.md`
+- `research/approaches/A118.md`
+- `research/registry.json`
+- `reviews/A118.md`

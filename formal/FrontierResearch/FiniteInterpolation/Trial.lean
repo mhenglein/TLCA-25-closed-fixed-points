@@ -17,6 +17,8 @@ variable {C h g w x y t : Closed} {A : Closed → Prop} {n i j : Nat}
 def All (C : Closed) (A : Closed → Prop) := ∀ l : List Closed,
   ∃ h, A h ∧ ∀ w ∈ l, Hit C h w
 
+/-- In addition to the local test, the returned datum's reversal is fixed.
+    In particular a fixed point for reversal after h must itself be fixed by h. -/
 def Good (C h w : Closed) := Hit C h w ∧ Fixed h (L ·ₗ (h ·ₗ w))
 
 theorem transport (e : Beta h g) (d : Beta x y) (b : Good C h x) :
@@ -76,6 +78,8 @@ theorem askStable (c : ClosedUnder A) (C w : Closed) (l : List Closed)
   exact ⟨c f d,fun t i => TwoZeros.transport f (m t i),TwoZeros.transport f b,
     TwoZeros.transport f k,(Beta.app .refl (.app f.symm .refl)).trans (r.trans (.app .refl (.app e .refl)))⟩
 
+/-- Use a pair of a map and a raw name for the reversed answer. The second
+    projection of the waiting pair is an extra argument to the local test. -/
 theorem strengthen (s : Histories.Search A) (c : ClosedUnder A)
     (a : All C A) (w : Closed) : All C (fun h => A h ∧ Good C h w) := by
   intro l
@@ -109,6 +113,8 @@ theorem many (s : Histories.Search A) (c : ClosedUnder A) (a : All C A)
 def FiniteTests (C : Closed) :=
   ∀ l : List Closed, ∃ h, ∀ w ∈ l, Hit C h w
 
+/-- A single program meets all the requests obtained by applying the
+    listed programs to that very program. -/
 theorem self (s : Histories.Search A) (c : ClosedUnder A)
     (a : All C A) (l : List Closed) :
     ∃ h, A h ∧ ∀ t ∈ l, Good C h (t ·ₗ h) := by
@@ -135,6 +141,5 @@ theorem simultaneous (a : FiniteTests C) (l : List Closed) :
     exact ⟨h,trivial,u⟩
   obtain ⟨h,_,t⟩ := self s (fun _ _ => trivial) k l
   exact ⟨h,t⟩
-
 
 end FrontierResearch.FiniteInterpolation.Trial

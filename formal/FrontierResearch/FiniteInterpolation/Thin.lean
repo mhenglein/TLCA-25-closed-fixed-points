@@ -1,7 +1,7 @@
 import FrontierResearch.FiniteInterpolation.Trial
 
-/-! A subsequence can stabilize every searchable question on the written maps.
-    The subsequence need not be computable. -/
+/-! A cofinal choice of indices can stabilize every searchable question on the
+    written maps. It need not be computable or strictly increasing. -/
 namespace FrontierResearch.FiniteInterpolation.Thin
 open T Factor Slots SwapLabels Projection Histories ZeroReturn.Sequence
 open Injective (box fst snd fstBox sndBox)

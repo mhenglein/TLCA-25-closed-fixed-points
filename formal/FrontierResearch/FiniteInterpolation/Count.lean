@@ -39,8 +39,6 @@ theorem ground (q : Nat → Closed) (t d : Closed) :
   rintro ⟨k,h⟩
   exact ⟨k,fun i w => (h i w).trans (constApply _ _).symm⟩
 
-
-
 theorem one (m : Good C h x) (k : Fixed (after h) x) :
     InRange C x ∧ Fixed L x := by
   have u := (afterApply h x).symm.trans k
@@ -65,7 +63,7 @@ theorem survives (a : Runs C q) (d : InRange C x) (s : Fixed L x)
 theorem test (t d : Closed) :
     Histories.Search (fun h : Closed => Beta (t ·ₗ h) d) := by
   obtain ⟨f,k,u⟩ := TestPair.eq (TestPair.app (lit t) first) (lit d)
-  exact ⟨fun x z => f (Data.D.p x (Data.syntaxOf d)) z,
+  exact ⟨fun x u => f (Data.D.p x (Data.syntaxOf d)) u,
     k.two (.pair (.left .input) (.fixed _)) (.right .input),fun x => u x d⟩
 
 theorem exhaust (r : Realizes n C) (s : Stable q) (a : Runs C q) (t : Closed) :
@@ -93,5 +91,40 @@ theorem separate (r : Realizes n C) (q : Nat → Closed) (i j : Fin (n+1))
     (e : Same q (const (pointAt C i)) (const (pointAt C j))) : i = j :=
   pointAtDistinct r _ _ ((names _ _ _).mp e)
 
+def call (t : Closed) : Closed :=
+  lam (L ·ₗ (var none ·ₗ (ren some t ·ₗ var none)))
+
+theorem callRun (t h : Closed) :
+    Beta (call t ·ₗ h) (L ·ₗ (h ·ₗ (t ·ₗ h))) := by
+  apply Beta.trans .root
+  simp only [sub,plug,cancel]
+  exact .refl
+
+theorem squareStep (m : Good C h x) :
+    Beta (after h ·ₗ (after h ·ₗ x)) (h ·ₗ x) :=
+  (afterApply _ _).trans ((Beta.app .refl ((Beta.app .refl (afterApply _ _)).trans
+    m.2)).trans (involution m.1.1).2)
+
+theorem idempotent (m : Good C h x) (u : Good C h (L ·ₗ (h ·ₗ x))) :
+    Fixed h (h ·ₗ x) := by
+  have e := (Beta.app (Beta.refl (m := (L : Closed))) m.2).trans (involution m.1.1).2
+  exact (Beta.app .refl e.symm).trans (u.2.trans e)
+
+/-- Querying the same test at the reversed answer supplies idempotence
+    also at the unreversed answer. -/
+theorem full (a : Runs C q) (t : Closed) : Late fun i =>
+    let h := q i
+    let x := t ·ₗ h
+    Fixed h (h ·ₗ x) ∧
+    Beta (after h ·ₗ (after h ·ₗ x)) (h ·ₗ x) ∧
+    Beta (after h ·ₗ (after h ·ₗ (after h ·ₗ x))) (after h ·ₗ x) := by
+  obtain ⟨k,d⟩ := bothLate (a t) (a (call t))
+  refine ⟨k,?_⟩
+  intro i b
+  obtain ⟨m,u⟩ := d i b
+  have e := idempotent m (transport .refl (callRun _ _) u)
+  have v := squareStep m
+  exact ⟨e,v,(Beta.app .refl v).trans ((afterApply _ _).trans
+    ((Beta.app .refl e).trans (afterApply _ _).symm))⟩
 
 end FrontierResearch.FiniteInterpolation.Count

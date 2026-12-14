@@ -3632,6 +3632,33 @@
       "reviews": [
         "reviews/A117.md"
       ]
+    },
+    {
+      "id": "A118",
+      "title": "Finite return tests and a count with a varying parameter",
+      "status": "completed",
+      "path": "research/approaches/A118.md",
+      "owner": "unassigned",
+      "next_step": "Can every finite tuple pass for an exact classifier admitting no retraction?",
+      "depends_on": [
+        "A062",
+        "A083",
+        "A101",
+        "A115",
+        "C016"
+      ],
+      "evidence": [
+        "notes/finite-interpolation.md",
+        "formal/FrontierResearch/FiniteInterpolation/Trial.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Thin.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Sequence.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Count.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Reach.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A118.md"
+      ]
     }
   ]
 }

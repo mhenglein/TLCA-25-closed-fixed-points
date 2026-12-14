@@ -365,6 +365,12 @@ import FrontierResearch.PeriodAmplification.Cell
 import FrontierResearch.PeriodAmplification.Packets
 import FrontierResearch.PeriodAmplification.Cycle
 import FrontierResearch.PeriodAmplification.Main
+import FrontierResearch.FiniteInterpolation.Trial
+import FrontierResearch.FiniteInterpolation.Thin
+import FrontierResearch.FiniteInterpolation.Sequence
+import FrontierResearch.FiniteInterpolation.Count
+import FrontierResearch.FiniteInterpolation.Reach
+import FrontierResearch.FiniteInterpolation.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6317,3 +6323,58 @@ import FrontierResearch.PeriodAmplification.Main
 #print axioms FrontierResearch.PeriodAmplification.Main.iff
 #print axioms FrontierResearch.PeriodAmplification.Main.allFixed
 #print axioms FrontierResearch.PeriodAmplification.Main.uniform
+#print axioms FrontierResearch.FiniteInterpolation.Trial.All
+#print axioms FrontierResearch.FiniteInterpolation.Trial.Good
+#print axioms FrontierResearch.FiniteInterpolation.Trial.transport
+#print axioms FrontierResearch.FiniteInterpolation.Trial.image
+#print axioms FrontierResearch.FiniteInterpolation.Trial.hit
+#print axioms FrontierResearch.FiniteInterpolation.Trial.good
+#print axioms FrontierResearch.FiniteInterpolation.Trial.coincide
+#print axioms FrontierResearch.FiniteInterpolation.Trial.Ask
+#print axioms FrontierResearch.FiniteInterpolation.Trial.ask
+#print axioms FrontierResearch.FiniteInterpolation.Trial.askStable
+#print axioms FrontierResearch.FiniteInterpolation.Trial.strengthen
+#print axioms FrontierResearch.FiniteInterpolation.Trial.many
+#print axioms FrontierResearch.FiniteInterpolation.Trial.FiniteTests
+#print axioms FrontierResearch.FiniteInterpolation.Trial.self
+#print axioms FrontierResearch.FiniteInterpolation.Trial.simultaneous
+#print axioms FrontierResearch.FiniteInterpolation.Thin.Late
+#print axioms FrontierResearch.FiniteInterpolation.Thin.Often
+#print axioms FrontierResearch.FiniteInterpolation.Thin.either
+#print axioms FrontierResearch.FiniteInterpolation.Thin.thin
+#print axioms FrontierResearch.FiniteInterpolation.Thin.Stable
+#print axioms FrontierResearch.FiniteInterpolation.Thin.settle
+#print axioms FrontierResearch.FiniteInterpolation.Thin.finite
+#print axioms FrontierResearch.FiniteInterpolation.Thin.bothLate
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.Runs
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.listed
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.forward
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.constant
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.back
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.limit
+#print axioms FrontierResearch.FiniteInterpolation.Sequence.leaves
+#print axioms FrontierResearch.FiniteInterpolation.Count.Same
+#print axioms FrontierResearch.FiniteInterpolation.Count.Solves
+#print axioms FrontierResearch.FiniteInterpolation.Count.names
+#print axioms FrontierResearch.FiniteInterpolation.Count.ground
+#print axioms FrontierResearch.FiniteInterpolation.Count.one
+#print axioms FrontierResearch.FiniteInterpolation.Count.agrees
+#print axioms FrontierResearch.FiniteInterpolation.Count.survives
+#print axioms FrontierResearch.FiniteInterpolation.Count.test
+#print axioms FrontierResearch.FiniteInterpolation.Count.exhaust
+#print axioms FrontierResearch.FiniteInterpolation.Count.separate
+#print axioms FrontierResearch.FiniteInterpolation.Count.call
+#print axioms FrontierResearch.FiniteInterpolation.Count.callRun
+#print axioms FrontierResearch.FiniteInterpolation.Count.squareStep
+#print axioms FrontierResearch.FiniteInterpolation.Count.idempotent
+#print axioms FrontierResearch.FiniteInterpolation.Count.full
+#print axioms FrontierResearch.FiniteInterpolation.Reach.ignore
+#print axioms FrontierResearch.FiniteInterpolation.Reach.fails
+#print axioms FrontierResearch.FiniteInterpolation.Reach.cover
+#print axioms FrontierResearch.FiniteInterpolation.Main.CountAt
+#print axioms FrontierResearch.FiniteInterpolation.Main.criterion
+#print axioms FrontierResearch.FiniteInterpolation.Main.dichotomy
+#print axioms FrontierResearch.FiniteInterpolation.Main.Represents
+#print axioms FrontierResearch.FiniteInterpolation.Main.recovery
+#print axioms FrontierResearch.FiniteInterpolation.Main.exactCount
+#print axioms FrontierResearch.FiniteInterpolation.Main.representable
