@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Stationary pairs and list costs](research/approaches/A143.md) · [Proof](notes/late-sources.md) · [Lean](formal/FrontierResearch/LateSources/Result.lean) · [Checks](reviews/A143.md)
+
+With a common source bound the [A124 shift](notes/two-coordinate.md) has infinitely many proper two-cycles and infinitely many stationary classes. If the full diagonal has common value k, even the cheaper projection of an end equal to ⟨k,k⟩ has no computable cost bound by list index. The running maximum eventually exceeds every total computable function. The effective construction and growth proof are ordinary. Whether a full diagonal admits a proper two-cycle remains open.
+
 14 December 2026 · [Equations at a free fixed point](research/approaches/A140.md) · [Proof](notes/open-fixed-equations.md) · [Lean](formal/FrontierResearch/OpenFixedEquations/Runs.lean) · [Checks](reviews/A140.md)
 
 A uniform tagged call tests equations at every open solution. On the auxiliary image obtained by precomposing with that call, two local tests imply a retraction. At any positive n those tests eventually fail throughout an A118 run. The implication to the original data is open.

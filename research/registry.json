@@ -3347,6 +3347,32 @@
       ]
     },
     {
+      "id": "A143",
+      "title": "Stationary pairs and the cost of reading a list entry",
+      "status": "completed",
+      "path": "research/approaches/A143.md",
+      "owner": "unassigned",
+      "next_step": "Can one force cheap sources just for comparisons of the two stationary programs on a full list?",
+      "depends_on": [
+        "A048",
+        "A124",
+        "A127",
+        "A129",
+        "A136",
+        "C003",
+        "C016",
+        "C021"
+      ],
+      "evidence": [
+        "notes/late-sources.md",
+        "formal/FrontierResearch/LateSources/Result.lean",
+        "formal/FrontierResearch/LateSources/Entries.lean"
+      ],
+      "reviews": [
+        "reviews/A143.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

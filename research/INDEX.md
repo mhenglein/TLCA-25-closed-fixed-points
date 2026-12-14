@@ -562,6 +562,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?
 
+- [A143: Stationary pairs and the cost of reading a list entry](../research/approaches/A143.md) (completed)
+  - Owner: unassigned
+  - Next: Can one force cheap sources just for comparisons of the two stationary programs on a full list?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
