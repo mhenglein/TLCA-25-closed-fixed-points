@@ -1,0 +1,250 @@
+% Standalone source. Build in this directory with Tectonic 0.17.0.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode spectrum.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A condition for all positive finite fixed-point counts},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\bne}{\ne_{\beta}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{cf8ff2aa68ffd3a14aa95e55f1cfc71e1c092cd4}
+\newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Spectrum.lean\#L#1}{\texttt{#2}}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\id}{\mathrm{I}}
+\title{A condition for all positive finite fixed-point counts}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 14 December 2026}
+\begin{document}
+\maketitle
+
+\section{Two sets of solutions}
+
+Suppose a choice between $A$ and $B$ can be repeated until the first
+$B$, after which only $B$ is possible. A chain of length $m$ has $m+1$
+outcomes. We give a closed $\lambda$-term whose entire fixed set would
+implement this count, under one condition on a binary term $Q$.
+
+Use finite untyped $\lambda$-terms. All parameters and solutions are
+closed. Write $\fix(F)$ for the classes of $X$ with $F X\beq X$ under
+$\beta$-conversion alone, including reduction under binders. We use
+representatives to name classes and call $Q\,a$ the row at $a$. Write $Q\,a\,x$ for $(Q\,a)\,x$.
+
+\begin{theorem}\label{main}
+Let $A\bne B$. Suppose
+\begin{equation}\label{rows}
+    \fix(Q\,A)=\{A,B\},\qquad \fix(Q\,B)=\{B\}.
+\end{equation}
+For every $m\ge 0$ a closed term has precisely $m+1$ fixed classes.
+They encode the words $A^jB^{m-j}$ for $0\le j\le m$.
+\end{theorem}
+
+For example, length two gives $AA,AB,BB$. The missing word $BA$
+would require $Q\,B\,A\beq A$. To exclude all other closed terms we
+will show that each solution is convertible to a word, including any
+solution initially presented in a different form.
+
+\paragraph{Status of the question.}
+Intrigila asks which counts occur \cite{tlca}. Every closed $F$ has a
+fixed point $D D$ where $D=\lambda x.F(x x)$. Finite syntax gives an upper bound of
+$\aleph_0$. Constants give one class and the identity fixes all Church
+numerals, distinct by confluence. Intrigila and Biasone \cite{ib}
+prove the one-or-infinite alternative when a normal fixed point exists.
+Manzonetto et al.\ \cite[Theorem 3.6]{mpss} prove the version allowing
+open solutions.
+
+We do not know if \eqref{rows} is realizable. An example with two
+fixed classes alone would give powers of two by taking independent
+products. Indeed, update each component of an $r$-tuple
+independently by that same term, using the projections of Section~2
+on nested pairs with a fixed end marker. Every fixed input is a tuple
+because it equals its output. Each of its $r$ letters has two choices,
+and projection separates all $2^r$ possibilities. This calculation
+alone misses three.
+
+The second equality in \eqref{rows} is extra information.
+A positive answer for these two rows would settle the entire count
+question.
+
+\newpage
+\section{The construction and its converse}
+
+Write $\pair{x}{t}=\lambda s.s\,x\,t$ with $s$ fresh. The projections
+$p$ and $q$ apply their input to $\lambda u v.u$ and $\lambda u v.v$,
+respectively. Thus two pairs are convertible precisely when their
+corresponding entries are convertible. Let $\id=\lambda x.x$. Define $C_m$ by the following finite recursion.
+\begin{align*}
+ C_0 &= \lambda a z.\id,\\
+ C_{m+1} &= \lambda a z.\pair{Q\,a\,(p z)}{C_m\,(p z)\,(q z)}.
+\end{align*}
+Encode the empty word by $\id$. Write $\pair{x}{t}$ for the word
+with first letter $x$ and encoded tail $t$.
+
+\begin{lemma}\label{step}
+For every closed $a$ and $z$, we have $z\in\fix(C_{m+1}\,a)$ exactly
+when there are $x,t$ such that
+\[
+ z\beq\pair{x}{t},\qquad x\in\fix(Q\,a),\qquad t\in\fix(C_m\,x).
+\]
+\end{lemma}
+\begin{proof}
+A solution is convertible to its displayed output pair. Applying $p$
+and $q$ shows that $x=p z$ and $t=q z$ satisfy the two equations.
+Substituting these equations back into the output shows
+$z\beq\pair{x}{t}$. Conversely the two equations reduce the output
+on the pair to that pair up to conversion. Congruence transfers
+fixedness to $z$. The projection argument requires fixedness of the input.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At length zero each parameter gives just $\id$. With parameter $B$
+the lemma forces the first letter to be $B$ and leaves the same
+parameter for the tail. Thus there is just the all-$B$ word.
+With parameter $A$ one may start with $B$, forcing that same tail,
+or start with $A$ and use any shorter word for parameter $A$.
+This proves by induction that exactly the stated words occur.
+At the first differing letter, repeated second projections followed
+by a first projection give $A$ and $B$. The words are therefore
+pairwise inequivalent.
+\end{proof}
+
+\begin{lemma}\label{converse}
+For $A\bne B$, \eqref{rows} is equivalent to the assertion that
+among \emph{all} closed $x,y$, the pairs for which
+$\pair{x}{\pair{y}{\id}}\in\fix(C_2\,A)$ are exactly
+$(A,A),(A,B),(B,B)$ up to conversion.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{step} these pairs satisfy $x\in\fix(Q\,A)$ and
+$y\in\fix(Q\,x)$. Every such $x$ has a continuation. Take $y=D D$ for $D=\lambda r.Q\,x\,(r r)$. Reading the first entries
+of the three pairs now gives exactly $\fix(Q\,A)$. Reading the
+continuations of $B$ gives $\fix(Q\,B)$. The forward implication
+follows from the same two tests.
+\end{proof}
+
+\newpage
+\section{A test using iterates}
+
+Write $F^0z=z$ and $F^{j+1}z=F(F^jz)$. Suppose $A\bne B$ and a
+closed $P$ satisfies, for some $d,n\ge 0$ and every closed $z$,
+\begin{equation}\label{delay}
+ P\,A\,z\beq F^d z,\qquad P\,B\,(F^n z)\beq B.
+\end{equation}
+These are the two equations needed from the project's
+\href{\repo/blob/\rev/notes/axes.md\#the-two-proofs}{one-sided erasure test},
+after interchanging the arguments of $P$ if needed. Only the displayed
+closed instances are used here.
+
+\begin{lemma}\label{depth}
+For $t\ge n$ put $Q_t=\lambda a y.P\,a\,(F^t y)$. The two equalities
+in \eqref{rows} hold for $Q_t$ if and only if
+$\fix(F^{t+d})=\{A,B\}$.
+\end{lemma}
+\begin{proof}
+In the first row the result on $y$ is $F^d(F^t y)$. In the second
+row write $F^t y=F^n(F^{t-n}y)$ and apply \eqref{delay}. The second
+row is therefore constant at $B$. This proves both implications.
+\end{proof}
+
+\begin{corollary}\label{cube}
+Suppose $\fix(F)=\{A,B\}$ and $F^3 z\beq F z$ for all closed $z$.
+If \eqref{delay} holds, every positive finite count occurs.
+\end{corollary}
+\begin{proof}
+Every positive odd iterate agrees with $F$ on closed inputs by
+induction, using the cube equality to remove two applications.
+Taking $t=2n+d+1$ gives $t+d=2(n+d)+1$. Apply
+Lemma~\ref{depth} and Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{Why parity matters.}
+Suppose $R$ is a closed retraction onto a set $D$ of closed classes.
+This means $R$ always lands in $D$ and fixes every member of $D$.
+Let $L$ act as an involution on $D$ with exactly two fixed classes
+there. For $F=\lambda z.L(R z)$, every output belongs to $D$,
+and on $D$ the map acts as $L$. Thus $F^2 z\beq R z$, $F^3 z\beq F z$
+and $F$ has exactly those two fixed classes. Every positive even
+iterate fixes \emph{all} of $D$, including both ends of each proper
+two-cycle. Such a cycle adds two unwanted classes in Lemma~\ref{depth}.
+
+Our \href{\repo/blob/\rev/output/pdf/slots.pdf}{invariant range construction}
+provides an involution with the stated restricted count and infinitely
+many proper two-cycles. It leaves the existence of $R$ open. Even a
+retraction would still leave the equations for $P$ to prove.
+
+\paragraph{If the singleton points the other way.}
+Suppose $\fix(Q\,A)=\{A,B\}$ but $\fix(Q\,B)=\{A\}$. Then $BA$ occurs
+and $BB$ is excluded. A closed $H$ interchanging $A$ and $B$ repairs
+the orientation. Set $Q'=\lambda x.Q(Hx)$ and start at $B$. Now
+$\fix(Q'\,B)=\{A,B\}$ and $\fix(Q'\,A)=\{A\}$, as required with the
+letters exchanged. For instance, if $Q\,B$ is constant at $A$, take
+$H=\lambda x.Q\,x\,B$. Mere uniqueness of a fixed point of $Q\,B$
+does not say what $Q\,B\,B$ is.
+
+\newpage
+\section{Why the two-letter table is insufficient}
+
+Let $B=\lambda u v.u$, $A=\lambda u v.v$ and $Q=\lambda x.x\,B$.
+The selectors are distinct normal forms. On the two letters the
+normal term $Q$ gives this table with the parameter on the left.
+\[
+\begin{array}{c|cc}
+Q & A & B\\ \hline
+ A & A & B\\
+ B & B & B
+\end{array}
+\]
+Yet $Q\,A\beq\id$ and $Q\,B\beq\lambda v.B$. The second row has the
+required unique fixed class. The first row fixes \emph{every} closed
+term. At length $m+1$ take an arbitrary first letter $x$,
+choose a fixed point of $C_m\,x$ by self-application, and form their
+pair. Lemma~\ref{step} makes this a solution of length $m+1$.
+Different Church numerals as first letters give infinitely many
+distinct classes. This example also checks the converse in
+Lemma~\ref{converse}. Testing only the four pairs of letters overlooks
+additional first entries.
+
+The remaining problem is to construct two exact rows or to rule them
+out. Ruling them out would exclude this construction alone. The
+argument supplies no reduction from an arbitrary two-class example
+to these rows.
+
+\section{Lean verification}
+
+The proofs use Lean 4.33.1 with finite syntax and conversion under
+binders. At revision \texttt{cf8ff2a} in
+\href{\repo/blob/\rev/formal/FrontierResearch/Spectrum.lean}{\texttt{Spectrum.lean}},
+\lean{35}{stepIff} proves Lemma~\ref{step}. The declarations
+\lean{82}{distinct}, \lean{97}{classify} and \lean{117}{every} prove
+the exact count using representatives indexed by $\mathrm{Fin}(m+1)$.
+The converse uses \lean{130}{lengthTwo} and \lean{142}{criterion}.
+
+The iterate test, odd powers, and the application to the particular
+retraction problem are \lean{193}{depthIff}, \lean{212}{odd},
+\lean{220}{fromCube} and \lean{229}{reversal}. Their hypotheses include
+the required equations. The change of orientation is \lean{260}{otherWay}.
+The explicit counterexample uses
+\lean{288}{parameters} and \lean{297}{tableControl}. Its separating
+family uses the normal forms $\lambda x.x(x(\cdots x))$ with different
+numbers of occurrences of $x$. The file constructs the chains and
+checks the implications. It does not construct a witness to \eqref{rows}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{tlca} B. Intrigila. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{How many fixed points can a combinator have?}
+TLCA 25 (2014).
+\bibitem{ib} B. Intrigila and E. Biasone. \href{https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/on-the-number-of-fixed-points-of-a-combinator-in-lambda-calculus/54D130CA960CB5E191A7C6FB9B97181D}{On the number of fixed points of a combinator in lambda calculus}. \emph{MSCS} 10 (2000), 595--615.
+\bibitem{mpss} G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf}{The fixed point property and a technique to harness double fixed point combinators}.
+\emph{J. Logic Comput.} 29 (2019), 831--880.
+\end{thebibliography}
+\end{document}
