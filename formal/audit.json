@@ -35900,6 +35900,75 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.coords",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.request",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.probe",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.unfolds",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.second",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.separate",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.fixes",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.incompatible",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.individually",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TwoInputs.together",
+      "module": "FrontierResearch.TwoInputs",
+      "allowed_axioms": []
     }
   ]
 }

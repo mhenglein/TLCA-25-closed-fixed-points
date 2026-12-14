@@ -290,6 +290,7 @@ import FrontierResearch.OneContext.Distance
 import FrontierResearch.OneContext.Certificate
 import FrontierResearch.OneContext.Control
 import FrontierResearch.OneContext.Local
+import FrontierResearch.TwoInputs
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5324,3 +5325,13 @@ import FrontierResearch.OneContext.Local
 #print axioms FrontierResearch.OneContext.Local.Constants
 #print axioms FrontierResearch.OneContext.Local.localConstant
 #print axioms FrontierResearch.OneContext.Local.onlyOne
+#print axioms FrontierResearch.TwoInputs.coords
+#print axioms FrontierResearch.TwoInputs.request
+#print axioms FrontierResearch.TwoInputs.probe
+#print axioms FrontierResearch.TwoInputs.unfolds
+#print axioms FrontierResearch.TwoInputs.second
+#print axioms FrontierResearch.TwoInputs.separate
+#print axioms FrontierResearch.TwoInputs.fixes
+#print axioms FrontierResearch.TwoInputs.incompatible
+#print axioms FrontierResearch.TwoInputs.individually
+#print axioms FrontierResearch.TwoInputs.together
