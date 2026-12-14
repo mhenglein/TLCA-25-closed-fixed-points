@@ -540,6 +540,7 @@ import FrontierResearch.PassiveParameters.Project
 import FrontierResearch.PassiveParameters.Collapse
 import FrontierResearch.PassiveParameters.Budget
 import FrontierResearch.PassiveParameters.Finite
+import FrontierResearch.PassiveParameters.Controls
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8380,3 +8381,12 @@ import FrontierResearch.PassiveParameters.Finite
 #print axioms FrontierResearch.PassiveParameters.Finite.late
 #print axioms FrontierResearch.PassiveParameters.Finite.misses
 #print axioms FrontierResearch.PassiveParameters.Finite.infiniteOfReturns
+#print axioms FrontierResearch.PassiveParameters.Controls.recurrent
+#print axioms FrontierResearch.PassiveParameters.Controls.tagRed
+#print axioms FrontierResearch.PassiveParameters.Controls.tagReturn
+#print axioms FrontierResearch.PassiveParameters.Controls.arbitraryContents
+#print axioms FrontierResearch.PassiveParameters.Controls.exampleOp
+#print axioms FrontierResearch.PassiveParameters.Controls.exampleInfinite
+#print axioms FrontierResearch.PassiveParameters.Controls.exampleRed
+#print axioms FrontierResearch.PassiveParameters.Controls.noExampleI
+#print axioms FrontierResearch.PassiveParameters.Controls.universalExample

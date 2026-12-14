@@ -55803,6 +55803,79 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.recurrent",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.tagRed",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.tagReturn",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.arbitraryContents",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.exampleOp",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.exampleInfinite",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.exampleRed",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.noExampleI",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PassiveParameters.Controls.universalExample",
+      "module": "FrontierResearch.PassiveParameters.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
