@@ -111,6 +111,8 @@ Project along the chain, counting one for structural steps and zero at a whole r
 
 For pending list programs the same argument reads two last arguments which are away and normalize to markers. If the application at the start has no shape, the path stays structural at the root. Otherwise the path carries shapes to the end and the last argument of each endpoint application is its second cell. Project that position. Normal markers related in θ are literally the same by replay and rigidity. See [Catalog.lastApp and markers](../formal/FrontierResearch/LabelFibers/Catalog.lean).
 
+For instance, T(a,b) K reduces to λy.T(b,a), while T(a,b) K′ reduces to λy.y. The selectors do not return a and b. Recovery of the two entries from a β-equality of slots does not permit cancellation in the larger theory θ.
+
 For B(z) with z zero one may use **any** opposite slot. Its entries z K, z K′ are zeros. Every reduct retains the last selector and a zero operator. Neither side can be a shape since a shape reaches an abstraction. Hence a θ-comparison of the two entries would compare distinct normal selectors. Also neither entry can be θ-equivalent to any term reaching a binder. Replay to a binder on that side would require the zero to reach one. See [Probe](../formal/FrontierResearch/LabelFibers/Probe.lean).
 
 ## 5. Reading two lists with the data equations
@@ -184,9 +186,11 @@ Enumerate all closed syntax Yᵢ. Modify [the delay construction](suffix-return.
 * If Yᵢ = Yⱼ is witnessed with j < i, return Nⱼ.
 * If Nᵢ reaches an abstraction, return Ω.
 
-Use fair search and a fixed tie rule. To obtain the syntax effectively at each i use the [totalizer and recursion theorem](general-return.md#choosing-the-two-hidden-arguments). With earlier syntax fixed, let w(e) totalize program e on e as a closed term. Compile the search using w(e) for Nᵢ. Take the effective program fixed point e for that compiler and use Nᵢ = w(e). The compiler needs syntax only. It never runs the unbounded search to produce a code.
+Use fair search and a fixed tie rule. To obtain the syntax effectively at each i use the [totalizer and recursion theorem](general-return.md#choosing-the-two-hidden-arguments). Fix i, Yᵢ and the syntax of N₀,…,Nᵢ₋₁. Let w(e) totalize program e on e as a closed term. The compiler at this i sends e to a program that ignores its input and performs the three searches with these fixed parameters, using w(e) for Nᵢ. Take its effective program fixed point eᵢ and set Nᵢ = w(eᵢ). The compiler needs syntax only. It never runs the unbounded search to produce a code.
 
-The last alternative cannot win since its own success would give a binder reduct of a term equal to Ω. In a slot class every search halts and every path through earlier indices ends in a slot witness. Slot recovery makes all answers agree coordinatewise. In a non-slot class every index after the least points to an earlier index. At the least index there is no success and no abstraction reduct. Thus all Nᵢ in this class are zeros in one β-class. Assign (Nᵢ K,Nᵢ K′) at Yᵢ and close the graph under coordinatewise β and input β. This gives exactly the properties stated. No closed map recovering the entries of T has been assumed.
+If the last alternative won, its certificate would give an abstraction reduct of Nᵢ, and the return value at this same i would imply Nᵢ =β Ω. Every reduct of an abstraction is an abstraction. The only reduct of Ω is Ω. Confluence therefore excludes this outcome, including a tie broken in its favor.
+
+In a slot class every search halts and every path through earlier indices ends in a slot witness. Slot recovery makes all answers agree coordinatewise. In a non-slot class every index after the least points to an earlier index. At the least index there is no success and no abstraction reduct. Thus all Nᵢ in this class are zeros in one β-class. Assign (Nᵢ K,Nᵢ K′) at Yᵢ and close the graph under coordinatewise β and input β. This gives exactly the properties stated. No closed map recovering the entries of T has been assumed.
 
 ### Printing the extra links
 
@@ -228,7 +232,7 @@ Write L Rᵢ for composition. **First pair.** For the enlarged and combined list
 
 Call X admitted if it equals a slot with a permitted first entry. M X is a label exactly on the admitted inputs, where the full joint law holds by §5. To see necessity take a common reduct of J(A(X)) and J(D₀(p)). By [link extraction](../formal/FrontierResearch/Links.lean) the first nontrivial edge leaving A(X) must be a strictly smaller join with a listed endpoint or the other source. Indeed A(X) is an abstraction, so cannot be a literal endpoint program. A pending program cannot join it. Projection of exposed tags forces index 1, excluding the other source and all other kinds of endpoints. Thus X joins a permitted slot. This also excludes every unsolvable input.
 
-Any fixed point of L R₁ on these admitted inputs belongs to D and is therefore Z(a₀) or Z(a₁). Both work. To count outside, take the literal expressions
+Any fixed point of L R₁ on these admitted inputs belongs to D and is therefore Z(a₀) or Z(a₁). Both work. **This count of two is restricted to admitted inputs.** We now exhibit infinitely many fixed classes outside that set. Take the literal expressions
 
     P′(x) = T(J(B′(x)),J(A(x))),
     d′ = λw t.P′(w w t),      Yᵢ = d′ d′ eᵢ.
@@ -281,7 +285,7 @@ Now take a chain of minimal (length, sum of endpoint sizes) in lexicographic ord
 
 * If both are original we have m(p) ≡ m(q) in θ.
 * If just one has advanced, project the first component to compare H Y with k of the other index. Pending H cannot match a pair. Exposed H gives a first-field comparison of J A₀(Y) with J D of the other index. The second point above and exclusion 1 would compare a Church pair with I.
-* If both have advanced, project to H Y against H Y′. In two pending states project the argument. In two exposed states project the first field, use the first classifier reading and project A₀ twice. In either case we obtain a chain of the same length between reducts of Y and Y′ with smaller sum. Project the first entries by §4 since the actual calls are away. Either this gives length unchanged and even smaller sum, or strictly shorter length after further reduction. Both calls are reachable from the original calls, contradicting minimality.
+* If both have advanced, project to H Y against H Y′. A pending gate and an exposed gate cannot compare. The former is an application clear of slot shapes and the latter is a Church pair abstraction. Two pending gates give a comparison of the arguments. For two exposed gates project the first field, giving the two J calls. Again, a pending and an exposed call cannot compare. For two pending calls take the last arguments. For two exposed calls use the first classifier reading. Project A₀ twice. In all surviving cases we obtain a chain of the same length between reducts of Y and Y′ with smaller sum. Project the first entries by §4 since the actual calls are away. Either this gives length unchanged and even smaller sum, or strictly shorter length after further reduction. Both calls are reachable from the original calls, contradicting minimality.
 
 Thus m(p) ≡ m(q). Project to the first key and its second field. By congruence with the projections we can now compare J′ D(p) with J′ D(q) in θ.
 
