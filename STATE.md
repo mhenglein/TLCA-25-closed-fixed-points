@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Equal powers and arbitrarily late returns](research/approaches/A120.md) · [Proof](notes/periodic-open.md) · [Lean](formal/FrontierResearch/PeriodicOpen/Lift.lean) · [Checks](reviews/A120.md)
+
+A single closed transformation preserves all fixed classes, periods and comparisons of sufficiently late iterates, yet no two powers of the result agree on every closed input. This holds even for a constant starting operator, where all orbits eventually reach the same fixed class. Separate bounded reduction tests distinguish open equations from closed ones.
+
 14 December 2026 · [Two answers per row](research/approaches/A117.md) · [Proof](notes/two-valued-families.md) · [Checks](reviews/A117.md)
 
 Two simultaneous closed equations and one operation on codes give the same two answers at every parameter. Any invariant selector computes the halting set, excluding one closed family on those answers. A second example has one closed selector and every deviation computes the halting set. These ordinary results leave the individual count open.

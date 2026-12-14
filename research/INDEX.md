@@ -470,6 +470,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one closed family force the second answer to elude all computable invariant selectors?
 
+- [A120: Equal powers and arbitrarily late returns](../research/approaches/A120.md) (completed)
+  - Owner: unassigned
+  - Next: If every complete orbit has period dividing two, do two fixed classes force infinitely many?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
