@@ -686,3 +686,11 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ## 14 December 2026 · Complete calls and hidden arguments
 
 [A131](approaches/A131.md) extends the bound to four components and allows descent into an argument behind a permanently stuck function. With finite fixed count, a high use forces solvability and hence a uniform Berarducci tree bound in the unsolvable case. Test whether the argument can be followed through repeated consumption and return, including a head with no stable application.
+
+## 14 December 2026 · Arguments that are consumed and returned
+
+[A132](approaches/A132.md) separates fixed points by the rightmost leaf for a fresh-variable test. Two hidden readers must split a minimum common size exactly, and finite coverage already forces a persistence property at one anchor. Test how much of that property is compatible with the exact kernel and the two distinct anchors.
+
+## 14 December 2026 · Additional links to one anchor
+
+[A134](approaches/A134.md) realizes the A132 persistence conclusion with an exact kernel and two distinct anchors. Indirect calculation of one slot gives infinitely many extra fixed classes. Can an assignment allowing indirect calculations in both slots still support descent and reach every extra class? Test the ordinary interpolation obstruction independently of this list.

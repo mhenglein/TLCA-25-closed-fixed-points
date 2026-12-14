@@ -3113,6 +3113,47 @@
       ]
     },
     {
+      "id": "A132",
+      "title": "Tracing an argument through repeated returns",
+      "status": "completed",
+      "path": "research/approaches/A132.md",
+      "owner": "unassigned",
+      "next_step": "Can persistence of arbitrary payloads in one anchor class rule out finite coverage?",
+      "depends_on": [
+        "C016",
+        "C019",
+        "A062",
+        "A118",
+        "A131"
+      ],
+      "evidence": [
+        "notes/returned-arguments.md"
+      ],
+      "reviews": [
+        "reviews/A132.md"
+      ]
+    },
+    {
+      "id": "A134",
+      "title": "Attaching tagged and productive calls to one anchor",
+      "status": "completed",
+      "path": "research/approaches/A134.md",
+      "owner": "unassigned",
+      "next_step": "Can both slots be computed indirectly while preserving strict descent and covering all other fixed classes?",
+      "depends_on": [
+        "A101",
+        "A108",
+        "A118",
+        "A132"
+      ],
+      "evidence": [
+        "notes/anchored-tags.md"
+      ],
+      "reviews": [
+        "reviews/A134.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
