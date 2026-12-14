@@ -2,6 +2,8 @@
 
 **Open.** How many closed solutions of `F X =β X` can a closed λ-term F have, counting each β-equivalence class once? The possible counts include **one** and **countably infinite**. Constants have one. The identity fixes every closed term. Every F has a solution and finite syntax gives a countable upper bound. **Can any finite number above one occur?** [Original question](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Exact definitions](research/problem.md) · [Endpoint proof](research/claims/C001.md)
 
+If the total is finite and greater than one, [every representative of every fixed class must expose exact copies of arbitrary closed terms](research/approaches/A144.md) in the specified developments. [The slot test](research/approaches/A142.md) relates collisions to erasure. These necessary conditions leave the total count open.
+
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
 [A necessary condition for finite count](research/approaches/A139.md) now covers every closed fixed-point combinator applied to the specified classifier. Its value must agree with a listed entry. [Two tests on tagged solutions](research/approaches/A140.md) also suffice under the stated interpolation hypotheses. Neither result classifies every closed solution.

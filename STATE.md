@@ -12,6 +12,10 @@ One tagged collision transfers a slot prefix from a doubly deep observation to a
 
 Both finite interpolation and existence of a return reduce to tests on slots. One closed term predicting an A118 run infinitely often at a suitably timed sequence of moving slots suffices for a return. Existence of such a predictor for some run at positive n is open.
 
+14 December 2026 · [Exact copies in every representative](research/approaches/A144.md) · [Proof](notes/literal-coverage.md) · [Lean](formal/FrontierResearch/LiteralCoverage/Result.lean) · [Checks](reviews/A144.md)
+
+Under finite nonunique count each fixed class has one open expression. Every representative reduces to its sufficiently late complete developments with any prescribed closed term inserted literally. Every tail of a full diagonal list prints every pair of reducts of a common term. The ordinary controls preserve any attainable count for the first test and exhibit infinitely many fixed classes passing all varying observation tests.
+
 14 December 2026 · [Equations at a free fixed point](research/approaches/A140.md) · [Proof](notes/open-fixed-equations.md) · [Lean](formal/FrontierResearch/OpenFixedEquations/Runs.lean) · [Checks](reviews/A140.md)
 
 A uniform tagged call tests equations at every open solution. On the auxiliary image obtained by precomposing with that call, two local tests imply a retraction. At any positive n those tests eventually fail throughout an A118 run. The implication to the original data is open.

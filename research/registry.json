@@ -3390,6 +3390,35 @@
       ]
     },
     {
+      "id": "A144",
+      "title": "Exact copies in every representative of a fixed class",
+      "status": "completed",
+      "path": "research/approaches/A144.md",
+      "owner": "unassigned",
+      "next_step": "Can agreement of all closed tagged calls force comparison bounds for further literal list entries?",
+      "depends_on": [
+        "A047",
+        "A083",
+        "A124",
+        "A127",
+        "A137",
+        "C006",
+        "C012",
+        "C021",
+        "C025"
+      ],
+      "evidence": [
+        "notes/literal-coverage.md",
+        "formal/FrontierResearch/LiteralCoverage/Range.lean",
+        "formal/FrontierResearch/LiteralCoverage/Result.lean",
+        "formal/FrontierResearch/LiteralCoverage/Moving.lean",
+        "formal/FrontierResearch/LiteralCoverage/Tail.lean"
+      ],
+      "reviews": [
+        "reviews/A144.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
