@@ -568,3 +568,9 @@ Double the number of rounds per iteration at a C012 collision and transfer the e
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Result](approaches/A107.md) · [Review](../reviews/A107.md)
 
 Use complete developments to compare the times on four fillings of a context. A repeated probe value matches every other solution up to additive overhead. Any proposed exhaustive pair must contain a fastest point. Can one of the two fall arbitrarily far behind the other? The two-counter test shows why the ratio estimate alone would not answer this.
+
+### A108 · Two closed probes
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7695598789) · [Result](approaches/A108.md) · [Review](../reviews/A108.md)
+
+Use cancellation and inert substitution to replace the open law in C022 by two independent periodicity tests. Check the strictness of the closed tests and exclude whole productive components. The next issue is whether a feedback equation can eliminate all missed components while retaining two accepted points.

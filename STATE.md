@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Two closed probes](research/approaches/A108.md) · [Proof](notes/closed-choices.md) · [Lean](formal/FrontierResearch/ClosedChoices/Main.lean) · [Checks](reviews/A108.md)
+
+At one C even all programs passing independent period tests at Ω and Ω Ω select a single fixed class. Infinitely many fixed components avoid every productive specialization. The freely chosen C does not supply the specific parameter required in A105.
+
 14 December 2026 · [A fastest class](research/approaches/A107.md) · [Proof](notes/fastest-point.md) · [Lean](formal/FrontierResearch/FastestPoint/Main.lean) · [Checks](reviews/A107.md)
 
 A finite count requires one fixed point matching all finite observations on each point in the second deep image within a constant extra time. The constant may depend on the point. If two fixed points each fall arbitrarily far behind the other, every three consecutive C012 probes contain a third class. A107 also adds a time bound to A106's depth theorem.

@@ -3383,6 +3383,33 @@
       "reviews": [
         "reviews/A107.md"
       ]
+    },
+    {
+      "id": "A108",
+      "title": "Two closed probes and the missing fixed classes",
+      "status": "completed",
+      "path": "research/approaches/A108.md",
+      "owner": "unassigned",
+      "next_step": "Can coupled feedback exclude all missed components while keeping two accepted points?",
+      "depends_on": [
+        "A029",
+        "A060",
+        "A105",
+        "C022"
+      ],
+      "evidence": [
+        "notes/closed-choices.md",
+        "formal/FrontierResearch/ClosedChoices/Peel.lean",
+        "formal/FrontierResearch/ClosedChoices/List.lean",
+        "formal/FrontierResearch/ClosedChoices/Escape.lean",
+        "formal/FrontierResearch/ClosedChoices/Orbit.lean",
+        "formal/FrontierResearch/ClosedChoices/Mark.lean",
+        "formal/FrontierResearch/ClosedChoices/Strict.lean",
+        "formal/FrontierResearch/ClosedChoices/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A108.md"
+      ]
     }
   ]
 }

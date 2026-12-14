@@ -430,6 +430,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one solution fall arbitrarily far behind the fastest one when there are only finitely many fixed classes?
 
+- [A108: Two closed probes and the missing fixed classes](../research/approaches/A108.md) (completed)
+  - Owner: unassigned
+  - Next: Can coupled feedback exclude all missed components while keeping two accepted points?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
