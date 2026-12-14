@@ -162,6 +162,21 @@ import FrontierResearch.RowSeeds.Call
 import FrontierResearch.RowSeeds.Trace
 import FrontierResearch.RowSeeds.Overlap
 import FrontierResearch.RowSeeds.Necessary
+import FrontierResearch.TheoryReturn.Edge
+import FrontierResearch.TheoryReturn.Transport
+import FrontierResearch.TheoryReturn.Path
+import FrontierResearch.TheoryReturn.Exact
+import FrontierResearch.TheoryReturn.Read
+import FrontierResearch.TheoryReturn.Weight
+import FrontierResearch.TheoryReturn.Boundary
+import FrontierResearch.TheoryReturn.Stops
+import FrontierResearch.TheoryReturn.Separate
+import FrontierResearch.TheoryReturn.Wide
+import FrontierResearch.TheoryReturn.Anchors
+import FrontierResearch.TheoryReturn.Search
+import FrontierResearch.TheoryReturn.Scalar
+import FrontierResearch.TheoryReturn.Consequences
+import FrontierResearch.TheoryReturn.Count
 import FrontierResearch.ZeroReturn.Search
 import FrontierResearch.ZeroReturn.Probes
 import FrontierResearch.ZeroReturn.Returns
@@ -3636,3 +3651,213 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.RowSeeds.Necessary.imageOrSplit
 #print axioms FrontierResearch.RowSeeds.Necessary.image
 #print axioms FrontierResearch.RowSeeds.Necessary.gates
+
+#print axioms FrontierResearch.TheoryReturn.Edge.Frame
+#print axioms FrontierResearch.TheoryReturn.Edge.Lit
+#print axioms FrontierResearch.TheoryReturn.Edge.Lit.keep
+#print axioms FrontierResearch.TheoryReturn.Edge.Lit.move
+#print axioms FrontierResearch.TheoryReturn.Edge.Lit.red
+#print axioms FrontierResearch.TheoryReturn.Edge.Lit.notVar
+#print axioms FrontierResearch.TheoryReturn.Edge.Lit.notHead
+#print axioms FrontierResearch.TheoryReturn.Edge.Line
+#print axioms FrontierResearch.TheoryReturn.Edge.Turn
+#print axioms FrontierResearch.TheoryReturn.Edge.Slot
+#print axioms FrontierResearch.TheoryReturn.Edge.Line.keep
+#print axioms FrontierResearch.TheoryReturn.Edge.Line.move
+#print axioms FrontierResearch.TheoryReturn.Edge.Slot.first
+#print axioms FrontierResearch.TheoryReturn.Edge.Slot.subst
+#print axioms FrontierResearch.TheoryReturn.Edge.Slot.move
+#print axioms FrontierResearch.TheoryReturn.Edge.Slot.reverse
+#print axioms FrontierResearch.TheoryReturn.Edge.Step
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.refl
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.symm
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.rename
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.subst
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.cancelShift
+#print axioms FrontierResearch.TheoryReturn.Edge.expose
+#print axioms FrontierResearch.TheoryReturn.Edge.inside
+#print axioms FrontierResearch.TheoryReturn.Edge.cross
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.par
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.red
+#print axioms FrontierResearch.TheoryReturn.Edge.Step.same
+#print axioms FrontierResearch.TheoryReturn.Transport.sameSub
+#print axioms FrontierResearch.TheoryReturn.Transport.litSub
+#print axioms FrontierResearch.TheoryReturn.Transport.support
+#print axioms FrontierResearch.TheoryReturn.Transport.stays
+#print axioms FrontierResearch.TheoryReturn.Transport.clearParts
+#print axioms FrontierResearch.TheoryReturn.Transport.clearLam
+#print axioms FrontierResearch.TheoryReturn.Transport.wrapBody
+#print axioms FrontierResearch.TheoryReturn.Transport.throughWrap
+#print axioms FrontierResearch.TheoryReturn.Transport.varSame
+#print axioms FrontierResearch.TheoryReturn.Transport.firstVar
+#print axioms FrontierResearch.TheoryReturn.Transport.carry
+#print axioms FrontierResearch.TheoryReturn.Path.Chain
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.refl
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.append
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.symm
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.ap
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.subst
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.rename
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.cancelShift
+#print axioms FrontierResearch.TheoryReturn.Path.Chain.red
+#print axioms FrontierResearch.TheoryReturn.Path.Meet
+#print axioms FrontierResearch.TheoryReturn.Path.Meet.symm
+#print axioms FrontierResearch.TheoryReturn.Path.Meet.trans
+#print axioms FrontierResearch.TheoryReturn.Path.Meet.left
+#print axioms FrontierResearch.TheoryReturn.Path.Meet.change
+#print axioms FrontierResearch.TheoryReturn.Path.Meet.ap
+#print axioms FrontierResearch.TheoryReturn.Path.Eqn
+#print axioms FrontierResearch.TheoryReturn.Path.equation
+#print axioms FrontierResearch.TheoryReturn.Path.extension
+#print axioms FrontierResearch.TheoryReturn.Exact.fill
+#print axioms FrontierResearch.TheoryReturn.Exact.switch
+#print axioms FrontierResearch.TheoryReturn.Exact.under
+#print axioms FrontierResearch.TheoryReturn.Exact.Inside
+#print axioms FrontierResearch.TheoryReturn.Exact.Inside.right
+#print axioms FrontierResearch.TheoryReturn.Exact.Inside.left
+#print axioms FrontierResearch.TheoryReturn.Exact.Inside.lift
+#print axioms FrontierResearch.TheoryReturn.Exact.Inside.ground
+#print axioms FrontierResearch.TheoryReturn.Exact.atCells
+#print axioms FrontierResearch.TheoryReturn.Exact.mark
+#print axioms FrontierResearch.TheoryReturn.Exact.single
+#print axioms FrontierResearch.TheoryReturn.Exact.sound
+#print axioms FrontierResearch.TheoryReturn.Exact.paths
+#print axioms FrontierResearch.TheoryReturn.Read.next
+#print axioms FrontierResearch.TheoryReturn.Read.apps
+#print axioms FrontierResearch.TheoryReturn.Read.parts
+#print axioms FrontierResearch.TheoryReturn.Read.lambdas
+#print axioms FrontierResearch.TheoryReturn.Read.bodies
+#print axioms FrontierResearch.TheoryReturn.Read.impossible
+#print axioms FrontierResearch.TheoryReturn.Read.noHead
+#print axioms FrontierResearch.TheoryReturn.Read.same
+#print axioms FrontierResearch.TheoryReturn.Read.witnessMeet
+#print axioms FrontierResearch.TheoryReturn.Read.boxParts
+#print axioms FrontierResearch.TheoryReturn.Read.boxMeet
+#print axioms FrontierResearch.TheoryReturn.Read.visible
+#print axioms FrontierResearch.TheoryReturn.Weight.Band
+#print axioms FrontierResearch.TheoryReturn.Weight.Compatible
+#print axioms FrontierResearch.TheoryReturn.Weight.StagesAgree
+#print axioms FrontierResearch.TheoryReturn.Weight.TailsAgree
+#print axioms FrontierResearch.TheoryReturn.Weight.Smaller
+#print axioms FrontierResearch.TheoryReturn.Weight.readOp
+#print axioms FrontierResearch.TheoryReturn.Weight.stages
+#print axioms FrontierResearch.TheoryReturn.Weight.incompatible
+#print axioms FrontierResearch.TheoryReturn.Weight.tails
+#print axioms FrontierResearch.TheoryReturn.Weight.compare
+#print axioms FrontierResearch.TheoryReturn.Weight.read
+#print axioms FrontierResearch.TheoryReturn.Boundary.Reach
+#print axioms FrontierResearch.TheoryReturn.Boundary.project
+#print axioms FrontierResearch.TheoryReturn.Boundary.eitherEnd
+#print axioms FrontierResearch.TheoryReturn.Boundary.Choice
+#print axioms FrontierResearch.TheoryReturn.Boundary.src
+#print axioms FrontierResearch.TheoryReturn.Boundary.CellAt
+#print axioms FrontierResearch.TheoryReturn.Boundary.Choice.frame
+#print axioms FrontierResearch.TheoryReturn.Boundary.cell
+#print axioms FrontierResearch.TheoryReturn.Boundary.row
+#print axioms FrontierResearch.TheoryReturn.Boundary.anchor
+#print axioms FrontierResearch.TheoryReturn.Boundary.old
+#print axioms FrontierResearch.TheoryReturn.Boundary.changed
+#print axioms FrontierResearch.TheoryReturn.Boundary.Added
+#print axioms FrontierResearch.TheoryReturn.Boundary.trace
+#print axioms FrontierResearch.TheoryReturn.Boundary.toggle
+#print axioms FrontierResearch.TheoryReturn.Boundary.reverse
+#print axioms FrontierResearch.TheoryReturn.Boundary.Earlier
+#print axioms FrontierResearch.TheoryReturn.Boundary.Guard
+#print axioms FrontierResearch.TheoryReturn.Boundary.reaches
+#print axioms FrontierResearch.TheoryReturn.Stops.anchorCell
+#print axioms FrontierResearch.TheoryReturn.Stops.pending
+#print axioms FrontierResearch.TheoryReturn.Stops.Below
+#print axioms FrontierResearch.TheoryReturn.Stops.tagBelow
+#print axioms FrontierResearch.TheoryReturn.Stops.apart
+#print axioms FrontierResearch.TheoryReturn.Stops.Less
+#print axioms FrontierResearch.TheoryReturn.Stops.small
+#print axioms FrontierResearch.TheoryReturn.Stops.plain
+#print axioms FrontierResearch.TheoryReturn.Stops.tags
+#print axioms FrontierResearch.TheoryReturn.Stops.align
+#print axioms FrontierResearch.TheoryReturn.Separate.step
+#print axioms FrontierResearch.TheoryReturn.Separate.weights
+#print axioms FrontierResearch.TheoryReturn.Separate.compare
+#print axioms FrontierResearch.TheoryReturn.Separate.atLength
+#print axioms FrontierResearch.TheoryReturn.Separate.descend
+#print axioms FrontierResearch.TheoryReturn.Separate.tag
+#print axioms FrontierResearch.TheoryReturn.Separate.induced
+#print axioms FrontierResearch.TheoryReturn.Separate.Joins
+#print axioms FrontierResearch.TheoryReturn.Separate.conflict
+#print axioms FrontierResearch.TheoryReturn.Wide.Basic
+#print axioms FrontierResearch.TheoryReturn.Wide.noNormal
+#print axioms FrontierResearch.TheoryReturn.Wide.avoids
+#print axioms FrontierResearch.TheoryReturn.Wide.apart
+#print axioms FrontierResearch.TheoryReturn.Wide.cell
+#print axioms FrontierResearch.TheoryReturn.Wide.frame
+#print axioms FrontierResearch.TheoryReturn.Wide.safe
+#print axioms FrontierResearch.TheoryReturn.Wide.selected
+#print axioms FrontierResearch.TheoryReturn.Wide.color
+#print axioms FrontierResearch.TheoryReturn.Wide.respect
+#print axioms FrontierResearch.TheoryReturn.Wide.reverse
+#print axioms FrontierResearch.TheoryReturn.Wide.raw
+#print axioms FrontierResearch.TheoryReturn.Wide.Prior
+#print axioms FrontierResearch.TheoryReturn.Wide.Less
+#print axioms FrontierResearch.TheoryReturn.Wide.reaches
+#print axioms FrontierResearch.TheoryReturn.Wide.frontEq
+#print axioms FrontierResearch.TheoryReturn.Wide.exposed
+#print axioms FrontierResearch.TheoryReturn.Wide.clear
+#print axioms FrontierResearch.TheoryReturn.Wide.markers
+#print axioms FrontierResearch.TheoryReturn.Wide.step
+#print axioms FrontierResearch.TheoryReturn.Wide.weights
+#print axioms FrontierResearch.TheoryReturn.Wide.atLength
+#print axioms FrontierResearch.TheoryReturn.Wide.descend
+#print axioms FrontierResearch.TheoryReturn.Wide.preserved
+#print axioms FrontierResearch.TheoryReturn.Anchors.diag
+#print axioms FrontierResearch.TheoryReturn.Anchors.transposed
+#print axioms FrontierResearch.TheoryReturn.Anchors.name
+#print axioms FrontierResearch.TheoryReturn.Anchors.point
+#print axioms FrontierResearch.TheoryReturn.Anchors.Joins
+#print axioms FrontierResearch.TheoryReturn.Anchors.Hit
+#print axioms FrontierResearch.TheoryReturn.Anchors.Fits
+#print axioms FrontierResearch.TheoryReturn.Anchors.localProof
+#print axioms FrontierResearch.TheoryReturn.Anchors.necessary
+#print axioms FrontierResearch.TheoryReturn.Anchors.sameClass
+#print axioms FrontierResearch.TheoryReturn.Anchors.mismatch
+#print axioms FrontierResearch.TheoryReturn.Anchors.narrow
+#print axioms FrontierResearch.TheoryReturn.Anchors.wide
+#print axioms FrontierResearch.TheoryReturn.Anchors.data
+#print axioms FrontierResearch.TheoryReturn.Anchors.allMixed
+#print axioms FrontierResearch.TheoryReturn.Anchors.otherOrder
+#print axioms FrontierResearch.TheoryReturn.Search.verify
+#print axioms FrontierResearch.TheoryReturn.Search.build
+#print axioms FrontierResearch.TheoryReturn.Search.verifyIff
+#print axioms FrontierResearch.TheoryReturn.Search.Answers
+#print axioms FrontierResearch.TheoryReturn.Search.Scalar
+#print axioms FrontierResearch.TheoryReturn.Search.both
+#print axioms FrontierResearch.TheoryReturn.Search.bothIff
+#print axioms FrontierResearch.TheoryReturn.Search.test
+#print axioms FrontierResearch.TheoryReturn.Scalar.move
+#print axioms FrontierResearch.TheoryReturn.Scalar.pull
+#print axioms FrontierResearch.TheoryReturn.Scalar.applyPins
+#print axioms FrontierResearch.TheoryReturn.Scalar.diagonal
+#print axioms FrontierResearch.TheoryReturn.Scalar.Pins
+#print axioms FrontierResearch.TheoryReturn.Scalar.allIff
+#print axioms FrontierResearch.TheoryReturn.Scalar.labelAnswers
+#print axioms FrontierResearch.TheoryReturn.Scalar.isSearch
+#print axioms FrontierResearch.TheoryReturn.Scalar.missing
+#print axioms FrontierResearch.TheoryReturn.Scalar.criterion
+#print axioms FrontierResearch.TheoryReturn.Scalar.eventual
+#print axioms FrontierResearch.TheoryReturn.Consequences.Miss
+#print axioms FrontierResearch.TheoryReturn.Consequences.pins
+#print axioms FrontierResearch.TheoryReturn.Consequences.joint
+#print axioms FrontierResearch.TheoryReturn.Consequences.Preserves
+#print axioms FrontierResearch.TheoryReturn.Consequences.closed
+#print axioms FrontierResearch.TheoryReturn.Consequences.noBridge
+#print axioms FrontierResearch.TheoryReturn.Consequences.noAssignment
+#print axioms FrontierResearch.TheoryReturn.Consequences.noScalar
+#print axioms FrontierResearch.TheoryReturn.Consequences.noOld
+#print axioms FrontierResearch.TheoryReturn.Consequences.assignment
+#print axioms FrontierResearch.TheoryReturn.Consequences.needed
+#print axioms FrontierResearch.TheoryReturn.Consequences.realized
+#print axioms FrontierResearch.TheoryReturn.Count.listedJoin
+#print axioms FrontierResearch.TheoryReturn.Count.readTag
+#print axioms FrontierResearch.TheoryReturn.Count.noFront
+#print axioms FrontierResearch.TheoryReturn.Count.outside
+#print axioms FrontierResearch.TheoryReturn.Count.distinctEscapes
+#print axioms FrontierResearch.TheoryReturn.Count.infiniteOutside
+#print axioms FrontierResearch.TheoryReturn.Count.wideCount
