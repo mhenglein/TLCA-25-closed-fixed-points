@@ -307,6 +307,14 @@ import FrontierResearch.JointImages.Lift
 import FrontierResearch.JointImages.Main
 import FrontierResearch.JointImages.Rows
 import FrontierResearch.JointImages.Limits
+import FrontierResearch.VisibleRecursion.Time
+import FrontierResearch.VisibleRecursion.Generation
+import FrontierResearch.VisibleRecursion.Dilation
+import FrontierResearch.VisibleRecursion.Transfer
+import FrontierResearch.VisibleRecursion.Rigidity
+import FrontierResearch.VisibleRecursion.Rates
+import FrontierResearch.VisibleRecursion.Main
+import FrontierResearch.VisibleRecursion.Layers
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5585,3 +5593,111 @@ import FrontierResearch.JointImages.Limits
 #print axioms FrontierResearch.JointImages.Limits.decode
 #print axioms FrontierResearch.JointImages.Limits.observe
 #print axioms FrontierResearch.JointImages.Limits.noFiniteDecoder
+#print axioms FrontierResearch.VisibleRecursion.Time.Within
+#print axioms FrontierResearch.VisibleRecursion.Time.eventual
+#print axioms FrontierResearch.VisibleRecursion.Time.budget
+#print axioms FrontierResearch.VisibleRecursion.Time.extend
+#print axioms FrontierResearch.VisibleRecursion.Time.faster
+#print axioms FrontierResearch.VisibleRecursion.Time.prepend
+#print axioms FrontierResearch.VisibleRecursion.Time.shiftTime
+#print axioms FrontierResearch.VisibleRecursion.Time.recover
+#print axioms FrontierResearch.VisibleRecursion.Time.bottom
+#print axioms FrontierResearch.VisibleRecursion.Time.openBottom
+#print axioms FrontierResearch.VisibleRecursion.Time.both
+#print axioms FrontierResearch.VisibleRecursion.Generation.plain
+#print axioms FrontierResearch.VisibleRecursion.Generation.rename
+#print axioms FrontierResearch.VisibleRecursion.Generation.substitute
+#print axioms FrontierResearch.VisibleRecursion.Generation.layerCut
+#print axioms FrontierResearch.VisibleRecursion.Generation.advance
+#print axioms FrontierResearch.VisibleRecursion.Generation.see
+#print axioms FrontierResearch.VisibleRecursion.Generation.carry
+#print axioms FrontierResearch.VisibleRecursion.Generation.decode
+#print axioms FrontierResearch.VisibleRecursion.Generation.approximate
+#print axioms FrontierResearch.VisibleRecursion.Dilation.diag
+#print axioms FrontierResearch.VisibleRecursion.Dilation.double
+#print axioms FrontierResearch.VisibleRecursion.Dilation.action
+#print axioms FrontierResearch.VisibleRecursion.Dilation.leftRed
+#print axioms FrontierResearch.VisibleRecursion.Dilation.rightRed
+#print axioms FrontierResearch.VisibleRecursion.Dilation.pairRed
+#print axioms FrontierResearch.VisibleRecursion.Dilation.even
+#print axioms FrontierResearch.VisibleRecursion.Dilation.reflect
+#print axioms FrontierResearch.VisibleRecursion.Dilation.infinite
+#print axioms FrontierResearch.VisibleRecursion.Dilation.Axes
+#print axioms FrontierResearch.VisibleRecursion.Dilation.Slow
+#print axioms FrontierResearch.VisibleRecursion.Dilation.Anchor
+#print axioms FrontierResearch.VisibleRecursion.Dilation.start
+#print axioms FrontierResearch.VisibleRecursion.Dilation.raised
+#print axioms FrontierResearch.VisibleRecursion.Dilation.raisedSub
+#print axioms FrontierResearch.VisibleRecursion.Dilation.descend
+#print axioms FrontierResearch.VisibleRecursion.Dilation.watch
+#print axioms FrontierResearch.VisibleRecursion.Dilation.watchStep
+#print axioms FrontierResearch.VisibleRecursion.Dilation.slower
+#print axioms FrontierResearch.VisibleRecursion.Dilation.scale
+#print axioms FrontierResearch.VisibleRecursion.Dilation.arbitrary
+#print axioms FrontierResearch.VisibleRecursion.Transfer.left
+#print axioms FrontierResearch.VisibleRecursion.Transfer.right
+#print axioms FrontierResearch.VisibleRecursion.Transfer.leftStep
+#print axioms FrontierResearch.VisibleRecursion.Transfer.rightStep
+#print axioms FrontierResearch.VisibleRecursion.Transfer.test
+#print axioms FrontierResearch.VisibleRecursion.Transfer.specialize
+#print axioms FrontierResearch.VisibleRecursion.Transfer.remove
+#print axioms FrontierResearch.VisibleRecursion.Transfer.useSlow
+#print axioms FrontierResearch.VisibleRecursion.Transfer.Bound
+#print axioms FrontierResearch.VisibleRecursion.Transfer.fromAnchor
+#print axioms FrontierResearch.VisibleRecursion.Transfer.sublinear
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.forcedHole
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.previous
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.already
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.pull
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.transfer
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.probe
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.fillProbe
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.liftIter
+#print axioms FrontierResearch.VisibleRecursion.Rigidity.equalTime
+#print axioms FrontierResearch.VisibleRecursion.Rates.under
+#print axioms FrontierResearch.VisibleRecursion.Rates.upCost
+#print axioms FrontierResearch.VisibleRecursion.Rates.downCost
+#print axioms FrontierResearch.VisibleRecursion.Rates.changeTime
+#print axioms FrontierResearch.VisibleRecursion.Rates.chooseDepth
+#print axioms FrontierResearch.VisibleRecursion.Rates.Close
+#print axioms FrontierResearch.VisibleRecursion.Rates.synchronized
+#print axioms FrontierResearch.VisibleRecursion.Main.Visible
+#print axioms FrontierResearch.VisibleRecursion.Main.depth
+#print axioms FrontierResearch.VisibleRecursion.Main.fixedDepth
+#print axioms FrontierResearch.VisibleRecursion.Main.Gap
+#print axioms FrontierResearch.VisibleRecursion.Main.separation
+#print axioms FrontierResearch.VisibleRecursion.Main.fixedSeparation
+#print axioms FrontierResearch.VisibleRecursion.Main.different
+#print axioms FrontierResearch.VisibleRecursion.Main.share
+#print axioms FrontierResearch.VisibleRecursion.Layers.layers
+#print axioms FrontierResearch.VisibleRecursion.Layers.packTime
+#print axioms FrontierResearch.VisibleRecursion.Layers.stripTime
+#print axioms FrontierResearch.VisibleRecursion.Layers.fastHalf
+#print axioms FrontierResearch.VisibleRecursion.Layers.fast
+#print axioms FrontierResearch.VisibleRecursion.Layers.fastUnfold
+#print axioms FrontierResearch.VisibleRecursion.Layers.quick
+#print axioms FrontierResearch.VisibleRecursion.Layers.lastHalf
+#print axioms FrontierResearch.VisibleRecursion.Layers.middleHalf
+#print axioms FrontierResearch.VisibleRecursion.Layers.slowHalf
+#print axioms FrontierResearch.VisibleRecursion.Layers.slow
+#print axioms FrontierResearch.VisibleRecursion.Layers.finalSub
+#print axioms FrontierResearch.VisibleRecursion.Layers.middleSub
+#print axioms FrontierResearch.VisibleRecursion.Layers.slowUnfold
+#print axioms FrontierResearch.VisibleRecursion.Layers.headStep
+#print axioms FrontierResearch.VisibleRecursion.Layers.firstTick
+#print axioms FrontierResearch.VisibleRecursion.Layers.secondTick
+#print axioms FrontierResearch.VisibleRecursion.Layers.thirdTick
+#print axioms FrontierResearch.VisibleRecursion.Layers.useTick
+#print axioms FrontierResearch.VisibleRecursion.Layers.lower
+#print axioms FrontierResearch.VisibleRecursion.Layers.holder
+#print axioms FrontierResearch.VisibleRecursion.Layers.held
+#print axioms FrontierResearch.VisibleRecursion.Layers.many
+#print axioms FrontierResearch.VisibleRecursion.Layers.delayed
+#print axioms FrontierResearch.VisibleRecursion.Layers.boxed
+#print axioms FrontierResearch.VisibleRecursion.Layers.fastFixed
+#print axioms FrontierResearch.VisibleRecursion.Layers.slowFixed
+#print axioms FrontierResearch.VisibleRecursion.Layers.transport
+#print axioms FrontierResearch.VisibleRecursion.Layers.gap
+#print axioms FrontierResearch.VisibleRecursion.Layers.distinct
+#print axioms FrontierResearch.VisibleRecursion.Layers.detects
+#print axioms FrontierResearch.VisibleRecursion.Layers.excludes

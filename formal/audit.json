@@ -37625,6 +37625,776 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.Within",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.eventual",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.budget",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.extend",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.faster",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.prepend",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.shiftTime",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.recover",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.bottom",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.openBottom",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Time.both",
+      "module": "FrontierResearch.VisibleRecursion.Time",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.plain",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.rename",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.substitute",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.layerCut",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.advance",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.see",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.carry",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.decode",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Generation.approximate",
+      "module": "FrontierResearch.VisibleRecursion.Generation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.diag",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.double",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.action",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.leftRed",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.rightRed",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.pairRed",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.even",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.reflect",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.infinite",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.Axes",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.Slow",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.Anchor",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.start",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.raised",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.raisedSub",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.descend",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.watch",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.watchStep",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.slower",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.scale",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Dilation.arbitrary",
+      "module": "FrontierResearch.VisibleRecursion.Dilation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.left",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.right",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.leftStep",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.rightStep",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.test",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.specialize",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.remove",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.useSlow",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.Bound",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.fromAnchor",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Transfer.sublinear",
+      "module": "FrontierResearch.VisibleRecursion.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.forcedHole",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.previous",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.already",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.pull",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.transfer",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.probe",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.fillProbe",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.liftIter",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rigidity.equalTime",
+      "module": "FrontierResearch.VisibleRecursion.Rigidity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.under",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.upCost",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.downCost",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.changeTime",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.chooseDepth",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.Close",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Rates.synchronized",
+      "module": "FrontierResearch.VisibleRecursion.Rates",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.Visible",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.depth",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.fixedDepth",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.Gap",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.separation",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.fixedSeparation",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.different",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Main.share",
+      "module": "FrontierResearch.VisibleRecursion.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.layers",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.packTime",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.stripTime",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.fastHalf",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.fast",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.fastUnfold",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.quick",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.lastHalf",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.middleHalf",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.slowHalf",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.slow",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.finalSub",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.middleSub",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.slowUnfold",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.headStep",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.firstTick",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.secondTick",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.thirdTick",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.useTick",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.lower",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.holder",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.held",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.many",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.delayed",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.boxed",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.fastFixed",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.slowFixed",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.transport",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.gap",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.distinct",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.detects",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.VisibleRecursion.Layers.excludes",
+      "module": "FrontierResearch.VisibleRecursion.Layers",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
