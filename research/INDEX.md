@@ -526,6 +526,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one return respect the open representatives at distinct data while fixing the entire range?
 
+- [A140: Equations at a free fixed point and two tests for a return](../research/approaches/A140.md) (completed)
+  - Owner: unassigned
+  - Next: Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

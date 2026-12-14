@@ -3920,6 +3920,27 @@
       "reviews": [
         "reviews/A137.md"
       ]
+    },
+    {
+      "id": "A140",
+      "title": "Equations at a free fixed point and two tests for a return",
+      "status": "completed",
+      "path": "research/approaches/A140.md",
+      "owner": "unassigned",
+      "next_step": "Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?",
+      "depends_on": [
+        "A101",
+        "A118",
+        "A137",
+        "C016",
+        "C021"
+      ],
+      "evidence": [
+        "notes/open-fixed-equations.md"
+      ],
+      "reviews": [
+        "reviews/A140.md"
+      ]
     }
   ]
 }
