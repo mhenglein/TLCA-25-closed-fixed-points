@@ -542,6 +542,11 @@ import FrontierResearch.LiteralCoverage.Open
 import FrontierResearch.LiteralCoverage.Menus
 import FrontierResearch.LiteralCoverage.Packets
 import FrontierResearch.LiteralCoverage.Result
+import FrontierResearch.LiteralCoverage.Window
+import FrontierResearch.LiteralCoverage.Moving
+import FrontierResearch.LiteralCoverage.Diagonal
+import FrontierResearch.LiteralCoverage.Forks
+import FrontierResearch.LiteralCoverage.Tail
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8381,3 +8386,44 @@ import FrontierResearch.LiteralCoverage.Result
 #print axioms FrontierResearch.LiteralCoverage.Result.infinite
 #print axioms FrontierResearch.LiteralCoverage.Result.stable
 #print axioms FrontierResearch.LiteralCoverage.Result.self
+#print axioms FrontierResearch.LiteralCoverage.Window.advance
+#print axioms FrontierResearch.LiteralCoverage.Window.add
+#print axioms FrontierResearch.LiteralCoverage.Window.inside
+#print axioms FrontierResearch.LiteralCoverage.Window.slide
+#print axioms FrontierResearch.LiteralCoverage.Window.cover
+#print axioms FrontierResearch.LiteralCoverage.Moving.Can
+#print axioms FrontierResearch.LiteralCoverage.Moving.search
+#print axioms FrontierResearch.LiteralCoverage.Moving.choose
+#print axioms FrontierResearch.LiteralCoverage.Moving.moving
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.Printed
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.boxCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.boxCode_correct
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.indexCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.entryCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.twiceCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.endpointCode
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.check
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.itIndex
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.entryCode_correct
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.twiceCode_correct
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.endpointCode_entry
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.endpointCode_twice
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.search
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.Diagonal
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.notIdentity
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.printed
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.zeroPrinted
+#print axioms FrontierResearch.LiteralCoverage.Diagonal.zero
+#print axioms FrontierResearch.LiteralCoverage.Forks.splitBox
+#print axioms FrontierResearch.LiteralCoverage.Forks.every
+#print axioms FrontierResearch.LiteralCoverage.Forks.fork
+#print axioms FrontierResearch.LiteralCoverage.Forks.sources
+#print axioms FrontierResearch.LiteralCoverage.Forks.criterion
+#print axioms FrontierResearch.LiteralCoverage.Tail.skip
+#print axioms FrontierResearch.LiteralCoverage.Tail.advance
+#print axioms FrontierResearch.LiteralCoverage.Tail.past
+#print axioms FrontierResearch.LiteralCoverage.Tail.same
+#print axioms FrontierResearch.LiteralCoverage.Tail.rare
+#print axioms FrontierResearch.LiteralCoverage.Tail.early
+#print axioms FrontierResearch.LiteralCoverage.Tail.every
+#print axioms FrontierResearch.LiteralCoverage.Tail.late
