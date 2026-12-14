@@ -215,6 +215,8 @@ import FrontierResearch.FeedbackReturn.Cutoff
 import FrontierResearch.WideTest.Two
 import FrontierResearch.WideTest.Mixed
 import FrontierResearch.WideTest.Limit
+import FrontierResearch.Opposite.Compare
+import FrontierResearch.Opposite.Control
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -4268,3 +4270,18 @@ import FrontierResearch.WideTest.Limit
 #print axioms FrontierResearch.WideTest.Limit.mixed
 #print axioms FrontierResearch.WideTest.Limit.reflectsEntry
 #print axioms FrontierResearch.WideTest.Limit.noEntry
+#print axioms FrontierResearch.Opposite.Compare.Reads
+#print axioms FrontierResearch.Opposite.Compare.readFromOmega
+#print axioms FrontierResearch.Opposite.Compare.pair
+#print axioms FrontierResearch.Opposite.Compare.pairAt
+#print axioms FrontierResearch.Opposite.Compare.fixes
+#print axioms FrontierResearch.Opposite.Compare.separate
+#print axioms FrontierResearch.Opposite.Compare.cutoff
+#print axioms FrontierResearch.Opposite.Control.Stable
+#print axioms FrontierResearch.Opposite.Control.Reflects
+#print axioms FrontierResearch.Opposite.Control.individual
+#print axioms FrontierResearch.Opposite.Control.later
+#print axioms FrontierResearch.Opposite.Control.together
+#print axioms FrontierResearch.Opposite.Control.offData
+#print axioms FrontierResearch.Opposite.Control.many
+#print axioms FrontierResearch.Opposite.Control.prevents

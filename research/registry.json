@@ -2914,7 +2914,7 @@
       "status": "completed",
       "path": "research/approaches/A091.md",
       "owner": "unassigned",
-      "next_step": "Can comparing two words with opposite actions exclude a map that passes every individual symmetry test?",
+      "next_step": "A092 separates the two tests. Check the original A071 list separately.",
       "depends_on": [
         "A090",
         "A071",
@@ -2930,6 +2930,31 @@
       ],
       "reviews": [
         "reviews/A090.md"
+      ]
+    },
+    {
+      "id": "A092",
+      "title": "Opposite actions can detect a permanent miss",
+      "status": "completed",
+      "path": "research/approaches/A092.md",
+      "owner": "unassigned",
+      "next_step": "Can a reversal with a first-label map pass all opposite-action comparisons from a common depth while some input misses forever?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A071",
+        "A077",
+        "A090",
+        "A091"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Opposite/Compare.lean",
+        "formal/FrontierResearch/Opposite/Control.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A092.md"
       ]
     }
   ]

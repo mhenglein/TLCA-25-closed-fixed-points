@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Comparing opposite actions](research/approaches/A092.md) · [Lean test](formal/FrontierResearch/Opposite/Compare.lean#L64) · [Scope and checks](reviews/A092.md)
+
+One map fixes the data and a second reverses them. Eventual entry forces their outputs to differ on a family of inputs after a common depth. We constructed a reversal that passes every single-output asymmetry test from step one, yet agrees with the identity on every later image of the mixed inputs. It has countably infinitely many fixed classes. The list construction is an ordinary proof. Lean checks the implications under stated hypotheses.
+
 14 December 2026 · [Delayed entry](research/approaches/A090.md) · [Simultaneous test](research/approaches/A091.md) · [Counterexample to the converse](formal/FrontierResearch/WideTest/Limit.lean#L31) · [Checks](reviews/A090.md)
 
 For exact data with two symmetric classes, a reversing map that eventually takes every closed input into the data would have two fixed classes in total. A single hit on a selected input forces asymmetry on a whole family of tests at every later step. Yet one exact example passes all those symmetry tests from step one and admits no new inputs at any step. Another construction has eventual entry only into a wider set with infinitely many fixed classes. [The required entry property](research/approaches/A090.md#scope-and-next-question) stays open.
