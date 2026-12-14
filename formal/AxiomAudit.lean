@@ -395,6 +395,11 @@ import FrontierResearch.DemandedSeeds.Balance
 import FrontierResearch.DemandedSeeds.Growth
 import FrontierResearch.DemandedSeeds.Tags
 import FrontierResearch.DemandedSeeds.Collision
+import FrontierResearch.OpenDemand.Reserve
+import FrontierResearch.OpenDemand.Transport
+import FrontierResearch.OpenDemand.Shield
+import FrontierResearch.OpenDemand.Program
+import FrontierResearch.OpenDemand.Cut
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6652,3 +6657,61 @@ import FrontierResearch.DemandedSeeds.Collision
 #print axioms FrontierResearch.DemandedSeeds.Collision.family
 #print axioms FrontierResearch.DemandedSeeds.Collision.any
 #print axioms FrontierResearch.DemandedSeeds.Collision.swap
+#print axioms FrontierResearch.OpenDemand.Reserve.Earn
+#print axioms FrontierResearch.OpenDemand.Reserve.maximum
+#print axioms FrontierResearch.OpenDemand.Reserve.score
+#print axioms FrontierResearch.OpenDemand.Reserve.attained
+#print axioms FrontierResearch.OpenDemand.Reserve.greatest
+#print axioms FrontierResearch.OpenDemand.Reserve.positive
+#print axioms FrontierResearch.OpenDemand.Reserve.initial
+#print axioms FrontierResearch.OpenDemand.Reserve.Deleted
+#print axioms FrontierResearch.OpenDemand.Reserve.Kept
+#print axioms FrontierResearch.OpenDemand.Reserve.deleted
+#print axioms FrontierResearch.OpenDemand.Reserve.forward
+#print axioms FrontierResearch.OpenDemand.Reserve.backward
+#print axioms FrontierResearch.OpenDemand.Reserve.prices
+#print axioms FrontierResearch.OpenDemand.Transport.Source
+#print axioms FrontierResearch.OpenDemand.Transport.eval
+#print axioms FrontierResearch.OpenDemand.Transport.value
+#print axioms FrontierResearch.OpenDemand.Transport.measured
+#print axioms FrontierResearch.OpenDemand.Transport.Replay
+#print axioms FrontierResearch.OpenDemand.Transport.price
+#print axioms FrontierResearch.OpenDemand.Transport.project
+#print axioms FrontierResearch.OpenDemand.Transport.witness
+#print axioms FrontierResearch.OpenDemand.Transport.Seen
+#print axioms FrontierResearch.OpenDemand.Transport.reached
+#print axioms FrontierResearch.OpenDemand.Transport.quadratic
+#print axioms FrontierResearch.OpenDemand.Shield.pad
+#print axioms FrontierResearch.OpenDemand.Shield.head
+#print axioms FrontierResearch.OpenDemand.Shield.clean
+#print axioms FrontierResearch.OpenDemand.Shield.recover
+#print axioms FrontierResearch.OpenDemand.Shield.commute
+#print axioms FrontierResearch.OpenDemand.Shield.wrap
+#print axioms FrontierResearch.OpenDemand.Shield.wrapSub
+#print axioms FrontierResearch.OpenDemand.Shield.wrapClean
+#print axioms FrontierResearch.OpenDemand.Shield.wrapId
+#print axioms FrontierResearch.OpenDemand.Program.erase
+#print axioms FrontierResearch.OpenDemand.Program.gate
+#print axioms FrontierResearch.OpenDemand.Program.block
+#print axioms FrontierResearch.OpenDemand.Program.bound
+#print axioms FrontierResearch.OpenDemand.Program.half
+#print axioms FrontierResearch.OpenDemand.Program.seed
+#print axioms FrontierResearch.OpenDemand.Program.call
+#print axioms FrontierResearch.OpenDemand.Program.cleanHalf
+#print axioms FrontierResearch.OpenDemand.Program.subGate
+#print axioms FrontierResearch.OpenDemand.Program.subBlock
+#print axioms FrontierResearch.OpenDemand.Program.subBound
+#print axioms FrontierResearch.OpenDemand.Program.subHalf
+#print axioms FrontierResearch.OpenDemand.Program.subCall
+#print axioms FrontierResearch.OpenDemand.Program.fire
+#print axioms FrontierResearch.OpenDemand.Program.unroll
+#print axioms FrontierResearch.OpenDemand.Program.useBound
+#print axioms FrontierResearch.OpenDemand.Program.fixed
+#print axioms FrontierResearch.OpenDemand.Program.familyMap
+#print axioms FrontierResearch.OpenDemand.Program.collision
+#print axioms FrontierResearch.OpenDemand.Cut.layers
+#print axioms FrontierResearch.OpenDemand.Cut.stopAt
+#print axioms FrontierResearch.OpenDemand.Cut.subLayers
+#print axioms FrontierResearch.OpenDemand.Cut.noLayer
+#print axioms FrontierResearch.OpenDemand.Cut.another
+#print axioms FrontierResearch.OpenDemand.Cut.decode
