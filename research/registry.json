@@ -3874,6 +3874,26 @@
       "reviews": [
         "reviews/A134.md"
       ]
+    },
+    {
+      "id": "A135",
+      "title": "Finite agreement on an entire copy of the inputs",
+      "status": "completed",
+      "path": "research/approaches/A135.md",
+      "owner": "unassigned",
+      "next_step": "Can finite coverage force a run with a common finite bound on distinct answers at infinitely many A083 zeros?",
+      "depends_on": [
+        "A118",
+        "A121",
+        "A122",
+        "A123"
+      ],
+      "evidence": [
+        "notes/interpolation-kernel.md"
+      ],
+      "reviews": [
+        "reviews/A135.md"
+      ]
     }
   ]
 }
