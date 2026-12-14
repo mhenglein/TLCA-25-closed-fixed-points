@@ -42792,6 +42792,345 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Stream.body",
+      "module": "FrontierResearch.OrdinaryInterpolation.Stream",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Stream.loop",
+      "module": "FrontierResearch.OrdinaryInterpolation.Stream",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Stream.advance",
+      "module": "FrontierResearch.OrdinaryInterpolation.Stream",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Stream.Feeds",
+      "module": "FrontierResearch.OrdinaryInterpolation.Stream",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Stream.existsStream",
+      "module": "FrontierResearch.OrdinaryInterpolation.Stream",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.key",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.more",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.feed",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.shift",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.odd",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.copy",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.useCopy",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.Works",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.universal",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.protect",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.injective",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Copy.disjoint",
+      "module": "FrontierResearch.OrdinaryInterpolation.Copy",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.get",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.lookup",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.At",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.On",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.closedUnder",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.searchable",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.through",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.extend",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Prefix.prescribe",
+      "module": "FrontierResearch.OrdinaryInterpolation.Prefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.Writes",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.raw",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.data",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.reverse",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.agrees",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.fullPrefix",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.full",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Table.choose",
+      "module": "FrontierResearch.OrdinaryInterpolation.Table",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.cell",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.decode",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.distinct",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.disjoint",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.bound",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.many",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.Avoids",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.Separate",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.targets",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Diagonal.rejected",
+      "module": "FrontierResearch.OrdinaryInterpolation.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Main.prescribe",
+      "module": "FrontierResearch.OrdinaryInterpolation.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Main.badRun",
+      "module": "FrontierResearch.OrdinaryInterpolation.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OrdinaryInterpolation.Main.bothRuns",
+      "module": "FrontierResearch.OrdinaryInterpolation.Main",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
