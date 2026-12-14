@@ -404,6 +404,13 @@ import FrontierResearch.HiddenDemand.Agreement
 import FrontierResearch.HiddenDemand.Segments
 import FrontierResearch.HiddenDemand.Slot
 import FrontierResearch.HiddenDemand.Arity
+import FrontierResearch.ReturnedArguments.Last
+import FrontierResearch.ReturnedArguments.Cycle
+import FrontierResearch.ReturnedArguments.Slots
+import FrontierResearch.ReturnedArguments.Read
+import FrontierResearch.ReturnedArguments.End
+import FrontierResearch.ReturnedArguments.Mass
+import FrontierResearch.ReturnedArguments.Split
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6755,3 +6762,74 @@ import FrontierResearch.HiddenDemand.Arity
 #print axioms FrontierResearch.HiddenDemand.Arity.found
 #print axioms FrontierResearch.HiddenDemand.Arity.arity
 #print axioms FrontierResearch.HiddenDemand.Arity.terminal
+#print axioms FrontierResearch.ReturnedArguments.Last.expose
+#print axioms FrontierResearch.ReturnedArguments.Last.Returns
+#print axioms FrontierResearch.ReturnedArguments.Last.preserve
+#print axioms FrontierResearch.ReturnedArguments.Last.forward
+#print axioms FrontierResearch.ReturnedArguments.Last.fresh
+#print axioms FrontierResearch.ReturnedArguments.Last.body
+#print axioms FrontierResearch.ReturnedArguments.Last.plugIn
+#print axioms FrontierResearch.ReturnedArguments.Last.par
+#print axioms FrontierResearch.ReturnedArguments.Last.red
+#print axioms FrontierResearch.ReturnedArguments.Last.head
+#print axioms FrontierResearch.ReturnedArguments.Last.path
+#print axioms FrontierResearch.ReturnedArguments.Last.meet
+#print axioms FrontierResearch.ReturnedArguments.Last.reflect
+#print axioms FrontierResearch.ReturnedArguments.Cycle.half
+#print axioms FrontierResearch.ReturnedArguments.Cycle.loop
+#print axioms FrontierResearch.ReturnedArguments.Cycle.Frame
+#print axioms FrontierResearch.ReturnedArguments.Cycle.Safe
+#print axioms FrontierResearch.ReturnedArguments.Cycle.side
+#print axioms FrontierResearch.ReturnedArguments.Cycle.freshBody
+#print axioms FrontierResearch.ReturnedArguments.Cycle.topMoves
+#print axioms FrontierResearch.ReturnedArguments.Cycle.nextMoves
+#print axioms FrontierResearch.ReturnedArguments.Cycle.safe
+#print axioms FrontierResearch.ReturnedArguments.Cycle.keeps
+#print axioms FrontierResearch.ReturnedArguments.Cycle.returns
+#print axioms FrontierResearch.ReturnedArguments.Cycle.first
+#print axioms FrontierResearch.ReturnedArguments.Cycle.second
+#print axioms FrontierResearch.ReturnedArguments.Cycle.reflects
+#print axioms FrontierResearch.ReturnedArguments.Slots.head
+#print axioms FrontierResearch.ReturnedArguments.Slots.path
+#print axioms FrontierResearch.ReturnedArguments.Slots.align
+#print axioms FrontierResearch.ReturnedArguments.Slots.meet
+#print axioms FrontierResearch.ReturnedArguments.Read.state
+#print axioms FrontierResearch.ReturnedArguments.Read.output
+#print axioms FrontierResearch.ReturnedArguments.Read.Acts
+#print axioms FrontierResearch.ReturnedArguments.Read.fixed
+#print axioms FrontierResearch.ReturnedArguments.Read.collision
+#print axioms FrontierResearch.ReturnedArguments.Read.casesState
+#print axioms FrontierResearch.ReturnedArguments.Read.Follows
+#print axioms FrontierResearch.ReturnedArguments.Read.read
+#print axioms FrontierResearch.ReturnedArguments.Read.joint
+#print axioms FrontierResearch.ReturnedArguments.Read.together
+#print axioms FrontierResearch.ReturnedArguments.End.endAt
+#print axioms FrontierResearch.ReturnedArguments.End.Keeps
+#print axioms FrontierResearch.ReturnedArguments.End.follows
+#print axioms FrontierResearch.ReturnedArguments.End.separate
+#print axioms FrontierResearch.ReturnedArguments.End.infinite
+#print axioms FrontierResearch.ReturnedArguments.End.Carries
+#print axioms FrontierResearch.ReturnedArguments.End.moves
+#print axioms FrontierResearch.ReturnedArguments.End.chain
+#print axioms FrontierResearch.ReturnedArguments.End.onFixed
+#print axioms FrontierResearch.ReturnedArguments.End.use
+#print axioms FrontierResearch.ReturnedArguments.End.plain
+#print axioms FrontierResearch.ReturnedArguments.End.left
+#print axioms FrontierResearch.ReturnedArguments.End.cyclic
+#print axioms FrontierResearch.ReturnedArguments.Mass.cost
+#print axioms FrontierResearch.ReturnedArguments.Mass.base
+#print axioms FrontierResearch.ReturnedArguments.Mass.cover
+#print axioms FrontierResearch.ReturnedArguments.Mass.lower
+#print axioms FrontierResearch.ReturnedArguments.Mass.Least
+#print axioms FrontierResearch.ReturnedArguments.Mass.exactPair
+#print axioms FrontierResearch.ReturnedArguments.Mass.wrapped
+#print axioms FrontierResearch.ReturnedArguments.Mass.existsLeast
+#print axioms FrontierResearch.ReturnedArguments.Split.Presents
+#print axioms FrontierResearch.ReturnedArguments.Split.fire
+#print axioms FrontierResearch.ReturnedArguments.Split.both
+#print axioms FrontierResearch.ReturnedArguments.Split.LabelCost
+#print axioms FrontierResearch.ReturnedArguments.Split.exactCost
+#print axioms FrontierResearch.ReturnedArguments.Split.required
+#print axioms FrontierResearch.ReturnedArguments.Split.template
+#print axioms FrontierResearch.ReturnedArguments.Split.presents
+#print axioms FrontierResearch.ReturnedArguments.Split.reversed
