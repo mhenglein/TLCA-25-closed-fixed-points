@@ -15,9 +15,9 @@ For [C016](../research/claims/C016.md) at n = 1 use pure [closed untyped λβ](.
 
 **C016 at n = 1 remains open.** Three different statements emerged.
 
-* For **any exact classifier**, one zero input tests a whole family of necessary inequalities. If an iteration eventually reaches the data, a single depth works for all the symmetry tests in §2. This includes changing the input by arbitrary closed maps fixing the two distinguished data. A single depth for **entry** would solve C016.
+* For **any exact classifier**, one zero input tests a whole family of necessary inequalities. If an iteration eventually reaches the data, a single depth works for all the symmetry tests in §2. This includes changing the input by arbitrary closed maps fixing the two distinguished data. A single depth for **entry** on every closed input would solve C016.
 * With a **weaker kernel**, a closed example reaches data on every input. No common power works, even with free choice of reversing steps. A different closed map does give a retraction. The action on these data has infinitely many fixed classes and infinitely many proper cycles.
-* A subrange of that example has **exactly the required kernel** and both prescribed answers on data. It leaves infinitely many fixed classes outside. For the starting classifiers in §6, **no replacement** can send T(I,I) into that subrange while fixing it pointwise. This includes arbitrary finite sequences of maps fixing or reversing data. The proof needs a hypothesis on the starting labels.
+* A subrange of that example has **exactly the required kernel** and both prescribed answers on data. It leaves infinitely many fixed classes outside. For the starting classifiers in §6, **no replacement** can send T(I,I) into that subrange while fixing every datum pointwise. This includes arbitrary finite sequences of maps fixing or reversing data. The proof needs a hypothesis on the starting labels. Section 7 handles a family where that hypothesis fails and excludes maps into those ranges that hit two specified labels under the return laws.
 
 ### Conventions
 
@@ -57,7 +57,7 @@ Fix **any** exact C. By [A077](../research/approaches/A077.md) choose the mixed 
     G x ∈ D,    G (K A) = A,    G (K B) = B
            imply    L (G (K Qᵢ)) ≠ G (K Qᵢ)   for every i.
 
-In particular G need not respect D. To choose x, search for any i,G,K and finite certificates of the three premises and the forbidden equality. On success return K Qᵢ. The new value of x puts G (K Qᵢ) in D. Apply the preceding argument to M t = G (K t). In parallel return Ω on an abstraction reduct of x as in §1. Both possible successes give contradictions. Thus the same x works for all three choices. Identity as G would fail the conclusion with K = I. Consistently x is outside D.
+In particular G need not respect D. To choose x, search for any i,G,K and finite certificates of the three premises and the forbidden equality. On success return K Qᵢ. The new value of x puts G (K Qᵢ) in D. Apply the preceding argument to M t = G (K t). In parallel return Ω on an abstraction reduct of x as in §1. Both possible successes give contradictions. Thus the same x works for all i,G,K. Identity as G would fail the conclusion with K = I. Consistently x is outside D.
 
 Now let H satisfy the action assumption in §1. If Hᵐ x belongs to D, **the same m** gives
 
@@ -182,6 +182,59 @@ If M T(I,I) is any c(q) and M Z(p) = c(p) for every p, replay gives c(p) ≈ c(q
 
 One may first replace g(p) by d X(p) with **any** closed J. These new labels are zeros and still have E as kernel by §3. A matched comparison of two new data gives matched first slots, since these zeros cannot reduce to I. Descent then gives the comparison of old data. Thus (M) persists. Repeat with any finite list of tests before making the final copy. This enlarges the excluded family without assuming the test fields are injective. There is no proof here that all exact classifiers have (M) or admit this presentation.
 
-## 7. Evidence and limits
+## 7. A control where (M) fails and a stronger test
+
+This section is an ordinary proof. Fix the [two lists for finite tests](general-return.md#2-the-two-lists) with a finite S containing T(I,I) and target r = (I,e₂). Denote their labels by g₀. They are zeros, since each is a call on a pair with an application at every reduct. They realize E. For this choice write X₀(p) = T(g₀(p),g₀(p⁎)). The [map supplied there](general-return.md#3-the-data-count-and-the-extra-solutions) fixes every X₀(p) and sends T(I,I) to X₀(r). Applying that map to the two sides of a mark gives X₀(p) ≈ X₀(r) for every p. Thus exactness and zero labels together do **not** imply (M).
+
+**Uniform test with different slots.** Starting at g₀ allow any finite sequence of replacements g(p) ↦ d X(p) from §6, choosing a fresh arbitrary closed J at each step. Use the resulting g, or optionally finish with one paired label c(p) from §5, again with arbitrary J. Denote any resulting labeling by h. Take p₁ = (I,e₃) and p₂ = (I,e₄). There exists a single proper cycle with member B₀ outside all these data sets such that, for **each** h, every closed M, every slot term S′ and l = 1 or 2,
+
+    M B₀ = h(q),    M S′ = h(pₗ)    imply    q = pₗ coordinatewise.
+
+In particular a single map cannot have all three outputs h(q), h(p₁), h(p₂) on B₀ and two arbitrary slot terms. This allows the sources to have no connection with h. As a consequence, an arbitrary classifier with both laws cannot have a closed map from its first labels into any one such h-range hitting both h(p₁) and h(p₂). Otherwise compose that map with its first return. In the special case of h itself the test also rules out a retraction and every finite word as in §6.
+
+**Proof.** Use [the adaptive comparison](general-return.md#4-an-adaptive-test-for-both-explicit-lists), with the following change of quantifiers. Put b = w (λx y.x), b′ = w (λx y.y), B₀ = T(b,b′). Allow as the opposite marked slot **every** T(f,g′) with closed f,g′. Keep the comparison for each such choice separate. Only the corresponding two orders may be marked, with simultaneous reversal and exchange of the columns allowed. In particular all marks of a comparison use the same opposite term.
+
+For clarity, use the symbols A₀,H,Y_H for the first tag, gate and auxiliary output of the finite-test construction. Choose w by the waiting method of §1. Search for **any** f,g′ and a matched comparison between A₀(Y_H(a,b₁)) and a first-list endpoint, for any a,b₁. The search enumerates just finite witnesses. Return ⟨f,g′⟩ on success. This makes the two columns of every mark in that comparison equal by conversion. It forces ordinary equality with the listed endpoint, contradicting [first-list exclusion](general-return.md#2-the-two-lists). Also race the abstraction test with result Ω. Thus w is a zero and the necessary exclusion holds for every allowed opposite term. This uses no effective enumeration of successful return maps.
+
+Every reduct of b or b′ retains its original normal selector as last argument, so they are distinct zeros. Neither selector equals a Church pair or a slot term. Indeed a pair has a variable head with two arguments under its binder and a slot has no normal form. Every reduct of a g₀-label has a last argument convertible to a pair. At any later unpaired layer the last argument is convertible to a slot by §3. Paired labels are pairs. Thus no label under consideration equals b or b′. Neither does a label in an auxiliary Y_H, since there too the calls have pair arguments. This proves the cycle and exclusion assertions.
+
+Choose as the opposite term a literal presentation of S′. Marking it against B₀ and applying M gives a comparison of h(pₗ), h(q). Project the outer pair if present. Peel off each additional call by §6. In these descents the only use of I in the earlier mark was to prevent a whole mark when reading slots. Here one side of such a mark would have to equal B₀ or L B₀. The preceding last-argument test excludes that side on every original slot, and advanced slots have pairs in their entries. A mixed comparison still pits a zero against a pair. The [closed-mark reading argument](general-return.md#reading-a-matched-comparison) handles the positions below pending binders.
+
+We reach a comparison of g₀(pₗ), g₀(q), projecting first slots if necessary. Apply the same reading argument to the finite-test gate and its two classifiers. Its first-list exclusion holds by the choice of w. Its old auxiliary slots cannot be B₀ in either orientation. The second-list input tag of pₗ is normal and unlisted, since neither probe belongs to the two exceptional blocks or the two target classes. Consequently the second-list comparison recovers both normal coordinates of pₗ. These are exactly the uses of the old mark restrictions in that argument. This proves q = pₗ. The result does not assert that arbitrary exact labels admit the indicated closed map into an h-range.
+
+## 8. Evidence and limits
 
 [Lean source](../formal/FrontierResearch/FeedbackReturn/) accompanies the ordinary proofs. The effective existence of the clock and the initial stage enumeration use the ordinary source arguments. No conclusion about priority or independent review follows.
+
+| Lean modules | What was checked |
+| --- | --- |
+| [General](../formal/FrontierResearch/FeedbackReturn/General.lean) | `criterion` uses a common bound, `counts` assumes reversing action and pointwise entry, `persistent` allows arbitrary additional maps after entry at a given mixed input. |
+| [Test](../formal/FrontierResearch/FeedbackReturn/Test.lean) and [Cutoff](../formal/FrontierResearch/FeedbackReturn/Cutoff.lean) | Internal syntax search. `oneZero` and `uniform` choose the zero for **each fixed** index i and pair of distinct anchors, before all maps and powers. The simultaneous search over i and the opposite-word version are ordinary arguments. |
+| [Orbit](../formal/FrontierResearch/FeedbackReturn/Orbit.lean) and [Range](../formal/FrontierResearch/FeedbackReturn/Range.lean) | `kernel` needs no hypothesis on J. `Clock` assumes coverage and the displayed hit equivalence, with no injectivity premise. `allReach` and `fixed` use it. |
+| [Delay](../formal/FrontierResearch/FeedbackReturn/Delay.lean) and [Count](../formal/FrontierResearch/FeedbackReturn/Count.lean) | `early` supplies the earlier index. `allPaths`, `noBound`, `allFixed` and `retract` concern the wide data under `Clock`. The numerical exception bound and absence of an effective rate are ordinary corollaries. |
+| [Copy](../formal/FrontierResearch/FeedbackReturn/Copy.lean) and [Checks](../formal/FrontierResearch/FeedbackReturn/Checks.lean) | `exactCopy` uses zero labels and exactness. `both`, `good`, `dataCount`, `leaks`, `omegaNoFixed` and `proper` check the maps, counts and controls with their respective hypotheses. `noWord` assumes zero labels and (M), without `Clock`. |
+| [Descent](../formal/FrontierResearch/FeedbackReturn/Descent.lean) and [Stack](../formal/FrontierResearch/FeedbackReturn/Stack.lean) | `Barrier` is (M) in negated universal form. `noLaws` and `noHit` assume it and zero labels. `instanceOne` uses the stage list bound, original exact kernel and respect of E. Section 7 is outside this replay. |
+
+I checked the statements and definitions, including `InRange`, `Fixed`, `Realizes`, `Acts`, `Clock` and the quantifiers of `Path`. A fresh checkout of [the Lean source commit](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/3bcad04182a7973bb50ee5dbce9abad7adac55a1) with its own build directory passed the following checks under Lean 4.33.1. Run from `formal/`.
+
+```sh
+set -e
+export LEAN_NUM_THREADS=1
+lake env lean --version
+lake build +FrontierResearch.FeedbackReturn.Cutoff
+for unit in Orbit Range Delay Count Copy Descent Stack General Checks Test Cutoff
+do
+  mod="FrontierResearch.FeedbackReturn.$unit"
+  lake env leanchecker "$mod"
+  { printf 'import %s\n' "$mod"
+    awk -v m="$mod" '/^theorem / {print "#check " m "." $2; print "#print axioms " m "." $2}' "FrontierResearch/FeedbackReturn/$unit.lean"
+  } | lake env lean --stdin
+  printf 'Verified %s\n' "$unit"
+done
+```
+
+All 11 modules passed kernel replay. The 126 theorem statements and axiom reports matched the declarations. Ten use no axioms, one uses `propext`, 76 use `propext` and `Quot.sound`, and 39 also use `Classical.choice`. No proof placeholders, custom axioms or warnings appeared. This is separate from the repository-wide audit.
+
+Run `python3.12 scripts/reproduce.py --output <fresh-directory>` at the final clean revision. The [issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) records that revision and the results. No new bounded search is used here.
+
+**Remaining question.** Can an exact classifier make the outputs asymmetric on the whole family in §2 after a common depth, and still reach its two-label data on every input? A bounded solution would settle C016. The wide construction fails the kernel test, and its exact restriction fails the range test. The additional restrictions in §§6–7 do not exclude every classifier. Q001 remains open.
