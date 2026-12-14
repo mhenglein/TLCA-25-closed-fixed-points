@@ -574,3 +574,9 @@ Use complete developments to compare the times on four fillings of a context. A 
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7695598789) · [Result](approaches/A108.md) · [Review](../reviews/A108.md)
 
 Use cancellation and inert substitution to replace the open law in C022 by two independent periodicity tests. Check the strictness of the closed tests and exclude whole productive components. The next issue is whether a feedback equation can eliminate all missed components while retaining two accepted points.
+
+### A109 · One array across operators
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7696730047) · [Result](approaches/A109.md) · [Review](../reviews/A109.md)
+
+Store a history at each operator, search for any request with preimages at all depths and use a failed depth for the converse. Check finite proof support, variable phases, oracle searches and the exact role of recognizing the two alternatives. Can distinct fixed classes force a return on every array with the syntax cutoffs?

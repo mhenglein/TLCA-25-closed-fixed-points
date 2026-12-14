@@ -434,6 +434,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can coupled feedback exclude all missed components while keeping two accepted points?
 
+- [A109: Independent operators and the complexity of a return](../research/approaches/A109.md) (completed)
+  - Owner: unassigned
+  - Next: Can two fixed classes force a return on every array satisfying the syntax cutoffs without a given test for distinct alternatives?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

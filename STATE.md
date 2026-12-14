@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [One array across operators](research/approaches/A109.md) · [Proof](notes/choice-orbits.md) · [Lean](formal/FrontierResearch/ChoiceOrbits/Main.lean) · [Checks](reviews/A109.md)
+
+Two distinct fixed classes give disjoint components from the same programs at every operator fixing both. An exact criterion permits independent assignments even at different operators. Forcing a return on every such array would make equality among fixed terms Turing complete. The latter implication is an ordinary proof. No general return is known.
+
 14 December 2026 · [Two closed probes](research/approaches/A108.md) · [Proof](notes/closed-choices.md) · [Lean](formal/FrontierResearch/ClosedChoices/Main.lean) · [Checks](reviews/A108.md)
 
 At one C even all programs passing independent period tests at Ω and Ω Ω select a single fixed class. Infinitely many fixed components avoid every productive specialization. The freely chosen C does not supply the specific parameter required in A105.

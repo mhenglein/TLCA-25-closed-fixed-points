@@ -3410,6 +3410,33 @@
       "reviews": [
         "reviews/A108.md"
       ]
+    },
+    {
+      "id": "A109",
+      "title": "Independent operators and the complexity of a return",
+      "status": "completed",
+      "path": "research/approaches/A109.md",
+      "owner": "unassigned",
+      "next_step": "Can two fixed classes force a return on every array satisfying the syntax cutoffs without a given test for distinct alternatives?",
+      "depends_on": [
+        "C030",
+        "A108",
+        "A073"
+      ],
+      "evidence": [
+        "notes/choice-orbits.md",
+        "formal/FrontierResearch/ChoiceOrbits/Stream.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Scan.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Delay.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Criterion.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Bridge.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Rows.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Separation.lean",
+        "formal/FrontierResearch/ChoiceOrbits/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A109.md"
+      ]
     }
   ]
 }
