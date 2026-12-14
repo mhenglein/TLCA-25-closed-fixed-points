@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Occurrences outside ignored arguments](research/approaches/A148.md) · [Proof](notes/guarded-occurrences.md) · [Lean](formal/FrontierResearch/GuardedOccurrences/Align.lean) · [Checks](reviews/A148.md)
+
+Ignoring arguments of a rigid application can separate fixed points with identical trees even when every nonconstant observation generates every closed term. With a fixed zero and finite count, one open reduct of F x aligns any finite list of fixed representatives at a final abstraction. An ordinary path argument distinguishes a pair passing every finite sequence of guard tests. For any F with finite count, some open power reduces with every input occurrence below a left turn.
+
 14 December 2026 · [Selector cycles](research/approaches/A145.md) · [Proof](notes/slot-returns.md) · [Lean](formal/FrontierResearch/SlotReturns/Cycles.lean) · [Checks](reviews/A145.md)
 
 Given a return and the data units, a nontrivial feedback cycle forces infinitely many possible returns at one slot. Finitely many answers there exclude that cycle. A stable run settling to a return on each input can still defeat every predictor throughout countably many prescribed sampling windows.

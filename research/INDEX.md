@@ -578,6 +578,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For Y = Bᵢ x outside the data, can any closed h return x at Y and R x at R Y? Can one force such a pair or show all returns are quiet on these slots?
 
+- [A148: Fixed points that differ outside ignored arguments or along a path](../research/approaches/A148.md) (completed)
+  - Owner: unassigned
+  - Next: Can choices of paths be coordinated to compare whole reducts when every individual path admits a match?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

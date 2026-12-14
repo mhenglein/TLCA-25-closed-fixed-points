@@ -3440,6 +3440,38 @@
       ]
     },
     {
+      "id": "A148",
+      "title": "Fixed points that differ outside ignored arguments or along a path",
+      "status": "completed",
+      "path": "research/approaches/A148.md",
+      "owner": "unassigned",
+      "next_step": "Can choices of paths be coordinated to compare whole reducts when every individual path admits a match?",
+      "depends_on": [
+        "C004",
+        "C005",
+        "C007",
+        "C012",
+        "C017",
+        "A073",
+        "A131",
+        "A132",
+        "A137",
+        "A142",
+        "A144"
+      ],
+      "evidence": [
+        "notes/guarded-occurrences.md",
+        "formal/FrontierResearch/GuardedOccurrences/Collision.lean",
+        "formal/FrontierResearch/GuardedOccurrences/Copies.lean",
+        "formal/FrontierResearch/GuardedOccurrences/Control.lean",
+        "formal/FrontierResearch/GuardedOccurrences/Observers.lean",
+        "formal/FrontierResearch/GuardedOccurrences/Align.lean"
+      ],
+      "reviews": [
+        "reviews/A148.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
