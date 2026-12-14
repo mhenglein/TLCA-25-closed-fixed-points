@@ -550,3 +550,9 @@ One directed change on data can realize a whole path under the return laws. Test
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Result](approaches/A103.md) · [Checks](../reviews/A103.md)
 
 Use both reader tags on each slot. Two nested insertions force a swap on the targets and exclude a diagonal. Feedback on a square contradicts this. Test the [restricted search](../notes/restricted-feedback.md#5-consequences-and-the-reduced-search) where the only eligible call is reversal. The unrestricted construction cannot keep two different selected data.
+
+### A104 and A105 · Two simultaneous equations
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [One link](approaches/A104.md) · [General construction](approaches/A105.md) · [Checks](../reviews/A105.md)
+
+Use a single repeated transposition to separate the anchors, then an enumerable block and the identity lift to realize arbitrary common counts. A merger preserving answers fails in general by C008, and a uniform selector fails even at two singleton rows. To look for a single operator, test first-component feedback with few selector values at the accepted label. Distinguish ordinary selector values from the canonical solutions of C022.

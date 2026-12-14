@@ -4,9 +4,17 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Two equations](research/approaches/A105.md) · [Proof](notes/joint-images.md) · [Lean](formal/FrontierResearch/JointImages/Main.lean) · [Checks](reviews/A105.md)
+
+A fixed injection and a parameterized second injection realize every enumerable β-closed predicate by their common fixed classes, also the intersection of their images, with a fixed pair encoding. Every individual operator has infinitely many fixed classes. This gives the C027 rows with two simultaneous requirements. Even a single closed decoder from a finite fixed set cannot recover both answers in one example. An ordinary obstruction still applies after changing the first coordinate by feedback if the row at the accepted label is identity.
+
+14 December 2026 · [Two images](research/approaches/A104.md) · [Proof](notes/two-images.md) · [Lean](formal/FrontierResearch/TwoImages/Main.lean) · [Checks](reviews/A104.md)
+
+A list with one repeated link gives two injections with precisely two common fixed classes for arbitrary unequal seeds. Every composition word has infinitely many fixed classes. A single map fixing both answers must have complete orbits avoiding one of the images at every time. These last two assertions are ordinary proofs.
+
 14 December 2026 · [Three calls](research/approaches/A103.md) · [Proof](notes/restricted-feedback.md) · [Lean](formal/FrontierResearch/RestrictedFeedback/Main.lean) · [Review](reviews/A103.md)
 
-All selected data of the A095 list coincide. Any nonempty selection gives exactly one fixed class on all closed inputs. Full selection even makes both maps constant. This closes the case left by A098–A100. Restricting the search to reversal alone removes the three feedback tests used in the proof. Separation in that weaker search is open.
+All selected data of the A095 list coincide. Any nonempty selection gives exactly one fixed class on all closed inputs. Full selection even makes both maps constant. This closes the case left by A098–A100. Restricting the search to reversal alone removes the three feedback tests used in the proof. Under separation, [infinitely many auxiliary solutions](notes/restricted-feedback.md#6-infinitely-many-auxiliary-solutions-if-the-weaker-search-separates) lie outside the data. Separation in that weaker search is open.
 
 14 December 2026 · [One context and two local inputs](research/approaches/A101.md) · [Ordinary proof](notes/one-context.md) · [Lean](formal/FrontierResearch/TwoInputs.lean#L60) · [Checks](reviews/A101.md)
 

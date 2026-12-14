@@ -414,6 +414,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For the weaker search testing reversal only, can the two targets stay different despite the extra solution required for another call?
 
+- [A104: Two injections with just two common fixed classes](../research/approaches/A104.md) (completed)
+  - Owner: unassigned
+  - Next: Can any map fixing both anchors have finite count for other seeds, given the orbit and composition obstructions?
+
+- [A105: Every searchable set from two simultaneous fixed-point equations](../research/approaches/A105.md) (completed)
+  - Owner: unassigned
+  - Next: Can feedback in the first component allow one selector value and an additional fixed class at the accepted label without infinitely many escapes?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -3259,6 +3259,66 @@
       "reviews": [
         "reviews/A103.md"
       ]
+    },
+    {
+      "id": "A104",
+      "title": "Two injections with just two common fixed classes",
+      "status": "completed",
+      "path": "research/approaches/A104.md",
+      "owner": "unassigned",
+      "next_step": "Can any map fixing both anchors have finite count for other seeds, given the orbit and composition obstructions?",
+      "depends_on": [
+        "A010",
+        "A014",
+        "A019",
+        "C006",
+        "C015",
+        "C021"
+      ],
+      "evidence": [
+        "notes/two-images.md",
+        "formal/FrontierResearch/TwoImages/Terms.lean",
+        "formal/FrontierResearch/TwoImages/Separate.lean",
+        "formal/FrontierResearch/TwoImages/Kernel.lean",
+        "formal/FrontierResearch/TwoImages/Mirror.lean",
+        "formal/FrontierResearch/TwoImages/Main.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A104.md"
+      ]
+    },
+    {
+      "id": "A105",
+      "title": "Every searchable set from two simultaneous fixed-point equations",
+      "status": "completed",
+      "path": "research/approaches/A105.md",
+      "owner": "unassigned",
+      "next_step": "Can feedback in the first component allow one selector value and an additional fixed class at the accepted label without infinitely many escapes?",
+      "depends_on": [
+        "A104",
+        "A100",
+        "C008",
+        "C010",
+        "C021",
+        "C022",
+        "C027"
+      ],
+      "evidence": [
+        "notes/joint-images.md",
+        "formal/FrontierResearch/JointImages/Block.lean",
+        "formal/FrontierResearch/JointImages/Test.lean",
+        "formal/FrontierResearch/JointImages/Lift.lean",
+        "formal/FrontierResearch/JointImages/Main.lean",
+        "formal/FrontierResearch/JointImages/Rows.lean",
+        "formal/FrontierResearch/JointImages/Limits.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A105.md"
+      ]
     }
   ]
 }

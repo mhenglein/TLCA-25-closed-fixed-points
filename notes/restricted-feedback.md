@@ -102,3 +102,23 @@ Every nonempty [A099](../research/approaches/A099.md) selected solution set is t
 A narrower search keeps the two target blocks, the earlier-index and selected-datum tests, and the links of A095. In the third test accept **only** X = F X and choose one of the two anchors. This choice always meets the reversal target condition by the basic links. As in [A095 §3](anchor-rows.md#3-why-the-computations-have-the-stated-effect), a solution at its least index must receive a selected answer, so it equals A or B, and both are fixed. But the third test need no longer catch the three calls of §2. The two conflicting certificates in [A095 §5](anchor-rows.md#5-a-smallest-incorrect-join-and-a-failed-priority-rule) already use reversal, so the same bad order still merges A and B.
 
 The new constraint on any successful order is that it must leave an unselected solution of at least one of the displayed calls, despite catching every reversal solution. Can such an order keep A and B distinct? This last question is open.
+
+## 6. Infinitely many auxiliary solutions if the weaker search separates
+
+This is an ordinary consequence of the scores. Suppose the reversal-only search of §5, with just the two symmetric blocks selected, gives A ≠ B. Write α,β for their first labels. In particular they are different since both data are symmetric. The [actual kernel and idle markers](anchor-rows.md#the-actual-kernel) still apply. At an unselected input the least index cannot fire the reversal test by §5, so its answer is still a pair of unequal zeros carrying the index and the two different side tags. At a selected input the basic links at tags 3 and 4 suffice. Thus the same proof gives exactness, and U is injective on **all** closed classes. The first label U x equals α or β precisely at x = A or x = B, respectively. Indeed neither idle pair can be in either selected block, two idle pairs with the same first label must have identical index tags, and different selected answers are separated. F is injective by reversal and slot recovery. R always has values in D, the set of all data.
+
+In the unequal-label construction of §3 replace the outer tail N gₖ by m nested applications of N to gₖ, for m ≥ 1. Both folds persist. At (a,b) each copy of N is equal to Iₖ₊₁(Pₖ) and the current payload equals Pₖ. Expand the head block m times, retaining the existing tail as the last argument at each expansion. At (b,a) each copy is Iₖ₊₁(Qₖ), so expand the final gₖ repeatedly. No new list levels have to be chosen. Do this in both slots, writing Dₘ for the modified test.
+
+For closed x,y define
+
+    Δₘ(x,y) = Dₘ (R y) (U x) (V x).
+
+At opposite anchors it gives the first input. At every reference label l, its first slot has score
+
+    (m+1)[U x = l] + m[U y = l] − m[α = l] − m[β = l].                   (2)
+
+Each copy contributes the same inner score minus the outer entry weight by the tail rule of §4. If outputs agree, slot recovery and score agreement equate (2) at every l. The coefficient m+1 exceeds m, so taking l = U x first recovers U x and then all the remaining indicators recover U y. This proves injectivity on ordered pairs. Unless the two inputs are opposite anchors, at least one anchor label is absent. The minimum of the scores at α,β is exactly −m. Such an output is outside D since a J-output has nonnegative score. These off-data outputs for different m cannot agree.
+
+Let hₘ y = Θ(λx.Δₘ(x,y)) and zₘ = Θ hₘ. Then zₘ = Δₘ(zₘ,zₘ) is always off D. If hₘ A or hₘ B lies off D it supplies an extra solution of the call with parameter A or B, whose selected target is the opposite anchor. Otherwise hₘ exchanges A,B. In that case zₘ solves the square of hₘ, which fixes both anchors. This square is eligible under full A095 feedback, since hₘ y depends on y through R y. More explicitly, let jₘ w = Θ(λx.Dₘ w (U x) (V x)). Then hₘ = jₘ ∘ R and the third call takes u,v to hₘ(jₘ(T(u,v))). On u = U x and v = V x this gives hₘ² x.
+
+Thus for every m there is a solution wₘ outside D for one of three targeted calls. Each has minimum score −m in its first slot. Even the classes Fⁱ wₘ for i ≥ 0 and m ≥ 1 are all distinct. Cancel equal numbers of F applications and use that F takes values in D. None of these classes is fixed by F. The calls vary with m. This conclusion supplies no extra solution of the original reversing equation and assumes the very separation still in question.
