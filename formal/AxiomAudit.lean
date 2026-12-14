@@ -593,6 +593,37 @@ import FrontierResearch.SlotReturns.Scatter
 import FrontierResearch.SlotReturns.Cancel
 import FrontierResearch.SlotReturns.Branches
 import FrontierResearch.SlotReturns.Cycles
+import FrontierResearch.ReverseEdge.Links
+import FrontierResearch.ReverseEdge.Answers
+import FrontierResearch.ReverseEdge.Barrier
+import FrontierResearch.ReverseEdge.Width
+import FrontierResearch.ReverseEdge.Powers
+import FrontierResearch.ReverseEdge.Programs
+import FrontierResearch.ReverseEdge.Listings
+import FrontierResearch.ReverseEdge.Trees
+import FrontierResearch.ReverseEdge.Search
+import FrontierResearch.ReverseEdge.Escape
+import FrontierResearch.ReverseEdge.Sparse
+import FrontierResearch.ReverseEdge.Exclusion
+import FrontierResearch.ReverseEdge.Signed
+import FrontierResearch.ReverseEdge.Descent
+import FrontierResearch.ReverseEdge.Reports
+import FrontierResearch.ReverseEdge.Twice
+import FrontierResearch.ReverseEdge.Observers
+import FrontierResearch.ReverseEdge.Count
+import FrontierResearch.CongruenceFeedback.Printer
+import FrontierResearch.CongruenceFeedback.Partition
+import FrontierResearch.CongruenceFeedback.Diagonal
+import FrontierResearch.CongruenceFeedback.Certificate
+import FrontierResearch.CongruenceFeedback.Strict
+import FrontierResearch.CongruenceFeedback.Guard
+import FrontierResearch.CongruenceFeedback.Variable
+import FrontierResearch.CongruenceFeedback.Alarm
+import FrontierResearch.CongruenceFeedback.Kernel
+import FrontierResearch.CongruenceFeedback.Systems
+import FrontierResearch.CongruenceFeedback.Rows
+import FrontierResearch.CongruenceFeedback.Universal
+import FrontierResearch.CongruenceFeedback.Readers
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8897,3 +8928,242 @@ import FrontierResearch.SlotReturns.Cycles
 #print axioms FrontierResearch.SlotReturns.Cycles.factor
 #print axioms FrontierResearch.SlotReturns.Cycles.closedIff
 #print axioms FrontierResearch.SlotReturns.Cycles.anyCycle
+#print axioms FrontierResearch.ReverseEdge.Links.Written
+#print axioms FrontierResearch.ReverseEdge.Links.Edge
+#print axioms FrontierResearch.ReverseEdge.Links.Gamma
+#print axioms FrontierResearch.ReverseEdge.Links.Common
+#print axioms FrontierResearch.ReverseEdge.Links.theory
+#print axioms FrontierResearch.ReverseEdge.Links.common
+#print axioms FrontierResearch.ReverseEdge.Links.lower
+#print axioms FrontierResearch.ReverseEdge.Links.transfer
+#print axioms FrontierResearch.ReverseEdge.Links.finite
+#print axioms FrontierResearch.ReverseEdge.Links.detects
+#print axioms FrontierResearch.ReverseEdge.Answers.choose
+#print axioms FrontierResearch.ReverseEdge.Answers.edge
+#print axioms FrontierResearch.ReverseEdge.Answers.collapse
+#print axioms FrontierResearch.ReverseEdge.Answers.labels
+#print axioms FrontierResearch.ReverseEdge.Answers.mixed
+#print axioms FrontierResearch.ReverseEdge.Barrier.Tests
+#print axioms FrontierResearch.ReverseEdge.Barrier.sound
+#print axioms FrontierResearch.ReverseEdge.Barrier.Required
+#print axioms FrontierResearch.ReverseEdge.Barrier.tagOne
+#print axioms FrontierResearch.ReverseEdge.Barrier.atEdge
+#print axioms FrontierResearch.ReverseEdge.Barrier.protects
+#print axioms FrontierResearch.ReverseEdge.Barrier.observed
+#print axioms FrontierResearch.ReverseEdge.Barrier.literal
+#print axioms FrontierResearch.ReverseEdge.Barrier.Repeats
+#print axioms FrontierResearch.ReverseEdge.Barrier.first
+#print axioms FrontierResearch.ReverseEdge.Barrier.menu
+#print axioms FrontierResearch.ReverseEdge.Barrier.wide
+#print axioms FrontierResearch.ReverseEdge.Barrier.thin
+#print axioms FrontierResearch.ReverseEdge.Barrier.allThin
+#print axioms FrontierResearch.ReverseEdge.Width.rename
+#print axioms FrontierResearch.ReverseEdge.Width.wrapped
+#print axioms FrontierResearch.ReverseEdge.Width.estimate
+#print axioms FrontierResearch.ReverseEdge.Width.Bounded
+#print axioms FrontierResearch.ReverseEdge.Width.cell
+#print axioms FrontierResearch.ReverseEdge.Width.clean
+#print axioms FrontierResearch.ReverseEdge.Width.bounded
+#print axioms FrontierResearch.ReverseEdge.Width.cofinal
+#print axioms FrontierResearch.ReverseEdge.Width.rigid
+#print axioms FrontierResearch.ReverseEdge.Powers.variablePower
+#print axioms FrontierResearch.ReverseEdge.Powers.Coded
+#print axioms FrontierResearch.ReverseEdge.Powers.Check
+#print axioms FrontierResearch.ReverseEdge.Powers.eq
+#print axioms FrontierResearch.ReverseEdge.Powers.period
+#print axioms FrontierResearch.ReverseEdge.Programs.source
+#print axioms FrontierResearch.ReverseEdge.Programs.bodyBuild
+#print axioms FrontierResearch.ReverseEdge.Programs.wordBuild
+#print axioms FrontierResearch.ReverseEdge.Programs.halfBuild
+#print axioms FrontierResearch.ReverseEdge.Programs.op
+#print axioms FrontierResearch.ReverseEdge.Programs.a
+#print axioms FrontierResearch.ReverseEdge.Programs.b
+#print axioms FrontierResearch.ReverseEdge.Programs.asked
+#print axioms FrontierResearch.ReverseEdge.Programs.Correct
+#print axioms FrontierResearch.ReverseEdge.Programs.leftCode
+#print axioms FrontierResearch.ReverseEdge.Programs.rightCode
+#print axioms FrontierResearch.ReverseEdge.Programs.check
+#print axioms FrontierResearch.ReverseEdge.Listings.Sound
+#print axioms FrontierResearch.ReverseEdge.Listings.Produces
+#print axioms FrontierResearch.ReverseEdge.Listings.Lists
+#print axioms FrontierResearch.ReverseEdge.Listings.mapSound
+#print axioms FrontierResearch.ReverseEdge.Listings.split
+#print axioms FrontierResearch.ReverseEdge.Listings.Mode
+#print axioms FrontierResearch.ReverseEdge.Listings.mode
+#print axioms FrontierResearch.ReverseEdge.Listings.edges
+#print axioms FrontierResearch.ReverseEdge.Trees.leaf
+#print axioms FrontierResearch.ReverseEdge.Trees.run
+#print axioms FrontierResearch.ReverseEdge.Trees.coded
+#print axioms FrontierResearch.ReverseEdge.Trees.sound
+#print axioms FrontierResearch.ReverseEdge.Trees.Seen
+#print axioms FrontierResearch.ReverseEdge.Trees.complete
+#print axioms FrontierResearch.ReverseEdge.Trees.closure
+#print axioms FrontierResearch.ReverseEdge.Search.searchable
+#print axioms FrontierResearch.ReverseEdge.Search.gamma
+#print axioms FrontierResearch.ReverseEdge.Search.classOf
+#print axioms FrontierResearch.ReverseEdge.Escape.different
+#print axioms FrontierResearch.ReverseEdge.Escape.missing
+#print axioms FrontierResearch.ReverseEdge.Escape.Reaches
+#print axioms FrontierResearch.ReverseEdge.Escape.test
+#print axioms FrontierResearch.ReverseEdge.Escape.loses
+#print axioms FrontierResearch.ReverseEdge.Escape.avoids
+#print axioms FrontierResearch.ReverseEdge.Sparse.Meets
+#print axioms FrontierResearch.ReverseEdge.Sparse.twice
+#print axioms FrontierResearch.ReverseEdge.Sparse.symm
+#print axioms FrontierResearch.ReverseEdge.Sparse.Unique
+#print axioms FrontierResearch.ReverseEdge.Sparse.late
+#print axioms FrontierResearch.ReverseEdge.Sparse.steps
+#print axioms FrontierResearch.ReverseEdge.Sparse.increasing
+#print axioms FrontierResearch.ReverseEdge.Sparse.extract
+#print axioms FrontierResearch.ReverseEdge.Sparse.uniform
+#print axioms FrontierResearch.ReverseEdge.Exclusion.tests
+#print axioms FrontierResearch.ReverseEdge.Exclusion.Attached
+#print axioms FrontierResearch.ReverseEdge.Exclusion.touched
+#print axioms FrontierResearch.ReverseEdge.Exclusion.node
+#print axioms FrontierResearch.ReverseEdge.Exclusion.back
+#print axioms FrontierResearch.ReverseEdge.Exclusion.main
+#print axioms FrontierResearch.ReverseEdge.Exclusion.escapes
+#print axioms FrontierResearch.ReverseEdge.Exclusion.onlyOne
+#print axioms FrontierResearch.ReverseEdge.Exclusion.loses
+#print axioms FrontierResearch.ReverseEdge.Exclusion.onePeriodic
+#print axioms FrontierResearch.ReverseEdge.Signed.units
+#print axioms FrontierResearch.ReverseEdge.Signed.Reports
+#print axioms FrontierResearch.ReverseEdge.Signed.read
+#print axioms FrontierResearch.ReverseEdge.Signed.force
+#print axioms FrontierResearch.ReverseEdge.Signed.test
+#print axioms FrontierResearch.ReverseEdge.Signed.collision
+#print axioms FrontierResearch.ReverseEdge.Signed.detects
+#print axioms FrontierResearch.ReverseEdge.Descent.Below
+#print axioms FrontierResearch.ReverseEdge.Descent.propagate
+#print axioms FrontierResearch.ReverseEdge.Descent.trans
+#print axioms FrontierResearch.ReverseEdge.Descent.entry
+#print axioms FrontierResearch.ReverseEdge.Descent.reset
+#print axioms FrontierResearch.ReverseEdge.Descent.off
+#print axioms FrontierResearch.ReverseEdge.Descent.next
+#print axioms FrontierResearch.ReverseEdge.Descent.marked
+#print axioms FrontierResearch.ReverseEdge.Descent.strict
+#print axioms FrontierResearch.ReverseEdge.Reports.constant
+#print axioms FrontierResearch.ReverseEdge.Reports.app
+#print axioms FrontierResearch.ReverseEdge.Reports.pair
+#print axioms FrontierResearch.ReverseEdge.Reports.move
+#print axioms FrontierResearch.ReverseEdge.Reports.assemble
+#print axioms FrontierResearch.ReverseEdge.Reports.forbids
+#print axioms FrontierResearch.ReverseEdge.Twice.parent
+#print axioms FrontierResearch.ReverseEdge.Twice.step
+#print axioms FrontierResearch.ReverseEdge.Twice.lift
+#print axioms FrontierResearch.ReverseEdge.Twice.strict
+#print axioms FrontierResearch.ReverseEdge.Observers.Changes
+#print axioms FrontierResearch.ReverseEdge.Observers.miss
+#print axioms FrontierResearch.ReverseEdge.Observers.Bound
+#print axioms FrontierResearch.ReverseEdge.Observers.diagonal
+#print axioms FrontierResearch.ReverseEdge.Observers.Distinct
+#print axioms FrontierResearch.ReverseEdge.Observers.select
+#print axioms FrontierResearch.ReverseEdge.Observers.universal
+#print axioms FrontierResearch.ReverseEdge.Count.simultaneous
+#print axioms FrontierResearch.ReverseEdge.Count.Annihilates
+#print axioms FrontierResearch.ReverseEdge.Count.unique
+#print axioms FrontierResearch.ReverseEdge.Count.dichotomy
+#print axioms FrontierResearch.CongruenceFeedback.Printer.next
+#print axioms FrontierResearch.CongruenceFeedback.Printer.side
+#print axioms FrontierResearch.CongruenceFeedback.Printer.code
+#print axioms FrontierResearch.CongruenceFeedback.Printer.printer
+#print axioms FrontierResearch.CongruenceFeedback.Printer.Stable
+#print axioms FrontierResearch.CongruenceFeedback.Printer.Emits
+#print axioms FrontierResearch.CongruenceFeedback.Printer.printAll
+#print axioms FrontierResearch.CongruenceFeedback.Partition.Equiv
+#print axioms FrontierResearch.CongruenceFeedback.Partition.Kernel
+#print axioms FrontierResearch.CongruenceFeedback.Partition.Minimal
+#print axioms FrontierResearch.CongruenceFeedback.Partition.beta
+#print axioms FrontierResearch.CongruenceFeedback.Partition.ker
+#print axioms FrontierResearch.CongruenceFeedback.Partition.transport
+#print axioms FrontierResearch.CongruenceFeedback.Partition.standard
+#print axioms FrontierResearch.CongruenceFeedback.Partition.exactRel
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.Rule
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.Stable
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.Searchable
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.lifted
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.stable
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.check
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.Fiber
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.keep
+#print axioms FrontierResearch.CongruenceFeedback.Diagonal.construct
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.ends
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.build
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.iffEnds
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.search
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.check
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.find
+#print axioms FrontierResearch.CongruenceFeedback.Certificate.move
+#print axioms FrontierResearch.CongruenceFeedback.Strict.Trigger
+#print axioms FrontierResearch.CongruenceFeedback.Strict.search
+#print axioms FrontierResearch.CongruenceFeedback.Strict.stable
+#print axioms FrontierResearch.CongruenceFeedback.Strict.Strict
+#print axioms FrontierResearch.CongruenceFeedback.Strict.existsStrict
+#print axioms FrontierResearch.CongruenceFeedback.Strict.injective
+#print axioms FrontierResearch.CongruenceFeedback.Strict.cancel
+#print axioms FrontierResearch.CongruenceFeedback.Strict.prohibit
+#print axioms FrontierResearch.CongruenceFeedback.Strict.post
+#print axioms FrontierResearch.CongruenceFeedback.Guard.Calls
+#print axioms FrontierResearch.CongruenceFeedback.Guard.Layer
+#print axioms FrontierResearch.CongruenceFeedback.Guard.Contractive
+#print axioms FrontierResearch.CongruenceFeedback.Guard.Fires
+#print axioms FrontierResearch.CongruenceFeedback.Guard.call
+#print axioms FrontierResearch.CongruenceFeedback.Guard.propagateCalls
+#print axioms FrontierResearch.CongruenceFeedback.Guard.lift
+#print axioms FrontierResearch.CongruenceFeedback.Guard.move
+#print axioms FrontierResearch.CongruenceFeedback.Guard.stable
+#print axioms FrontierResearch.CongruenceFeedback.Guard.force
+#print axioms FrontierResearch.CongruenceFeedback.Guard.harmless
+#print axioms FrontierResearch.CongruenceFeedback.Variable.leaf
+#print axioms FrontierResearch.CongruenceFeedback.Variable.run
+#print axioms FrontierResearch.CongruenceFeedback.Variable.build
+#print axioms FrontierResearch.CongruenceFeedback.Variable.spec
+#print axioms FrontierResearch.CongruenceFeedback.Variable.good
+#print axioms FrontierResearch.CongruenceFeedback.Variable.covers
+#print axioms FrontierResearch.CongruenceFeedback.Variable.verify
+#print axioms FrontierResearch.CongruenceFeedback.Variable.test
+#print axioms FrontierResearch.CongruenceFeedback.Variable.accepts
+#print axioms FrontierResearch.CongruenceFeedback.Alarm.params
+#print axioms FrontierResearch.CongruenceFeedback.Alarm.check
+#print axioms FrontierResearch.CongruenceFeedback.Alarm.build
+#print axioms FrontierResearch.CongruenceFeedback.Alarm.correct
+#print axioms FrontierResearch.CongruenceFeedback.Alarm.search
+#print axioms FrontierResearch.CongruenceFeedback.Alarm.union
+#print axioms FrontierResearch.CongruenceFeedback.Kernel.existence
+#print axioms FrontierResearch.CongruenceFeedback.Kernel.given
+#print axioms FrontierResearch.CongruenceFeedback.Kernel.fromTheory
+#print axioms FrontierResearch.CongruenceFeedback.Systems.Guarded
+#print axioms FrontierResearch.CongruenceFeedback.Systems.constant
+#print axioms FrontierResearch.CongruenceFeedback.Systems.gate
+#print axioms FrontierResearch.CongruenceFeedback.Systems.apply
+#print axioms FrontierResearch.CongruenceFeedback.Systems.data
+#print axioms FrontierResearch.CongruenceFeedback.Systems.slot
+#print axioms FrontierResearch.CongruenceFeedback.Systems.transport
+#print axioms FrontierResearch.CongruenceFeedback.Systems.close
+#print axioms FrontierResearch.CongruenceFeedback.Systems.before
+#print axioms FrontierResearch.CongruenceFeedback.Systems.unique
+#print axioms FrontierResearch.CongruenceFeedback.Systems.powers
+#print axioms FrontierResearch.CongruenceFeedback.Rows.Row
+#print axioms FrontierResearch.CongruenceFeedback.Rows.mapped
+#print axioms FrontierResearch.CongruenceFeedback.Rows.returns
+#print axioms FrontierResearch.CongruenceFeedback.Rows.reflects
+#print axioms FrontierResearch.CongruenceFeedback.Rows.period
+#print axioms FrontierResearch.CongruenceFeedback.Rows.loop
+#print axioms FrontierResearch.CongruenceFeedback.Rows.back
+#print axioms FrontierResearch.CongruenceFeedback.Rows.right
+#print axioms FrontierResearch.CongruenceFeedback.Rows.over
+#print axioms FrontierResearch.CongruenceFeedback.Rows.overUnique
+#print axioms FrontierResearch.CongruenceFeedback.Universal.congr
+#print axioms FrontierResearch.CongruenceFeedback.Universal.iso
+#print axioms FrontierResearch.CongruenceFeedback.Universal.injection
+#print axioms FrontierResearch.CongruenceFeedback.Universal.row
+#print axioms FrontierResearch.CongruenceFeedback.Universal.uniform
+#print axioms FrontierResearch.CongruenceFeedback.Universal.reduce
+#print axioms FrontierResearch.CongruenceFeedback.Universal.value
+#print axioms FrontierResearch.CongruenceFeedback.Universal.guard
+#print axioms FrontierResearch.CongruenceFeedback.Universal.one
+#print axioms FrontierResearch.CongruenceFeedback.Universal.representation
+#print axioms FrontierResearch.CongruenceFeedback.Readers.reverse
+#print axioms FrontierResearch.CongruenceFeedback.Readers.two
+#print axioms FrontierResearch.CongruenceFeedback.Readers.collapse
+#print axioms FrontierResearch.CongruenceFeedback.Readers.missed

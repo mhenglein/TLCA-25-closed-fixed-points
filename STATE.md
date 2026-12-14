@@ -4,6 +4,14 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Contractive classifiers](research/approaches/A149.md) · [Proof](notes/congruence-feedback.md) · [Lean](formal/FrontierResearch/CongruenceFeedback/Universal.lean) · [Checks](reviews/A149.md)
+
+Searchable β-stable link rules admit a classifier J with the exact least kernel and a unique periodic class for every operator with some positive iterate guarded by J. One unguarded coordinate can retain every fixed class and every period. This gives a direct Lean proof of the injective representation in C010.
+
+14 December 2026 · [Reverse equations](research/approaches/A147.md) · [Proof](notes/reverse-edge.md) · [Lean](formal/FrontierResearch/ReverseEdge/Count.lean) · [Checks](reviews/A147.md)
+
+One searchable congruence identifies all periodic points of each finite-count operator while separating slots with normal entries. A single sequence excludes reverse equations at all but one possible index per classifier passing finite tests. With a return, data units and quietness at the grandchild, the equation at that grandchild is strictly weaker than at the nondata root.
+
 14 December 2026 · [Selector cycles](research/approaches/A145.md) · [Proof](notes/slot-returns.md) · [Lean](formal/FrontierResearch/SlotReturns/Cycles.lean) · [Checks](reviews/A145.md)
 
 Given a return and the data units, a nontrivial feedback cycle forces infinitely many possible returns at one slot. Finitely many answers there exclude that cycle. A stable run settling to a return on each input can still defeat every predictor throughout countably many prescribed sampling windows.

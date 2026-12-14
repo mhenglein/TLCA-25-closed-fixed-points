@@ -3440,6 +3440,48 @@
       ]
     },
     {
+      "id": "A147",
+      "title": "One congruence for all finite counts and two tests for reverse equations",
+      "status": "completed",
+      "path": "research/approaches/A147.md",
+      "owner": "unassigned",
+      "next_step": "Can feedback on congruence proofs leave exactly two fixed classes?",
+      "depends_on": [
+        "A083",
+        "A101",
+        "A118",
+        "A137",
+        "A145"
+      ],
+      "evidence": [
+        "notes/reverse-edge.md"
+      ],
+      "reviews": [
+        "reviews/A147.md"
+      ]
+    },
+    {
+      "id": "A149",
+      "title": "Contractive classifiers and one unguarded coordinate",
+      "status": "completed",
+      "path": "research/approaches/A149.md",
+      "owner": "unassigned",
+      "next_step": "Can a guarded test distinguish an exceptional parameter with extra fixed classes?",
+      "depends_on": [
+        "A147",
+        "A048",
+        "C021",
+        "C010",
+        "A103"
+      ],
+      "evidence": [
+        "notes/congruence-feedback.md"
+      ],
+      "reviews": [
+        "reviews/A149.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
