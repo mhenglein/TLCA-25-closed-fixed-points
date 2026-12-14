@@ -381,6 +381,16 @@ import FrontierResearch.PeriodicOpen.Bounds
 import FrontierResearch.PeriodicOpen.Powers
 import FrontierResearch.PeriodicOpen.Block
 import FrontierResearch.PeriodicOpen.Lift
+import FrontierResearch.DiagonalTest.Steps
+import FrontierResearch.DiagonalTest.Cost
+import FrontierResearch.DiagonalTest.Stop
+import FrontierResearch.DiagonalTest.History
+import FrontierResearch.DiagonalTest.Distinct
+import FrontierResearch.DiagonalTest.Build
+import FrontierResearch.DiagonalTest.Compare
+import FrontierResearch.DiagonalTest.List
+import FrontierResearch.DiagonalTest.Family
+import FrontierResearch.DiagonalTest.Observer
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6511,3 +6521,84 @@ import FrontierResearch.PeriodicOpen.Lift
 #print axioms FrontierResearch.PeriodicOpen.Lift.eventual
 #print axioms FrontierResearch.PeriodicOpen.Lift.fixed
 #print axioms FrontierResearch.PeriodicOpen.Lift.uniform
+#print axioms FrontierResearch.DiagonalTest.Steps.cell
+#print axioms FrontierResearch.DiagonalTest.Steps.congr
+#print axioms FrontierResearch.DiagonalTest.Steps.Prints
+#print axioms FrontierResearch.DiagonalTest.Steps.endPair
+#print axioms FrontierResearch.DiagonalTest.Steps.read
+#print axioms FrontierResearch.DiagonalTest.Steps.split
+#print axioms FrontierResearch.DiagonalTest.Steps.off
+#print axioms FrontierResearch.DiagonalTest.Steps.reverse
+#print axioms FrontierResearch.DiagonalTest.Cost.Slow
+#print axioms FrontierResearch.DiagonalTest.Cost.unfoldSlow
+#print axioms FrontierResearch.DiagonalTest.Cost.charge
+#print axioms FrontierResearch.DiagonalTest.Cost.spend
+#print axioms FrontierResearch.DiagonalTest.Cost.follow
+#print axioms FrontierResearch.DiagonalTest.Cost.outside
+#print axioms FrontierResearch.DiagonalTest.Cost.hit
+#print axioms FrontierResearch.DiagonalTest.Cost.finiteCost
+#print axioms FrontierResearch.DiagonalTest.Stop.Long
+#print axioms FrontierResearch.DiagonalTest.Stop.Short
+#print axioms FrontierResearch.DiagonalTest.Stop.shortBeta
+#print axioms FrontierResearch.DiagonalTest.Stop.Active
+#print axioms FrontierResearch.DiagonalTest.Stop.moves
+#print axioms FrontierResearch.DiagonalTest.Stop.later
+#print axioms FrontierResearch.DiagonalTest.Stop.earlier
+#print axioms FrontierResearch.DiagonalTest.Stop.escape
+#print axioms FrontierResearch.DiagonalTest.Stop.anchored
+#print axioms FrontierResearch.DiagonalTest.Stop.noTail
+#print axioms FrontierResearch.DiagonalTest.Stop.finiteStop
+#print axioms FrontierResearch.DiagonalTest.History.Apart
+#print axioms FrontierResearch.DiagonalTest.History.Row
+#print axioms FrontierResearch.DiagonalTest.History.longRow
+#print axioms FrontierResearch.DiagonalTest.History.shortRow
+#print axioms FrontierResearch.DiagonalTest.History.kernel
+#print axioms FrontierResearch.DiagonalTest.History.away
+#print axioms FrontierResearch.DiagonalTest.History.next
+#print axioms FrontierResearch.DiagonalTest.History.along
+#print axioms FrontierResearch.DiagonalTest.History.debit
+#print axioms FrontierResearch.DiagonalTest.History.total
+#print axioms FrontierResearch.DiagonalTest.History.cumulative
+#print axioms FrontierResearch.DiagonalTest.History.boundedAux
+#print axioms FrontierResearch.DiagonalTest.History.bounded
+#print axioms FrontierResearch.DiagonalTest.History.across
+#print axioms FrontierResearch.DiagonalTest.Distinct.Guard
+#print axioms FrontierResearch.DiagonalTest.Distinct.safe
+#print axioms FrontierResearch.DiagonalTest.Distinct.apart
+#print axioms FrontierResearch.DiagonalTest.Distinct.finiteBudget
+#print axioms FrontierResearch.DiagonalTest.Distinct.repeatBudget
+#print axioms FrontierResearch.DiagonalTest.Distinct.noRepeat
+#print axioms FrontierResearch.DiagonalTest.Distinct.first
+#print axioms FrontierResearch.DiagonalTest.Distinct.second
+#print axioms FrontierResearch.DiagonalTest.Distinct.result
+#print axioms FrontierResearch.DiagonalTest.Build.index
+#print axioms FrontierResearch.DiagonalTest.Build.bodyR
+#print axioms FrontierResearch.DiagonalTest.Build.fast
+#print axioms FrontierResearch.DiagonalTest.Build.program
+#print axioms FrontierResearch.DiagonalTest.Build.slow
+#print axioms FrontierResearch.DiagonalTest.Build.Generates
+#print axioms FrontierResearch.DiagonalTest.Build.five
+#print axioms FrontierResearch.DiagonalTest.Build.shortSide
+#print axioms FrontierResearch.DiagonalTest.Build.openProgram
+#print axioms FrontierResearch.DiagonalTest.Build.waits
+#print axioms FrontierResearch.DiagonalTest.Build.longSide
+#print axioms FrontierResearch.DiagonalTest.Compare.Leads
+#print axioms FrontierResearch.DiagonalTest.Compare.descend
+#print axioms FrontierResearch.DiagonalTest.Compare.first
+#print axioms FrontierResearch.DiagonalTest.Compare.disjoint
+#print axioms FrontierResearch.DiagonalTest.Compare.noBound
+#print axioms FrontierResearch.DiagonalTest.List.Outputs
+#print axioms FrontierResearch.DiagonalTest.List.source
+#print axioms FrontierResearch.DiagonalTest.List.prints
+#print axioms FrontierResearch.DiagonalTest.List.connected
+#print axioms FrontierResearch.DiagonalTest.List.guard
+#print axioms FrontierResearch.DiagonalTest.List.full
+#print axioms FrontierResearch.DiagonalTest.Family.L
+#print axioms FrontierResearch.DiagonalTest.Family.R
+#print axioms FrontierResearch.DiagonalTest.Family.BudgetOrder
+#print axioms FrontierResearch.DiagonalTest.Family.Bad
+#print axioms FrontierResearch.DiagonalTest.Family.Separated
+#print axioms FrontierResearch.DiagonalTest.Family.histories
+#print axioms FrontierResearch.DiagonalTest.Observer.Open
+#print axioms FrontierResearch.DiagonalTest.Observer.uniformCost
+#print axioms FrontierResearch.DiagonalTest.Observer.misses
