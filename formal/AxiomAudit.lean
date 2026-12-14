@@ -279,6 +279,17 @@ import FrontierResearch.AxisWeight.Selection
 import FrontierResearch.AxisWeight.Responses
 import FrontierResearch.AxisWeight.General
 import FrontierResearch.AxisWeight.Main
+import FrontierResearch.OneContext.Paths
+import FrontierResearch.OneContext.Directed
+import FrontierResearch.OneContext.Reversible
+import FrontierResearch.OneContext.Families
+import FrontierResearch.OneContext.Move
+import FrontierResearch.OneContext.Tree
+import FrontierResearch.OneContext.Spine
+import FrontierResearch.OneContext.Distance
+import FrontierResearch.OneContext.Certificate
+import FrontierResearch.OneContext.Control
+import FrontierResearch.OneContext.Local
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5190,3 +5201,126 @@ import FrontierResearch.AxisWeight.Main
 #print axioms FrontierResearch.AxisWeight.Main.one
 #print axioms FrontierResearch.AxisWeight.Main.allEqual
 #print axioms FrontierResearch.AxisWeight.Main.every
+#print axioms FrontierResearch.OneContext.Paths.Step
+#print axioms FrontierResearch.OneContext.Paths.Path
+#print axioms FrontierResearch.OneContext.Paths.WithRange
+#print axioms FrontierResearch.OneContext.Paths.Units
+#print axioms FrontierResearch.OneContext.Paths.constant
+#print axioms FrontierResearch.OneContext.Paths.direct
+#print axioms FrontierResearch.OneContext.Paths.carry
+#print axioms FrontierResearch.OneContext.Paths.move
+#print axioms FrontierResearch.OneContext.Paths.back
+#print axioms FrontierResearch.OneContext.Paths.shrink
+#print axioms FrontierResearch.OneContext.Paths.path
+#print axioms FrontierResearch.OneContext.Paths.guard
+#print axioms FrontierResearch.OneContext.Paths.forget
+#print axioms FrontierResearch.OneContext.Paths.glue
+#print axioms FrontierResearch.OneContext.Paths.glued
+#print axioms FrontierResearch.OneContext.Paths.combine
+#print axioms FrontierResearch.OneContext.Directed.Observes
+#print axioms FrontierResearch.OneContext.Directed.start
+#print axioms FrontierResearch.OneContext.Directed.chain
+#print axioms FrontierResearch.OneContext.Directed.apply
+#print axioms FrontierResearch.OneContext.Directed.observe
+#print axioms FrontierResearch.OneContext.Directed.recover
+#print axioms FrontierResearch.OneContext.Directed.collapse
+#print axioms FrontierResearch.OneContext.Directed.criterion
+#print axioms FrontierResearch.OneContext.Directed.required
+#print axioms FrontierResearch.OneContext.Reversible.Eqn
+#print axioms FrontierResearch.OneContext.Reversible.Exchange
+#print axioms FrontierResearch.OneContext.Reversible.readLeft
+#print axioms FrontierResearch.OneContext.Reversible.readRight
+#print axioms FrontierResearch.OneContext.Reversible.translate
+#print axioms FrontierResearch.OneContext.Reversible.entail
+#print axioms FrontierResearch.OneContext.Reversible.two
+#print axioms FrontierResearch.OneContext.Reversible.one
+#print axioms FrontierResearch.OneContext.Reversible.reversal
+#print axioms FrontierResearch.OneContext.Families.Set
+#print axioms FrontierResearch.OneContext.Families.At
+#print axioms FrontierResearch.OneContext.Families.Test
+#print axioms FrontierResearch.OneContext.Families.Maps
+#print axioms FrontierResearch.OneContext.Families.Answer
+#print axioms FrontierResearch.OneContext.Families.Walk
+#print axioms FrontierResearch.OneContext.Families.useAt
+#print axioms FrontierResearch.OneContext.Families.carry
+#print axioms FrontierResearch.OneContext.Families.constant
+#print axioms FrontierResearch.OneContext.Families.combine
+#print axioms FrontierResearch.OneContext.Families.guard
+#print axioms FrontierResearch.OneContext.Families.observe
+#print axioms FrontierResearch.OneContext.Families.criterion
+#print axioms FrontierResearch.OneContext.Move.edit
+#print axioms FrontierResearch.OneContext.Move.Possible
+#print axioms FrontierResearch.OneContext.Move.change
+#print axioms FrontierResearch.OneContext.Move.atOne
+#print axioms FrontierResearch.OneContext.Move.transport
+#print axioms FrontierResearch.OneContext.Move.preserves
+#print axioms FrontierResearch.OneContext.Move.protectedPair
+#print axioms FrontierResearch.OneContext.Tree.Table
+#print axioms FrontierResearch.OneContext.Tree.Edge
+#print axioms FrontierResearch.OneContext.Tree.lift
+#print axioms FrontierResearch.OneContext.Tree.Chart
+#print axioms FrontierResearch.OneContext.Tree.Fits
+#print axioms FrontierResearch.OneContext.Tree.Valid
+#print axioms FrontierResearch.OneContext.Tree.old
+#print axioms FrontierResearch.OneContext.Tree.extend
+#print axioms FrontierResearch.OneContext.Tree.extendAt
+#print axioms FrontierResearch.OneContext.Tree.necessary
+#print axioms FrontierResearch.OneContext.Tree.combine
+#print axioms FrontierResearch.OneContext.Tree.atPair
+#print axioms FrontierResearch.OneContext.Tree.sufficient
+#print axioms FrontierResearch.OneContext.Tree.criterion
+#print axioms FrontierResearch.OneContext.Spine.row
+#print axioms FrontierResearch.OneContext.Spine.noBinder
+#print axioms FrontierResearch.OneContext.Spine.rigid
+#print axioms FrontierResearch.OneContext.Spine.size
+#print axioms FrontierResearch.OneContext.Spine.index
+#print axioms FrontierResearch.OneContext.Spine.notWitness
+#print axioms FrontierResearch.OneContext.Spine.extend
+#print axioms FrontierResearch.OneContext.Spine.normalPart
+#print axioms FrontierResearch.OneContext.Spine.replace
+#print axioms FrontierResearch.OneContext.Spine.atRow
+#print axioms FrontierResearch.OneContext.Spine.next
+#print axioms FrontierResearch.OneContext.Spine.noSingle
+#print axioms FrontierResearch.OneContext.Spine.oneMore
+#print axioms FrontierResearch.OneContext.Spine.walk
+#print axioms FrontierResearch.OneContext.Distance.first
+#print axioms FrontierResearch.OneContext.Distance.second
+#print axioms FrontierResearch.OneContext.Distance.plain
+#print axioms FrontierResearch.OneContext.Distance.Raw
+#print axioms FrontierResearch.OneContext.Distance.bound
+#print axioms FrontierResearch.OneContext.Distance.adjacent
+#print axioms FrontierResearch.OneContext.Distance.exactCost
+#print axioms FrontierResearch.OneContext.Distance.datum
+#print axioms FrontierResearch.OneContext.Distance.different
+#print axioms FrontierResearch.OneContext.Distance.neverReversed
+#print axioms FrontierResearch.OneContext.Distance.oneOnData
+#print axioms FrontierResearch.OneContext.Certificate.Raw
+#print axioms FrontierResearch.OneContext.Certificate.atBeta
+#print axioms FrontierResearch.OneContext.Certificate.sound
+#print axioms FrontierResearch.OneContext.Certificate.sufficient
+#print axioms FrontierResearch.OneContext.Certificate.Rows
+#print axioms FrontierResearch.OneContext.Certificate.Safe
+#print axioms FrontierResearch.OneContext.Certificate.compatible
+#print axioms FrontierResearch.OneContext.Certificate.Includes
+#print axioms FrontierResearch.OneContext.Certificate.replace
+#print axioms FrontierResearch.OneContext.Certificate.pass
+#print axioms FrontierResearch.OneContext.Certificate.turn
+#print axioms FrontierResearch.OneContext.Certificate.twoRows
+#print axioms FrontierResearch.OneContext.Control.passPair
+#print axioms FrontierResearch.OneContext.Control.passAllDistances
+#print axioms FrontierResearch.OneContext.Control.twoFixed
+#print axioms FrontierResearch.OneContext.Control.gap
+#print axioms FrontierResearch.OneContext.Control.failsSigned
+#print axioms FrontierResearch.OneContext.Local.Hit
+#print axioms FrontierResearch.OneContext.Local.stable
+#print axioms FrontierResearch.OneContext.Local.positive
+#print axioms FrontierResearch.OneContext.Local.full
+#print axioms FrontierResearch.OneContext.Local.miss
+#print axioms FrontierResearch.OneContext.Local.extract
+#print axioms FrontierResearch.OneContext.Local.Other
+#print axioms FrontierResearch.OneContext.Local.select
+#print axioms FrontierResearch.OneContext.Local.Sparse
+#print axioms FrontierResearch.OneContext.Local.criterion
+#print axioms FrontierResearch.OneContext.Local.Constants
+#print axioms FrontierResearch.OneContext.Local.localConstant
+#print axioms FrontierResearch.OneContext.Local.onlyOne
