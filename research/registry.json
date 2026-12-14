@@ -3137,6 +3137,27 @@
       ]
     },
     {
+      "id": "A136",
+      "title": "Comparison costs after reaching the first abstraction",
+      "status": "completed",
+      "path": "research/approaches/A136.md",
+      "owner": "unassigned",
+      "next_step": "Can a literal classifier have a finite fixed set with an unlisted fixed class?",
+      "depends_on": [
+        "A024",
+        "A048",
+        "A133",
+        "C021",
+        "C025"
+      ],
+      "evidence": [
+        "notes/inner-delay.md"
+      ],
+      "reviews": [
+        "reviews/A136.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

@@ -526,6 +526,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Is equality to Curry's choice decidable given only the symmetric fixed point equation at a free head?
 
+- [A136: Comparison costs after reaching the first abstraction](../research/approaches/A136.md) (completed)
+  - Owner: unassigned
+  - Next: Can a literal classifier have a finite fixed set with an unlisted fixed class?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
