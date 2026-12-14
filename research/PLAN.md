@@ -586,3 +586,9 @@ Store a history at each operator, search for any request with preimages at all d
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697020359) · [Result](approaches/A110.md) · [Review](../reviews/A110.md)
 
 Choose a fresh rigid head for an arbitrary finite list, project reductions of the specialized guesses and keep an unlisted second anchor. Check the one-step rule and the computability of the sublist it requires. Can one recognize the complementary cases under symmetric proofs?
+
+### A111 · Prescribing meetings
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697542977) · [Result](approaches/A111.md) · [Review](../reviews/A111.md)
+
+Use finite approximations with one current term per component. Test early mergers with incompatible assignments and change to a supplied periodic realization on detecting a cycle. Check exact phases and partial procedures for producing fixed terms. Can a uniform family of such procedures meet every complete orbit?

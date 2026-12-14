@@ -442,6 +442,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one decide whether p f a b is an iterate of f on b given a symmetric proof of fixedness under f a = a and f b = b?
 
+- [A111: Prescribe the meetings and displacements of complete orbits](../research/approaches/A111.md) (completed)
+  - Owner: unassigned
+  - Next: Do two different fixed classes force some uniform family of partial procedures as in §2 to meet every complete orbit?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -3466,6 +3466,28 @@
       "reviews": [
         "reviews/A110.md"
       ]
+    },
+    {
+      "id": "A111",
+      "title": "Prescribe the meetings and displacements of complete orbits",
+      "status": "completed",
+      "path": "research/approaches/A111.md",
+      "owner": "unassigned",
+      "next_step": "Do two different fixed classes force some uniform family of partial procedures as in §2 to meet every complete orbit?",
+      "depends_on": [
+        "A014",
+        "A019",
+        "A034",
+        "C015",
+        "A109",
+        "C010"
+      ],
+      "evidence": [
+        "notes/orbit-equivalences.md"
+      ],
+      "reviews": [
+        "reviews/A111.md"
+      ]
     }
   ]
 }

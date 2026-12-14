@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Prescribed orbit meetings](research/approaches/A111.md) · [Proof](notes/orbit-equivalences.md) · [Checks](reviews/A111.md)
+
+Any computably enumerable equivalence can occur exactly as meeting of complete orbits of any F fixing two different classes. In a finite counterexample the orbits can also avoid any given uniform family of partial procedures for getting back to fixed classes, subject to the invariance and variation conditions in §2. The exact displacement result in §3 requires a periodic realization and, for a free vertex, a nonrepeating input. These are ordinary arguments.
+
 14 December 2026 · [Finite lists of guesses](research/approaches/A110.md) · [Proof](notes/finite-templates.md) · [Lean](formal/FrontierResearch/FiniteTemplates/Main.lean) · [Checks](reviews/A110.md)
 
 Given any finite list of programs p, a single F fixing distinct A,B sends every p F A B to A or B in one step while fixing infinitely many other classes. A method choosing programs from the syntax of the triple remains possible.
