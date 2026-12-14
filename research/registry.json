@@ -3659,6 +3659,26 @@
       "reviews": [
         "reviews/A118.md"
       ]
+    },
+    {
+      "id": "A119",
+      "title": "A normalization bound for symmetric fixedness proofs",
+      "status": "completed",
+      "path": "research/approaches/A119.md",
+      "owner": "unassigned",
+      "next_step": "Does every infinite case have a certificate excluding a terminal b block?",
+      "depends_on": [
+        "A015",
+        "A031",
+        "A052",
+        "A110"
+      ],
+      "evidence": [
+        "notes/symmetric-proofs.md"
+      ],
+      "reviews": [
+        "reviews/A119.md"
+      ]
     }
   ]
 }

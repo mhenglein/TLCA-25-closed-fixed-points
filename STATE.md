@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Symmetric proofs](research/approaches/A119.md) · [Proof](notes/symmetric-proofs.md) · [Checks](reviews/A119.md)
+
+A finite inequality on reduction labels bounds normalization time for a family of symmetric proofs. The related exclusion test reaches an infinite example with no directed proof on the three rigid variables. This enlarges the family of third-class guesses defeated at one operator, with no general completeness or upper bound. Ordinary proofs.
+
 14 December 2026 · [Counting with a varying parameter](research/approaches/A118.md) · [Proof](notes/finite-interpolation.md) · [Lean](formal/FrontierResearch/FiniteInterpolation/Main.lean) · [Checks](reviews/A118.md)
 
 If an exact C016 classifier passes every finite A101 tuple, a sequence of maps gives exactly two fixed classes on closed expressions in the varying map modulo eventual β. One closed operator agreeing arbitrarily late at each ordinary input would settle the count. No such classifier or representative is known. The larger algebra, open identity and simultaneous switch arguments are ordinary proofs.

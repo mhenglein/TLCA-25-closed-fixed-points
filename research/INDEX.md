@@ -474,6 +474,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can every finite tuple pass for an exact classifier admitting no retraction?
 
+- [A119: A normalization bound for symmetric fixedness proofs](../research/approaches/A119.md) (completed)
+  - Owner: unassigned
+  - Next: Does every infinite case have a certificate excluding a terminal b block?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

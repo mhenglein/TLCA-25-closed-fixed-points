@@ -634,3 +634,9 @@ Protect two slots at the least vertex, then realize the same two answers per par
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7699918092) · [Result](approaches/A118.md) · [Review](../reviews/A118.md)
 
 Force the map to answer its own probes, stabilize finite comparisons, and test which agreements suffice for recovery of one closed operator. Transfer the open diagrams and the identity argument to a sequence with partial computable witnesses. Can all finite tests pass without a retraction?
+
+### A119 · The last block in a symmetric proof
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7700362646) · [Result](approaches/A119.md) · [Review](../reviews/A119.md)
+
+Compare ordinary paths after erasing rigid terminal blocks. Transport dates both to the terminal application and to its head variable. Does every infinite case admit a finite certificate of exclusion?
