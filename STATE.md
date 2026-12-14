@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Slot prefixes at deep inputs](research/approaches/A142.md) · [Proof](notes/slot-depth.md) · [Lean](formal/FrontierResearch/SlotDepth/Transfer.lean) · [Checks](reviews/A142.md)
+
+One tagged collision transfers a slot prefix from a doubly deep observation to an open power. Genuine slot transfer between fixed points is then equivalent to preservation of erasure of one free variable. The case of identical erasures includes every pair of slots.
+
 14 December 2026 · [Predicting on slots](research/approaches/A141.md) · [Proof](notes/evaluation-in-slots.md) · [Lean](formal/FrontierResearch/SlotEvaluation/Completion.lean) · [Checks](reviews/A141.md)
 
 Both finite interpolation and existence of a return reduce to tests on slots. One closed term predicting an A118 run infinitely often at a suitably timed sequence of moving slots suffices for a return. Existence of such a predictor for some run at positive n is open.
