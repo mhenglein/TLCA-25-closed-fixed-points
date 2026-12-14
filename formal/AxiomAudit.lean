@@ -377,6 +377,13 @@ import FrontierResearch.OrdinaryInterpolation.Prefix
 import FrontierResearch.OrdinaryInterpolation.Table
 import FrontierResearch.OrdinaryInterpolation.Diagonal
 import FrontierResearch.OrdinaryInterpolation.Main
+import FrontierResearch.TwoCoordinate.Paths
+import FrontierResearch.TwoCoordinate.Switch
+import FrontierResearch.TwoCoordinate.Count
+import FrontierResearch.TwoCoordinate.Cells
+import FrontierResearch.TwoCoordinate.Control
+import FrontierResearch.TwoCoordinate.Rings
+import FrontierResearch.TwoCoordinate.Shift
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6431,3 +6438,118 @@ import FrontierResearch.OrdinaryInterpolation.Main
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.prescribe
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.badRun
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.bothRuns
+#print axioms FrontierResearch.TwoCoordinate.Paths.run
+#print axioms FrontierResearch.TwoCoordinate.Paths.can
+#print axioms FrontierResearch.TwoCoordinate.Paths.runCongr
+#print axioms FrontierResearch.TwoCoordinate.Paths.canCongr
+#print axioms FrontierResearch.TwoCoordinate.Paths.same
+#print axioms FrontierResearch.TwoCoordinate.Paths.more
+#print axioms FrontierResearch.TwoCoordinate.Paths.edge
+#print axioms FrontierResearch.TwoCoordinate.Paths.follow
+#print axioms FrontierResearch.TwoCoordinate.Paths.code
+#print axioms FrontierResearch.TwoCoordinate.Paths.codeBuild
+#print axioms FrontierResearch.TwoCoordinate.Paths.codeCorrect
+#print axioms FrontierResearch.TwoCoordinate.Paths.next
+#print axioms FrontierResearch.TwoCoordinate.Paths.keeps
+#print axioms FrontierResearch.TwoCoordinate.Paths.returns
+#print axioms FrontierResearch.TwoCoordinate.Paths.accept
+#print axioms FrontierResearch.TwoCoordinate.Paths.nextCongr
+#print axioms FrontierResearch.TwoCoordinate.Paths.stable
+#print axioms FrontierResearch.TwoCoordinate.Paths.reads
+#print axioms FrontierResearch.TwoCoordinate.Paths.search
+#print axioms FrontierResearch.TwoCoordinate.Paths.inhabited
+#print axioms FrontierResearch.TwoCoordinate.Switch.Good
+#print axioms FrontierResearch.TwoCoordinate.Switch.existsGood
+#print axioms FrontierResearch.TwoCoordinate.Switch.key
+#print axioms FrontierResearch.TwoCoordinate.Switch.raw
+#print axioms FrontierResearch.TwoCoordinate.Switch.make
+#print axioms FrontierResearch.TwoCoordinate.Switch.row
+#print axioms FrontierResearch.TwoCoordinate.Switch.build
+#print axioms FrontierResearch.TwoCoordinate.Switch.op
+#print axioms FrontierResearch.TwoCoordinate.Switch.uniform
+#print axioms FrontierResearch.TwoCoordinate.Switch.makeSub
+#print axioms FrontierResearch.TwoCoordinate.Switch.rowSub
+#print axioms FrontierResearch.TwoCoordinate.Switch.uniformAt
+#print axioms FrontierResearch.TwoCoordinate.Switch.step
+#print axioms FrontierResearch.TwoCoordinate.Switch.first
+#print axioms FrontierResearch.TwoCoordinate.Switch.accepted
+#print axioms FrontierResearch.TwoCoordinate.Switch.projection
+#print axioms FrontierResearch.TwoCoordinate.Switch.second
+#print axioms FrontierResearch.TwoCoordinate.Switch.member
+#print axioms FrontierResearch.TwoCoordinate.Switch.split
+#print axioms FrontierResearch.TwoCoordinate.Switch.smaller
+#print axioms FrontierResearch.TwoCoordinate.Switch.puts
+#print axioms FrontierResearch.TwoCoordinate.Switch.closedPath
+#print axioms FrontierResearch.TwoCoordinate.Count.copy
+#print axioms FrontierResearch.TwoCoordinate.Count.ring
+#print axioms FrontierResearch.TwoCoordinate.Count.walk
+#print axioms FrontierResearch.TwoCoordinate.Count.positions
+#print axioms FrontierResearch.TwoCoordinate.Count.returns
+#print axioms FrontierResearch.TwoCoordinate.Count.liftAt
+#print axioms FrontierResearch.TwoCoordinate.Count.fixedCopy
+#print axioms FrontierResearch.TwoCoordinate.Count.fixed
+#print axioms FrontierResearch.TwoCoordinate.Count.collapse
+#print axioms FrontierResearch.TwoCoordinate.Count.cancel
+#print axioms FrontierResearch.TwoCoordinate.Count.stationary
+#print axioms FrontierResearch.TwoCoordinate.Count.all
+#print axioms FrontierResearch.TwoCoordinate.Cells.shell
+#print axioms FrontierResearch.TwoCoordinate.Cells.inside
+#print axioms FrontierResearch.TwoCoordinate.Cells.half
+#print axioms FrontierResearch.TwoCoordinate.Cells.build
+#print axioms FrontierResearch.TwoCoordinate.Cells.state
+#print axioms FrontierResearch.TwoCoordinate.Cells.output
+#print axioms FrontierResearch.TwoCoordinate.Cells.shellSub
+#print axioms FrontierResearch.TwoCoordinate.Cells.start
+#print axioms FrontierResearch.TwoCoordinate.Cells.finish
+#print axioms FrontierResearch.TwoCoordinate.Cells.unfolds
+#print axioms FrontierResearch.TwoCoordinate.Cells.casesAt
+#print axioms FrontierResearch.TwoCoordinate.Cells.value
+#print axioms FrontierResearch.TwoCoordinate.Cells.advance
+#print axioms FrontierResearch.TwoCoordinate.Cells.expose
+#print axioms FrontierResearch.TwoCoordinate.Cells.disjoint
+#print axioms FrontierResearch.TwoCoordinate.Cells.phase
+#print axioms FrontierResearch.TwoCoordinate.Cells.distinct
+#print axioms FrontierResearch.TwoCoordinate.Control.trail
+#print axioms FrontierResearch.TwoCoordinate.Control.controls
+#print axioms FrontierResearch.TwoCoordinate.Control.history
+#print axioms FrontierResearch.TwoCoordinate.Control.flag
+#print axioms FrontierResearch.TwoCoordinate.Control.choose
+#print axioms FrontierResearch.TwoCoordinate.Control.body
+#print axioms FrontierResearch.TwoCoordinate.Control.program
+#print axioms FrontierResearch.TwoCoordinate.Control.historySub
+#print axioms FrontierResearch.TwoCoordinate.Control.chooseSub
+#print axioms FrontierResearch.TwoCoordinate.Control.bodySub
+#print axioms FrontierResearch.TwoCoordinate.Control.applyProgram
+#print axioms FrontierResearch.TwoCoordinate.Control.markAt
+#print axioms FrontierResearch.TwoCoordinate.Control.blank
+#print axioms FrontierResearch.TwoCoordinate.Control.marked
+#print axioms FrontierResearch.TwoCoordinate.Control.selects
+#print axioms FrontierResearch.TwoCoordinate.Control.collects
+#print axioms FrontierResearch.TwoCoordinate.Control.call
+#print axioms FrontierResearch.TwoCoordinate.Rings.solves
+#print axioms FrontierResearch.TwoCoordinate.Rings.family
+#print axioms FrontierResearch.TwoCoordinate.Rings.label
+#print axioms FrontierResearch.TwoCoordinate.Rings.labelAt
+#print axioms FrontierResearch.TwoCoordinate.Rings.rotate
+#print axioms FrontierResearch.TwoCoordinate.Rings.solve
+#print axioms FrontierResearch.TwoCoordinate.Rings.atZero
+#print axioms FrontierResearch.TwoCoordinate.Rings.recover
+#print axioms FrontierResearch.TwoCoordinate.Rings.Full
+#print axioms FrontierResearch.TwoCoordinate.Rings.full
+#print axioms FrontierResearch.TwoCoordinate.Rings.uniform
+#print axioms FrontierResearch.TwoCoordinate.Shift.shift
+#print axioms FrontierResearch.TwoCoordinate.Shift.step
+#print axioms FrontierResearch.TwoCoordinate.Shift.pair
+#print axioms FrontierResearch.TwoCoordinate.Shift.form
+#print axioms FrontierResearch.TwoCoordinate.Shift.both
+#print axioms FrontierResearch.TwoCoordinate.Shift.stationary
+#print axioms FrontierResearch.TwoCoordinate.Shift.Many
+#print axioms FrontierResearch.TwoCoordinate.Shift.old
+#print axioms FrontierResearch.TwoCoordinate.Shift.test
+#print axioms FrontierResearch.TwoCoordinate.Shift.read
+#print axioms FrontierResearch.TwoCoordinate.Shift.lift
+#print axioms FrontierResearch.TwoCoordinate.Shift.fixed
+#print axioms FrontierResearch.TwoCoordinate.Shift.noExtra
+#print axioms FrontierResearch.TwoCoordinate.Shift.amplify
+#print axioms FrontierResearch.TwoCoordinate.Shift.exampleSwap
+#print axioms FrontierResearch.TwoCoordinate.Shift.result
