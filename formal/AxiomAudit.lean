@@ -391,6 +391,10 @@ import FrontierResearch.UniformViews.Cone
 import FrontierResearch.FirstUses.Labels
 import FrontierResearch.FirstUses.Rows
 import FrontierResearch.FirstUses.Enclosure
+import FrontierResearch.DemandedSeeds.Balance
+import FrontierResearch.DemandedSeeds.Growth
+import FrontierResearch.DemandedSeeds.Tags
+import FrontierResearch.DemandedSeeds.Collision
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6609,3 +6613,42 @@ import FrontierResearch.FirstUses.Enclosure
 #print axioms FrontierResearch.FirstUses.Enclosure.nested
 #print axioms FrontierResearch.FirstUses.Enclosure.main
 #print axioms FrontierResearch.FirstUses.Enclosure.distances
+#print axioms FrontierResearch.DemandedSeeds.Balance.Event
+#print axioms FrontierResearch.DemandedSeeds.Balance.date
+#print axioms FrontierResearch.DemandedSeeds.Balance.Projects
+#print axioms FrontierResearch.DemandedSeeds.Balance.charge
+#print axioms FrontierResearch.DemandedSeeds.Balance.demand
+#print axioms FrontierResearch.DemandedSeeds.Balance.hits
+#print axioms FrontierResearch.DemandedSeeds.Balance.low
+#print axioms FrontierResearch.DemandedSeeds.Balance.high
+#print axioms FrontierResearch.DemandedSeeds.Balance.cancel
+#print axioms FrontierResearch.DemandedSeeds.Balance.bound
+#print axioms FrontierResearch.DemandedSeeds.Balance.full
+#print axioms FrontierResearch.DemandedSeeds.Growth.Reached
+#print axioms FrontierResearch.DemandedSeeds.Growth.tri
+#print axioms FrontierResearch.DemandedSeeds.Growth.twice
+#print axioms FrontierResearch.DemandedSeeds.Growth.sum
+#print axioms FrontierResearch.DemandedSeeds.Growth.generations
+#print axioms FrontierResearch.DemandedSeeds.Growth.quadratic
+#print axioms FrontierResearch.DemandedSeeds.Growth.length
+#print axioms FrontierResearch.DemandedSeeds.Growth.both
+#print axioms FrontierResearch.DemandedSeeds.Tags.send
+#print axioms FrontierResearch.DemandedSeeds.Tags.pack
+#print axioms FrontierResearch.DemandedSeeds.Tags.half
+#print axioms FrontierResearch.DemandedSeeds.Tags.call
+#print axioms FrontierResearch.DemandedSeeds.Tags.packSub
+#print axioms FrontierResearch.DemandedSeeds.Tags.halfSub
+#print axioms FrontierResearch.DemandedSeeds.Tags.applySub
+#print axioms FrontierResearch.DemandedSeeds.Tags.fire
+#print axioms FrontierResearch.DemandedSeeds.Tags.yieldTerm
+#print axioms FrontierResearch.DemandedSeeds.Tags.fixed
+#print axioms FrontierResearch.DemandedSeeds.Tags.vary
+#print axioms FrontierResearch.DemandedSeeds.Tags.varyLast
+#print axioms FrontierResearch.DemandedSeeds.Tags.first
+#print axioms FrontierResearch.DemandedSeeds.Tags.last
+#print axioms FrontierResearch.DemandedSeeds.Collision.Covers
+#print axioms FrontierResearch.DemandedSeeds.Collision.test
+#print axioms FrontierResearch.DemandedSeeds.Collision.range
+#print axioms FrontierResearch.DemandedSeeds.Collision.family
+#print axioms FrontierResearch.DemandedSeeds.Collision.any
+#print axioms FrontierResearch.DemandedSeeds.Collision.swap
