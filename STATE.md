@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Unequal entries at every depth](research/approaches/A127.md) · [Proof](notes/diagonal-test.md) · [Lean](formal/FrontierResearch/DiagonalTest/Family.lean) · [Checks](reviews/A127.md)
+
+One classifier identifying exactly the diagonals has countably many disjoint histories of unequal pairs under simultaneous application in both orders. One side of each history has a uniform open rule. The other misses every rule of that form. None of these histories repeats. A stationary unequal pair remains open.
+
 14 December 2026 · [Finite payloads at a zero](research/approaches/A123.md) · [Proof](notes/finite-without-return.md) · [Checks](reviews/A123.md)
 
 With normal recursive generators and only the prescribed raw blocks, two local tests already fail. A second example gives a computable pointwise limit without a closed realizer. A proposed general image passes every finite test, but the exclusion of retractions has a gap at the unbounded list partners. Ordinary proofs.

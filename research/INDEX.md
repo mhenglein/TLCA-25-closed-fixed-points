@@ -490,6 +490,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does equation (4) hold for the literal image with a visible projection?
 
+- [A127: Unequal entries at every depth of a diagonal classifier](../research/approaches/A127.md) (completed)
+  - Owner: unassigned
+  - Next: Can a single closed term return the slow entries on the fast entries of one row without an open equation?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

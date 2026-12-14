@@ -3753,6 +3753,37 @@
       "reviews": [
         "reviews/A123.md"
       ]
+    },
+    {
+      "id": "A127",
+      "title": "Unequal entries at every depth of a diagonal classifier",
+      "status": "completed",
+      "path": "research/approaches/A127.md",
+      "owner": "unassigned",
+      "next_step": "Can a single closed term return the slow entries on the fast entries of one row without an open equation?",
+      "depends_on": [
+        "A027",
+        "A047",
+        "A080",
+        "C019",
+        "C021"
+      ],
+      "evidence": [
+        "notes/diagonal-test.md",
+        "formal/FrontierResearch/DiagonalTest/Steps.lean",
+        "formal/FrontierResearch/DiagonalTest/Cost.lean",
+        "formal/FrontierResearch/DiagonalTest/Stop.lean",
+        "formal/FrontierResearch/DiagonalTest/History.lean",
+        "formal/FrontierResearch/DiagonalTest/Distinct.lean",
+        "formal/FrontierResearch/DiagonalTest/Build.lean",
+        "formal/FrontierResearch/DiagonalTest/Compare.lean",
+        "formal/FrontierResearch/DiagonalTest/List.lean",
+        "formal/FrontierResearch/DiagonalTest/Family.lean",
+        "formal/FrontierResearch/DiagonalTest/Observer.lean"
+      ],
+      "reviews": [
+        "reviews/A127.md"
+      ]
     }
   ]
 }
