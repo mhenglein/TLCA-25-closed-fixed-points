@@ -1,12 +1,12 @@
 # TLCA 25 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/578ff7a7d135b590538887f32ee0fb06763d5d8e) · [Research issue](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Previous snapshot](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/31d7531f4e819d55678e0fb592d8d0c9f5093a53)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/a502eb01f5a9d47bbecfdf7a8b2d610fba968819) · [Research issue](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Previous snapshot](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/9c8105ea4f3c8aaaa3f9bbb7fb7869b52e74920d)
 
-Main includes the verified work through `5f512e6c3576ddf413b6e29cc8ac9235263f3ab2` and supersedes the earlier draft for those results. This snapshot uses research revision `94d69cdadfeffae57f70d08482bb745ab08fcda7` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `7e0af7ce256b8364a4c3f82e60857567e73f42f2` and supersedes the earlier draft for those results. This snapshot uses research revision `d0db9665710d0797ab5568b8747a056d0683050b` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Test the A122 bounded-answer condition on common zeros and check the precise C016 assumptions. Rebuild and audit the added OrdinaryLimits modules with the A120 entries retained. A123 separates pointwise approximation from a single closed realization, and a new finite count remains open.
+Main includes A122, A124 and A125. Check the A126 finite-word bound against both substitutions, then verify what the infinite-stream control rules out. Rebuild the combined audit including the two-coordinate and periodic contributions. Reconcile the PLAN, STATE, registry and index from the research branch before integration. The original count is open.
 
 ## Verification
 
@@ -21,12 +21,10 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 ## Differences from the baseline
 
 - `formal/AxiomAudit.lean`
-- `formal/FrontierResearch/OrdinaryLimits/Ground.lean`
-- `formal/FrontierResearch/OrdinaryLimits/Main.lean`
-- `formal/FrontierResearch/OrdinaryLimits/Switch.lean`
-- `formal/FrontierResearch/OrdinaryLimits/Transfer.lean`
-- `formal/FrontierResearch/OrdinaryLimits/Width.lean`
+- `formal/FrontierResearch/FirstUses/Enclosure.lean`
+- `formal/FrontierResearch/FirstUses/Labels.lean`
+- `formal/FrontierResearch/FirstUses/Rows.lean`
 - `formal/audit.json`
-- `notes/ordinary-limits.md`
-- `research/approaches/A122.md`
-- `reviews/A122.md`
+- `notes/first-uses.md`
+- `research/approaches/A126.md`
+- `reviews/A126.md`

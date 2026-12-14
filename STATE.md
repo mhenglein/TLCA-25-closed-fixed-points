@@ -4,9 +4,21 @@
 
 ## Latest supporting results
 
+14 December 2026 · [One depth above the fixed tree](research/approaches/A125.md) · [Proof](notes/uniform-views.md) · [Lean](formal/FrontierResearch/UniformViews/Cone.lean) · [Checks](reviews/A125.md)
+
+With finite fixed count, one power maps every extension of the fixed Lévy–Longo tree to that tree. The general tree statement is ordinary. Lean checks uniform times on the indicated parameter families and the arity test. The common depth from Ω for an infinite fixed tree remains open.
+
+14 December 2026 · [Settled ordinary answers](research/approaches/A122.md) · [Proof](notes/ordinary-limits.md) · [Lean](formal/FrontierResearch/OrdinaryLimits/Width.lean) · [Checks](reviews/A122.md)
+
+One finite bound on the answers over an A118 run at infinitely many A083 zeros forces a retraction among the entries. If any settled run exists, some settled runs have no closed representative. Coding and the change bound are ordinary proofs. No such settled run is known for an exact classifier with two fixed data.
+
 14 December 2026 · [Finite payloads at a zero](research/approaches/A123.md) · [Proof](notes/finite-without-return.md) · [Checks](reviews/A123.md)
 
 With normal recursive generators and only the prescribed raw blocks, two local tests already fail. A second example gives a computable pointwise limit without a closed realizer. A proposed general image passes every finite test, but the exclusion of retractions has a gap at the unbounded list partners. Ordinary proofs.
+
+14 December 2026 · [Cyclic systems](research/approaches/A124.md) · [Proof](notes/two-coordinate.md) · [Lean](formal/FrontierResearch/TwoCoordinate/Rings.lean) · [Checks](reviews/A124.md)
+
+Every attainable fixed count occurs on a two-coordinate shift with no finite increase under powers. In the construction the controls may read the entire cycle. A moving projected return forces infinitely many disjoint cycles, and a stationary projection forces a single constant tuple over that point. The test on the plain diagonal list remains open.
 
 14 December 2026 · [Prescribing ordinary answers](research/approaches/A121.md) · [Proof](notes/ordinary-interpolation.md) · [Lean](formal/FrontierResearch/OrdinaryInterpolation/Main.lean) · [Checks](reviews/A121.md)
 
