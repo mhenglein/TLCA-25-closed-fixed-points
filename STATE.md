@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Tagged calls at one anchor](research/approaches/A134.md) · [Proof](notes/anchored-tags.md) · [Lean](formal/FrontierResearch/AnchoredTags/Result.lean) · [Checks](reviews/A134.md)
+
+One exact list sends all direct tagged calls and every program passing A108 to the diagonal while keeping both anchors distinct. There are infinitely many fixed classes outside every productive component. Two inputs exclude any return to these data. The list construction and two-input proof are ordinary.
+
 14 December 2026 · [Returned arguments](research/approaches/A132.md) · [Proof](notes/returned-arguments.md) · [Lean](formal/FrontierResearch/ReturnedArguments/Split.lean) · [Checks](reviews/A132.md)
 
 A132 handles repeated returns of the final argument and gives the exact two-reader size formula. Even finite A118 coverage forces one anchor label to keep arbitrary finite sets of payloads up to reduction inside applications of that anchor's class. The finite-test deduction is ordinary.
