@@ -537,6 +537,11 @@ import FrontierResearch.FixedTraces.Result
 import FrontierResearch.LiteralCoverage.Exact
 import FrontierResearch.LiteralCoverage.Range
 import FrontierResearch.LiteralCoverage.Spine
+import FrontierResearch.LiteralCoverage.Develop
+import FrontierResearch.LiteralCoverage.Open
+import FrontierResearch.LiteralCoverage.Menus
+import FrontierResearch.LiteralCoverage.Packets
+import FrontierResearch.LiteralCoverage.Result
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8346,3 +8351,33 @@ import FrontierResearch.LiteralCoverage.Spine
 #print axioms FrontierResearch.LiteralCoverage.Spine.insert
 #print axioms FrontierResearch.LiteralCoverage.Spine.sync
 #print axioms FrontierResearch.LiteralCoverage.Spine.meet
+#print axioms FrontierResearch.LiteralCoverage.Develop.step
+#print axioms FrontierResearch.LiteralCoverage.Develop.path
+#print axioms FrontierResearch.LiteralCoverage.Develop.finishAt
+#print axioms FrontierResearch.LiteralCoverage.Develop.after
+#print axioms FrontierResearch.LiteralCoverage.Develop.monotone
+#print axioms FrontierResearch.LiteralCoverage.Open.closeName
+#print axioms FrontierResearch.LiteralCoverage.Open.close
+#print axioms FrontierResearch.LiteralCoverage.Open.closeRed
+#print axioms FrontierResearch.LiteralCoverage.Open.codeSub
+#print axioms FrontierResearch.LiteralCoverage.Open.search
+#print axioms FrontierResearch.LiteralCoverage.Menus.ConstantOnZeros
+#print axioms FrontierResearch.LiteralCoverage.Menus.exactAt
+#print axioms FrontierResearch.LiteralCoverage.Menus.eventually
+#print axioms FrontierResearch.LiteralCoverage.Menus.Reaches
+#print axioms FrontierResearch.LiteralCoverage.Menus.together
+#print axioms FrontierResearch.LiteralCoverage.Menus.allClosed
+#print axioms FrontierResearch.LiteralCoverage.Packets.Shows
+#print axioms FrontierResearch.LiteralCoverage.Packets.mapped
+#print axioms FrontierResearch.LiteralCoverage.Packets.find
+#print axioms FrontierResearch.LiteralCoverage.Packets.keep
+#print axioms FrontierResearch.LiteralCoverage.Packets.marked
+#print axioms FrontierResearch.LiteralCoverage.Packets.position
+#print axioms FrontierResearch.LiteralCoverage.Packets.written
+#print axioms FrontierResearch.LiteralCoverage.Result.Realizes
+#print axioms FrontierResearch.LiteralCoverage.Result.base
+#print axioms FrontierResearch.LiteralCoverage.Result.observed
+#print axioms FrontierResearch.LiteralCoverage.Result.fixed
+#print axioms FrontierResearch.LiteralCoverage.Result.infinite
+#print axioms FrontierResearch.LiteralCoverage.Result.stable
+#print axioms FrontierResearch.LiteralCoverage.Result.self
