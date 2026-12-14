@@ -89,8 +89,12 @@ are distinct and L swaps them. The test input itself has an
 abstraction reduct.
 
 **Theorem.** Take any finite list of triples, each with its own exact C
-and satisfying First. For every zero w with X(w) outside all these D,
-suppose some member passes. Then **one** member t satisfies Good(t,T(a,b))
+and satisfying First. Assume the following universal coverage condition.
+
+    ∀ w, (w is a zero and ∀ t in the list, X(w) ∉ Dₜ) → ∃ t in the list, Pass(t,w).
+
+Here Dₜ is the data range of the classifier in t. The passing member
+may depend on w. Then **one** member t satisfies Good(t,T(a,b))
 for **all** a,b. Conversely, such a member passes every test even
 on the original orientation. Either condition gives the two full
 return laws for a classifier in the list.
@@ -309,6 +313,12 @@ zeros before choosing C. One can satisfy the exact kernel, both
 equations on data and Good at both orientations for every listed
 zero, yet have no return on all inputs for that C. Here is an ordinary
 construction using the [extra links of A071](literal-return.md#6-more-links-even-for-infinitely-many-inputs).
+The proof depends on the ordinary comparison argument for extra
+endpoints in that section. The enumeration is independent of C.
+We repeat each link in both directions. For the exact kernel, equal
+extra arguments of the same kind must receive E-related assignments.
+Below we use constant assignments within each kind, extra arguments
+outside all data and assignments outside both probe classes.
 
 Start from its literal J, with c(p) = J(D₀(p)), U Y = J(A₁(Y)),
 V Y = J(A₂(Y)). The tags are respectively Church pairs with
@@ -609,6 +619,6 @@ done
 ```
 
 The [issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114)
-records the final revision and repository checks. The scoped declarations
-are outside the shared imports and audit. No inference uses a bounded
+records the final revision and repository checks. The released branch left these declarations outside the shared audit.
+The [integrated review](../reviews/A083.md) covers the combined inventory. No inference uses a bounded
 failure. All such failures remain UNKNOWN.

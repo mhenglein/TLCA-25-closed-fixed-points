@@ -330,6 +330,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a protected pair selected after the array be identified by a periodic assignment?
 
+- [A082: Limits of composition and recursive choice for the reversed rows](../research/approaches/A082.md) (completed)
+  - Owner: unassigned
+  - Next: Can the actual β-reductions force an anchor at A beyond the two algebraic equations?
+
+- [A083: Testing return laws on one sequence of zero arguments](../research/approaches/A083.md) (completed)
+  - Owner: unassigned
+  - Next: Can a single closed map force a positive test to succeed at incomparable raw arguments where syntax alone cannot?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

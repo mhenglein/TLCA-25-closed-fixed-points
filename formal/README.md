@@ -311,3 +311,7 @@ The [FiniteReturn modules](FrontierResearch/FiniteReturn/) support [A080](../res
 ## Periodic targets
 
 [PeriodicRows](FrontierResearch/PeriodicRows.lean) extends the stationary assignments to arbitrary closed periodic histories. [independent](FrontierResearch/PeriodicRows.lean#L217) keeps the two systems of equations separate. [beyond](FrontierResearch/PeriodicRows.lean#L339) and [finitePeriodic](FrontierResearch/PeriodicRows.lean#L381) refer only to β. The [selectable equations](FrontierResearch/PeriodicRows.lean#L397) are statements about extensions. [Paper](../output/pdf/equations.pdf#page=4) · [Checks](../reviews/A081.md).
+
+## A sequence of zero arguments
+
+[Sequence](FrontierResearch/ZeroReturn/Sequence.lean#L91) supplies an existential sequence using classical choice. [oftenIff](FrontierResearch/ZeroReturn/Sequence.lean#L134) concerns a fixed finite list, with the orientation allowed to change. The [two-class count](FrontierResearch/ZeroReturn/Returns.lean#L103) requires exactness, the data law and coverage. [Controls](FrontierResearch/ZeroReturn/Controls.lean#L51) keeps the specific list premises. [Coordinates](FrontierResearch/ZeroReturn/Coordinates.lean#L58) checks the adverse pair and the implication for extraction. The effective filtering and the full argument on raw trees are ordinary proofs. See [A083](../research/approaches/A083.md) and [the review](../reviews/A083.md).

@@ -2572,6 +2572,57 @@
       "reviews": [
         "reviews/A081.md"
       ]
+    },
+    {
+      "id": "A082",
+      "title": "Limits of composition and recursive choice for the reversed rows",
+      "status": "completed",
+      "path": "research/approaches/A082.md",
+      "owner": "unassigned",
+      "next_step": "Can the actual β-reductions force an anchor at A beyond the two algebraic equations?",
+      "depends_on": [
+        "C012",
+        "C026",
+        "C028",
+        "A079"
+      ],
+      "evidence": [
+        "research/approaches/A082.md"
+      ],
+      "reviews": [
+        "reviews/A082.md"
+      ]
+    },
+    {
+      "id": "A083",
+      "title": "Testing return laws on one sequence of zero arguments",
+      "status": "completed",
+      "path": "research/approaches/A083.md",
+      "owner": "unassigned",
+      "next_step": "Can a single closed map force a positive test to succeed at incomparable raw arguments where syntax alone cannot?",
+      "depends_on": [
+        "C016",
+        "A017",
+        "A071",
+        "A074",
+        "A076",
+        "A077",
+        "A080"
+      ],
+      "evidence": [
+        "notes/zero-return.md",
+        "formal/FrontierResearch/ZeroReturn/Search.lean",
+        "formal/FrontierResearch/ZeroReturn/Probes.lean",
+        "formal/FrontierResearch/ZeroReturn/Returns.lean",
+        "formal/FrontierResearch/ZeroReturn/Interpolation.lean",
+        "formal/FrontierResearch/ZeroReturn/Controls.lean",
+        "formal/FrontierResearch/ZeroReturn/Sequence.lean",
+        "formal/FrontierResearch/ZeroReturn/Coordinates.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A083.md"
+      ]
     }
   ]
 }

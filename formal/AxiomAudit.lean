@@ -150,6 +150,13 @@ import FrontierResearch.FiniteReturn.Wait
 import FrontierResearch.FiniteReturn.Late
 import FrontierResearch.FiniteReturn.Selective
 import FrontierResearch.PeriodicRows
+import FrontierResearch.ZeroReturn.Search
+import FrontierResearch.ZeroReturn.Probes
+import FrontierResearch.ZeroReturn.Returns
+import FrontierResearch.ZeroReturn.Interpolation
+import FrontierResearch.ZeroReturn.Controls
+import FrontierResearch.ZeroReturn.Sequence
+import FrontierResearch.ZeroReturn.Coordinates
 import FrontierResearch.FiniteReturn.Controls
 
 #print axioms FrontierResearch.renRen
@@ -3299,3 +3306,108 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.PeriodicRows.selectable
 #print axioms FrontierResearch.PeriodicRows.swapControl
 #print axioms FrontierResearch.PeriodicRows.incompatible
+#print axioms FrontierResearch.ZeroReturn.Search.Avoid
+#print axioms FrontierResearch.ZeroReturn.Search.miss
+#print axioms FrontierResearch.ZeroReturn.Search.union
+#print axioms FrontierResearch.ZeroReturn.Search.weakenTest
+#print axioms FrontierResearch.ZeroReturn.Search.avoidable
+#print axioms FrontierResearch.ZeroReturn.Search.finite
+#print axioms FrontierResearch.ZeroReturn.Search.binder
+#print axioms FrontierResearch.ZeroReturn.Search.testBinder
+#print axioms FrontierResearch.ZeroReturn.Search.zeroMiss
+#print axioms FrontierResearch.ZeroReturn.Search.image
+#print axioms FrontierResearch.ZeroReturn.Probes.probe
+#print axioms FrontierResearch.ZeroReturn.Probes.form
+#print axioms FrontierResearch.ZeroReturn.Probes.formApply
+#print axioms FrontierResearch.ZeroReturn.Probes.cover
+#print axioms FrontierResearch.ZeroReturn.Probes.cong
+#print axioms FrontierResearch.ZeroReturn.Probes.zeroArgs
+#print axioms FrontierResearch.ZeroReturn.Probes.cycle
+#print axioms FrontierResearch.ZeroReturn.Probes.Good
+#print axioms FrontierResearch.ZeroReturn.Probes.First
+#print axioms FrontierResearch.ZeroReturn.Probes.AllSlots
+#print axioms FrontierResearch.ZeroReturn.Probes.Hit
+#print axioms FrontierResearch.ZeroReturn.Probes.Data
+#print axioms FrontierResearch.ZeroReturn.Probes.compose
+#print axioms FrontierResearch.ZeroReturn.Probes.comp
+#print axioms FrontierResearch.ZeroReturn.Probes.change
+#print axioms FrontierResearch.ZeroReturn.Probes.goodIff
+#print axioms FrontierResearch.ZeroReturn.Probes.hitTest
+#print axioms FrontierResearch.ZeroReturn.Probes.missTest
+#print axioms FrontierResearch.ZeroReturn.Probes.dataTest
+#print axioms FrontierResearch.ZeroReturn.Probes.mixed
+#print axioms FrontierResearch.ZeroReturn.Probes.outside
+#print axioms FrontierResearch.ZeroReturn.Returns.turn
+#print axioms FrontierResearch.ZeroReturn.Returns.turnIff
+#print axioms FrontierResearch.ZeroReturn.Returns.allTurn
+#print axioms FrontierResearch.ZeroReturn.Returns.Pass
+#print axioms FrontierResearch.ZeroReturn.Returns.failBoth
+#print axioms FrontierResearch.ZeroReturn.Returns.common
+#print axioms FrontierResearch.ZeroReturn.Returns.OnTests
+#print axioms FrontierResearch.ZeroReturn.Returns.covering
+#print axioms FrontierResearch.ZeroReturn.Returns.Already
+#print axioms FrontierResearch.ZeroReturn.Returns.exclude
+#print axioms FrontierResearch.ZeroReturn.Returns.eitherWay
+#print axioms FrontierResearch.ZeroReturn.Returns.pack
+#print axioms FrontierResearch.ZeroReturn.Returns.both
+#print axioms FrontierResearch.ZeroReturn.Returns.fixes
+#print axioms FrontierResearch.ZeroReturn.Returns.pre
+#print axioms FrontierResearch.ZeroReturn.Returns.global
+#print axioms FrontierResearch.ZeroReturn.Returns.existsIff
+#print axioms FrontierResearch.ZeroReturn.Returns.select
+#print axioms FrontierResearch.ZeroReturn.Interpolation.bothTest
+#print axioms FrontierResearch.ZeroReturn.Interpolation.pin
+#print axioms FrontierResearch.ZeroReturn.Interpolation.someMap
+#print axioms FrontierResearch.ZeroReturn.Interpolation.Pair
+#print axioms FrontierResearch.ZeroReturn.Interpolation.atPair
+#print axioms FrontierResearch.ZeroReturn.Interpolation.pins
+#print axioms FrontierResearch.ZeroReturn.Interpolation.anyLabel
+#print axioms FrontierResearch.ZeroReturn.Interpolation.localAt
+#print axioms FrontierResearch.ZeroReturn.Interpolation.either
+#print axioms FrontierResearch.ZeroReturn.Interpolation.labels
+#print axioms FrontierResearch.ZeroReturn.Interpolation.read
+#print axioms FrontierResearch.ZeroReturn.Interpolation.labelIff
+#print axioms FrontierResearch.ZeroReturn.Interpolation.stable
+#print axioms FrontierResearch.ZeroReturn.Interpolation.localTest
+#print axioms FrontierResearch.ZeroReturn.Interpolation.bothMiss
+#print axioms FrontierResearch.ZeroReturn.Interpolation.allLocal
+#print axioms FrontierResearch.ZeroReturn.Controls.req
+#print axioms FrontierResearch.ZeroReturn.Controls.direct
+#print axioms FrontierResearch.ZeroReturn.Controls.pinsWork
+#print axioms FrontierResearch.ZeroReturn.Controls.wideWorks
+#print axioms FrontierResearch.ZeroReturn.Controls.narrowFails
+#print axioms FrontierResearch.ZeroReturn.Controls.wideFails
+#print axioms FrontierResearch.ZeroReturn.Controls.joint
+#print axioms FrontierResearch.ZeroReturn.Controls.extraClasses
+#print axioms FrontierResearch.ZeroReturn.Controls.constantTest
+#print axioms FrontierResearch.ZeroReturn.Controls.rangeOnly
+#print axioms FrontierResearch.ZeroReturn.Sequence.Proper
+#print axioms FrontierResearch.ZeroReturn.Sequence.litZero
+#print axioms FrontierResearch.ZeroReturn.Sequence.prog
+#print axioms FrontierResearch.ZeroReturn.Sequence.accepts
+#print axioms FrontierResearch.ZeroReturn.Sequence.compiled
+#print axioms FrontierResearch.ZeroReturn.Sequence.appendTest
+#print axioms FrontierResearch.ZeroReturn.Sequence.challenge
+#print axioms FrontierResearch.ZeroReturn.Sequence.avoid
+#print axioms FrontierResearch.ZeroReturn.Sequence.stage
+#print axioms FrontierResearch.ZeroReturn.Sequence.cancelBoth
+#print axioms FrontierResearch.ZeroReturn.Sequence.Separate
+#print axioms FrontierResearch.ZeroReturn.Sequence.Universal
+#print axioms FrontierResearch.ZeroReturn.Sequence.sequence
+#print axioms FrontierResearch.ZeroReturn.Sequence.eventual
+#print axioms FrontierResearch.ZeroReturn.Sequence.offData
+#print axioms FrontierResearch.ZeroReturn.Sequence.Often
+#print axioms FrontierResearch.ZeroReturn.Sequence.oftenIff
+#print axioms FrontierResearch.ZeroReturn.Sequence.criterion
+#print axioms FrontierResearch.ZeroReturn.Coordinates.link
+#print axioms FrontierResearch.ZeroReturn.Coordinates.Joined
+#print axioms FrontierResearch.ZeroReturn.Coordinates.lift
+#print axioms FrontierResearch.ZeroReturn.Coordinates.impliesJoin
+#print axioms FrontierResearch.ZeroReturn.Coordinates.contained
+#print axioms FrontierResearch.ZeroReturn.Coordinates.source
+#print axioms FrontierResearch.ZeroReturn.Coordinates.answers
+#print axioms FrontierResearch.ZeroReturn.Coordinates.correct
+#print axioms FrontierResearch.ZeroReturn.Coordinates.separatePair
+#print axioms FrontierResearch.ZeroReturn.Coordinates.collision
+#print axioms FrontierResearch.ZeroReturn.Coordinates.adverse
+#print axioms FrontierResearch.ZeroReturn.Coordinates.noMap

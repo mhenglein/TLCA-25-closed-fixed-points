@@ -4,7 +4,7 @@
 
 **Q001 remains open.** All inputs and solutions below are closed unless a proof explicitly introduces a free test variable. Equality of classes means β-conversion. A sequence of different terms alone does not establish infinitely many classes. The [issue log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the exact integrated main commit and its public verification separately from the earlier branch checks.
 
-[Latest integrated follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
+[Current integration](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
 
 ## Scope and ownership at the first review
 
@@ -115,3 +115,15 @@ The [#108 verification](https://github.com/mhenglein/TLCA-25-closed-fixed-points
 | Finite return · [b780416](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b780416f8e9437065e0e864734223d188867b0be) | [A080](../research/approaches/A080.md), [objections and checks](A080.md), [main receipt on #110](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110). The 14 proof modules are unchanged. The two and three counts apply only to data. | Return-laws worker on [#114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) tests whether all closed inputs can be reduced to slots with two zero terms. The unrestricted question [#86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) remains open. |
 
 The revised [article on counting](../output/pdf/spectrum.pdf) does not assume the controls in #110 satisfy the return laws. The binary count would need the full first-row hypothesis. The two conclusions are independent.
+
+## Periodic histories and zero arguments
+
+14 December 2026 · [Earlier main 8e19367](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7684145948) · [Main verification log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99)
+
+| Owner and release | Scope and independent checks | Next question |
+| --- | --- | --- |
+| Lead · [#115](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/115) · [5fa6bfb](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/5fa6bfb9dad535237d25b10233cb7f86a2e30917) | [C029](../research/claims/C029.md), [readings](A081.md). Periodic assignments work at all times. The common return test in pure β is conditional on an actual repeat. | The lead on [#117](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/117) tests the scope for assignments on tails. Can an assignment identify a pair of fixed classes chosen after the array? |
+| Lead · [#113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113) · [cdf3131](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/cdf3131f8e7349bf56a753b18174081cf76f3d52) | [A082](../research/approaches/A082.md), [checks](A082.md). First-order operations and substitutions only. The control violates a necessary β property. | Use constraints on the actual reductions to obtain an A-unit or repair the missing diagonal. |
+| Return laws · [#114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114#issuecomment-7684469616) · [0fd17e6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0fd17e6025cdfaed4d7815aa6a0d8356985d3f74) | [A083](../research/approaches/A083.md), [checks](A083.md). Seven proof files unchanged. One sequence works for all proposals, with a separate cutoff for each finite list. | The return-laws worker on [#116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) tests the raw tree under a single closed map. The general [#86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) stays open. |
+
+None of these steps constructs a classifier with both laws, supplies an unrestricted count above one and below infinity, or assumes that syntactically different solutions are inequivalent. The #116 and #117 files remain outside this integration.

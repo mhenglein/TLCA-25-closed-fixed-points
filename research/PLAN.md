@@ -428,3 +428,15 @@ The guard can validate a hit using its own new equation. To obtain the [C016](cl
 14 December 2026 · [Issue 115](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/115) · [C029](claims/C029.md) · [Review](../reviews/A081.md)
 
 The delayed proof can use a preimage of its target at the required depth. Periodic targets give enough preimages for every delay. Use a finite prefix and cancel on periodic classes only. This gives a common return time restriction on the new orbits. It does not force a return. The next question is whether some periodic assignment to every disjoint array missing the fixed classes must identify two old fixed classes, with the pair chosen after the array.
+
+### A082 · The limits of a choice of fixed points
+
+14 December 2026 · [Issue 113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113) · [Control](approaches/A082.md) · [Checks](../reviews/A082.md)
+
+Both exact rows, binary axes on every element and an extensional operation choosing fixed points with parameters do not by themselves yield either update of C028 in the tested language. The four-element calculation extends to a countable example with nonrepeating orbits. The examples fail the genuine β congruence test of C026. The next question needs information about λ-terms beyond these operations.
+
+### A083 · Testing returns along one sequence
+
+14 December 2026 · [Issue 114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) · [Result](approaches/A083.md) · [Checks](../reviews/A083.md)
+
+Choose the sequence before all classifiers. For each fixed finite list of proposals, unboundedly many joint hits force one proposal to work at every slot. Recover all closed inputs using exactness and the first data equation. There is still no triple with the required unbounded hits. [Issue 116](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/116) tests what a closed map must reveal on repeated raw arguments.
