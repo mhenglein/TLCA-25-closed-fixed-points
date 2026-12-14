@@ -1,0 +1,327 @@
+% Standalone source. Tectonic 0.17.0, one worker.
+% RAYON_NUM_THREADS=1 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode composition.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Closed fixed points of two-sided composition},pdflang={en}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\bne}{\ne_{\beta}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-25-closed-fixed-points}
+\newcommand{\rev}{6c1888abc6bf6adb96615f5553881b8a2c224b96}
+\newcommand{\lean}[3]{\href{\repo/blob/\rev/formal/FrontierResearch/OpenProbe/#1.lean\#L#2}{\texttt{#3}}}
+\title{Closed fixed points of two-sided composition}
+\author{}
+\date{\normalsize TLCA 25 \enspace$\cdot$\enspace Working paper \enspace$\cdot$\enspace 14 December 2026}
+\begin{document}
+\maketitle
+
+For closed $F,R$ consider the operator
+\[
+                 G_{F,R}=\lambda h x.F(h(Rx)).
+\]
+We count \emph{closed} solutions of $G_{F,R}\,h\beq h$. The main step
+is to build one solution which needs its bound argument and one which
+ignores it, inside a single family defined by a closed term.
+
+\section{The count}
+
+Use finite untyped $\lambda$-terms and capture-avoiding substitution.
+Equality of classes means $\beta$-conversion alone. Write $\fix(F)$ for
+the classes of closed $U$ with $FU\beq U$. Let $F^0x=x$ and
+$F^{n+1}x=F(F^n x)$. Say $F$ \emph{erases at a power} if, for some
+$n\ge0$ and closed $W$, $F^n x\beq W$ with $x$ a free variable.
+This is the $n$-constancy test of Manzonetto et al.\ \cite{mp}.
+Its open equation is important.
+
+\begin{theorem}\label{count}
+For all closed $F,R$ the following hold.
+\begin{enumerate}
+\item If $R$ erases at a power, $U\mapsto\lambda x.U$ is a bijection
+from $\fix(F)$ to $\fix(G_{F,R})$.
+\item If $F$ erases at a power, $\fix(G_{F,R})$ has one element.
+\item If neither erases at a power, $\fix(G_{F,R})$
+is countably infinite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of the first two assertions]
+For any fixed $h$ the equation itself gives $h\beq\lambda x.hx$,
+since $h\beq\lambda x.F(h(Rx))$ and $hx\beq F(h(Rx))$ openly.
+Iteration gives
+\[
+                  h x\beq F^n(h(R^n x)).                         \tag{1}
+\]
+If $R^n x\beq V$ for closed $V$, every $h$ is thus constant
+with value $U=F^n(hV)$. Substitution into the fixed equation shows
+that $\lambda x.U$ is fixed exactly when $FU\beq U$. Evaluate at
+$I=\lambda u.u$ to recover the value. If $F^n x\beq W$ for closed
+$W$, (1) forces every $h$ to equal $\lambda x.W$. Every operator
+$L$ has a fixed point $D D$ for $D=\lambda v.L(vv)$.
+\end{proof}
+
+For example, take $F=R=I$. Every abstraction is fixed. Changing only
+$F$ to $\lambda u.I$ leaves the single class of $\lambda x.I$.
+Changing only $R$ to $\lambda u.I$ leaves precisely the constant
+abstractions, one for each closed class.
+
+\newpage
+\section{Following a finite reduction}
+
+Two elementary facts will let us use an open variable under a binder.
+We write $C[y]$ for a term with at most $y$ free. To say it loses
+$y$ means it converts to a closed term. By confluence this is
+equivalent to having a reduct without $y$.
+
+\begin{lemma}\label{head}
+If $C[y]$ does not lose $y$, then $C[zU]\beq C[zV]$ implies
+$U\beq V$, where $z$ is a variable fresh for $C$. The terms $U,V$
+may themselves contain $z$.
+\end{lemma}
+\begin{proof}
+Reduce both terms to a common term, renaming binders away from free
+variables. Follow the inserted applications $zU$. Each surviving
+mark has shape $zU'$ with $U'\beq U$. Replacing all marked applications
+by $y$ projects the path to a reduction from $C[y]$. Indeed, a step
+inside an argument disappears, a step outside copies or discards marks
+by substitution, and the variable head prevents a contraction across
+the boundary. Bound variables in the surrounding term cannot occur
+free in a mark. A mark must remain. In the common term, every free
+$z$ lies inside a mark on either reading. The outermost such applications
+must coincide on the two readings. To see this, a marked $zU'$ cannot
+have its head covered by a strictly smaller mark. Starting at the root,
+the first mark on either reading is therefore a mark on both. Their
+arguments give $U\beq V$.
+\end{proof}
+
+\begin{lemma}\label{cut}
+For each closed $L$ there is a closed fixed point $D_L$ with the
+following property. For any closed $H$ and any $s(x)$ with at most
+$x$ free, if $H(D_L\,s(x))$ loses $x$, then for some $n\ge1$
+\[
+       H\big((L^n u)\,s(x)\big)\beq H\big((L^n u)\,s(I)\big)       \tag{2}
+\]
+with $u$ a new free variable.
+\end{lemma}
+\begin{proof}
+Use the guarded recursion from \cite{probe}. Choose closed normal $P,Q$
+so $P\,a\,Q\beq L a$ openly. For example encode $L$ by ordinary
+bracket abstraction with $\mathrm S=\lambda f g x.f x(gx)$, $\mathrm K=\lambda x y.x$
+and $I$, using no $\eta$ clause.
+In the resulting tree encode application by a variable $b$ applied
+to the two codes, and the three leaves by variables $s,k,i$.
+Abstract $b,s,k,i$ to obtain $Q$. Take
+$P=\lambda a q.q\,(\lambda v w.vw)\,\mathrm S\,\mathrm K\,I\,a$.
+The code is normal since its applications have variable heads.
+Decoding follows by induction on the tree.
+
+Put $V=\lambda v r y.y(vv\,I\,P\,Q)$, $B=VV$ and $D_L=B\,I\,P\,Q$.
+Then $B$ contracts to $\lambda r y.y(D_L)$, giving
+$D_L\beq P\,D_L\,Q\beq L D_L$. Start with the displayed occurrence
+of $B$ marked at depth zero in $H(D_L\,s(x))$. Reduce to a term
+without $x$. At the root contraction of a marked $B$ give the new
+$B$ depth one greater. Both halves of $B$ are normal. Other steps
+transport, copy or discard the marks. They stay disjoint and closed.
+
+Let $d$ be the largest depth seen anywhere on this finite path,
+even at marks later erased. Use a fresh $u$ and put
+\[
+       B_0=\lambda r y.y\,u,\qquad
+       B_{j+1}=\lambda r y.y(B_j\,I\,P\,Q).
+\]
+Replace each mark of depth $e$ by $B_{d-e}$ throughout. An unfolding
+becomes literal equality by the displayed recursion. All other steps
+still work since only $u$ can be free in a replacement and binders
+avoid it. At the start $B_d\,I\,P\,Q\beq L^{d+1}u$ by induction.
+The end still lacks $x$, even if marks survived. Substitute $I$ for
+$x$ along the same comparison to get (2).
+\end{proof}
+
+\newpage
+\section{A sequence of distinct closed solutions}
+
+\begin{proof}[Proof of Theorem~\ref{count}, part 3]
+Assume neither $F$ nor $R$ erases at a power. For a closed parameter $p$, store
+the current argument $x$ in a term which accepts a test $k$. Write
+\[
+       s(p,x)=\lambda k.p(kx),\qquad
+       \sigma=\lambda a k.a(\lambda t.k(Rt)).
+\]
+Thus $\sigma\,s(p,x)\beq s(p,Rx)$ and $s(I,x)\,I\beq x$. Choose
+$L=G_{F,\sigma}$ and $Z=D_L$ from Lemma~\ref{cut}. Define
+\[
+                   A_p=\lambda x.Z\,s(p,x).
+\]
+The single closed function $A=\lambda p x.Z\,s(p,x)$ returns $A_p$.
+Since $Z\beq L Z$, the following calculation proves the required
+equation at the abstraction itself.
+\[
+ G_{F,R} A_p\beq\lambda x.F(Z\,s(p,Rx))
+ \beq\lambda x.F(Z(\sigma\,s(p,x)))\beq A_p .
+\]
+
+\emph{Two different answers.}
+For $p_0=\lambda t.I$, $s(p_0,x)\beq p_0$. Thus $A_{p_0}$ ignores
+its input. Suppose $A_I\beq A_{p_0}$. Applying to a free $x$ shows
+that $Z\,s(I,x)$ loses $x$. Use (2) with $H=I$. By induction,
+\[
+ (L^n u)\,s(I,x)\beq F^n\big(u\,s(I,R^n x)\big).
+\]
+The right side therefore agrees with its instance at $x=I$.
+Lemma~\ref{head} with $C[y]=F^n y$ gives
+$s(I,R^n x)\beq s(I,R^n I)$. Applying to $I$ forces
+$R^n x\beq R^n I$, a contradiction.
+
+\emph{One term for the entire sequence.}
+Use the single-equation lemma of \cite[Lemma~2]{eq}.
+For $U=A\,I$ and $W=A\,p_0$, it supplies a closed $b$ such that
+for every closed $c$, adding $b=c$ to $\beta$ and closing under
+equivalence and application still keeps $U,W$ distinct.
+Here are the details. Use the precomplete numbering
+$\gamma(i)=[E\bar i]_\beta$ of closed classes by a closed enumerator
+$E$ on Church numerals. Given $i$, search for a closed $c$ and a
+finite proof identifying $U,W$ under $E\bar i=c$. This is effective
+by enumerating conversion certificates and proof trees. If found,
+search for $j$ with $E\bar j\beq c$ and return $j$. For this partial
+computable map $\psi$, \cite[Thm.~3.3]{bt} gives $i$ with
+$\gamma(i)=\gamma(\psi(i))$ whenever $\psi(i)$ is defined.
+Take $b=E\bar i$. A success would give $b\beq c$, hence
+$U\beq W$, a contradiction.
+
+Use pairs $\pair{a}{b}=\lambda k.k\,a\,b$ and the two usual selectors.
+Let $\pi_i$ take the second component $i$ times, then the first.
+Take $h_i=A(\pi_i b)$ for $i\ge0$. If $h_i\beq h_j$ for $i\ne j$,
+choose a finite list $c$ of nested pairs, long enough to put $I$
+at $i$ and $p_0$ at $j$, with $I$ elsewhere and at the end.
+Under $b=c$ this equality identifies $U,W$ by application alone.
+Hence the $h_i$ are pairwise inequivalent. Finite syntax gives the
+countable upper bound.
+\end{proof}
+
+\newpage
+\section{What can be read back at the original operator?}
+
+\begin{theorem}\label{observe}
+Take $D=D_{G_{F,R}}$ before choosing a closed observer $H$.
+Then $H(D x)$ loses $x$ if and only if $R$ erases at a power or,
+for some $n\ge0$, $H(F^n y)$ loses $y$.
+\end{theorem}
+\begin{proof}
+Either condition suffices by (1) with $h=D$. Conversely, apply (2)
+with $s(x)=x$. Iterating $G=G_{F,R}$ gives
+$(G^n u)x\beq F^n(u(R^n x))$. Thus
+\[
+             H(F^n(u(R^n x)))\beq H(F^n(u(R^n I))).
+\]
+If $C[y]=H(F^n y)$ keeps $y$, Lemma~\ref{head} gives
+$R^n x\beq R^n I$.
+\end{proof}
+
+Put $B=D_{G_{F,I}}$. We have $F(Bx)\beq Bx$ even for open $x$.
+In particular each closed $t$ gives a closed fixed point $B t$ of $F$.
+
+\begin{corollary}\label{inject}
+Suppose $H(F^n y)$ keeps $y$ for every $n$. Then
+\[
+                  M\longmapsto\lambda z.H(B(zM))                 \tag{3}
+\]
+induces an injection on all closed $\beta$-classes. The hypothesis
+holds whenever $H$ distinguishes two fixed points of $F$.
+For $H=I$ the images are fixed by $G_{F,I}$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{observe} says $C[y]=H(B y)$ keeps $y$. Apply equal
+abstractions to a fresh $z$ and use Lemma~\ref{head}. Congruence
+gives the other direction. Any erasing $H(F^n y)$ takes the same
+value on every fixed point, by substitution. The last assertion
+follows from the open equation for $B$ under the binder.
+\end{proof}
+
+\paragraph{The limit of closed evaluation.}
+If $\fix(F)$ is finite, all closed $B t$ are equal. Otherwise
+the separation argument in Section~3 applied to
+the closed map $B$ with two different outputs gives infinitely many.
+So in this finite case every image in (3) agrees after application
+to \emph{any} closed argument, even allowing different arguments.
+
+For a concrete instance take the injective lift $J$ of the constant
+$\lambda t.I$ in \cite{inj}, using \cite[Thm.~1.5(i)]{sb}.
+It satisfies $Jt\beq\pair{I}{C\pair{J}{t}}$, where $C$ identifies
+two different inputs $\pair{J}{t},\pair{J}{v}$ exactly when $t,v$
+are periodic under $J$ with equal first projections. If $Jt\beq Jv$
+with distinct inputs, both are periodic. Iterate to a common return time
+to get $t\beq v$, a contradiction. Any two fixed points have first
+projection $I$, so the rule for $C$ identifies them. Thus $J$ has a
+single fixed class. No power erases, since powers are injective and
+$I\bne\lambda t.I$. Hence
+$G_{J,J}$ has infinitely many fixed classes. For $F=J$ and $H=I$,
+(3) separates all classes under the binder, yet all its closed
+evaluations agree. No rule inferring equality from all closed tests
+is used.
+
+\newpage
+\section{Scope and Lean verification}
+
+Intrigila's question \cite{tlca} concerns arbitrary closed $F$.
+If two \emph{closed} fixed classes differ, must there be infinitely
+many? Intrigila and Biasone \cite{ib} established the dichotomy
+when a normal fixed point exists. Manzonetto et al.\
+\cite[pp.~10--12, Lemma~3.2 and Thms.~3.5--3.6]{mp} use a free
+variable and characterize the count allowing open points.
+For $R=I$, abstracting an open fixed point which needs its parameter
+already suggests the injection by Lemma~\ref{head}. The state in
+Section~3 handles a moving input $Rx$. With $R$ constant we recover
+the original count, still unknown in general. Infinitude for
+$G_{F,I}$ alone cannot imply infinitude for $F$.
+
+The following links point to Lean 4.33.1 sources at one revision.
+They use finite terms, substitution under binders and the quotient
+by $\beta$ alone. From the repository root run
+\texttt{python3 scripts/check\_formal.py} for the build, axiom audit
+and kernel replay.
+\begin{itemize}
+\item \lean{Cancel}{14}{Erases}, \lean{Boundary}{75}{sameCount},
+\lean{Boundary}{28}{left} and \lean{Cases}{12}{classify}
+give the three cases. The disjunction checks $R$ first.
+\lean{Cases}{59}{controls} tests the examples.
+\item \lean{Cancel}{125}{Mark.agree}, \lean{Cancel}{179}{erased}
+and \lean{Cut}{80}{observed} implement the two finite reduction
+arguments. The latter permits any normal tag index.
+\item \lean{Carrier}{66}{answerFixed}, \lean{Carrier}{83}{retains}
+and \lean{Sequence}{41}{many} give fixedness, dependence and
+pairwise separation. The proof of
+\href{\repo/blob/\rev/formal/FrontierResearch/Equations.lean\#L220}{\texttt{shield}}
+uses explicit coding within the development.
+\item \lean{Observer}{67}{criterion}, \lean{Observer}{74}{varies},
+\lean{Readout}{47}{lifted}, \lean{Readout}{77}{faithful} and
+\lean{Readout}{96}{evaluated} separate the two statements about
+(3). Only the extra example \lean{Cases}{65}{singletonLift}
+takes a classifier satisfying \texttt{Injective.Realizes}.
+Its existence uses the ordinary theorem cited above.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{tlca} B. Intrigila. \href{https://tlca.di.unito.it/opltlca/problem25.pdf}{How many fixed points can a combinator have?}
+TLCA 25 (2014).
+\bibitem{ib} B. Intrigila and E. Biasone. \href{https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/on-the-number-of-fixed-points-of-a-combinator-in-lambda-calculus/54D130CA960CB5E191A7C6FB9B97181D}{On the number of fixed points of a combinator in lambda calculus}. \emph{MSCS} 10 (2000), 595--615.
+\bibitem{mp} G. Manzonetto, A. Polonsky, A. Saurin and J. G. Simonsen.
+\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf}{The fixed point property and a technique to harness double fixed point combinators}.
+\emph{J. Logic Comput.} 29 (2019), 831--880.
+\bibitem{bt} H. Barendregt and S. A. Terwijn. \href{https://www.math.ru.nl/~terwijn/publications/fixthm-addition.pdf}{Fixed point theorems for precomplete numberings}. Author copy (2020), Def.~2.1 and Thm.~3.3.
+\bibitem{sb} R. Statman and H. Barendregt. \href{https://www.cs.ru.nl/~henk/1999StatmanBar.pdf\#page=2}{Applications of Plotkin-terms}. Author copy (1999), Thm.~1.5(i), p.~2.
+\bibitem{probe} TLCA 25. \href{\repo/blob/\rev/output/pdf/probes.pdf}{A left inverse gives infinitely many closed fixed points}. Sections 5--7.
+\bibitem{eq} TLCA 25. \href{\repo/blob/\rev/output/pdf/equations.pdf\#page=2}{Assigning cycles to complete orbits}. Section 2.
+\bibitem{inj} TLCA 25. \href{\repo/blob/\rev/output/pdf/injective.pdf}{Preserving cycles under an injective map}.
+\end{thebibliography}
+\end{document}
