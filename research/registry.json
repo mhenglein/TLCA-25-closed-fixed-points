@@ -3701,6 +3701,32 @@
       "reviews": [
         "reviews/A121.md"
       ]
+    },
+    {
+      "id": "A124",
+      "title": "Counting cyclic systems with arbitrary controls",
+      "status": "completed",
+      "path": "research/approaches/A124.md",
+      "owner": "unassigned",
+      "next_step": "If the literal diagonal classifier has a proper two-cycle, must some closed map satisfy the weaker choice test (5)?",
+      "depends_on": [
+        "A010",
+        "C011",
+        "C013",
+        "C019",
+        "C021",
+        "A027",
+        "A105",
+        "A116"
+      ],
+      "evidence": [
+        "notes/two-coordinate.md",
+        "formal/FrontierResearch/TwoCoordinate/Rings.lean",
+        "formal/FrontierResearch/TwoCoordinate/Shift.lean"
+      ],
+      "reviews": [
+        "reviews/A124.md"
+      ]
     }
   ]
 }

@@ -482,6 +482,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Are eventual ordinary values at every closed input sufficient for representation?
 
+- [A124: Counting cyclic systems with arbitrary controls](../research/approaches/A124.md) (completed)
+  - Owner: unassigned
+  - Next: If the literal diagonal classifier has a proper two-cycle, must some closed map satisfy the weaker choice test (5)?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Cyclic systems](research/approaches/A124.md) · [Proof](notes/two-coordinate.md) · [Lean](formal/FrontierResearch/TwoCoordinate/Rings.lean) · [Checks](reviews/A124.md)
+
+Every attainable fixed count occurs on a two-coordinate shift with no finite increase under powers. In the construction the controls may read the entire cycle. A moving projected return forces infinitely many disjoint cycles, and a stationary projection forces a single constant tuple over that point. The test on the plain diagonal list remains open.
+
 14 December 2026 · [Prescribing ordinary answers](research/approaches/A121.md) · [Proof](notes/ordinary-interpolation.md) · [Lean](formal/FrontierResearch/OrdinaryInterpolation/Main.lean) · [Checks](reviews/A121.md)
 
 Finite A101 coverage permits any table of data on a fixed list of arguments in an A118 run. Some tables exclude every ordinary representative, even if the stages can all be genuine retractions. Existence of one representable run is still open.
