@@ -2,6 +2,8 @@
 
 13 December 2026 · [issue 110](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110) · base `47dfa62255c3e4767c585f22f2416e437ad1fac4`
 
+> [Review and details of the literal comparison](../reviews/A080.md). The Lean results about specific lists assume the stated endpoint and link properties. The constructions and the signed graph analysis are ordinary arguments. Neither the two nor the three fixed data give a finite count on all closed inputs.
+
 ## Route before implementation
 
 Work on [C016](../research/claims/C016.md) at n = 1 in the
@@ -198,10 +200,10 @@ The procedure and the bound terminate at this X. The first branch
 contradicts confluence because Ω has only itself as reduct. The
 second branch forces every supplied q into the E-class of (Ω, Ω Ω)
 by 1 and 2 of §1, applied to the actual first answer. This class
-is a singleton on ordered β-classes. The coordinates are two distinct
-zero terms, meaning they have no abstraction reduct. Their respective
-only reducts are Ω and Ω Ω. Neither can reach a binder, even after
-replacing it by a convertible term, and they cannot join. This
+is a singleton on ordered β-classes. The literal terms Ω and Ω Ω each
+reduce only to themselves. The witness coordinates are convertible to these distinct zero terms.
+Confluence excludes an abstraction reduct of either coordinate and
+excludes a join of the two. This
 contradicts that branch. The last branch proves the assertion.
 The three-round argument of §2 rules out the indicated directed
 comparison. The proof would already work with certificates just for
@@ -636,6 +638,7 @@ argument are ordinary mathematics.
 ## 8. One partial example passing §3 for every datum, even adaptive choices
 
 This strengthening is an ordinary proof. It uses a different table.
+The unswapped recursion below is specific to the auxiliary calls.
 Keep the same formulas for the three closed operations. Change the
 step **inside the even inputs** to the unswapped return
 
@@ -790,7 +793,8 @@ filler links as in §4. The actual closed terms realize all the
 displayed equations by the link expansions.
 
 If condition 1 holds, choose any set-theoretic assignment. Give the
-two tags on Xᵢ its two orders. The links respect E, and the unswapped
+two tags on Xᵢ its two orders. Use a separate proof labelling for each
+assignment on the same list. The links respect E, and the unswapped
 step in §8 reads the same assignment at every exposed call.
 Consequently the induction of §5 proves the kernel exact. No
 computation of the chosen assignment is used in making the list.
