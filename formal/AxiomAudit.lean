@@ -534,6 +534,9 @@ import FrontierResearch.FixedTraces.Family
 import FrontierResearch.FixedTraces.Bridge
 import FrontierResearch.FixedTraces.Variation
 import FrontierResearch.FixedTraces.Result
+import FrontierResearch.LiteralCoverage.Exact
+import FrontierResearch.LiteralCoverage.Range
+import FrontierResearch.LiteralCoverage.Spine
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8323,3 +8326,23 @@ import FrontierResearch.FixedTraces.Result
 #print axioms FrontierResearch.FixedTraces.Result.pointwise
 #print axioms FrontierResearch.FixedTraces.Result.infinite
 #print axioms FrontierResearch.FixedTraces.Result.ofOpen
+#print axioms FrontierResearch.LiteralCoverage.Exact.unpackAt
+#print axioms FrontierResearch.LiteralCoverage.Exact.zeroAt
+#print axioms FrontierResearch.LiteralCoverage.Exact.peel
+#print axioms FrontierResearch.LiteralCoverage.Exact.restore
+#print axioms FrontierResearch.LiteralCoverage.Exact.Hit
+#print axioms FrontierResearch.LiteralCoverage.Exact.test
+#print axioms FrontierResearch.LiteralCoverage.Exact.ancestor
+#print axioms FrontierResearch.LiteralCoverage.Exact.all
+#print axioms FrontierResearch.LiteralCoverage.Range.unbounded
+#print axioms FrontierResearch.LiteralCoverage.Range.Written
+#print axioms FrontierResearch.LiteralCoverage.Range.testWritten
+#print axioms FrontierResearch.LiteralCoverage.Range.literal
+#print axioms FrontierResearch.LiteralCoverage.Range.onto
+#print axioms FrontierResearch.LiteralCoverage.Spine.NoBinder
+#print axioms FrontierResearch.LiteralCoverage.Spine.lift
+#print axioms FrontierResearch.LiteralCoverage.Spine.raised
+#print axioms FrontierResearch.LiteralCoverage.Spine.pass
+#print axioms FrontierResearch.LiteralCoverage.Spine.insert
+#print axioms FrontierResearch.LiteralCoverage.Spine.sync
+#print axioms FrontierResearch.LiteralCoverage.Spine.meet
