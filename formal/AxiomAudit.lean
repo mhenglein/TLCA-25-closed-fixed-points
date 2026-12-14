@@ -549,6 +549,18 @@ import FrontierResearch.SlotEvaluation.Data
 import FrontierResearch.SlotEvaluation.Return
 import FrontierResearch.SlotEvaluation.Forecast
 import FrontierResearch.SlotEvaluation.Completion
+import FrontierResearch.SlotDepth.Carry
+import FrontierResearch.SlotDepth.Arches
+import FrontierResearch.SlotDepth.Frame
+import FrontierResearch.SlotDepth.Meet
+import FrontierResearch.SlotDepth.Depth
+import FrontierResearch.SlotDepth.Collision
+import FrontierResearch.SlotDepth.Strip
+import FrontierResearch.SlotDepth.Single
+import FrontierResearch.SlotDepth.Erase
+import FrontierResearch.SlotDepth.Ground
+import FrontierResearch.SlotDepth.Transfer
+import FrontierResearch.SlotDepth.Axes
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8474,3 +8486,130 @@ import FrontierResearch.SlotEvaluation.Completion
 #print axioms FrontierResearch.SlotEvaluation.Completion.broadSame
 #print axioms FrontierResearch.SlotEvaluation.Completion.broadInfinite
 #print axioms FrontierResearch.SlotEvaluation.Completion.samePrediction
+#print axioms FrontierResearch.SlotDepth.Carry.Has
+#print axioms FrontierResearch.SlotDepth.Carry.Has.move
+#print axioms FrontierResearch.SlotDepth.Carry.Has.subst
+#print axioms FrontierResearch.SlotDepth.Carry.Has.ready
+#print axioms FrontierResearch.SlotDepth.Carry.raw
+#print axioms FrontierResearch.SlotDepth.Carry.peel
+#print axioms FrontierResearch.SlotDepth.Carry.carry
+#print axioms FrontierResearch.SlotDepth.Carry.AtPower
+#print axioms FrontierResearch.SlotDepth.Carry.cut
+#print axioms FrontierResearch.SlotDepth.Carry.usePower
+#print axioms FrontierResearch.SlotDepth.Carry.higher
+#print axioms FrontierResearch.SlotDepth.Carry.atDeep
+#print axioms FrontierResearch.SlotDepth.Carry.criterion
+#print axioms FrontierResearch.SlotDepth.Arches.same
+#print axioms FrontierResearch.SlotDepth.Arches.literal
+#print axioms FrontierResearch.SlotDepth.Arches.noHead
+#print axioms FrontierResearch.SlotDepth.Arches.takeApp
+#print axioms FrontierResearch.SlotDepth.Arches.giveApp
+#print axioms FrontierResearch.SlotDepth.Arches.raw
+#print axioms FrontierResearch.SlotDepth.Frame.add
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix
+#print axioms FrontierResearch.SlotDepth.Frame.Intermediate
+#print axioms FrontierResearch.SlotDepth.Frame.Reaches
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix.subst
+#print axioms FrontierResearch.SlotDepth.Frame.simple
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix.start
+#print axioms FrontierResearch.SlotDepth.Frame.Intermediate.par
+#print axioms FrontierResearch.SlotDepth.Frame.Intermediate.follows
+#print axioms FrontierResearch.SlotDepth.Frame.finish
+#print axioms FrontierResearch.SlotDepth.Frame.Reaches.move
+#print axioms FrontierResearch.SlotDepth.Frame.Reaches.subst
+#print axioms FrontierResearch.SlotDepth.Frame.ofSlot
+#print axioms FrontierResearch.SlotDepth.Frame.sameVar
+#print axioms FrontierResearch.SlotDepth.Frame.liftHead
+#print axioms FrontierResearch.SlotDepth.Frame.liftRaw
+#print axioms FrontierResearch.SlotDepth.Frame.Prefix.lift
+#print axioms FrontierResearch.SlotDepth.Frame.lift
+#print axioms FrontierResearch.SlotDepth.Meet.noHead
+#print axioms FrontierResearch.SlotDepth.Meet.tail
+#print axioms FrontierResearch.SlotDepth.Meet.raw
+#print axioms FrontierResearch.SlotDepth.Meet.binder
+#print axioms FrontierResearch.SlotDepth.Meet.together
+#print axioms FrontierResearch.SlotDepth.Meet.perpendicular
+#print axioms FrontierResearch.SlotDepth.Depth.carry
+#print axioms FrontierResearch.SlotDepth.Depth.At
+#print axioms FrontierResearch.SlotDepth.Depth.cut
+#print axioms FrontierResearch.SlotDepth.Depth.usePower
+#print axioms FrontierResearch.SlotDepth.Depth.higher
+#print axioms FrontierResearch.SlotDepth.Depth.atDeep
+#print axioms FrontierResearch.SlotDepth.Depth.liftPower
+#print axioms FrontierResearch.SlotDepth.Depth.overlay
+#print axioms FrontierResearch.SlotDepth.Collision.collision
+#print axioms FrontierResearch.SlotDepth.Collision.sequence
+#print axioms FrontierResearch.SlotDepth.Collision.diverge
+#print axioms FrontierResearch.SlotDepth.Collision.uniform
+#print axioms FrontierResearch.SlotDepth.Collision.transfer
+#print axioms FrontierResearch.SlotDepth.Collision.separate
+#print axioms FrontierResearch.SlotDepth.Collision.fixed
+#print axioms FrontierResearch.SlotDepth.Strip.drop
+#print axioms FrontierResearch.SlotDepth.Strip.congr
+#print axioms FrontierResearch.SlotDepth.Strip.next
+#print axioms FrontierResearch.SlotDepth.Strip.substitute
+#print axioms FrontierResearch.SlotDepth.Strip.once
+#print axioms FrontierResearch.SlotDepth.Strip.keep
+#print axioms FrontierResearch.SlotDepth.Strip.later
+#print axioms FrontierResearch.SlotDepth.Strip.strip
+#print axioms FrontierResearch.SlotDepth.Strip.enough
+#print axioms FrontierResearch.SlotDepth.Strip.common
+#print axioms FrontierResearch.SlotDepth.Strip.fail
+#print axioms FrontierResearch.SlotDepth.Single.node
+#print axioms FrontierResearch.SlotDepth.Single.stream
+#print axioms FrontierResearch.SlotDepth.Single.unroll
+#print axioms FrontierResearch.SlotDepth.Single.fixed
+#print axioms FrontierResearch.SlotDepth.Single.Shape
+#print axioms FrontierResearch.SlotDepth.Single.Shape.subst
+#print axioms FrontierResearch.SlotDepth.Single.Shape.par
+#print axioms FrontierResearch.SlotDepth.Single.Shape.red
+#print axioms FrontierResearch.SlotDepth.Single.disjoint
+#print axioms FrontierResearch.SlotDepth.Single.outside
+#print axioms FrontierResearch.SlotDepth.Single.separated
+#print axioms FrontierResearch.SlotDepth.Single.many
+#print axioms FrontierResearch.SlotDepth.Single.control
+#print axioms FrontierResearch.SlotDepth.Erase.ClosedValue
+#print axioms FrontierResearch.SlotDepth.Erase.sample
+#print axioms FrontierResearch.SlotDepth.Erase.Preserves
+#print axioms FrontierResearch.SlotDepth.Erase.ClosedValue.rename
+#print axioms FrontierResearch.SlotDepth.Erase.reflect
+#print axioms FrontierResearch.SlotDepth.Erase.Change
+#print axioms FrontierResearch.SlotDepth.Erase.Change.bind
+#print axioms FrontierResearch.SlotDepth.Erase.fold
+#print axioms FrontierResearch.SlotDepth.Erase.combine
+#print axioms FrontierResearch.SlotDepth.Erase.extend
+#print axioms FrontierResearch.SlotDepth.Ground.Ground
+#print axioms FrontierResearch.SlotDepth.Ground.move
+#print axioms FrontierResearch.SlotDepth.Ground.closed
+#print axioms FrontierResearch.SlotDepth.Ground.fields
+#print axioms FrontierResearch.SlotDepth.Ground.layer
+#print axioms FrontierResearch.SlotDepth.Ground.change
+#print axioms FrontierResearch.SlotDepth.Ground.transfer
+#print axioms FrontierResearch.SlotDepth.Ground.fixed
+#print axioms FrontierResearch.SlotDepth.Transfer.Transfers
+#print axioms FrontierResearch.SlotDepth.Transfer.check
+#print axioms FrontierResearch.SlotDepth.Transfer.value
+#print axioms FrontierResearch.SlotDepth.Transfer.reading
+#print axioms FrontierResearch.SlotDepth.Transfer.rename
+#print axioms FrontierResearch.SlotDepth.Transfer.detects
+#print axioms FrontierResearch.SlotDepth.Transfer.necessary
+#print axioms FrontierResearch.SlotDepth.Transfer.sufficient
+#print axioms FrontierResearch.SlotDepth.Transfer.iffErasure
+#print axioms FrontierResearch.SlotDepth.Transfer.positive
+#print axioms FrontierResearch.SlotDepth.Transfer.alternative
+#print axioms FrontierResearch.SlotDepth.Transfer.least
+#print axioms FrontierResearch.SlotDepth.Transfer.minimum
+#print axioms FrontierResearch.SlotDepth.Transfer.missed
+#print axioms FrontierResearch.SlotDepth.Transfer.disagreement
+#print axioms FrontierResearch.SlotDepth.Axes.compose
+#print axioms FrontierResearch.SlotDepth.Axes.v
+#print axioms FrontierResearch.SlotDepth.Axes.eta
+#print axioms FrontierResearch.SlotDepth.Axes.returns
+#print axioms FrontierResearch.SlotDepth.Axes.idempotent
+#print axioms FrontierResearch.SlotDepth.Axes.axes
+#print axioms FrontierResearch.SlotDepth.Axes.lines
+#print axioms FrontierResearch.SlotDepth.Axes.atConst
+#print axioms FrontierResearch.SlotDepth.Axes.misses
+#print axioms FrontierResearch.SlotDepth.Axes.weak
+#print axioms FrontierResearch.SlotDepth.Axes.both
+#print axioms FrontierResearch.SlotDepth.Axes.boundary
