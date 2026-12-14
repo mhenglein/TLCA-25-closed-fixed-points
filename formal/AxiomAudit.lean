@@ -192,6 +192,15 @@ import FrontierResearch.ZeroReturn.Controls
 import FrontierResearch.ZeroReturn.Sequence
 import FrontierResearch.ZeroReturn.Coordinates
 import FrontierResearch.FiniteReturn.Controls
+import FrontierResearch.OpenProbe.Cancel
+import FrontierResearch.OpenProbe.Cut
+import FrontierResearch.OpenProbe.Action
+import FrontierResearch.OpenProbe.Carrier
+import FrontierResearch.OpenProbe.Sequence
+import FrontierResearch.OpenProbe.Boundary
+import FrontierResearch.OpenProbe.Cases
+import FrontierResearch.OpenProbe.Observer
+import FrontierResearch.OpenProbe.Readout
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -3957,3 +3966,99 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.ScalarReturn.Strict.test
 #print axioms FrontierResearch.ScalarReturn.Strict.Fresh
 #print axioms FrontierResearch.ScalarReturn.Strict.proper
+
+#print axioms FrontierResearch.OpenProbe.Cancel.Erases
+#print axioms FrontierResearch.OpenProbe.Cancel.eraseAt
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark.lifted
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark.assign
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark.contract
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark.step
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark.red
+#print axioms FrontierResearch.OpenProbe.Cancel.Mark.agree
+#print axioms FrontierResearch.OpenProbe.Cancel.fresh
+#print axioms FrontierResearch.OpenProbe.Cancel.markedPower
+#print axioms FrontierResearch.OpenProbe.Cancel.liftIt
+#print axioms FrontierResearch.OpenProbe.Cancel.erased
+#print axioms FrontierResearch.OpenProbe.Cancel.cancelHead
+#print axioms FrontierResearch.OpenProbe.Cut.compare
+#print axioms FrontierResearch.OpenProbe.Cut.power
+#print axioms FrontierResearch.OpenProbe.Cut.labels
+#print axioms FrontierResearch.OpenProbe.Cut.chain
+#print axioms FrontierResearch.OpenProbe.Cut.start
+#print axioms FrontierResearch.OpenProbe.Cut.input
+#print axioms FrontierResearch.OpenProbe.Cut.observed
+#print axioms FrontierResearch.OpenProbe.Cut.identityStep
+#print axioms FrontierResearch.OpenProbe.Cut.transfer
+#print axioms FrontierResearch.OpenProbe.Action.closedRen
+#print axioms FrontierResearch.OpenProbe.Action.stepRight
+#print axioms FrontierResearch.OpenProbe.Action.itArg
+#print axioms FrontierResearch.OpenProbe.Action.action
+#print axioms FrontierResearch.OpenProbe.Action.body
+#print axioms FrontierResearch.OpenProbe.Action.first
+#print axioms FrontierResearch.OpenProbe.Action.firstClosed
+#print axioms FrontierResearch.OpenProbe.Action.both
+#print axioms FrontierResearch.OpenProbe.Action.power
+#print axioms FrontierResearch.OpenProbe.Action.openAt
+#print axioms FrontierResearch.OpenProbe.Carrier.state
+#print axioms FrontierResearch.OpenProbe.Carrier.stateSub
+#print axioms FrontierResearch.OpenProbe.Carrier.stateAt
+#print axioms FrontierResearch.OpenProbe.Carrier.zero
+#print axioms FrontierResearch.OpenProbe.Carrier.next
+#print axioms FrontierResearch.OpenProbe.Carrier.advance
+#print axioms FrontierResearch.OpenProbe.Carrier.advanced
+#print axioms FrontierResearch.OpenProbe.Carrier.worker
+#print axioms FrontierResearch.OpenProbe.Carrier.answer
+#print axioms FrontierResearch.OpenProbe.Carrier.atInput
+#print axioms FrontierResearch.OpenProbe.Carrier.answerFixed
+#print axioms FrontierResearch.OpenProbe.Carrier.atCut
+#print axioms FrontierResearch.OpenProbe.Carrier.retains
+#print axioms FrontierResearch.OpenProbe.Carrier.ignores
+#print axioms FrontierResearch.OpenProbe.Carrier.different
+#print axioms FrontierResearch.OpenProbe.Sequence.family
+#print axioms FrontierResearch.OpenProbe.Sequence.familyAt
+#print axioms FrontierResearch.OpenProbe.Sequence.separate
+#print axioms FrontierResearch.OpenProbe.Sequence.solutions
+#print axioms FrontierResearch.OpenProbe.Sequence.many
+#print axioms FrontierResearch.OpenProbe.Sequence.infinite
+#print axioms FrontierResearch.OpenProbe.Boundary.someEmpty
+#print axioms FrontierResearch.OpenProbe.Boundary.asConstant
+#print axioms FrontierResearch.OpenProbe.Boundary.left
+#print axioms FrontierResearch.OpenProbe.Boundary.right
+#print axioms FrontierResearch.OpenProbe.Boundary.actConstant
+#print axioms FrontierResearch.OpenProbe.Boundary.reflect
+#print axioms FrontierResearch.OpenProbe.Boundary.constantIff
+#print axioms FrontierResearch.OpenProbe.Boundary.value
+#print axioms FrontierResearch.OpenProbe.Boundary.back
+#print axioms FrontierResearch.OpenProbe.Boundary.sameCount
+#print axioms FrontierResearch.OpenProbe.Cases.classify
+#print axioms FrontierResearch.OpenProbe.Cases.constant
+#print axioms FrontierResearch.OpenProbe.Cases.closedPower
+#print axioms FrontierResearch.OpenProbe.Cases.two
+#print axioms FrontierResearch.OpenProbe.Cases.identity
+#print axioms FrontierResearch.OpenProbe.Cases.injective
+#print axioms FrontierResearch.OpenProbe.Cases.controls
+#print axioms FrontierResearch.OpenProbe.Cases.singletonLift
+#print axioms FrontierResearch.OpenProbe.Observer.Eventually
+#print axioms FrontierResearch.OpenProbe.Observer.Lost
+#print axioms FrontierResearch.OpenProbe.Observer.probe
+#print axioms FrontierResearch.OpenProbe.Observer.probeFixed
+#print axioms FrontierResearch.OpenProbe.Observer.eraseAfter
+#print axioms FrontierResearch.OpenProbe.Observer.necessity
+#print axioms FrontierResearch.OpenProbe.Observer.constLift
+#print axioms FrontierResearch.OpenProbe.Observer.sufficient
+#print axioms FrontierResearch.OpenProbe.Observer.criterion
+#print axioms FrontierResearch.OpenProbe.Observer.varies
+#print axioms FrontierResearch.OpenProbe.Readout.choose
+#print axioms FrontierResearch.OpenProbe.Readout.openFixed
+#print axioms FrontierResearch.OpenProbe.Readout.all
+#print axioms FrontierResearch.OpenProbe.Readout.tagged
+#print axioms FrontierResearch.OpenProbe.Readout.readout
+#print axioms FrontierResearch.OpenProbe.Readout.taggedAt
+#print axioms FrontierResearch.OpenProbe.Readout.readAt
+#print axioms FrontierResearch.OpenProbe.Readout.lifted
+#print axioms FrontierResearch.OpenProbe.Readout.reflect
+#print axioms FrontierResearch.OpenProbe.Readout.faithful
+#print axioms FrontierResearch.OpenProbe.Readout.tags
+#print axioms FrontierResearch.OpenProbe.Readout.finiteRange
+#print axioms FrontierResearch.OpenProbe.Readout.evaluated

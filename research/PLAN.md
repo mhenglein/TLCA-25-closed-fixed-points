@@ -470,3 +470,9 @@ The two lists of A076 fail even when the two input equations are used separately
 14 December 2026 · [#121](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/121) · [Statement](approaches/A088.md) · [Checks](../reviews/A088.md)
 
 One additional equation can impose prescribed identifications on all acceptable labels in the specified tests. It can also act on the inputs when no answer is possible. To rule out answers everywhere, try to force reflection of the raw relation at a single index, between a chosen datum and its reversal. [The proposed obstruction](../notes/scalar-return.md#9-remaining-question) needs an argument beyond exactness in β.
+
+### A089 · Reading a free argument
+
+14 December 2026 · [#123](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/123) · [C032](claims/C032.md) · [Paper](../output/pdf/composition.pdf) · [Independent checks](../reviews/A089.md)
+
+[The finite reduction](approaches/A089.md) compares two substitutions into the same path, keeping the replacements at surviving recursive calls identical. It classifies fixed functions of λh x.F(h(R x)) relative to F. Next test whether two different F-fixed classes allow a closed map from these functions into F-fixed points that distinguishes two members of a closed family. Agreement on every closed argument alone does not give the open reduction.

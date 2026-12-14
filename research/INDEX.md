@@ -358,6 +358,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the additional equation reflect the raw relation at a datum and its reversal for all hits at one selected index?
 
+- [A089: A variable carried through two closed functions](../research/approaches/A089.md) (completed)
+  - Owner: unassigned
+  - Next: Can two distinct fixed classes of F be used to read different F-fixed values from a single family of fixed functions?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -483,6 +487,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C031: A necessary third row](../research/claims/C031.md) (established)
   - Owner: unassigned
   - Next: Must some two uniform selectors send all reachable parameters into the set defined by the three prescribed values?
+
+- [C032: Closed fixed points of two-sided composition](../research/claims/C032.md) (established)
+  - Owner: unassigned
+  - Next: Can the separation under a binder survive some closed test when F has two fixed classes?
 
 ## Experiments
 

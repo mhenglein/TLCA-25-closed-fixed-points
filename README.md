@@ -4,6 +4,8 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
+**A count for two-sided composition.** For `G = λh x.F(h(R x))`, ask whether a power of either factor erases a free variable. If neither does, G has countably infinitely many closed fixed classes. If R erases, G has the same count as F. If F erases, G has one. An example shows why the infinite case need not transfer back to F. [Five-page PDF](output/pdf/composition.pdf) · [LaTeX](paper/composition.tex) · [Lean](formal/FrontierResearch/OpenProbe/Cases.lean#L12) · [Checks](reviews/A089.md)
+
 **A condition for all finite sizes.** Suppose Q A fixes exactly A and B, and Q B fixes only B. A chain of length m then gives exactly m+1 classes. If Q B fixes only A instead, a [second construction](research/claims/C028.md) works under an extra condition. In this second case, a missing count would force a [third parameter](research/claims/C031.md) at which a reachable fixed point fails the three-value test. We have no example of either pair of rows. Testing only A and B can miss infinitely many solutions. [Working paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Chain proof](formal/FrontierResearch/Spectrum.lean#L117) · [Binary count](formal/FrontierResearch/Forests.lean#L161) · [Third-row proof](formal/FrontierResearch/RowSeeds/Necessary.lean#L49) · [Reviews](reviews/A079.md) · [New checks](reviews/A086.md)
 
 **Return times.** Start with finitely many periodic points, including two distinct classes. There are infinitely many disjoint orbits outside their components with predecessors at every depth. If any new orbit repeats, the time between repeats must return every listed point. For example, cycles of lengths two and three require a multiple of six. The new orbits may never repeat. [Paper, §§4–5](output/pdf/equations.pdf#page=4) · [LaTeX](paper/equations.tex) · [Lean](formal/FrontierResearch/PeriodicRows.lean#L339) · [Gap](research/claims/C029.md#what-remains)
@@ -65,10 +67,11 @@ To include the [finite controls](experiments/records/E001.md) and the repository
 Each PDF is the reading copy. Its linked LaTeX file contains all definitions and references needed to compile it on its own. [Edition checks and hashes](reviews/A049.md). The result links give the precise assumptions and reviews. The injective, extra-preimage and invariant-range proofs use partition properties as explicit hypotheses in Lean. The count on the invariant range would extend to all inputs if the required retraction exists. That step remains open.
 
 <details>
-<summary>All 28 working papers, editable sources and Lean coverage</summary>
+<summary>All 29 working papers, editable sources and Lean coverage</summary>
 
 | Result and scope | Source | Read | Lean coverage |
 | --- | --- | --- | --- |
+| [Closed fixed points of two-sided composition](research/claims/C032.md) | [TeX](paper/composition.tex) | [PDF](output/pdf/composition.pdf) | [Three cases](formal/FrontierResearch/OpenProbe/Cases.lean#L12), [observer test](formal/FrontierResearch/OpenProbe/Observer.lean#L67) and [closed applications](formal/FrontierResearch/OpenProbe/Readout.lean#L96) |
 | [A condition for all positive finite fixed-point counts](research/claims/C027.md) | [TeX](paper/spectrum.tex) | [PDF](output/pdf/spectrum.pdf) | [Exact conditional count](formal/FrontierResearch/Spectrum.lean#L117), [converse for three words](formal/FrontierResearch/Spectrum.lean#L142) and [checks](reviews/A078.md) |
 | [Assigning cycles to complete orbits](research/claims/C029.md) | [TeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) | [All cycles](formal/FrontierResearch/PeriodicRows.lean#L229), [fixed assignments](research/claims/C026.md), [cutoffs](research/claims/C030.md), [first](reviews/A075.md), [second](reviews/A081.md) and [current checks](reviews/C030.md) |
 | [Testing closed fixed classes at one input](research/approaches/A073.md) | [TeX](paper/oneinput.tex) | [PDF](output/pdf/oneinput.pdf) | [Finite obstruction](formal/FrontierResearch/Flexible.lean#L145) and [both tests for Ω](formal/FrontierResearch/Flexible.lean#L261) |
@@ -117,7 +120,7 @@ mkdir -p work/TLCA-25-papers
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir work/TLCA-25-papers paper/canonical.tex
 ```
 
-To rebuild all 28 papers in sequence and compare the bytes with the reading copies, run
+To rebuild all 29 papers in sequence and compare the bytes with the reading copies, run
 
 ```sh
 mkdir -p work/TLCA-25-papers

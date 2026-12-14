@@ -2811,6 +2811,69 @@
       "reviews": [
         "reviews/A088.md"
       ]
+    },
+    {
+      "id": "A089",
+      "title": "A variable carried through two closed functions",
+      "status": "completed",
+      "path": "research/approaches/A089.md",
+      "owner": "unassigned",
+      "next_step": "Can two distinct fixed classes of F be used to read different F-fixed values from a single family of fixed functions?",
+      "depends_on": [
+        "C012",
+        "C013",
+        "A073",
+        "C026",
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpenProbe/Cancel.lean",
+        "formal/FrontierResearch/OpenProbe/Cut.lean",
+        "formal/FrontierResearch/OpenProbe/Action.lean",
+        "formal/FrontierResearch/OpenProbe/Carrier.lean",
+        "formal/FrontierResearch/OpenProbe/Sequence.lean",
+        "formal/FrontierResearch/OpenProbe/Boundary.lean",
+        "formal/FrontierResearch/OpenProbe/Cases.lean",
+        "formal/FrontierResearch/OpenProbe/Observer.lean",
+        "formal/FrontierResearch/OpenProbe/Readout.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/composition.tex",
+        "output/pdf/composition.pdf"
+      ],
+      "reviews": [
+        "reviews/A089.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Closed fixed points of two-sided composition",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "unassigned",
+      "next_step": "Can the separation under a binder survive some closed test when F has two fixed classes?",
+      "depends_on": [
+        "A089",
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpenProbe/Cancel.lean",
+        "formal/FrontierResearch/OpenProbe/Cut.lean",
+        "formal/FrontierResearch/OpenProbe/Action.lean",
+        "formal/FrontierResearch/OpenProbe/Carrier.lean",
+        "formal/FrontierResearch/OpenProbe/Sequence.lean",
+        "formal/FrontierResearch/OpenProbe/Boundary.lean",
+        "formal/FrontierResearch/OpenProbe/Cases.lean",
+        "formal/FrontierResearch/OpenProbe/Observer.lean",
+        "formal/FrontierResearch/OpenProbe/Readout.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/composition.tex",
+        "output/pdf/composition.pdf"
+      ],
+      "reviews": [
+        "reviews/A089.md"
+      ]
     }
   ]
 }

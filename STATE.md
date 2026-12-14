@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Two-sided composition](research/claims/C032.md) · [Working paper](output/pdf/composition.pdf) · [LaTeX](paper/composition.tex) · [Lean](formal/FrontierResearch/OpenProbe/Cases.lean#L12) · [Review](reviews/A089.md)
+
+If no power of F or R erases a free input, λh x.F(h(R x)) has countably infinitely many closed fixed classes. If some power of R erases, we recover the original count for F. If some power of F erases, there is just one class. At R = I, distinct fixed functions may agree on every closed input. [The lead's remaining question](research/approaches/A089.md#next-question) requires a way to use two distinct F-fixed points.
+
 14 December 2026 · [A single added equation](research/approaches/A088.md) · [Ordinary proof](notes/scalar-return.md) · [Formal scope](notes/scalar-return.md#8-verification) · [Checks](reviews/A088.md)
 
 On late inputs outside the data, one equation can prescribe any computably enumerable equivalence on indices for the inputs and their first observations. This works even if there are no acceptable answers. The infinitely many fixed classes forced in the extension do not change the β count.
