@@ -534,6 +534,18 @@ import FrontierResearch.FixedTraces.Family
 import FrontierResearch.FixedTraces.Bridge
 import FrontierResearch.FixedTraces.Variation
 import FrontierResearch.FixedTraces.Result
+import FrontierResearch.LateSources.Probe
+import FrontierResearch.LateSources.Tail
+import FrontierResearch.LateSources.Cost
+import FrontierResearch.LateSources.Search
+import FrontierResearch.LateSources.Cover
+import FrontierResearch.LateSources.Entries
+import FrontierResearch.LateSources.Duo
+import FrontierResearch.LateSources.Stationary
+import FrontierResearch.LateSources.Choice
+import FrontierResearch.LateSources.Many
+import FrontierResearch.LateSources.Programs
+import FrontierResearch.LateSources.Result
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8323,3 +8335,84 @@ import FrontierResearch.FixedTraces.Result
 #print axioms FrontierResearch.FixedTraces.Result.pointwise
 #print axioms FrontierResearch.FixedTraces.Result.infinite
 #print axioms FrontierResearch.FixedTraces.Result.ofOpen
+#print axioms FrontierResearch.LateSources.Probe.Zero
+#print axioms FrontierResearch.LateSources.Probe.wrap
+#print axioms FrontierResearch.LateSources.Probe.inert
+#print axioms FrontierResearch.LateSources.Probe.retained
+#print axioms FrontierResearch.LateSources.Probe.reaches
+#print axioms FrontierResearch.LateSources.Probe.head
+#print axioms FrontierResearch.LateSources.Probe.unwrap
+#print axioms FrontierResearch.LateSources.Probe.target
+#print axioms FrontierResearch.LateSources.Probe.peak
+#print axioms FrontierResearch.LateSources.Probe.toward
+#print axioms FrontierResearch.LateSources.Probe.exactCost
+#print axioms FrontierResearch.LateSources.Tail.Loose
+#print axioms FrontierResearch.LateSources.Tail.excludes
+#print axioms FrontierResearch.LateSources.Cost.Cert
+#print axioms FrontierResearch.LateSources.Cost.ready
+#print axioms FrontierResearch.LateSources.Cost.unique
+#print axioms FrontierResearch.LateSources.Cost.lower
+#print axioms FrontierResearch.LateSources.Cost.raw
+#print axioms FrontierResearch.LateSources.Cost.through
+#print axioms FrontierResearch.LateSources.Search.Jobs
+#print axioms FrontierResearch.LateSources.Search.Matches
+#print axioms FrontierResearch.LateSources.Search.Checked
+#print axioms FrontierResearch.LateSources.Search.Covers
+#print axioms FrontierResearch.LateSources.Search.Hit
+#print axioms FrontierResearch.LateSources.Search.Run
+#print axioms FrontierResearch.LateSources.Search.Binders
+#print axioms FrontierResearch.LateSources.Search.forced
+#print axioms FrontierResearch.LateSources.Search.success
+#print axioms FrontierResearch.LateSources.Search.batch
+#print axioms FrontierResearch.LateSources.Cover.Diagonal
+#print axioms FrontierResearch.LateSources.Cover.different
+#print axioms FrontierResearch.LateSources.Cover.printed
+#print axioms FrontierResearch.LateSources.Cover.pair
+#print axioms FrontierResearch.LateSources.Cover.source
+#print axioms FrontierResearch.LateSources.Cover.cellHead
+#print axioms FrontierResearch.LateSources.Entries.Entry
+#print axioms FrontierResearch.LateSources.Entries.jobs
+#print axioms FrontierResearch.LateSources.Entries.covers
+#print axioms FrontierResearch.LateSources.Entries.ancestor
+#print axioms FrontierResearch.LateSources.Entries.endpoints
+#print axioms FrontierResearch.LateSources.Entries.sources
+#print axioms FrontierResearch.LateSources.Duo.Slow
+#print axioms FrontierResearch.LateSources.Duo.deliver
+#print axioms FrontierResearch.LateSources.Duo.unfoldSlow
+#print axioms FrontierResearch.LateSources.Duo.pay
+#print axioms FrontierResearch.LateSources.Duo.charge
+#print axioms FrontierResearch.LateSources.Duo.step
+#print axioms FrontierResearch.LateSources.Stationary.Bound
+#print axioms FrontierResearch.LateSources.Stationary.price
+#print axioms FrontierResearch.LateSources.Stationary.source
+#print axioms FrontierResearch.LateSources.Stationary.avoid
+#print axioms FrontierResearch.LateSources.Stationary.separate
+#print axioms FrontierResearch.LateSources.Choice.fill
+#print axioms FrontierResearch.LateSources.Choice.writer
+#print axioms FrontierResearch.LateSources.Choice.write
+#print axioms FrontierResearch.LateSources.Choice.make
+#print axioms FrontierResearch.LateSources.Choice.makeRed
+#print axioms FrontierResearch.LateSources.Choice.point
+#print axioms FrontierResearch.LateSources.Choice.slow
+#print axioms FrontierResearch.LateSources.Choice.Pays
+#print axioms FrontierResearch.LateSources.Choice.finite
+#print axioms FrontierResearch.LateSources.Choice.apart
+#print axioms FrontierResearch.LateSources.Many.cost
+#print axioms FrontierResearch.LateSources.Many.delay
+#print axioms FrontierResearch.LateSources.Many.grows
+#print axioms FrontierResearch.LateSources.Many.above
+#print axioms FrontierResearch.LateSources.Many.pick
+#print axioms FrontierResearch.LateSources.Many.earlier
+#print axioms FrontierResearch.LateSources.Many.injective
+#print axioms FrontierResearch.LateSources.Many.rules
+#print axioms FrontierResearch.LateSources.Many.diagonal
+#print axioms FrontierResearch.LateSources.Programs.fast
+#print axioms FrontierResearch.LateSources.Programs.fastBody
+#print axioms FrontierResearch.LateSources.Programs.fastSub
+#print axioms FrontierResearch.LateSources.Programs.four
+#print axioms FrontierResearch.LateSources.Result.Pairs
+#print axioms FrontierResearch.LateSources.Result.anchored
+#print axioms FrontierResearch.LateSources.Result.fastPrice
+#print axioms FrontierResearch.LateSources.Result.pairs
+#print axioms FrontierResearch.LateSources.Result.both
+#print axioms FrontierResearch.LateSources.Result.noBound
