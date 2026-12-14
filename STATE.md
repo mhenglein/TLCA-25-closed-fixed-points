@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Extending a periodic match](research/approaches/A113.md) · [Proof](notes/equivariant-numberings.md) · [Checks](reviews/A113.md)
+
+For proper injections a computable conjugacy on periodic classes extends to all closed β-classes. The extended map acts on syntax. Even when both operators are closed, no closed combinator need give the conjugacy. The example and extension theorem are ordinary arguments.
+
 14 December 2026 · [Recognizable differences](research/approaches/A112.md) · [Proof](notes/joint-transversals.md) · [Checks](reviews/A112.md)
 
 Two closed injections can have infinitely many common fixed classes and no computable infinite list of distinct ones. This persists with a closed operation pairing all answers and the positive alternative test of A109. The example concerns two equations. A bound on the size of induced matchings in the test gives a computable list. These are ordinary results.

@@ -3507,6 +3507,27 @@
       "reviews": [
         "reviews/A112.md"
       ]
+    },
+    {
+      "id": "A113",
+      "title": "Extending a periodic conjugacy to all closed classes",
+      "status": "completed",
+      "path": "research/approaches/A113.md",
+      "owner": "unassigned",
+      "next_step": "Which periodic actions admit a representative given by a closed combinator?",
+      "depends_on": [
+        "A006",
+        "C010",
+        "A019",
+        "A034",
+        "A111"
+      ],
+      "evidence": [
+        "notes/equivariant-numberings.md"
+      ],
+      "reviews": [
+        "reviews/A113.md"
+      ]
     }
   ]
 }

@@ -450,6 +450,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the entire fixed set of a single operator be infinite with no computable infinite list of distinct classes?
 
+- [A113: Extending a periodic conjugacy to all closed classes](../research/approaches/A113.md) (completed)
+  - Owner: unassigned
+  - Next: Which periodic actions admit a representative given by a closed combinator?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

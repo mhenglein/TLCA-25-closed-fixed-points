@@ -598,3 +598,9 @@ Use finite approximations with one current term per component. Test early merger
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697830527) · [Result](approaches/A112.md) · [Review](../reviews/A112.md)
 
 Require paired links on two copies of every slot. Allow one action on each infinite c.e. set and prevent a return to the opposite slot using an acyclic graph between groups. Compare a bound on degree with a bound on induced matchings. Can an infinite fixed set of a single operator have no computable transversal?
+
+### A113 · Extending a periodic match
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7697742767) · [Result](approaches/A113.md) · [Review](../reviews/A113.md)
+
+Alternate source and target names, preserving relative times through later identifications. Test mixed orientations by commanding a missed point, and test the need for surjectivity in the direct limit by diagonalizing against the time returned. Which periodic actions have any representative given by a closed combinator?
