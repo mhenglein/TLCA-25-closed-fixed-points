@@ -514,6 +514,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the repeated spines be forced with the terminal parameter still free?
 
+- [A129: The cost of joining delayed fixed points](../research/approaches/A129.md) (completed)
+  - Owner: unassigned
+  - Next: Can one literal classifier have a repeated delayed class and an unlisted fixed class with only finitely many fixed classes overall?
+
 - [A130: Forced arguments with the terminal variable free](../research/approaches/A130.md) (completed)
   - Owner: unassigned
   - Next: Can the count require whole fixed point calls and cover permanently hidden arguments?
@@ -521,6 +525,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A131: Complete calls and inputs hidden behind divergence](../research/approaches/A131.md) (completed)
   - Owner: unassigned
   - Next: Can projection follow repeated consumption and return of a hidden argument?
+
+- [A132: Tracing an argument through repeated returns](../research/approaches/A132.md) (completed)
+  - Owner: unassigned
+  - Next: Can persistence of arbitrary payloads in one anchor class rule out finite coverage?
+
+- [A133: Recognizing Curry's choice at a list classifier](../research/approaches/A133.md) (completed)
+  - Owner: unassigned
+  - Next: Is equality to Curry's choice decidable given only the symmetric fixed point equation at a free head?
+
+- [A134: Attaching tagged and productive calls to one anchor](../research/approaches/A134.md) (completed)
+  - Owner: unassigned
+  - Next: Can both slots be computed indirectly while preserving strict descent and covering all other fixed classes?
 
 ## Claims
 

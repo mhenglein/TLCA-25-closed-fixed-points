@@ -4,6 +4,18 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Tagged calls at one anchor](research/approaches/A134.md) · [Proof](notes/anchored-tags.md) · [Lean](formal/FrontierResearch/AnchoredTags/Result.lean) · [Checks](reviews/A134.md)
+
+One exact list sends all direct tagged calls and every program passing A108 to the diagonal while keeping both anchors distinct. There are infinitely many fixed classes outside every productive component. Two inputs exclude any return to these data. The list construction and two-input proof are ordinary.
+
+14 December 2026 · [Returned arguments](research/approaches/A132.md) · [Proof](notes/returned-arguments.md) · [Lean](formal/FrontierResearch/ReturnedArguments/Split.lean) · [Checks](reviews/A132.md)
+
+A132 handles repeated returns of the final argument and gives the exact two-reader size formula. Even finite A118 coverage forces one anchor label to keep arbitrary finite sets of payloads up to reduction inside applications of that anchor's class. The finite-test deduction is ordinary.
+
+14 December 2026 · [Curry's choice](research/approaches/A133.md) · [Proof](notes/bare-seed.md) · [Lean](formal/FrontierResearch/BareSeed/Trace.lean) · [Checks](reviews/A133.md)
+
+One list classifier gives exactly two answers on all fixed point choices with the indicated finite presentations. Curry's answer is unlisted. Infinitely many other closed fixed classes miss every productive specialization. The proofs of the label test and construction are ordinary. Lean checks the counter argument and descent with literal ends.
+
 14 December 2026 · [Hidden arguments](research/approaches/A131.md) · [Proof](notes/hidden-demand.md) · [Lean](formal/FrontierResearch/HiddenDemand/Arity.lean) · [Checks](reviews/A131.md)
 
 Under finite count, one unsolvable fixed point forces all inputs to have the same Berarducci tree after one common number of iterations. A131 also counts complete calls before visible or permanently preserved uses. Label transport and the tree proof are ordinary. Arguments repeatedly consumed and returned can still escape the test.
@@ -19,6 +31,10 @@ With finite fixed count, a head path in Fⁿ z reaching z must have quadraticall
 14 December 2026 · [First uses](research/approaches/A126.md) · [Proof](notes/first-uses.md) · [Lean](formal/FrontierResearch/FirstUses/Enclosure.lean) · [Checks](reviews/A126.md)
 
 Open equations on both axes at a fixed stream can coexist with a smaller tree at every finite iterate on Ω. Actual collisions force two chains of brackets around a deep recursive name. The word theorem is kernel checked. The application to reduction histories is ordinary.
+
+14 December 2026 · [The cost of joining delayed fixed points](research/approaches/A129.md) · [Proof](notes/join-cost.md) · [Lean](formal/FrontierResearch/JoinCost/Grid.lean) · [List test](formal/FrontierResearch/JoinCost/Average.lean) · [Checks](reviews/A129.md)
+
+For an operator taking two values and moving some input, applying it to two matching delayed solutions saves each side's own delay up to one uniform error. For literal list classifiers, finite fixed count forces one class whose actual ends defeat every bound on average comparison costs over initial segments. An ordinary example shows the same failure even with infinitely many fixed classes.
 
 14 December 2026 · [One depth above the fixed tree](research/approaches/A125.md) · [Proof](notes/uniform-views.md) · [Lean](formal/FrontierResearch/UniformViews/Cone.lean) · [Checks](reviews/A125.md)
 

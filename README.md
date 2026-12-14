@@ -4,6 +4,8 @@
 
 **[Read the four-page working paper (PDF)](output/pdf/canonical.pdf)** · [Editable LaTeX](paper/canonical.tex) · [Main Lean theorem](formal/FrontierResearch/Canonical.lean#L314) · [Independent checks](reviews/C022.md)
 
+[Two tests defeat the enlarged list](research/approaches/A134.md) even with separate anchors and the [returned arguments](research/approaches/A132.md) in place. Other results bound [the cost of joining delayed terms](research/approaches/A129.md) and characterize [Curry’s choice under a literal classifier](research/approaches/A133.md). The count for general operators remains open.
+
 If there are finitely many fixed classes and one fixed point is unsolvable, [one depth gives the same Berarducci tree on every input](research/approaches/A131.md). This ordinary proof uses [bounds on projected histories](research/approaches/A130.md). Equal trees can still represent different β-classes. The [diagonal classifier](research/approaches/A127.md) also permits unequal pairs at every depth.
 
 Under finite count, [one power suffices on the upper cone](research/approaches/A125.md) in the tree model. [Cyclic controls](research/approaches/A124.md) still yield the original count or infinitely many. [A bounded-answer criterion](research/approaches/A122.md) gives a sufficient condition for a closed retraction. The general finite count question remains open.
