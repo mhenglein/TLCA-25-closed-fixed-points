@@ -157,6 +157,11 @@ import FrontierResearch.TreeReturn.Diagram
 import FrontierResearch.TreeReturn.Tests
 import FrontierResearch.TreeReturn.Criterion
 import FrontierResearch.TreeReturn.Contrast
+import FrontierResearch.RowSeeds.Three
+import FrontierResearch.RowSeeds.Call
+import FrontierResearch.RowSeeds.Trace
+import FrontierResearch.RowSeeds.Overlap
+import FrontierResearch.RowSeeds.Necessary
 import FrontierResearch.ZeroReturn.Search
 import FrontierResearch.ZeroReturn.Probes
 import FrontierResearch.ZeroReturn.Returns
@@ -3546,3 +3551,88 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.TreeReturn.Contrast.sides
 #print axioms FrontierResearch.TreeReturn.Contrast.positive
 #print axioms FrontierResearch.TreeReturn.Contrast.negative
+
+#print axioms FrontierResearch.RowSeeds.Three.substBeta
+#print axioms FrontierResearch.RowSeeds.Three.renClosed
+#print axioms FrontierResearch.RowSeeds.Three.Triple
+#print axioms FrontierResearch.RowSeeds.Three.same
+#print axioms FrontierResearch.RowSeeds.Three.second
+#print axioms FrontierResearch.RowSeeds.Three.Triple.turn
+#print axioms FrontierResearch.RowSeeds.Three.Triple.along
+#print axioms FrontierResearch.RowSeeds.Three.Triple.ap
+#print axioms FrontierResearch.RowSeeds.Three.Triple.bind
+#print axioms FrontierResearch.RowSeeds.Three.Triple.renamed
+#print axioms FrontierResearch.RowSeeds.Three.Triple.ctx
+#print axioms FrontierResearch.RowSeeds.Three.Reach
+#print axioms FrontierResearch.RowSeeds.Three.Room
+#print axioms FrontierResearch.RowSeeds.Three.reach
+#print axioms FrontierResearch.RowSeeds.Three.room
+#print axioms FrontierResearch.RowSeeds.Three.count
+#print axioms FrontierResearch.RowSeeds.Call.flipRow
+#print axioms FrontierResearch.RowSeeds.Call.prog
+#print axioms FrontierResearch.RowSeeds.Call.send
+#print axioms FrontierResearch.RowSeeds.Call.shell
+#print axioms FrontierResearch.RowSeeds.Call.body
+#print axioms FrontierResearch.RowSeeds.Call.arm
+#print axioms FrontierResearch.RowSeeds.Call.both
+#print axioms FrontierResearch.RowSeeds.Call.pick
+#print axioms FrontierResearch.RowSeeds.Call.choose
+#print axioms FrontierResearch.RowSeeds.Call.shellSub
+#print axioms FrontierResearch.RowSeeds.Call.sendSub
+#print axioms FrontierResearch.RowSeeds.Call.armSub
+#print axioms FrontierResearch.RowSeeds.Call.bothSub
+#print axioms FrontierResearch.RowSeeds.Call.chooseApply
+#print axioms FrontierResearch.RowSeeds.Call.pickCongr
+#print axioms FrontierResearch.RowSeeds.Call.expose
+#print axioms FrontierResearch.RowSeeds.Call.unfoldBoth
+#print axioms FrontierResearch.RowSeeds.Call.flipApply
+#print axioms FrontierResearch.RowSeeds.Call.sendShell
+#print axioms FrontierResearch.RowSeeds.Call.sendLast
+#print axioms FrontierResearch.RowSeeds.Call.shellBeta
+#print axioms FrontierResearch.RowSeeds.Call.mixed
+#print axioms FrontierResearch.RowSeeds.Call.choice
+#print axioms FrontierResearch.RowSeeds.Call.anchor
+#print axioms FrontierResearch.RowSeeds.Call.tagEq
+#print axioms FrontierResearch.RowSeeds.Call.stemNormal
+#print axioms FrontierResearch.RowSeeds.Call.Above
+#print axioms FrontierResearch.RowSeeds.Call.stem
+#print axioms FrontierResearch.RowSeeds.Call.armShape
+#print axioms FrontierResearch.RowSeeds.Call.armStep
+#print axioms FrontierResearch.RowSeeds.Trace.Edit
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.keep
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.renamed
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.assign
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.contract
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.shell
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.send
+#print axioms FrontierResearch.RowSeeds.Trace.mixedOpen
+#print axioms FrontierResearch.RowSeeds.Trace.markStep
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.step
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.red
+#print axioms FrontierResearch.RowSeeds.Trace.marked
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.support
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.closed
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.normalEq
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.inside
+#print axioms FrontierResearch.RowSeeds.Trace.Edit.across
+#print axioms FrontierResearch.RowSeeds.Overlap.wrapTriple
+#print axioms FrontierResearch.RowSeeds.Overlap.closedTriple
+#print axioms FrontierResearch.RowSeeds.Overlap.before
+#print axioms FrontierResearch.RowSeeds.Overlap.editOne
+#print axioms FrontierResearch.RowSeeds.Overlap.atParameter
+#print axioms FrontierResearch.RowSeeds.Overlap.Safe
+#print axioms FrontierResearch.RowSeeds.Overlap.overlap
+#print axioms FrontierResearch.RowSeeds.Overlap.overlay
+#print axioms FrontierResearch.RowSeeds.Overlap.twoTags
+#print axioms FrontierResearch.RowSeeds.Necessary.roomA
+#print axioms FrontierResearch.RowSeeds.Necessary.within
+#print axioms FrontierResearch.RowSeeds.Necessary.failure
+#print axioms FrontierResearch.RowSeeds.Necessary.many
+#print axioms FrontierResearch.RowSeeds.Necessary.Obstruction
+#print axioms FrontierResearch.RowSeeds.Necessary.reindex
+#print axioms FrontierResearch.RowSeeds.Necessary.outside
+#print axioms FrontierResearch.RowSeeds.Necessary.sufficient
+#print axioms FrontierResearch.RowSeeds.Necessary.SplitFibre
+#print axioms FrontierResearch.RowSeeds.Necessary.imageOrSplit
+#print axioms FrontierResearch.RowSeeds.Necessary.image
+#print axioms FrontierResearch.RowSeeds.Necessary.gates
