@@ -506,6 +506,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can actual histories require many head contractions reproducing the opposite tag?
 
+- [A127: Unequal entries at every depth of a diagonal classifier](../research/approaches/A127.md) (completed)
+  - Owner: unassigned
+  - Next: Can a single closed term return the slow entries on the fast entries of one row without an open equation?
+
 - [A128: A quadratic lower bound on demanded arguments](../research/approaches/A128.md) (completed)
   - Owner: unassigned
   - Next: Can the repeated spines be forced with the terminal parameter still free?
