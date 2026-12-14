@@ -384,7 +384,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A095: Fixed classes under selected returns](../research/approaches/A095.md) (completed)
   - Owner: unassigned
-  - Next: Every allowed priority fails by A098. Test the remaining constraints on the full selection.
+  - Next: All selections collapse by A103. Test reversal alone without the other feedback calls.
 
 - [A096: Reading one label and counting mixed inputs](../research/approaches/A096.md) (completed)
   - Owner: unassigned
@@ -396,19 +396,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A098: Why every priority fails in the selected list](../research/approaches/A098.md) (completed)
   - Owner: unassigned
-  - Next: Can one operation prevent the responses of §6 at two different targets for infinitely many indices?
+  - Next: A103 closes full selection. The general response test for arbitrary C016 still applies.
 
 - [A099: Selecting a common solution on the selected data](../research/approaches/A099.md) (completed)
   - Owner: unassigned
-  - Next: If two symmetric selected data survive, must either strict chain return to symmetric data infinitely often?
+  - Next: A103 makes every nonempty selected solution set a singleton. Seek a compiler without universal feedback.
 
 - [A100: A common solution under changes of the equations](../research/approaches/A100.md) (completed)
   - Owner: unassigned
-  - Next: For full selection with two distinct symmetric data, can one find P,Q agreeing at one such datum while their outputs at the specified c₀ give a nondiagonal label?
+  - Next: A103 excludes two distinct selected data in this list. Test the common-solution argument on a different selector.
 
 - [A101: One context and two local inputs](../research/approaches/A101.md) (completed)
   - Owner: unassigned
   - Next: Can an exact classifier admit a computably enumerable set of programs covering every pair of inputs by one program per pair, with only finitely many passing at one pair?
+
+- [A103: Three calls force all selected data to agree](../research/approaches/A103.md) (completed)
+  - Owner: unassigned
+  - Next: For the weaker search testing reversal only, can the two targets stay different despite the extra solution required for another call?
 
 ## Claims
 

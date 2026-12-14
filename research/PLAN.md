@@ -531,16 +531,22 @@ Stop searching priority orders for A095. Its additional feedback rule forces the
 
 14 December 2026 · [#132](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/132) · [Proof](approaches/A099.md) · [Checks](../reviews/A099.md)
 
-Use the two oriented reader links to test any prescribed datum. Assemble fixed-point tests with the two old tags. With at least one selected solution, feedback excludes every extraneous solution at every positive period. If two distinct selected data survive, the [two-target obstruction](approaches/A099.md#why-the-target-has-to-be-fixed) prevents one selector for arbitrary bare targets. Test symmetry of the [two chains](approaches/A099.md#strict-chains-from-two-selected-data) under the full selection.
+Use the two oriented reader links to test any prescribed datum. Assemble fixed-point tests with the two old tags. With at least one selected solution, feedback excludes every extraneous solution at every positive period. If two distinct selected data survive, the [two-target obstruction](approaches/A099.md#why-the-target-has-to-be-fixed) prevents one selector for arbitrary bare targets. The [two chains](approaches/A099.md#strict-chains-from-two-selected-data) cannot arise by A103.
 
 ### A100 · Common solutions and diagonal identifications
 
 14 December 2026 · [#134](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/134) · [Proof](approaches/A100.md) · [Checks](../reviews/A100.md)
 
-For finite solution sets, combine any finite list of parameter changes into one selector with separate inputs. Apply the β-range theorem to each change, keeping the others neutral. Use stream projections to test the resulting infinite square of raw identifications. For the full list seek a failed [diagonal test at c₀](approaches/A100.md#a-common-starting-expression-for-the-diagonal). This would give a single nonconstant family in the solution set and a sequence with pairwise inequivalent tail by A083.
+For finite solution sets, combine any finite list of parameter changes into one selector with separate inputs. Apply the β-range theorem to each change, keeping the others neutral. Use stream projections to test the resulting infinite square of raw identifications. A103 excludes the two-solution premise, so the [diagonal test](approaches/A100.md#a-common-starting-expression-for-the-diagonal) needs another family.
 
 ### A101 · One context and two local inputs
 
 14 December 2026 · [#133](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/133#issuecomment-7691407321) · [#135](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/135) · [Proof](approaches/A101.md) · [Checks](../reviews/A101.md)
 
 One directed change on data can realize a whole path under the return laws. Testing all tables certified on raw pairs remains insufficient. Use the local test at Ω to split the candidate, then use a fixed point to combine a mixed input with the second fixation. A second check lifts common success on every pair of zeros to every closed pair. A083 gives one cutoff for all programs in the example. The lead retains the question of covering pairs everywhere with finitely many successful codes at one pair.
+
+### A103 · Three feedback calls
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Result](approaches/A103.md) · [Checks](../reviews/A103.md)
+
+Use both reader tags on each slot. Two nested insertions force a swap on the targets and exclude a diagonal. Feedback on a square contradicts this. Test the [restricted search](../notes/restricted-feedback.md#5-consequences-and-the-reduced-search) where the only eligible call is reversal. The unrestricted construction cannot keep two different selected data.

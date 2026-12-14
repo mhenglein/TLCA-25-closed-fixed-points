@@ -3020,7 +3020,7 @@
       "status": "completed",
       "path": "research/approaches/A095.md",
       "owner": "unassigned",
-      "next_step": "Every allowed priority fails by A098. Test the remaining constraints on the full selection.",
+      "next_step": "All selections collapse by A103. Test reversal alone without the other feedback calls.",
       "depends_on": [
         "C016",
         "C021",
@@ -3126,7 +3126,7 @@
       "status": "completed",
       "path": "research/approaches/A098.md",
       "owner": "unassigned",
-      "next_step": "Can one operation prevent the responses of §6 at two different targets for infinitely many indices?",
+      "next_step": "A103 closes full selection. The general response test for arbitrary C016 still applies.",
       "depends_on": [
         "A017",
         "A062",
@@ -3162,7 +3162,7 @@
       "status": "completed",
       "path": "research/approaches/A099.md",
       "owner": "unassigned",
-      "next_step": "If two symmetric selected data survive, must either strict chain return to symmetric data infinitely often?",
+      "next_step": "A103 makes every nonempty selected solution set a singleton. Seek a compiler without universal feedback.",
       "depends_on": [
         "C016",
         "A095",
@@ -3186,7 +3186,7 @@
       "status": "completed",
       "path": "research/approaches/A100.md",
       "owner": "unassigned",
-      "next_step": "For full selection with two distinct symmetric data, can one find P,Q agreeing at one such datum while their outputs at the specified c₀ give a nondiagonal label?",
+      "next_step": "A103 excludes two distinct selected data in this list. Test the common-solution argument on a different selector.",
       "depends_on": [
         "A083",
         "A095",
@@ -3231,6 +3231,33 @@
       ],
       "reviews": [
         "reviews/A101.md"
+      ]
+    },
+    {
+      "id": "A103",
+      "title": "Three calls force all selected data to agree",
+      "status": "completed",
+      "path": "research/approaches/A103.md",
+      "owner": "unassigned",
+      "next_step": "For the weaker search testing reversal only, can the two targets stay different despite the extra solution required for another call?",
+      "depends_on": [
+        "A095",
+        "A098",
+        "A099",
+        "A100",
+        "C016"
+      ],
+      "evidence": [
+        "notes/restricted-feedback.md",
+        "formal/FrontierResearch/RestrictedFeedback/Insert.lean",
+        "formal/FrontierResearch/RestrictedFeedback/Column.lean",
+        "formal/FrontierResearch/RestrictedFeedback/Test.lean",
+        "formal/FrontierResearch/RestrictedFeedback/Main.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A103.md"
       ]
     }
   ]

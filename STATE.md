@@ -4,17 +4,21 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Three calls](research/approaches/A103.md) · [Proof](notes/restricted-feedback.md) · [Lean](formal/FrontierResearch/RestrictedFeedback/Main.lean) · [Review](reviews/A103.md)
+
+All selected data of the A095 list coincide. Any nonempty selection gives exactly one fixed class on all closed inputs. Full selection even makes both maps constant. This closes the case left by A098–A100. Restricting the search to reversal alone removes the three feedback tests used in the proof. Separation in that weaker search is open.
+
 14 December 2026 · [One context and two local inputs](research/approaches/A101.md) · [Ordinary proof](notes/one-context.md) · [Lean](formal/FrontierResearch/TwoInputs.lean#L60) · [Checks](reviews/A101.md)
 
 A retraction in C016 exists precisely when an enumerable family covers all zero inputs by the local test with only finitely many successful written programs at one input. In the A076 example each input admits a program, yet two explicit inputs exclude every common program. [Lean also gives a pair of zeros](formal/FrontierResearch/TwoZeros.lean#L117) with this property. On one tail of the A083 sequence, covering k distinct positions takes exactly k programs. This last inference is ordinary. No suitable family for an exact classifier is known here.
 
 14 December 2026 · [A common solution](research/approaches/A100.md) · [Checks](reviews/A100.md) · Ordinary proof
 
-For an A095 list, suppose there is no infinite set of pairwise β-inequivalent closed terms with head normal forms whose ordered pairs all have the diagonal label. Then every nonempty A099 solution set has size one or countably infinite. This includes the symmetric selected data, which when nonempty give the whole fixed set of the reversing map. Two solutions alone force arbitrarily large finite sets with that property. The hypothesis about infinite sets is open for full selection with two distinct symmetric data.
+For an A095 list, suppose there is no infinite set of pairwise β-inequivalent closed terms with head normal forms whose ordered pairs all have the diagonal label. Then every nonempty A099 solution set has size one or countably infinite. This includes the symmetric selected data, which when nonempty give the whole fixed set of the reversing map. Two solutions alone force arbitrarily large finite sets with that property. A103 rules out two distinct selected data even under full selection.
 
 14 December 2026 · [Simultaneous equations](research/approaches/A099.md) · [Checks](reviews/A099.md) · Ordinary proof
 
-For the A095 list, fix finitely many equations g(X) = X or g(X) = d with prescribed data d. If any selected solution exists, one closed map has exactly the selected solutions at every positive period. Given two distinct selected data, the targets cannot in general be supplied to a single selector as arguments. Those two data also generate strict infinite chains. It remains unknown whether two distinct symmetric data survive and whether either chain then meets infinitely many symmetric data.
+For the A095 list, fix finitely many equations g(X) = X or g(X) = d with prescribed data d. If any selected solution exists, one closed map has exactly the selected solutions at every positive period. Given two distinct selected data, the targets cannot in general be supplied to a single selector as arguments. Those two data also generate strict infinite chains. By A103 the premise of two distinct selected data cannot hold for this list.
 
 14 December 2026 · [The priority obstruction](research/approaches/A098.md) · [Proof](notes/axis-weight.md) · [Lean](formal/FrontierResearch/AxisWeight/Main.lean#L23) · [Checks](reviews/A098.md)
 
