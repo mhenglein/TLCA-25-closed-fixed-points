@@ -411,6 +411,18 @@ import FrontierResearch.ReturnedArguments.Read
 import FrontierResearch.ReturnedArguments.End
 import FrontierResearch.ReturnedArguments.Mass
 import FrontierResearch.ReturnedArguments.Split
+import FrontierResearch.AnchoredTags.Probe
+import FrontierResearch.AnchoredTags.Outer
+import FrontierResearch.AnchoredTags.Pool
+import FrontierResearch.AnchoredTags.Tags
+import FrontierResearch.AnchoredTags.Table
+import FrontierResearch.AnchoredTags.Unary
+import FrontierResearch.AnchoredTags.Calls
+import FrontierResearch.AnchoredTags.Skew
+import FrontierResearch.AnchoredTags.Edge
+import FrontierResearch.AnchoredTags.Escape
+import FrontierResearch.AnchoredTags.Result
+import FrontierResearch.AnchoredTags.Image
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6833,3 +6845,125 @@ import FrontierResearch.ReturnedArguments.Split
 #print axioms FrontierResearch.ReturnedArguments.Split.template
 #print axioms FrontierResearch.ReturnedArguments.Split.presents
 #print axioms FrontierResearch.ReturnedArguments.Split.reversed
+#print axioms FrontierResearch.AnchoredTags.Probe.first
+#print axioms FrontierResearch.AnchoredTags.Probe.second
+#print axioms FrontierResearch.AnchoredTags.Probe.rawPair
+#print axioms FrontierResearch.AnchoredTags.Probe.step
+#print axioms FrontierResearch.AnchoredTags.Probe.openStep
+#print axioms FrontierResearch.AnchoredTags.Probe.driver
+#print axioms FrontierResearch.AnchoredTags.Probe.family
+#print axioms FrontierResearch.AnchoredTags.Probe.anchor
+#print axioms FrontierResearch.AnchoredTags.Probe.action
+#print axioms FrontierResearch.AnchoredTags.Probe.openSub
+#print axioms FrontierResearch.AnchoredTags.Probe.unroll
+#print axioms FrontierResearch.AnchoredTags.Probe.fixed
+#print axioms FrontierResearch.AnchoredTags.Probe.Attached
+#print axioms FrontierResearch.AnchoredTags.Probe.wraps
+#print axioms FrontierResearch.AnchoredTags.Probe.anchorValue
+#print axioms FrontierResearch.AnchoredTags.Probe.constAction
+#print axioms FrontierResearch.AnchoredTags.Outer.Front
+#print axioms FrontierResearch.AnchoredTags.Outer.inside
+#print axioms FrontierResearch.AnchoredTags.Outer.endStep
+#print axioms FrontierResearch.AnchoredTags.Outer.tagged
+#print axioms FrontierResearch.AnchoredTags.Outer.data
+#print axioms FrontierResearch.AnchoredTags.Outer.noFront
+#print axioms FrontierResearch.AnchoredTags.Pool.drain
+#print axioms FrontierResearch.AnchoredTags.Pool.lower
+#print axioms FrontierResearch.AnchoredTags.Pool.mix
+#print axioms FrontierResearch.AnchoredTags.Pool.Avoid
+#print axioms FrontierResearch.AnchoredTags.Pool.Family
+#print axioms FrontierResearch.AnchoredTags.Pool.basic
+#print axioms FrontierResearch.AnchoredTags.Pool.against
+#print axioms FrontierResearch.AnchoredTags.Tags.Tag
+#print axioms FrontierResearch.AnchoredTags.Tags.Stop
+#print axioms FrontierResearch.AnchoredTags.Tags.Smaller
+#print axioms FrontierResearch.AnchoredTags.Tags.old
+#print axioms FrontierResearch.AnchoredTags.Tags.cross
+#print axioms FrontierResearch.AnchoredTags.Tags.agree
+#print axioms FrontierResearch.AnchoredTags.Table.ListData
+#print axioms FrontierResearch.AnchoredTags.Table.Named
+#print axioms FrontierResearch.AnchoredTags.Table.Pending
+#print axioms FrontierResearch.AnchoredTags.Table.plainExtra
+#print axioms FrontierResearch.AnchoredTags.Table.twoNames
+#print axioms FrontierResearch.AnchoredTags.Table.casesRed
+#print axioms FrontierResearch.AnchoredTags.Table.noMix
+#print axioms FrontierResearch.AnchoredTags.Table.join
+#print axioms FrontierResearch.AnchoredTags.Table.named
+#print axioms FrontierResearch.AnchoredTags.Table.vertex
+#print axioms FrontierResearch.AnchoredTags.Table.path
+#print axioms FrontierResearch.AnchoredTags.Table.descend
+#print axioms FrontierResearch.AnchoredTags.Table.exactKernel
+#print axioms FrontierResearch.AnchoredTags.Table.restrictedCount
+#print axioms FrontierResearch.AnchoredTags.Unary.head
+#print axioms FrontierResearch.AnchoredTags.Unary.pull
+#print axioms FrontierResearch.AnchoredTags.Unary.F
+#print axioms FrontierResearch.AnchoredTags.Unary.turn
+#print axioms FrontierResearch.AnchoredTags.Unary.Test
+#print axioms FrontierResearch.AnchoredTags.Unary.stable
+#print axioms FrontierResearch.AnchoredTags.Unary.fill
+#print axioms FrontierResearch.AnchoredTags.Unary.join
+#print axioms FrontierResearch.AnchoredTags.Unary.silent
+#print axioms FrontierResearch.AnchoredTags.Unary.pending
+#print axioms FrontierResearch.AnchoredTags.Calls.noId
+#print axioms FrontierResearch.AnchoredTags.Calls.avoids
+#print axioms FrontierResearch.AnchoredTags.Calls.Before
+#print axioms FrontierResearch.AnchoredTags.Calls.front
+#print axioms FrontierResearch.AnchoredTags.Calls.read
+#print axioms FrontierResearch.AnchoredTags.Calls.State
+#print axioms FrontierResearch.AnchoredTags.Calls.expose
+#print axioms FrontierResearch.AnchoredTags.Calls.full
+#print axioms FrontierResearch.AnchoredTags.Skew.code
+#print axioms FrontierResearch.AnchoredTags.Skew.handler
+#print axioms FrontierResearch.AnchoredTags.Skew.rhs
+#print axioms FrontierResearch.AnchoredTags.Skew.codeSub
+#print axioms FrontierResearch.AnchoredTags.Skew.handlerSub
+#print axioms FrontierResearch.AnchoredTags.Skew.rhsSub
+#print axioms FrontierResearch.AnchoredTags.Skew.body
+#print axioms FrontierResearch.AnchoredTags.Skew.K
+#print axioms FrontierResearch.AnchoredTags.Skew.core
+#print axioms FrontierResearch.AnchoredTags.Skew.slot
+#print axioms FrontierResearch.AnchoredTags.Skew.pair
+#print axioms FrontierResearch.AnchoredTags.Skew.point
+#print axioms FrontierResearch.AnchoredTags.Skew.cut
+#print axioms FrontierResearch.AnchoredTags.Skew.openK
+#print axioms FrontierResearch.AnchoredTags.Skew.read
+#print axioms FrontierResearch.AnchoredTags.Skew.fixed
+#print axioms FrontierResearch.AnchoredTags.Skew.fails
+#print axioms FrontierResearch.AnchoredTags.Skew.distinguish
+#print axioms FrontierResearch.AnchoredTags.Skew.avoids
+#print axioms FrontierResearch.AnchoredTags.Skew.stops
+#print axioms FrontierResearch.AnchoredTags.Skew.noSlot
+#print axioms FrontierResearch.AnchoredTags.Skew.noState
+#print axioms FrontierResearch.AnchoredTags.Skew.beforeSlot
+#print axioms FrontierResearch.AnchoredTags.Skew.apart
+#print axioms FrontierResearch.AnchoredTags.Edge.Listed
+#print axioms FrontierResearch.AnchoredTags.Edge.firstStep
+#print axioms FrontierResearch.AnchoredTags.Edge.takeEdge
+#print axioms FrontierResearch.AnchoredTags.Edge.other
+#print axioms FrontierResearch.AnchoredTags.Edge.same
+#print axioms FrontierResearch.AnchoredTags.Edge.rightSlot
+#print axioms FrontierResearch.AnchoredTags.Escape.Rival
+#print axioms FrontierResearch.AnchoredTags.Escape.front
+#print axioms FrontierResearch.AnchoredTags.Escape.impossible
+#print axioms FrontierResearch.AnchoredTags.Escape.different
+#print axioms FrontierResearch.AnchoredTags.Escape.partner
+#print axioms FrontierResearch.AnchoredTags.Escape.down
+#print axioms FrontierResearch.AnchoredTags.Escape.noJoin
+#print axioms FrontierResearch.AnchoredTags.Escape.disjoint
+#print axioms FrontierResearch.AnchoredTags.Escape.outside
+#print axioms FrontierResearch.AnchoredTags.Escape.infinite
+#print axioms FrontierResearch.AnchoredTags.Result.Connect
+#print axioms FrontierResearch.AnchoredTags.Result.attach
+#print axioms FrontierResearch.AnchoredTags.Result.immediate
+#print axioms FrontierResearch.AnchoredTags.Result.collapse
+#print axioms FrontierResearch.AnchoredTags.Result.act
+#print axioms FrontierResearch.AnchoredTags.Result.both
+#print axioms FrontierResearch.AnchoredTags.Result.fixed
+#print axioms FrontierResearch.AnchoredTags.Result.onDataOnly
+#print axioms FrontierResearch.AnchoredTags.Result.infinite
+#print axioms FrontierResearch.AnchoredTags.Result.missed
+#print axioms FrontierResearch.AnchoredTags.Image.Extra
+#print axioms FrontierResearch.AnchoredTags.Image.Prints
+#print axioms FrontierResearch.AnchoredTags.Image.atAnchor
+#print axioms FrontierResearch.AnchoredTags.Image.hit
+#print axioms FrontierResearch.AnchoredTags.Image.iffData
