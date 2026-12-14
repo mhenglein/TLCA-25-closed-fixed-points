@@ -377,6 +377,15 @@ import FrontierResearch.OrdinaryInterpolation.Prefix
 import FrontierResearch.OrdinaryInterpolation.Table
 import FrontierResearch.OrdinaryInterpolation.Diagonal
 import FrontierResearch.OrdinaryInterpolation.Main
+import FrontierResearch.PeriodicOpen.Bounds
+import FrontierResearch.PeriodicOpen.Powers
+import FrontierResearch.PeriodicOpen.Block
+import FrontierResearch.PeriodicOpen.Lift
+import FrontierResearch.OrdinaryLimits.Ground
+import FrontierResearch.OrdinaryLimits.Switch
+import FrontierResearch.OrdinaryLimits.Transfer
+import FrontierResearch.OrdinaryLimits.Main
+import FrontierResearch.OrdinaryLimits.Width
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6431,3 +6440,137 @@ import FrontierResearch.OrdinaryInterpolation.Main
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.prescribe
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.badRun
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.bothRuns
+#print axioms FrontierResearch.PeriodicOpen.Bounds.positive
+#print axioms FrontierResearch.PeriodicOpen.Bounds.subBound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.monoPow
+#print axioms FrontierResearch.PeriodicOpen.Bounds.parBound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.bound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.roundsBound
+#print axioms FrontierResearch.PeriodicOpen.Bounds.pullRounds
+#print axioms FrontierResearch.PeriodicOpen.Bounds.Clear
+#print axioms FrontierResearch.PeriodicOpen.Bounds.clearSpine
+#print axioms FrontierResearch.PeriodicOpen.Bounds.clearBody
+#print axioms FrontierResearch.PeriodicOpen.Bounds.clearMark
+#print axioms FrontierResearch.PeriodicOpen.Bounds.sizeClear
+#print axioms FrontierResearch.PeriodicOpen.Bounds.manufactured
+#print axioms FrontierResearch.PeriodicOpen.Bounds.avoid
+#print axioms FrontierResearch.PeriodicOpen.Bounds.carries
+#print axioms FrontierResearch.PeriodicOpen.Bounds.upInj
+#print axioms FrontierResearch.PeriodicOpen.Bounds.noMatch
+#print axioms FrontierResearch.PeriodicOpen.Bounds.smallInj
+#print axioms FrontierResearch.PeriodicOpen.Bounds.atMark
+#print axioms FrontierResearch.PeriodicOpen.Bounds.fillMark
+#print axioms FrontierResearch.PeriodicOpen.Bounds.Meet
+#print axioms FrontierResearch.PeriodicOpen.Bounds.test
+#print axioms FrontierResearch.PeriodicOpen.Bounds.uniform
+#print axioms FrontierResearch.PeriodicOpen.Bounds.disappears
+#print axioms FrontierResearch.PeriodicOpen.Bounds.directed
+#print axioms FrontierResearch.PeriodicOpen.Bounds.directedIff
+#print axioms FrontierResearch.PeriodicOpen.Powers.power
+#print axioms FrontierResearch.PeriodicOpen.Powers.applied
+#print axioms FrontierResearch.PeriodicOpen.Powers.openLaw
+#print axioms FrontierResearch.PeriodicOpen.Powers.observation
+#print axioms FrontierResearch.PeriodicOpen.Powers.sample
+#print axioms FrontierResearch.PeriodicOpen.Powers.observed
+#print axioms FrontierResearch.PeriodicOpen.Powers.detects
+#print axioms FrontierResearch.PeriodicOpen.Powers.delay
+#print axioms FrontierResearch.PeriodicOpen.Powers.deep
+#print axioms FrontierResearch.PeriodicOpen.Powers.finiteTest
+#print axioms FrontierResearch.PeriodicOpen.Powers.periodicTest
+#print axioms FrontierResearch.PeriodicOpen.Block.source
+#print axioms FrontierResearch.PeriodicOpen.Block.listAll
+#print axioms FrontierResearch.PeriodicOpen.Block.Hit
+#print axioms FrontierResearch.PeriodicOpen.Block.change
+#print axioms FrontierResearch.PeriodicOpen.Block.advance
+#print axioms FrontierResearch.PeriodicOpen.Block.forward
+#print axioms FrontierResearch.PeriodicOpen.Block.enters
+#print axioms FrontierResearch.PeriodicOpen.Block.periodic
+#print axioms FrontierResearch.PeriodicOpen.Block.accept
+#print axioms FrontierResearch.PeriodicOpen.Block.stable
+#print axioms FrontierResearch.PeriodicOpen.Block.pair
+#print axioms FrontierResearch.PeriodicOpen.Block.words
+#print axioms FrontierResearch.PeriodicOpen.Block.search
+#print axioms FrontierResearch.PeriodicOpen.Block.Book
+#print axioms FrontierResearch.PeriodicOpen.Block.existsBook
+#print axioms FrontierResearch.PeriodicOpen.Lift.op
+#print axioms FrontierResearch.PeriodicOpen.Lift.key
+#print axioms FrontierResearch.PeriodicOpen.Lift.read
+#print axioms FrontierResearch.PeriodicOpen.Lift.cancelBefore
+#print axioms FrontierResearch.PeriodicOpen.Lift.printed
+#print axioms FrontierResearch.PeriodicOpen.Lift.canonical
+#print axioms FrontierResearch.PeriodicOpen.Lift.liftBack
+#print axioms FrontierResearch.PeriodicOpen.Lift.returns
+#print axioms FrontierResearch.PeriodicOpen.Lift.after
+#print axioms FrontierResearch.PeriodicOpen.Lift.Outside
+#print axioms FrontierResearch.PeriodicOpen.Lift.rewind
+#print axioms FrontierResearch.PeriodicOpen.Lift.entryTime
+#print axioms FrontierResearch.PeriodicOpen.Lift.start
+#print axioms FrontierResearch.PeriodicOpen.Lift.outside
+#print axioms FrontierResearch.PeriodicOpen.Lift.Early
+#print axioms FrontierResearch.PeriodicOpen.Lift.oneStart
+#print axioms FrontierResearch.PeriodicOpen.Lift.noEarly
+#print axioms FrontierResearch.PeriodicOpen.Lift.late
+#print axioms FrontierResearch.PeriodicOpen.Lift.noReturn
+#print axioms FrontierResearch.PeriodicOpen.Lift.noLaw
+#print axioms FrontierResearch.PeriodicOpen.Lift.settles
+#print axioms FrontierResearch.PeriodicOpen.Lift.eventual
+#print axioms FrontierResearch.PeriodicOpen.Lift.fixed
+#print axioms FrontierResearch.PeriodicOpen.Lift.uniform
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Matches
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Local
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Realizer
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Settles
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Return
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Acts
+#print axioms FrontierResearch.OrdinaryLimits.Ground.congr
+#print axioms FrontierResearch.OrdinaryLimits.Ground.real
+#print axioms FrontierResearch.OrdinaryLimits.Ground.apply
+#print axioms FrontierResearch.OrdinaryLimits.Ground.approximate
+#print axioms FrontierResearch.OrdinaryLimits.Ground.fromRun
+#print axioms FrontierResearch.OrdinaryLimits.Ground.closed
+#print axioms FrontierResearch.OrdinaryLimits.Ground.find
+#print axioms FrontierResearch.OrdinaryLimits.Ground.sufficient
+#print axioms FrontierResearch.OrdinaryLimits.Ground.toRun
+#print axioms FrontierResearch.OrdinaryLimits.Ground.criterion
+#print axioms FrontierResearch.OrdinaryLimits.Switch.put
+#print axioms FrontierResearch.OrdinaryLimits.Switch.extract
+#print axioms FrontierResearch.OrdinaryLimits.Switch.mix
+#print axioms FrontierResearch.OrdinaryLimits.Switch.input
+#print axioms FrontierResearch.OrdinaryLimits.Switch.add
+#print axioms FrontierResearch.OrdinaryLimits.Switch.write
+#print axioms FrontierResearch.OrdinaryLimits.Switch.drop
+#print axioms FrontierResearch.OrdinaryLimits.Switch.two
+#print axioms FrontierResearch.OrdinaryLimits.Switch.left
+#print axioms FrontierResearch.OrdinaryLimits.Switch.read
+#print axioms FrontierResearch.OrdinaryLimits.Switch.right
+#print axioms FrontierResearch.OrdinaryLimits.Switch.keep
+#print axioms FrontierResearch.OrdinaryLimits.Switch.fixed
+#print axioms FrontierResearch.OrdinaryLimits.Switch.writeApply
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.compose
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.insert
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.combine
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.old
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.fresh
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.realizes
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.split
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.iffBoth
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.preserve
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.converge
+#print axioms FrontierResearch.OrdinaryLimits.Main.reverse
+#print axioms FrontierResearch.OrdinaryLimits.Main.fixedIff
+#print axioms FrontierResearch.OrdinaryLimits.Main.ordinary
+#print axioms FrontierResearch.OrdinaryLimits.Main.representsIff
+#print axioms FrontierResearch.OrdinaryLimits.Main.recover
+#print axioms FrontierResearch.OrdinaryLimits.Main.representative
+#print axioms FrontierResearch.OrdinaryLimits.Main.both
+#print axioms FrontierResearch.OrdinaryLimits.Width.Row
+#print axioms FrontierResearch.OrdinaryLimits.Width.Bound
+#print axioms FrontierResearch.OrdinaryLimits.Width.test
+#print axioms FrontierResearch.OrdinaryLimits.Width.detect
+#print axioms FrontierResearch.OrdinaryLimits.Width.reflect
+#print axioms FrontierResearch.OrdinaryLimits.Width.many
+#print axioms FrontierResearch.OrdinaryLimits.Width.repeatRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.retract
+#print axioms FrontierResearch.OrdinaryLimits.Width.settleRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.stableRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.goodRun

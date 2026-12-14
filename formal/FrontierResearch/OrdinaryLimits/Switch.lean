@@ -43,7 +43,7 @@ theorem read (x : Closed) : Beta (extract (put L ·ₗ x)) x := by
   apply Beta.trans (Beta.app Beta.root .refl)
   rw [wrapSub]
   apply Beta.trans Beta.root
-  rw [sub,cancel]
+  simp only [sub,cancel,plug]
   exact identFixed _
 
 theorem right (a : Local U) (x : Closed) : Beta (input U (put L ·ₗ x)) (U x) := by
@@ -51,7 +51,7 @@ theorem right (a : Local U) (x : Closed) : Beta (input U (put L ·ₗ x)) (U x) 
   apply Beta.trans (Beta.app Beta.root .refl)
   rw [wrapSub]
   apply Beta.trans Beta.root
-  rw [sub,cancel]
+  simp only [sub,cancel,plug]
   exact (drop _ _).trans (Ground.congr a (read _))
 
 theorem keep (U : Closed → Closed) (a b : Closed) :

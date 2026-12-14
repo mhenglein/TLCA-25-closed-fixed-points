@@ -3681,6 +3681,35 @@
       ]
     },
     {
+      "id": "A120",
+      "title": "Equal powers and arbitrarily late returns",
+      "status": "completed",
+      "path": "research/approaches/A120.md",
+      "owner": "unassigned",
+      "next_step": "If every complete orbit has period dividing two, do two fixed classes force infinitely many?",
+      "depends_on": [
+        "A053",
+        "A083",
+        "A088",
+        "A104",
+        "A105",
+        "C010",
+        "C012",
+        "C021",
+        "C032"
+      ],
+      "evidence": [
+        "notes/periodic-open.md",
+        "formal/FrontierResearch/PeriodicOpen/Block.lean",
+        "formal/FrontierResearch/PeriodicOpen/Lift.lean",
+        "formal/FrontierResearch/PeriodicOpen/Bounds.lean",
+        "formal/FrontierResearch/PeriodicOpen/Powers.lean"
+      ],
+      "reviews": [
+        "reviews/A120.md"
+      ]
+    },
+    {
       "id": "A121",
       "title": "Prescribing answers on a copy outside the slots",
       "status": "completed",
