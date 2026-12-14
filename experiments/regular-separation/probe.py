@@ -325,10 +325,67 @@ def driver_control():
     return lengths
 
 
+def restart_control():
+    # A136 with one arbitrary tag. Stand-in normal code for the identity.
+    q = old["code_i"]
+    q_thunk = app(I, q)
+    def dec(c):
+        return app(c, J, old["S"], K, I)
+
+    def until(t, goal, limit=120):
+        for n in range(limit + 1):
+            if t == goal:
+                return n
+            if n < limit:
+                t = head(t, 1)
+        raise TimeoutError("restart spelling")
+
+    def normal(t, goal):
+        for n in range(301):
+            pos = next((p for p, u in walk(t) if redex(u)), None)
+            if pos is None:
+                need(t == goal, "restart component")
+                return n
+            if n < 300:
+                t = one(t, pos)
+        raise TimeoutError("restart normalization")
+
+    rows = []
+    u = (app(0, I),)
+    numeral_body = 0
+    for h in range(5):
+        m = app(I, lam(2, numeral_body))
+        numeral_body = app(1, numeral_body)
+        ids = [I] * h
+        def g(prefix):
+            return lam(4, app(0, app(dec(2), app(prefix, 3, 2, 1))))
+        literal = lam(h, g(app(3, *ids)))
+        built = app(m, K, g(app(m, u, 3)))
+        norm = normal(built, literal)
+        spine = until(app(m, u, built), app(built, *ids))
+        charges = []
+        for tag in (I, omega, app(I, omega)):
+            p = app(literal, *ids, literal, q, tag)
+            pp = app(m, u, built, built, q_thunk, tag)
+            # The free 0 is the argument a of the open payload.
+            a = until(app(p, 0), app(0, app(dec(q), p)))
+            b = until(app(pp, 0), app(0, app(dec(q_thunk), pp)))
+            need(a == h + 4, "literal delay")
+            charges.append([a, b])
+        # Advance a nonnormal tag before any of the spine contractions.
+        t = app(literal, *ids, literal, q, app(I, omega))
+        t = one(t, (1,))
+        n = until(app(t, 0), app(0, app(dec(q), t)))
+        need(n == h + 4, "changed delay after tag reduction")
+        rows.append({"norm": norm, "spine": spine, "returns": charges, "changed": n})
+    return rows
+
+
 def run():
     counts = exercise()
     return {"cases": counts, "regular": regular_control(5), "switch_lengths": flip_control(),
-            "folds": loop_control(), "driver": driver_control()}
+            "folds": loop_control(), "driver": driver_control(),
+            "restart": restart_control()}
 
 
 if __name__ == "__main__":
@@ -337,7 +394,7 @@ if __name__ == "__main__":
         print(json.dumps(report, sort_keys=True))
         path = root / "results/regular-separation/traces.json"
         status = "PASS" if json.loads(path.read_text()) == report else "FAIL"
-        summary = "Binary exits, folded calls, packets and grammar controls " + status
+        summary = "Binary exits, folds, packets, grammar and restarts " + status
     except (TimeoutError, MemoryError, RecursionError) as e:
         status, summary = "UNKNOWN", type(e).__name__
     print(json.dumps({"status": status, "summary": summary}, sort_keys=True))

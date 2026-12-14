@@ -4,7 +4,7 @@
 
 **Ordinary theorem.** Suppose closed F fixes closed A and B modulo β. If representatives of A and B belong to disjoint forward-reduction-closed regular tree languages, F has infinitely many closed fixed classes. The same conclusion holds if a common closed observer applied to the two points supplies such representatives. No condition on any other solution is needed.
 
-The proof gives an explicit generator and a quantitative bound. Section 5 gives two distinct zeros on which the proposed general separation principle fails, even after a common observer. Section 6 still handles those two zeros directly. Section 7 constructs an operator defeating the binary family for **every** pair of exits, even on any prescribed computably enumerable finite menu of operator spellings. The [unrestricted count](../research/problem.md) remains open.
+The proof gives an explicit generator and a quantitative bound. Section 5 gives two distinct zeros on which the proposed general separation principle fails, even after a common observer. Section 6 still handles those two zeros directly. Section 7 constructs an operator defeating the binary family for **every** pair of exits, even on any prescribed computably enumerable finite menu of operator spellings. Section 8 puts the common answer inside a closed injection of all β-classes into the fixed set. The [unrestricted count](../research/problem.md) remains open.
 
 ## 1. What the separator sees
 
@@ -146,3 +146,56 @@ For the other branch Dᵢ z =β L_E(z). Its head calculation reaches a first abs
 The second branch gives fixed ends. In the first branch the value of the end is C(q(C)), where λf.q(f) passes the tests, so q(C) occurs up to β as an end. C is not identity since C Ω reaches an abstraction. All end images coincide. Thus every end represents that common image. This proves parts 1 and 2. A136 gives part 3. Now a regular separator for any pair of distinct fixed points would make §3 separate two equal-state halves, contradicting part 1 with G = C.
 
 A finite list containing A and any finitely many other fixed classes covers all the displayed answers for every pair drawn from it. **It fails actual exhaustion.** This example defeats a use of finiteness confined to covering those answers. It leaves open whether covering *all* closed solutions forces separation. It also leaves open what happens for arbitrary β-equivalent spellings without a finite menu.
+
+## 8. What a search using actual exhaustion would add
+
+Suppose finitely many known representatives exhaust the fixed classes. On a **promised fixed input**, search in parallel for conversion to each representative. This gives a partial computable program halting on every promised input and separating each pair of classes. The promise includes every syntax for the same fixed point. Nothing requires termination elsewhere.
+
+The counterexample in §7 can be strengthened. Keep all three conclusions. We can arrange a **closed injection** J of all closed β-classes into the fixed classes, with J I representing A. This means J t =β J u iff t =β u. In particular no computable program halting on every fixed input and returning the same integer on equivalent fixed inputs can distinguish A from **any** J t. Its composite on closed syntax with J would be a total class-invariant integer function. Two different answers are impossible. Give a waiting term the instruction to run the function on its own code and then denote one of the two inputs with a different answer, as in the [waiting-name argument](equivariant-numberings.md#1-setting).
+
+More precisely, suppose two disjoint computably enumerable sets on syntax contain every representative of A and J u respectively, with u ≠β I. One can compute a fixed point outside their union, given their enumerators. Use a waiting name w for the instruction to denote u if the term J w enters the first set and I if it enters the second. Either event would put J w in both sets. Thus J w is the promised point. The sets need not respect β away from the indicated classes.
+
+This is a distinction between two domains of search. One can still separate any finite list under a promise that the input belongs to that list. Even the single predicate of convertibility to A is enumerable. What fails here is classification on the whole fixed set.
+
+### Adding ends without losing the other fixed classes
+
+Use the [length-one construction of A136 §7](inner-delay.md#7-disjoint-cycles-of-a-prescribed-period) and its [two-payload comparison](inner-delay.md#2-the-open-argument). We spell out the ordinary extension to arbitrary tags. Write L(Y) for the literal C output and H(p) for the same abstraction with payload p a in place of a Y, where a is its binder. Use the normal decoder and code of A136, writing D(Q) →* λp.H(p). Thus D(Q) p →* H(p) in at most c parallel rounds uniformly in p. For each h ≥ 0 and closed t put
+
+    G = λr q x v.v (D(q) (r Iʰ r q x))      N = G under h unused binders
+    Pₕ(t) = N Iʰ N Q t                      Xₕ(t) = H(Pₕ(t)).
+
+Here r Iʰ appends h copies of I. With a free, Pₕ(t) a reaches a (D(Q) Pₕ(t)), hence a Xₕ(t). This proves Xₕ(t) →* L(Xₕ(t)) and fixedness for **every** t.
+
+In the list of §7 add one branch for every h, with head path to a literal H(P′(I)) described below. The H template is available by substituting the literal E parameter. The normal code Q for its abstraction can be computed from the self numeral. Write Q′ for that fixed computation and c′ for a uniform bound on D(Q′) p →* H(p). Neither depends on h. For a computation m of the Church numeral h take
+
+    U = λu.u I                K = λu x.u
+    G′ = λr q x v.v (D(q) ((m U r) r q x))        N′ = m K G′
+    P′(I) = (m U N′) N′ Q′ I.
+
+Reducing inside this expression gives Pₕ(I), including the exact h unused binders. Alternatively, by head steps m U N′ reaches N′ followed by h copies of I, then m K G′ consumes them and reaches G′. These head calculations use the numeral at free constructors first. A numeral expression convertible to the Church numeral exposes the first constructor and a tail convertible to the preceding iteration, or the base. Substitute the actual constructors and repeat. After consuming the tag the operator of P′(I) a is λv.v (D(Q′) P′(I)), with the **same unevaluated** P′(I). Thus each new end is fixed. Its C-image equals the common image, and Xₕ(I) represents A for every h.
+
+We no longer have a single bound after the first abstraction for all these ends. Keep b just for the original terms of §7, including their successors. Their verification uses only the prescribed branch, so it still works for the enlarged E.
+
+### Separation by a strict decrease
+
+Write P ≼ᵢ R if some common reduct costs at most i parallel rounds on the left, with no bound on the right. Advancing P keeps this bound. Advancing R by k rounds costs at most k extra on the left, by parallel diamond. Use the following [A136 §2](inner-delay.md#2-the-open-argument) projection, including its ordinary extension. Comparing two output abstractions with payloads p,q at cost i gives p ≼ᵢ q or p ≼ᵢ a M for a literal end M. The first p may be Pₕ(t) a and q may be another arbitrary open payload. This is a claim about the actual terms under the binder.
+
+Fix h greater than b,c,c′. If possible minimize i in a comparison from Xₕ(t) for **any** t ≠β I to
+
+* an old term of the set in §7,
+* a new literal end or its first abstraction H(P′(I)), or
+* any Xₕ(u) with u ≠β t.
+
+The common reduct is an abstraction, so on the right we may start at the first abstraction by weak-head factorization. For an old term, fixed by the alleged equality, pay at most b to compare instead with L(Y) for another old term. Project. This gives Pₕ(t) a ≼ᵢ₊ᵦ a M for M either Y or a literal end. For either remaining type of competitor project directly at budget i, getting a literal-end alternative or the indicated open right payload.
+
+In any comparison to a M the left must spend h rounds contracting the delayed spine. The tag need not be normal. Until those h contractions the only other steps are within t, since the two copies of N, the identities and Q are normal. At most one spine contraction occurs per parallel round. On finishing this prefix the tag may be any reduct t′ of t. Advance the left for free to a Xₕ(t′) and strip a. This gives Xₕ(t′) ≼ⱼ M with j ≤ i+b−h, contradicting minimality since t′ ≠β I.
+
+For the direct comparison with P′(I) a or Pₕ(u) a the left must again pay h. Before then the application ending in a has as operator an application ending in a reduct of t. On the right use weak-head factorization. Before consuming its tag the operator ends in a reduct of I or u, impossible by the respective inequalities. After consuming the tag the operator is an abstraction or the free variable a. A restricted suffix preserves these distinctions. Once h rounds are paid, advance the left to a Xₕ(t′). Matching this free head forces the right path through a (D(Q′) P′(I)) or a (D(Q) Pₕ(u)). Strip a and advance the right at cost c′ or c. We now have a comparison from Xₕ(t′) to the corresponding H at cost strictly below i. In the last case t′ ≠β u still holds.
+
+This contradiction proves that J = λt.Xₕ(t) is injective. In a comparison of unequal classes at least one tag differs from I, so we may start the minimization from that side. This replaces the escape step of §7. The remainder of its proof is unchanged. The fixed classes J t for t ≠β I escape even though J I is the common answer.
+
+### A necessary condition for attempts with this list
+
+The descent has a converse use. For any literal classifier suppose its ends fall into a set with the A136 bound b and successors therein, or have first abstractions H(P′(u)) of the displayed kind at arbitrary delays, now allowing arbitrary last tags u. Assume the same uniform decoder bound c′. **Every single omitted tag class t gives infinitely many closed fixed classes.** Indeed use only left tags convertible to t in the minimum, and compare against any Xₕ(v) with v ≠β t. The right tag u in every exceptional comparison differs from t. The same strict decrease proves Xₕ(t) ≠β Xₕ(v). The closed map v ↦ Xₕ(v) always returns a fixed point, so its nonconstant range is infinite by the [finite range theorem](../sources/README.md). Thus finite count would require every tag class in this presentation. There is no claim that an arbitrary list admits the indicated split.
+
+**Limit.** For the original question one needs an argument producing a failure of classification, or a new fixed point, from arbitrary inequivalent fixed points. This construction chooses the operator and arranges a specific comparison on its outputs. A finite exhaustive list is impossible for that operator. We have no corresponding argument for an arbitrary F.
