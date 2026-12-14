@@ -292,6 +292,10 @@ import FrontierResearch.OneContext.Control
 import FrontierResearch.OneContext.Local
 import FrontierResearch.TwoInputs
 import FrontierResearch.TwoZeros
+import FrontierResearch.RestrictedFeedback.Insert
+import FrontierResearch.RestrictedFeedback.Column
+import FrontierResearch.RestrictedFeedback.Test
+import FrontierResearch.RestrictedFeedback.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5344,3 +5348,65 @@ import FrontierResearch.TwoZeros
 #print axioms FrontierResearch.TwoZeros.flip
 #print axioms FrontierResearch.TwoZeros.criterion
 #print axioms FrontierResearch.TwoZeros.incompatible
+#print axioms FrontierResearch.RestrictedFeedback.Insert.liftFrom
+#print axioms FrontierResearch.RestrictedFeedback.Insert.fold
+#print axioms FrontierResearch.RestrictedFeedback.Insert.liftScore
+#print axioms FrontierResearch.RestrictedFeedback.Insert.two
+#print axioms FrontierResearch.RestrictedFeedback.Insert.front
+#print axioms FrontierResearch.RestrictedFeedback.Insert.back
+#print axioms FrontierResearch.RestrictedFeedback.Insert.nest
+#print axioms FrontierResearch.RestrictedFeedback.Insert.reduce
+#print axioms FrontierResearch.RestrictedFeedback.Insert.balance
+#print axioms FrontierResearch.RestrictedFeedback.Insert.frames
+#print axioms FrontierResearch.RestrictedFeedback.Insert.fill
+#print axioms FrontierResearch.RestrictedFeedback.Insert.program
+#print axioms FrontierResearch.RestrictedFeedback.Insert.applyProgram
+#print axioms FrontierResearch.RestrictedFeedback.Insert.congrLift
+#print axioms FrontierResearch.RestrictedFeedback.Insert.run
+#print axioms FrontierResearch.RestrictedFeedback.Column.At
+#print axioms FrontierResearch.RestrictedFeedback.Column.Reader
+#print axioms FrontierResearch.RestrictedFeedback.Column.reads
+#print axioms FrontierResearch.RestrictedFeedback.Column.later
+#print axioms FrontierResearch.RestrictedFeedback.Column.ordered
+#print axioms FrontierResearch.RestrictedFeedback.Column.eval
+#print axioms FrontierResearch.RestrictedFeedback.Column.pairTest
+#print axioms FrontierResearch.RestrictedFeedback.Column.test
+#print axioms FrontierResearch.RestrictedFeedback.Column.firstFold
+#print axioms FrontierResearch.RestrictedFeedback.Column.secondFold
+#print axioms FrontierResearch.RestrictedFeedback.Column.Fits
+#print axioms FrontierResearch.RestrictedFeedback.Column.turn
+#print axioms FrontierResearch.RestrictedFeedback.Column.hit
+#print axioms FrontierResearch.RestrictedFeedback.Column.mark
+#print axioms FrontierResearch.RestrictedFeedback.Column.diff
+#print axioms FrontierResearch.RestrictedFeedback.Column.counts
+#print axioms FrontierResearch.RestrictedFeedback.Column.transport
+#print axioms FrontierResearch.RestrictedFeedback.Column.readOne
+#print axioms FrontierResearch.RestrictedFeedback.Column.complement
+#print axioms FrontierResearch.RestrictedFeedback.Column.choose
+#print axioms FrontierResearch.RestrictedFeedback.Column.disjoint
+#print axioms FrontierResearch.RestrictedFeedback.Column.existsTest
+#print axioms FrontierResearch.RestrictedFeedback.Column.direct
+#print axioms FrontierResearch.RestrictedFeedback.Column.reversed
+#print axioms FrontierResearch.RestrictedFeedback.Column.directRun
+#print axioms FrontierResearch.RestrictedFeedback.Column.reversedRun
+#print axioms FrontierResearch.RestrictedFeedback.Column.column
+#print axioms FrontierResearch.RestrictedFeedback.Test.bothSlots
+#print axioms FrontierResearch.RestrictedFeedback.Test.applyBoth
+#print axioms FrontierResearch.RestrictedFeedback.Test.Pass
+#print axioms FrontierResearch.RestrictedFeedback.Test.Exchange
+#print axioms FrontierResearch.RestrictedFeedback.Test.columns
+#print axioms FrontierResearch.RestrictedFeedback.Test.existsExchange
+#print axioms FrontierResearch.RestrictedFeedback.Main.square
+#print axioms FrontierResearch.RestrictedFeedback.Main.applySquare
+#print axioms FrontierResearch.RestrictedFeedback.Main.read
+#print axioms FrontierResearch.RestrictedFeedback.Main.onData
+#print axioms FrontierResearch.RestrictedFeedback.Main.returns
+#print axioms FrontierResearch.RestrictedFeedback.Main.fixed
+#print axioms FrontierResearch.RestrictedFeedback.Main.unroll
+#print axioms FrontierResearch.RestrictedFeedback.Main.squareSolves
+#print axioms FrontierResearch.RestrictedFeedback.Main.diagonal
+#print axioms FrontierResearch.RestrictedFeedback.Main.three
+#print axioms FrontierResearch.RestrictedFeedback.Main.extra
+#print axioms FrontierResearch.RestrictedFeedback.Main.collapse
+#print axioms FrontierResearch.RestrictedFeedback.Main.count
+#print axioms FrontierResearch.RestrictedFeedback.Main.full
