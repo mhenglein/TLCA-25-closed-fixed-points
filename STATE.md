@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Prescribing fixed point choices](research/approaches/A138.md) · [Proof](notes/rotating-seeds.md) · [Lean](formal/FrontierResearch/RotatingSeeds/Trace.lean) · [Checks](reviews/A138.md)
+
+A138 realizes any computably enumerable equivalence on the numbered choices in the A133 family, including any positive finite number of answers. The classifier always has infinitely many further fixed classes. Lean checks reconstruction from the recorded substitutions and the separation argument under explicit hypotheses. The labelling, decision procedure and construction are ordinary proofs.
+
 14 December 2026 · [Tagged calls at one anchor](research/approaches/A134.md) · [Proof](notes/anchored-tags.md) · [Lean](formal/FrontierResearch/AnchoredTags/Result.lean) · [Checks](reviews/A134.md)
 
 One exact list sends all direct tagged calls and every program passing A108 to the diagonal while keeping both anchors distinct. There are infinitely many fixed classes outside every productive component. Two inputs exclude any return to these data. The list construction and two-input proof are ordinary.

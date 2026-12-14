@@ -3215,6 +3215,28 @@
       ]
     },
     {
+      "id": "A138",
+      "title": "Prescribing which fixed point choices agree",
+      "status": "completed",
+      "path": "research/approaches/A138.md",
+      "owner": "unassigned",
+      "next_step": "Can one recognize the rotating choices using only a symmetric proof at a free head?",
+      "depends_on": [
+        "A015",
+        "A029",
+        "A031",
+        "A032",
+        "A133",
+        "C021"
+      ],
+      "evidence": [
+        "notes/rotating-seeds.md"
+      ],
+      "reviews": [
+        "reviews/A138.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

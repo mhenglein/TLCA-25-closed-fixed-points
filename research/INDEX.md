@@ -538,6 +538,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can both slots be computed indirectly while preserving strict descent and covering all other fixed classes?
 
+- [A138: Prescribing which fixed point choices agree](../research/approaches/A138.md) (completed)
+  - Owner: unassigned
+  - Next: Can one recognize the rotating choices using only a symmetric proof at a free head?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
