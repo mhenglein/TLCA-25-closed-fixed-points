@@ -3304,6 +3304,49 @@
       ]
     },
     {
+      "id": "A139",
+      "title": "Where a fixed point choice must occur",
+      "status": "completed",
+      "path": "research/approaches/A139.md",
+      "owner": "unassigned",
+      "next_step": "Does every unlisted fixed class admit a choice through a factorization with the same comparison property?",
+      "depends_on": [
+        "A024",
+        "A066",
+        "A108",
+        "A133",
+        "C021"
+      ],
+      "evidence": [
+        "notes/fixed-traces.md",
+        "formal/FrontierResearch/FixedTraces/Result.lean"
+      ],
+      "reviews": [
+        "reviews/A139.md"
+      ]
+    },
+    {
+      "id": "A140",
+      "title": "Equations at a free fixed point and two tests for a return",
+      "status": "completed",
+      "path": "research/approaches/A140.md",
+      "owner": "unassigned",
+      "next_step": "Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?",
+      "depends_on": [
+        "A101",
+        "A118",
+        "A137",
+        "C016",
+        "C021"
+      ],
+      "evidence": [
+        "notes/open-fixed-equations.md"
+      ],
+      "reviews": [
+        "reviews/A140.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

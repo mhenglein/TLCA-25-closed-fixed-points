@@ -702,3 +702,7 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ### 14 December 2026 · Independent changes after reduction
 
 [A137](approaches/A137.md) extends the collision test to arbitrary doubly deep points, and uses the actual syntax of finite interpolants. [One open representative](../notes/finite-sections.md#6-one-open-term-before-choosing-the-observer) at X works for every varying observer. Which constraints on these representatives follow from requiring one map to fix the whole range? Check compatibility with the open return equations and the failure of raw choice at just two data.
+
+### 14 December 2026 · Equations at a free fixed point
+
+[A140](approaches/A140.md) gives one closed family for varying operators. Two tests on the auxiliary image suffice for a global return, and at each missed anchor two tests already exclude evaluation. Direct transport of these probes through slots fails. Can a closed encoding inside the original range force a closed tag from evaluation at a missed anchor without requiring an observable decoder? Check both the arbitrary operator case and the original A118 [recovery criterion](../notes/finite-interpolation.md#1-result).
