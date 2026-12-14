@@ -593,6 +593,11 @@ import FrontierResearch.SlotReturns.Scatter
 import FrontierResearch.SlotReturns.Cancel
 import FrontierResearch.SlotReturns.Branches
 import FrontierResearch.SlotReturns.Cycles
+import FrontierResearch.GuardedOccurrences.Axes
+import FrontierResearch.GuardedOccurrences.Basic
+import FrontierResearch.GuardedOccurrences.Overlay
+import FrontierResearch.GuardedOccurrences.Cut
+import FrontierResearch.GuardedOccurrences.Collision
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8897,3 +8902,40 @@ import FrontierResearch.SlotReturns.Cycles
 #print axioms FrontierResearch.SlotReturns.Cycles.factor
 #print axioms FrontierResearch.SlotReturns.Cycles.closedIff
 #print axioms FrontierResearch.SlotReturns.Cycles.anyCycle
+#print axioms FrontierResearch.GuardedOccurrences.Axes.levels
+#print axioms FrontierResearch.GuardedOccurrences.Axes.back
+#print axioms FrontierResearch.GuardedOccurrences.Axes.binary
+#print axioms FrontierResearch.GuardedOccurrences.Axes.binarySub
+#print axioms FrontierResearch.GuardedOccurrences.Axes.openAxes
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Guard
+#print axioms FrontierResearch.GuardedOccurrences.Basic.zero
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Guard.lift
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Guard.notLam
+#print axioms FrontierResearch.GuardedOccurrences.Basic.closedRen
+#print axioms FrontierResearch.GuardedOccurrences.Basic.allow
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Safe
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Safe.rename
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Safe.substitute
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Safe.step
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Safe.red
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Hidden
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Hidden.move
+#print axioms FrontierResearch.GuardedOccurrences.Basic.Hidden.subst
+#print axioms FrontierResearch.GuardedOccurrences.Overlay.excludes
+#print axioms FrontierResearch.GuardedOccurrences.Overlay.small
+#print axioms FrontierResearch.GuardedOccurrences.Overlay.mix
+#print axioms FrontierResearch.GuardedOccurrences.Overlay.perpendicular
+#print axioms FrontierResearch.GuardedOccurrences.Cut.Clear
+#print axioms FrontierResearch.GuardedOccurrences.Cut.Avoid
+#print axioms FrontierResearch.GuardedOccurrences.Cut.Avoid.move
+#print axioms FrontierResearch.GuardedOccurrences.Cut.lacks
+#print axioms FrontierResearch.GuardedOccurrences.Cut.carry
+#print axioms FrontierResearch.GuardedOccurrences.Cut.At
+#print axioms FrontierResearch.GuardedOccurrences.Cut.cut
+#print axioms FrontierResearch.GuardedOccurrences.Cut.usePower
+#print axioms FrontierResearch.GuardedOccurrences.Cut.higher
+#print axioms FrontierResearch.GuardedOccurrences.Collision.overlay
+#print axioms FrontierResearch.GuardedOccurrences.Collision.collision
+#print axioms FrontierResearch.GuardedOccurrences.Collision.uniform
+#print axioms FrontierResearch.GuardedOccurrences.Collision.diverge
+#print axioms FrontierResearch.GuardedOccurrences.Collision.forced
