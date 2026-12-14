@@ -267,6 +267,18 @@ import FrontierResearch.Arity.Labels
 import FrontierResearch.Arity.Partner
 import FrontierResearch.Arity.Main
 import FrontierResearch.Arity.Controls
+import FrontierResearch.AxisWeight.Guard
+import FrontierResearch.AxisWeight.Nested
+import FrontierResearch.AxisWeight.Insert
+import FrontierResearch.AxisWeight.Diagonal
+import FrontierResearch.AxisWeight.Term
+import FrontierResearch.AxisWeight.Escape
+import FrontierResearch.AxisWeight.Test
+import FrontierResearch.AxisWeight.Leak
+import FrontierResearch.AxisWeight.Selection
+import FrontierResearch.AxisWeight.Responses
+import FrontierResearch.AxisWeight.General
+import FrontierResearch.AxisWeight.Main
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -5043,3 +5055,138 @@ import FrontierResearch.Arity.Controls
 #print axioms FrontierResearch.Arity.Controls.pair
 #print axioms FrontierResearch.Arity.Controls.projection
 #print axioms FrontierResearch.Arity.Controls.product
+#print axioms FrontierResearch.AxisWeight.Guard.head
+#print axioms FrontierResearch.AxisWeight.Guard.protectedZero
+#print axioms FrontierResearch.AxisWeight.Guard.app
+#print axioms FrontierResearch.AxisWeight.Guard.Test
+#print axioms FrontierResearch.AxisWeight.Guard.tagged
+#print axioms FrontierResearch.AxisWeight.Guard.outside
+#print axioms FrontierResearch.AxisWeight.Guard.noReader
+#print axioms FrontierResearch.AxisWeight.Nested.Score
+#print axioms FrontierResearch.AxisWeight.Nested.simple
+#print axioms FrontierResearch.AxisWeight.Nested.operator
+#print axioms FrontierResearch.AxisWeight.Nested.Tail
+#print axioms FrontierResearch.AxisWeight.Nested.travel
+#print axioms FrontierResearch.AxisWeight.Nested.inert
+#print axioms FrontierResearch.AxisWeight.Nested.Early
+#print axioms FrontierResearch.AxisWeight.Nested.split
+#print axioms FrontierResearch.AxisWeight.Nested.late
+#print axioms FrontierResearch.AxisWeight.Nested.StageEq
+#print axioms FrontierResearch.AxisWeight.Nested.TailEq
+#print axioms FrontierResearch.AxisWeight.Nested.compare
+#print axioms FrontierResearch.AxisWeight.Insert.raise
+#print axioms FrontierResearch.AxisWeight.Insert.write
+#print axioms FrontierResearch.AxisWeight.Insert.down
+#print axioms FrontierResearch.AxisWeight.Insert.same
+#print axioms FrontierResearch.AxisWeight.Insert.Has
+#print axioms FrontierResearch.AxisWeight.Insert.upScore
+#print axioms FrontierResearch.AxisWeight.Insert.agree
+#print axioms FrontierResearch.AxisWeight.Insert.weight
+#print axioms FrontierResearch.AxisWeight.Insert.image
+#print axioms FrontierResearch.AxisWeight.Insert.ends
+#print axioms FrontierResearch.AxisWeight.Insert.color
+#print axioms FrontierResearch.AxisWeight.Insert.change
+#print axioms FrontierResearch.AxisWeight.Insert.check
+#print axioms FrontierResearch.AxisWeight.Insert.cancelEntry
+#print axioms FrontierResearch.AxisWeight.Diagonal.Line
+#print axioms FrontierResearch.AxisWeight.Diagonal.First
+#print axioms FrontierResearch.AxisWeight.Diagonal.chooseFrom
+#print axioms FrontierResearch.AxisWeight.Diagonal.choose
+#print axioms FrontierResearch.AxisWeight.Diagonal.level
+#print axioms FrontierResearch.AxisWeight.Diagonal.earlier
+#print axioms FrontierResearch.AxisWeight.Diagonal.other
+#print axioms FrontierResearch.AxisWeight.Diagonal.erase
+#print axioms FrontierResearch.AxisWeight.Diagonal.Reflects
+#print axioms FrontierResearch.AxisWeight.Diagonal.reflects
+#print axioms FrontierResearch.AxisWeight.Diagonal.read
+#print axioms FrontierResearch.AxisWeight.Term.upBody
+#print axioms FrontierResearch.AxisWeight.Term.wrapAt
+#print axioms FrontierResearch.AxisWeight.Term.fillAt
+#print axioms FrontierResearch.AxisWeight.Term.piece
+#print axioms FrontierResearch.AxisWeight.Term.insert
+#print axioms FrontierResearch.AxisWeight.Term.fillPiece
+#print axioms FrontierResearch.AxisWeight.Term.insertApply
+#print axioms FrontierResearch.AxisWeight.Term.congrAt
+#print axioms FrontierResearch.AxisWeight.Term.congr
+#print axioms FrontierResearch.AxisWeight.Term.run
+#print axioms FrontierResearch.AxisWeight.Term.family
+#print axioms FrontierResearch.AxisWeight.Term.firstTag
+#print axioms FrontierResearch.AxisWeight.Term.changed
+#print axioms FrontierResearch.AxisWeight.Term.applyFamily
+#print axioms FrontierResearch.AxisWeight.Escape.loop
+#print axioms FrontierResearch.AxisWeight.Escape.pick
+#print axioms FrontierResearch.AxisWeight.Escape.run
+#print axioms FrontierResearch.AxisWeight.Escape.Solves
+#print axioms FrontierResearch.AxisWeight.Escape.solves
+#print axioms FrontierResearch.AxisWeight.Escape.different
+#print axioms FrontierResearch.AxisWeight.Escape.Miss
+#print axioms FrontierResearch.AxisWeight.Escape.ReadsAt
+#print axioms FrontierResearch.AxisWeight.Escape.outside
+#print axioms FrontierResearch.AxisWeight.Escape.constant
+#print axioms FrontierResearch.AxisWeight.Test.OnInputs
+#print axioms FrontierResearch.AxisWeight.Test.selected
+#print axioms FrontierResearch.AxisWeight.Test.forward
+#print axioms FrontierResearch.AxisWeight.Test.fixes
+#print axioms FrontierResearch.AxisWeight.Test.observes
+#print axioms FrontierResearch.AxisWeight.Test.selectedTarget
+#print axioms FrontierResearch.AxisWeight.Test.reads
+#print axioms FrontierResearch.AxisWeight.Test.Additional
+#print axioms FrontierResearch.AxisWeight.Test.extra
+#print axioms FrontierResearch.AxisWeight.Test.none
+#print axioms FrontierResearch.AxisWeight.Test.collapse
+#print axioms FrontierResearch.AxisWeight.Leak.Band
+#print axioms FrontierResearch.AxisWeight.Leak.index
+#print axioms FrontierResearch.AxisWeight.Leak.pickBand
+#print axioms FrontierResearch.AxisWeight.Leak.Wrong
+#print axioms FrontierResearch.AxisWeight.Leak.hit
+#print axioms FrontierResearch.AxisWeight.Leak.Row
+#print axioms FrontierResearch.AxisWeight.Leak.each
+#print axioms FrontierResearch.AxisWeight.Leak.notNormal
+#print axioms FrontierResearch.AxisWeight.Leak.plain
+#print axioms FrontierResearch.AxisWeight.Leak.separate
+#print axioms FrontierResearch.AxisWeight.Leak.Many
+#print axioms FrontierResearch.AxisWeight.Leak.infinite
+#print axioms FrontierResearch.AxisWeight.Selection.Small
+#print axioms FrontierResearch.AxisWeight.Selection.Same
+#print axioms FrontierResearch.AxisWeight.Selection.bound
+#print axioms FrontierResearch.AxisWeight.Selection.selected
+#print axioms FrontierResearch.AxisWeight.Selection.small
+#print axioms FrontierResearch.AxisWeight.Selection.withoutDiagonal
+#print axioms FrontierResearch.AxisWeight.Selection.positive
+#print axioms FrontierResearch.AxisWeight.Selection.countAll
+#print axioms FrontierResearch.AxisWeight.Selection.unique
+#print axioms FrontierResearch.AxisWeight.Responses.Maps
+#print axioms FrontierResearch.AxisWeight.Responses.family
+#print axioms FrontierResearch.AxisWeight.Responses.applyFamily
+#print axioms FrontierResearch.AxisWeight.Responses.answer
+#print axioms FrontierResearch.AxisWeight.Responses.outCongr
+#print axioms FrontierResearch.AxisWeight.Responses.React
+#print axioms FrontierResearch.AxisWeight.Responses.reacts
+#print axioms FrontierResearch.AxisWeight.Responses.atConstant
+#print axioms FrontierResearch.AxisWeight.Responses.baseline
+#print axioms FrontierResearch.AxisWeight.Responses.pickAs
+#print axioms FrontierResearch.AxisWeight.Responses.asTerm
+#print axioms FrontierResearch.AxisWeight.Responses.compare
+#print axioms FrontierResearch.AxisWeight.Responses.tail
+#print axioms FrontierResearch.AxisWeight.General.stimulus
+#print axioms FrontierResearch.AxisWeight.General.diagonal
+#print axioms FrontierResearch.AxisWeight.General.plain
+#print axioms FrontierResearch.AxisWeight.General.proper
+#print axioms FrontierResearch.AxisWeight.General.symmetric
+#print axioms FrontierResearch.AxisWeight.General.disjoint
+#print axioms FrontierResearch.AxisWeight.General.Works
+#print axioms FrontierResearch.AxisWeight.General.Outputs
+#print axioms FrontierResearch.AxisWeight.General.allExcept
+#print axioms FrontierResearch.AxisWeight.General.required
+#print axioms FrontierResearch.AxisWeight.General.LeftUnit
+#print axioms FrontierResearch.AxisWeight.General.notUnit
+#print axioms FrontierResearch.AxisWeight.General.control
+#print axioms FrontierResearch.AxisWeight.General.repeated
+#print axioms FrontierResearch.AxisWeight.Main.atMostOne
+#print axioms FrontierResearch.AxisWeight.Main.criterion
+#print axioms FrontierResearch.AxisWeight.Main.singleCount
+#print axioms FrontierResearch.AxisWeight.Main.finite
+#print axioms FrontierResearch.AxisWeight.Main.two
+#print axioms FrontierResearch.AxisWeight.Main.one
+#print axioms FrontierResearch.AxisWeight.Main.allEqual
+#print axioms FrontierResearch.AxisWeight.Main.every
