@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
+"""Build the Lean project, audit the inventory and replay its compiled modules.
 
 This is a proof-tool check, not a scientific completeness check. It fails when
 the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
+when an inventoried declaration acquires an unexpected axiom.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
 TOOLCHAIN = "v4.33.1"
 AUDIT = FORMAL / "audit.json"
+BUILD_BATCH_SIZE = 8
 
 
 def run(command: list[str], *, cwd: Path) -> str:
@@ -59,6 +61,9 @@ def main() -> int:
             f"got {runtime.strip()!r}"
         )
 
+    # A shared run may have other active proof checkouts. Allow an explicit
+    # LEAN_NUM_THREADS override for the Lean processes, including leanchecker.
+    os.environ.setdefault("LEAN_NUM_THREADS", "2")
     run(["lake", "build"], cwd=FORMAL)
 
     try:
@@ -69,7 +74,7 @@ def main() -> int:
     declarations = inventory.get("declarations") if isinstance(inventory, dict) else None
     if version != 1 or not isinstance(declarations, list) or not declarations:
         raise SystemExit("formal/audit.json must contain version 1 and a non-empty declarations list")
-    names: list[str] = []
+    names: set[str] = set()
     modules: set[str] = set()
     for entry in declarations:
         if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
@@ -95,11 +100,14 @@ def main() -> int:
             raise SystemExit(f"formal audit module does not exist: {module}")
         if name in names:
             raise SystemExit(f"duplicate formal audit declaration: {name}")
-        names.append(name)
+        names.add(name)
         modules.add(module)
 
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
+    # Share Lake startup and dependency resolution across explicit targets.
+    # Keep batches small to limit the number of independent compiler jobs.
+    targets = [f"+{module}" for module in sorted(modules)]
+    for start in range(0, len(targets), BUILD_BATCH_SIZE):
+        run(["lake", "build", *targets[start:start + BUILD_BATCH_SIZE]], cwd=FORMAL)
 
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:
@@ -121,11 +129,19 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
+    # Lean 4.33.1 replays a requested module AND its descendants. Request
+    # each independent root once, then check the actual verbose replay list.
+    roots: list[str] = []
     for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
+        if not any(module.startswith(root + ".") for root in roots):
+            roots.append(module)
+    log = run(["lake", "env", "leanchecker", "-v", *roots], cwd=FORMAL)
+    replayed = set(re.findall(r"^replaying (\S+)$", log, re.MULTILINE))
+    missing = modules - replayed
+    if missing:
+        raise SystemExit(f"kernel replay omitted module(s): {', '.join(sorted(missing))}")
+    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); "
+          f"kernel replay of {len(modules)} inventoried module(s))")
     return 0
 
 

@@ -41,14 +41,20 @@ elif args == ["env", "lean", "AxiomAudit.lean"]:
         print("'ExtraModule.infrastructure_smoke' does not depend on any axioms")
     else:
         print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
-elif args == ["env", "leanchecker", "FrontierResearch"]:
-    pass
-elif len(args) == 3 and args[:2] == ["env", "leanchecker"]:
-    pass
+    if os.environ.get("FAKE_LAKE_MODE") == "omit-child":
+        print("'FrontierResearch.Child.infrastructure_smoke' does not depend on any axioms")
+elif args[:3] == ["env", "leanchecker", "-v"] and args[3:]:
+    for module in args[3:]:
+        print("replaying", module)
+    if os.environ.get("FAKE_LAKE_MODE") == "omit-child":
+        print("replaying FrontierResearch.Child.Other")
+    if os.environ.get("FAKE_LAKE_MODE") == "fail-replay":
+        raise SystemExit(9)
 elif args == ["build"]:
     pass
-elif len(args) == 2 and args[0] == "build" and args[1].startswith("+"):
-    pass
+elif args[0] == "build" and all(arg.startswith("+") for arg in args[1:]):
+    if os.environ.get("FAKE_LAKE_MODE") == "fail-target":
+        raise SystemExit(10)
 else:
     print("unexpected fake lake command", args, file=sys.stderr)
     raise SystemExit(8)
@@ -111,7 +117,7 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("kernel replay", result.stdout)
-            self.assertIn("env leanchecker FrontierResearch", log.read_text(encoding="utf-8"))
+            self.assertIn("env leanchecker -v FrontierResearch", log.read_text(encoding="utf-8"))
 
     def test_rejects_an_unpinned_toolchain_without_touching_checkout(self) -> None:
         with self.fixture() as (root, environment):
@@ -173,11 +179,43 @@ class FormalCheckTests(unittest.TestCase):
             environment["FAKE_LAKE_LOG"] = str(log)
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
-            commands = log.read_text(encoding="utf-8")
-            self.assertIn("build +FrontierResearch", commands)
-            self.assertIn("build +ExtraModule", commands)
-            self.assertIn("env leanchecker FrontierResearch", commands)
-            self.assertIn("env leanchecker ExtraModule", commands)
+            commands = log.read_text(encoding="utf-8").splitlines()
+            self.assertIn("build +ExtraModule +FrontierResearch", commands)
+            self.assertIn("env leanchecker -v ExtraModule FrontierResearch", commands)
+
+    def test_rejects_missing_child_even_if_kernel_checker_succeeds(self) -> None:
+        with self.fixture(lake_mode="omit-child") as (root, environment):
+            child = root / "formal" / "FrontierResearch" / "Child.lean"
+            child.parent.mkdir()
+            child.touch()
+            inventory_path = root / "formal" / "audit.json"
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+            inventory["declarations"].append({
+                "name": "FrontierResearch.Child.infrastructure_smoke",
+                "module": "FrontierResearch.Child", "allowed_axioms": [],
+            })
+            inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
+            log = root / "lake.log"
+            environment["FAKE_LAKE_LOG"] = str(log)
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn("kernel replay omitted module(s): FrontierResearch.Child", result.stdout)
+            commands = log.read_text(encoding="utf-8").splitlines()
+            self.assertIn("build +FrontierResearch +FrontierResearch.Child", commands)
+            self.assertEqual([s for s in commands if "leanchecker" in s],
+                             ["env leanchecker -v FrontierResearch"])
+
+    def test_rejects_checker_failure_even_if_all_modules_were_reported(self) -> None:
+        with self.fixture(lake_mode="fail-replay") as (root, environment):
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("command failed (9): lake env leanchecker", result.stdout)
+
+    def test_rejects_target_build_failure_after_default_build(self) -> None:
+        with self.fixture(lake_mode="fail-target") as (root, environment):
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("command failed (10): lake build +FrontierResearch", result.stdout)
 
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):
