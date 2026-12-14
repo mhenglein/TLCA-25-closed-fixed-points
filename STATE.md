@@ -16,6 +16,10 @@ One exact list sends all direct tagged calls and every program passing A108 to t
 
 A132 handles repeated returns of the final argument and gives the exact two-reader size formula. Even finite A118 coverage forces one anchor label to keep arbitrary finite sets of payloads up to reduction inside applications of that anchor's class. The finite-test deduction is ordinary.
 
+14 December 2026 · [Costs after the first abstraction](research/approaches/A136.md) · [Proof](notes/inner-delay.md) · [Lean](formal/FrontierResearch/InnerDelay/Class.lean) · [Checks](reviews/A136.md)
+
+A136 proves infinitude outside a list cover with bounded costs after the first abstraction. Under finite count one fixed class would defeat every bound even after restarting the clock on each step. An ordinary example meets these obstructions with infinitely many fixed classes. The path test also gives exact cycles under the corresponding hypothesis for each period.
+
 14 December 2026 · [Curry's choice](research/approaches/A133.md) · [Proof](notes/bare-seed.md) · [Lean](formal/FrontierResearch/BareSeed/Trace.lean) · [Checks](reviews/A133.md)
 
 One list classifier gives exactly two answers on all fixed point choices with the indicated finite presentations. Curry's answer is unlisted. Infinitely many other closed fixed classes miss every productive specialization. The proofs of the label test and construction are ordinary. Lean checks the counter argument and descent with literal ends.

@@ -542,6 +542,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can finite coverage force a run with a common finite bound on distinct answers at infinitely many A083 zeros?
 
+- [A136: Comparison costs after reaching the first abstraction](../research/approaches/A136.md) (completed)
+  - Owner: unassigned
+  - Next: Can a literal classifier have a finite fixed set with an unlisted fixed class?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

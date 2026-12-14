@@ -469,6 +469,16 @@ import FrontierResearch.InterpolationKernel.Compose
 import FrontierResearch.InterpolationKernel.Bounds
 import FrontierResearch.InterpolationKernel.Limit
 import FrontierResearch.InterpolationKernel.Plain
+import FrontierResearch.InnerDelay.Carry
+import FrontierResearch.InnerDelay.Match
+import FrontierResearch.InnerDelay.Inside
+import FrontierResearch.InnerDelay.Paths
+import FrontierResearch.InnerDelay.After
+import FrontierResearch.InnerDelay.Spend
+import FrontierResearch.InnerDelay.Drop
+import FrontierResearch.InnerDelay.Class
+import FrontierResearch.InnerDelay.Escape
+import FrontierResearch.InnerDelay.Chain
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -7550,3 +7560,84 @@ import FrontierResearch.InterpolationKernel.Plain
 #print axioms FrontierResearch.InterpolationKernel.Plain.control
 #print axioms FrontierResearch.InterpolationKernel.Plain.returns
 #print axioms FrontierResearch.InterpolationKernel.Plain.single
+#print axioms FrontierResearch.InnerDelay.Carry.front
+#print axioms FrontierResearch.InnerDelay.Carry.cell
+#print axioms FrontierResearch.InnerDelay.Carry.pending
+#print axioms FrontierResearch.InnerDelay.Carry.put
+#print axioms FrontierResearch.InnerDelay.Carry.opened
+#print axioms FrontierResearch.InnerDelay.Carry.reach
+#print axioms FrontierResearch.InnerDelay.Carry.Marked
+#print axioms FrontierResearch.InnerDelay.Carry.carried
+#print axioms FrontierResearch.InnerDelay.Carry.Position
+#print axioms FrontierResearch.InnerDelay.Carry.ordinary
+#print axioms FrontierResearch.InnerDelay.Carry.locate
+#print axioms FrontierResearch.InnerDelay.Carry.never
+#print axioms FrontierResearch.InnerDelay.Match.Hit
+#print axioms FrontierResearch.InnerDelay.Match.OnStage
+#print axioms FrontierResearch.InnerDelay.Match.OnTail
+#print axioms FrontierResearch.InnerDelay.Match.Below
+#print axioms FrontierResearch.InnerDelay.Match.checkStage
+#print axioms FrontierResearch.InnerDelay.Match.parts
+#print axioms FrontierResearch.InnerDelay.Match.checkTail
+#print axioms FrontierResearch.InnerDelay.Match.inspect
+#print axioms FrontierResearch.InnerDelay.Match.matchOpen
+#print axioms FrontierResearch.InnerDelay.Inside.template
+#print axioms FrontierResearch.InnerDelay.Inside.inside
+#print axioms FrontierResearch.InnerDelay.Inside.emit
+#print axioms FrontierResearch.InnerDelay.Inside.turn
+#print axioms FrontierResearch.InnerDelay.Inside.placed
+#print axioms FrontierResearch.InnerDelay.Inside.turns
+#print axioms FrontierResearch.InnerDelay.Inside.supply
+#print axioms FrontierResearch.InnerDelay.Inside.probe
+#print axioms FrontierResearch.InnerDelay.Inside.point
+#print axioms FrontierResearch.InnerDelay.Inside.start
+#print axioms FrontierResearch.InnerDelay.Inside.run
+#print axioms FrontierResearch.InnerDelay.Inside.restart
+#print axioms FrontierResearch.InnerDelay.Inside.unfoldPoint
+#print axioms FrontierResearch.InnerDelay.Inside.fixed
+#print axioms FrontierResearch.InnerDelay.Inside.strip
+#print axioms FrontierResearch.InnerDelay.Paths.output
+#print axioms FrontierResearch.InnerDelay.Paths.first
+#print axioms FrontierResearch.InnerDelay.Paths.headExists
+#print axioms FrontierResearch.InnerDelay.Paths.skip
+#print axioms FrontierResearch.InnerDelay.Paths.Price
+#print axioms FrontierResearch.InnerDelay.Paths.pay
+#print axioms FrontierResearch.InnerDelay.Paths.somePrice
+#print axioms FrontierResearch.InnerDelay.Paths.Meets
+#print axioms FrontierResearch.InnerDelay.Paths.Near
+#print axioms FrontierResearch.InnerDelay.Paths.minimum
+#print axioms FrontierResearch.InnerDelay.Paths.Walk
+#print axioms FrontierResearch.InnerDelay.After.Covers
+#print axioms FrontierResearch.InnerDelay.After.atBinder
+#print axioms FrontierResearch.InnerDelay.After.enlarge
+#print axioms FrontierResearch.InnerDelay.After.ofInitial
+#print axioms FrontierResearch.InnerDelay.Spend.restore
+#print axioms FrontierResearch.InnerDelay.Spend.one
+#print axioms FrontierResearch.InnerDelay.Spend.spendOpen
+#print axioms FrontierResearch.InnerDelay.Spend.spent
+#print axioms FrontierResearch.InnerDelay.Drop.charge
+#print axioms FrontierResearch.InnerDelay.Drop.follow
+#print axioms FrontierResearch.InnerDelay.Drop.forced
+#print axioms FrontierResearch.InnerDelay.Drop.stepBound
+#print axioms FrontierResearch.InnerDelay.Drop.budget
+#print axioms FrontierResearch.InnerDelay.Class.distant
+#print axioms FrontierResearch.InnerDelay.Class.stop
+#print axioms FrontierResearch.InnerDelay.Class.obstruction
+#print axioms FrontierResearch.InnerDelay.Class.oneClass
+#print axioms FrontierResearch.InnerDelay.Class.localBound
+#print axioms FrontierResearch.InnerDelay.Escape.avoid
+#print axioms FrontierResearch.InnerDelay.Escape.outside
+#print axioms FrontierResearch.InnerDelay.Escape.Family
+#print axioms FrontierResearch.InnerDelay.Escape.take
+#print axioms FrontierResearch.InnerDelay.Escape.next
+#print axioms FrontierResearch.InnerDelay.Escape.grow
+#print axioms FrontierResearch.InnerDelay.Escape.keeps
+#print axioms FrontierResearch.InnerDelay.Escape.earlier
+#print axioms FrontierResearch.InnerDelay.Escape.escape
+#print axioms FrontierResearch.InnerDelay.Escape.infinite
+#print axioms FrontierResearch.InnerDelay.Chain.Continues
+#print axioms FrontierResearch.InnerDelay.Chain.free
+#print axioms FrontierResearch.InnerDelay.Chain.extend
+#print axioms FrontierResearch.InnerDelay.Chain.escapeChain
+#print axioms FrontierResearch.InnerDelay.Chain.distance
+#print axioms FrontierResearch.InnerDelay.Chain.away
