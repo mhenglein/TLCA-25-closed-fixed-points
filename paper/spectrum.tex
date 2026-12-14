@@ -21,6 +21,8 @@
 \newcommand{\lean}[2]{\href{\repo/blob/\rev/formal/FrontierResearch/Spectrum.lean\#L#1}{\texttt{#2}}}
 \newcommand{\frev}{5d108727d8c5acc5d4248368097f6aeef37276c7}
 \newcommand{\forest}[2]{\href{\repo/blob/\frev/formal/FrontierResearch/Forests.lean\#L#1}{\texttt{#2}}}
+\newcommand{\rrev}{3e67e18de3f98bbddc1fcc812f168ecd856647c9}
+\newcommand{\rowlean}[3]{\href{\repo/blob/\rrev/formal/FrontierResearch/RowSeeds/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\fix}{\operatorname{Fix}}
 \newcommand{\id}{\mathrm{I}}
 \title{A condition for all positive finite fixed-point counts}
@@ -76,7 +78,7 @@ has one solution class, $D_r$ has $2^r$. This misses three and all
 other positive integers that are not powers of two.
 
 The second equality in \eqref{rows} is extra information.
-A positive answer for these two rows would settle the entire count question. Section~4 treats the reversed singleton and gives a second construction, with an explicit gap.
+A positive answer for these two rows would settle the entire count question. Section~4 treats the reversed singleton and gives a second construction, with an explicit gap. Section~\ref{thirdrow} shows what a missing count would force on a third row.
 
 \newpage
 \section{The construction and its converse}
@@ -307,6 +309,136 @@ of $Q\,A$. We have no proof excluding this case. We also have no
 example satisfying \eqref{back}.
 
 \newpage
+\section{A test on the other rows}\label{thirdrow}
+
+Keep \eqref{back}. Call $x$ \emph{reachable} if a closed map fixing $A$
+takes $B$ to $x$. Let $\mathcal C$ be the reachable classes. Let
+$\mathcal D$ consist of the classes $y$ for which a binary expression
+$T$ has the three values
+\[
+ T(A,A)\beq A,\qquad T(B,A)\beq B,\qquad T(A,B)\beq y.
+\]
+There is no requirement at $(B,B)$. The first projection shows
+$A\in\mathcal D$. Fixing the first argument at $A$ gives
+$\mathcal D\subseteq\mathcal C$. Having $B\in\mathcal D$ means precisely
+that there is a unit at $A$.
+
+\begin{theorem}\label{third}
+If \eqref{back} holds and some positive finite count is missing,
+there exist $x,y$ with
+\[
+ x\in\mathcal C\setminus\{A,B\},\qquad
+ y\in\fix(Q\,x)\cap(\mathcal C\setminus\mathcal D).
+\]
+Thus if every reachable fixed output of every other reachable row
+belongs to $\mathcal D$, all positive finite counts occur.
+\end{theorem}
+
+The parameter $x$ must be new. The conclusion allows $y=B$.
+We prove the result by letting the row parameter vary inside a
+recursive call. When two calls are nested, the inner change affects
+the row used by the outer call.
+
+\paragraph{The selectors.}
+Choose closed normal $P,N$ with $P\,z\,N\,x\beq Q\,x\,z$.
+For clarity, encode $\lambda z x.Q\,x\,z$ by ordinary bracket abstraction
+with $\mathrm S,\mathrm K,\id$. For a variable use $\id$ on itself,
+$\mathrm K$ on a constant and $\mathrm S$ on the two abstractions of
+an application. Induction gives the substitution law without $\eta$.
+Replace application in this closed tree by a variable $a$, and the
+three leaves by variables $s,k,i$. Abstract these four variables to
+obtain $N$. Take $P=\lambda z n.n\,(\lambda u v.u v)\,\mathrm S\,\mathrm K\,\id\,z$.
+All three combinators are in normal form.
+
+Use distinct closed normal tags $t_i=\lambda z.z(z(\cdots z))$ with
+$i+1$ copies of $z$. With fresh binders put
+\begin{align*}
+ E(z)&=\lambda p b.b\,z,&
+ R_i(x,d)&=d\,t_i\,P\,N\,x,\\
+ V_i(x)&=\lambda u.E(R_i(x,u u)),&
+ L_i(x,y)&=V_i(x)\,V_i(y),\\
+ h_i(x)&=R_i(x,L_i(x,x)).
+\end{align*}
+Here $h_i$ is one expression, uniform in $x$. We have
+$R_i(x,E(z))\beq Q\,x\,z$. Unfolding the left copy first gives
+\begin{equation}\label{mix}
+ L_i(x,y)\beq E(R_i(x,L_i(y,y)))\beq E(Q\,x\,(h_i(y))).
+\end{equation}
+Indeed $L_i(y,y)\beq E(h_i(y))$. In particular $h_i(x)$ is fixed by
+$Q\,x$. Each $h_i(B)\beq A$. If any $h_i(A)\beq B$, Section~3 gives
+all counts. Otherwise every $h_i(A)\beq A$.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{third}]
+Suppose a count is missing. We show that at most one index $i$ can
+satisfy
+\begin{equation}\label{safe}
+             h_i(x)\in\mathcal D \quad (x\in\mathcal C).
+\end{equation}
+Indeed $h_i$ maps $\mathcal C$ into itself by composition, since
+$h_i(A)\beq A$. A failure of \eqref{safe} therefore gives the required
+witnesses, and neither $A$ nor $B$ can be the offending input.
+
+Suppose two different indices $i,j$ satisfy \eqref{safe}. Join
+$h_i(A)$ and $h_j(A)$ by reduction to one term $M$. On the first
+path mark the initial $L_i(A,A)$. A surviving mark encloses a whole
+$L_i(a,b)$ with $a,b$ closed reducts of $A$. In one path the
+marks are disjoint. Keep them under reduction, copying or erasing
+them with their surroundings. Inside either half only the parameter
+can reduce, since $P,N,t_i$ are normal and the head $u$ is a
+variable. A root contraction produces $E(R_i(a,L_i(b,b)))$.
+Mark just the new $L_i(b,b)$. These cases exhaust one step, including
+steps under binders. The marks are closed, so substitution never
+changes a free variable in a mark.
+
+Replace all current marks by $E(B)$. The resulting term stays
+convertible to $B$. Initially it gives $Q\,A\,B\beq B$. At an
+unfolding the two edited sides agree since
+$E(R_i(a,E(B)))\beq E(Q\,a\,B)\beq E(B)$. Other steps commute with
+replacement or disappear. Use the same procedure for $j$. At $M$
+the three terms, unchanged and edited along the two paths separately,
+are thus convertible to $A,B,B$.
+
+We must realize the three terms by \emph{one} expression at
+$(A,A),(B,A),(A,B)$. For variables and unmarked parts copy the
+syntax. Combine expressions by application and abstraction with
+fresh names. Stop on encountering a mark of either path. Suppose
+it is $L_i(a,b)$. It cannot coincide with a $j$ mark, by the literal
+tags. Any $j$ marks inside it lie in $a$ or $b$, since each such mark
+is a redex and the rest of either half contains none.
+
+Write $a',b'$ for the parameters after the $j$ edit. Both are
+reachable. Indeed use a free variable $v$ in place of $B$ in the
+inner replacements $E(v)$. At $v=A$ this restores the original
+parameters up to conversion by \eqref{mix} and $h_j(A)\beq A$.
+At $v=B$ it gives the edited parameters. All are closed on these
+inputs. Thus there is an expression with values $(A,A,a')$,
+using only its second argument. By \eqref{safe} another expression
+has values $(A,B,h_i(b'))$. Apply $Q$ pointwise to the two expressions
+and wrap the result in $E$. Its values are
+\[
+       E(A),\qquad E(B),\qquad E(Q\,a'\,(h_i(b'))).
+\]
+By \eqref{mix} these are the unchanged mark, the $i$ edit and the
+$j$ edit up to conversion. For a $j$ mark interchange the two
+arguments. This completes the construction at $M$ and gives
+$B\in\mathcal D$, contrary to Theorem~\ref{reversed}.
+\end{proof}
+
+\newpage
+\paragraph{Changing the parameter.}
+Let $H$ fix $A,B$. Apply Theorem~\ref{third} to the rows
+$Q'= \lambda z.Q(H z)$. If a count is missing, the proof gives
+$x\in\mathcal C\setminus\{A,B\}$ and a selector $k$ with
+$k(A)\beq k(B)\beq A$ such that $k(x)$ is outside $\mathcal D$ and
+fixed by $Q(H x)$. We have $H x\in\mathcal C$ by composition and
+$H x\bne B$ because $A\in\mathcal D$. If $H x\bne A$, we obtain the
+required other row within the image of $H$. But if $H x\beq A$, then
+$k(x)\beq B$. In that case the selector distinguishes two inputs
+of $H$ with the same image. One cannot drop this alternative in
+the argument. For instance, it is excluded if the only reachable
+preimage of $A$ is $A$ itself.
+
 \section{Why the two-letter table is insufficient}
 
 Let $B=\lambda u v.u$, $A=\lambda u v.v$ and $Q=\lambda x.x\,B$.
@@ -334,6 +466,7 @@ out. Ruling them out would exclude this construction alone. The
 argument supplies no reduction from an arbitrary two-class example
 to these rows.
 
+\newpage
 \section{Lean verification}
 
 The proofs use Lean 4.33.1 with finite syntax and conversion under
@@ -362,6 +495,20 @@ and disjoint sum. The declarations \forest{136}{flag},
 the unit and the remaining condition. The forest comparison is an
 ordinary counting argument. The Lean control
 \forest{262}{control} tests the reversed table with an infinite first row.
+
+For Section~\ref{thirdrow} the proof files at \texttt{3e67e18}
+use the same three inputs. See
+\rowlean{Three}{104}{Reach}, \rowlean{Three}{107}{Room},
+\rowlean{Call}{87}{mixed}, \rowlean{Call}{92}{choice},
+\rowlean{Trace}{135}{marked}, \rowlean{Trace}{186}{Edit.across},
+\rowlean{Overlap}{44}{overlap} and \rowlean{Overlap}{74}{twoTags}.
+The combined results are \rowlean{Necessary}{49}{outside},
+\rowlean{Necessary}{57}{sufficient} and
+\rowlean{Necessary}{71}{imageOrSplit}.
+The control \rowlean{Necessary}{103}{gates} checks a positive and
+a negative instance of $B\in\mathcal D$ without assuming the rows.
+We have no example of \eqref{back} and no proof that
+Theorem~\ref{third} forces a contradiction.
 
 \begin{thebibliography}{9}
 \small
