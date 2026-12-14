@@ -2874,6 +2874,63 @@
       "reviews": [
         "reviews/A089.md"
       ]
+    },
+    {
+      "id": "A090",
+      "title": "When repeated application reaches the data",
+      "status": "completed",
+      "path": "research/approaches/A090.md",
+      "owner": "unassigned",
+      "next_step": "Can a reversing map for an exact classifier bring each zero into the data at some depth?",
+      "depends_on": [
+        "C016",
+        "A071",
+        "A077",
+        "A083"
+      ],
+      "evidence": [
+        "notes/feedback-return.md",
+        "formal/FrontierResearch/FeedbackReturn/Orbit.lean",
+        "formal/FrontierResearch/FeedbackReturn/Range.lean",
+        "formal/FrontierResearch/FeedbackReturn/Delay.lean",
+        "formal/FrontierResearch/FeedbackReturn/Count.lean",
+        "formal/FrontierResearch/FeedbackReturn/Copy.lean",
+        "formal/FrontierResearch/FeedbackReturn/Descent.lean",
+        "formal/FrontierResearch/FeedbackReturn/Stack.lean",
+        "formal/FrontierResearch/FeedbackReturn/General.lean",
+        "formal/FrontierResearch/FeedbackReturn/Checks.lean",
+        "formal/FrontierResearch/FeedbackReturn/Test.lean",
+        "formal/FrontierResearch/FeedbackReturn/Cutoff.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A090.md"
+      ]
+    },
+    {
+      "id": "A091",
+      "title": "One zero for every family with two symmetric values",
+      "status": "completed",
+      "path": "research/approaches/A091.md",
+      "owner": "unassigned",
+      "next_step": "Can comparing two words with opposite actions exclude a map that passes every individual symmetry test?",
+      "depends_on": [
+        "A090",
+        "A071",
+        "A077",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WideTest/Two.lean",
+        "formal/FrontierResearch/WideTest/Mixed.lean",
+        "formal/FrontierResearch/WideTest/Limit.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A090.md"
+      ]
     }
   ]
 }

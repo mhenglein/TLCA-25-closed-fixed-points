@@ -201,6 +201,20 @@ import FrontierResearch.OpenProbe.Boundary
 import FrontierResearch.OpenProbe.Cases
 import FrontierResearch.OpenProbe.Observer
 import FrontierResearch.OpenProbe.Readout
+import FrontierResearch.FeedbackReturn.Orbit
+import FrontierResearch.FeedbackReturn.Range
+import FrontierResearch.FeedbackReturn.Delay
+import FrontierResearch.FeedbackReturn.Count
+import FrontierResearch.FeedbackReturn.Copy
+import FrontierResearch.FeedbackReturn.Descent
+import FrontierResearch.FeedbackReturn.Stack
+import FrontierResearch.FeedbackReturn.General
+import FrontierResearch.FeedbackReturn.Checks
+import FrontierResearch.FeedbackReturn.Test
+import FrontierResearch.FeedbackReturn.Cutoff
+import FrontierResearch.WideTest.Two
+import FrontierResearch.WideTest.Mixed
+import FrontierResearch.WideTest.Limit
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -4062,3 +4076,195 @@ import FrontierResearch.OpenProbe.Readout
 #print axioms FrontierResearch.OpenProbe.Readout.tags
 #print axioms FrontierResearch.OpenProbe.Readout.finiteRange
 #print axioms FrontierResearch.OpenProbe.Readout.evaluated
+
+#print axioms FrontierResearch.FeedbackReturn.Orbit.cell
+#print axioms FrontierResearch.FeedbackReturn.Orbit.state
+#print axioms FrontierResearch.FeedbackReturn.Orbit.block
+#print axioms FrontierResearch.FeedbackReturn.Orbit.half
+#print axioms FrontierResearch.FeedbackReturn.Orbit.call
+#print axioms FrontierResearch.FeedbackReturn.Orbit.step
+#print axioms FrontierResearch.FeedbackReturn.Orbit.run
+#print axioms FrontierResearch.FeedbackReturn.Orbit.stateSub
+#print axioms FrontierResearch.FeedbackReturn.Orbit.blockSub
+#print axioms FrontierResearch.FeedbackReturn.Orbit.first
+#print axioms FrontierResearch.FeedbackReturn.Orbit.second
+#print axioms FrontierResearch.FeedbackReturn.Orbit.advance
+#print axioms FrontierResearch.FeedbackReturn.Orbit.advances
+#print axioms FrontierResearch.FeedbackReturn.Orbit.stepCongr
+#print axioms FrontierResearch.FeedbackReturn.Orbit.runCongr
+#print axioms FrontierResearch.FeedbackReturn.Orbit.plus
+#print axioms FrontierResearch.FeedbackReturn.Orbit.tailEq
+#print axioms FrontierResearch.FeedbackReturn.Orbit.traceLast
+#print axioms FrontierResearch.FeedbackReturn.Orbit.last
+#print axioms FrontierResearch.FeedbackReturn.Orbit.Comparable
+#print axioms FrontierResearch.FeedbackReturn.Orbit.descend
+#print axioms FrontierResearch.FeedbackReturn.Orbit.kernel
+#print axioms FrontierResearch.FeedbackReturn.Orbit.Start
+#print axioms FrontierResearch.FeedbackReturn.Orbit.starts
+#print axioms FrontierResearch.FeedbackReturn.Range.Slot
+#print axioms FrontierResearch.FeedbackReturn.Range.tick
+#print axioms FrontierResearch.FeedbackReturn.Range.labelAt
+#print axioms FrontierResearch.FeedbackReturn.Range.finish
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide
+#print axioms FrontierResearch.FeedbackReturn.Range.wide
+#print axioms FrontierResearch.FeedbackReturn.Range.op
+#print axioms FrontierResearch.FeedbackReturn.Range.applyWide
+#print axioms FrontierResearch.FeedbackReturn.Range.applyOp
+#print axioms FrontierResearch.FeedbackReturn.Range.labelCongr
+#print axioms FrontierResearch.FeedbackReturn.Range.finishCongr
+#print axioms FrontierResearch.FeedbackReturn.Range.onPair
+#print axioms FrontierResearch.FeedbackReturn.Range.rangeWide
+#print axioms FrontierResearch.FeedbackReturn.Range.slotStep
+#print axioms FrontierResearch.FeedbackReturn.Range.slotRun
+#print axioms FrontierResearch.FeedbackReturn.Range.Slot.turn
+#print axioms FrontierResearch.FeedbackReturn.Range.comm
+#print axioms FrontierResearch.FeedbackReturn.Range.commRun
+#print axioms FrontierResearch.FeedbackReturn.Range.commFinish
+#print axioms FrontierResearch.FeedbackReturn.Range.stable
+#print axioms FrontierResearch.FeedbackReturn.Range.Due
+#print axioms FrontierResearch.FeedbackReturn.Range.Clock
+#print axioms FrontierResearch.FeedbackReturn.Range.scheduled
+#print axioms FrontierResearch.FeedbackReturn.Range.reaches
+#print axioms FrontierResearch.FeedbackReturn.Range.allReach
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide.move
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide.turn
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide.slot
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide.finish
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide.fixed
+#print axioms FrontierResearch.FeedbackReturn.Range.Wide.stays
+#print axioms FrontierResearch.FeedbackReturn.Range.fixed
+#print axioms FrontierResearch.FeedbackReturn.Delay.notId
+#print axioms FrontierResearch.FeedbackReturn.Delay.periodic
+#print axioms FrontierResearch.FeedbackReturn.Delay.repeatWide
+#print axioms FrontierResearch.FeedbackReturn.Delay.initial
+#print axioms FrontierResearch.FeedbackReturn.Delay.meet
+#print axioms FrontierResearch.FeedbackReturn.Delay.base
+#print axioms FrontierResearch.FeedbackReturn.Delay.startTag
+#print axioms FrontierResearch.FeedbackReturn.Delay.startBase
+#print axioms FrontierResearch.FeedbackReturn.Delay.separate
+#print axioms FrontierResearch.FeedbackReturn.Delay.tailOne
+#print axioms FrontierResearch.FeedbackReturn.Delay.tailAll
+#print axioms FrontierResearch.FeedbackReturn.Delay.symmetric
+#print axioms FrontierResearch.FeedbackReturn.Delay.hitDue
+#print axioms FrontierResearch.FeedbackReturn.Delay.early
+#print axioms FrontierResearch.FeedbackReturn.Delay.unbounded
+#print axioms FrontierResearch.FeedbackReturn.Count.Path
+#print axioms FrontierResearch.FeedbackReturn.Count.pathOp
+#print axioms FrontierResearch.FeedbackReturn.Count.pathAfter
+#print axioms FrontierResearch.FeedbackReturn.Count.oriented
+#print axioms FrontierResearch.FeedbackReturn.Count.pathWide
+#print axioms FrontierResearch.FeedbackReturn.Count.allPaths
+#print axioms FrontierResearch.FeedbackReturn.Count.noBound
+#print axioms FrontierResearch.FeedbackReturn.Count.fixedAfter
+#print axioms FrontierResearch.FeedbackReturn.Count.turnHit
+#print axioms FrontierResearch.FeedbackReturn.Count.fixedSource
+#print axioms FrontierResearch.FeedbackReturn.Count.allFixed
+#print axioms FrontierResearch.FeedbackReturn.Count.diagonalDistinct
+#print axioms FrontierResearch.FeedbackReturn.Count.freeze
+#print axioms FrontierResearch.FeedbackReturn.Count.applyFreeze
+#print axioms FrontierResearch.FeedbackReturn.Count.retract
+#print axioms FrontierResearch.FeedbackReturn.Copy.Zeros
+#print axioms FrontierResearch.FeedbackReturn.Copy.start
+#print axioms FrontierResearch.FeedbackReturn.Copy.copy
+#print axioms FrontierResearch.FeedbackReturn.Copy.applyCopy
+#print axioms FrontierResearch.FeedbackReturn.Copy.outCopy
+#print axioms FrontierResearch.FeedbackReturn.Copy.inside
+#print axioms FrontierResearch.FeedbackReturn.Copy.exactCopy
+#print axioms FrontierResearch.FeedbackReturn.Copy.dataStep
+#print axioms FrontierResearch.FeedbackReturn.Copy.dataCount
+#print axioms FrontierResearch.FeedbackReturn.Copy.misses
+#print axioms FrontierResearch.FeedbackReturn.Copy.leaks
+#print axioms FrontierResearch.FeedbackReturn.Copy.omegaNoFixed
+#print axioms FrontierResearch.FeedbackReturn.Descent.noCall
+#print axioms FrontierResearch.FeedbackReturn.Descent.noPairId
+#print axioms FrontierResearch.FeedbackReturn.Descent.noCross
+#print axioms FrontierResearch.FeedbackReturn.Descent.descend
+#print axioms FrontierResearch.FeedbackReturn.Descent.oldData
+#print axioms FrontierResearch.FeedbackReturn.Descent.oldRange
+#print axioms FrontierResearch.FeedbackReturn.Descent.Barrier
+#print axioms FrontierResearch.FeedbackReturn.Descent.noFirst
+#print axioms FrontierResearch.FeedbackReturn.Descent.noLaws
+#print axioms FrontierResearch.FeedbackReturn.Descent.noHit
+#print axioms FrontierResearch.FeedbackReturn.Stack.layer
+#print axioms FrontierResearch.FeedbackReturn.Stack.applyLayer
+#print axioms FrontierResearch.FeedbackReturn.Stack.zeros
+#print axioms FrontierResearch.FeedbackReturn.Stack.layerExact
+#print axioms FrontierResearch.FeedbackReturn.Stack.layerBarrier
+#print axioms FrontierResearch.FeedbackReturn.Stack.stack
+#print axioms FrontierResearch.FeedbackReturn.Stack.stackOk
+#print axioms FrontierResearch.FeedbackReturn.Stack.seedZero
+#print axioms FrontierResearch.FeedbackReturn.Stack.seedBarrier
+#print axioms FrontierResearch.FeedbackReturn.Stack.instanceOne
+#print axioms FrontierResearch.FeedbackReturn.General.Acts
+#print axioms FrontierResearch.FeedbackReturn.General.Reaches
+#print axioms FrontierResearch.FeedbackReturn.General.power
+#print axioms FrontierResearch.FeedbackReturn.General.powerApply
+#print axioms FrontierResearch.FeedbackReturn.General.Acts.stays
+#print axioms FrontierResearch.FeedbackReturn.General.Acts.even
+#print axioms FrontierResearch.FeedbackReturn.General.Acts.fixedAnchor
+#print axioms FrontierResearch.FeedbackReturn.General.advanceRange
+#print axioms FrontierResearch.FeedbackReturn.General.bound
+#print axioms FrontierResearch.FeedbackReturn.General.criterion
+#print axioms FrontierResearch.FeedbackReturn.General.counts
+#print axioms FrontierResearch.FeedbackReturn.General.noCollapse
+#print axioms FrontierResearch.FeedbackReturn.General.persistent
+#print axioms FrontierResearch.FeedbackReturn.Checks.U
+#print axioms FrontierResearch.FeedbackReturn.Checks.V
+#print axioms FrontierResearch.FeedbackReturn.Checks.maps
+#print axioms FrontierResearch.FeedbackReturn.Checks.both
+#print axioms FrontierResearch.FeedbackReturn.Checks.good
+#print axioms FrontierResearch.FeedbackReturn.Checks.pair
+#print axioms FrontierResearch.FeedbackReturn.Checks.inject
+#print axioms FrontierResearch.FeedbackReturn.Checks.exchange
+#print axioms FrontierResearch.FeedbackReturn.Checks.proper
+#print axioms FrontierResearch.FeedbackReturn.Checks.noEventual
+#print axioms FrontierResearch.FeedbackReturn.Checks.word
+#print axioms FrontierResearch.FeedbackReturn.Checks.cons
+#print axioms FrontierResearch.FeedbackReturn.Checks.Allowed
+#print axioms FrontierResearch.FeedbackReturn.Checks.action
+#print axioms FrontierResearch.FeedbackReturn.Checks.noWord
+#print axioms FrontierResearch.FeedbackReturn.Test.tuple
+#print axioms FrontierResearch.FeedbackReturn.Test.cert
+#print axioms FrontierResearch.FeedbackReturn.Test.made
+#print axioms FrontierResearch.FeedbackReturn.Test.made.left
+#print axioms FrontierResearch.FeedbackReturn.Test.made.right
+#print axioms FrontierResearch.FeedbackReturn.Test.made.fixed
+#print axioms FrontierResearch.FeedbackReturn.Test.made.term
+#print axioms FrontierResearch.FeedbackReturn.Test.made.ap
+#print axioms FrontierResearch.FeedbackReturn.Test.made.eq
+#print axioms FrontierResearch.FeedbackReturn.Test.cert.both
+#print axioms FrontierResearch.FeedbackReturn.Test.oneTest
+#print axioms FrontierResearch.FeedbackReturn.Test.request
+#print axioms FrontierResearch.FeedbackReturn.Test.checks
+#print axioms FrontierResearch.FeedbackReturn.Test.tested
+#print axioms FrontierResearch.FeedbackReturn.Test.ask
+#print axioms FrontierResearch.FeedbackReturn.Cutoff.FixPair
+#print axioms FrontierResearch.FeedbackReturn.Cutoff.impossible
+#print axioms FrontierResearch.FeedbackReturn.Cutoff.oneZero
+#print axioms FrontierResearch.FeedbackReturn.Cutoff.powersAnchor
+#print axioms FrontierResearch.FeedbackReturn.Cutoff.uniform
+#print axioms FrontierResearch.WideTest.Two.pattern
+#print axioms FrontierResearch.WideTest.Two.check
+#print axioms FrontierResearch.WideTest.Two.positive
+#print axioms FrontierResearch.WideTest.Two.impossible
+#print axioms FrontierResearch.WideTest.Two.TestAt
+#print axioms FrontierResearch.WideTest.Two.choose
+#print axioms FrontierResearch.WideTest.Mixed.select
+#print axioms FrontierResearch.WideTest.Mixed.selectAt
+#print axioms FrontierResearch.WideTest.Mixed.duplicate
+#print axioms FrontierResearch.WideTest.Mixed.dupAt
+#print axioms FrontierResearch.WideTest.Mixed.family
+#print axioms FrontierResearch.WideTest.Mixed.atZ
+#print axioms FrontierResearch.WideTest.Mixed.covers
+#print axioms FrontierResearch.WideTest.Mixed.indexed
+#print axioms FrontierResearch.WideTest.Mixed.cutoff
+#print axioms FrontierResearch.WideTest.Mixed.outside
+#print axioms FrontierResearch.WideTest.Mixed.proper
+#print axioms FrontierResearch.WideTest.Mixed.constant
+#print axioms FrontierResearch.WideTest.Limit.fromSymmetry
+#print axioms FrontierResearch.WideTest.Limit.symmetric
+#print axioms FrontierResearch.WideTest.Limit.acts
+#print axioms FrontierResearch.WideTest.Limit.everyFamily
+#print axioms FrontierResearch.WideTest.Limit.mixed
+#print axioms FrontierResearch.WideTest.Limit.reflectsEntry
+#print axioms FrontierResearch.WideTest.Limit.noEntry

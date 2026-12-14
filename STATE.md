@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Delayed entry](research/approaches/A090.md) · [Simultaneous test](research/approaches/A091.md) · [Counterexample to the converse](formal/FrontierResearch/WideTest/Limit.lean#L31) · [Checks](reviews/A090.md)
+
+For exact data with two symmetric classes, a reversing map that eventually takes every closed input into the data would have two fixed classes in total. A single hit on a selected input forces asymmetry on a whole family of tests at every later step. Yet one exact example passes all those symmetry tests from step one and admits no new inputs at any step. Another construction has eventual entry only into a wider set with infinitely many fixed classes. [The required entry property](research/approaches/A090.md#scope-and-next-question) stays open.
+
 14 December 2026 · [Two-sided composition](research/claims/C032.md) · [Working paper](output/pdf/composition.pdf) · [LaTeX](paper/composition.tex) · [Lean](formal/FrontierResearch/OpenProbe/Cases.lean#L12) · [Review](reviews/A089.md)
 
 If no power of F or R erases a free input, λh x.F(h(R x)) has countably infinitely many closed fixed classes. If some power of R erases, we recover the original count for F. If some power of F erases, there is just one class. At R = I, distinct fixed functions may agree on every closed input. [The lead's remaining question](research/approaches/A089.md#next-question) requires a way to use two distinct F-fixed points.

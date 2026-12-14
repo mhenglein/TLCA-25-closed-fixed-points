@@ -362,6 +362,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can two distinct fixed classes of F be used to read different F-fixed values from a single family of fixed functions?
 
+- [A090: When repeated application reaches the data](../research/approaches/A090.md) (completed)
+  - Owner: unassigned
+  - Next: Can a reversing map for an exact classifier bring each zero into the data at some depth?
+
+- [A091: One zero for every family with two symmetric values](../research/approaches/A091.md) (completed)
+  - Owner: unassigned
+  - Next: Can comparing two words with opposite actions exclude a map that passes every individual symmetry test?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

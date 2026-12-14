@@ -476,3 +476,9 @@ One additional equation can impose prescribed identifications on all acceptable 
 14 December 2026 · [#123](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/123) · [C032](claims/C032.md) · [Paper](../output/pdf/composition.pdf) · [Independent checks](../reviews/A089.md)
 
 [The finite reduction](approaches/A089.md) compares two substitutions into the same path, keeping the replacements at surviving recursive calls identical. It classifies fixed functions of λh x.F(h(R x)) relative to F. Next test whether two different F-fixed classes allow a closed map from these functions into F-fixed points that distinguishes two members of a closed family. Agreement on every closed argument alone does not give the open reduction.
+
+### A090 and A091 · Eventual entry and asymmetry
+
+14 December 2026 · [#122](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) · [#125](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/125) · [Checks](../reviews/A090.md)
+
+[Repeated application](approaches/A090.md) gives the required count if one exact classifier admits reversal and entry for every zero. [The simultaneous test](approaches/A091.md) shows that the first hit at one selected zero has consequences for all indices. The linked classifier of A071 passes all the individual asymmetry tests while missing every outside input forever. Test the stronger inequalities between opposite words under the same hypotheses. Keep [#124](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124) on possible maps between label ranges separate.
