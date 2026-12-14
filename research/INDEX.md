@@ -562,6 +562,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can evaluation in an injective context at a missed anchor force a closed tag while respecting the slot obstruction?
 
+- [A146: Closed parameters in a non-erasing expression](../research/approaches/A146.md) (completed)
+  - Owner: unassigned
+  - Next: Can simultaneous exact instances and the plain fixed representative exclude a return with arbitrarily advanced parameter leaves?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

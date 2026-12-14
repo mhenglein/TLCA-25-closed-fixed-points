@@ -3347,6 +3347,35 @@
       ]
     },
     {
+      "id": "A146",
+      "title": "Closed parameters in a non-erasing expression",
+      "status": "completed",
+      "path": "research/approaches/A146.md",
+      "owner": "unassigned",
+      "next_step": "Can simultaneous exact instances and the plain fixed representative exclude a return with arbitrarily advanced parameter leaves?",
+      "depends_on": [
+        "A073",
+        "A107",
+        "C001",
+        "C007",
+        "C017",
+        "C025"
+      ],
+      "evidence": [
+        "notes/passive-parameters.md",
+        "formal/FrontierResearch/PassiveParameters/Frames.lean",
+        "formal/FrontierResearch/PassiveParameters/Preserve.lean",
+        "formal/FrontierResearch/PassiveParameters/Project.lean",
+        "formal/FrontierResearch/PassiveParameters/Collapse.lean",
+        "formal/FrontierResearch/PassiveParameters/Budget.lean",
+        "formal/FrontierResearch/PassiveParameters/Finite.lean",
+        "formal/FrontierResearch/PassiveParameters/Controls.lean"
+      ],
+      "reviews": [
+        "reviews/A146.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

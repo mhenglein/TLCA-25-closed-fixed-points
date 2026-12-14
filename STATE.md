@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Closed parameters in a non-erasing expression](research/approaches/A146.md) · [Proof](notes/passive-parameters.md) · [Lean](formal/FrontierResearch/PassiveParameters/Finite.lean) · [Checks](reviews/A146.md)
+
+A finite test gives infinitely many fixed classes for λI expressions with closed zero parameters, including arbitrary terms stored inside the indicated marks. An ordinary extension treats parameters never called in open iterations. Without the test, finite count would require one parameter to display a whole recursive call with replaceable inputs.
+
 14 December 2026 · [Equations at a free fixed point](research/approaches/A140.md) · [Proof](notes/open-fixed-equations.md) · [Lean](formal/FrontierResearch/OpenFixedEquations/Runs.lean) · [Checks](reviews/A140.md)
 
 A uniform tagged call tests equations at every open solution. On the auxiliary image obtained by precomposing with that call, two local tests imply a retraction. At any positive n those tests eventually fail throughout an A118 run. The implication to the original data is open.
