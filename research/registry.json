@@ -3419,6 +3419,27 @@
       ]
     },
     {
+      "id": "A145",
+      "title": "Selector cycles and predictions for varying returns on slots",
+      "status": "completed",
+      "path": "research/approaches/A145.md",
+      "owner": "unassigned",
+      "next_step": "For Y = Bᵢ x outside the data, can any closed h return x at Y and R x at R Y? Can one force such a pair or show all returns are quiet on these slots?",
+      "depends_on": [
+        "C016",
+        "A062",
+        "A118",
+        "A135",
+        "A141"
+      ],
+      "evidence": [
+        "notes/slot-returns.md"
+      ],
+      "reviews": [
+        "reviews/A145.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",

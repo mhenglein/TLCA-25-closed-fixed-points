@@ -574,6 +574,25 @@ import FrontierResearch.LiteralCoverage.Moving
 import FrontierResearch.LiteralCoverage.Diagonal
 import FrontierResearch.LiteralCoverage.Forks
 import FrontierResearch.LiteralCoverage.Tail
+import FrontierResearch.SlotReturns.Reset
+import FrontierResearch.SlotReturns.Program
+import FrontierResearch.SlotReturns.Mask
+import FrontierResearch.SlotReturns.Units
+import FrontierResearch.SlotReturns.Change
+import FrontierResearch.SlotReturns.Rows
+import FrontierResearch.SlotReturns.Demand
+import FrontierResearch.SlotReturns.Pace
+import FrontierResearch.SlotReturns.Avoid
+import FrontierResearch.SlotReturns.Limit
+import FrontierResearch.SlotReturns.Schedule
+import FrontierResearch.SlotReturns.Genuine
+import FrontierResearch.SlotReturns.Fiber
+import FrontierResearch.SlotReturns.Perturb
+import FrontierResearch.SlotReturns.Selector
+import FrontierResearch.SlotReturns.Scatter
+import FrontierResearch.SlotReturns.Cancel
+import FrontierResearch.SlotReturns.Branches
+import FrontierResearch.SlotReturns.Cycles
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8717,3 +8736,164 @@ import FrontierResearch.LiteralCoverage.Tail
 #print axioms FrontierResearch.LiteralCoverage.Tail.early
 #print axioms FrontierResearch.LiteralCoverage.Tail.every
 #print axioms FrontierResearch.LiteralCoverage.Tail.late
+#print axioms FrontierResearch.SlotReturns.Reset.anchor
+#print axioms FrontierResearch.SlotReturns.Reset.cong
+#print axioms FrontierResearch.SlotReturns.Reset.reflect
+#print axioms FrontierResearch.SlotReturns.Reset.same
+#print axioms FrontierResearch.SlotReturns.Reset.test
+#print axioms FrontierResearch.SlotReturns.Reset.cancelFirst
+#print axioms FrontierResearch.SlotReturns.Reset.cancelSecond
+#print axioms FrontierResearch.SlotReturns.Reset.side
+#print axioms FrontierResearch.SlotReturns.Reset.mark
+#print axioms FrontierResearch.SlotReturns.Reset.either
+#print axioms FrontierResearch.SlotReturns.Reset.isDefault
+#print axioms FrontierResearch.SlotReturns.Reset.read
+#print axioms FrontierResearch.SlotReturns.Program.Exp
+#print axioms FrontierResearch.SlotReturns.Program.Code
+#print axioms FrontierResearch.SlotReturns.Program.input
+#print axioms FrontierResearch.SlotReturns.Program.self
+#print axioms FrontierResearch.SlotReturns.Program.lit
+#print axioms FrontierResearch.SlotReturns.Program.apply
+#print axioms FrontierResearch.SlotReturns.Program.pair
+#print axioms FrontierResearch.SlotReturns.Program.tag
+#print axioms FrontierResearch.SlotReturns.Program.data
+#print axioms FrontierResearch.SlotReturns.Program.feed
+#print axioms FrontierResearch.SlotReturns.Program.feedAt
+#print axioms FrontierResearch.SlotReturns.Program.tie
+#print axioms FrontierResearch.SlotReturns.Mask.Listed
+#print axioms FrontierResearch.SlotReturns.Mask.wires
+#print axioms FrontierResearch.SlotReturns.Mask.coded
+#print axioms FrontierResearch.SlotReturns.Mask.short
+#print axioms FrontierResearch.SlotReturns.Mask.gate
+#print axioms FrontierResearch.SlotReturns.Mask.circuit
+#print axioms FrontierResearch.SlotReturns.Mask.reset
+#print axioms FrontierResearch.SlotReturns.Mask.identify
+#print axioms FrontierResearch.SlotReturns.Units.UnitAt
+#print axioms FrontierResearch.SlotReturns.Units.row
+#print axioms FrontierResearch.SlotReturns.Units.Units
+#print axioms FrontierResearch.SlotReturns.Units.distinctRows
+#print axioms FrontierResearch.SlotReturns.Units.neutral
+#print axioms FrontierResearch.SlotReturns.Units.replace
+#print axioms FrontierResearch.SlotReturns.Units.protect
+#print axioms FrontierResearch.SlotReturns.Units.covers
+#print axioms FrontierResearch.SlotReturns.Units.other
+#print axioms FrontierResearch.SlotReturns.Units.fresh
+#print axioms FrontierResearch.SlotReturns.Change.signal
+#print axioms FrontierResearch.SlotReturns.Change.combine
+#print axioms FrontierResearch.SlotReturns.Change.coded
+#print axioms FrontierResearch.SlotReturns.Change.lands
+#print axioms FrontierResearch.SlotReturns.Change.skip
+#print axioms FrontierResearch.SlotReturns.Change.agrees
+#print axioms FrontierResearch.SlotReturns.Change.atRow
+#print axioms FrontierResearch.SlotReturns.Rows.room
+#print axioms FrontierResearch.SlotReturns.Rows.missed
+#print axioms FrontierResearch.SlotReturns.Rows.Response
+#print axioms FrontierResearch.SlotReturns.Rows.response
+#print axioms FrontierResearch.SlotReturns.Rows.changes
+#print axioms FrontierResearch.SlotReturns.Rows.separate
+#print axioms FrontierResearch.SlotReturns.Demand.requests
+#print axioms FrontierResearch.SlotReturns.Demand.Meets
+#print axioms FrontierResearch.SlotReturns.Demand.Lands
+#print axioms FrontierResearch.SlotReturns.Demand.Fails
+#print axioms FrontierResearch.SlotReturns.Demand.meets
+#print axioms FrontierResearch.SlotReturns.Demand.cancelAfter
+#print axioms FrontierResearch.SlotReturns.Demand.choose
+#print axioms FrontierResearch.SlotReturns.Pace.Tends
+#print axioms FrontierResearch.SlotReturns.Pace.pull
+#print axioms FrontierResearch.SlotReturns.Pace.above
+#print axioms FrontierResearch.SlotReturns.Pace.many
+#print axioms FrontierResearch.SlotReturns.Pace.maximum
+#print axioms FrontierResearch.SlotReturns.Pace.slow
+#print axioms FrontierResearch.SlotReturns.Avoid.search
+#print axioms FrontierResearch.SlotReturns.Avoid.loses
+#print axioms FrontierResearch.SlotReturns.Avoid.Misses
+#print axioms FrontierResearch.SlotReturns.Avoid.Free
+#print axioms FrontierResearch.SlotReturns.Avoid.bound
+#print axioms FrontierResearch.SlotReturns.Avoid.thin
+#print axioms FrontierResearch.SlotReturns.Avoid.denies
+#print axioms FrontierResearch.SlotReturns.Limit.Settles
+#print axioms FrontierResearch.SlotReturns.Limit.Imitates
+#print axioms FrontierResearch.SlotReturns.Limit.same
+#print axioms FrontierResearch.SlotReturns.Limit.runs
+#print axioms FrontierResearch.SlotReturns.Limit.pullMeets
+#print axioms FrontierResearch.SlotReturns.Limit.initial
+#print axioms FrontierResearch.SlotReturns.Limit.defeat
+#print axioms FrontierResearch.SlotReturns.Limit.ordinary
+#print axioms FrontierResearch.SlotReturns.Limit.adapt
+#print axioms FrontierResearch.SlotReturns.Limit.passes
+#print axioms FrontierResearch.SlotReturns.Schedule.Ready
+#print axioms FrontierResearch.SlotReturns.Schedule.prepare
+#print axioms FrontierResearch.SlotReturns.Schedule.noReturn
+#print axioms FrontierResearch.SlotReturns.Schedule.criterion
+#print axioms FrontierResearch.SlotReturns.Genuine.Few
+#print axioms FrontierResearch.SlotReturns.Genuine.Actual
+#print axioms FrontierResearch.SlotReturns.Genuine.recurrent
+#print axioms FrontierResearch.SlotReturns.Genuine.varies
+#print axioms FrontierResearch.SlotReturns.Genuine.iffFew
+#print axioms FrontierResearch.SlotReturns.Fiber.Scarce
+#print axioms FrontierResearch.SlotReturns.Fiber.scarce
+#print axioms FrontierResearch.SlotReturns.Fiber.test
+#print axioms FrontierResearch.SlotReturns.Fiber.constant
+#print axioms FrontierResearch.SlotReturns.Fiber.Quiet
+#print axioms FrontierResearch.SlotReturns.Fiber.quiet
+#print axioms FrontierResearch.SlotReturns.Fiber.invariant
+#print axioms FrontierResearch.SlotReturns.Perturb.Maps
+#print axioms FrontierResearch.SlotReturns.Perturb.AllUnits
+#print axioms FrontierResearch.SlotReturns.Perturb.errorAt
+#print axioms FrontierResearch.SlotReturns.Perturb.respects
+#print axioms FrontierResearch.SlotReturns.Perturb.shift
+#print axioms FrontierResearch.SlotReturns.Perturb.variation
+#print axioms FrontierResearch.SlotReturns.Perturb.agreement
+#print axioms FrontierResearch.SlotReturns.Perturb.forced
+#print axioms FrontierResearch.SlotReturns.Perturb.firstRaw
+#print axioms FrontierResearch.SlotReturns.Perturb.secondRaw
+#print axioms FrontierResearch.SlotReturns.Perturb.clear
+#print axioms FrontierResearch.SlotReturns.Perturb.rigid
+#print axioms FrontierResearch.SlotReturns.Selector.excludes
+#print axioms FrontierResearch.SlotReturns.Selector.alpha
+#print axioms FrontierResearch.SlotReturns.Selector.source
+#print axioms FrontierResearch.SlotReturns.Selector.reply
+#print axioms FrontierResearch.SlotReturns.Selector.selector
+#print axioms FrontierResearch.SlotReturns.Selector.unique
+#print axioms FrontierResearch.SlotReturns.Selector.feedback
+#print axioms FrontierResearch.SlotReturns.Selector.unfoldAt
+#print axioms FrontierResearch.SlotReturns.Selector.whenAlpha
+#print axioms FrontierResearch.SlotReturns.Selector.fixedIff
+#print axioms FrontierResearch.SlotReturns.Selector.singleton
+#print axioms FrontierResearch.SlotReturns.Selector.manyAnswers
+#print axioms FrontierResearch.SlotReturns.Scatter.Diff
+#print axioms FrontierResearch.SlotReturns.Scatter.Family
+#print axioms FrontierResearch.SlotReturns.Scatter.differs
+#print axioms FrontierResearch.SlotReturns.Scatter.spreads
+#print axioms FrontierResearch.SlotReturns.Scatter.reject
+#print axioms FrontierResearch.SlotReturns.Scatter.Exclude
+#print axioms FrontierResearch.SlotReturns.Scatter.finitely
+#print axioms FrontierResearch.SlotReturns.Scatter.Lost
+#print axioms FrontierResearch.SlotReturns.Scatter.AllLate
+#print axioms FrontierResearch.SlotReturns.Scatter.undo
+#print axioms FrontierResearch.SlotReturns.Scatter.scatter
+#print axioms FrontierResearch.SlotReturns.Scatter.noRepresentative
+#print axioms FrontierResearch.SlotReturns.Scatter.noSchedule
+#print axioms FrontierResearch.SlotReturns.Scatter.runs
+#print axioms FrontierResearch.SlotReturns.Scatter.alternative
+#print axioms FrontierResearch.SlotReturns.Cancel.record
+#print axioms FrontierResearch.SlotReturns.Cancel.atPair
+#print axioms FrontierResearch.SlotReturns.Cancel.dataIff
+#print axioms FrontierResearch.SlotReturns.Cancel.evaluate
+#print axioms FrontierResearch.SlotReturns.Cancel.injective
+#print axioms FrontierResearch.SlotReturns.Branches.Preserves
+#print axioms FrontierResearch.SlotReturns.Branches.node
+#print axioms FrontierResearch.SlotReturns.Branches.sourceMap
+#print axioms FrontierResearch.SlotReturns.Branches.nodeMap
+#print axioms FrontierResearch.SlotReturns.Branches.diagonal
+#print axioms FrontierResearch.SlotReturns.Branches.off
+#print axioms FrontierResearch.SlotReturns.Branches.outside
+#print axioms FrontierResearch.SlotReturns.Branches.separate
+#print axioms FrontierResearch.SlotReturns.Branches.noBack
+#print axioms FrontierResearch.SlotReturns.Branches.preserves
+#print axioms FrontierResearch.SlotReturns.Branches.periods
+#print axioms FrontierResearch.SlotReturns.Branches.implement
+#print axioms FrontierResearch.SlotReturns.Cycles.walk
+#print axioms FrontierResearch.SlotReturns.Cycles.factor
+#print axioms FrontierResearch.SlotReturns.Cycles.closedIff
+#print axioms FrontierResearch.SlotReturns.Cycles.anyCycle
