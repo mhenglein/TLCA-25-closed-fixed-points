@@ -522,6 +522,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can projection follow repeated consumption and return of a hidden argument?
 
+- [A133: Recognizing Curry's choice at a list classifier](../research/approaches/A133.md) (completed)
+  - Owner: unassigned
+  - Next: Is equality to Curry's choice decidable given only the symmetric fixed point equation at a free head?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
