@@ -22375,6 +22375,248 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.periodSearch",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.Bad",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.searchBad",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.delayed",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.history",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.firstIter",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.coordIter",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.pairIter",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.column",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.pack",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.cell",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.previous",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.Cycles",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.assign",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.SafeRows",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.matchTime",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.realize",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.independent",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.prescribed",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.finite",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.Collision",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.infinite",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.stationary",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.Orbit",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.cover",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.protectOrbit",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.phase",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.atTime",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.beyond",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.finitePeriodic",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.locks",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.selectable",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.swapControl",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PeriodicRows.incompatible",
+      "module": "FrontierResearch.PeriodicRows",
+      "allowed_axioms": []
     }
   ]
 }
