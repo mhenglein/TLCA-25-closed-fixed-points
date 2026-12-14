@@ -220,7 +220,7 @@ which $J(T(A,A))$ is fixed by $Q\,A$.
 We use the following collision lemma from the project's
 \href{\repo/blob/\frev/output/pdf/probes.pdf}{left inverse paper,
 equation (1) and Sections~5--8}. For every closed $F$ there is a
-sequence $(S_i)$ of closed fixed points. If $S_i\beq S_j$ with $i\ne j$,
+sequence $(S_i)_{i\ge 0}$ of closed fixed points. If $S_i\beq S_j$ with $i\ne j$,
 then for each sufficiently large positive $d$ some binary term $T$
 satisfies
 \[
@@ -268,10 +268,11 @@ and one at $B$. In the second line either head is available at either
 parameter. From $A$ both heads lead to $A$. From $B$ the next
 parameter equals the chosen head.
 
-Inductively, after $n$ steps we can obtain $(2^n,k)$ for every
-$1\le k\le 2^n$. At zero steps $k=1$. From level $n$ the first line
+Inductively, at level $r$ we can obtain $(2^r,k)$ for every
+$1\le k\le 2^r$. At zero steps $k=1$. From level $r$ the first line
 covers the lower half of the new interval and the second line adds
-$2^n$, giving its upper half. Now take the resulting family at $B$.
+$2^r$, giving its upper half. For a target $n$ take $2^r\ge n$,
+construct $(2^r,n)$ and use that family at $B$.
 \end{proof}
 
 \paragraph{Example.}
@@ -345,9 +346,9 @@ For clarity, encode $\lambda z x.Q\,x\,z$ by ordinary bracket abstraction
 with $\mathrm S,\mathrm K,\id$. For a variable use $\id$ on itself,
 $\mathrm K$ on a constant and $\mathrm S$ on the two abstractions of
 an application. Induction gives the substitution law without $\eta$.
-Replace application in this closed tree by a variable $a$, and the
-three leaves by variables $s,k,i$. Abstract these four variables to
-obtain $N$. Take $P=\lambda z n.n\,(\lambda u v.u v)\,\mathrm S\,\mathrm K\,\id\,z$.
+Encode a node $UV$ as $a\,\widehat U\,\widehat V$ and the leaves
+by $s,k,i$. Abstract $a,s,k,i$ in order to obtain $N$. Only variables
+head applications in this code, so it is normal. Take $P=\lambda z n.n\,(\lambda u v.u v)\,\mathrm S\,\mathrm K\,\id\,z$.
 All three combinators are in normal form.
 
 Use distinct closed normal tags $t_i=\lambda z.z(z(\cdots z))$ with
@@ -359,7 +360,7 @@ $i+1$ copies of $z$. With fresh binders put
  L_i(x,y)&=V_i(x)\,V_i(y),\\
  h_i(x)&=R_i(x,L_i(x,x)).
 \end{align*}
-Here $h_i$ is one expression, uniform in $x$. We have
+Thus $h_i=\lambda x.R_i(x,L_i(x,x))$ is closed. We have
 $R_i(x,E(z))\beq Q\,x\,z$. Unfolding the left copy first gives
 \begin{equation}\label{mix}
  L_i(x,y)\beq E(R_i(x,L_i(y,y)))\beq E(Q\,x\,(h_i(y))).
@@ -369,60 +370,105 @@ $Q\,x$. Each $h_i(B)\beq A$. If any $h_i(A)\beq B$, Section~3 gives
 all counts. Otherwise every $h_i(A)\beq A$.
 
 \newpage
-\begin{proof}[Proof of Theorem~\ref{third}]
-Suppose a count is missing. We show that at most one index $i$ can
-satisfy
-\begin{equation}\label{safe}
-             h_i(x)\in\mathcal D \quad (x\in\mathcal C).
-\end{equation}
-Indeed $h_i$ maps $\mathcal C$ into itself by composition, since
-$h_i(A)\beq A$. A failure of \eqref{safe} therefore gives the required
-witnesses, and neither $A$ nor $B$ can be the offending input.
+\paragraph{Following one reduction.}
+An $i$-mark designates an occurrence of $L_i(a,b)$ with $a,b$ closed
+and convertible to $A$. Marks of one index on one path must be
+disjoint. The $i$-edit replaces all its marks simultaneously by $E(B)$.
 
-Suppose two different indices $i,j$ satisfy \eqref{safe}. Join
-$h_i(A)$ and $h_j(A)$ by reduction to one term $M$. On the first
-path mark the initial $L_i(A,A)$. A surviving mark encloses a whole
-$L_i(a,b)$ with $a,b$ closed reducts of $A$. In one path the
-marks are disjoint. Keep them under reduction, copying or erasing
-them with their surroundings. Inside either half only the parameter
-can reduce, since $P,N,t_i$ are normal and the head $u$ is a
-variable. A root contraction produces $E(R_i(a,L_i(b,b)))$.
-Mark just the new $L_i(b,b)$. These cases exhaust one step, including
-steps under binders. The marks are closed, so substitution never
-changes a free variable in a mark.
+\begin{lemma}\label{marks}
+Every reduct $M$ of $R_i(A,L_i(A,A))$ admits an $i$-marking whose
+edit is convertible to $B$.
+\end{lemma}
+\begin{proof}
+Start at $R_i(A,L_i(A,A))$ with the displayed call marked. Its edit
+gives $Q\,A\,B\beq B$. Induct along the reduction, keeping the edited term unchanged
+up to conversion.
 
-Replace all current marks by $E(B)$. The resulting term stays
-convertible to $B$. Initially it gives $Q\,A\,B\beq B$. At an
-unfolding the two edited sides agree since
-$E(R_i(a,E(B)))\beq E(Q\,a\,B)\beq E(B)$. Other steps commute with
-replacement or disappear. Use the same procedure for $j$. At $M$
-the three terms, unchanged and edited along the two paths separately,
-are thus convertible to $A,B,B$.
-
-We must realize the three terms by \emph{one} expression at
-$(A,A),(B,A),(A,B)$. For variables and unmarked parts copy the
-syntax. Combine expressions by application and abstraction with
-fresh names. Stop on encountering a mark of either path. Suppose
-it is $L_i(a,b)$. It cannot coincide with a $j$ mark, by the literal
-tags. Any $j$ marks inside it lie in $a$ or $b$, since each such mark
-is a redex and the rest of either half contains none.
-
-Write $a',b'$ for the parameters after the $j$ edit. Both are
-reachable. Indeed use a free variable $v$ in place of $B$ in the
-inner replacements $E(v)$. At $v=A$ this restores the original
-parameters up to conversion by \eqref{mix} and $h_j(A)\beq A$.
-At $v=B$ it gives the edited parameters. All are closed on these
-inputs. Thus there is an expression with values $(A,A,a')$,
-using only its second argument. By \eqref{safe} another expression
-has values $(A,B,h_i(b'))$. Apply $Q$ pointwise to the two expressions
-and wrap the result in $E$. Its values are
+A disjoint step remains the same step after editing. Inside a
+marked half, only its parameter can reduce. Indeed the head $u$ in
+$u\,u\,t_i\,P\,N$ is a variable and all three closed arguments are
+normal. The surrounding abstractions and $b$-headed application
+in $E$ add no redex. The parameter stays closed and convertible
+to $A$, and the edit hides the step. At the root of a mark,
 \[
-       E(A),\qquad E(B),\qquad E(Q\,a'\,(h_i(b'))).
+ L_i(a,b)\longrightarrow E(R_i(a,L_i(b,b))).
 \]
-By \eqref{mix} these are the unchanged mark, the $i$ edit and the
-$j$ edit up to conversion. For a $j$ mark interchange the two
-arguments. This completes the construction at $M$ and gives
-$B\in\mathcal D$, contrary to Theorem~\ref{reversed}.
+Mark only the new call. The new edit is
+$E(R_i(a,E(B)))\beq E(Q\,a\,B)\beq E(B)$.
+
+Finally a contraction enclosing marks substitutes an argument into
+a body. Carry the marks of the body and copy the argument marks to
+each substituted occurrence, possibly none. Marked terms are closed,
+so no substituted occurrence lies inside a body mark. These copies
+are disjoint. Since the replacement $E(B)$ is also closed, editing
+before substitution gives exactly the result of editing afterwards,
+up to bound names. This proves the induction under binders as well.
+\end{proof}
+
+\paragraph{Combining two markings.}
+Suppose a count is missing, so $h_i(A)\beq A$ for every $i$.
+Call an index safe if
+\begin{equation}\label{safe}
+                h_i(x)\in\mathcal D \quad (x\in\mathcal C).
+\end{equation}
+
+\begin{lemma}\label{glue}
+Let $i\ne j$ be safe. Give a term $M$ separate $i$- and $j$-markings,
+allowing overlap between the two systems. Write $M_i,M_j$ for their
+separate edits. With fresh variables $r,s$ there is an expression
+$W(r,s)$ such that
+\[
+ W(A,A)\beq M,\qquad W(B,A)\beq M_i,\qquad W(A,B)\beq M_j.
+\]
+Apart from $r,s$, only free variables of $M$ are needed.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Induct on the syntax of $M$. At a root unmarked by both systems,
+keep a variable, apply the two expressions given by induction for an
+application, or abstract the expression for the body. In the last
+case rename the binder away from $r,s$ first. The three substitutions
+are closed, so they commute with this abstraction. Congruence gives
+the three equalities, even in a surrounding open term.
+
+At a marked root take $M=L_i(a,b)$. A $j$-mark cannot occupy
+the same root since the literal normal tags differ. Every $j$-mark
+is a redex. The normality argument of Lemma~\ref{marks} puts every
+strictly internal redex in $a$ or $b$, irrespective of its history.
+There are no further $i$-marks inside this one.
+
+Write $a',b'$ for the parameters after the $j$-edit. For $d=a,b$
+let $G_d=\lambda v.d_v$ where $d_v$ replaces each internal $j$-mark
+in $d$ by $E(v)$, with $v$ fresh. Each such mark $L_j(c,e)$ has
+$c,e\beq A$. By \eqref{mix} it is convertible to
+$E(Q\,A\,(h_j(A)))\beq E(A)$. Thus $G_d A\beq d\beq A$ and
+$G_d B\beq d'$. Both new parameters are reachable.
+
+By safety choose $U(r,s)$ giving $A,B,h_i(b')$ in the three cases.
+Take
+\[
+                 W(r,s)=E\bigl(Q\,(G_a s)\,(U(r,s))\bigr).
+\]
+The first value is $E(Q\,A\,A)\beq E(A)\beq L_i(a,b)$ by
+\eqref{mix} and $h_i(A)\beq A$. The second is
+$E(Q\,A\,B)\beq E(B)$. The third is
+$E(Q\,a'\,(h_i(b')))\beq L_i(a',b')$, exactly the other edit up to
+conversion. At a $j$-root exchange the indices and then $r,s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{third}]
+Take two distinct safe indices $i,j$. The starting terms of
+Lemma~\ref{marks} both convert to $A$, so confluence gives a join. At the common reduct the two edits from
+Lemma~\ref{marks} each give $B$. Lemma~\ref{glue} therefore realizes
+$A,B,B$, giving a unit at $A$. Theorem~\ref{reversed} rules this out
+when a count is missing.
+
+Thus all but at most one index fail \eqref{safe}. For any failure
+take its input $x$ and $y=h_i(x)$. Composition shows
+$y\in\mathcal C$ since $h_i(A)\beq A$. Both letters map to
+$A\in\mathcal D$, so $x$ differs from both. Nothing here separates
+the outputs of different failed indices.
 \end{proof}
 
 \newpage
@@ -487,6 +533,8 @@ family uses the normal forms $\lambda x.x(x(\cdots x))$ with different
 numbers of occurrences of $x$. The file constructs the chains and
 checks the implications. It does not construct a witness to \eqref{rows}.
 
+The collision lemma is
+\href{\repo/blob/\rrev/formal/FrontierResearch/Probes.lean\#L344}{\texttt{Probes.axes}}.
 For Section~4, at revision \texttt{5d10872},
 \forest{35}{solutions} and \forest{54}{sum} check the pair decomposition
 and disjoint sum. The declarations \forest{136}{flag},
@@ -501,7 +549,8 @@ use the same three inputs. See
 \rowlean{Three}{104}{Reach}, \rowlean{Three}{107}{Room},
 \rowlean{Call}{87}{mixed}, \rowlean{Call}{92}{choice},
 \rowlean{Trace}{135}{marked}, \rowlean{Trace}{186}{Edit.across},
-\rowlean{Overlap}{44}{overlap} and \rowlean{Overlap}{74}{twoTags}.
+\rowlean{Overlap}{44}{overlap},
+\rowlean{Overlap}{59}{overlay} and \rowlean{Overlap}{74}{twoTags}.
 The combined results are \rowlean{Necessary}{49}{outside},
 \rowlean{Necessary}{57}{sufficient} and
 \rowlean{Necessary}{71}{imageOrSplit}.
