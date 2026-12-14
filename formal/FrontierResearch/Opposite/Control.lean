@@ -66,7 +66,7 @@ theorem many (c : Realizes n C) (pos : 0 < n) (h : Acts C H true) (s : Stable C 
 
 /-- For the very same selected zero, no depth works if a first-label map
     exists. It suffices to have the displayed fixedness for one mixed input. -/
-theorem prevents (c : Realizes n C) (z : Guard n C Z) (d : a ≠ b)
+theorem prevents (c : Realizes n C)
     (x : WideTest.Two.TestAt C (pointAt C a) (pointAt C b) Z X)
     {U : Closed} (u₁ : Compare.Reads C U) (h : Acts C H true)
     (i : Nat) (s : Fixed H (H ·ₗ testInput C Z i)) (k : Nat) :
