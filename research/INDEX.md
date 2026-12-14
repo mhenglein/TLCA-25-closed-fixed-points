@@ -462,6 +462,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can another closed extension of the two-anchor shift have no fixed point on the complement?
 
+- [A116: Preserving fixed classes and amplifying proper periods](../research/approaches/A116.md) (completed)
+  - Owner: unassigned
+  - Next: Can a change to the one-block test yield a unique fixed class and a nonempty finite family of two-cycles?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

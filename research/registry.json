@@ -3584,6 +3584,33 @@
       "reviews": [
         "reviews/A115.md"
       ]
+    },
+    {
+      "id": "A116",
+      "title": "Preserving fixed classes and amplifying proper periods",
+      "status": "completed",
+      "path": "research/approaches/A116.md",
+      "owner": "unassigned",
+      "next_step": "Can a change to the one-block test yield a unique fixed class and a nonempty finite family of two-cycles?",
+      "depends_on": [
+        "C010",
+        "C021",
+        "A010",
+        "A105",
+        "A109"
+      ],
+      "evidence": [
+        "notes/period-amplification.md",
+        "formal/FrontierResearch/PeriodAmplification/Book.lean",
+        "formal/FrontierResearch/PeriodAmplification/Base.lean",
+        "formal/FrontierResearch/PeriodAmplification/Cell.lean",
+        "formal/FrontierResearch/PeriodAmplification/Packets.lean",
+        "formal/FrontierResearch/PeriodAmplification/Cycle.lean",
+        "formal/FrontierResearch/PeriodAmplification/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A116.md"
+      ]
     }
   ]
 }

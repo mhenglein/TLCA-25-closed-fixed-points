@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Preserving fixed classes and amplifying proper periods](research/approaches/A116.md) · [Proof](notes/period-amplification.md) · [Lean](formal/FrontierResearch/PeriodAmplification/Main.lean) · [Checks](reviews/A116.md)
+
+One closed transformation sends every F to an injection with the same fixed count. The new operator has a cycle of length m > 1 exactly when some nonfixed input returns at time m under F. Then it has infinitely many such cycles, even when the original input returned sooner. Taking powers of this construction cannot raise the fixed count to a larger finite number.
+
 14 December 2026 · [Two fixed classes on a union of components](research/approaches/A115.md) · [Proof](notes/represented-actions.md) · [Lean](formal/FrontierResearch/RepresentedActions/Main.lean) · [Checks](reviews/A115.md)
 
 A closed injection realizes the two-anchor shift on a c.e. set D with no incoming edges. It has infinitely many extra fixed classes. One can arrange for a single proper c.e. set to cover all inputs ever entering D under any closed replacement agreeing on D. The same obstruction applies to a specific exact two-slot classifier. A replacement could still have no fixed class outside D. Lean uses explicit list, algebraic and search hypotheses. The instances are ordinary arguments.

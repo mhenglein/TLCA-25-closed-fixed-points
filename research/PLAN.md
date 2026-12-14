@@ -616,3 +616,9 @@ Allow program columns of declared modulus, collapsing exactly the gcd-one direct
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7698114086) · [Result](approaches/A115.md) · [Review](../reviews/A115.md)
 
 Add unary and binary calls to the literal list and descend on common reducts. Test retractions by finite selection at a binary operation with readable solution cycles. Transfer to the two-slot range and test entry at arbitrary times, including zeros. Can an extension have no fixed point on the components it leaves outside?
+
+### A116 · Preserving fixed classes and amplifying proper periods
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7698212133) · [Result](approaches/A116.md) · [Review](../reviews/A116.md)
+
+Make a single block of periodic inputs whose first component stays fixed. Put a marker on one phase of a stream and test every comparison of cells by following successive tails. Can a proper cycle survive over a fixed projection if the exceptional set is reduced?
