@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Prescribed labels](research/approaches/A093.md) · [Proof](notes/label-fibers.md) · [Lean test](formal/FrontierResearch/LabelFibers/Exclusion.lean#L89) · [Checks](reviews/A093.md)
+
+One classifier allows a map that reaches every required label, including the exceptional one, but gives the wrong answer at the prescribed input. On this classifier even changing both maps cannot satisfy the two return laws. One proposed swap fixes infinitely many classes and the other fixes just one. [Lean also rules out](formal/FrontierResearch/EntryTest.lean#L52) sending even one of a family of probes to data while fixing the two specified data, under the list hypotheses. Other classifiers remain open.
+
 14 December 2026 · [Comparing opposite actions](research/approaches/A092.md) · [Lean test](formal/FrontierResearch/Opposite/Compare.lean#L64) · [Scope and checks](reviews/A092.md)
 
 One map fixes the data and a second reverses them. Eventual entry forces their outputs to differ on a family of inputs after a common depth. We constructed a reversal that passes every single-output asymmetry test from step one, yet agrees with the identity on every later image of the mixed inputs. It has countably infinitely many fixed classes. The list construction is an ordinary proof. Lean checks the implications under stated hypotheses.

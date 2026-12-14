@@ -488,3 +488,9 @@ One additional equation can impose prescribed identifications on all acceptable 
 14 December 2026 · [#126](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/126) · [Proof](approaches/A092.md) · [Checks](../reviews/A092.md)
 
 The further test in [#122, §2](../notes/feedback-return.md#2-a-uniform-cutoff-for-symmetry) can exclude a map passing all individual asymmetry tests. Given a first-label map, one protected mixed input whose first image is fixed already prevents the selected zero from entering. Next look for a reversal which passes all comparisons by opposite maps from some common depth, and check for a permanent miss on a different input.
+
+### A093 · Prescribed inputs and labels
+
+14 December 2026 · [#124](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124#issuecomment-7687969992) · [Result](approaches/A093.md) · [Checks](../reviews/A093.md)
+
+After [the one-label counterexample](../notes/label-fibers.md#6-a-single-classifier-with-two-different-pairs-of-maps), require the right answers at both symmetric data and the specified sequence Z(dᵢ) from one pair with joint answers everywhere. A choice of different input slots for each label is insufficient. Keep the separate [opposite-action comparison](approaches/A092.md) conditional on its own hypotheses. [#127](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/127) first tests the two specified symmetric data for the same classifier.

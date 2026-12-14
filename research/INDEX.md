@@ -374,6 +374,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a reversal with a first-label map pass all opposite-action comparisons from a common depth while some input misses forever?
 
+- [A093: A correct label at the wrong input](../research/approaches/A093.md) (completed)
+  - Owner: unassigned
+  - Next: Can one pair reach the right labels at the two prescribed data of its own classifier and then throughout the family of A093?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

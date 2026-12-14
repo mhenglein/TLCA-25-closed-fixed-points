@@ -4,7 +4,7 @@
 
 **Q001 remains open.** All inputs and solutions below are closed unless a proof explicitly introduces a free test variable. Equality of classes means β-conversion. A sequence of different terms alone does not establish infinitely many classes. The [issue log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the exact integrated main commit and its public verification separately from the earlier branch checks.
 
-[Current integration](#opposite-actions) · [Response trees](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
+[Current integration](#prescribed-labels) · [Opposite actions](#opposite-actions) · [Response trees](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
 
 ## Scope and ownership at the first review
 
@@ -181,6 +181,12 @@ The proofs are pinned independently of the later work. The [shared readback](A09
 
 ## Opposite actions
 
-14 December 2026 · Lead [#126](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/126) · [A092](../research/approaches/A092.md) · [ordinary proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/da8216946bc7e26139eef2a5e42381e5af1d3949) · [Lean](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/660c7e3f22e35848736a773ca754112cbb112e43) · [verification](A092.md) · [integration log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99).
+14 December 2026 · Lead [#126](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/126) · [A092](../research/approaches/A092.md) · [first draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/da8216946bc7e26139eef2a5e42381e5af1d3949) · [revised proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6bed33ac8fa80477d85f568ebc4d9b53ac291715) · [Lean](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/660c7e3f22e35848736a773ca754112cbb112e43) · [verification](A092.md) · [integration log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99).
 
 The [previous update](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7687911395) integrated the one-output test. A different literal list now passes that test at every positive depth but fails the comparison of two opposite actions, even at one fixed index. It has two fixed classes on its data and infinitely many outside. The lead keeps [#122](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) open for actual entry. The [label-range work](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124) remains separate.
+
+## Prescribed labels
+
+14 December 2026 · [#124](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124#issuecomment-7687969992) · [d36c54f](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/d36c54f2fb26fd560929afb01ebff7f9cc478d2f) · [A093](../research/approaches/A093.md) · [independent checks](A093.md) · [main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99).
+
+The return-laws worker released the note and 16 LabelFibers modules. The lead checked the distinction between a label attained somewhere and its value at a specified datum. The combined list has a unique fixed class for the second swap and infinitely many for the first. [The return-laws worker](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/127) first tests the two prescribed symmetric data on the same classifier. The [lead's separate #122 question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122) concerns entry into exact data. [EntryTest](../formal/FrontierResearch/EntryTest.lean) applies the general reader argument of #126 to the no-hit result of #124. It does not use the signed example of #126.

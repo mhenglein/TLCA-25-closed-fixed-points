@@ -2956,6 +2956,38 @@
       "reviews": [
         "reviews/A092.md"
       ]
+    },
+    {
+      "id": "A093",
+      "title": "A correct label at the wrong input",
+      "status": "completed",
+      "path": "research/approaches/A093.md",
+      "owner": "unassigned",
+      "next_step": "Can one pair reach the right labels at the two prescribed data of its own classifier and then throughout the family of A093?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A057",
+        "A076",
+        "A083",
+        "A087",
+        "A092"
+      ],
+      "evidence": [
+        "notes/label-fibers.md",
+        "formal/FrontierResearch/LabelFibers/FixedInputs.lean",
+        "formal/FrontierResearch/LabelFibers/Plate.lean",
+        "formal/FrontierResearch/LabelFibers/Hybrid.lean",
+        "formal/FrontierResearch/LabelFibers/Escapes.lean",
+        "formal/FrontierResearch/LabelFibers/ReturnTest.lean",
+        "formal/FrontierResearch/LabelFibers/Exclusion.lean",
+        "formal/FrontierResearch/EntryTest.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A093.md"
+      ]
     }
   ]
 }
