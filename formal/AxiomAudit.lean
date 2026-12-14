@@ -479,6 +479,16 @@ import FrontierResearch.InnerDelay.Drop
 import FrontierResearch.InnerDelay.Class
 import FrontierResearch.InnerDelay.Escape
 import FrontierResearch.InnerDelay.Chain
+import FrontierResearch.RotatingSeeds.Tracks
+import FrontierResearch.RotatingSeeds.Heights
+import FrontierResearch.RotatingSeeds.Spine
+import FrontierResearch.RotatingSeeds.Forced
+import FrontierResearch.RotatingSeeds.Shell
+import FrontierResearch.RotatingSeeds.Origin
+import FrontierResearch.RotatingSeeds.Trace
+import FrontierResearch.RotatingSeeds.Partition
+import FrontierResearch.RotatingSeeds.Pending
+import FrontierResearch.RotatingSeeds.Colors
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -7641,3 +7651,92 @@ import FrontierResearch.InnerDelay.Chain
 #print axioms FrontierResearch.InnerDelay.Chain.escapeChain
 #print axioms FrontierResearch.InnerDelay.Chain.distance
 #print axioms FrontierResearch.InnerDelay.Chain.away
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Stamp
+#print axioms FrontierResearch.RotatingSeeds.Tracks.newAt
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Data
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Roots
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Readout
+#print axioms FrontierResearch.RotatingSeeds.Tracks.copied
+#print axioms FrontierResearch.RotatingSeeds.Tracks.back
+#print axioms FrontierResearch.RotatingSeeds.Tracks.turns
+#print axioms FrontierResearch.RotatingSeeds.Tracks.rotation
+#print axioms FrontierResearch.RotatingSeeds.Heights.Flow
+#print axioms FrontierResearch.RotatingSeeds.Heights.grow
+#print axioms FrontierResearch.RotatingSeeds.Heights.bound
+#print axioms FrontierResearch.RotatingSeeds.Heights.unit
+#print axioms FrontierResearch.RotatingSeeds.Heights.exactRate
+#print axioms FrontierResearch.RotatingSeeds.Spine.row
+#print axioms FrontierResearch.RotatingSeeds.Spine.slot
+#print axioms FrontierResearch.RotatingSeeds.Spine.read
+#print axioms FrontierResearch.RotatingSeeds.Spine.reconstruct
+#print axioms FrontierResearch.RotatingSeeds.Spine.fill
+#print axioms FrontierResearch.RotatingSeeds.Spine.equal
+#print axioms FrontierResearch.RotatingSeeds.Spine.parameters
+#print axioms FrontierResearch.RotatingSeeds.Spine.pattern
+#print axioms FrontierResearch.RotatingSeeds.Spine.supply
+#print axioms FrontierResearch.RotatingSeeds.Spine.head
+#print axioms FrontierResearch.RotatingSeeds.Forced.Program
+#print axioms FrontierResearch.RotatingSeeds.Forced.Run
+#print axioms FrontierResearch.RotatingSeeds.Forced.each
+#print axioms FrontierResearch.RotatingSeeds.Forced.form
+#print axioms FrontierResearch.RotatingSeeds.Forced.advance
+#print axioms FrontierResearch.RotatingSeeds.Forced.entire
+#print axioms FrontierResearch.RotatingSeeds.Forced.forced
+#print axioms FrontierResearch.RotatingSeeds.Shell.History
+#print axioms FrontierResearch.RotatingSeeds.Shell.Tree
+#print axioms FrontierResearch.RotatingSeeds.Shell.plain
+#print axioms FrontierResearch.RotatingSeeds.Shell.padding
+#print axioms FrontierResearch.RotatingSeeds.Shell.top
+#print axioms FrontierResearch.RotatingSeeds.Shell.old
+#print axioms FrontierResearch.RotatingSeeds.Shell.prior
+#print axioms FrontierResearch.RotatingSeeds.Shell.mark
+#print axioms FrontierResearch.RotatingSeeds.Shell.erase
+#print axioms FrontierResearch.RotatingSeeds.Shell.fill
+#print axioms FrontierResearch.RotatingSeeds.Shell.row
+#print axioms FrontierResearch.RotatingSeeds.Shell.find
+#print axioms FrontierResearch.RotatingSeeds.Shell.valid
+#print axioms FrontierResearch.RotatingSeeds.Shell.unmark
+#print axioms FrontierResearch.RotatingSeeds.Shell.eraseFill
+#print axioms FrontierResearch.RotatingSeeds.Shell.eraseRow
+#print axioms FrontierResearch.RotatingSeeds.Shell.read
+#print axioms FrontierResearch.RotatingSeeds.Origin.root
+#print axioms FrontierResearch.RotatingSeeds.Origin.inherited
+#print axioms FrontierResearch.RotatingSeeds.Origin.Copy
+#print axioms FrontierResearch.RotatingSeeds.Origin.atRoot
+#print axioms FrontierResearch.RotatingSeeds.Origin.through
+#print axioms FrontierResearch.RotatingSeeds.Origin.output
+#print axioms FrontierResearch.RotatingSeeds.Trace.Stream
+#print axioms FrontierResearch.RotatingSeeds.Trace.program
+#print axioms FrontierResearch.RotatingSeeds.Trace.data
+#print axioms FrontierResearch.RotatingSeeds.Trace.Steps
+#print axioms FrontierResearch.RotatingSeeds.Trace.roots
+#print axioms FrontierResearch.RotatingSeeds.Trace.bound
+#print axioms FrontierResearch.RotatingSeeds.Trace.run
+#print axioms FrontierResearch.RotatingSeeds.Trace.recognized
+#print axioms FrontierResearch.RotatingSeeds.Partition.out
+#print axioms FrontierResearch.RotatingSeeds.Partition.Next
+#print axioms FrontierResearch.RotatingSeeds.Partition.Cut
+#print axioms FrontierResearch.RotatingSeeds.Partition.endpoints
+#print axioms FrontierResearch.RotatingSeeds.Partition.Below
+#print axioms FrontierResearch.RotatingSeeds.Partition.along
+#print axioms FrontierResearch.RotatingSeeds.Partition.late
+#print axioms FrontierResearch.RotatingSeeds.Partition.avoid
+#print axioms FrontierResearch.RotatingSeeds.Partition.separate
+#print axioms FrontierResearch.RotatingSeeds.Pending.forget
+#print axioms FrontierResearch.RotatingSeeds.Pending.supply
+#print axioms FrontierResearch.RotatingSeeds.Pending.stuck
+#print axioms FrontierResearch.RotatingSeeds.Pending.Delivers
+#print axioms FrontierResearch.RotatingSeeds.Pending.joined
+#print axioms FrontierResearch.RotatingSeeds.Pending.pair
+#print axioms FrontierResearch.RotatingSeeds.Pending.replace
+#print axioms FrontierResearch.RotatingSeeds.Pending.before
+#print axioms FrontierResearch.RotatingSeeds.Pending.deliver
+#print axioms FrontierResearch.RotatingSeeds.Colors.Excludes
+#print axioms FrontierResearch.RotatingSeeds.Colors.advance
+#print axioms FrontierResearch.RotatingSeeds.Colors.both
+#print axioms FrontierResearch.RotatingSeeds.Colors.Miss
+#print axioms FrontierResearch.RotatingSeeds.Colors.fallback
+#print axioms FrontierResearch.RotatingSeeds.Colors.Sides
+#print axioms FrontierResearch.RotatingSeeds.Colors.early
+#print axioms FrontierResearch.RotatingSeeds.Colors.cutOf
+#print axioms FrontierResearch.RotatingSeeds.Colors.distinct

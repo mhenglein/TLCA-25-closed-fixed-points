@@ -546,6 +546,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a literal classifier have a finite fixed set with an unlisted fixed class?
 
+- [A138: Prescribing which fixed point choices agree](../research/approaches/A138.md) (completed)
+  - Owner: unassigned
+  - Next: Can one recognize the rotating choices using only a symmetric proof at a free head?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
