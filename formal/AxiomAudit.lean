@@ -605,6 +605,8 @@ import FrontierResearch.GuardedOccurrences.Copies
 import FrontierResearch.GuardedOccurrences.Relevant
 import FrontierResearch.GuardedOccurrences.Control
 import FrontierResearch.GuardedOccurrences.Observers
+import FrontierResearch.GuardedOccurrences.Terminal
+import FrontierResearch.GuardedOccurrences.Align
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -9020,3 +9022,28 @@ import FrontierResearch.GuardedOccurrences.Observers
 #print axioms FrontierResearch.GuardedOccurrences.Observers.escape
 #print axioms FrontierResearch.GuardedOccurrences.Observers.nonrecurrent
 #print axioms FrontierResearch.GuardedOccurrences.Observers.test
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.tip
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.tipClosed
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.project
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.fill
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.pullLast
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.zeros
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.ActsOn
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.ActsOn.after
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.ActsOn.notVar
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.Starts
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.acts
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.tipForm
+#print axioms FrontierResearch.GuardedOccurrences.Terminal.lastBinder
+#print axioms FrontierResearch.GuardedOccurrences.Align.Hits
+#print axioms FrontierResearch.GuardedOccurrences.Align.Hits.after
+#print axioms FrontierResearch.GuardedOccurrences.Align.align
+#print axioms FrontierResearch.GuardedOccurrences.Align.common
+#print axioms FrontierResearch.GuardedOccurrences.Align.finalSub
+#print axioms FrontierResearch.GuardedOccurrences.Align.alternatives
+#print axioms FrontierResearch.GuardedOccurrences.Align.EndsAt
+#print axioms FrontierResearch.GuardedOccurrences.Align.EndCopy
+#print axioms FrontierResearch.GuardedOccurrences.Align.list
+#print axioms FrontierResearch.GuardedOccurrences.Align.different
+#print axioms FrontierResearch.GuardedOccurrences.Align.normalEnd
+#print axioms FrontierResearch.GuardedOccurrences.Align.tags
