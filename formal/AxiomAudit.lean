@@ -388,6 +388,9 @@ import FrontierResearch.UniformViews.Axes
 import FrontierResearch.UniformViews.Transfer
 import FrontierResearch.UniformViews.Main
 import FrontierResearch.UniformViews.Cone
+import FrontierResearch.FirstUses.Labels
+import FrontierResearch.FirstUses.Rows
+import FrontierResearch.FirstUses.Enclosure
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6563,3 +6566,46 @@ import FrontierResearch.UniformViews.Cone
 #print axioms FrontierResearch.UniformViews.Cone.allTimes
 #print axioms FrontierResearch.UniformViews.Cone.allViews
 #print axioms FrontierResearch.UniformViews.Cone.infinite
+#print axioms FrontierResearch.FirstUses.Labels.W
+#print axioms FrontierResearch.FirstUses.Labels.cat
+#print axioms FrontierResearch.FirstUses.Labels.height
+#print axioms FrontierResearch.FirstUses.Labels.width
+#print axioms FrontierResearch.FirstUses.Labels.read
+#print axioms FrontierResearch.FirstUses.Labels.subst
+#print axioms FrontierResearch.FirstUses.Labels.Bounded
+#print axioms FrontierResearch.FirstUses.Labels.heightCat
+#print axioms FrontierResearch.FirstUses.Labels.lower
+#print axioms FrontierResearch.FirstUses.Labels.upper
+#print axioms FrontierResearch.FirstUses.Labels.heightRead
+#print axioms FrontierResearch.FirstUses.Labels.readLt
+#print axioms FrontierResearch.FirstUses.Labels.right
+#print axioms FrontierResearch.FirstUses.Labels.left
+#print axioms FrontierResearch.FirstUses.Labels.place
+#print axioms FrontierResearch.FirstUses.Labels.order
+#print axioms FrontierResearch.FirstUses.Labels.image
+#print axioms FrontierResearch.FirstUses.Labels.preimage
+#print axioms FrontierResearch.FirstUses.Rows.Chain
+#print axioms FrontierResearch.FirstUses.Rows.present
+#print axioms FrontierResearch.FirstUses.Rows.long
+#print axioms FrontierResearch.FirstUses.Rows.before
+#print axioms FrontierResearch.FirstUses.Rows.after
+#print axioms FrontierResearch.FirstUses.Rows.reflectOrder
+#print axioms FrontierResearch.FirstUses.Rows.move
+#print axioms FrontierResearch.FirstUses.Rows.walk
+#print axioms FrontierResearch.FirstUses.Rows.Split
+#print axioms FrontierResearch.FirstUses.Rows.twoSides
+#print axioms FrontierResearch.FirstUses.Rows.eitherWay
+#print axioms FrontierResearch.FirstUses.Rows.broad
+#print axioms FrontierResearch.FirstUses.Enclosure.Part
+#print axioms FrontierResearch.FirstUses.Enclosure.Has
+#print axioms FrontierResearch.FirstUses.Enclosure.shorter
+#print axioms FrontierResearch.FirstUses.Enclosure.transPart
+#print axioms FrontierResearch.FirstUses.Enclosure.under
+#print axioms FrontierResearch.FirstUses.Enclosure.Miss
+#print axioms FrontierResearch.FirstUses.Enclosure.Spread
+#print axioms FrontierResearch.FirstUses.Enclosure.lift
+#print axioms FrontierResearch.FirstUses.Enclosure.atTop
+#print axioms FrontierResearch.FirstUses.Enclosure.subMiss
+#print axioms FrontierResearch.FirstUses.Enclosure.nested
+#print axioms FrontierResearch.FirstUses.Enclosure.main
+#print axioms FrontierResearch.FirstUses.Enclosure.distances
