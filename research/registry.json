@@ -3092,6 +3092,33 @@
       "reviews": [
         "reviews/A096.md"
       ]
+    },
+    {
+      "id": "A097",
+      "title": "How many inputs can affect repeated correction?",
+      "status": "completed",
+      "path": "research/approaches/A097.md",
+      "owner": "unassigned",
+      "next_step": "Must a finite set of opposite label pairs generate infinitely many pairs by correction?",
+      "depends_on": [
+        "C016",
+        "A083",
+        "A096"
+      ],
+      "evidence": [
+        "notes/arity.md",
+        "formal/FrontierResearch/Arity/Controls.lean",
+        "formal/FrontierResearch/Arity/Labels.lean",
+        "formal/FrontierResearch/Arity/Main.lean",
+        "formal/FrontierResearch/Arity/Masks.lean",
+        "formal/FrontierResearch/Arity/Partner.lean",
+        "formal/FrontierResearch/Arity/Support.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A097.md"
+      ]
     }
   ]
 }

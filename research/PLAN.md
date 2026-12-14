@@ -514,3 +514,9 @@ The fixed count needs only the two selected blocks and separation of A,B. Full r
 14 December 2026 · [#129](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/129) · [Result](approaches/A096.md) · [Review](../reviews/A096.md)
 
 Separate finding the reverse label on genuine inputs from returning a genuine pair on every closed input. The latter range condition is essential. For the original two laws also keep the first reader. In the no-partner case test whether a row or column choice is nonconstant on the labels and differs from each of the two orientations of the diagonal as a function. [A096](approaches/A096.md#what-one-more-search-can-add) counts the resulting cycles if those tests pass. The existence of a correction for any exact classifier stays open. On the [full grid](approaches/A096.md#counting-the-entire-square-of-labels-and-partners) distinguish the two symmetries on independent inputs from a symmetry only on the diagonal. The three formulas classify these cycles, without settling which symmetries can occur in λβ.
+
+### A097 · Repeated correction
+
+14 December 2026 · [#131](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/131) · [Result](approaches/A097.md) · [Review](../reviews/A097.md)
+
+Combine two independent copies of any calculation and test which inputs still matter. If neither of the two idempotent operations adds an essential input, the explicit partner formula works. Under the stronger assumption of no partner, [the signed count](../notes/arity.md#5-from-identities-to-actual-cycles) uses k sources chosen after a cutoff for that k. To get infinitely many cycles from one finite set of sources would require a further argument. Neither claim rules out a finite number of fixed classes.

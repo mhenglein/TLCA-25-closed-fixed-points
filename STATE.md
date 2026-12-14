@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Repeated correction](research/approaches/A097.md) · [Proof](notes/arity.md) · [Lean](formal/FrontierResearch/Arity/Main.lean#L71) · [Checks](reviews/A097.md)
+
+If one explicit formula for the opposite label fails, a depth-d calculation can depend on at least d+1 labels. If no partner exists, the ordinary proof gives at least k(2ᵏ−1) further proper two-cycles from k sufficiently late source cycles. Both conclusions assume an exact classifier and an all-input correction. Existence remains open. These cycles do not give additional fixed classes.
+
 14 December 2026 · [One label and mixed inputs](research/approaches/A096.md) · [Proof](notes/mixed-grid.md) · [Lean](formal/FrontierResearch/MixedGrid/Main.lean#L15) · [Checks](reviews/A096.md)
 
 For an exact classifier it would suffice to map every input into the Church pairs of opposite labels and reverse every genuine pair. This alone would give two closed fixed classes. No such map has been constructed. In the absence of a term finding the opposite label, a solution would produce at least 2k² − k further proper two-cycles from k sampled cycles. [Ordinary refinement](research/approaches/A096.md#counting-the-entire-square-of-labels-and-partners) gives the three exact counts on the full sampled grid, with a sequence fixed before the maps and a cutoff depending on them.

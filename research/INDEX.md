@@ -390,6 +390,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can an exact classifier admit a closed correction on exposed pairs even without a reader?
 
+- [A097: How many inputs can affect repeated correction?](../research/approaches/A097.md) (completed)
+  - Owner: unassigned
+  - Next: Must a finite set of opposite label pairs generate infinitely many pairs by correction?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
