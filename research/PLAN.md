@@ -694,3 +694,11 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 ## 14 December 2026 · Additional links to one anchor
 
 [A134](approaches/A134.md) realizes the A132 persistence conclusion with an exact kernel and two distinct anchors. Indirect calculation of one slot gives infinitely many extra fixed classes. Can an assignment allowing indirect calculations in both slots still support descent and reach every extra class? Test the ordinary interpolation obstruction independently of this list.
+
+### 14 December 2026 · Bounding agreement on an entire copy
+
+[A135](approaches/A135.md) uses the earliest β-name of each input to protect a row of guesses. A positive certificate flips the predicted bit. The resulting settled runs retain all A118 tests but have only finitely many agreements per program on a fixed copy, starting from any settled run. For existence, can the witnesses to finite coverage be selected to give a uniform finite bound at infinitely many of the A083 zeros? See [the implication still needed](../notes/interpolation-kernel.md#7-the-unresolved-implication).
+
+### 14 December 2026 · Independent changes after reduction
+
+[A137](approaches/A137.md) extends the collision test to arbitrary doubly deep points, and uses the actual syntax of finite interpolants. [One open representative](../notes/finite-sections.md#6-one-open-term-before-choosing-the-observer) at X works for every varying observer. Which constraints on these representatives follow from requiring one map to fix the whole range? Check compatibility with the open return equations and the failure of raw choice at just two data.

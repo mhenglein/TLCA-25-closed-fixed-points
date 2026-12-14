@@ -538,6 +538,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can both slots be computed indirectly while preserving strict descent and covering all other fixed classes?
 
+- [A135: Finite agreement on an entire copy of the inputs](../research/approaches/A135.md) (completed)
+  - Owner: unassigned
+  - Next: Can finite coverage force a run with a common finite bound on distinct answers at infinitely many A083 zeros?
+
+- [A136: Comparison costs after reaching the first abstraction](../research/approaches/A136.md) (completed)
+  - Owner: unassigned
+  - Next: Can a literal classifier have a finite fixed set with an unlisted fixed class?
+
+- [A137: Independent changes after every reduction](../research/approaches/A137.md) (completed)
+  - Owner: unassigned
+  - Next: Can one return respect the open representatives at distinct data while fixing the entire range?
+
+- [A138: Prescribing which fixed point choices agree](../research/approaches/A138.md) (completed)
+  - Owner: unassigned
+  - Next: Can one recognize the rotating choices using only a symmetric proof at a free head?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

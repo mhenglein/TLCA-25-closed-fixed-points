@@ -4,6 +4,18 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Surviving free arguments](research/approaches/A137.md) · [Proof](notes/finite-sections.md) · [Lean](formal/FrontierResearch/FiniteSections/Results.lean) · [Checks](reviews/A137.md)
+
+Under finite count every varying observation at a doubly deep point has an open representative whose free variable survives every reduction. Filling occurrences independently by arbitrary closed terms always gives the same class. For C016 data and labels ten local positions suffice by an ordinary argument. The Lean proof there uses all finite tests and a prescribed finite menu. Choosing raw names at both anchors is impossible. General returns remain open.
+
+14 December 2026 · [Finite agreement on copied inputs](research/approaches/A135.md) · [Proof](notes/interpolation-kernel.md) · [Lean](formal/FrontierResearch/InterpolationKernel/Limit.lean) · [Checks](reviews/A135.md)
+
+Given any pointwise settled A118 run, another such run has at most i distinct copied input classes where program i agrees arbitrarily late. This strengthens A122. For a different image even a common constant square permits such sequences. Whether some run for an exact classifier with two fixed data can have a representative is open.
+
+14 December 2026 · [Prescribing fixed point choices](research/approaches/A138.md) · [Proof](notes/rotating-seeds.md) · [Lean](formal/FrontierResearch/RotatingSeeds/Trace.lean) · [Checks](reviews/A138.md)
+
+A138 realizes any computably enumerable equivalence on the numbered choices in the A133 family, including any positive finite number of answers. The classifier always has infinitely many further fixed classes. Lean checks reconstruction from the recorded substitutions and the separation argument under explicit hypotheses. The labelling, decision procedure and construction are ordinary proofs.
+
 14 December 2026 · [Tagged calls at one anchor](research/approaches/A134.md) · [Proof](notes/anchored-tags.md) · [Lean](formal/FrontierResearch/AnchoredTags/Result.lean) · [Checks](reviews/A134.md)
 
 One exact list sends all direct tagged calls and every program passing A108 to the diagonal while keeping both anchors distinct. There are infinitely many fixed classes outside every productive component. Two inputs exclude any return to these data. The list construction and two-input proof are ordinary.
@@ -11,6 +23,10 @@ One exact list sends all direct tagged calls and every program passing A108 to t
 14 December 2026 · [Returned arguments](research/approaches/A132.md) · [Proof](notes/returned-arguments.md) · [Lean](formal/FrontierResearch/ReturnedArguments/Split.lean) · [Checks](reviews/A132.md)
 
 A132 handles repeated returns of the final argument and gives the exact two-reader size formula. Even finite A118 coverage forces one anchor label to keep arbitrary finite sets of payloads up to reduction inside applications of that anchor's class. The finite-test deduction is ordinary.
+
+14 December 2026 · [Costs after the first abstraction](research/approaches/A136.md) · [Proof](notes/inner-delay.md) · [Lean](formal/FrontierResearch/InnerDelay/Class.lean) · [Checks](reviews/A136.md)
+
+A136 proves infinitude outside a list cover with bounded costs after the first abstraction. Under finite count one fixed class would defeat every bound even after restarting the clock on each step. An ordinary example meets these obstructions with infinitely many fixed classes. The path test also gives exact cycles under the corresponding hypothesis for each period.
 
 14 December 2026 · [Curry's choice](research/approaches/A133.md) · [Proof](notes/bare-seed.md) · [Lean](formal/FrontierResearch/BareSeed/Trace.lean) · [Checks](reviews/A133.md)
 

@@ -1,12 +1,3 @@
-import FrontierResearch.InterpolationKernel.Print
-import FrontierResearch.InterpolationKernel.Read
-import FrontierResearch.InterpolationKernel.Matrix
-import FrontierResearch.InterpolationKernel.Diagonal
-import FrontierResearch.InterpolationKernel.Gate
-import FrontierResearch.InterpolationKernel.Compose
-import FrontierResearch.InterpolationKernel.Bounds
-import FrontierResearch.InterpolationKernel.Limit
-import FrontierResearch.InterpolationKernel.Plain
 import FrontierResearch.Factor
 import FrontierResearch.Head
 import FrontierResearch
@@ -469,6 +460,50 @@ import FrontierResearch.BareSeed.Half
 import FrontierResearch.BareSeed.Growth
 import FrontierResearch.BareSeed.Trace
 import FrontierResearch.BareSeed.Descent
+import FrontierResearch.InterpolationKernel.Print
+import FrontierResearch.InterpolationKernel.Read
+import FrontierResearch.InterpolationKernel.Matrix
+import FrontierResearch.InterpolationKernel.Diagonal
+import FrontierResearch.InterpolationKernel.Gate
+import FrontierResearch.InterpolationKernel.Compose
+import FrontierResearch.InterpolationKernel.Bounds
+import FrontierResearch.InterpolationKernel.Limit
+import FrontierResearch.InterpolationKernel.Plain
+import FrontierResearch.InnerDelay.Carry
+import FrontierResearch.InnerDelay.Match
+import FrontierResearch.InnerDelay.Inside
+import FrontierResearch.InnerDelay.Paths
+import FrontierResearch.InnerDelay.After
+import FrontierResearch.InnerDelay.Spend
+import FrontierResearch.InnerDelay.Drop
+import FrontierResearch.InnerDelay.Class
+import FrontierResearch.InnerDelay.Escape
+import FrontierResearch.InnerDelay.Chain
+import FrontierResearch.RotatingSeeds.Tracks
+import FrontierResearch.RotatingSeeds.Heights
+import FrontierResearch.RotatingSeeds.Spine
+import FrontierResearch.RotatingSeeds.Forced
+import FrontierResearch.RotatingSeeds.Shell
+import FrontierResearch.RotatingSeeds.Origin
+import FrontierResearch.RotatingSeeds.Trace
+import FrontierResearch.RotatingSeeds.Partition
+import FrontierResearch.RotatingSeeds.Pending
+import FrontierResearch.RotatingSeeds.Colors
+import FrontierResearch.FiniteSections.Live
+import FrontierResearch.FiniteSections.Tag
+import FrontierResearch.FiniteSections.Guard
+import FrontierResearch.FiniteSections.Refine
+import FrontierResearch.FiniteSections.Codes
+import FrontierResearch.FiniteSections.Batch
+import FrontierResearch.FiniteSections.Deep
+import FrontierResearch.FiniteSections.Budget
+import FrontierResearch.FiniteSections.Cycles
+import FrontierResearch.FiniteSections.Reach
+import FrontierResearch.FiniteSections.Labels
+import FrontierResearch.FiniteSections.Ambient
+import FrontierResearch.FiniteSections.Raw
+import FrontierResearch.FiniteSections.Menu
+import FrontierResearch.FiniteSections.Results
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -7550,3 +7585,308 @@ import FrontierResearch.BareSeed.Descent
 #print axioms FrontierResearch.InterpolationKernel.Plain.control
 #print axioms FrontierResearch.InterpolationKernel.Plain.returns
 #print axioms FrontierResearch.InterpolationKernel.Plain.single
+#print axioms FrontierResearch.InnerDelay.Carry.front
+#print axioms FrontierResearch.InnerDelay.Carry.cell
+#print axioms FrontierResearch.InnerDelay.Carry.pending
+#print axioms FrontierResearch.InnerDelay.Carry.put
+#print axioms FrontierResearch.InnerDelay.Carry.opened
+#print axioms FrontierResearch.InnerDelay.Carry.reach
+#print axioms FrontierResearch.InnerDelay.Carry.Marked
+#print axioms FrontierResearch.InnerDelay.Carry.carried
+#print axioms FrontierResearch.InnerDelay.Carry.Position
+#print axioms FrontierResearch.InnerDelay.Carry.ordinary
+#print axioms FrontierResearch.InnerDelay.Carry.locate
+#print axioms FrontierResearch.InnerDelay.Carry.never
+#print axioms FrontierResearch.InnerDelay.Match.Hit
+#print axioms FrontierResearch.InnerDelay.Match.OnStage
+#print axioms FrontierResearch.InnerDelay.Match.OnTail
+#print axioms FrontierResearch.InnerDelay.Match.Below
+#print axioms FrontierResearch.InnerDelay.Match.checkStage
+#print axioms FrontierResearch.InnerDelay.Match.parts
+#print axioms FrontierResearch.InnerDelay.Match.checkTail
+#print axioms FrontierResearch.InnerDelay.Match.inspect
+#print axioms FrontierResearch.InnerDelay.Match.matchOpen
+#print axioms FrontierResearch.InnerDelay.Inside.template
+#print axioms FrontierResearch.InnerDelay.Inside.inside
+#print axioms FrontierResearch.InnerDelay.Inside.emit
+#print axioms FrontierResearch.InnerDelay.Inside.turn
+#print axioms FrontierResearch.InnerDelay.Inside.placed
+#print axioms FrontierResearch.InnerDelay.Inside.turns
+#print axioms FrontierResearch.InnerDelay.Inside.supply
+#print axioms FrontierResearch.InnerDelay.Inside.probe
+#print axioms FrontierResearch.InnerDelay.Inside.point
+#print axioms FrontierResearch.InnerDelay.Inside.start
+#print axioms FrontierResearch.InnerDelay.Inside.run
+#print axioms FrontierResearch.InnerDelay.Inside.restart
+#print axioms FrontierResearch.InnerDelay.Inside.unfoldPoint
+#print axioms FrontierResearch.InnerDelay.Inside.fixed
+#print axioms FrontierResearch.InnerDelay.Inside.strip
+#print axioms FrontierResearch.InnerDelay.Paths.output
+#print axioms FrontierResearch.InnerDelay.Paths.first
+#print axioms FrontierResearch.InnerDelay.Paths.headExists
+#print axioms FrontierResearch.InnerDelay.Paths.skip
+#print axioms FrontierResearch.InnerDelay.Paths.Price
+#print axioms FrontierResearch.InnerDelay.Paths.pay
+#print axioms FrontierResearch.InnerDelay.Paths.somePrice
+#print axioms FrontierResearch.InnerDelay.Paths.Meets
+#print axioms FrontierResearch.InnerDelay.Paths.Near
+#print axioms FrontierResearch.InnerDelay.Paths.minimum
+#print axioms FrontierResearch.InnerDelay.Paths.Walk
+#print axioms FrontierResearch.InnerDelay.After.Covers
+#print axioms FrontierResearch.InnerDelay.After.atBinder
+#print axioms FrontierResearch.InnerDelay.After.enlarge
+#print axioms FrontierResearch.InnerDelay.After.ofInitial
+#print axioms FrontierResearch.InnerDelay.Spend.restore
+#print axioms FrontierResearch.InnerDelay.Spend.one
+#print axioms FrontierResearch.InnerDelay.Spend.spendOpen
+#print axioms FrontierResearch.InnerDelay.Spend.spent
+#print axioms FrontierResearch.InnerDelay.Drop.charge
+#print axioms FrontierResearch.InnerDelay.Drop.follow
+#print axioms FrontierResearch.InnerDelay.Drop.forced
+#print axioms FrontierResearch.InnerDelay.Drop.stepBound
+#print axioms FrontierResearch.InnerDelay.Drop.budget
+#print axioms FrontierResearch.InnerDelay.Class.distant
+#print axioms FrontierResearch.InnerDelay.Class.stop
+#print axioms FrontierResearch.InnerDelay.Class.obstruction
+#print axioms FrontierResearch.InnerDelay.Class.oneClass
+#print axioms FrontierResearch.InnerDelay.Class.localBound
+#print axioms FrontierResearch.InnerDelay.Escape.avoid
+#print axioms FrontierResearch.InnerDelay.Escape.outside
+#print axioms FrontierResearch.InnerDelay.Escape.Family
+#print axioms FrontierResearch.InnerDelay.Escape.take
+#print axioms FrontierResearch.InnerDelay.Escape.next
+#print axioms FrontierResearch.InnerDelay.Escape.grow
+#print axioms FrontierResearch.InnerDelay.Escape.keeps
+#print axioms FrontierResearch.InnerDelay.Escape.earlier
+#print axioms FrontierResearch.InnerDelay.Escape.escape
+#print axioms FrontierResearch.InnerDelay.Escape.infinite
+#print axioms FrontierResearch.InnerDelay.Chain.Continues
+#print axioms FrontierResearch.InnerDelay.Chain.free
+#print axioms FrontierResearch.InnerDelay.Chain.extend
+#print axioms FrontierResearch.InnerDelay.Chain.escapeChain
+#print axioms FrontierResearch.InnerDelay.Chain.distance
+#print axioms FrontierResearch.InnerDelay.Chain.away
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Stamp
+#print axioms FrontierResearch.RotatingSeeds.Tracks.newAt
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Data
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Roots
+#print axioms FrontierResearch.RotatingSeeds.Tracks.Readout
+#print axioms FrontierResearch.RotatingSeeds.Tracks.copied
+#print axioms FrontierResearch.RotatingSeeds.Tracks.back
+#print axioms FrontierResearch.RotatingSeeds.Tracks.turns
+#print axioms FrontierResearch.RotatingSeeds.Tracks.rotation
+#print axioms FrontierResearch.RotatingSeeds.Heights.Flow
+#print axioms FrontierResearch.RotatingSeeds.Heights.grow
+#print axioms FrontierResearch.RotatingSeeds.Heights.bound
+#print axioms FrontierResearch.RotatingSeeds.Heights.unit
+#print axioms FrontierResearch.RotatingSeeds.Heights.exactRate
+#print axioms FrontierResearch.RotatingSeeds.Spine.row
+#print axioms FrontierResearch.RotatingSeeds.Spine.slot
+#print axioms FrontierResearch.RotatingSeeds.Spine.read
+#print axioms FrontierResearch.RotatingSeeds.Spine.reconstruct
+#print axioms FrontierResearch.RotatingSeeds.Spine.fill
+#print axioms FrontierResearch.RotatingSeeds.Spine.equal
+#print axioms FrontierResearch.RotatingSeeds.Spine.parameters
+#print axioms FrontierResearch.RotatingSeeds.Spine.pattern
+#print axioms FrontierResearch.RotatingSeeds.Spine.supply
+#print axioms FrontierResearch.RotatingSeeds.Spine.head
+#print axioms FrontierResearch.RotatingSeeds.Forced.Program
+#print axioms FrontierResearch.RotatingSeeds.Forced.Run
+#print axioms FrontierResearch.RotatingSeeds.Forced.each
+#print axioms FrontierResearch.RotatingSeeds.Forced.form
+#print axioms FrontierResearch.RotatingSeeds.Forced.advance
+#print axioms FrontierResearch.RotatingSeeds.Forced.entire
+#print axioms FrontierResearch.RotatingSeeds.Forced.forced
+#print axioms FrontierResearch.RotatingSeeds.Shell.History
+#print axioms FrontierResearch.RotatingSeeds.Shell.Tree
+#print axioms FrontierResearch.RotatingSeeds.Shell.plain
+#print axioms FrontierResearch.RotatingSeeds.Shell.padding
+#print axioms FrontierResearch.RotatingSeeds.Shell.top
+#print axioms FrontierResearch.RotatingSeeds.Shell.old
+#print axioms FrontierResearch.RotatingSeeds.Shell.prior
+#print axioms FrontierResearch.RotatingSeeds.Shell.mark
+#print axioms FrontierResearch.RotatingSeeds.Shell.erase
+#print axioms FrontierResearch.RotatingSeeds.Shell.fill
+#print axioms FrontierResearch.RotatingSeeds.Shell.row
+#print axioms FrontierResearch.RotatingSeeds.Shell.find
+#print axioms FrontierResearch.RotatingSeeds.Shell.valid
+#print axioms FrontierResearch.RotatingSeeds.Shell.unmark
+#print axioms FrontierResearch.RotatingSeeds.Shell.eraseFill
+#print axioms FrontierResearch.RotatingSeeds.Shell.eraseRow
+#print axioms FrontierResearch.RotatingSeeds.Shell.read
+#print axioms FrontierResearch.RotatingSeeds.Origin.root
+#print axioms FrontierResearch.RotatingSeeds.Origin.inherited
+#print axioms FrontierResearch.RotatingSeeds.Origin.Copy
+#print axioms FrontierResearch.RotatingSeeds.Origin.atRoot
+#print axioms FrontierResearch.RotatingSeeds.Origin.through
+#print axioms FrontierResearch.RotatingSeeds.Origin.output
+#print axioms FrontierResearch.RotatingSeeds.Trace.Stream
+#print axioms FrontierResearch.RotatingSeeds.Trace.program
+#print axioms FrontierResearch.RotatingSeeds.Trace.data
+#print axioms FrontierResearch.RotatingSeeds.Trace.Steps
+#print axioms FrontierResearch.RotatingSeeds.Trace.roots
+#print axioms FrontierResearch.RotatingSeeds.Trace.bound
+#print axioms FrontierResearch.RotatingSeeds.Trace.run
+#print axioms FrontierResearch.RotatingSeeds.Trace.recognized
+#print axioms FrontierResearch.RotatingSeeds.Partition.out
+#print axioms FrontierResearch.RotatingSeeds.Partition.Next
+#print axioms FrontierResearch.RotatingSeeds.Partition.Cut
+#print axioms FrontierResearch.RotatingSeeds.Partition.endpoints
+#print axioms FrontierResearch.RotatingSeeds.Partition.Below
+#print axioms FrontierResearch.RotatingSeeds.Partition.along
+#print axioms FrontierResearch.RotatingSeeds.Partition.late
+#print axioms FrontierResearch.RotatingSeeds.Partition.avoid
+#print axioms FrontierResearch.RotatingSeeds.Partition.separate
+#print axioms FrontierResearch.RotatingSeeds.Pending.forget
+#print axioms FrontierResearch.RotatingSeeds.Pending.supply
+#print axioms FrontierResearch.RotatingSeeds.Pending.stuck
+#print axioms FrontierResearch.RotatingSeeds.Pending.Delivers
+#print axioms FrontierResearch.RotatingSeeds.Pending.joined
+#print axioms FrontierResearch.RotatingSeeds.Pending.pair
+#print axioms FrontierResearch.RotatingSeeds.Pending.replace
+#print axioms FrontierResearch.RotatingSeeds.Pending.before
+#print axioms FrontierResearch.RotatingSeeds.Pending.deliver
+#print axioms FrontierResearch.RotatingSeeds.Colors.Excludes
+#print axioms FrontierResearch.RotatingSeeds.Colors.advance
+#print axioms FrontierResearch.RotatingSeeds.Colors.both
+#print axioms FrontierResearch.RotatingSeeds.Colors.Miss
+#print axioms FrontierResearch.RotatingSeeds.Colors.fallback
+#print axioms FrontierResearch.RotatingSeeds.Colors.Sides
+#print axioms FrontierResearch.RotatingSeeds.Colors.early
+#print axioms FrontierResearch.RotatingSeeds.Colors.cutOf
+#print axioms FrontierResearch.RotatingSeeds.Colors.distinct
+#print axioms FrontierResearch.FiniteSections.Live.useAt
+#print axioms FrontierResearch.FiniteSections.Live.Live
+#print axioms FrontierResearch.FiniteSections.Live.splitIt
+#print axioms FrontierResearch.FiniteSections.Live.weakenIt
+#print axioms FrontierResearch.FiniteSections.Live.upper
+#print axioms FrontierResearch.FiniteSections.Live.keepLeft
+#print axioms FrontierResearch.FiniteSections.Live.keepRight
+#print axioms FrontierResearch.FiniteSections.Live.lsub
+#print axioms FrontierResearch.FiniteSections.Live.rsub
+#print axioms FrontierResearch.FiniteSections.Live.either
+#print axioms FrontierResearch.FiniteSections.Live.atSolution
+#print axioms FrontierResearch.FiniteSections.Tag.wing
+#print axioms FrontierResearch.FiniteSections.Tag.call
+#print axioms FrontierResearch.FiniteSections.Tag.wingSub
+#print axioms FrontierResearch.FiniteSections.Tag.callSub
+#print axioms FrontierResearch.FiniteSections.Tag.wingTag
+#print axioms FrontierResearch.FiniteSections.Tag.literal
+#print axioms FrontierResearch.FiniteSections.Tag.unfoldWing
+#print axioms FrontierResearch.FiniteSections.Tag.fixed
+#print axioms FrontierResearch.FiniteSections.Tag.picker
+#print axioms FrontierResearch.FiniteSections.Tag.applyPicker
+#print axioms FrontierResearch.FiniteSections.Tag.same
+#print axioms FrontierResearch.FiniteSections.Tag.changed
+#print axioms FrontierResearch.FiniteSections.Tag.cong
+#print axioms FrontierResearch.FiniteSections.Tag.Retained
+#print axioms FrontierResearch.FiniteSections.Tag.needs
+#print axioms FrontierResearch.FiniteSections.Guard.packet
+#print axioms FrontierResearch.FiniteSections.Guard.Safe
+#print axioms FrontierResearch.FiniteSections.Guard.shiftSafe
+#print axioms FrontierResearch.FiniteSections.Guard.assign
+#print axioms FrontierResearch.FiniteSections.Guard.contract
+#print axioms FrontierResearch.FiniteSections.Guard.generic
+#print axioms FrontierResearch.FiniteSections.Guard.shield
+#print axioms FrontierResearch.FiniteSections.Guard.code
+#print axioms FrontierResearch.FiniteSections.Guard.applyCall
+#print axioms FrontierResearch.FiniteSections.Guard.print
+#print axioms FrontierResearch.FiniteSections.Guard.inert
+#print axioms FrontierResearch.FiniteSections.Guard.step
+#print axioms FrontierResearch.FiniteSections.Guard.along
+#print axioms FrontierResearch.FiniteSections.Guard.secure
+#print axioms FrontierResearch.FiniteSections.Refine.invApp
+#print axioms FrontierResearch.FiniteSections.Refine.invLam
+#print axioms FrontierResearch.FiniteSections.Refine.invVar
+#print axioms FrontierResearch.FiniteSections.Refine.spread
+#print axioms FrontierResearch.FiniteSections.Refine.invWing
+#print axioms FrontierResearch.FiniteSections.Refine.discard
+#print axioms FrontierResearch.FiniteSections.Refine.middle
+#print axioms FrontierResearch.FiniteSections.Refine.Compatible
+#print axioms FrontierResearch.FiniteSections.Refine.openCall
+#print axioms FrontierResearch.FiniteSections.Refine.merge
+#print axioms FrontierResearch.FiniteSections.Refine.packetEq
+#print axioms FrontierResearch.FiniteSections.Refine.higher
+#print axioms FrontierResearch.FiniteSections.Refine.independent
+#print axioms FrontierResearch.FiniteSections.Refine.Independent
+#print axioms FrontierResearch.FiniteSections.Refine.allNames
+#print axioms FrontierResearch.FiniteSections.Codes.driver
+#print axioms FrontierResearch.FiniteSections.Codes.operator
+#print axioms FrontierResearch.FiniteSections.Codes.driven
+#print axioms FrontierResearch.FiniteSections.Codes.padded
+#print axioms FrontierResearch.FiniteSections.Codes.ask
+#print axioms FrontierResearch.FiniteSections.Codes.literalAsk
+#print axioms FrontierResearch.FiniteSections.Codes.branch
+#print axioms FrontierResearch.FiniteSections.Codes.branchBuild
+#print axioms FrontierResearch.FiniteSections.Codes.source
+#print axioms FrontierResearch.FiniteSections.Codes.bodyBuild
+#print axioms FrontierResearch.FiniteSections.Codes.wordBuild
+#print axioms FrontierResearch.FiniteSections.Codes.halfBuild
+#print axioms FrontierResearch.FiniteSections.Codes.askBuild
+#print axioms FrontierResearch.FiniteSections.Batch.Task
+#print axioms FrontierResearch.FiniteSections.Batch.Finds
+#print axioms FrontierResearch.FiniteSections.Batch.both
+#print axioms FrontierResearch.FiniteSections.Batch.every
+#print axioms FrontierResearch.FiniteSections.Batch.bind
+#print axioms FrontierResearch.FiniteSections.Batch.testPoint
+#print axioms FrontierResearch.FiniteSections.Batch.given
+#print axioms FrontierResearch.FiniteSections.Batch.Meets
+#print axioms FrontierResearch.FiniteSections.Batch.choose
+#print axioms FrontierResearch.FiniteSections.Deep.single
+#print axioms FrontierResearch.FiniteSections.Deep.mandatory
+#print axioms FrontierResearch.FiniteSections.Deep.allTerms
+#print axioms FrontierResearch.FiniteSections.Deep.list
+#print axioms FrontierResearch.FiniteSections.Deep.wide
+#print axioms FrontierResearch.FiniteSections.Deep.variesOn
+#print axioms FrontierResearch.FiniteSections.Budget.Covered
+#print axioms FrontierResearch.FiniteSections.Budget.split
+#print axioms FrontierResearch.FiniteSections.Budget.allowance
+#print axioms FrontierResearch.FiniteSections.Cycles.tested
+#print axioms FrontierResearch.FiniteSections.Cycles.step
+#print axioms FrontierResearch.FiniteSections.Cycles.turn
+#print axioms FrontierResearch.FiniteSections.Cycles.raw
+#print axioms FrontierResearch.FiniteSections.Cycles.requests
+#print axioms FrontierResearch.FiniteSections.Cycles.Fit
+#print axioms FrontierResearch.FiniteSections.Cycles.fit
+#print axioms FrontierResearch.FiniteSections.Cycles.pool
+#print axioms FrontierResearch.FiniteSections.Cycles.observes
+#print axioms FrontierResearch.FiniteSections.Reach.Persists
+#print axioms FrontierResearch.FiniteSections.Reach.persists
+#print axioms FrontierResearch.FiniteSections.Reach.Sees
+#print axioms FrontierResearch.FiniteSections.Reach.Carries
+#print axioms FrontierResearch.FiniteSections.Reach.chosen
+#print axioms FrontierResearch.FiniteSections.Reach.shared
+#print axioms FrontierResearch.FiniteSections.Reach.Large
+#print axioms FrontierResearch.FiniteSections.Reach.large
+#print axioms FrontierResearch.FiniteSections.Reach.excludes
+#print axioms FrontierResearch.FiniteSections.Reach.noReturn
+#print axioms FrontierResearch.FiniteSections.Reach.strict
+#print axioms FrontierResearch.FiniteSections.Labels.extract
+#print axioms FrontierResearch.FiniteSections.Labels.measured
+#print axioms FrontierResearch.FiniteSections.Labels.separates
+#print axioms FrontierResearch.FiniteSections.Labels.every
+#print axioms FrontierResearch.FiniteSections.Ambient.alternative
+#print axioms FrontierResearch.FiniteSections.Ambient.growth
+#print axioms FrontierResearch.FiniteSections.Ambient.isolate
+#print axioms FrontierResearch.FiniteSections.Ambient.unbounded
+#print axioms FrontierResearch.FiniteSections.Raw.rigid
+#print axioms FrontierResearch.FiniteSections.Raw.arg
+#print axioms FrontierResearch.FiniteSections.Raw.project
+#print axioms FrontierResearch.FiniteSections.Raw.constant
+#print axioms FrontierResearch.FiniteSections.Raw.HasNF
+#print axioms FrontierResearch.FiniteSections.Raw.forced
+#print axioms FrontierResearch.FiniteSections.Raw.freeze
+#print axioms FrontierResearch.FiniteSections.Raw.Chooses
+#print axioms FrontierResearch.FiniteSections.Raw.incompatible
+#print axioms FrontierResearch.FiniteSections.Menu.wait
+#print axioms FrontierResearch.FiniteSections.Menu.SameOn
+#print axioms FrontierResearch.FiniteSections.Menu.synch
+#print axioms FrontierResearch.FiniteSections.Menu.onData
+#print axioms FrontierResearch.FiniteSections.Results.Immune
+#print axioms FrontierResearch.FiniteSections.Results.Allows
+#print axioms FrontierResearch.FiniteSections.Results.specialize
+#print axioms FrontierResearch.FiniteSections.Results.immune
+#print axioms FrontierResearch.FiniteSections.Results.infinite
+#print axioms FrontierResearch.FiniteSections.Results.fromMenu
+#print axioms FrontierResearch.FiniteSections.Results.data
+#print axioms FrontierResearch.FiniteSections.Results.label
