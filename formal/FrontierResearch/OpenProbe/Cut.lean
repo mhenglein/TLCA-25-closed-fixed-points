@@ -75,6 +75,35 @@ theorem input (F : Closed) (i n : Nat) (s : T Unit) (u v : T A) :
   rw [sub,readSeedSub,sub,subRen]
   exact .app (power F i n u) .refl
 
+/-- Keep a closed observer around the whole comparison. The final expression
+    may still contain marks of arbitrary depths. -/
+theorem observed {s : T Unit} {i : Nat} {H : Closed}
+    (h : Beta (closedIn H ·ₗ (closedIn (sol F i) ·ₗ s)) (closedIn X)) :
+    ∃ n : Nat, ∀ {D : Type} (u v w : T D),
+      Beta (closedIn H ·ₗ (it (closedIn F) (n+1) u ·ₗ sub (fun _ => v) s))
+        (closedIn H ·ₗ (it (closedIn F) (n+1) u ·ₗ sub (fun _ => w) s)) := by
+  obtain ⟨_,p,q⟩ := churchRosser.mp h
+  obtain ⟨Y,_,rfl⟩ := unrename X q
+  have o : Track (compile F) i (fun (_ : Unit) => none) some (closedIn H) (closedIn H) := by
+    have a : Track (compile F) i (fun (_ : Unit) => none) some (closedIn H)
+        (ren (fun _ => none) (closedIn H)) := Track.plain _
+    rw [renAsSub (fun _ => none),closedSub] at a
+    exact a
+  obtain ⟨_,r,n,k⟩ := (o.ap (start F i s)).red p
+  refine ⟨n,?_⟩
+  intro D u v w
+  have replay (x : T D) := k _ (chain F i n u x)
+  simp only [sub,closedSub] at replay
+  have a := (Beta.app .refl (input F i n s u v).symm).trans (replay v)
+  have b := (Beta.app .refl (input F i n s u w).symm).trans (replay w)
+  have c := compare r (labels F i n u v) (labels F i n u w) (fun _ => rfl) (by
+    change sub _ (closedIn Y) = sub _ (closedIn Y)
+    rw [closedSub,closedSub])
+  rw [c] at a
+  exact a.trans b.symm
+
+theorem identityStep (x : T A) : Beta (closedIn ident ·ₗ x) x := Beta.root
+
 /-- If the result of applying the chosen fixed point to s(z) loses z,
     one finite power already forgets z at every replacement u. -/
 theorem transfer {s : T Unit} {i : Nat}
@@ -82,17 +111,7 @@ theorem transfer {s : T Unit} {i : Nat}
     ∃ n : Nat, ∀ {D : Type} (u v w : T D),
       Beta (it (closedIn F) (n+1) u ·ₗ sub (fun _ => v) s)
         (it (closedIn F) (n+1) u ·ₗ sub (fun _ => w) s) := by
-  obtain ⟨_,p,q⟩ := churchRosser.mp h
-  obtain ⟨Y,_,rfl⟩ := unrename X q
-  obtain ⟨_,r,n,k⟩ := (start F i s).red p
-  refine ⟨n,?_⟩
-  intro D u v w
-  have a := (input F i n s u v).symm.trans (k _ (chain F i n u v))
-  have b := (input F i n s u w).symm.trans (k _ (chain F i n u w))
-  have c := compare r (labels F i n u v) (labels F i n u w) (fun _ => rfl) (by
-    change sub _ (closedIn Y) = sub _ (closedIn Y)
-    rw [closedSub,closedSub])
-  rw [c] at a
-  exact a.trans b.symm
+  obtain ⟨n,a⟩ := observed (H := ident) ((identityStep _).trans h)
+  exact ⟨n,fun u v w => (identityStep _).symm.trans ((a u v w).trans (identityStep _))⟩
 
 end FrontierResearch.OpenProbe.Cut

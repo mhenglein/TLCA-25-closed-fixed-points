@@ -174,22 +174,32 @@ theorem liftIt (F X : Closed) (n : Nat) :
   | zero => rfl
   | succ _ h => exact congrArg (app (closedIn F)) h
 
+/-- In unequal colours, the projection of the first term must reduce
+    to a term ignoring its only variable. -/
+theorem erased {u v m n a b : T Unit}
+    (l₀ : Mark () u m a) (r₀ : Mark () v n b)
+    (eq : Beta m n) (ne : ¬ Beta u v) :
+    Beta a (sub (fun _ => closedIn ident) a) := by
+  obtain ⟨_,x,y⟩ := churchRosser.mp eq
+  obtain ⟨_,l,w⟩ := l₀.red x
+  obtain ⟨_,r,_⟩ := r₀.red y
+  have d := l.agree r ne (s := var) (t := fun _ => (closedIn ident : T Unit))
+    (fun x hx => (hx (Subsingleton.elim x ())).elim)
+  have z := instantiate w.sound (fun _ => (closedIn ident : T Unit))
+  rw [← d,subId] at z
+  exact w.sound.trans z.symm
+
 /-- No restriction on the payloads. They can contain the very same head. -/
 theorem cancelHead (h : ¬ Erases F) (k : Nat) {u v : T Unit}
     (b : Beta (it (closedIn F) k (var () ·ₗ u)) (it (closedIn F) k (var () ·ₗ v))) :
     Beta u v := by
   apply Classical.byContradiction
   intro ne
-  obtain ⟨_,x,y⟩ := churchRosser.mp b
-  obtain ⟨_,l,w⟩ := (markedPower F k u).red x
-  obtain ⟨_,r,_⟩ := (markedPower F k v).red y
-  have d := l.agree r ne (s := var) (t := fun _ => (closedIn ident : T Unit))
-    (fun x hx => (hx (Subsingleton.elim x ())).elim)
-  have z := instantiate w.sound (fun _ => (closedIn ident : T Unit))
-  rw [itSub,closedSub,← d,subId] at z
+  have p := erased (markedPower F k u) (markedPower F k v) b ne
+  rw [itSub,closedSub,sub] at p
   apply h
   refine ⟨k,it F k ident,?_⟩
   rw [liftIt]
-  exact w.sound.trans z.symm
+  exact p
 
 end FrontierResearch.OpenProbe.Cancel
