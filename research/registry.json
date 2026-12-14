@@ -3347,6 +3347,49 @@
       ]
     },
     {
+      "id": "A141",
+      "title": "Prediction and evaluation at passive slots",
+      "status": "completed",
+      "path": "research/approaches/A141.md",
+      "owner": "unassigned",
+      "next_step": "Can finite coverage force a predictor for one run on suitably timed universal slots?",
+      "depends_on": [
+        "C016",
+        "A076",
+        "A083",
+        "A118",
+        "A137",
+        "A140"
+      ],
+      "evidence": [
+        "notes/evaluation-in-slots.md"
+      ],
+      "reviews": [
+        "reviews/A141.md"
+      ]
+    },
+    {
+      "id": "A142",
+      "title": "Slot prefixes at deep inputs and erasure at fixed points",
+      "status": "completed",
+      "path": "research/approaches/A142.md",
+      "owner": "unassigned",
+      "next_step": "Can nested protection occur under finite count, and what excludes identical erasure behavior?",
+      "depends_on": [
+        "C012",
+        "C013",
+        "A048",
+        "A137",
+        "A141"
+      ],
+      "evidence": [
+        "notes/slot-depth.md"
+      ],
+      "reviews": [
+        "reviews/A142.md"
+      ]
+    },
+    {
       "id": "C001",
       "title": "Existence, upper bound and attainable endpoints",
       "status": "established",
