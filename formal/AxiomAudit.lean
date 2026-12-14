@@ -135,6 +135,7 @@ import FrontierResearch.SuffixReturn.Tail
 import FrontierResearch.SuffixReturn.First
 import FrontierResearch.CycleInputs
 import FrontierResearch.Spectrum
+import FrontierResearch.Forests
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -3048,3 +3049,31 @@ import FrontierResearch.Spectrum
 #print axioms FrontierResearch.Spectrum.rowOne
 #print axioms FrontierResearch.Spectrum.parameters
 #print axioms FrontierResearch.Spectrum.tableControl
+#print axioms FrontierResearch.Forests.Reverse
+#print axioms FrontierResearch.Forests.AllCounts
+#print axioms FrontierResearch.Forests.runAt
+#print axioms FrontierResearch.Forests.tailAt
+#print axioms FrontierResearch.Forests.extend
+#print axioms FrontierResearch.Forests.tailApply
+#print axioms FrontierResearch.Forests.solutions
+#print axioms FrontierResearch.Forests.sum
+#print axioms FrontierResearch.Forests.nextState
+#print axioms FrontierResearch.Forests.twoChoices
+#print axioms FrontierResearch.Forests.oneChoice
+#print axioms FrontierResearch.Forests.Counts
+#print axioms FrontierResearch.Forests.initial
+#print axioms FrontierResearch.Forests.pathStep
+#print axioms FrontierResearch.Forests.flag
+#print axioms FrontierResearch.Forests.low
+#print axioms FrontierResearch.Forests.high
+#print axioms FrontierResearch.Forests.binary
+#print axioms FrontierResearch.Forests.fromA
+#print axioms FrontierResearch.Forests.fromB
+#print axioms FrontierResearch.Forests.observed
+#print axioms FrontierResearch.Forests.move
+#print axioms FrontierResearch.Forests.aUnit
+#print axioms FrontierResearch.Forests.required
+#print axioms FrontierResearch.Forests.trial
+#print axioms FrontierResearch.Forests.trialFree
+#print axioms FrontierResearch.Forests.trialForced
+#print axioms FrontierResearch.Forests.control

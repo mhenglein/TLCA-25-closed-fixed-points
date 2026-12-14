@@ -20941,6 +20941,209 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Forests.Reverse",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.AllCounts",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.runAt",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.tailAt",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.extend",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.tailApply",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.solutions",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.sum",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.nextState",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.twoChoices",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.oneChoice",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.Counts",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.initial",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.pathStep",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.flag",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.low",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.high",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.binary",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.fromA",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.fromB",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.observed",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.move",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.aUnit",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.required",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.trial",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Forests.trialFree",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.trialForced",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Forests.control",
+      "module": "FrontierResearch.Forests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
