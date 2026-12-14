@@ -12,6 +12,10 @@ One exact list sends all direct tagged calls and every program passing A108 to t
 
 A132 handles repeated returns of the final argument and gives the exact two-reader size formula. Even finite A118 coverage forces one anchor label to keep arbitrary finite sets of payloads up to reduction inside applications of that anchor's class. The finite-test deduction is ordinary.
 
+14 December 2026 · [Curry's choice](research/approaches/A133.md) · [Proof](notes/bare-seed.md) · [Lean](formal/FrontierResearch/BareSeed/Trace.lean) · [Checks](reviews/A133.md)
+
+One list classifier gives exactly two answers on all fixed point choices with the indicated finite presentations. Curry's answer is unlisted. Infinitely many other closed fixed classes miss every productive specialization. The proofs of the label test and construction are ordinary. Lean checks the counter argument and descent with literal ends.
+
 14 December 2026 · [Hidden arguments](research/approaches/A131.md) · [Proof](notes/hidden-demand.md) · [Lean](formal/FrontierResearch/HiddenDemand/Arity.lean) · [Checks](reviews/A131.md)
 
 Under finite count, one unsolvable fixed point forces all inputs to have the same Berarducci tree after one common number of iterations. A131 also counts complete calls before visible or permanently preserved uses. Label transport and the tree proof are ordinary. Arguments repeatedly consumed and returned can still escape the test.

@@ -530,6 +530,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can persistence of arbitrary payloads in one anchor class rule out finite coverage?
 
+- [A133: Recognizing Curry's choice at a list classifier](../research/approaches/A133.md) (completed)
+  - Owner: unassigned
+  - Next: Is equality to Curry's choice decidable given only the symmetric fixed point equation at a free head?
+
 - [A134: Attaching tagged and productive calls to one anchor](../research/approaches/A134.md) (completed)
   - Owner: unassigned
   - Next: Can both slots be computed indirectly while preserving strict descent and covering all other fixed classes?

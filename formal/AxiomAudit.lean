@@ -454,6 +454,12 @@ import FrontierResearch.JoinCost.Loss
 import FrontierResearch.JoinCost.Test
 import FrontierResearch.JoinCost.Ends
 import FrontierResearch.JoinCost.Average
+import FrontierResearch.BareSeed.Marks
+import FrontierResearch.BareSeed.Origin
+import FrontierResearch.BareSeed.Half
+import FrontierResearch.BareSeed.Growth
+import FrontierResearch.BareSeed.Trace
+import FrontierResearch.BareSeed.Descent
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -7354,3 +7360,68 @@ import FrontierResearch.JoinCost.Average
 #print axioms FrontierResearch.JoinCost.Average.common
 #print axioms FrontierResearch.JoinCost.Average.obstruction
 #print axioms FrontierResearch.JoinCost.Average.localBound
+#print axioms FrontierResearch.BareSeed.Marks.M
+#print axioms FrontierResearch.BareSeed.Marks.plain
+#print axioms FrontierResearch.BareSeed.Marks.top
+#print axioms FrontierResearch.BareSeed.Marks.peak
+#print axioms FrontierResearch.BareSeed.Marks.bump
+#print axioms FrontierResearch.BareSeed.Marks.rename
+#print axioms FrontierResearch.BareSeed.Marks.lift
+#print axioms FrontierResearch.BareSeed.Marks.fill
+#print axioms FrontierResearch.BareSeed.Marks.slot
+#print axioms FrontierResearch.BareSeed.Marks.eraseBump
+#print axioms FrontierResearch.BareSeed.Marks.eraseRen
+#print axioms FrontierResearch.BareSeed.Marks.eraseLift
+#print axioms FrontierResearch.BareSeed.Marks.eraseFill
+#print axioms FrontierResearch.BareSeed.Marks.eraseSlot
+#print axioms FrontierResearch.BareSeed.Marks.rootBound
+#print axioms FrontierResearch.BareSeed.Marks.bumpBound
+#print axioms FrontierResearch.BareSeed.Marks.peakRen
+#print axioms FrontierResearch.BareSeed.Marks.peakFill
+#print axioms FrontierResearch.BareSeed.Marks.peakSlot
+#print axioms FrontierResearch.BareSeed.Origin.records
+#print axioms FrontierResearch.BareSeed.Origin.start
+#print axioms FrontierResearch.BareSeed.Origin.shift
+#print axioms FrontierResearch.BareSeed.Origin.exchange
+#print axioms FrontierResearch.BareSeed.Origin.copy
+#print axioms FrontierResearch.BareSeed.Origin.step
+#print axioms FrontierResearch.BareSeed.Half.delta
+#print axioms FrontierResearch.BareSeed.Half.sizeGap
+#print axioms FrontierResearch.BareSeed.Half.positive
+#print axioms FrontierResearch.BareSeed.Half.small
+#print axioms FrontierResearch.BareSeed.Half.uniquely
+#print axioms FrontierResearch.BareSeed.Growth.Call
+#print axioms FrontierResearch.BareSeed.Growth.op
+#print axioms FrontierResearch.BareSeed.Growth.term
+#print axioms FrontierResearch.BareSeed.Growth.size
+#print axioms FrontierResearch.BareSeed.Growth.next
+#print axioms FrontierResearch.BareSeed.Growth.opLe
+#print axioms FrontierResearch.BareSeed.Growth.argLe
+#print axioms FrontierResearch.BareSeed.Growth.budget
+#print axioms FrontierResearch.BareSeed.Growth.grow
+#print axioms FrontierResearch.BareSeed.Growth.maximal
+#print axioms FrontierResearch.BareSeed.Growth.preserve
+#print axioms FrontierResearch.BareSeed.Growth.read
+#print axioms FrontierResearch.BareSeed.Growth.stable
+#print axioms FrontierResearch.BareSeed.Growth.eventual
+#print axioms FrontierResearch.BareSeed.Trace.natural
+#print axioms FrontierResearch.BareSeed.Trace.same
+#print axioms FrontierResearch.BareSeed.Trace.both
+#print axioms FrontierResearch.BareSeed.Trace.tail
+#print axioms FrontierResearch.BareSeed.Trace.forced
+#print axioms FrontierResearch.BareSeed.Descent.diag
+#print axioms FrontierResearch.BareSeed.Descent.half
+#print axioms FrontierResearch.BareSeed.Descent.base
+#print axioms FrontierResearch.BareSeed.Descent.out
+#print axioms FrontierResearch.BareSeed.Descent.opens
+#print axioms FrontierResearch.BareSeed.Descent.fixed
+#print axioms FrontierResearch.BareSeed.Descent.Pending
+#print axioms FrontierResearch.BareSeed.Descent.split
+#print axioms FrontierResearch.BareSeed.Descent.Other
+#print axioms FrontierResearch.BareSeed.Descent.Test
+#print axioms FrontierResearch.BareSeed.Descent.apart
+#print axioms FrontierResearch.BareSeed.Descent.Smaller
+#print axioms FrontierResearch.BareSeed.Descent.read
+#print axioms FrontierResearch.BareSeed.Descent.avoid
+#print axioms FrontierResearch.BareSeed.Descent.different
+#print axioms FrontierResearch.BareSeed.Descent.unlisted

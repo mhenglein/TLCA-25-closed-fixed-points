@@ -3171,6 +3171,30 @@
       ]
     },
     {
+      "id": "A133",
+      "title": "Recognizing Curry's choice at a list classifier",
+      "status": "completed",
+      "path": "research/approaches/A133.md",
+      "owner": "unassigned",
+      "next_step": "Is equality to Curry's choice decidable given only the symmetric fixed point equation at a free head?",
+      "depends_on": [
+        "A015",
+        "A024",
+        "A029",
+        "A031",
+        "A032",
+        "A052",
+        "C021",
+        "C025"
+      ],
+      "evidence": [
+        "notes/bare-seed.md"
+      ],
+      "reviews": [
+        "reviews/A133.md"
+      ]
+    },
+    {
       "id": "A134",
       "title": "Attaching tagged and productive calls to one anchor",
       "status": "completed",
