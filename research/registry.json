@@ -15,35 +15,6 @@
       "reviews": []
     },
     {
-      "id": "Q001",
-      "title": "Can a finite closed fixed set contain two classes?",
-      "status": "open",
-      "path": "research/questions/Q001.md",
-      "owner": "unassigned",
-      "next_step": "Prove separation or construct a finite example.",
-      "depends_on": [],
-      "evidence": [
-        "research/problem.md"
-      ],
-      "reviews": []
-    },
-    {
-      "id": "C001",
-      "title": "Existence, upper bound and attainable endpoints",
-      "status": "established",
-      "path": "research/claims/C001.md",
-      "owner": "unassigned",
-      "next_step": "Use the quotient bridge when comparing cardinalities.",
-      "depends_on": [],
-      "evidence": [
-        "formal/FrontierResearch.lean",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C001.md"
-      ]
-    },
-    {
       "id": "A002",
       "title": "Disjoint replacements in a common reduct",
       "status": "blocked",
@@ -57,44 +28,6 @@
         "research/approaches/A002.md"
       ],
       "reviews": []
-    },
-    {
-      "id": "C002",
-      "title": "Infinitely many classes when the first argument is at the head",
-      "status": "established",
-      "path": "research/claims/C002.md",
-      "owner": "unassigned",
-      "next_step": "See C003 for the later head variable case.",
-      "depends_on": [
-        "C001"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Head.lean",
-        "output/pdf/head.pdf",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C002.md"
-      ]
-    },
-    {
-      "id": "C003",
-      "title": "One normal form at one simple type realizes every attainable cardinality",
-      "status": "established",
-      "path": "research/claims/C003.md",
-      "owner": "unassigned",
-      "next_step": "Decide whether two inequivalent solutions in this family imply infinitely many.",
-      "depends_on": [
-        "C001"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Factor.lean",
-        "output/pdf/factor.pdf",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C003.md"
-      ]
     },
     {
       "id": "A003",
@@ -128,47 +61,6 @@
       "reviews": []
     },
     {
-      "id": "C004",
-      "title": "Different finite head observations force infinitely many classes",
-      "status": "established",
-      "path": "research/claims/C004.md",
-      "owner": "unassigned",
-      "next_step": "See C005 for exact equations when the final redex can be avoided.",
-      "depends_on": [
-        "C003",
-        "A002"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/BohmView.lean",
-        "formal/FrontierResearch/BohmSeed.lean",
-        "formal/FrontierResearch/Bohm.lean",
-        "output/pdf/bohm.pdf",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C004.md"
-      ]
-    },
-    {
-      "id": "C005",
-      "title": "A recurrent closed fixed point suffices",
-      "status": "established",
-      "path": "research/claims/C005.md",
-      "owner": "unassigned",
-      "next_step": "Test whether two classes can coexist with the forced occurrence of almost all seeds in a finite example.",
-      "depends_on": [
-        "C004"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Recurrence.lean",
-        "formal/audit.json",
-        "output/pdf/recurrence.pdf"
-      ],
-      "reviews": [
-        "reviews/C005.md"
-      ]
-    },
-    {
       "id": "A005",
       "title": "Reading a class from a finite proof of fixedness",
       "status": "blocked",
@@ -182,47 +74,6 @@
         "research/approaches/A005.md"
       ],
       "reviews": []
-    },
-    {
-      "id": "C006",
-      "title": "Every solution of a finite counterexample must generate every closed term",
-      "status": "established",
-      "path": "research/claims/C006.md",
-      "owner": "unassigned",
-      "next_step": "See C007 for the limit of combining this with nonrecurrence.",
-      "depends_on": [
-        "C005",
-        "C003"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Generator.lean",
-        "formal/audit.json",
-        "output/pdf/generator.pdf"
-      ],
-      "reviews": [
-        "reviews/C006.md"
-      ]
-    },
-    {
-      "id": "C007",
-      "title": "Every attainable count occurs with only nonrecurrent universal generators",
-      "status": "established",
-      "path": "research/claims/C007.md",
-      "owner": "unassigned",
-      "next_step": "See C008 for the effect of projecting out the added generator.",
-      "depends_on": [
-        "C003",
-        "C005",
-        "C006"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/AllPoints.lean",
-        "formal/audit.json",
-        "output/pdf/allpoints.pdf"
-      ],
-      "reviews": [
-        "reviews/C007.md"
-      ]
     },
     {
       "id": "A006",
@@ -242,28 +93,6 @@
       "reviews": []
     },
     {
-      "id": "C008",
-      "title": "Testing the images of solutions under a closed observer",
-      "status": "established",
-      "path": "research/claims/C008.md",
-      "owner": "unassigned",
-      "next_step": "See A007 for the limit of this test on solutions that cannot expose an abstraction.",
-      "depends_on": [
-        "C004",
-        "C005",
-        "C006",
-        "C007"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Contexts.lean",
-        "formal/audit.json",
-        "output/pdf/contexts.pdf"
-      ],
-      "reviews": [
-        "reviews/C008.md"
-      ]
-    },
-    {
       "id": "A007",
       "title": "Can an observer always simplify some output?",
       "status": "completed",
@@ -279,27 +108,6 @@
         "sources/README.md"
       ],
       "reviews": []
-    },
-    {
-      "id": "C009",
-      "title": "Distinct fixed classes along a stable occurrence of the argument",
-      "status": "established",
-      "path": "research/claims/C009.md",
-      "owner": "unassigned",
-      "next_step": "Test separation in the noninjective family of C003, where a single stable position cannot suffice.",
-      "depends_on": [
-        "C001",
-        "C003",
-        "A007"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Address.lean",
-        "formal/audit.json",
-        "output/pdf/address.pdf"
-      ],
-      "reviews": [
-        "reviews/C009.md"
-      ]
     },
     {
       "id": "A008",
@@ -318,27 +126,6 @@
         "sources/README.md"
       ],
       "reviews": []
-    },
-    {
-      "id": "C010",
-      "title": "An injective combinator preserving all periodic classes",
-      "status": "established",
-      "path": "research/claims/C010.md",
-      "owner": "unassigned",
-      "next_step": "Test whether two different fixed classes of an injective combinator force an infinite family.",
-      "depends_on": [
-        "C001",
-        "A001"
-      ],
-      "evidence": [
-        "output/pdf/injective.pdf",
-        "sources/README.md",
-        "formal/FrontierResearch/Injective.lean",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C010.md"
-      ]
     },
     {
       "id": "A009",
@@ -377,94 +164,6 @@
       "reviews": []
     },
     {
-      "id": "C011",
-      "title": "Prescribing one extra preimage at selected fixed classes",
-      "status": "established",
-      "path": "research/claims/C011.md",
-      "owner": "unassigned",
-      "next_step": "Decide whether a finite count above one could occur without any longer cycle.",
-      "depends_on": [
-        "C003",
-        "A008",
-        "C010"
-      ],
-      "evidence": [
-        "output/pdf/anchors.pdf",
-        "sources/README.md",
-        "formal/FrontierResearch/Anchors.lean",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C011.md"
-      ]
-    },
-    {
-      "id": "C012",
-      "title": "A closed left inverse forces infinitely many fixed classes",
-      "status": "established",
-      "path": "research/claims/C012.md",
-      "owner": "unassigned",
-      "next_step": "Use the two simultaneous iterate equations to test observations on all sufficiently deep inputs.",
-      "depends_on": [
-        "C001",
-        "C003",
-        "C004",
-        "A009"
-      ],
-      "evidence": [
-        "output/pdf/probes.pdf",
-        "formal/FrontierResearch/Probes.lean",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C012.md"
-      ]
-    },
-    {
-      "id": "C013",
-      "title": "A constant iterate or infinitely many fixed classes",
-      "status": "established",
-      "path": "research/claims/C013.md",
-      "owner": "unassigned",
-      "next_step": "Test an arbitrary late iterate at an inert input without assuming any predecessors.",
-      "depends_on": [
-        "C005",
-        "C006",
-        "C012"
-      ],
-      "evidence": [
-        "output/pdf/tail.pdf",
-        "formal/FrontierResearch/Tail.lean",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C013.md"
-      ]
-    },
-    {
-      "id": "C014",
-      "title": "Universal generation after finitely many applications to Ω",
-      "status": "established",
-      "path": "research/claims/C014.md",
-      "owner": "unassigned",
-      "next_step": "Check whether a nonperiodic backwards orbit can be used to distinguish two fixed classes.",
-      "depends_on": [
-        "C001",
-        "C006",
-        "C007",
-        "C012",
-        "C013"
-      ],
-      "evidence": [
-        "output/pdf/iterates.pdf",
-        "formal/FrontierResearch/FiniteIterates.lean",
-        "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/C014.md"
-      ]
-    },
-    {
       "id": "A011",
       "title": "Delaying a finite identification until smaller proofs have been checked",
       "status": "blocked",
@@ -497,28 +196,6 @@
         "formal/FrontierResearch/Moves.lean",
         "formal/FrontierResearch/Scripts.lean",
         "formal/FrontierResearch/EnumData.lean"
-      ],
-      "reviews": [
-        "reviews/C015.md"
-      ]
-    },
-    {
-      "id": "C015",
-      "title": "Disjoint complete orbits from two fixed classes",
-      "status": "established",
-      "path": "research/claims/C015.md",
-      "owner": "unassigned",
-      "next_step": "Force a new orbit to reach a fixed point outside an arbitrary finite list, or explain why none need do so.",
-      "depends_on": [
-        "C001",
-        "A012",
-        "C013",
-        "C010"
-      ],
-      "evidence": [
-        "output/pdf/histories.pdf",
-        "formal/FrontierResearch/Histories.lean",
-        "formal/audit.json"
       ],
       "reviews": [
         "reviews/C015.md"
@@ -611,32 +288,6 @@
       ],
       "reviews": [
         "reviews/A016.md"
-      ]
-    },
-    {
-      "id": "C016",
-      "title": "A criterion for a closed retraction onto the invariant range",
-      "status": "established",
-      "path": "research/claims/C016.md",
-      "owner": "unassigned",
-      "next_step": "Can the partition premise and the two laws hold together for n = 1?",
-      "depends_on": [
-        "A016",
-        "C001",
-        "C010",
-        "C014"
-      ],
-      "evidence": [
-        "paper/slots.tex",
-        "output/pdf/slots.pdf",
-        "formal/FrontierResearch/Slots.lean",
-        "formal/FrontierResearch/SwapLabels.lean",
-        "formal/FrontierResearch/Projection.lean",
-        "formal/audit.json",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C016.md"
       ]
     },
     {
@@ -747,48 +398,6 @@
       ]
     },
     {
-      "id": "C017",
-      "title": "Infinitely many closed fixed points for each λI combinator",
-      "status": "established",
-      "path": "research/claims/C017.md",
-      "owner": "unassigned",
-      "next_step": "Can the infinitely many witnesses be extended to a function with an unused binder in every representative?",
-      "depends_on": [
-        "C001"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Relevant.lean",
-        "output/pdf/relevant.pdf",
-        "formal/audit.json",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C017.md"
-      ]
-    },
-    {
-      "id": "C018",
-      "title": "One unused binder suffices for every attainable count",
-      "status": "established",
-      "path": "research/claims/C018.md",
-      "owner": "unassigned",
-      "next_step": "Distinguish the ways that the one unused binder can be copied and applied during recursion.",
-      "depends_on": [
-        "C003",
-        "C007",
-        "C017"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/OneErase.lean",
-        "output/pdf/oneerase.pdf",
-        "formal/audit.json",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C018.md"
-      ]
-    },
-    {
       "id": "A022",
       "title": "Test the explicit classifier by recovering an integer from a reduct",
       "status": "completed",
@@ -854,53 +463,6 @@
       ]
     },
     {
-      "id": "C019",
-      "title": "A smaller common reduct separates closed fixed classes",
-      "status": "established",
-      "path": "research/claims/C019.md",
-      "owner": "unassigned",
-      "next_step": "Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.",
-      "depends_on": [
-        "C001",
-        "C002",
-        "C005",
-        "A024"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/WeakHead.lean",
-        "formal/FrontierResearch/Shorten.lean",
-        "output/pdf/shorten.pdf",
-        "formal/audit.json",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C019.md"
-      ]
-    },
-    {
-      "id": "C020",
-      "title": "Unlisted inputs and infinitely many fixed classes of a Plotkin term",
-      "status": "established",
-      "path": "research/claims/C020.md",
-      "owner": "unassigned",
-      "next_step": "Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.",
-      "depends_on": [
-        "C019",
-        "A022",
-        "A024"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Stages.lean",
-        "formal/FrontierResearch/Payload.lean",
-        "output/pdf/payload.pdf",
-        "formal/audit.json",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C020.md"
-      ]
-    },
-    {
       "id": "A025",
       "title": "A self-referential list with n fixed classes and infinitely many unlisted cycles",
       "status": "completed",
@@ -947,31 +509,6 @@
       ],
       "reviews": [
         "reviews/A026.md"
-      ]
-    },
-    {
-      "id": "C021",
-      "title": "The exact classifier kernel and a path of smaller common reducts",
-      "status": "established",
-      "path": "research/claims/C021.md",
-      "owner": "unassigned",
-      "next_step": "Can the joining subterms be made disjoint, and can their ordering be recovered?",
-      "depends_on": [
-        "A022",
-        "A024",
-        "A025",
-        "C019",
-        "C020"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Links.lean",
-        "formal/FrontierResearch/Stages.lean",
-        "formal/audit.json",
-        "output/pdf/links.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C021.md"
       ]
     },
     {
@@ -1076,36 +613,6 @@
       ],
       "reviews": [
         "reviews/A030.md"
-      ]
-    },
-    {
-      "id": "C022",
-      "title": "All canonical choices can agree while missing infinitely many closed fixed classes",
-      "status": "established",
-      "path": "research/claims/C022.md",
-      "owner": "unassigned",
-      "next_step": "Which noncanonical classes can be reached by changing the order of the factors of a given closed function?",
-      "depends_on": [
-        "A012",
-        "A025",
-        "A029",
-        "C001",
-        "C003",
-        "C015",
-        "C019",
-        "C020",
-        "C021"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Interpret.lean",
-        "formal/FrontierResearch/Choices.lean",
-        "formal/FrontierResearch/Canonical.lean",
-        "formal/audit.json",
-        "output/pdf/canonical.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C022.md"
       ]
     },
     {
@@ -1231,32 +738,6 @@
       ]
     },
     {
-      "id": "C023",
-      "title": "The count for normal functions up to order two and the full problem at order three",
-      "status": "established",
-      "path": "research/claims/C023.md",
-      "owner": "unassigned",
-      "next_step": "Test whether a single repeated projection as the only abstraction inside the application tree suffices at order three.",
-      "depends_on": [
-        "A035",
-        "C001",
-        "C003",
-        "C017"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Guard.lean",
-        "formal/FrontierResearch/Order.lean",
-        "formal/FrontierResearch/Dispatch.lean",
-        "formal/audit.json",
-        "paper/order.tex",
-        "output/pdf/order.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C023.md"
-      ]
-    },
-    {
       "id": "A036",
       "title": "One repeated binary projection inside a normal function at order three",
       "status": "completed",
@@ -1335,32 +816,6 @@
       ],
       "reviews": [
         "reviews/A039.md"
-      ]
-    },
-    {
-      "id": "C024",
-      "title": "Closed fixed counts and erasure with at most one use of the input in an affine body",
-      "status": "established",
-      "path": "research/claims/C024.md",
-      "owner": "unassigned",
-      "next_step": "Test whether deciding the count in this fragment remains undecidable at order three.",
-      "depends_on": [
-        "A038",
-        "C001",
-        "C014",
-        "C017",
-        "C023"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Affine.lean",
-        "formal/FrontierResearch/AffineIterates.lean",
-        "formal/audit.json",
-        "paper/affine.tex",
-        "output/pdf/affine.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C024.md"
       ]
     },
     {
@@ -1541,24 +996,6 @@
       ]
     },
     {
-      "id": "E001",
-      "title": "Finite controls on marked occurrences",
-      "status": "completed",
-      "path": "experiments/records/E001.md",
-      "owner": "unassigned",
-      "next_step": "Retain these controls when testing stronger uniform replacement conditions.",
-      "depends_on": [
-        "A046"
-      ],
-      "evidence": [
-        "experiments/fixed-descent/control.py",
-        "results/fixed-descent/control.json"
-      ],
-      "reviews": [
-        "reviews/A046.md"
-      ]
-    },
-    {
       "id": "A047",
       "title": "Direct changes at every depth and a bound on one side of a comparison",
       "status": "completed",
@@ -1678,56 +1115,6 @@
       ]
     },
     {
-      "id": "E002",
-      "title": "Forward reductions and binder counts for five application trees",
-      "status": "completed",
-      "path": "experiments/records/E002.md",
-      "owner": "unassigned",
-      "next_step": "Keep bounded substitution controls separate from the symbolic argument.",
-      "depends_on": [
-        "A051",
-        "E001"
-      ],
-      "evidence": [
-        "experiments/run_e002.py",
-        "experiments/duplication-groups/control.py",
-        "results/duplication-groups/control.json"
-      ],
-      "reviews": [
-        "reviews/A051.md"
-      ]
-    },
-    {
-      "id": "C025",
-      "title": "Directed comparisons of classifier outputs",
-      "status": "established",
-      "path": "research/claims/C025.md",
-      "owner": "unassigned",
-      "next_step": "Can a nonuniform bound on the fixed ends suffice when two inequivalent fixed points are known?",
-      "depends_on": [
-        "A047",
-        "C001",
-        "C019",
-        "C020",
-        "C021"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Directed/Budget.lean",
-        "formal/FrontierResearch/Directed/Project.lean",
-        "formal/FrontierResearch/Directed/Delay.lean",
-        "formal/FrontierResearch/Directed/Separate.lean",
-        "formal/FrontierResearch/Directed/Criteria.lean",
-        "formal/FrontierResearch/Directed/Control.lean",
-        "formal/audit.json",
-        "paper/selection.tex",
-        "output/pdf/selection.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/C025.md"
-      ]
-    },
-    {
       "id": "A052",
       "title": "What must a third-class selector do on a singleton?",
       "status": "completed",
@@ -1796,26 +1183,6 @@
       ]
     },
     {
-      "id": "A056",
-      "title": "Distinguishing all simultaneous changes of two or more inputs",
-      "status": "completed",
-      "path": "research/approaches/A056.md",
-      "owner": "unassigned",
-      "next_step": "Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.",
-      "depends_on": [
-        "A053",
-        "A054",
-        "C012"
-      ],
-      "evidence": [
-        "research/approaches/A056.md",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/A056.md"
-      ]
-    },
-    {
       "id": "A055",
       "title": "Where the padded solutions of the unchanged construction can land",
       "status": "completed",
@@ -1851,23 +1218,23 @@
       ]
     },
     {
-      "id": "E003",
-      "title": "Can two internal reductions assemble a new seed?",
+      "id": "A056",
+      "title": "Distinguishing all simultaneous changes of two or more inputs",
       "status": "completed",
-      "path": "experiments/records/E003.md",
+      "path": "research/approaches/A056.md",
       "owner": "unassigned",
-      "next_step": "Retain both step orders as a control on claims about literal seed sites.",
+      "next_step": "Identify extra hypotheses forcing simultaneous outputs themselves to be fixed.",
       "depends_on": [
-        "A055",
-        "E001"
+        "A053",
+        "A054",
+        "C012"
       ],
       "evidence": [
-        "experiments/run_e003.py",
-        "experiments/duplication-groups/operands.py",
-        "results/duplication-groups/operands.json"
+        "research/approaches/A056.md",
+        "sources/README.md"
       ],
       "reviews": [
-        "reviews/A055.md"
+        "reviews/A056.md"
       ]
     },
     {
@@ -2329,32 +1696,6 @@
       ]
     },
     {
-      "id": "C026",
-      "title": "Assigning fixed values to complete orbits",
-      "status": "established",
-      "path": "research/claims/C026.md",
-      "owner": "unassigned",
-      "next_step": "Find an assignment on every disjoint array that identifies some two different original classes, allowing the pair to vary.",
-      "depends_on": [
-        "A075",
-        "C015",
-        "A070",
-        "A072"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Equations.lean",
-        "formal/FrontierResearch/EquationStreams.lean",
-        "formal/FrontierResearch/EquationHistories.lean",
-        "formal/audit.json",
-        "paper/equations.tex",
-        "output/pdf/equations.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/A075.md"
-      ]
-    },
-    {
       "id": "A076",
       "title": "Returning through later labels of earlier classifiers",
       "status": "completed",
@@ -2434,29 +1775,6 @@
       ]
     },
     {
-      "id": "C027",
-      "title": "A condition for all positive finite fixed-point counts",
-      "status": "established",
-      "path": "research/claims/C027.md",
-      "owner": "unassigned",
-      "next_step": "Construct or rule out the exact row hypothesis, including inputs outside the two specified classes.",
-      "depends_on": [
-        "A078",
-        "C001",
-        "C016"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Spectrum.lean",
-        "formal/audit.json",
-        "paper/spectrum.tex",
-        "output/pdf/spectrum.pdf",
-        "sources/README.md"
-      ],
-      "reviews": [
-        "reviews/A078.md"
-      ]
-    },
-    {
       "id": "A079",
       "title": "Rooted forests and one extra state in a fixed point equation",
       "status": "completed",
@@ -2473,29 +1791,6 @@
         "formal/FrontierResearch/Forests.lean",
         "paper/spectrum.tex",
         "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/A079.md"
-      ]
-    },
-    {
-      "id": "C028",
-      "title": "Counting with a reversed singleton",
-      "status": "established",
-      "path": "research/claims/C028.md",
-      "owner": "unassigned",
-      "next_step": "If only B occurs as a unit, can a map fixing both letters bring one value of T(A,A) to either letter?",
-      "depends_on": [
-        "A079",
-        "C012",
-        "C027"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/Forests.lean",
-        "formal/AxiomAudit.lean",
-        "formal/audit.json",
-        "paper/spectrum.tex",
-        "output/pdf/spectrum.pdf"
       ],
       "reviews": [
         "reviews/A079.md"
@@ -2545,29 +1840,6 @@
         "formal/FrontierResearch/PeriodicRows.lean",
         "paper/equations.tex",
         "formal/audit.json"
-      ],
-      "reviews": [
-        "reviews/A081.md"
-      ]
-    },
-    {
-      "id": "C029",
-      "title": "Assigning cycles to complete orbits",
-      "status": "established",
-      "path": "research/claims/C029.md",
-      "owner": "unassigned",
-      "next_step": "Can the common return-time restriction force a fixed class outside a proposed finite list?",
-      "depends_on": [
-        "A081",
-        "C026",
-        "C015"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/PeriodicRows.lean",
-        "formal/AxiomAudit.lean",
-        "formal/audit.json",
-        "paper/equations.tex",
-        "output/pdf/equations.pdf"
       ],
       "reviews": [
         "reviews/A081.md"
@@ -2646,29 +1918,6 @@
       ]
     },
     {
-      "id": "C030",
-      "title": "One array and a cutoff for each inequality",
-      "status": "established",
-      "path": "research/claims/C030.md",
-      "owner": "unassigned",
-      "next_step": "Can actual β-reductions force a collapse under some periodic assignment despite the cutoff for each pair?",
-      "depends_on": [
-        "C026",
-        "C029",
-        "A084"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/TailAssignments.lean",
-        "formal/AxiomAudit.lean",
-        "formal/audit.json",
-        "paper/equations.tex",
-        "output/pdf/equations.pdf"
-      ],
-      "reviews": [
-        "reviews/C030.md"
-      ]
-    },
-    {
       "id": "A085",
       "title": "Identifying vertices in a tree of responses",
       "status": "completed",
@@ -2713,33 +1962,6 @@
         "formal/FrontierResearch/RowSeeds/Trace.lean",
         "formal/FrontierResearch/RowSeeds/Overlap.lean",
         "formal/FrontierResearch/RowSeeds/Necessary.lean",
-        "formal/audit.json",
-        "paper/spectrum.tex",
-        "output/pdf/spectrum.pdf"
-      ],
-      "reviews": [
-        "reviews/A086.md"
-      ]
-    },
-    {
-      "id": "C031",
-      "title": "A necessary third row",
-      "status": "established",
-      "path": "research/claims/C031.md",
-      "owner": "unassigned",
-      "next_step": "Must some two uniform selectors send all reachable parameters into the set defined by the three prescribed values?",
-      "depends_on": [
-        "A086",
-        "C027",
-        "C028"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/RowSeeds/Three.lean",
-        "formal/FrontierResearch/RowSeeds/Call.lean",
-        "formal/FrontierResearch/RowSeeds/Trace.lean",
-        "formal/FrontierResearch/RowSeeds/Overlap.lean",
-        "formal/FrontierResearch/RowSeeds/Necessary.lean",
-        "formal/AxiomAudit.lean",
         "formal/audit.json",
         "paper/spectrum.tex",
         "output/pdf/spectrum.pdf"
@@ -2825,36 +2047,6 @@
         "A073",
         "C026",
         "C010"
-      ],
-      "evidence": [
-        "formal/FrontierResearch/OpenProbe/Cancel.lean",
-        "formal/FrontierResearch/OpenProbe/Cut.lean",
-        "formal/FrontierResearch/OpenProbe/Action.lean",
-        "formal/FrontierResearch/OpenProbe/Carrier.lean",
-        "formal/FrontierResearch/OpenProbe/Sequence.lean",
-        "formal/FrontierResearch/OpenProbe/Boundary.lean",
-        "formal/FrontierResearch/OpenProbe/Cases.lean",
-        "formal/FrontierResearch/OpenProbe/Observer.lean",
-        "formal/FrontierResearch/OpenProbe/Readout.lean",
-        "formal/AxiomAudit.lean",
-        "formal/audit.json",
-        "paper/composition.tex",
-        "output/pdf/composition.pdf"
-      ],
-      "reviews": [
-        "reviews/A089.md"
-      ]
-    },
-    {
-      "id": "C032",
-      "title": "Closed fixed points of two-sided composition",
-      "status": "established",
-      "path": "research/claims/C032.md",
-      "owner": "unassigned",
-      "next_step": "Can the separation under a binder survive some closed test when F has two fixed classes?",
-      "depends_on": [
-        "A089",
-        "C001"
       ],
       "evidence": [
         "formal/FrontierResearch/OpenProbe/Cancel.lean",
@@ -3775,6 +2967,32 @@
       ]
     },
     {
+      "id": "A124",
+      "title": "Counting cyclic systems with arbitrary controls",
+      "status": "completed",
+      "path": "research/approaches/A124.md",
+      "owner": "unassigned",
+      "next_step": "If the literal diagonal classifier has a proper two-cycle, must some closed map satisfy the weaker choice test (5)?",
+      "depends_on": [
+        "A010",
+        "C011",
+        "C013",
+        "C019",
+        "C021",
+        "A027",
+        "A105",
+        "A116"
+      ],
+      "evidence": [
+        "notes/two-coordinate.md",
+        "formal/FrontierResearch/TwoCoordinate/Rings.lean",
+        "formal/FrontierResearch/TwoCoordinate/Shift.lean"
+      ],
+      "reviews": [
+        "reviews/A124.md"
+      ]
+    },
+    {
       "id": "A125",
       "title": "One depth for changes above a fixed tree",
       "status": "completed",
@@ -3792,6 +3010,814 @@
       "reviews": [
         "reviews/A125.md"
       ]
+    },
+    {
+      "id": "C001",
+      "title": "Existence, upper bound and attainable endpoints",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "unassigned",
+      "next_step": "Use the quotient bridge when comparing cardinalities.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C001.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "Infinitely many classes when the first argument is at the head",
+      "status": "established",
+      "path": "research/claims/C002.md",
+      "owner": "unassigned",
+      "next_step": "See C003 for the later head variable case.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Head.lean",
+        "output/pdf/head.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C002.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "One normal form at one simple type realizes every attainable cardinality",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "unassigned",
+      "next_step": "Decide whether two inequivalent solutions in this family imply infinitely many.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Factor.lean",
+        "output/pdf/factor.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C003.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "Different finite head observations force infinitely many classes",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "unassigned",
+      "next_step": "See C005 for exact equations when the final redex can be avoided.",
+      "depends_on": [
+        "C003",
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BohmView.lean",
+        "formal/FrontierResearch/BohmSeed.lean",
+        "formal/FrontierResearch/Bohm.lean",
+        "output/pdf/bohm.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C004.md"
+      ]
+    },
+    {
+      "id": "C005",
+      "title": "A recurrent closed fixed point suffices",
+      "status": "established",
+      "path": "research/claims/C005.md",
+      "owner": "unassigned",
+      "next_step": "Test whether two classes can coexist with the forced occurrence of almost all seeds in a finite example.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Recurrence.lean",
+        "formal/audit.json",
+        "output/pdf/recurrence.pdf"
+      ],
+      "reviews": [
+        "reviews/C005.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "Every solution of a finite counterexample must generate every closed term",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "unassigned",
+      "next_step": "See C007 for the limit of combining this with nonrecurrence.",
+      "depends_on": [
+        "C005",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Generator.lean",
+        "formal/audit.json",
+        "output/pdf/generator.pdf"
+      ],
+      "reviews": [
+        "reviews/C006.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "Every attainable count occurs with only nonrecurrent universal generators",
+      "status": "established",
+      "path": "research/claims/C007.md",
+      "owner": "unassigned",
+      "next_step": "See C008 for the effect of projecting out the added generator.",
+      "depends_on": [
+        "C003",
+        "C005",
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/AllPoints.lean",
+        "formal/audit.json",
+        "output/pdf/allpoints.pdf"
+      ],
+      "reviews": [
+        "reviews/C007.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "Testing the images of solutions under a closed observer",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "unassigned",
+      "next_step": "See A007 for the limit of this test on solutions that cannot expose an abstraction.",
+      "depends_on": [
+        "C004",
+        "C005",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Contexts.lean",
+        "formal/audit.json",
+        "output/pdf/contexts.pdf"
+      ],
+      "reviews": [
+        "reviews/C008.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Distinct fixed classes along a stable occurrence of the argument",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "unassigned",
+      "next_step": "Test separation in the noninjective family of C003, where a single stable position cannot suffice.",
+      "depends_on": [
+        "C001",
+        "C003",
+        "A007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Address.lean",
+        "formal/audit.json",
+        "output/pdf/address.pdf"
+      ],
+      "reviews": [
+        "reviews/C009.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "An injective combinator preserving all periodic classes",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "unassigned",
+      "next_step": "Test whether two different fixed classes of an injective combinator force an infinite family.",
+      "depends_on": [
+        "C001",
+        "A001"
+      ],
+      "evidence": [
+        "output/pdf/injective.pdf",
+        "sources/README.md",
+        "formal/FrontierResearch/Injective.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C010.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "Prescribing one extra preimage at selected fixed classes",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "unassigned",
+      "next_step": "Decide whether a finite count above one could occur without any longer cycle.",
+      "depends_on": [
+        "C003",
+        "A008",
+        "C010"
+      ],
+      "evidence": [
+        "output/pdf/anchors.pdf",
+        "sources/README.md",
+        "formal/FrontierResearch/Anchors.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C011.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "A closed left inverse forces infinitely many fixed classes",
+      "status": "established",
+      "path": "research/claims/C012.md",
+      "owner": "unassigned",
+      "next_step": "Use the two simultaneous iterate equations to test observations on all sufficiently deep inputs.",
+      "depends_on": [
+        "C001",
+        "C003",
+        "C004",
+        "A009"
+      ],
+      "evidence": [
+        "output/pdf/probes.pdf",
+        "formal/FrontierResearch/Probes.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C012.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "A constant iterate or infinitely many fixed classes",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "unassigned",
+      "next_step": "Test an arbitrary late iterate at an inert input without assuming any predecessors.",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C012"
+      ],
+      "evidence": [
+        "output/pdf/tail.pdf",
+        "formal/FrontierResearch/Tail.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C013.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "Universal generation after finitely many applications to Ω",
+      "status": "established",
+      "path": "research/claims/C014.md",
+      "owner": "unassigned",
+      "next_step": "Check whether a nonperiodic backwards orbit can be used to distinguish two fixed classes.",
+      "depends_on": [
+        "C001",
+        "C006",
+        "C007",
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "output/pdf/iterates.pdf",
+        "formal/FrontierResearch/FiniteIterates.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C014.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Disjoint complete orbits from two fixed classes",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "unassigned",
+      "next_step": "Force a new orbit to reach a fixed point outside an arbitrary finite list, or explain why none need do so.",
+      "depends_on": [
+        "C001",
+        "A012",
+        "C013",
+        "C010"
+      ],
+      "evidence": [
+        "output/pdf/histories.pdf",
+        "formal/FrontierResearch/Histories.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C015.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "A criterion for a closed retraction onto the invariant range",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "unassigned",
+      "next_step": "Can the partition premise and the two laws hold together for n = 1?",
+      "depends_on": [
+        "A016",
+        "C001",
+        "C010",
+        "C014"
+      ],
+      "evidence": [
+        "paper/slots.tex",
+        "output/pdf/slots.pdf",
+        "formal/FrontierResearch/Slots.lean",
+        "formal/FrontierResearch/SwapLabels.lean",
+        "formal/FrontierResearch/Projection.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C016.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Infinitely many closed fixed points for each λI combinator",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "unassigned",
+      "next_step": "Can the infinitely many witnesses be extended to a function with an unused binder in every representative?",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Relevant.lean",
+        "output/pdf/relevant.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C017.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "One unused binder suffices for every attainable count",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "unassigned",
+      "next_step": "Distinguish the ways that the one unused binder can be copied and applied during recursion.",
+      "depends_on": [
+        "C003",
+        "C007",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneErase.lean",
+        "output/pdf/oneerase.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C018.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "A smaller common reduct separates closed fixed classes",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "unassigned",
+      "next_step": "Apply the criterion to the explicit classifier and check exactly where the list hypothesis enters.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C005",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/Shorten.lean",
+        "output/pdf/shorten.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C019.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Unlisted inputs and infinitely many fixed classes of a Plotkin term",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "unassigned",
+      "next_step": "Test the comparison on a list with fixed entries and determine whether the list contains every fixed state.",
+      "depends_on": [
+        "C019",
+        "A022",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Stages.lean",
+        "formal/FrontierResearch/Payload.lean",
+        "output/pdf/payload.pdf",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C020.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "The exact classifier kernel and a path of smaller common reducts",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "unassigned",
+      "next_step": "Can the joining subterms be made disjoint, and can their ordering be recovered?",
+      "depends_on": [
+        "A022",
+        "A024",
+        "A025",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Links.lean",
+        "formal/FrontierResearch/Stages.lean",
+        "formal/audit.json",
+        "output/pdf/links.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C021.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "All canonical choices can agree while missing infinitely many closed fixed classes",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "unassigned",
+      "next_step": "Which noncanonical classes can be reached by changing the order of the factors of a given closed function?",
+      "depends_on": [
+        "A012",
+        "A025",
+        "A029",
+        "C001",
+        "C003",
+        "C015",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Interpret.lean",
+        "formal/FrontierResearch/Choices.lean",
+        "formal/FrontierResearch/Canonical.lean",
+        "formal/audit.json",
+        "output/pdf/canonical.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C022.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "The count for normal functions up to order two and the full problem at order three",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "unassigned",
+      "next_step": "Test whether a single repeated projection as the only abstraction inside the application tree suffices at order three.",
+      "depends_on": [
+        "A035",
+        "C001",
+        "C003",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/Order.lean",
+        "formal/FrontierResearch/Dispatch.lean",
+        "formal/audit.json",
+        "paper/order.tex",
+        "output/pdf/order.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C023.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "Closed fixed counts and erasure with at most one use of the input in an affine body",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "unassigned",
+      "next_step": "Test whether deciding the count in this fragment remains undecidable at order three.",
+      "depends_on": [
+        "A038",
+        "C001",
+        "C014",
+        "C017",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Affine.lean",
+        "formal/FrontierResearch/AffineIterates.lean",
+        "formal/audit.json",
+        "paper/affine.tex",
+        "output/pdf/affine.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C024.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "Directed comparisons of classifier outputs",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "unassigned",
+      "next_step": "Can a nonuniform bound on the fixed ends suffice when two inequivalent fixed points are known?",
+      "depends_on": [
+        "A047",
+        "C001",
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Directed/Budget.lean",
+        "formal/FrontierResearch/Directed/Project.lean",
+        "formal/FrontierResearch/Directed/Delay.lean",
+        "formal/FrontierResearch/Directed/Separate.lean",
+        "formal/FrontierResearch/Directed/Criteria.lean",
+        "formal/FrontierResearch/Directed/Control.lean",
+        "formal/audit.json",
+        "paper/selection.tex",
+        "output/pdf/selection.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/C025.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Assigning fixed values to complete orbits",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "unassigned",
+      "next_step": "Find an assignment on every disjoint array that identifies some two different original classes, allowing the pair to vary.",
+      "depends_on": [
+        "A075",
+        "C015",
+        "A070",
+        "A072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Equations.lean",
+        "formal/FrontierResearch/EquationStreams.lean",
+        "formal/FrontierResearch/EquationHistories.lean",
+        "formal/audit.json",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A075.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "A condition for all positive finite fixed-point counts",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "unassigned",
+      "next_step": "Construct or rule out the exact row hypothesis, including inputs outside the two specified classes.",
+      "depends_on": [
+        "A078",
+        "C001",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spectrum.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A078.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Counting with a reversed singleton",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "unassigned",
+      "next_step": "If only B occurs as a unit, can a map fixing both letters bring one value of T(A,A) to either letter?",
+      "depends_on": [
+        "A079",
+        "C012",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Forests.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf"
+      ],
+      "reviews": [
+        "reviews/A079.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "Assigning cycles to complete orbits",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "unassigned",
+      "next_step": "Can the common return-time restriction force a fixed class outside a proposed finite list?",
+      "depends_on": [
+        "A081",
+        "C026",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PeriodicRows.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/A081.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "One array and a cutoff for each inequality",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "unassigned",
+      "next_step": "Can actual β-reductions force a collapse under some periodic assignment despite the cutoff for each pair?",
+      "depends_on": [
+        "C026",
+        "C029",
+        "A084"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailAssignments.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/C030.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "A necessary third row",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "unassigned",
+      "next_step": "Must some two uniform selectors send all reachable parameters into the set defined by the three prescribed values?",
+      "depends_on": [
+        "A086",
+        "C027",
+        "C028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RowSeeds/Three.lean",
+        "formal/FrontierResearch/RowSeeds/Call.lean",
+        "formal/FrontierResearch/RowSeeds/Trace.lean",
+        "formal/FrontierResearch/RowSeeds/Overlap.lean",
+        "formal/FrontierResearch/RowSeeds/Necessary.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf"
+      ],
+      "reviews": [
+        "reviews/A086.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Closed fixed points of two-sided composition",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "unassigned",
+      "next_step": "Can the separation under a binder survive some closed test when F has two fixed classes?",
+      "depends_on": [
+        "A089",
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpenProbe/Cancel.lean",
+        "formal/FrontierResearch/OpenProbe/Cut.lean",
+        "formal/FrontierResearch/OpenProbe/Action.lean",
+        "formal/FrontierResearch/OpenProbe/Carrier.lean",
+        "formal/FrontierResearch/OpenProbe/Sequence.lean",
+        "formal/FrontierResearch/OpenProbe/Boundary.lean",
+        "formal/FrontierResearch/OpenProbe/Cases.lean",
+        "formal/FrontierResearch/OpenProbe/Observer.lean",
+        "formal/FrontierResearch/OpenProbe/Readout.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/composition.tex",
+        "output/pdf/composition.pdf"
+      ],
+      "reviews": [
+        "reviews/A089.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Finite controls on marked occurrences",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "unassigned",
+      "next_step": "Retain these controls when testing stronger uniform replacement conditions.",
+      "depends_on": [
+        "A046"
+      ],
+      "evidence": [
+        "experiments/fixed-descent/control.py",
+        "results/fixed-descent/control.json"
+      ],
+      "reviews": [
+        "reviews/A046.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Forward reductions and binder counts for five application trees",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "unassigned",
+      "next_step": "Keep bounded substitution controls separate from the symbolic argument.",
+      "depends_on": [
+        "A051",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/run_e002.py",
+        "experiments/duplication-groups/control.py",
+        "results/duplication-groups/control.json"
+      ],
+      "reviews": [
+        "reviews/A051.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Can two internal reductions assemble a new seed?",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "unassigned",
+      "next_step": "Retain both step orders as a control on claims about literal seed sites.",
+      "depends_on": [
+        "A055",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/run_e003.py",
+        "experiments/duplication-groups/operands.py",
+        "results/duplication-groups/operands.json"
+      ],
+      "reviews": [
+        "reviews/A055.md"
+      ]
+    },
+    {
+      "id": "Q001",
+      "title": "Can a finite closed fixed set contain two classes?",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "unassigned",
+      "next_step": "Prove separation or construct a finite example.",
+      "depends_on": [],
+      "evidence": [
+        "research/problem.md"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -494,6 +494,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does equation (4) hold for the literal image with a visible projection?
 
+- [A124: Counting cyclic systems with arbitrary controls](../research/approaches/A124.md) (completed)
+  - Owner: unassigned
+  - Next: If the literal diagonal classifier has a proper two-cycle, must some closed map satisfy the weaker choice test (5)?
+
 - [A125: One depth for changes above a fixed tree](../research/approaches/A125.md) (completed)
   - Owner: unassigned
   - Next: For finite fixed count must the entire fixed tree appear at some finite power on Ω?
