@@ -381,6 +381,17 @@ import FrontierResearch.PeriodicOpen.Bounds
 import FrontierResearch.PeriodicOpen.Powers
 import FrontierResearch.PeriodicOpen.Block
 import FrontierResearch.PeriodicOpen.Lift
+import FrontierResearch.OrdinaryLimits.Ground
+import FrontierResearch.OrdinaryLimits.Switch
+import FrontierResearch.OrdinaryLimits.Transfer
+import FrontierResearch.OrdinaryLimits.Main
+import FrontierResearch.OrdinaryLimits.Width
+import FrontierResearch.UniformViews.Spine
+import FrontierResearch.UniformViews.Expose
+import FrontierResearch.UniformViews.Axes
+import FrontierResearch.UniformViews.Transfer
+import FrontierResearch.UniformViews.Main
+import FrontierResearch.UniformViews.Cone
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6511,3 +6522,124 @@ import FrontierResearch.PeriodicOpen.Lift
 #print axioms FrontierResearch.PeriodicOpen.Lift.eventual
 #print axioms FrontierResearch.PeriodicOpen.Lift.fixed
 #print axioms FrontierResearch.PeriodicOpen.Lift.uniform
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Matches
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Local
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Realizer
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Settles
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Return
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Acts
+#print axioms FrontierResearch.OrdinaryLimits.Ground.congr
+#print axioms FrontierResearch.OrdinaryLimits.Ground.real
+#print axioms FrontierResearch.OrdinaryLimits.Ground.apply
+#print axioms FrontierResearch.OrdinaryLimits.Ground.approximate
+#print axioms FrontierResearch.OrdinaryLimits.Ground.fromRun
+#print axioms FrontierResearch.OrdinaryLimits.Ground.closed
+#print axioms FrontierResearch.OrdinaryLimits.Ground.find
+#print axioms FrontierResearch.OrdinaryLimits.Ground.sufficient
+#print axioms FrontierResearch.OrdinaryLimits.Ground.toRun
+#print axioms FrontierResearch.OrdinaryLimits.Ground.criterion
+#print axioms FrontierResearch.OrdinaryLimits.Switch.put
+#print axioms FrontierResearch.OrdinaryLimits.Switch.extract
+#print axioms FrontierResearch.OrdinaryLimits.Switch.mix
+#print axioms FrontierResearch.OrdinaryLimits.Switch.input
+#print axioms FrontierResearch.OrdinaryLimits.Switch.add
+#print axioms FrontierResearch.OrdinaryLimits.Switch.write
+#print axioms FrontierResearch.OrdinaryLimits.Switch.drop
+#print axioms FrontierResearch.OrdinaryLimits.Switch.two
+#print axioms FrontierResearch.OrdinaryLimits.Switch.left
+#print axioms FrontierResearch.OrdinaryLimits.Switch.read
+#print axioms FrontierResearch.OrdinaryLimits.Switch.right
+#print axioms FrontierResearch.OrdinaryLimits.Switch.keep
+#print axioms FrontierResearch.OrdinaryLimits.Switch.fixed
+#print axioms FrontierResearch.OrdinaryLimits.Switch.writeApply
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.compose
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.insert
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.combine
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.old
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.fresh
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.realizes
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.split
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.iffBoth
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.preserve
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.converge
+#print axioms FrontierResearch.OrdinaryLimits.Main.reverse
+#print axioms FrontierResearch.OrdinaryLimits.Main.fixedIff
+#print axioms FrontierResearch.OrdinaryLimits.Main.ordinary
+#print axioms FrontierResearch.OrdinaryLimits.Main.representsIff
+#print axioms FrontierResearch.OrdinaryLimits.Main.recover
+#print axioms FrontierResearch.OrdinaryLimits.Main.representative
+#print axioms FrontierResearch.OrdinaryLimits.Main.both
+#print axioms FrontierResearch.OrdinaryLimits.Width.Row
+#print axioms FrontierResearch.OrdinaryLimits.Width.Bound
+#print axioms FrontierResearch.OrdinaryLimits.Width.test
+#print axioms FrontierResearch.OrdinaryLimits.Width.detect
+#print axioms FrontierResearch.OrdinaryLimits.Width.reflect
+#print axioms FrontierResearch.OrdinaryLimits.Width.many
+#print axioms FrontierResearch.OrdinaryLimits.Width.repeatRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.retract
+#print axioms FrontierResearch.OrdinaryLimits.Width.settleRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.stableRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.goodRun
+#print axioms FrontierResearch.UniformViews.Spine.pad
+#print axioms FrontierResearch.UniformViews.Spine.Shows
+#print axioms FrontierResearch.UniformViews.Spine.transfer
+#print axioms FrontierResearch.UniformViews.Spine.beta
+#print axioms FrontierResearch.UniformViews.Spine.omega
+#print axioms FrontierResearch.UniformViews.Spine.Stack
+#print axioms FrontierResearch.UniformViews.Spine.Stack.instantiate
+#print axioms FrontierResearch.UniformViews.Spine.Stack.drop
+#print axioms FrontierResearch.UniformViews.Spine.less
+#print axioms FrontierResearch.UniformViews.Spine.over
+#print axioms FrontierResearch.UniformViews.Spine.meter
+#print axioms FrontierResearch.UniformViews.Expose.Exposes
+#print axioms FrontierResearch.UniformViews.Expose.pull
+#print axioms FrontierResearch.UniformViews.Expose.projection
+#print axioms FrontierResearch.UniformViews.Expose.varied
+#print axioms FrontierResearch.UniformViews.Expose.call
+#print axioms FrontierResearch.UniformViews.Expose.count
+#print axioms FrontierResearch.UniformViews.Axes.UniversalAt
+#print axioms FrontierResearch.UniformViews.Axes.Switches
+#print axioms FrontierResearch.UniformViews.Axes.index
+#print axioms FrontierResearch.UniformViews.Axes.sectionAt
+#print axioms FrontierResearch.UniformViews.Axes.useOther
+#print axioms FrontierResearch.UniformViews.Axes.Written
+#print axioms FrontierResearch.UniformViews.Axes.transition
+#print axioms FrontierResearch.UniformViews.Axes.sectionOf
+#print axioms FrontierResearch.UniformViews.Axes.switch
+#print axioms FrontierResearch.UniformViews.Axes.noBare
+#print axioms FrontierResearch.UniformViews.Transfer.Same
+#print axioms FrontierResearch.UniformViews.Transfer.Near
+#print axioms FrontierResearch.UniformViews.Transfer.action
+#print axioms FrontierResearch.UniformViews.Transfer.defined
+#print axioms FrontierResearch.UniformViews.Transfer.shows
+#print axioms FrontierResearch.UniformViews.Transfer.shared
+#print axioms FrontierResearch.UniformViews.Transfer.centre
+#print axioms FrontierResearch.UniformViews.Transfer.lift
+#print axioms FrontierResearch.UniformViews.Transfer.applyLift
+#print axioms FrontierResearch.UniformViews.Transfer.Lines
+#print axioms FrontierResearch.UniformViews.Transfer.transport
+#print axioms FrontierResearch.UniformViews.Transfer.atPoint
+#print axioms FrontierResearch.UniformViews.Main.Bound
+#print axioms FrontierResearch.UniformViews.Main.uniform
+#print axioms FrontierResearch.UniformViews.Main.infinite
+#print axioms FrontierResearch.UniformViews.Main.oneChange
+#print axioms FrontierResearch.UniformViews.Main.uniformAt
+#print axioms FrontierResearch.UniformViews.Main.blocked
+#print axioms FrontierResearch.UniformViews.Main.fixed
+#print axioms FrontierResearch.UniformViews.Main.zeros
+#print axioms FrontierResearch.UniformViews.Cone.Below
+#print axioms FrontierResearch.UniformViews.Cone.Like
+#print axioms FrontierResearch.UniformViews.Cone.Family
+#print axioms FrontierResearch.UniformViews.Cone.Below.trans
+#print axioms FrontierResearch.UniformViews.Cone.twice
+#print axioms FrontierResearch.UniformViews.Cone.atAnchor
+#print axioms FrontierResearch.UniformViews.Cone.left
+#print axioms FrontierResearch.UniformViews.Cone.right
+#print axioms FrontierResearch.UniformViews.Cone.rectangle
+#print axioms FrontierResearch.UniformViews.Cone.base
+#print axioms FrontierResearch.UniformViews.Cone.test
+#print axioms FrontierResearch.UniformViews.Cone.filled
+#print axioms FrontierResearch.UniformViews.Cone.exactTime
+#print axioms FrontierResearch.UniformViews.Cone.allTimes
+#print axioms FrontierResearch.UniformViews.Cone.allViews
+#print axioms FrontierResearch.UniformViews.Cone.infinite
