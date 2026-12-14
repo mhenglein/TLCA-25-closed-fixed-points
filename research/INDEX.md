@@ -378,6 +378,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one pair reach the right labels at the two prescribed data of its own classifier and then throughout the family of A093?
 
+- [A094: One pair for all later equations](../research/approaches/A094.md) (completed)
+  - Owner: unassigned
+  - Next: Can one reversing map supply a cycle outside every family at each protected input?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

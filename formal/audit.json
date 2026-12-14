@@ -30956,6 +30956,115 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.derivation",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.request",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.check",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.positive",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.impossible",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.Protects",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.choose",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.outputs",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.later",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.compare",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.rawSwap",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.two",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.together",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.offCycle",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.GuardChain.inaccessible",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.GuardChain.disjoint",
+      "module": "FrontierResearch.GuardChain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

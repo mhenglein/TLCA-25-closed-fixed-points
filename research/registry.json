@@ -2988,6 +2988,31 @@
       "reviews": [
         "reviews/A093.md"
       ]
+    },
+    {
+      "id": "A094",
+      "title": "One pair for all later equations",
+      "status": "completed",
+      "path": "research/approaches/A094.md",
+      "owner": "unassigned",
+      "next_step": "Can one reversing map supply a cycle outside every family at each protected input?",
+      "depends_on": [
+        "C016",
+        "A077",
+        "A087",
+        "A090",
+        "A091",
+        "A092",
+        "A093"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/GuardChain.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A094.md"
+      ]
     }
   ]
 }

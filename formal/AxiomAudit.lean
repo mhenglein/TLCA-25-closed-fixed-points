@@ -234,6 +234,7 @@ import FrontierResearch.LabelFibers.Hybrid
 import FrontierResearch.LabelFibers.Exclusion
 import FrontierResearch.LabelFibers.ReturnTest
 import FrontierResearch.EntryTest
+import FrontierResearch.GuardChain
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -4565,3 +4566,19 @@ import FrontierResearch.EntryTest
 #print axioms FrontierResearch.EntryTest.combined
 #print axioms FrontierResearch.EntryTest.pull
 #print axioms FrontierResearch.EntryTest.tail
+#print axioms FrontierResearch.GuardChain.derivation
+#print axioms FrontierResearch.GuardChain.request
+#print axioms FrontierResearch.GuardChain.check
+#print axioms FrontierResearch.GuardChain.positive
+#print axioms FrontierResearch.GuardChain.impossible
+#print axioms FrontierResearch.GuardChain.Protects
+#print axioms FrontierResearch.GuardChain.choose
+#print axioms FrontierResearch.GuardChain.outputs
+#print axioms FrontierResearch.GuardChain.later
+#print axioms FrontierResearch.GuardChain.compare
+#print axioms FrontierResearch.GuardChain.rawSwap
+#print axioms FrontierResearch.GuardChain.two
+#print axioms FrontierResearch.GuardChain.together
+#print axioms FrontierResearch.GuardChain.offCycle
+#print axioms FrontierResearch.GuardChain.inaccessible
+#print axioms FrontierResearch.GuardChain.disjoint

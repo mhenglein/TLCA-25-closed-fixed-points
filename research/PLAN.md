@@ -494,3 +494,9 @@ The further test in [#122, §2](../notes/feedback-return.md#2-a-uniform-cutoff-f
 14 December 2026 · [#124](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/124#issuecomment-7687969992) · [Result](approaches/A093.md) · [Checks](../reviews/A093.md)
 
 After [the one-label counterexample](../notes/label-fibers.md#6-a-single-classifier-with-two-different-pairs-of-maps), require the right answers at both symmetric data and the specified sequence Z(dᵢ) from one pair with joint answers everywhere. A choice of different input slots for each label is insufficient. Keep the separate [opposite-action comparison](approaches/A092.md) conditional on its own hypotheses. [#127](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/127) first tests the two specified symmetric data for the same classifier.
+
+### A094 · Arbitrary uses of one equation
+
+14 December 2026 · [#128](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/128) · [Proof](approaches/A094.md) · [Checks](../reviews/A094.md)
+
+One chosen X protects the same pair after any later depth in each separate test. Adding two equations at once fails even for the projection and raw swap. For [#122](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/122), fix a protected Z and consider all K that attain both symmetric values. Any reversal with entry at X must produce a cycle outside the set of K Z. The whole orbit from X must also avoid every orbit from K Z. Can one H meet this condition as Z varies? Keep individual and joint extensions separate.

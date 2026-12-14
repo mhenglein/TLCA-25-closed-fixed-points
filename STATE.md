@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [One pair for all later equations](research/approaches/A094.md) · [Lean](formal/FrontierResearch/GuardChain.lean#L108) · [Checks](reviews/A094.md)
+
+One visit to the data at the selected zero gives one pair that stays distinct when we add any one later test equation. A proof may use that equation repeatedly. Two such equations together can identify the pair. If the map fixes or reverses all data, the orbits of the selected zero and the protected input never meet, even at different depths. We still lack a reversal that brings every zero into the exact data.
+
 14 December 2026 · [Prescribed labels](research/approaches/A093.md) · [Proof](notes/label-fibers.md) · [Lean test](formal/FrontierResearch/LabelFibers/Exclusion.lean#L89) · [Checks](reviews/A093.md)
 
 One classifier allows a map that reaches every required label, including the exceptional one, but gives the wrong answer at the prescribed input. On this classifier even changing both maps cannot satisfy the two return laws. One proposed swap fixes infinitely many classes and the other fixes just one. [Lean also rules out](formal/FrontierResearch/EntryTest.lean#L52) sending even one of a family of probes to data while fixing the two specified data, under the list hypotheses. Other classifiers remain open.
