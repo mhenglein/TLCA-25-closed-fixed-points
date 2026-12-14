@@ -377,6 +377,11 @@ import FrontierResearch.OrdinaryInterpolation.Prefix
 import FrontierResearch.OrdinaryInterpolation.Table
 import FrontierResearch.OrdinaryInterpolation.Diagonal
 import FrontierResearch.OrdinaryInterpolation.Main
+import FrontierResearch.OrdinaryLimits.Ground
+import FrontierResearch.OrdinaryLimits.Switch
+import FrontierResearch.OrdinaryLimits.Transfer
+import FrontierResearch.OrdinaryLimits.Main
+import FrontierResearch.OrdinaryLimits.Width
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6431,3 +6436,61 @@ import FrontierResearch.OrdinaryInterpolation.Main
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.prescribe
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.badRun
 #print axioms FrontierResearch.OrdinaryInterpolation.Main.bothRuns
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Matches
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Local
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Realizer
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Settles
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Return
+#print axioms FrontierResearch.OrdinaryLimits.Ground.Acts
+#print axioms FrontierResearch.OrdinaryLimits.Ground.congr
+#print axioms FrontierResearch.OrdinaryLimits.Ground.real
+#print axioms FrontierResearch.OrdinaryLimits.Ground.apply
+#print axioms FrontierResearch.OrdinaryLimits.Ground.approximate
+#print axioms FrontierResearch.OrdinaryLimits.Ground.fromRun
+#print axioms FrontierResearch.OrdinaryLimits.Ground.closed
+#print axioms FrontierResearch.OrdinaryLimits.Ground.find
+#print axioms FrontierResearch.OrdinaryLimits.Ground.sufficient
+#print axioms FrontierResearch.OrdinaryLimits.Ground.toRun
+#print axioms FrontierResearch.OrdinaryLimits.Ground.criterion
+#print axioms FrontierResearch.OrdinaryLimits.Switch.put
+#print axioms FrontierResearch.OrdinaryLimits.Switch.extract
+#print axioms FrontierResearch.OrdinaryLimits.Switch.mix
+#print axioms FrontierResearch.OrdinaryLimits.Switch.input
+#print axioms FrontierResearch.OrdinaryLimits.Switch.add
+#print axioms FrontierResearch.OrdinaryLimits.Switch.write
+#print axioms FrontierResearch.OrdinaryLimits.Switch.drop
+#print axioms FrontierResearch.OrdinaryLimits.Switch.two
+#print axioms FrontierResearch.OrdinaryLimits.Switch.left
+#print axioms FrontierResearch.OrdinaryLimits.Switch.read
+#print axioms FrontierResearch.OrdinaryLimits.Switch.right
+#print axioms FrontierResearch.OrdinaryLimits.Switch.keep
+#print axioms FrontierResearch.OrdinaryLimits.Switch.fixed
+#print axioms FrontierResearch.OrdinaryLimits.Switch.writeApply
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.compose
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.insert
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.combine
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.old
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.fresh
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.realizes
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.split
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.iffBoth
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.preserve
+#print axioms FrontierResearch.OrdinaryLimits.Transfer.converge
+#print axioms FrontierResearch.OrdinaryLimits.Main.reverse
+#print axioms FrontierResearch.OrdinaryLimits.Main.fixedIff
+#print axioms FrontierResearch.OrdinaryLimits.Main.ordinary
+#print axioms FrontierResearch.OrdinaryLimits.Main.representsIff
+#print axioms FrontierResearch.OrdinaryLimits.Main.recover
+#print axioms FrontierResearch.OrdinaryLimits.Main.representative
+#print axioms FrontierResearch.OrdinaryLimits.Main.both
+#print axioms FrontierResearch.OrdinaryLimits.Width.Row
+#print axioms FrontierResearch.OrdinaryLimits.Width.Bound
+#print axioms FrontierResearch.OrdinaryLimits.Width.test
+#print axioms FrontierResearch.OrdinaryLimits.Width.detect
+#print axioms FrontierResearch.OrdinaryLimits.Width.reflect
+#print axioms FrontierResearch.OrdinaryLimits.Width.many
+#print axioms FrontierResearch.OrdinaryLimits.Width.repeatRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.retract
+#print axioms FrontierResearch.OrdinaryLimits.Width.settleRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.stableRow
+#print axioms FrontierResearch.OrdinaryLimits.Width.goodRun
