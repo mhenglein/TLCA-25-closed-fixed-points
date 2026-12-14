@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Returned arguments](research/approaches/A132.md) · [Proof](notes/returned-arguments.md) · [Lean](formal/FrontierResearch/ReturnedArguments/Split.lean) · [Checks](reviews/A132.md)
+
+A132 handles repeated returns of the final argument and gives the exact two-reader size formula. Even finite A118 coverage forces one anchor label to keep arbitrary finite sets of payloads up to reduction inside applications of that anchor's class. The finite-test deduction is ordinary.
+
 14 December 2026 · [Hidden arguments](research/approaches/A131.md) · [Proof](notes/hidden-demand.md) · [Lean](formal/FrontierResearch/HiddenDemand/Arity.lean) · [Checks](reviews/A131.md)
 
 Under finite count, one unsolvable fixed point forces all inputs to have the same Berarducci tree after one common number of iterations. A131 also counts complete calls before visible or permanently preserved uses. Label transport and the tree proof are ordinary. Arguments repeatedly consumed and returned can still escape the test.

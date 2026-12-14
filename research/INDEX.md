@@ -510,6 +510,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can projection follow repeated consumption and return of a hidden argument?
 
+- [A132: Tracing an argument through repeated returns](../research/approaches/A132.md) (completed)
+  - Owner: unassigned
+  - Next: Can persistence of arbitrary payloads in one anchor class rule out finite coverage?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

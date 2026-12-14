@@ -3833,6 +3833,27 @@
       "reviews": [
         "reviews/A131.md"
       ]
+    },
+    {
+      "id": "A132",
+      "title": "Tracing an argument through repeated returns",
+      "status": "completed",
+      "path": "research/approaches/A132.md",
+      "owner": "unassigned",
+      "next_step": "Can persistence of arbitrary payloads in one anchor class rule out finite coverage?",
+      "depends_on": [
+        "C016",
+        "C019",
+        "A062",
+        "A118",
+        "A131"
+      ],
+      "evidence": [
+        "notes/returned-arguments.md"
+      ],
+      "reviews": [
+        "reviews/A132.md"
+      ]
     }
   ]
 }
