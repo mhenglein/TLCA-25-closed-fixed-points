@@ -407,6 +407,8 @@ import FrontierResearch.JoinCost.Pair
 import FrontierResearch.JoinCost.Grid
 import FrontierResearch.JoinCost.Loss
 import FrontierResearch.JoinCost.Test
+import FrontierResearch.JoinCost.Ends
+import FrontierResearch.JoinCost.Average
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -6838,3 +6840,22 @@ import FrontierResearch.JoinCost.Test
 #print axioms FrontierResearch.JoinCost.Test.infinite
 #print axioms FrontierResearch.JoinCost.Test.Total
 #print axioms FrontierResearch.JoinCost.Test.total
+#print axioms FrontierResearch.JoinCost.Ends.probe
+#print axioms FrontierResearch.JoinCost.Ends.output
+#print axioms FrontierResearch.JoinCost.Ends.Hit
+#print axioms FrontierResearch.JoinCost.Ends.Near
+#print axioms FrontierResearch.JoinCost.Ends.minimum
+#print axioms FrontierResearch.JoinCost.Ends.ready
+#print axioms FrontierResearch.JoinCost.Ends.charge
+#print axioms FrontierResearch.JoinCost.Ends.nearest
+#print axioms FrontierResearch.JoinCost.Ends.follow
+#print axioms FrontierResearch.JoinCost.Average.Walk
+#print axioms FrontierResearch.JoinCost.Average.limit
+#print axioms FrontierResearch.JoinCost.Average.stop
+#print axioms FrontierResearch.JoinCost.Average.Applies
+#print axioms FrontierResearch.JoinCost.Average.outside
+#print axioms FrontierResearch.JoinCost.Average.separate
+#print axioms FrontierResearch.JoinCost.Average.infinite
+#print axioms FrontierResearch.JoinCost.Average.common
+#print axioms FrontierResearch.JoinCost.Average.obstruction
+#print axioms FrontierResearch.JoinCost.Average.localBound
