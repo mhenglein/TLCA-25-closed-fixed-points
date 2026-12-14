@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Cycle assignments](research/claims/C029.md) · [Paper, §§4–5](output/pdf/equations.pdf#page=4) · [Source](paper/equations.tex) · [Independent readings](reviews/A081.md) · [Issue 115](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/115)
+
+For any finite list of periodic points containing two distinct classes there are infinitely many disjoint complete orbits outside those components. Any eventual repetition must have a length that returns **all** listed points. The proof assigns arbitrary periodic histories while protecting a finite list of inequalities. If all periodic classes form a finite set above one, the new orbits never repeat. This still gives no new fixed point.
+
 14 December 2026 · [Finite return test](research/approaches/A080.md) · [Scoped proof](formal/FrontierResearch/FiniteReturn/Gap.lean#L49) · [Review](reviews/A080.md) · [Release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110)
 
 The return laws in [C016](research/claims/C016.md) would allow both labels to match long before the input can be compared with an actual data presentation. One proposed guard can stop with a valid but conflicting data hit. The two and three counts here are **only on data**. The tested operators have infinitely many fixed classes overall. [#114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) is a separate active test with two zero terms. Its files are outside this integration.

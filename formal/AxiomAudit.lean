@@ -149,6 +149,7 @@ import FrontierResearch.FiniteReturn.Spare
 import FrontierResearch.FiniteReturn.Wait
 import FrontierResearch.FiniteReturn.Late
 import FrontierResearch.FiniteReturn.Selective
+import FrontierResearch.PeriodicRows
 import FrontierResearch.FiniteReturn.Controls
 
 #print axioms FrontierResearch.renRen
@@ -3264,3 +3265,37 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.FiniteReturn.Controls.toNew
 #print axioms FrontierResearch.FiniteReturn.Controls.larger
 #print axioms FrontierResearch.FiniteReturn.Controls.three
+#print axioms FrontierResearch.PeriodicRows.periodSearch
+#print axioms FrontierResearch.PeriodicRows.Bad
+#print axioms FrontierResearch.PeriodicRows.searchBad
+#print axioms FrontierResearch.PeriodicRows.delayed
+#print axioms FrontierResearch.PeriodicRows.history
+#print axioms FrontierResearch.PeriodicRows.firstIter
+#print axioms FrontierResearch.PeriodicRows.coordIter
+#print axioms FrontierResearch.PeriodicRows.pairIter
+#print axioms FrontierResearch.PeriodicRows.column
+#print axioms FrontierResearch.PeriodicRows.pack
+#print axioms FrontierResearch.PeriodicRows.cell
+#print axioms FrontierResearch.PeriodicRows.previous
+#print axioms FrontierResearch.PeriodicRows.Cycles
+#print axioms FrontierResearch.PeriodicRows.assign
+#print axioms FrontierResearch.PeriodicRows.SafeRows
+#print axioms FrontierResearch.PeriodicRows.matchTime
+#print axioms FrontierResearch.PeriodicRows.realize
+#print axioms FrontierResearch.PeriodicRows.independent
+#print axioms FrontierResearch.PeriodicRows.prescribed
+#print axioms FrontierResearch.PeriodicRows.finite
+#print axioms FrontierResearch.PeriodicRows.Collision
+#print axioms FrontierResearch.PeriodicRows.infinite
+#print axioms FrontierResearch.PeriodicRows.stationary
+#print axioms FrontierResearch.PeriodicRows.Orbit
+#print axioms FrontierResearch.PeriodicRows.cover
+#print axioms FrontierResearch.PeriodicRows.protectOrbit
+#print axioms FrontierResearch.PeriodicRows.phase
+#print axioms FrontierResearch.PeriodicRows.atTime
+#print axioms FrontierResearch.PeriodicRows.beyond
+#print axioms FrontierResearch.PeriodicRows.finitePeriodic
+#print axioms FrontierResearch.PeriodicRows.locks
+#print axioms FrontierResearch.PeriodicRows.selectable
+#print axioms FrontierResearch.PeriodicRows.swapControl
+#print axioms FrontierResearch.PeriodicRows.incompatible

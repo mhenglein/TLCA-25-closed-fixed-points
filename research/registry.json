@@ -2528,6 +2528,50 @@
       "reviews": [
         "reviews/A080.md"
       ]
+    },
+    {
+      "id": "A081",
+      "title": "Simultaneous assignments to cycles",
+      "status": "completed",
+      "path": "research/approaches/A081.md",
+      "owner": "unassigned",
+      "next_step": "Can a protected pair selected after the array be identified by a periodic assignment?",
+      "depends_on": [
+        "C015",
+        "C026",
+        "A075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PeriodicRows.lean",
+        "paper/equations.tex",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A081.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "Assigning cycles to complete orbits",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "unassigned",
+      "next_step": "Can the common return-time restriction force a fixed class outside a proposed finite list?",
+      "depends_on": [
+        "A081",
+        "C026",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PeriodicRows.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/A081.md"
+      ]
     }
   ]
 }
