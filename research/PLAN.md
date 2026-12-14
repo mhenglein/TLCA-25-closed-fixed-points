@@ -532,3 +532,9 @@ Stop searching priority orders for A095. Its additional feedback rule forces the
 14 December 2026 · [#132](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/132) · [Proof](approaches/A099.md) · [Checks](../reviews/A099.md)
 
 Use the two oriented reader links to test any prescribed datum. Assemble fixed-point tests with the two old tags. With at least one selected solution, feedback excludes every extraneous solution at every positive period. If two distinct selected data survive, the [two-target obstruction](approaches/A099.md#why-the-target-has-to-be-fixed) prevents one selector for arbitrary bare targets. Test symmetry of the [two chains](approaches/A099.md#strict-chains-from-two-selected-data) under the full selection.
+
+### A100 · Common solutions and diagonal identifications
+
+14 December 2026 · [#134](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/134) · [Proof](approaches/A100.md) · [Checks](../reviews/A100.md)
+
+For finite solution sets, combine any finite list of parameter changes into one selector with separate inputs. Apply the β-range theorem to each change, keeping the others neutral. Use stream projections to test the resulting infinite square of raw identifications. For the full list seek a failed [diagonal test at c₀](approaches/A100.md#a-common-starting-expression-for-the-diagonal). This would give a single nonconstant family in the solution set and a sequence with pairwise inequivalent tail by A083.

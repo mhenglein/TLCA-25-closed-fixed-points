@@ -4,7 +4,7 @@
 
 **Q001 remains open.** All inputs and solutions below are closed unless a proof explicitly introduces a free test variable. Equality of classes means β-conversion. A sequence of different terms alone does not establish infinitely many classes. The [issue log](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99) records the exact integrated main commit and its public verification separately from the earlier branch checks.
 
-[Current integration](#simultaneous-equations) · [Priority](#repeated-correction-and-priority) · [Mixed inputs](#mixed-inputs) · [Selected returns](#selected-returns) · [One equation](#one-pair-for-all-later-equations) · [Prescribed labels](#prescribed-labels) · [Opposite actions](#opposite-actions) · [Response trees](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
+[Current integration](#common-solutions) · [Simultaneous equations](#simultaneous-equations) · [Priority](#repeated-correction-and-priority) · [Mixed inputs](#mixed-inputs) · [Selected returns](#selected-returns) · [One equation](#one-pair-for-all-later-equations) · [Prescribed labels](#prescribed-labels) · [Opposite actions](#opposite-actions) · [Response trees](#response-trees-and-assignments-on-tails) · [Cutoffs](#one-cutoff-per-inequality) · [Periodic assignments](#periodic-histories-and-zero-arguments) · [Earlier follow-ups](#integrated-follow-ups) · [first main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7680487762)
 
 ## Scope and ownership at the first review
 
@@ -236,3 +236,9 @@ The lead keeps the question about existence of the correction on [#129](https://
 14 December 2026 · [#132](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/132) · [A099](../research/approaches/A099.md) · [review](A099.md) · [previous main receipt](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7690914889).
 
 The lead used the released links to treat simultaneous equations. The result is ordinary. The [checked Lean tree](https://github.com/mhenglein/TLCA-25-closed-fixed-points/actions/runs/49233736438) supplies the component implications. It does not formalize the new selector or chains. The lead retains the question of symmetric points on those chains. The [one-context investigation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/133) is separate from this application to the literal list.
+
+## Common solutions
+
+14 December 2026 · [#134](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/134) · [A100](../research/approaches/A100.md) · [review](A100.md) · [previous integration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/99#issuecomment-7691099288).
+
+The lead applied A099 to simultaneous changes of the extra equations. For the literal list, a finite solution set above one forces the whole square of an infinite set into the diagonal fiber. Two solutions already force finite squares of unbounded size. These are ordinary implications. The lead retains the open test at c₀ for the full selection. The [one-context investigation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/133) has a different scope and owner.

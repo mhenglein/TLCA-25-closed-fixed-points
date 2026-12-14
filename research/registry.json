@@ -3179,6 +3179,30 @@
       "reviews": [
         "reviews/A099.md"
       ]
+    },
+    {
+      "id": "A100",
+      "title": "A common solution under changes of the equations",
+      "status": "completed",
+      "path": "research/approaches/A100.md",
+      "owner": "unassigned",
+      "next_step": "For full selection with two distinct symmetric data, can one find P,Q agreeing at one such datum while their outputs at the specified c₀ give a nondiagonal label?",
+      "depends_on": [
+        "A083",
+        "A095",
+        "A098",
+        "A099"
+      ],
+      "evidence": [
+        "research/approaches/A099.md",
+        "notes/anchor-rows.md",
+        "notes/zero-return.md",
+        "formal/FrontierResearch/AxisWeight/Guard.lean",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/A100.md"
+      ]
     }
   ]
 }

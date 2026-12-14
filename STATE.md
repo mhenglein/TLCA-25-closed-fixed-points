@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [A common solution](research/approaches/A100.md) · [Checks](reviews/A100.md) · Ordinary proof
+
+For an A095 list, suppose there is no infinite set of pairwise β-inequivalent closed terms with head normal forms whose ordered pairs all have the diagonal label. Then every nonempty A099 solution set has size one or countably infinite. This includes the symmetric selected data, which when nonempty give the whole fixed set of the reversing map. Two solutions alone force arbitrarily large finite sets with that property. The hypothesis about infinite sets is open for full selection with two distinct symmetric data.
+
 14 December 2026 · [Simultaneous equations](research/approaches/A099.md) · [Checks](reviews/A099.md) · Ordinary proof
 
 For the A095 list, fix finitely many equations g(X) = X or g(X) = d with prescribed data d. If any selected solution exists, one closed map has exactly the selected solutions at every positive period. Given two distinct selected data, the targets cannot in general be supplied to a single selector as arguments. Those two data also generate strict infinite chains. It remains unknown whether two distinct symmetric data survive and whether either chain then meets infinitely many symmetric data.

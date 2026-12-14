@@ -402,6 +402,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: If two symmetric selected data survive, must either strict chain return to symmetric data infinitely often?
 
+- [A100: A common solution under changes of the equations](../research/approaches/A100.md) (completed)
+  - Owner: unassigned
+  - Next: For full selection with two distinct symmetric data, can one find P,Q agreeing at one such datum while their outputs at the specified c₀ give a nondiagonal label?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
