@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Finite return test](research/approaches/A080.md) · [Scoped proof](formal/FrontierResearch/FiniteReturn/Gap.lean#L49) · [Review](reviews/A080.md) · [Release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110)
+
+The return laws in [C016](research/claims/C016.md) would allow both labels to match long before the input can be compared with an actual data presentation. One proposed guard can stop with a valid but conflicting data hit. The two and three counts here are **only on data**. The tested operators have infinitely many fixed classes overall. [#114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) is a separate active test with two zero terms. Its files are outside this integration.
+
 14 December 2026 · [Counting with a reversed singleton](research/claims/C028.md) · [Article, §4](output/pdf/spectrum.pdf#page=4) · [LaTeX](paper/spectrum.tex) · [Checks](reviews/A079.md) · [Issue 113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113)
 
 Suppose Q A fixes exactly A,B while Q B fixes only A. Simple forest dependencies skip seven. A binary update can obtain every positive finite count if it has unit A on the two letters. A unit B suffices if its value on A,A returns to either letter under a closed map fixing both letters. [Theorem](formal/FrontierResearch/Forests.lean#L238). At least one unit exists in this setting. We have no proof that it meets the extra condition, and no example of these rows.

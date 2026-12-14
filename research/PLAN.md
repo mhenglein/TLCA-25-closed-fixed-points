@@ -416,3 +416,9 @@ Independent products in [A010](approaches/A010.md) would give powers of two from
 14 December 2026 · [Issue 113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113) · [Claim C028](claims/C028.md) · [Checks](../reviews/A079.md)
 
 Under the reversed rows, a three-tag collision gives a binary term with a unit on the two fixed letters. A unit at A suffices. For unit B it suffices to bring one value on A,A back to either letter with a closed map fixing both. Try this for one term of our choice. The [four-cycle](approaches/A079.md#a-four-cycle) separately needs exclusion of all closed walks of length four outside the two letters. A finite search cannot give that exclusion. Neither question assumes that the reversed rows exist in pure β.
+
+### A080 · Recognition at a finite stop
+
+14 December 2026 · [Issue 110](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110) · [Result](approaches/A080.md) · [Review](../reviews/A080.md)
+
+The guard can validate a hit using its own new equation. To obtain the [C016](claims/C016.md) return one must preserve agreement with all other data hits and cover every closed input. The next [separate test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) asks whether it suffices to handle slots filled by terms with no abstraction reduct. A verified answer on any finite list alone would leave the issue open.

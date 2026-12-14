@@ -322,6 +322,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can every four-step walk for the reversed rows be forced to meet a specified letter?
 
+- [A080: Delaying a return to two fixed data](../research/approaches/A080.md) (completed)
+  - Owner: unassigned
+  - Next: Can all inputs be covered without any conflicting data hits, even after adding the proposed row?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

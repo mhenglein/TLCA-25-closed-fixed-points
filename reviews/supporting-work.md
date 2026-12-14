@@ -105,3 +105,13 @@ The [#108 verification](https://github.com/mhenglein/TLCA-25-closed-fixed-points
 | Owner and release | Verification and main record | Next question |
 | --- | --- | --- |
 | Lead · [5d10872](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/5d108727d8c5acc5d4248368097f6aeef37276c7) and [a24012e](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a24012ea0ac064ff3f457a11f9ed3419e25b075a) | [C028](../research/claims/C028.md), [reviews and proof checks](A079.md), [main receipt on #113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113). Conditional on exact rows with reversed singleton. | Does any unit at B admit the specified map for the A,A value if there is no unit at A? |
+
+## Return laws and finite tests
+
+14 December 2026 · [#110 handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110#issuecomment-7683732027) · [Review scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110#issuecomment-7683804464)
+
+| Owner and release | Verification and main record | Next question |
+| --- | --- | --- |
+| Finite return · [b780416](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b780416f8e9437065e0e864734223d188867b0be) | [A080](../research/approaches/A080.md), [objections and checks](A080.md), [main receipt on #110](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/110). The 14 proof modules are unchanged. The two and three counts apply only to data. | Return-laws worker on [#114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/114) tests whether all closed inputs can be reduced to slots with two zero terms. The unrestricted question [#86](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/86) remains open. |
+
+The revised [article on counting](../output/pdf/spectrum.pdf) does not assume the controls in #110 satisfy the return laws. The binary count would need the full first-row hypothesis. The two conclusions are independent.

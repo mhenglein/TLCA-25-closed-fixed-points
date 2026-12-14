@@ -2500,6 +2500,34 @@
       "reviews": [
         "reviews/A079.md"
       ]
+    },
+    {
+      "id": "A080",
+      "title": "Delaying a return to two fixed data",
+      "status": "completed",
+      "path": "research/approaches/A080.md",
+      "owner": "unassigned",
+      "next_step": "Can all inputs be covered without any conflicting data hits, even after adding the proposed row?",
+      "depends_on": [
+        "C016",
+        "A017",
+        "A019",
+        "A026",
+        "A027",
+        "A076"
+      ],
+      "evidence": [
+        "notes/finite-return.md",
+        "formal/FrontierResearch/FiniteReturn/Gap.lean",
+        "formal/FrontierResearch/FiniteReturn/Kernel.lean",
+        "formal/FrontierResearch/FiniteReturn/Controls.lean",
+        "formal/FrontierResearch/FiniteReturn/Outside.lean",
+        "formal/FrontierResearch/FiniteReturn/Selective.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A080.md"
+      ]
     }
   ]
 }
