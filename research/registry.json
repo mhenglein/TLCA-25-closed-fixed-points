@@ -3319,6 +3319,39 @@
       "reviews": [
         "reviews/A105.md"
       ]
+    },
+    {
+      "id": "A106",
+      "title": "Sublinear observation depth and agreement of parallel times",
+      "status": "completed",
+      "path": "research/approaches/A106.md",
+      "owner": "unassigned",
+      "next_step": "Does finiteness force one finite iterate on Ω to supply all observations, independently of the time required?",
+      "depends_on": [
+        "A015",
+        "A031",
+        "C004",
+        "C007",
+        "C008",
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "notes/visible-recursion.md",
+        "formal/FrontierResearch/VisibleRecursion/Time.lean",
+        "formal/FrontierResearch/VisibleRecursion/Generation.lean",
+        "formal/FrontierResearch/VisibleRecursion/Dilation.lean",
+        "formal/FrontierResearch/VisibleRecursion/Transfer.lean",
+        "formal/FrontierResearch/VisibleRecursion/Rigidity.lean",
+        "formal/FrontierResearch/VisibleRecursion/Rates.lean",
+        "formal/FrontierResearch/VisibleRecursion/Main.lean",
+        "formal/FrontierResearch/VisibleRecursion/Layers.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A106.md"
+      ]
     }
   ]
 }

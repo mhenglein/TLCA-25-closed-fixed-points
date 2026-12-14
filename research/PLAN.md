@@ -556,3 +556,9 @@ Use both reader tags on each slot. Two nested insertions force a swap on the tar
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [One link](approaches/A104.md) · [General construction](approaches/A105.md) · [Checks](../reviews/A105.md)
 
 Use a single repeated transposition to separate the anchors, then an enumerable block and the identity lift to realize arbitrary common counts. A merger preserving answers fails in general by C008, and a uniform selector fails even at two singleton rows. To look for a single operator, test first-component feedback with few selector values at the accepted label. Distinguish ordinary selector values from the canonical solutions of C022.
+
+### A106 · Depth of finite observations
+
+14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138) · [Result](approaches/A106.md) · [Checks](../reviews/A106.md)
+
+Double the number of rounds per iteration at a C012 collision and transfer the estimate to the second deep image. Test whether a collision can force one bound for every observation. Parallel times agree asymptotically at periodic points. Differences hidden under inactive heads still require another argument.

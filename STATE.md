@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Observation depth](research/approaches/A106.md) · [Proof](notes/visible-recursion.md) · [Lean](formal/FrontierResearch/VisibleRecursion/Main.lean) · [Checks](reviews/A106.md)
+
+A finite fixed count forces sublinear iteration depth for finite observations at points in the second deep image. At periodic points it forces asymptotic agreement of minimum parallel times, uniformly in the observer and the view. An observer producing the two programs of §6 rules out finiteness. A single depth for all observations remains open.
+
 14 December 2026 · [Two equations](research/approaches/A105.md) · [Proof](notes/joint-images.md) · [Lean](formal/FrontierResearch/JointImages/Main.lean) · [Checks](reviews/A105.md)
 
 A fixed injection and a parameterized second injection realize every enumerable β-closed predicate by their common fixed classes, also the intersection of their images, with a fixed pair encoding. Every individual operator has infinitely many fixed classes. This gives the C027 rows with two simultaneous requirements. Even a single closed decoder from a finite fixed set cannot recover both answers in one example. An ordinary obstruction still applies after changing the first coordinate by feedback if the row at the accepted label is identity.

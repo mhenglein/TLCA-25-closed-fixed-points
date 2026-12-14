@@ -422,6 +422,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can feedback in the first component allow one selector value and an additional fixed class at the accepted label without infinitely many escapes?
 
+- [A106: Sublinear observation depth and agreement of parallel times](../research/approaches/A106.md) (completed)
+  - Owner: unassigned
+  - Next: Does finiteness force one finite iterate on Ω to supply all observations, independently of the time required?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
