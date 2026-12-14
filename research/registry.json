@@ -2783,6 +2783,34 @@
       "reviews": [
         "reviews/A087.md"
       ]
+    },
+    {
+      "id": "A088",
+      "title": "What a single added equation can force",
+      "status": "completed",
+      "path": "research/approaches/A088.md",
+      "owner": "unassigned",
+      "next_step": "Can the additional equation reflect the raw relation at a datum and its reversal for all hits at one selected index?",
+      "depends_on": [
+        "C016",
+        "A074",
+        "A083",
+        "A087"
+      ],
+      "evidence": [
+        "notes/scalar-return.md",
+        "formal/FrontierResearch/ScalarReturn/Stream.lean",
+        "formal/FrontierResearch/ScalarReturn/Names.lean",
+        "formal/FrontierResearch/ScalarReturn/Stop.lean",
+        "formal/FrontierResearch/ScalarReturn/Raw.lean",
+        "formal/FrontierResearch/ScalarReturn/Trace.lean",
+        "formal/FrontierResearch/ScalarReturn/Count.lean",
+        "formal/FrontierResearch/ScalarReturn/Strict.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A088.md"
+      ]
     }
   ]
 }

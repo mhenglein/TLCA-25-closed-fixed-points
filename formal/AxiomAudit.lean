@@ -177,6 +177,13 @@ import FrontierResearch.TheoryReturn.Search
 import FrontierResearch.TheoryReturn.Scalar
 import FrontierResearch.TheoryReturn.Consequences
 import FrontierResearch.TheoryReturn.Count
+import FrontierResearch.ScalarReturn.Stream
+import FrontierResearch.ScalarReturn.Names
+import FrontierResearch.ScalarReturn.Stop
+import FrontierResearch.ScalarReturn.Raw
+import FrontierResearch.ScalarReturn.Trace
+import FrontierResearch.ScalarReturn.Count
+import FrontierResearch.ScalarReturn.Strict
 import FrontierResearch.ZeroReturn.Search
 import FrontierResearch.ZeroReturn.Probes
 import FrontierResearch.ZeroReturn.Returns
@@ -3861,3 +3868,92 @@ import FrontierResearch.FiniteReturn.Controls
 #print axioms FrontierResearch.TheoryReturn.Count.distinctEscapes
 #print axioms FrontierResearch.TheoryReturn.Count.infiniteOutside
 #print axioms FrontierResearch.TheoryReturn.Count.wideCount
+
+#print axioms FrontierResearch.ScalarReturn.Stream.Principal
+#print axioms FrontierResearch.ScalarReturn.Stream.Edit
+#print axioms FrontierResearch.ScalarReturn.Stream.Wide
+#print axioms FrontierResearch.ScalarReturn.Stream.close
+#print axioms FrontierResearch.ScalarReturn.Stream.insert
+#print axioms FrontierResearch.ScalarReturn.Stream.change
+#print axioms FrontierResearch.ScalarReturn.Stream.observe
+#print axioms FrontierResearch.ScalarReturn.Stream.tests
+#print axioms FrontierResearch.ScalarReturn.Stream.normal
+#print axioms FrontierResearch.ScalarReturn.Stream.producer
+#print axioms FrontierResearch.ScalarReturn.Stream.bounded
+#print axioms FrontierResearch.ScalarReturn.Stream.Cell
+#print axioms FrontierResearch.ScalarReturn.Stream.one
+#print axioms FrontierResearch.ScalarReturn.Stream.read
+#print axioms FrontierResearch.ScalarReturn.Stream.stop
+#print axioms FrontierResearch.ScalarReturn.Names.First
+#print axioms FrontierResearch.ScalarReturn.Names.Allow
+#print axioms FrontierResearch.ScalarReturn.Names.Valid
+#print axioms FrontierResearch.ScalarReturn.Names.Hit
+#print axioms FrontierResearch.ScalarReturn.Names.Answer
+#print axioms FrontierResearch.ScalarReturn.Names.self
+#print axioms FrontierResearch.ScalarReturn.Names.dataHit
+#print axioms FrontierResearch.ScalarReturn.Names.pins
+#print axioms FrontierResearch.ScalarReturn.Names.turn
+#print axioms FrontierResearch.ScalarReturn.Names.turnColor
+#print axioms FrontierResearch.ScalarReturn.Names.Addr
+#print axioms FrontierResearch.ScalarReturn.Names.bits
+#print axioms FrontierResearch.ScalarReturn.Names.Name
+#print axioms FrontierResearch.ScalarReturn.Names.Fits
+#print axioms FrontierResearch.ScalarReturn.Names.Used
+#print axioms FrontierResearch.ScalarReturn.Names.force
+#print axioms FrontierResearch.ScalarReturn.Names.colorInj
+#print axioms FrontierResearch.ScalarReturn.Names.See
+#print axioms FrontierResearch.ScalarReturn.Names.visible
+#print axioms FrontierResearch.ScalarReturn.Stop.Same
+#print axioms FrontierResearch.ScalarReturn.Stop.sound
+#print axioms FrontierResearch.ScalarReturn.Stop.impossible
+#print axioms FrontierResearch.ScalarReturn.Stop.Models
+#print axioms FrontierResearch.ScalarReturn.Stop.Agree
+#print axioms FrontierResearch.ScalarReturn.Stop.Covers
+#print axioms FrontierResearch.ScalarReturn.Stop.Safe
+#print axioms FrontierResearch.ScalarReturn.Stop.Exact
+#print axioms FrontierResearch.ScalarReturn.Stop.exact
+#print axioms FrontierResearch.ScalarReturn.Stop.ByClasses
+#print axioms FrontierResearch.ScalarReturn.Stop.classes
+#print axioms FrontierResearch.ScalarReturn.Stop.binary
+#print axioms FrontierResearch.ScalarReturn.Raw.plain
+#print axioms FrontierResearch.ScalarReturn.Raw.pair
+#print axioms FrontierResearch.ScalarReturn.Raw.different
+#print axioms FrontierResearch.ScalarReturn.Raw.noDiagonal
+#print axioms FrontierResearch.ScalarReturn.Raw.noSpecial
+#print axioms FrontierResearch.ScalarReturn.Raw.across
+#print axioms FrontierResearch.ScalarReturn.Raw.acrossRev
+#print axioms FrontierResearch.ScalarReturn.Raw.Guard
+#print axioms FrontierResearch.ScalarReturn.Raw.Unchanged
+#print axioms FrontierResearch.ScalarReturn.Raw.liftSpecial
+#print axioms FrontierResearch.ScalarReturn.Raw.liftKernel
+#print axioms FrontierResearch.ScalarReturn.Raw.stays
+#print axioms FrontierResearch.ScalarReturn.Trace.datumName
+#print axioms FrontierResearch.ScalarReturn.Trace.SlotsOnly
+#print axioms FrontierResearch.ScalarReturn.Trace.inputName
+#print axioms FrontierResearch.ScalarReturn.Trace.realizes
+#print axioms FrontierResearch.ScalarReturn.Trace.both
+#print axioms FrontierResearch.ScalarReturn.Trace.labelsExact
+#print axioms FrontierResearch.ScalarReturn.Trace.withOneEquation
+#print axioms FrontierResearch.ScalarReturn.Trace.noReflection
+#print axioms FrontierResearch.ScalarReturn.Trace.labelsInBeta
+#print axioms FrontierResearch.ScalarReturn.Trace.noBetaFix
+#print axioms FrontierResearch.ScalarReturn.Count.OnData
+#print axioms FrontierResearch.ScalarReturn.Count.onData
+#print axioms FrontierResearch.ScalarReturn.Count.direct
+#print axioms FrontierResearch.ScalarReturn.Count.turnName
+#print axioms FrontierResearch.ScalarReturn.Count.inputAction
+#print axioms FrontierResearch.ScalarReturn.Count.inputFixed
+#print axioms FrontierResearch.ScalarReturn.Count.infinitelyMany
+#print axioms FrontierResearch.ScalarReturn.Count.outsideData
+#print axioms FrontierResearch.ScalarReturn.Count.allInputs
+#print axioms FrontierResearch.ScalarReturn.Count.everyPalette
+#print axioms FrontierResearch.ScalarReturn.Count.actualDatum
+#print axioms FrontierResearch.ScalarReturn.Count.directObstruction
+#print axioms FrontierResearch.ScalarReturn.Count.constantControl
+#print axioms FrontierResearch.ScalarReturn.Strict.zeroBits
+#print axioms FrontierResearch.ScalarReturn.Strict.Requests
+#print axioms FrontierResearch.ScalarReturn.Strict.mono
+#print axioms FrontierResearch.ScalarReturn.Strict.finite
+#print axioms FrontierResearch.ScalarReturn.Strict.test
+#print axioms FrontierResearch.ScalarReturn.Strict.Fresh
+#print axioms FrontierResearch.ScalarReturn.Strict.proper

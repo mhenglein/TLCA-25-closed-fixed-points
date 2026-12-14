@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [A single added equation](research/approaches/A088.md) · [Ordinary proof](notes/scalar-return.md) · [Formal scope](notes/scalar-return.md#8-verification) · [Checks](reviews/A088.md)
+
+On late inputs outside the data, one equation can prescribe any computably enumerable equivalence on indices for the inputs and their first observations. This works even if there are no acceptable answers. The infinitely many fixed classes forced in the extension do not change the β count.
+
 14 December 2026 · [A necessary third row](research/claims/C031.md) · [Theorem 7](output/pdf/spectrum.pdf#page=6) · [LaTeX](paper/spectrum.tex) · [Lean](formal/FrontierResearch/RowSeeds/Necessary.lean#L49) · [Review](reviews/A086.md)
 
 If Q A fixes exactly A and B, Q B fixes only A and a positive finite count is missing, some third parameter x must give a reachable fixed point of Q x that fails a three-value test. This point may be B. The [two earlier algebras](research/approaches/A086.md#test-on-both-earlier-algebras) have no such obstruction. We have no proof excluding it for actual λ-terms.

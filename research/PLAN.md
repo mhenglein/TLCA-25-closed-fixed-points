@@ -464,3 +464,9 @@ Assuming the reversed rows, failure of any count forces a third parameter outsid
 14 December 2026 · [#119](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/119) · [A087](approaches/A087.md) · [Review](../reviews/A087.md)
 
 The two lists of A076 fail even when the two input equations are used separately. The [next test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/121) asks for one exact classifier whose label range meets the two congruence classes at every input. Success would leave simultaneous realization by closed terms open.
+
+### A088 · One equation on the late inputs
+
+14 December 2026 · [#121](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/121) · [Statement](approaches/A088.md) · [Checks](../reviews/A088.md)
+
+One additional equation can impose prescribed identifications on all acceptable labels in the specified tests. It can also act on the inputs when no answer is possible. To rule out answers everywhere, try to force reflection of the raw relation at a single index, between a chosen datum and its reversal. [The proposed obstruction](../notes/scalar-return.md#9-remaining-question) needs an argument beyond exactness in β.

@@ -354,6 +354,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can an exact classifier with a first map on the data meet the two congruence tests at every closed input?
 
+- [A088: What a single added equation can force](../research/approaches/A088.md) (completed)
+  - Owner: unassigned
+  - Next: Can the additional equation reflect the raw relation at a datum and its reversal for all hits at one selected index?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
