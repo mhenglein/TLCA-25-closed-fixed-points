@@ -554,6 +554,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one recognize the rotating choices using only a symmetric proof at a free head?
 
+- [A139: Where a fixed point choice must occur](../research/approaches/A139.md) (completed)
+  - Owner: unassigned
+  - Next: Does every unlisted fixed class admit a choice through a factorization with the same comparison property?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
