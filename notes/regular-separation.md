@@ -2,15 +2,15 @@
 
 14 December 2026 · [Route A](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7716614866) · [Construction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7716749073) · [Checks](../experiments/records/E004.md) · [Review](../reviews/A151.md)
 
-**Ordinary theorem.** Suppose F fixes closed A and B modulo β. If representatives of A and B belong to disjoint forward-reduction-closed regular tree languages, F has infinitely many closed fixed classes. The same conclusion holds if a common closed observer applied to the two points supplies such representatives. No condition on any other solution is needed.
+**Ordinary theorem.** Suppose closed F fixes closed A and B modulo β. If representatives of A and B belong to disjoint forward-reduction-closed regular tree languages, F has infinitely many closed fixed classes. The same conclusion holds if a common closed observer applied to the two points supplies such representatives. No condition on any other solution is needed.
 
-The proof gives an explicit generator and a quantitative bound. Section 5 gives two distinct zeros on which the proposed general separation principle fails, even after a common observer. Section 6 still handles those two zeros directly. The [unrestricted count](../research/problem.md) remains open.
+The proof gives an explicit generator and a quantitative bound. Section 5 gives two distinct zeros on which the proposed general separation principle fails, even after a common observer. Section 6 still handles those two zeros directly. Section 7 constructs an operator defeating the binary family for **every** pair of exits, even on any prescribed computably enumerable finite menu of operator spellings. The [unrestricted count](../research/problem.md) remains open.
 
 ## 1. What the separator sees
 
 Represent syntax by trees with de Bruijn indices. A state assignment gives a value at each variable, computes the value at a binder from its body's state, and computes an application's value from its two child states. A language is recognized if membership depends only on the root state. A finite set of states suffices for a regular tree language, with indices written in unary if desired. A product handles two languages. All terms compared at the root are closed. Changes under binders insert closed terms.
 
-Let K be the observer, possibly I. For each side choose a set of closed terms containing some representative of K A or K B respectively. Require that every β-reduct of a member remains a member. Disjointness implies **no cross-conversion**, by confluence. Disjoint raw colors on just the two reduction cones would give a weaker premise and are insufficient for the following proof.
+Let K be a closed observer, possibly I. For each side choose a set of closed terms containing some representative of K A or K B respectively. Require that every β-reduct of a member remains a member. Disjointness implies **no cross-conversion**, by confluence. Disjoint raw colors on just the two reduction cones would give a weaker premise and are insufficient for the following proof.
 
 ## 2. Fixed points indexed by binary words
 
@@ -88,3 +88,61 @@ In particular a separator would have to distinguish **all** Boolean-separable no
 If F fixes A and B and K A =β U₀ and K B =β U₁, the sequence in §2 is nevertheless pairwise inequivalent. Apply the local test in §4 at the cofinal stages of §5. At a stage D D W′ P(n,i), every literal Zₛ lies inside W′. Both D and the packet are normal, D differs from Vₛ in binder structure, and no larger application on the outer spine has a literal abstraction as its left child. The edits thus leave the stage form intact with arbitrary junk. Opposite bits are still β-inequivalent by the last-argument proof, including across different stage indices. This conclusion works even with the [C022 payload](fixed-descent.md#all-fixed-representatives-of-the-actual-c) having unavoidable programs inside it.
 
 The zero example tests why one must distinguish arbitrary changes of a normal half from changing it only within a specified redex. The local test is closely related to A046 and does not supply an unconditional separation argument. In particular if the generated class already equals one target, editing the displayed seed can take it to the other. For an unrestricted proof one would still need to exclude that coincidence for a suitable generator or escape it by a different construction. No proof here establishes either step.
+
+## 7. One answer for every word and every pair of exits
+
+There is a single nonidentity operator with infinitely many fixed classes for which **no two distinct fixed points admit the separator in §1**, even with a common observer. Every call of §2 gives the same fixed class. This is stronger than the example of two zeros for I.
+
+**Ordinary theorem.** Choose a computably enumerable relation R on closed syntax with finitely many literal G for each F. No effective bound is needed. Allow G = F as an extra option. There are a closed C and a distinguished fixed class A such that
+
+1. For every allowed G at C with G =β C, every word s and **any** closed U,V, the term Sₛ(G,U,V) of §2 represents A. Use the codes of the actual G,U,V.
+2. Every closed Y satisfying Ωᵈ(Y Ω) =β Y Ω and (Ω Ω)ᵉ(Y (Ω Ω)) =β Y (Ω Ω) for some positive d,e gives Y C in A. Powers here denote iteration. This includes every ordinary fixed point combinator.
+3. Infinitely many other closed fixed classes exist outside both families.
+
+This includes a partial algorithm returning a finite menu of spellings from the operator's syntax alone. Enumerate its outputs when it halts. We construct C **after** choosing R. The conclusion does not apply to the β-saturation of this finite menu.
+
+### The list
+
+Use the [literal list classifier](../research/claims/C021.md) C = C_E = λx.L_E(x) of [A136 §1](inner-delay.md#1-the-test), where L_E(x) is the actual output abstraction. Use Scott indices n starting at zero, successor, and the constant zero partner map. Thus all literal ends E n and E (partner n) have equal **C-images** by the list links.
+
+We use the following theorem from A136. Suppose a set contains every literal end. For each fixed X in the set require that the first abstraction of X in deterministic weak-head reduction have a common reduct with L_E(Y) for some Y in the set, in at most b parallel rounds **from that abstraction**. One b must work throughout. Then C has infinitely many fixed classes outside the set. See the [descent](inner-delay.md#3-forcing-the-charge-inside-the-first-abstraction). There is no charge for reaching the first abstraction.
+
+Set E = Θ (B ⟦B⟧), with Turing's Θ and a numeral for the syntax of the finite program B. Then E n takes head steps to B ⟦B⟧ E n with literal E. From the code of B we compute the code of E by writing that application and thus the code of C_E. The separate E argument gives a **literal** C_E when needed. This combines [A047 §4](../research/approaches/A047.md#4-make-the-entire-padded-sequence-agree) and [A108](closed-choices.md#3-agreement-and-the-missed-components).
+
+B runs a total check on n for one of two records. Enumerate all finite syntax and certificates. On failure use C, empty word, exits I,I. Partner addresses run the same check at zero.
+
+* A program Y with witnesses for both tests of part 2. Continue by head steps to Y′ C with Y′ a decoded term convertible to Y. Use C built from the E parameter.
+* A word, two closed terms and a code i for G. Check a proof of G =β C and either literal equality with C or a finite witness for R(C,G). Continue with the program below.
+
+Use a canonical coding so the same G always gives the same number i. To supply the **literal** numeral for i, count down a computation for i in Scott form with a separate accumulator starting at zero. Use Θ on λr n t k.n (k t) (λm.r m (λz s.s t) k). The successor case inserts a Scott successor without reducing t. At zero the driver passes exactly the i-fold successor to the continuation. The count can use a head computation supplying the constructors. No copy of the certificate or address remains in this accumulator.
+
+### Two paths from the same program
+
+Let Qᵢ be one fixed program applied to the literal numeral for i, reducing to the normal §2 code of G. Computing that syntax on numbers and decoding suffices by normality and confluence. Put Dᵢ = d Qᵢ with the decoder d from §2. Thus Dᵢ z =β C z at a free z.
+
+Use the two exit leaves lo,hi of §2 with computations for their normal codes. Use the literal equality leaf go = λh x.h Qᵢ x. Write [u,v,w] = λp.p u v w with triple projections π₀,π₁,π₂. Put next(r) = λu.u (r π₀) (r π₁) (r π₂). Use a Church fold over the word to compute the table r.
+
+    empty    ↦ [go, λu.hi, λu.hi]
+    0-tail   ↦ [lo, next(r_tail), λu.hi]
+    1-tail   ↦ [lo, λu.lo, next(r_tail)]
+
+With l computing the normal Scott label of the same word, put the following template on the head path by literal substitution of the computations.
+
+    W = λt x.t (r π₀) (r π₁) (r π₂) d x
+    V = λv p.p l (v v W)                T = V V W.
+
+Reducing the templates **under binders** gives the exact normal halves and program of §2, hence its binary point. The exit codes have normal forms even for divergent exits. Alternatively use only weak-head steps. T reaches W l T with T untouched. A matched bit selects next(r_tail) applied to the remaining label. The empty case selects go. This is induction on the word using the two constructor calculations. Neither go nor an exit is entered along the way. Hence
+
+    T →* d Qᵢ T = Dᵢ T.
+
+There are arguments pending until this displayed application. The first abstraction has yet to be reached. T is fixed. The [finite control](../experiments/records/E004.md) tests the two paths separately.
+
+### The bound and the count
+
+Take as the set in A136 all literal ends, all the T above and every p(C) for p(f) exposing arbitrarily many nested unary f heads. In the first branch the [two divergent tests](closed-choices.md#2-why-the-tests-can-be-repeated) give a head path from Y′ f to f q(f) with λf.q(f) again passing both tests. Iteration gives productivity. Every productive p similarly reaches f q(f) with q productive. Substitution gives a head path to the literal L_E(q(C)), at cost zero after the first abstraction.
+
+For the other branch Dᵢ z =β L_E(z). Its head calculation reaches a first abstraction without using z as operator. That abstraction has a finite join with L_E(z). Substitute T into the head path and join. The same number of parallel rounds on the left suffices since T may be left idle. The corresponding ends and T itself reach precisely this first abstraction with T substituted. The successor in the set is T. Take the maximum over the finitely many actual i. This is the only use of the finite menu.
+
+The second branch gives fixed ends. In the first branch the value of the end is C(q(C)), where λf.q(f) passes the tests, so q(C) occurs up to β as an end. C is not identity since C Ω reaches an abstraction. All end images coincide. Thus every end represents that common image. This proves parts 1 and 2. A136 gives part 3. Now a regular separator for any pair of distinct fixed points would make §3 separate two equal-state halves, contradicting part 1 with G = C.
+
+A finite list containing A and any finitely many other fixed classes covers all the displayed answers for every pair drawn from it. **It fails actual exhaustion.** This example defeats a use of finiteness confined to covering those answers. It leaves open whether covering *all* closed solutions forces separation. It also leaves open what happens for arbitrary β-equivalent spellings without a finite menu.

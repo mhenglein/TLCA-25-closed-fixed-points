@@ -244,9 +244,91 @@ def flip_control():
     return sizes
 
 
+def folded_word(s):
+    t = 0
+    for b in reversed(s):
+        t = app(2 - b, t)
+    return lam(3, t)
+
+
+def loop_control():
+    # A Church fold builds the three Scott branches under binders. Delay
+    # the data and the fixed program code so their literal form matters.
+    projections = tuple(lam(3, i) for i in (2, 1, 0))
+    def arms(t):
+        return tuple(app(t, p) for p in projections)
+
+    def normalize(t):
+        for length in range(601):
+            p = next((p for p, v in walk(t) if redex(v)), None)
+            if p is None:
+                return t, length
+            t = one(t, p)
+        raise TimeoutError("fold normalization")
+
+    results = {}
+    for name, f, a, b in cases():
+        q = app(I, code(f))
+        go = lam(2, app(1, q, 0))
+        lo, hi = (lam(2, app(1, app(I, code(y)))) for y in (a, b))
+        base = (app(0, go, (hi,), (hi,)),)
+        # λr p.p lo (λu.u (r π₀) ... (r π₂)) (λu.hi), or its 1 variant
+        rec = (app(0, *arms(2)),)
+        left = lam(2, app(0, lo, rec, (hi,)))
+        right = lam(2, app(0, lo, (lo,), rec))
+        lengths, norms = [], []
+        for s in (s for i in range(3) for s in product((0, 1), repeat=i)):
+            table = app(I, folded_word(s), left, right, base)
+            w = lam(2, app(1, *arms(table), decode, 0))
+            v = lam(2, app(0, app(I, label(s)), app(1, 1, w)))
+            code(v)
+            wn, nw = normalize(w)
+            vn, nv = normalize(v)
+            need(wn == operator(s, f, a, b) and vn == half(s, wn), "fold spelling")
+            norms.append([nw, nv])
+            initial = app(v, v, w)
+            target = app(decode, q, initial)
+            t = initial
+            for n in range(121):
+                if t == target:
+                    break
+                t = head(t, 1)
+            if t != target:
+                raise TimeoutError("exact weak-head loop")
+            lengths.append(n)
+        results[name] = {"head": lengths, "normalize_w_v": norms}
+    return results
+
+
+def driver_control():
+    # Expose the continuation's actual argument before entering it.
+    d = lam(2, app(0, app(1, 1, 0)))
+    step = lam(4, app(2, app(0, 1), (app(4, 0, lam(2, app(0, 4)), 1),)))
+    driver = app(d, d, step)
+    code(driver)
+    lengths = []
+    literal, count = K, app(I, K)
+    for i in range(5):
+        row = []
+        for c in (literal, count):
+            t = app(driver, c, K, I)
+            for n in range(100):
+                if t == app(I, literal):
+                    break
+                t = head(t, 1)
+            if t != app(I, literal):
+                raise TimeoutError("literal Scott accumulator")
+            row.append(n)
+        lengths.append(row)
+        literal = lam(2, app(0, literal))
+        count = app(I, lam(2, app(0, count)))
+    return lengths
+
+
 def run():
     counts = exercise()
-    return {"cases": counts, "regular": regular_control(5), "switch_lengths": flip_control()}
+    return {"cases": counts, "regular": regular_control(5), "switch_lengths": flip_control(),
+            "folds": loop_control(), "driver": driver_control()}
 
 
 if __name__ == "__main__":
@@ -255,7 +337,7 @@ if __name__ == "__main__":
         print(json.dumps(report, sort_keys=True))
         path = root / "results/regular-separation/traces.json"
         status = "PASS" if json.loads(path.read_text()) == report else "FAIL"
-        summary = "Binary exits, head packets and bounded grammar controls " + status
+        summary = "Binary exits, folded calls, packets and grammar controls " + status
     except (TimeoutError, MemoryError, RecursionError) as e:
         status, summary = "UNKNOWN", type(e).__name__
     print(json.dumps({"status": status, "summary": summary}, sort_keys=True))

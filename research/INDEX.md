@@ -584,7 +584,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A151: Binary fixed points and the state cost of separating two reduction cones](../research/approaches/A151.md) (completed)
   - Owner: unassigned
-  - Next: Can one force a new class when the binary generator repeatedly hits one of the prescribed targets?
+  - Next: Can exhaustion of all closed solutions force a new answer when finite menus of binary programs cannot?
 
 ## Claims
 

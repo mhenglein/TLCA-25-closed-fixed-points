@@ -3458,10 +3458,13 @@
       "status": "completed",
       "path": "research/approaches/A151.md",
       "owner": "unassigned",
-      "next_step": "Can one force a new class when the binary generator repeatedly hits one of the prescribed targets?",
+      "next_step": "Can exhaustion of all closed solutions force a new answer when finite menus of binary programs cannot?",
       "depends_on": [
         "A046",
-        "C001"
+        "A108",
+        "A136",
+        "C001",
+        "C021"
       ],
       "evidence": [
         "notes/regular-separation.md"

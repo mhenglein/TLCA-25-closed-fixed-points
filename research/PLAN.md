@@ -729,4 +729,4 @@ Delay internal redexes even for divergent payloads. Compare the cost of reaching
 
 ### 14 December 2026 · Route A
 
-[A151](approaches/A151.md) gives a binary generator under a finite-state separation hypothesis. The universal zero pair refutes that general hypothesis, including after a common observation. The whole-redex version handles this test case. No separation argument covers arbitrary closed solutions. Further attempts should first address a possible collision at one of the targets.
+[A151](approaches/A151.md) gives a binary generator under a finite-state separation hypothesis. The universal zero pair refutes that general hypothesis, including after a common observation. The whole-redex version handles this test case. One nonidentity operator defeats the entire binary family on every pair of exits, even allowing any prescribed enumerable menu with finitely many spellings per operator. The operator depends on the menu and has infinitely many further fixed points. A proof using actual finite exhaustion must use more than coverage of these programs.
