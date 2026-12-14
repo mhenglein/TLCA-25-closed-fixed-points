@@ -261,6 +261,12 @@ import FrontierResearch.MixedGrid.Extra
 import FrontierResearch.MixedGrid.Controls
 import FrontierResearch.MixedGrid.Rows
 import FrontierResearch.MixedGrid.Main
+import FrontierResearch.Arity.Masks
+import FrontierResearch.Arity.Support
+import FrontierResearch.Arity.Labels
+import FrontierResearch.Arity.Partner
+import FrontierResearch.Arity.Main
+import FrontierResearch.Arity.Controls
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -4978,3 +4984,62 @@ import FrontierResearch.MixedGrid.Main
 #print axioms FrontierResearch.MixedGrid.Main.splits
 #print axioms FrontierResearch.MixedGrid.Main.necessary
 #print axioms FrontierResearch.MixedGrid.Main.counts
+#print axioms FrontierResearch.Arity.Masks.mix
+#print axioms FrontierResearch.Arity.Masks.Selects
+#print axioms FrontierResearch.Arity.Masks.Dual
+#print axioms FrontierResearch.Arity.Masks.test
+#print axioms FrontierResearch.Arity.Masks.interchange
+#print axioms FrontierResearch.Arity.Masks.symmetric
+#print axioms FrontierResearch.Arity.Masks.slice
+#print axioms FrontierResearch.Arity.Masks.recover
+#print axioms FrontierResearch.Arity.Support.Essential
+#print axioms FrontierResearch.Arity.Support.Many
+#print axioms FrontierResearch.Arity.Support.agree
+#print axioms FrontierResearch.Arity.Support.node
+#print axioms FrontierResearch.Arity.Support.join
+#print axioms FrontierResearch.Arity.Support.joined
+#print axioms FrontierResearch.Arity.Support.cover
+#print axioms FrontierResearch.Arity.Support.split
+#print axioms FrontierResearch.Arity.Support.persists
+#print axioms FrontierResearch.Arity.Support.grow
+#print axioms FrontierResearch.Arity.Labels.kernel
+#print axioms FrontierResearch.Arity.Labels.S
+#print axioms FrontierResearch.Arity.Labels.tag
+#print axioms FrontierResearch.Arity.Labels.raw
+#print axioms FrontierResearch.Arity.Labels.rawEq
+#print axioms FrontierResearch.Arity.Labels.read
+#print axioms FrontierResearch.Arity.Labels.star
+#print axioms FrontierResearch.Arity.Labels.inv
+#print axioms FrontierResearch.Arity.Labels.spell
+#print axioms FrontierResearch.Arity.Labels.same
+#print axioms FrontierResearch.Arity.Labels.anchor
+#print axioms FrontierResearch.Arity.Labels.self
+#print axioms FrontierResearch.Arity.Labels.first
+#print axioms FrontierResearch.Arity.Labels.outputs
+#print axioms FrontierResearch.Arity.Labels.m
+#print axioms FrontierResearch.Arity.Labels.both
+#print axioms FrontierResearch.Arity.Labels.diag
+#print axioms FrontierResearch.Arity.Labels.other
+#print axioms FrontierResearch.Arity.Partner.constant
+#print axioms FrontierResearch.Arity.Partner.probe
+#print axioms FrontierResearch.Arity.Partner.stable
+#print axioms FrontierResearch.Arity.Partner.value
+#print axioms FrontierResearch.Arity.Partner.computes
+#print axioms FrontierResearch.Arity.Partner.two
+#print axioms FrontierResearch.Arity.Partner.vanishes
+#print axioms FrontierResearch.Arity.Partner.candidate
+#print axioms FrontierResearch.Arity.Partner.applyCandidate
+#print axioms FrontierResearch.Arity.Partner.partner
+#print axioms FrontierResearch.Arity.Main.Path
+#print axioms FrontierResearch.Arity.Main.finite
+#print axioms FrontierResearch.Arity.Main.eval
+#print axioms FrontierResearch.Arity.Main.diagonal
+#print axioms FrontierResearch.Arity.Main.step
+#print axioms FrontierResearch.Arity.Main.unbounded
+#print axioms FrontierResearch.Arity.Main.alternative
+#print axioms FrontierResearch.Arity.Controls.fst
+#print axioms FrontierResearch.Arity.Controls.swap
+#print axioms FrontierResearch.Arity.Controls.cross
+#print axioms FrontierResearch.Arity.Controls.pair
+#print axioms FrontierResearch.Arity.Controls.projection
+#print axioms FrontierResearch.Arity.Controls.product
