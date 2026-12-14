@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Counting with a reversed singleton](research/claims/C028.md) · [Article, §4](output/pdf/spectrum.pdf#page=4) · [LaTeX](paper/spectrum.tex) · [Checks](reviews/A079.md) · [Issue 113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113)
+
+Suppose Q A fixes exactly A,B while Q B fixes only A. Simple forest dependencies skip seven. A binary update can obtain every positive finite count if it has unit A on the two letters. A unit B suffices if its value on A,A returns to either letter under a closed map fixing both letters. [Theorem](formal/FrontierResearch/Forests.lean#L238). At least one unit exists in this setting. We have no proof that it meets the extra condition, and no example of these rows.
+
 14 December 2026 · [Dependent choices](output/pdf/spectrum.pdf) · [Source](paper/spectrum.tex) · [Checks](reviews/A078.md) · [Release record](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112)
 
 [C027](research/claims/C027.md) gives a sufficient condition for every positive finite count. For distinct A and B require exactly A,B fixed by Q A and just B fixed by Q B, over all closed inputs. At length two the solutions encode AA, AB and BB. Checking the four table entries alone can miss infinitely many solutions. [A078](research/approaches/A078.md) leaves construction of these rows open. The result does not derive them from an arbitrary two-class example.

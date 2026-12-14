@@ -2455,6 +2455,51 @@
       "reviews": [
         "reviews/A078.md"
       ]
+    },
+    {
+      "id": "A079",
+      "title": "Rooted forests and one extra state in a fixed point equation",
+      "status": "completed",
+      "path": "research/approaches/A079.md",
+      "owner": "unassigned",
+      "next_step": "Can every four-step walk for the reversed rows be forced to meet a specified letter?",
+      "depends_on": [
+        "C027",
+        "C012",
+        "A051",
+        "A064"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Forests.lean",
+        "paper/spectrum.tex",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/A079.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Counting with a reversed singleton",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "unassigned",
+      "next_step": "If only B occurs as a unit, can a map fixing both letters bring one value of T(A,A) to either letter?",
+      "depends_on": [
+        "A079",
+        "C012",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Forests.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf"
+      ],
+      "reviews": [
+        "reviews/A079.md"
+      ]
     }
   ]
 }

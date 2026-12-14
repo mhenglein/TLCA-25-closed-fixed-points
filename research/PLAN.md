@@ -410,3 +410,9 @@ Use the finite inequation theorem of [A075](approaches/A075.md) on every pair of
 14 December 2026 · [Issue 112](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/112) · [Claim C027](claims/C027.md) · [Checks](../reviews/A078.md)
 
 Independent products in [A010](approaches/A010.md) would give powers of two from a two-class example. The dependent chain gives every positive finite size if Q A fixes precisely A and B while Q B fixes only B. All solutions must be accounted for in both rows. A normal example passes the four table tests and fails the upper bound. Look for such a Q without demanding a constant second row. A two-class example, the second row and the global equations used in the iterate test remain separate obligations.
+
+### A079 · What the reversed singleton would give
+
+14 December 2026 · [Issue 113](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/113) · [Claim C028](claims/C028.md) · [Checks](../reviews/A079.md)
+
+Under the reversed rows, a three-tag collision gives a binary term with a unit on the two fixed letters. A unit at A suffices. For unit B it suffices to bring one value on A,A back to either letter with a closed map fixing both. Try this for one term of our choice. The [four-cycle](approaches/A079.md#a-four-cycle) separately needs exclusion of all closed walks of length four outside the two letters. A finite search cannot give that exclusion. Neither question assumes that the reversed rows exist in pure β.

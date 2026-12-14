@@ -318,6 +318,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a two-class example supply both rows with an exhaustive upper bound even if the second row depends on its input?
 
+- [A079: Rooted forests and one extra state in a fixed point equation](../research/approaches/A079.md) (completed)
+  - Owner: unassigned
+  - Next: Can every four-step walk for the reversed rows be forced to meet a specified letter?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)
@@ -427,6 +431,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C027: A condition for all positive finite fixed-point counts](../research/claims/C027.md) (established)
   - Owner: unassigned
   - Next: Construct or rule out the exact row hypothesis, including inputs outside the two specified classes.
+
+- [C028: Counting with a reversed singleton](../research/claims/C028.md) (established)
+  - Owner: unassigned
+  - Next: If only B occurs as a unit, can a map fixing both letters bring one value of T(A,A) to either letter?
 
 ## Experiments
 
