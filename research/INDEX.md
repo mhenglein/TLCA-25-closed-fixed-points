@@ -506,6 +506,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the count require whole fixed point calls and cover permanently hidden arguments?
 
+- [A131: Complete calls and inputs hidden behind divergence](../research/approaches/A131.md) (completed)
+  - Owner: unassigned
+  - Next: Can projection follow repeated consumption and return of a hidden argument?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

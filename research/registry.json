@@ -3815,6 +3815,24 @@
       "reviews": [
         "reviews/A130.md"
       ]
+    },
+    {
+      "id": "A131",
+      "title": "Complete calls and inputs hidden behind divergence",
+      "status": "completed",
+      "path": "research/approaches/A131.md",
+      "owner": "unassigned",
+      "next_step": "Can projection follow repeated consumption and return of a hidden argument?",
+      "depends_on": [
+        "A106",
+        "A130"
+      ],
+      "evidence": [
+        "notes/hidden-demand.md"
+      ],
+      "reviews": [
+        "reviews/A131.md"
+      ]
     }
   ]
 }

@@ -4,6 +4,10 @@
 
 ## Latest supporting results
 
+14 December 2026 · [Hidden arguments](research/approaches/A131.md) · [Proof](notes/hidden-demand.md) · [Lean](formal/FrontierResearch/HiddenDemand/Arity.lean) · [Checks](reviews/A131.md)
+
+Under finite count, one unsolvable fixed point forces all inputs to have the same Berarducci tree after one common number of iterations. A131 also counts complete calls before visible or permanently preserved uses. Label transport and the tree proof are ordinary. Arguments repeatedly consumed and returned can still escape the test.
+
 14 December 2026 · [Arguments before substitution](research/approaches/A130.md) · [Proof](notes/open-demand.md) · [Lean](formal/FrontierResearch/OpenDemand/Transport.lean) · [Checks](reviews/A130.md)
 
 A130 gets the quadratic bound with z **free**, for any prescribed closed argument including nonnormal ones. At high depth, reaching z with only z-free arguments of bounded reduct size is impossible under finite count. The semantics of the projected histories are ordinary proofs.

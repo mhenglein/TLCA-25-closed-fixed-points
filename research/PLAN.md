@@ -682,3 +682,7 @@ Swap two unused tags and project the corresponding head prefixes to a common red
 14 December 2026 · [#138](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7705465458) · [Result](approaches/A130.md) · [Review](../reviews/A130.md)
 
 Delay internal redexes even for divergent payloads. Compare the cost of reaching the target components with the dates that survive. Cut at the first terminal call. Can a whole call be required as often as the open triple?
+
+## 14 December 2026 · Complete calls and hidden arguments
+
+[A131](approaches/A131.md) extends the bound to four components and allows descent into an argument behind a permanently stuck function. With finite fixed count, a high use forces solvability and hence a uniform Berarducci tree bound in the unsolvable case. Test whether the argument can be followed through repeated consumption and return, including a head with no stable application.
