@@ -13,9 +13,33 @@ Read these files in order:
 3. `research/INDEX.md` and `research/registry.json` for existing records.
 4. The relevant approach, claim, experiment, or conjecture record.
 
-Search open issues and recent pull requests before repeating an approach. Use a
-scoped issue claim for non-trivial research, review, formalization, tooling, or
-documentation work. An unassigned record or a quiet branch is not free work.
+Use [#140](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/140)
+to find the current research questions. Check the linked claims, latest comments,
+open issues and recent pull requests against current `main`. A proposed question
+alone does not reserve files. A quiet branch or missing assignee does not release them.
+
+## Choosing and handing off work
+
+- Count all closed fixed points modulo β. For a finite example, prove both
+  separation and coverage of every closed solution. For an infinitude proof,
+  include solutions that agree on every finite observation. Distinguish a
+  restricted family of solutions from the total count. If a result assumes
+  a classifier or a return map, identify what would realize it in closed terms.
+- Before another equivalent formulation or restricted theorem, name the obstacle
+  it removes and the remaining implication to the full question. If the same
+  obstacle survives, record why and reconsider the approach.
+- Use one issue per distinct question. Reuse an existing issue for the same
+  target. Link new questions to #140 and the relevant research records.
+  Keep detailed work on the question. Update the index when the priority,
+  obstacle or conclusion changes.
+- Claim non-trivial research, review, formalization, tooling or documentation
+  work as described below. State the first test that could disprove the approach,
+  the evidence needed for success and when to stop. Check for circular assumptions.
+- At handoff, link the exact revision and evidence. State what changed, what
+  remains open, which checks ran and which paths you release or retain.
+  Distinguish local results from results on `main`. Close a scoped question
+  once its answer is verified and recorded. Link any separate follow-up.
+  A partial result or inconclusive search leaves the unanswered question open.
 
 ## Established problem statement
 
