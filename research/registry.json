@@ -3304,6 +3304,28 @@
       ]
     },
     {
+      "id": "A139",
+      "title": "Where a fixed point choice must occur",
+      "status": "completed",
+      "path": "research/approaches/A139.md",
+      "owner": "unassigned",
+      "next_step": "Does every unlisted fixed class admit a choice through a factorization with the same comparison property?",
+      "depends_on": [
+        "A024",
+        "A066",
+        "A108",
+        "A133",
+        "C021"
+      ],
+      "evidence": [
+        "notes/fixed-traces.md",
+        "formal/FrontierResearch/FixedTraces/Result.lean"
+      ],
+      "reviews": [
+        "reviews/A139.md"
+      ]
+    },
+    {
       "id": "A140",
       "title": "Equations at a free fixed point and two tests for a return",
       "status": "completed",
