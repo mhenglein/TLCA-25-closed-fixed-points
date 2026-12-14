@@ -136,6 +136,20 @@ import FrontierResearch.SuffixReturn.First
 import FrontierResearch.CycleInputs
 import FrontierResearch.Spectrum
 import FrontierResearch.Forests
+import FrontierResearch.FiniteReturn.Budget
+import FrontierResearch.FiniteReturn.Delay
+import FrontierResearch.FiniteReturn.General
+import FrontierResearch.FiniteReturn.Gap
+import FrontierResearch.FiniteReturn.Outside
+import FrontierResearch.FiniteReturn.Table
+import FrontierResearch.FiniteReturn.Read
+import FrontierResearch.FiniteReturn.Descent
+import FrontierResearch.FiniteReturn.Kernel
+import FrontierResearch.FiniteReturn.Spare
+import FrontierResearch.FiniteReturn.Wait
+import FrontierResearch.FiniteReturn.Late
+import FrontierResearch.FiniteReturn.Selective
+import FrontierResearch.FiniteReturn.Controls
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -3077,3 +3091,176 @@ import FrontierResearch.Forests
 #print axioms FrontierResearch.Forests.trialFree
 #print axioms FrontierResearch.Forests.trialForced
 #print axioms FrontierResearch.Forests.control
+#print axioms FrontierResearch.FiniteReturn.Budget.carry
+#print axioms FrontierResearch.FiniteReturn.Budget.slots
+#print axioms FrontierResearch.FiniteReturn.Budget.boxes
+#print axioms FrontierResearch.FiniteReturn.Budget.unbox
+#print axioms FrontierResearch.FiniteReturn.Budget.Reads
+#print axioms FrontierResearch.FiniteReturn.Budget.readEnd
+#print axioms FrontierResearch.FiniteReturn.Budget.projectTag
+#print axioms FrontierResearch.FiniteReturn.Budget.readData
+#print axioms FrontierResearch.FiniteReturn.Budget.readCall
+#print axioms FrontierResearch.FiniteReturn.Delay.functor
+#print axioms FrontierResearch.FiniteReturn.Delay.fresh
+#print axioms FrontierResearch.FiniteReturn.Delay.reduce
+#print axioms FrontierResearch.FiniteReturn.Delay.fixed
+#print axioms FrontierResearch.FiniteReturn.Delay.head
+#print axioms FrontierResearch.FiniteReturn.Delay.pay
+#print axioms FrontierResearch.FiniteReturn.Delay.Target
+#print axioms FrontierResearch.FiniteReturn.Delay.Cover
+#print axioms FrontierResearch.FiniteReturn.Delay.smaller
+#print axioms FrontierResearch.FiniteReturn.Delay.avoid
+#print axioms FrontierResearch.FiniteReturn.Delay.outside
+#print axioms FrontierResearch.FiniteReturn.Delay.offData
+#print axioms FrontierResearch.FiniteReturn.Delay.noSecondLabel
+#print axioms FrontierResearch.FiniteReturn.Delay.noRange
+#print axioms FrontierResearch.FiniteReturn.General.probe
+#print axioms FrontierResearch.FiniteReturn.General.expansion
+#print axioms FrontierResearch.FiniteReturn.General.fixed
+#print axioms FrontierResearch.FiniteReturn.General.pay
+#print axioms FrontierResearch.FiniteReturn.General.least
+#print axioms FrontierResearch.FiniteReturn.General.gap
+#print axioms FrontierResearch.FiniteReturn.General.data
+#print axioms FrontierResearch.FiniteReturn.General.two
+#print axioms FrontierResearch.FiniteReturn.General.neither
+#print axioms FrontierResearch.FiniteReturn.Gap.Reaches
+#print axioms FrontierResearch.FiniteReturn.Gap.minimum
+#print axioms FrontierResearch.FiniteReturn.Gap.someCost
+#print axioms FrontierResearch.FiniteReturn.Gap.allData
+#print axioms FrontierResearch.FiniteReturn.Gap.byWay
+#print axioms FrontierResearch.FiniteReturn.Gap.simultaneous
+#print axioms FrontierResearch.FiniteReturn.Gap.finiteCost
+#print axioms FrontierResearch.FiniteReturn.Gap.finite
+#print axioms FrontierResearch.FiniteReturn.Outside.extendReads
+#print axioms FrontierResearch.FiniteReturn.Outside.extendTarget
+#print axioms FrontierResearch.FiniteReturn.Outside.enlarge
+#print axioms FrontierResearch.FiniteReturn.Outside.Family
+#print axioms FrontierResearch.FiniteReturn.Outside.take
+#print axioms FrontierResearch.FiniteReturn.Outside.more
+#print axioms FrontierResearch.FiniteReturn.Outside.grow
+#print axioms FrontierResearch.FiniteReturn.Outside.keeps
+#print axioms FrontierResearch.FiniteReturn.Outside.earlier
+#print axioms FrontierResearch.FiniteReturn.Outside.escape
+#print axioms FrontierResearch.FiniteReturn.Outside.loop
+#print axioms FrontierResearch.FiniteReturn.Outside.short
+#print axioms FrontierResearch.FiniteReturn.Outside.Pool
+#print axioms FrontierResearch.FiniteReturn.Outside.finiteCost
+#print axioms FrontierResearch.FiniteReturn.Outside.start
+#print axioms FrontierResearch.FiniteReturn.Outside.infinite
+#print axioms FrontierResearch.FiniteReturn.Outside.noRepair
+#print axioms FrontierResearch.FiniteReturn.Table.Rows
+#print axioms FrontierResearch.FiniteReturn.Table.Rel
+#print axioms FrontierResearch.FiniteReturn.Table.Respects
+#print axioms FrontierResearch.FiniteReturn.Table.Call
+#print axioms FrontierResearch.FiniteReturn.Table.Node
+#print axioms FrontierResearch.FiniteReturn.Table.Tag
+#print axioms FrontierResearch.FiniteReturn.Table.ListData
+#print axioms FrontierResearch.FiniteReturn.Table.pending
+#print axioms FrontierResearch.FiniteReturn.Table.stopLoop
+#print axioms FrontierResearch.FiniteReturn.Table.basic
+#print axioms FrontierResearch.FiniteReturn.Table.boxed
+#print axioms FrontierResearch.FiniteReturn.Read.Input
+#print axioms FrontierResearch.FiniteReturn.Read.inputTag
+#print axioms FrontierResearch.FiniteReturn.Read.loopKey
+#print axioms FrontierResearch.FiniteReturn.Read.sameInput
+#print axioms FrontierResearch.FiniteReturn.Read.Smaller
+#print axioms FrontierResearch.FiniteReturn.Read.View
+#print axioms FrontierResearch.FiniteReturn.Read.view
+#print axioms FrontierResearch.FiniteReturn.Read.nodesAgree
+#print axioms FrontierResearch.FiniteReturn.Read.tagsAgree
+#print axioms FrontierResearch.FiniteReturn.Descent.Source
+#print axioms FrontierResearch.FiniteReturn.Descent.same
+#print axioms FrontierResearch.FiniteReturn.Descent.stop
+#print axioms FrontierResearch.FiniteReturn.Descent.meeting
+#print axioms FrontierResearch.FiniteReturn.Descent.vertex
+#print axioms FrontierResearch.FiniteReturn.Descent.firstVertex
+#print axioms FrontierResearch.FiniteReturn.Descent.chain
+#print axioms FrontierResearch.FiniteReturn.Descent.compare
+#print axioms FrontierResearch.FiniteReturn.Descent.reflects
+#print axioms FrontierResearch.FiniteReturn.Kernel.Both
+#print axioms FrontierResearch.FiniteReturn.Kernel.Compatible
+#print axioms FrontierResearch.FiniteReturn.Kernel.Symmetric
+#print axioms FrontierResearch.FiniteReturn.Kernel.Has
+#print axioms FrontierResearch.FiniteReturn.Kernel.Joined
+#print axioms FrontierResearch.FiniteReturn.Kernel.reverse
+#print axioms FrontierResearch.FiniteReturn.Kernel.respects
+#print axioms FrontierResearch.FiniteReturn.Kernel.answers
+#print axioms FrontierResearch.FiniteReturn.Kernel.forced
+#print axioms FrontierResearch.FiniteReturn.Kernel.hit
+#print axioms FrontierResearch.FiniteReturn.Kernel.sound
+#print axioms FrontierResearch.FiniteReturn.Kernel.kernel
+#print axioms FrontierResearch.FiniteReturn.Kernel.exactIff
+#print axioms FrontierResearch.FiniteReturn.Kernel.countOnData
+#print axioms FrontierResearch.FiniteReturn.Spare.Incl
+#print axioms FrontierResearch.FiniteReturn.Spare.node
+#print axioms FrontierResearch.FiniteReturn.Spare.tag
+#print axioms FrontierResearch.FiniteReturn.Spare.widen
+#print axioms FrontierResearch.FiniteReturn.Spare.Blank
+#print axioms FrontierResearch.FiniteReturn.Spare.Fill
+#print axioms FrontierResearch.FiniteReturn.Spare.fill
+#print axioms FrontierResearch.FiniteReturn.Spare.includeBoth
+#print axioms FrontierResearch.FiniteReturn.Spare.diagonal
+#print axioms FrontierResearch.FiniteReturn.Spare.blankLabel
+#print axioms FrontierResearch.FiniteReturn.Spare.noFirst
+#print axioms FrontierResearch.FiniteReturn.Spare.noData
+#print axioms FrontierResearch.FiniteReturn.Spare.separate
+#print axioms FrontierResearch.FiniteReturn.Spare.off
+#print axioms FrontierResearch.FiniteReturn.Spare.infinite
+#print axioms FrontierResearch.FiniteReturn.Wait.Zero
+#print axioms FrontierResearch.FiniteReturn.Wait.engine
+#print axioms FrontierResearch.FiniteReturn.Wait.input
+#print axioms FrontierResearch.FiniteReturn.Wait.bodyAt
+#print axioms FrontierResearch.FiniteReturn.Wait.unfoldEngine
+#print axioms FrontierResearch.FiniteReturn.Wait.applyBody
+#print axioms FrontierResearch.FiniteReturn.Wait.identity
+#print axioms FrontierResearch.FiniteReturn.Wait.ready
+#print axioms FrontierResearch.FiniteReturn.Wait.fixed
+#print axioms FrontierResearch.FiniteReturn.Wait.zeroApp
+#print axioms FrontierResearch.FiniteReturn.Wait.stopped
+#print axioms FrontierResearch.FiniteReturn.Wait.zero
+#print axioms FrontierResearch.FiniteReturn.Wait.absent
+#print axioms FrontierResearch.FiniteReturn.Wait.call
+#print axioms FrontierResearch.FiniteReturn.Late.left
+#print axioms FrontierResearch.FiniteReturn.Late.right
+#print axioms FrontierResearch.FiniteReturn.Late.HeadBy
+#print axioms FrontierResearch.FiniteReturn.Late.JoinBy
+#print axioms FrontierResearch.FiniteReturn.Late.zeroLeft
+#print axioms FrontierResearch.FiniteReturn.Late.zeroRight
+#print axioms FrontierResearch.FiniteReturn.Late.zeroBeta
+#print axioms FrontierResearch.FiniteReturn.Late.noNormal
+#print axioms FrontierResearch.FiniteReturn.Late.proper
+#print axioms FrontierResearch.FiniteReturn.Late.atData
+#print axioms FrontierResearch.FiniteReturn.Late.forbid
+#print axioms FrontierResearch.FiniteReturn.Late.appears
+#print axioms FrontierResearch.FiniteReturn.Late.Early
+#print axioms FrontierResearch.FiniteReturn.Late.diagonal
+#print axioms FrontierResearch.FiniteReturn.Late.last
+#print axioms FrontierResearch.FiniteReturn.Selective.exactIffE
+#print axioms FrontierResearch.FiniteReturn.Selective.spare
+#print axioms FrontierResearch.FiniteReturn.Selective.first
+#print axioms FrontierResearch.FiniteReturn.Selective.second
+#print axioms FrontierResearch.FiniteReturn.Selective.active
+#print axioms FrontierResearch.FiniteReturn.Selective.inactive
+#print axioms FrontierResearch.FiniteReturn.Selective.symmetric
+#print axioms FrontierResearch.FiniteReturn.Selective.neverFixed
+#print axioms FrontierResearch.FiniteReturn.Selective.rows
+#print axioms FrontierResearch.FiniteReturn.Selective.compatible
+#print axioms FrontierResearch.FiniteReturn.Selective.odd
+#print axioms FrontierResearch.FiniteReturn.Selective.allowed
+#print axioms FrontierResearch.FiniteReturn.Selective.Answers
+#print axioms FrontierResearch.FiniteReturn.Selective.eventual
+#print axioms FrontierResearch.FiniteReturn.Selective.outcome
+#print axioms FrontierResearch.FiniteReturn.Controls.one
+#print axioms FrontierResearch.FiniteReturn.Controls.compat
+#print axioms FrontierResearch.FiniteReturn.Controls.good
+#print axioms FrontierResearch.FiniteReturn.Controls.count
+#print axioms FrontierResearch.FiniteReturn.Controls.bad
+#print axioms FrontierResearch.FiniteReturn.Controls.notE
+#print axioms FrontierResearch.FiniteReturn.Controls.row
+#print axioms FrontierResearch.FiniteReturn.Controls.failure
+#print axioms FrontierResearch.FiniteReturn.Controls.extra
+#print axioms FrontierResearch.FiniteReturn.Controls.carry
+#print axioms FrontierResearch.FiniteReturn.Controls.only
+#print axioms FrontierResearch.FiniteReturn.Controls.toNew
+#print axioms FrontierResearch.FiniteReturn.Controls.larger
+#print axioms FrontierResearch.FiniteReturn.Controls.three
