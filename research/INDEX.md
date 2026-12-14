@@ -470,6 +470,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one closed family force the second answer to elude all computable invariant selectors?
 
+- [A118: Finite return tests and a count with a varying parameter](../research/approaches/A118.md) (completed)
+  - Owner: unassigned
+  - Next: Can every finite tuple pass for an exact classifier admitting no retraction?
+
+- [A119: A normalization bound for symmetric fixedness proofs](../research/approaches/A119.md) (completed)
+  - Owner: unassigned
+  - Next: Does every infinite case have a certificate excluding a terminal b block?
+
+- [A121: Prescribing answers on a copy outside the slots](../research/approaches/A121.md) (completed)
+  - Owner: unassigned
+  - Next: Are eventual ordinary values at every closed input sufficient for representation?
+
 ## Claims
 
 - [C001: Existence, upper bound and attainable endpoints](../research/claims/C001.md) (established)

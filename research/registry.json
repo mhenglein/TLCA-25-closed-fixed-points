@@ -3632,6 +3632,75 @@
       "reviews": [
         "reviews/A117.md"
       ]
+    },
+    {
+      "id": "A118",
+      "title": "Finite return tests and a count with a varying parameter",
+      "status": "completed",
+      "path": "research/approaches/A118.md",
+      "owner": "unassigned",
+      "next_step": "Can every finite tuple pass for an exact classifier admitting no retraction?",
+      "depends_on": [
+        "A062",
+        "A083",
+        "A101",
+        "A115",
+        "C016"
+      ],
+      "evidence": [
+        "notes/finite-interpolation.md",
+        "formal/FrontierResearch/FiniteInterpolation/Trial.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Thin.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Sequence.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Count.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Reach.lean",
+        "formal/FrontierResearch/FiniteInterpolation/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A118.md"
+      ]
+    },
+    {
+      "id": "A119",
+      "title": "A normalization bound for symmetric fixedness proofs",
+      "status": "completed",
+      "path": "research/approaches/A119.md",
+      "owner": "unassigned",
+      "next_step": "Does every infinite case have a certificate excluding a terminal b block?",
+      "depends_on": [
+        "A015",
+        "A031",
+        "A052",
+        "A110"
+      ],
+      "evidence": [
+        "notes/symmetric-proofs.md"
+      ],
+      "reviews": [
+        "reviews/A119.md"
+      ]
+    },
+    {
+      "id": "A121",
+      "title": "Prescribing answers on a copy outside the slots",
+      "status": "completed",
+      "path": "research/approaches/A121.md",
+      "owner": "unassigned",
+      "next_step": "Are eventual ordinary values at every closed input sufficient for representation?",
+      "depends_on": [
+        "C016",
+        "C021",
+        "A101",
+        "A115",
+        "A118"
+      ],
+      "evidence": [
+        "notes/ordinary-interpolation.md",
+        "formal/FrontierResearch/OrdinaryInterpolation/Main.lean"
+      ],
+      "reviews": [
+        "reviews/A121.md"
+      ]
     }
   ]
 }
