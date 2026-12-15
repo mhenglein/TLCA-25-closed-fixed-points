@@ -1,0 +1,16 @@
+{
+  "mixed_calls": 40,
+  "read_lengths": [
+    3,
+    9,
+    15,
+    21,
+    27,
+    33,
+    39,
+    45,
+    51
+  ],
+  "earlier_fields": 36,
+  "contractions": 1456
+}
