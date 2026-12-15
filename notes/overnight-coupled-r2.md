@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One feedback test at Ω.** [§64](#64-replacing-a-divergent-input-and-keeping-two-different-answers) gives one F with S ≠ P both unchanged under arbitrary closed replacements of Ω in any expression giving that answer. [§65](#65-two-probes-for-a-power-and-one-for-a-feedback-system) classifies every program agreeing with a power of F at two diagonal inputs, Ω and any other class. If a feedback system at Ω has a reachable cycle with an exit to an input, S is the only possible periodic output. A cycle without an exit is still open.
+
 **Every mixed split.** [§63](#63-every-split-of-the-diagonal-with-two-different-sources) extends the selector result on the §41 operator to any binary D agreeing with F at all closed diagonal inputs and using one input per field. Even a selector taking an entire pair as argument reaches a fixed value only at S.
 
 **Where the infinite runs can hide.** [§61](#61-where-a-missed-infinite-computation-must-start) narrows §36 to the copies removed by one specific reduction in a proof at free f and x. Missing an infinite run requires an infinite sequence with (119). [§62](#62-transmission-through-an-argument-and-the-cost-of-testing-it) requires matched copies to transmit through their arguments and gives a stronger test using several later records together. This concerns the §33 programs, a subset of the possible fixed answers.
@@ -4149,3 +4151,114 @@ By the calculation above X(t) is always F-fixed and both selectors fix it. At t�
 In particular, any pointwise choices of the two sections, even using different choices and different implementations, have exactly the one common value in this calculation. This is an obstruction to representing an arbitrary fixed answer by coordinated selectors. It leaves open the existence of answers with no such representation.
 
 **Control.** [split_inputs.py](../experiments/overnight-coupled-r2/split_inputs.py) checks the two simultaneous unfoldings on a small singleton printer. It gives each field a second slot using both arguments and both local names under a discarded argument. Both orientations and 36 slot readings pass. Following the recursive term with the other input free gives eight path checks. No test on the small printer establishes (123) for other terms or the exclusion at (126).
+
+## 64. Replacing a divergent input and keeping two different answers
+
+**Obstacle.** In §63 the unselected payloads work on the diagonal but may depend on both inputs elsewhere. Can a test at Ω already control them **everywhere**, including several levels down, without knowing they give fixed points? We change the §41 operator. This also tests whether a closed feedback equation can combine the two constraints simply by using more levels or a longer period.
+
+**Result.** There is a single F of the §8 form, with injective labels and S ≠ P fixed, having the following property for either Z = S or Z = P. Take any expression A, with other external names allowed, and k ≥ 1. Then
+
+    A(Ω,…,Ω) = Z   implies   A(t₁,…,tₖ) = Z for all closed t₁,…,tₖ.           (127)
+
+These are β equations with the other names free. The t's need not be fixed, solvable or the same. Section 65 gives the selector application. We do not conclude that (127) holds with the t's free or for every fixed Z.
+
+### Three instructions
+
+Keep (39), the lists and tests of §41 and the literal reference R R of §14. Use **closed** printed outputs, with no free occurrence of the stage name. In the following instructions print each specified term against S on **both** lists, repeating every certificate at arbitrarily high levels by the unused number of §3. Use the padded interpreter of §14. As before, the data to check are finite syntax and supplied paths or conversions, checked against the resulting program text. No test needs to run an unbounded proof search to calculate one output.
+
+Write B(M,N) = ⟨L₀(M),L₁(N)⟩, so B(M,M) = F M. Use literal labels with the ordinary initial gates.
+
+1. Give a finite system of closed terms Xᵢ with proofs Xᵢ = Tᵢ. Each Tᵢ is a finite tree with internal nodes B, root internal, and leaves chosen among the X's and S. Require at least one S leaf in **each** tree. Print every literal Tᵢ of that system. It suffices that S be reachable from each index by following references. Expand a finite path to it separately in each tree, using the given equations.
+2. In step 4 of the finite instruction at (70) allow **any positive period** of the output in place of period one. Keep all literal path tests unchanged.
+3. Start with S. Permit forward β steps anywhere, and replacements of **one literal occurrence of Ω** by any closed term anywhere, even under a binder. It can be an occurrence formed in an earlier step. Let C be the set of terms obtainable by any finite sequence of these steps. Print each member, with the sequence supplied as evidence. No inverse β steps occur in this rule.
+
+### All ends give S
+
+The old instructions give S for the reasons in §41, starting with the row equations, before using the kernel. The first new rule gives Lⱼ(Xᵢ) = Lⱼ(Tᵢ) = bⱼ for both j by realization of the links. Every subtree with internal root therefore gives S by induction. The second rule for an output M gives F M = S by the two links, hence M = S by periodicity.
+
+For the third rule distinguish a **local** consequence of the links from equality of the printed terms. By §3 fact 4 a C payload at any position in a finished template can be replaced by S up to conversion. The position can have its own nonempty tail. Every raw print too can be replaced by S there, by its free printing path and the preceding rules or the C link. In particular a template filled entirely with C terms represents the reference label. To see this last step directly, replace all payloads by S and use the calculation in §16 from the children up. An empty tail expands with Qⱼ, which here prints S, and in a front expansion the Pⱼ can be changed to S by the local consequence just proved. We have not used a converse about which terms represent a label.
+
+Every M in C **reduces** to a literal pair with two finished templates whose payloads are closed members of C. Prove this by induction on the generating sequence.
+
+* The initial S unfolds to that pair with the two S payloads.
+* For a β step take a common reduct with the indicated pair and finish the two forests by §3. The old wrapped payloads have only reduced internally. Additional slots descend from the literal print programs at actual indices. Complete the indices and use confluence with their printing paths inside the slots. Thus each such payload can be taken to a reduct of a C print or to a common reduct with S for a print already proved equal to S. These reducts are in C. The slots are operands of variable heads, so these choices can be made together.
+* For a replacement mark the changed Ω and replay the reduction to the pair. A step of the marked Ω leaves it unchanged and can be omitted on the new side. The marked application cannot supply a binder. Every exterior step can be copied, including erasure or duplication under later binders. At the pair all surviving copies are in payloads by §3 fact 3. Make the indicated closed replacements there, one at a time. The resulting payloads are still closed members of C.
+
+The local consequence now gives M = S. Thus all ends equal S and we have the full kernel, §16 and injectivity. This ordering matters. A link on two **root** labels alone would not justify replacing a term in an arbitrary deeper slot.
+
+### Separation and the change of input
+
+If P = S choose the least display height H on the printed outputs including S, as in §29. S itself is impossible at H by projecting its initial pair. All the previous exclusions still apply. On the first new instruction follow a path to an S leaf. At each B use §28 fact 2, going down one level to the required field and then to its input or to a literal end. Either an end or S now has a smaller witness, impossible. For the second use exactly the descent at (69)–(70), which never needed period one. For a C output run the generating sequence **backwards on the witness** at height H. Prepend a β step. At a replacement use (48) with the previous term itself as the masked term. It equals S by the proof just given and so has predecessors of all depths. This gives a witness at S at height H, again impossible. This proves P ≠ S.
+
+For (127) at S take a join A(Ω,…,Ω) →* W ←* S. Mark all installed arguments independently. As in the induction, replay up to W, changing the surviving marked copies to the corresponding closed t's. The result is in C because W is a reduct of S. External free names outside the marks have disappeared on the original path, and the changes are closed.
+
+At P take a join with P and continue to a simultaneous finite display of §28. The chosen payloads represent P and all others represent S by §28 fact 3 and §16, with the local names free. No copy of Ω can occur at or within a displayed leaf G I since both halves there are normal and the whole term is not Ω. Outside those leaves the only possible surviving copies occur in the unselected payloads, descending through any selected pairs as necessary. The S case applies to each such payload with its own surrounding names free. Replaying thus preserves the value P by congruence. This finishes (127).
+
+### Check of the replay
+
+**Question for Lean.** For a finite reduction on a term with chosen occurrences of Ω, is a reduction still possible after arbitrary closed fillings, including when steps duplicate the occurrences under binders? Use the terms, substitution, parallel step and Red of the repository's base module. Define Fill inductively by variables, abstraction, application, and Fill Ω (ren Empty.elim v) for an arbitrary closed v. The checked implication is
+
+    Fill m n → Red m p → ∃ q, Red n q ∧ Fill p q.
+
+The parallel square uses substitution stability and the fact that every parallel reduct of Ω is literally Ω. Controls fill both occurrences under a binder and rule out changing λx.Ω to λx.x by Fill. After dropping a redundant generalization Lean 4.33.1 accepted the temporary stdin test with one thread. `Fill.replay` reports `[propext, Quot.sound]`, `underBinder` and `noCapture` no axioms. This checks only the local replay relation. The enumeration, slot reasoning, separation and subsequent applications are ordinary arguments.
+
+## 65. Two probes for a power and one for a feedback system
+
+**Result.** Use F,B,S,P of §64. A closed k-argument D for k ≥ 1 agrees with Fᵈ on the whole closed diagonal, d ≥ 1, if and only if it does so at Ω and at **any one** additional closed t ≠ Ω. Its entire table on closed inputs is then a complete binary B tree of depth d, with one prescribed input at each leaf.
+
+In particular take k = 2 and suppose both inputs occur. For **every** closed V,
+
+    V Ω = D(V Ω,Ω),    Fʳ(V u) = V u    imply    u = V u = S                 (128)
+
+for arbitrary closed u and r ≥ 1. There is no equation on V at S in the hypotheses. If V is an actual selector on all closed inputs, it does have V S = S. Thus S is the **only** periodic output and is obtained only at S, in either orientation. We give the more general criterion for feedback below.
+
+### Reading the leaves
+
+First use only D(Ω,…,Ω) = Fᵈ Ω. By confluence and completion expose the successive pairs and finished fields of this finite tree, with Ω at its leaves. At a field on Fʰ Ω there is one payload of that class, since Fʰ Ω ≠ S by injectivity and Ω ≠ S, and all others are S by §16. Here h can be zero. Continue inside these selected slots, with other local names free. At the bottom use that every reduct of Ω is Ω.
+
+Lift the finite path with independent variables at the inputs. A marked Ω cannot meet the pair head or finished template outside payloads, nor can it meet a proper subterm of a bottom Ω. Every bottom position therefore gives an input name or a literal Ω. Every other payload off the selected tree still equals S at **every** closed tuple by (127), with all the enclosing names free. Rebuild by §16 from the leaves upwards. This gives exactly the claimed B tree on all closed tuples, for now permitting constant Ω leaves.
+
+B is injective on ordered pairs. Testing at (t,…,t) rules out every constant Ω leaf. Conversely every such choice of inputs works. Two different assignments are distinguished by a tuple with different values in the two disputed coordinates. Thus the table and the assignment are independent of the join used to find them. The conclusion concerns closed applications, not β equality of the programs. The result fails with the first test alone, by retaining one literal Ω. The same proof works for an arbitrary prescribed finite binary shape with Ω at every leaf, testing the second time against the same shape filled by t.
+
+### A bound using just the final payload
+
+Here is a useful sharpening of (71). Let Y ≠ S have period r ≥ 1. Write Y₋ₕ = Fᵃ Y for a ≥ 0 with a ≡ −h modulo r. Write xᵢ = Lᵢ(Y₋₁), so ⟨x₀,x₁⟩ = Y. Fix H(z₀,z₁) with H(x₀,x₁) = xᵢ. Consider the open paths of §41 starting at H, using Y₋₁,…,Y₋ₘ successively as the values of the selected payloads at x, with local names free. Require only
+
+    Q(v,α) = S   at the last payload, for some closed vector v,              (129)
+
+also with local names free. **The lengths of these paths are bounded.** No other place has to return its reference value at v. Even v can depend on the path.
+
+Indeed in (72) take Z* to be the literal Fʳ⁻¹ expansion on the pair with H(x) in field i and x₁₋ᵢ in the other. Then Z* = Y₋₁. Use the same finite comparison (72), chosen independently of m. At x all payloads other than the selected one in each chosen field are S since none of the Y₋ₕ equal S. The only need for the second half of (71) was to obtain (129). Start with the join in (129) and repeat the construction of R, (73) and (74). Form Z_d with the same r−1 additional F levels around the pair having T(w_d) in place of H(x). This is a literal path of m+r−1 fields to R(w_d), choosing one field per added level. The recurrence gives the same left bound Nk+c. Now
+
+    m ≥ k,    N = c+1    imply    Nk+c < N(m+r).
+
+At the last vector the output is Y₋ₘ after closing the extra names, hence periodic. This gives precisely the second instruction of §64 and forces Y₋ₘ = S, impossible. The argument includes r = 1.
+
+### A path at Ω
+
+Let A be any closed operation of positive finite arity. Suppose that at the tuple of Ω's there are paths of unbounded lengths m with the following property.
+
+* Expose a literal pair, choose and finish one field, and choose a payload. Continue there in the same manner. All these are forward reductions with the local names free.
+* In each chosen field all the **other** payloads equal S with those names free. The final chosen payload reduces to Ω.
+
+Then at **every** closed tuple u,
+
+    A(u) periodic   implies   A(u) = S and at least one uⱼ = S.              (130)
+
+In particular this criterion needs neither another point on the diagonal nor any law for A away from the all-Ω tuple.
+
+Lift each path as before. By (127) its other payloads still give S for all closed u. Suppose A(u) = Y is periodic. In the chosen field the only possible position for Y₋₁ when Y ≠ S is the selected one. For Y = S take Y₋ₕ = S throughout, since every position gives S. Repeat at each level. The final slot has to give Y₋ₘ, so it cannot be literal Ω. It is some input name with uⱼ = Y₋ₘ. This already gives the second assertion if Y = S.
+
+Otherwise pass to unboundedly many lengths with the same first field i, same final name j and same residue −m ≡ a modulo r, 0 ≤ a < r. In the expression for A keep every other input at its given closed value. For input j substitute the literal Fᵃ expansion on ⟨z₀,z₁⟩. Project field i to form H(z). At the two labels x of Y that argument is uⱼ and H(x) = xᵢ. The lifted paths work openly after this substitution and projection. The projection just supplies the outer pair binder with Kᵢ. At the final slot the substituted expression gives S on the two reference labels. This is (129), contrary to the bound. In particular no control of the other arguments at this alternative input is needed.
+
+### Cycles with exits
+
+For (128) expand the equation at Ω into the B tree already proved. Follow a leaf carrying V Ω back to another copy arbitrarily often, then follow a leaf carrying Ω. These are paths as in (130). A conversion to B(M,N) suffices at each step. Join with its literal pair, finish the two fields and track the original wrapper to a reduct of the specified child. The other slots came from prints and give S. Continue from the reduct by confluence. Thus (130) proves (128). For an actual selector use V S = D(V S,S). This is the first instruction of §64 on one equation with an S leaf, hence V S = S.
+
+More generally take finitely many closed operations Vᵢ on the same tuple of parameters. Require **only at the tuple of Ω's** that Vᵢ there equals a finite nontrivial B tree on these V values, external Ω parameters and arbitrary additional closed leaves. Make an edge i → j for each indicated call to Vⱼ. From any vertex that can reach a directed cycle from which an external leaf is reachable, (130) holds at that vertex. Follow the cycle as often as desired before taking the exit. No other leaf needs to be described. The trees can also arise by applying the two-probe result to different Dᵢ of different arities and depths.
+
+If these equations hold on all closed tuples, using just calls and parameters as leaves, and every vertex can reach a parameter, every Vᵢ gives S at the all-S tuple by the first instruction of §64. At a vertex with a reachable cycle the periodic values are **exactly** S, obtained precisely when every reachable parameter equals S. Necessity follows down every path by injectivity of B. For sufficiency restrict the equations to the reachable vertices and apply the same finite instruction at the tuple in question.
+
+Both qualifications matter. With no exit, V constantly P satisfies V y = B(V y,V y). With no cycle, V y = B(y,y) has value P at P. Also (130) alone need not supply a periodic result. For example take the recursion V y = B(V y,B(y,P)). Then no V u can be S by injectivity. All such closed recursions have solutions by the fixed point theorem.
+
+**Checks and gap.** [split_inputs.py](../experiments/overnight-coupled-r2/split_inputs.py) uses the small reference printer and starts with the six standard and diagonal probes. It checks 24 input assignments at depths one to three, compares with separate applications of F, and tests the literal Ω exception at I. There are also 60 inert substitution comparisons, 36 slot checks, eight path steps and two simultaneous unfoldings. These are finite controls. The new instructions and coverage of the selector tests are ordinary proofs. An arbitrary closed fixed point gives a cycle with **no** exit. We still have to exclude or exhibit a third such answer.
