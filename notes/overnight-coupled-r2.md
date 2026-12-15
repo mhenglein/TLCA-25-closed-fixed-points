@@ -4,7 +4,7 @@
 
 **Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph. [§13](#13-a-restriction-for-arbitrary-spellings-of-the-listed-value) gives a necessary condition for finite count independent of how the list programs are written.
 
-**Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters.
+**Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters. [§16](#16-changing-the-entire-program-on-open-inputs) proves a stronger necessary condition for finite count, testing **every** program that agrees on closed inputs. Even this freedom does not let a fixed-point combinator reach the extra pairs constructed in §15.
 
 ## Question and route
 
@@ -943,6 +943,73 @@ Run [the single call test](../experiments/overnight-coupled-r2/single_gate.py) w
 
     python3 -B experiments/overnight-coupled-r2/single_gate.py
 
-The fixture has simple constant prints, using the same padded numerals and protection. The first literal field check failed. I had written D D I at the start of (21), while q r r q actually produces I D D I. The leading identity is restored in (21), the family and the pending-stop count. The paid step is still the last one. The corrected check gave 276 head steps, ten index checks, four discarded arguments including Ω, one negative control and 590 checks of the rotation rule for costs 0 through 3 on lengths 1 through 6. Changing a **used** argument of κ instead breaks the predicted literal join. The controls do not run the enumerator, prove the cost rules, or test the infinitely many diagonal parameters.
+The fixture has simple constant prints, using the same padded numerals and protection. The first literal field check failed. I had written D D I at the start of (21), while q r r q actually produces I D D I. The leading identity is restored in (21), the family and the pending-stop count. The paid step is still the last one. The corrected check gave 276 head steps, ten index checks, four discarded arguments including Ω, one negative control and 590 checks of the rotation rule for costs 0 through 3 on lengths 1 through 6. Running Curry, Turing and the four diagonal probes on this fixture too gave 304 head steps in total. Changing a **used** argument of κ instead breaks the predicted literal join. The controls do not run the enumerator, prove the cost rules, or test the infinitely many diagonal parameters.
 
 **Next question.** Can a genuinely unlisted solution of the two-list form avoid every variation of its implementation by a closed parameter? In §15 even a gate with no tag argument admits a variation at an erased index operand. The argument needs control of the pending terms at a common reduct. A certificate X = F X for arbitrary closed X has not supplied such a gate.
+
+## 16. Changing the entire program on open inputs
+
+**Question.** Section 13 changes an implementation along one specially constructed family. What if a choice is applied to a completely different program, known to agree only on closed inputs? This matters even for the scalar equation left by a selector. We will put an arbitrary such program and a literal list on the same family of closed implementations. The test is the inert argument Ω. A potential failure would be two active copies, or a distinguished copy that can silently become a constant when Ω is made a variable.
+
+Here and below use the singleton lists of §8, including the padded versions of §§14–15. Write A ≈ B for equality of A u and B u for all **closed** u. This is a condition on applications only. It is not used as an equation in arbitrary contexts.
+
+**Result.** Suppose F has finitely many closed fixed classes. Take any closed Y with Y f = f(Y f) for every closed f.
+
+* If G ≈ F then Y G = S.
+* If V is any selector in the other field and H ≈ λu.Jᵢ(Cᵢ(V,u)), then Y H = bᵢ. Here Cᵢ(V,u) is the pair with u in field i and V u in the other field.
+
+No algorithm supplying agreement is required. In either test an answer outside the stated class gives infinitely many fixed classes. In the second test one can obtain all of them on **that one selector graph**. Indeed the fixed classes of the scalar equation inject into the fixed pairs by Cᵢ(V,·). The argument below also works in the second test under just finite count for the scalar equation, as detailed at the end.
+
+### Two facts about a singleton list
+
+In an arbitrary finished level-zero template with m payload positions the offsets of §3 subtract exactly m−1 copies of S. With equality of terms open in the stage name a allowed, a filled template represents Jᵢ(y) **if and only if** one position contains y and the remaining m−1 all contain S, up to β. Occurrences are counted with multiplicity. For necessity use each class indicator, since both ends at every level equal S. When y = S any of the positions may be distinguished.
+
+For sufficiency first do the calculation at any level k. Induct on the template, reducing each of the tail's child templates at k+1 by conversion to Bₖ₊₁(S) or to the single Bₖ₊₁(y) there. A tail of S items is equal to Gₖ by the empty-tail rule. If the distinguished position lies in a child then the front equals S. Remove preceding S items by the inverse of the front expansion with payload S. At the distinguished child invert the front expansion with payload y. The rest of the tail is all S. This gives Bₖ(y) as required. This calculation works with y free and with arbitrary extra parameters.
+
+Next, if A Ω = Jᵢ(y), reduce A Ω to a finished template by confluence and completion on the list side. Replay the reduction at A x with a fresh x. Each Ω can only reduce to itself and can never supply a binder. Every surviving occurrence is inside a payload by §3, since it is a closed application. Thus A x reduces to that **same template** with new payloads Uₗ(x,a). This also works with extra free names held fixed, provided y is interpreted in the same context. A reduction from U(Ω) to Ω lifts to U(x) reducing to x or Ω, since the two halves of Ω are normal and it has no proper Ω subterm.
+
+### The whole pair
+
+For G ≈ F, use G Ω to expose the pair and finish both fields. The pair binder s may be free in individual payloads after the lift to x. There is no surviving Ω elsewhere, by the same check and the variable head of the pair. In each field at Ω exactly one payload equals Ω. After lifting, this payload reduces to x or Ω. The second is impossible. Fill x with I. Every payload is then I or S up to β, and neither equals Ω. Thus we can take this position to be literally x. At every closed u the other positions all equal S, openly in a and s. This follows by applying the first fact to the two fields with x = u, even at u = S.
+
+Now form Gₜ by changing **only** the other payloads Uₗ(x,a,s) to Uₗ(t x,a,s), then abstract x. For all closed t we have Gₜ ≈ F. At t = I this gives the original G up to β. Indeed G Ω reaches a binder, so G itself reaches a binder and λx.G x = G by β. At t = λx.I we have Gₜ = F as operators, by the sufficiency calculation with the live x still free. Hence any closed M for which M A is F-fixed at every A ≈ F must give **the same** answer at G and F under finite count, by finite range applied to λt.M Gₜ. This is independent of how M uses its argument. For M = Y apply §13 at F.
+
+### An arbitrary scalar implementation
+
+Use H as in the result with selector V and pair constructor Cᵢ. The input Cᵢ(V,Ω) differs from S because bᵢ is a label with a binder reduct. In the lifted template of H x a unique payload at Ω is Cᵢ(V,Ω). Lift its reduction to a pair with i-th component exactly Ω, possible by confluence at the two fields and rigidity of Ω. Its pair spine cannot be marked. The lifted component is x or Ω. At I the latter is again impossible, since both possible pairs have i-th component I or bᵢ. After these reductions the live payload has the form
+
+    λs.s x Q(x,a,s)          or          λs.s Q(x,a,s) x.
+
+At closed u ≠ bᵢ this payload cannot be S, so Q(u,a,s) = V u and all other payloads equal S. At u = bᵢ this conclusion uses V bᵢ = b₁₋ᵢ. Under the hypothesis in the result this follows from §8. In fact only **finite count for the scalar equation** is needed. Apply the literal tagged closure of §8 to this V in the scalar equation. A collision of two distinct normal tags forces a printed input by first-payload descent, hence V bᵢ = b₁₋ᵢ. All the other payloads are then S at bᵢ too.
+
+Make the same change Uₗ(x,a) to Uₗ(t x,a) in the other positions. In the live payload change Q(x,a,s) to Q(x,t a,t s), keeping the explicit x. For closed t this still gives Hₜ ≈ H. Indeed the known equalities for Q at closed u hold with a,s **free**, so we may make both substitutions. At t = I the program is H up to β. At t = λx.I the resulting operator is
+
+    λx.Jᵢ(Cᵢ(W,x)),              W = λx.Q(x,I,I),                 W ≈ V.    (25)
+
+The live input now lacks any free a and has the ordinary pair binder. The calculation at a single live position proves (25) even with x open. In particular W itself is a selector on every closed input. It need not be β-equal to V.
+
+If the scalar count is finite then Y Hₜ has constant class. For (25) §13 gives bᵢ under finite count of F. To see the claimed strengthening under just finite scalar count, repeat §13 at the pairs on this graph. The ordinary tagged closures in §8 for W are on the graph and their common input S is listed. Use their pair as Z(u), taking the varying tag u. Its closure test and (19) follow by descending in field i alone, using the literal scalar recursion and the outer pair as in §8. At the extra slot of §13 use this Z. Take M f = Cᵢ(W,Y(λx.f(Cᵢ(W,x)))). Every M Aₜ is on this one graph and fixed, since Aₜ ≈ Jᵢ. Thus only the finite number of pairs on the graph is used in either range argument. All other steps of §13 use the one field and a single unlisted target. This proves the strengthening.
+
+**Boundary.** The same proof gives a necessary form for any selector itself. Run the scalar lifting argument on the row it solves, with the independent input in the other field. At the distinguished input one needs the corresponding reference value. The free-variable result is a template with one explicit copy of the independent input and an expression for the other component agreeing with the selector at closed inputs. It does not imply an open selector equation. Nor does changing an implementation supply a pointwise choice through an arbitrary fixed point.
+
+### The extra pairs of §15 are missed even after this change
+
+Take F from §14. Let X be P or any one of the further P(z) produced by the **padded** diagonal construction of §15. For **every** G ≈ F and **every** productive p(g) in the sense of [A139 §4](fixed-traces.md#4-retaining-a-comparison-through-substitution),
+
+    p(G) ≠ X.                                                               (26)
+
+In particular this covers all pointwise choices by [A139 §6](fixed-traces.md#6-from-closed-choices-to-the-theorem). It is a statement about those specific extra pairs. It leaves open whether some other unlisted answer of the same F can be obtained by changing implementation.
+
+Use the whole-pair calculation above. Take G literally in the resulting two-template form by conversion. Work in the unchanged second field, with i = 1. With s the outer pair binder, write the entire field as A s x, taking A = λs x.(the template with its stage binder). Use ungated finished syntax there. Write C(f) for the pair program with field f s x in place of A s x. Thus C(A) = G. A is unsolvable. Every reduct of A with any operands contains the two consecutive used binders from the spine argument in §15, since the root of a finished template is a stage. This remains true before the enclosing binders have been consumed.
+
+Suppose (26) fails. Minimize the size of a common reduct of X and p(G), with G in the chosen literal template form, allowing any productive p with p(G) = X. We explain the pending case carefully because G itself returns a solvable pair.
+
+The raw p(g) reaches g p′(g) by head steps, with p′ productive. Hence p(C(f)) Kᵢ reaches a free head f and p(G) reaches a pair whose i-th field is the literal template at p′(G), with s bound. The latter statement uses C(A) contracted under its binders, that is, G in its chosen form. If the common reduct is a pending stop of X, mark A throughout the reduction of p(C(A)) to it, starting with the path from p(C(A)) to p(G). Keep marks on any absorbed applications as in §10. By §15 no mark survives. A mark outside the inserted argument would be unsolvable at a solvable position. Inside a reduct of that argument it would violate the condition on adjacent binders. Thus the same endpoint is reached with f free by replaying the outside steps. Projecting the pending stop gives a term with a binder reduct, contrary to the free head f. This excludes the pending case.
+
+At exposure compare the i-th fields under the actual pair binder. By F-fixedness of X and injectivity on closed terms,
+
+    F(p′(G)) = G(p′(G)) = p(G) = X = F X,       so p′(G) = X.
+
+Apply first-payload descent on the left against the finished template on the right. A print or any auxiliary payload on the right is S up to β, even with s and the stage name free, since p′(G) is closed. Thus the unlisted X meets the live occurrence of p′(G), at a strictly smaller join. This is impossible by the choice of p. The argument requires neither normalizing data nor different tags at this last comparison.
+
+The scalar alternative of §16 cannot yield these X either. Its output pair must lie on the chosen selector graph, which §15 excludes. Thus simply allowing all closed implementations will not supply a representation of every fixed point, even for the single operator of §14.

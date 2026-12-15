@@ -6,7 +6,7 @@ for beta inequivalence is performed. Run from this directory with -B.
 from itertools import accumulate, product
 
 from check import (ap, counts, fields, fst, i, ident, k, k2, lam, normal,
-                   omega, parse, snd, spine, step, wh)
+                   head_path, omega, parse, probes, snd, spine, step, wh)
 
 
 zero = "(λx p y q.x)"
@@ -59,6 +59,10 @@ def root(label_term):
 
 def calls():
     f = parse(f"λx h.h {label(ident, 'x', fst)} {label(ident, 'x', snd)}")
+    for name, point in probes(None, f):
+        out = fields(point)
+        assert any(fields(ap(f, term)) == out for term in head_path(point, 24)), name
+        counts["standard and diagonal probes"] += 1
     d = step(ap(half("base"), i))
     assert normal(d)
     # Independent extraction of the protected last head and both fields.
