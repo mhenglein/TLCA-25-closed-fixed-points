@@ -1,13 +1,13 @@
-# Test exceptional parameters with a binary encoding
+# Constrain an entire argument stack under finite fixed count
 
-15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/exceptional-feedback.md)
+15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/long-arguments.md)
 
-Main reference [0bce7ac](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0bce7ac0a34582fe79228dca6294636984e4a061) at `0bce7ac0a34582fe79228dca6294636984e4a061`. Extends [the previous draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2ad3d9f5d14d13d4a22868fbeca4788227e726ee). Research tracked through `618f638ee2f603b62150f34592328209e771df3b`.
+Main reference [0bce7ac](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0bce7ac0a34582fe79228dca6294636984e4a061) at `0bce7ac0a34582fe79228dca6294636984e4a061`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/05d69ddfc70391f062f9e6fecffc8e75f5baa108) with research through `fd4d49c4b5f63afa5af8cdc935a684ae219be115`.
 
-The sketches identify a binary encoding where the exceptional family cannot have a finite searchable cover at the key. The two stored traces matched and infrastructure passed. References to the archived A150 argument point to its public issue. No held files were brought back.
+The sketch gives a simultaneous stack test. Under its stated hypotheses, sufficiently long completed pushes force the observer to be constant after finitely many iterations. For the identity observer this forces one fixed class. The three JSON traces matched, including 10,171 stack entries, and infrastructure passed.
 
 ## Next test
 
-Check whether separation on one parameter extends to whole regions of a closed family. The fixed-class count for an arbitrary single operator remains open.
+Can one recover different fields simultaneously as the powers are removed one by one? The unrestricted count is open.
 
-Use the Global Attack Board on main. Preserve the exploration freeze and keep all pre-reset formal work archived.
+Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
