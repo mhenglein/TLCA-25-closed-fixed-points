@@ -2,6 +2,8 @@
 
 15 December 2026 · [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7721727221) · draft on base `0bce7ac0a34582fe79228dca6294636984e4a061`
 
+**Continuation on the classifier.** [Section 9](#9-the-full-promise-continued) characterizes the bit by computable updates under two-class exhaustion. [Section 14](#14-a-collision-after-observation-including-on-unpromised-inputs) treats even raw outputs of closed label maps. [Section 15](#15-two-positive-searches-can-force-an-entire-missing-family) gives an explicit failure of separation and a weaker sufficient test for infinitely many actual solutions. The control has infinite count. The two-class question is open.
+
 ## Route
 
 Use [closed untyped λβ](../research/problem.md) throughout. Write S(F) for the set of closed fixed classes. Let A,B be different members and first suppose they exhaust S(F). Under that hypothesis call Θ F the answer A, with Θ = (λu f.f (u u f))(λu f.f (u u f)). Target a third genuine class, including when all observation and timing tests agree.
@@ -108,7 +110,7 @@ Here is a direct separation proof. In any join of T_Ω(u) with T_Ω(v) there is 
 
 For R_Ω at any two tags with an abstraction reduct, pending calls still have binder-reaching operands and binder-reaching operators. After consuming the tag the call gives T_Ω on a zero, namely the R_Ω call itself, whose weak head reduction loops under Ω. A reduct there has either a zero operand at a pending T or the zero operator Ω. Thus pending R cannot meet a tag-consumed R. Two pending stops equate the tags. Two consumed stops give a smaller join of the original R calls by the preceding paragraph. A smallest join for unequal tags is impossible. In particular I,K are separated by their distinct normal forms. The entire S(Ω) is infinite already by the injection T_Ω.
 
-**A genuine obstruction to forcing movement from a choice.** Take C of [A108 `1–3](closed-choices.md#1-which-programs-agree), which tests pointwise choices on closed arguments. Its U is a singleton {A} and there are infinitely many other solutions. For **every** B ≠ A in S(C), every arity and all rules (1), a local input A gives A by the arrow proof, independently of all other solutions. This conclusion is simultaneous over arbitrary rules, including rules depending on C and B. It continues through finite compositions. No cycle inside {A,B}ⁿ can move at all. Even a table confined to this pair that never produces a third value is automatically missing an A → B arrow. This example satisfies the two fixed equations and has the full choice collapse. It violates exhaustion, so it cannot rule out using exhaustion to force a different construction.
+**A genuine obstruction to forcing movement from a choice.** Take C of [A108 §§1–3](closed-choices.md#1-which-programs-agree), which tests pointwise choices on closed arguments. Its U is a singleton {A} and there are infinitely many other solutions. For **every** B ≠ A in S(C), every arity and all rules (1), a local input A gives A by the arrow proof, independently of all other solutions. This conclusion is simultaneous over arbitrary rules, including rules depending on C and B. It continues through finite compositions. No cycle inside {A,B}ⁿ can move at all. Even a table confined to this pair that never produces a third value is automatically missing an A → B arrow. This example satisfies the two fixed equations and has the full choice collapse. It violates exhaustion, so it cannot rule out using exhaustion to force a different construction.
 
 ## 6. The obstruction survives observations, timings and literal generation
 
@@ -196,3 +198,260 @@ SHA-256 for the script is `91eda6b0ccc27a2c5d1d14f8599eddde7e9d56be314b1b0702905
 **Decisive gap.** When the only choice value is A, no arrow out of A can ever reach B. In the other case the rules might still all be coordinatewise. A single closed update that projects to the next coordinate on the two-answer triple and satisfies (1) would suffice. Even two separate rules giving an A → B edge and the conflict of §2 suffice. Neither the original fixed equations nor the ability to search their β-proofs provides those rules here.
 
 **Next falsifiable test.** In the singleton-choice case, test whether a closed E as in §4 can exist. It would give a partial computable β-invariant bit **total whenever g x = x**, separating (F,B) from every (g,Y g) for every choice Y. Race the two proofs E(g,x) = A and E(g,x) = B. A one-sided test would be trivial here, since one could simply wait for (g,x) = (F,B). For every closed g and t, E(g,Y₀ g t) = A for the generic family Y₀ of §6. Yet E(F,Y₀ F z) must retain the free z in every reduct by A140, since E(F,−) fixes both answers. Proving that such a test cannot separate (F,B) would rule out dependence on another coordinate in this remaining case. It would still leave the coordinatewise case. The control in sections 6–7 shows why testing only for a surviving free argument or a missing subterm is insufficient.
+
+## 9. The full promise, continued
+
+[New scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7728893869) · [previous revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6e4f8d4d5c490e7d6138659dfd0b1977b6c770e7) · 15 December 2026.
+
+The question is about a **partial computable** bit on syntax. It must halt on each closed pair (g,x) in
+
+    P = { (g,x) | g x =β x }
+
+and be invariant under conversion of both entries there. It need have no behavior elsewhere. It may first check the promise by searching for a proof. Requiring a total function on *all syntax* that is invariant only on P would be different. Requiring a total invariant on the entire closed quotient would force constancy immediately. With no effectiveness at all, the singleton class of (F,B) works exactly when B is outside U.
+
+First test the difference between an isolated pair and an effective bit. Then test the converse to the implication in §4 from dependence to a bit, allowing computations on syntax throughout. Try to use actual exhaustion on the resulting actions. Seek a countertest on pairs outside even all ordinary choices. In particular check the limitations of the [strict examples](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/69424d6bc28186806f472e26335e147331d0ce01/notes/pointed-tests.md#7-can-one-join-the-examples-by-varying-both-terms) and the [varying-operator test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/69424d6bc28186806f472e26335e147331d0ce01/notes/pointed-decision.md#5-fixed-and-varying-operators). Neither a proof that individual choice families miss B nor a single positive search for (F,B) answers the question.
+
+### Three different domains for a test
+
+Use the [waiting-name construction](../research/approaches/A019.md#a-general-waiting-argument). A program may refer to the syntax of a closed term w which converts to its returned term if it returns. It makes no assertion about w if it runs forever.
+
+* A computable bit halting on **all syntax**, invariant even just on P, is constant on P. Given differently labelled pairs, apply the bit to the two projections of w and command w to equal the Church pair for the other label. The computation terminates even before we know its input is in P. Its command then puts that very input in P with the opposite label. This argument fails if termination requires the promise.
+* For the requested test, on **P**, any computable assignment of a valid pair to every closed parameter, respecting β in that parameter, has constant label. Compose the bit with this assignment and use the same argument on the parameter. This includes (g,Y g) for each choice Y, even if Y is only pointwise a choice. They all meet the family (I,t). Thus all choice pairs have one label, called 0. The conclusion holds also for choices computed on syntax respecting β.
+* On **one row** S(F) of known finite size, a distinct label for every class is available by the proof search of §1. This is partial on syntax. At two different classes it cannot have a computable extension halting on all syntax, even with invariance required only there. Use a single w, with the two possible responses A,B. The question about P lies strictly between the two *requirements*. This argument does not decide extendibility to P.
+
+### Exact consequence for computable updates at two classes
+
+For this subsection allow (1) to be a partial computable function on syntax. It must halt on Pⁿ, respect conversion of all inputs there and give a name of a genuine solution to the target equation. No uniform proof at free variables is required. In particular every closed rule of §1 qualifies.
+
+Suppose S(F) = {A,B}, A = Θ F ≠ B. Write A as 0 and B as 1 in tables only. The following conditions are equivalent.
+
+1. A bit on P separates (F,B) from every choice pair.
+2. Some computable rule depends on a different coordinate when all operators are F.
+3. Every finite Boolean table with designated input i satisfying
+   `output = 1 implies input i = 1`
+   occurs on that diagonal, and **no** other tables occur.
+
+**Proof.** For 2 ⇒ 1 change one other pair at a time between the two tuples witnessing dependence. Freeze all but one changing pair. On the variable pair the rule now gives a computable D from P into S(F), with D(F,A) and D(F,B) different. Race the two conversion proofs at the output and orient the answer to send D(F,A) to 0. This bit is invariant and total on P by actual exhaustion. Its value on all choice pairs is 0 by the parameter argument above.
+
+Given 1, use the bit on each input. If the table requests 1, return the supplied solution xᵢ. Otherwise return Θ gᵢ. These are valid at arbitrary operators. On the diagonal the two distinct answers have their indicated bits and the table condition ensures correctness. Conversely any rule returning B at a local A would yield a computable choice taking value B at F by varying (g,Θ g) there and freezing everything else. This contradicts 1. This proves 3. The binary conjunction table for i = 1 proves 3 ⇒ 2.
+
+Thus unless a separator exists, **all** such rules are coordinatewise on the diagonal. In the separating case even a closed rule cannot produce an A → B arrow. The construction implementing the tables uses computation on names. It gives no closed rule switching on the bit.
+
+There is a test that does not require knowing the count. Exhibit a computable arrow A → B and any conflict at an equal local input with differing other entries drawn from {A,B}, as in §2. Then S(F) is infinite. The same holds with any finite list of computably reached entries. Indeed use the three paths and suppose the answer set finite. The proof search on that finite row would be constant on each path by the parameter argument, contradicting the conflict. To keep also the finite-column conclusion of §3 for computable paths, use a new waiting name w. Search for a collision in **each** path on its cells w eₛᵢ, restricting to the first k+1 if desired. All cells and outputs have computable names because the paths are total. On finding all collisions, return the single joint assignment of §3. Conversion invariance now applies in actual β and equates the two different ends. So some row has no collision on those columns. Searching all columns gives an injective row. Ordinary computable maps need not respect the augmented congruence used for closed terms in §3.
+
+### More than two classes
+
+At finite S(F) partition the row by agreement of **all** bits on P. The choice class in this partition contains U, possibly more. For each pair of distinct blocks fix one separating bit. Only finitely many are needed. This is an existence statement without a procedure to recognize the partition.
+
+In any computable rule, replacing a nonlocal input by another of its block leaves the **answer** unchanged. Otherwise freezing all but this input and classifying the output on the finite row would separate the two. Replacing the local input in its block preserves the **block** of the answer, by composing each bit with the pair consisting of the variable target operator and the output. The local choice block always maps into itself. To see this first use Θ at the local input and then use block preservation.
+
+More precisely, to describe all computable tables, take any tuple of blocks for the other inputs. On this tuple the permitted unary actions are exactly the restrictions of computable one-input rules on P with that same target operator as the input. Necessity follows by freezing representatives. For sufficiency choose such a rule separately for each block tuple, compute the finite bit signatures of the other inputs, and call the selected rule on the local pair. Fall back to the identity for signatures missing on the row. This works on all Pⁿ. This description does not classify those unary actions in general.
+
+## 10. One exceptional input and many substitutions
+
+The parameter argument can leave almost all inputs untested. Suppose ℓ is a bit on P. There exists a closed zero w (no abstraction reduct) such that for **every** closed u, the least closed applicative congruence adding w = u to β does not identify two members of P with different labels. Here identifying pairs means identifying both entries. Use the waiting construction of §3 and search over u, the finite derivations, both β proofs of fixedness and the two different halting answers on the original syntax. On a hit return u, turning those derivations into β-conversions. This contradicts invariance. A simultaneous test for an abstraction reduct returning Ω ensures the zero property.
+
+In particular, form any finite chain of two-component closed expressions hⱼ(t), allowed to depend on w. Require only
+
+* hⱼ(w) ∈ P and hⱼ(uⱼ), hⱼ(vⱼ) ∈ P for two chosen parameters per link,
+* the right end of each link equals the next left end in β.
+
+Then ℓ agrees at the two extreme ends. For each link compare hⱼ(w) to its left end using w = uⱼ and to its right end using w = vⱼ. These are **separate** uses of protection. There is no claim about hⱼ(t) at any other t. More generally one can use arbitrary finite equational derivations per comparison as above. A chain for each closed zero w from (F,B) to some choice pair therefore refutes a separator. The chain and the destination choice may depend on w. The protection claim is simultaneous over all proposed chains, including choices of different lengths.
+
+One can choose the probes **before** any bit. For a fixed bit the existence of a violating identification after adding w = u for some u is c.e. in w, with the two original fixedness certificates. It is β-invariant by the definition of the augmented congruence. The preceding argument shows it misses a closed w. Hence it misses every sufficiently late member of [the A083 sequence](zero-return.md#3-one-sequence-chosen-before-the-maps). The cutoff may depend on the bit. Chains for unboundedly many indices of this one sequence would therefore suffice. The retained sequence is not supplied as a computable list of known zeros.
+
+For example h(t) = (K w,t) passes at w and fails for every t not equal to w. A less trivial link uses
+
+    h(t) = (K (t w), t t).
+
+It passes at w and at t = K c for every c, with answer c at the latter. It fails at t = I since w cannot expose a binder. Thus the test on an individual link really can omit bad inputs. These examples connect only constant operators, which already lie in the choice block. They do not prove that the new chain test reaches more pairs.
+
+This avoids the need to vary over a whole family at each step. It does **not** suffice to expose a literal w using [C006](../research/claims/C006.md). Changing it need not land in P. If one keeps the operator F throughout, then under finite exhaustion the proof search on that row alone supplies a protected w by exactly the same argument. Thus in a proposed finite counterexample a chain working for every w must sometimes leave the row.
+
+## 11. Tests of the obstruction
+
+### The hard observation control in §§5–7
+
+For any h set
+
+    Cₕ = λx.W(h x)              Dₕ = λd r.h (W(d d r))
+    bₕ(r) = W(Dₕ Dₕ r).
+
+For any r the call Dₕ Dₕ r unfolds to h (bₕ(r)). Hence (Cₕ,bₕ(r)) lies in P even at divergent h. Taking h to be the inner classifier L of §6 gives exactly the [A108 escape family](closed-choices.md#3-agreement-and-the-missed-components) up to β. In particular a contraction under the binders of Dₕ recovers the literal L output there. Taking h = K c gives the constant operator returning W(c). The parameter argument therefore puts **every** b_L(r) in the choice block. This includes infinitely many distinct solutions outside even the orbit components of productive specializations. No bit on P can distinguish any of them from (C,Θ C). We need no assertion that the displayed solutions exhaust S(C).
+
+In fact take any λ-expression M(h) with Cₕ(M(h)) = M(h) on all closed h. Then M(L) has the same obstruction. The same argument works for any family of pointed pairs reaching a row with a unique solution. This instance complements the [strict-operator test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/69424d6bc28186806f472e26335e147331d0ce01/notes/pointed-decision.md#5-fixed-and-varying-operators) by retaining the common observation, timing, generation and observer properties of §§6–7.
+
+### A restriction with the solution held fixed
+
+In the two-class case suppose ℓ separates (F,B). F cannot be a zero since zero operators have infinite count by [A108 §2](closed-choices.md#2-why-the-tests-can-be-repeated) and its cited zero-operator result. Thus λu.F u = F by reducing F to a binder. On the promise R B = B one obtains a bit
+
+    R ↦ ℓ(λu.F (R u),B)
+
+which separates I from K B. The second operator in the test at K B is constant at B since F B = B.
+
+This restriction can be very easy even on the hard control. For any B with a binder reduct, run R y at fresh y to weak head form. Divergence would persist at B. A bare y decides R = I. Indeed exposure at a free argument requires a binder of R and reconstructs the identity under it. Conversely confluence forces that bare variable at the identity. Output 1 there and 0 otherwise. This separates I,K B uniformly on those promises, including the b_L(r) just considered, where the full bit is impossible. Every attainable fixed count can even be presented entirely by solutions with binder reducts, by Q below. Thus this local classifier does not suffice for the proposed attack.
+
+### Losing the finite count
+
+Here is a way to put **arbitrary** solutions in the choice block after recoding. It isolates the missing implication back to the original pair. Put
+
+    e(x) = λp.p x                   h_t(x) = λp.t (p x)
+    H y = λp.y (λx.p(F x))          Q y = e(F(y I)).
+
+For all t,x the open equality H(h_t(x)) = h_t(F x) holds. Thus when F x = x, the family (H,h_t(x)) connects (H,e(x)) to (H,K c) at t = K c. Keep K c and vary the operator λy p.y (s p) from s = λp x.p(F x) to s = I. The final operator R = λy p.y p fixes every abstraction. The family (R,λp.t p) covers all abstractions up to β. It includes K c and Θ R, since the latter equals its image, an abstraction. This reaches a choice without using η.
+
+The map e is injective by application to I. The solutions of H in its image are exactly e(S(F)), by the calculation above. But H fixes K c for **all** c. These classes are pairwise distinct as c varies modulo β and are outside the image of e by the free head p in p x. There are infinitely many, even if F is constant. A classifier on P cannot recover two separate original answers via this embedding. Indeed even a computable map defined only on S(H) into a finite S(F), respecting β there and recovering two answers, is impossible. Each family h_t(x) would have constant output and the families meet at K c.
+
+The comparison Q has precisely e(S(F)) as its **entire** fixed set. Every Q-solution is in the image and Q(e(x)) = e(F x). But Q(h_t(x)) = e(F(t x)) need not equal h_t(x) even when F x = x. Take t = K I and use that K I is outside the image. Equality of H and Q on all the encoded data therefore does not license changing H to Q in the previous argument.
+
+## 12. Extending a bit to all raw pairs
+
+Can one turn the test on P into a return defined everywhere? This section isolates the extra difficulty of implementing such a return in λβ. Keep **exactly** two fixed classes A,B with A = Θ F. Consider the following two laws, with all g,x closed.
+
+    T(F,x) = x       for every x, including nonsolutions,                 (4)
+    T(g,x) ∈ S(F)    iff    g x = x.                                      (5)
+
+**Equivalence on syntax.** A separating bit exists if and only if a **total computable map on names**, respecting β in both arguments everywhere, satisfies (4) and (5). In the forward direction one can even arrange that outside the union of P and the entire F row the answers are zeros and pairwise distinct for distinct input pairs in that complement. We do not assert disjointness from the answers on the entire row, which already uses every class.
+
+**Proof.** Given T, test the promise and race the proofs to A,B. The parameter argument and (4) give the requested labels. In the other direction prescribe x on the F row. On P prescribe A or B according to the bit. These prescriptions agree on the intersection **by exhaustion**. Their graph is computably enumerable (c.e.) on names and respects conversion wherever prescribed. Use a proof of g = F for the row and a fixedness proof before calling the bit. It remains to extend the partial map.
+
+Here are details of the extension so that the totality and the avoidance in (5) can both be checked. Use [the waiting programs of A113](equivariant-numberings.md#1-setting), with a separate permanent output name for every literal input pair. Enrol all inputs successively. Maintain groups of inputs with known equalities. A group is either assigned a prescribed value or has one unused waiting name as root, to which all other names in it have already been directed by a finite chain. Process fairly the following positive evidence.
+
+* On finding a prescribed value, direct the unused root to that value and mark the group assigned. Further prescriptions agree in β.
+* On finding two equal inputs, merge their groups. For two unused roots direct one to the other. If just one is unused direct it to the assigned value. Two assigned values agree by the graph condition.
+* If an unused root ever has evidence of equality to A or B, command it to be the other. If it has an abstraction reduct, command it to be Ω. If two different unused roots have evidence of equality, command one to be I and the other to be K. In each case stop after issuing the indicated commands.
+
+The last events are impossible. Each would refute its own positive evidence. The programs need only run the common schedule up to their own command. Names and searches use syntax and never wait for another command to execute. This is [the simultaneous recursion argument](equivariant-numberings.md#why-the-schedule-works). For a fixed input outside the prescribed domain use the least code as the surviving root at every merger. Its root can decrease only finitely often and the final root can never be assigned. Distinct unprescribed classes have different final roots. The last tests give all the stated exclusions. For prescribed inputs the first two events enforce the prescribed class and all input equalities. The procedure producing the **name** is total even for an unused root. Thus T is β-compatible everywhere. On a raw F input outside P, x itself is not a solution. This proves (5) on that part as well.
+
+The bit still need not halt outside P. Even recognizing that T gives one of A,B is a positive search. A total program producing a term is different from a total program deciding its label.
+
+## 13. A closed map fails already on two raw tests
+
+For any closed D(g,x) with finite image on P, **all raw outputs**, promised or otherwise, have the same finite head views in every common closed context. In fact in the corresponding open computation no visit to either input as head can occur along any finite path.
+
+To prove this, leave g,x as fresh free variables in the context around D. At the current node of a view path we have an expression whose substitutions from P give a finite set of β-classes, possibly with extra rigid free variables from earlier binders. This holds initially by hypothesis. Run weak head reduction.
+
+* A g head with k arguments is impossible. Take g = Ω applied to n copies of I and x = Θ g, for arbitrary n. We would obtain spines with k+n arguments at Ω. They are distinct by confluence, since Ω has only itself as a reduct and never exposes a binder.
+* An x head is impossible by the same argument with g = I and these spines supplied for x.
+* A binder permits descent, naming its variable freshly. A rigid variable permits descent into any of its arguments. The subexpressions still have finite image on P by confluence under the binder or at the rigid head. Infinite open head reduction stays infinite on substitution.
+
+Induction down any finite path proves the claim, using [the views of C004](../research/claims/C004.md). The reduction up to each display simply replays at **arbitrary** substitutions. This is a restriction on all raw output terms of the same program. It says nothing about the time required by arbitrary β-equivalent presentations.
+
+In particular no closed T sending P into a finite set can have
+
+    T(F,I) = I,          T(F,Ω) = Ω.                                      (6)
+
+Even **equality** of its answers on the two pairs (Ω,Θ Ω), (Ω Ω,Θ (Ω Ω)) and on the two pairs (I,Ω), (I,Ω Ω) suffices in place of the finite image assumption. Run just the initial head argument. The two head possibilities give different arities within the corresponding pair of tests. A binder contradicts the Ω answer and divergence contradicts the I answer. Under finite image the equalities also follow by the parameter argument of §9. Either one raw test by itself with just the finite image requirement passes by a constant term.
+
+Consequently the exact total extension in §12 cannot be closed. This obstruction persists if the answers are recoded and a common closed observer can tell the two raw tests apart by any finite view. In particular a closed decoder at just those two tests would suffice. The weaker closed E of §4 returns only on S(F), where (6) is **not** required. In a two-class example I cannot be fixed by [C004](../research/claims/C004.md). The two genuine answers already agree in every finite view. Thus this argument cannot replace (6) by their two return equations.
+
+## 14. A collision after observation, including on unpromised inputs
+
+A finite row already has the persistence property of [A137 §§1–3](finite-sections.md). It implies the no-exception version of the normal-pattern condition in the [#151 draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d82255cc79358b0732e05419000640712eaab3d2/notes/route-c.md#what-any-finite-counterexample-must-contain). Here the obstacle is different. The fixed set in the test below is **infinite**. The calls need only agree **after** applying the observer. The conclusion concerns entire literal recursive calls in every observed output, including at proper cycles.
+
+**Result for the question.** Suppose D is closed, varies on raw closed pairs, and D(g,Θ g) has just one value as g varies. Let V be any closed observer such that V(D(g,x)) still varies on raw pairs. Then every representative of **every** V(D(g,x)), even with g x ≠ x, is a nonrecurrent universal generator. More precisely, apart from at most one tag for this observer, each of the calls below for the swap operator is eventually present literally in every further reduct. The same exceptional tag works for all inputs. No finite-count hypothesis on F, restriction to normal inputs, or promise at (g,x) occurs in this conclusion.
+
+This applies to the closed E of §4. It also applies to a closed coding of **any** proposed separating bit of §9. Indeed the two β-saturated blocks of valid Church pairs with labels 0 and 1 are disjoint and c.e. by checking the promise first. [Statman and Barendregt, Theorem 1.5(i)](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=2), also [used in C010](../research/claims/C010.md#construction), gives a closed label map equal exactly within a block or on equal inputs. Apply it to the Church pair of g,x. Its two values on P need not be readable by any closed Boolean test. Conversely given such a two-valued map on P, with different specified values at (F,A),(F,B), a bit on P follows by proof search. The conclusion concerns the **terms** realizing the labels, not the numerical answers of the bit algorithm.
+
+### An observer lemma
+
+Let J,L be closed. Take any nonempty set C of closed classes represented by Z with J² Z = Z. Suppose L separates two members of C. Use [the one-redex calls of #151](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/d82255cc79358b0732e05419000640712eaab3d2/notes/route-c.md#a-necessary-condition-for-any-finite-count). In J replace each application P Q recursively by i Pⁱ Qⁱ for fresh i. For each **closed normal** tag N put
+
+    Q = λq n v w r.v w         V₀ = λi n v w.Jⁱ
+    U_N = λa.a Q N V₀ I (a a)            P_N = U_N U_N.
+
+A root step gives U_N Q N V₀ I P_N. Its operator reduces to J by the displayed substitutions. P_N has no other redex and J P_N = P_N. Say a tag is missing if, at **some** Z in C, every reduct of L Z can still reduce to a term without literal P_N, looking under binders too. This property respects β by confluence.
+
+**Claim.** On missing tags the map N ↦ [L P_N] is injective, with tags up to α. In particular if all L P_N agree, at most one tag is missing across the whole C. This argument also works for a common period m ≥ 1 by taking multiples of m below.
+
+Suppose different missing tags i,j give a common reduct R of L Pᵢ and L Pⱼ. Track the whole call in each path separately. Copy and erase a mark by ordinary substitution. On contracting its root keep the new mark on the reproduced final operand and increase its level from h to h+1, starting at zero. No other internal step is possible. Since a marked call is an application with no proper redex, two marks from different paths cannot nest in R. Nor can they agree at a site, by the tags.
+
+For an even d sufficiently large replace each level-h mark in R by J^(d−h) x or J^(d−h) y according to the path. Denote this two-variable expression by M_d(x,y). Include levels later erased when choosing the bound. Along either single path this replacement respects each step up to β, openly. A copied or erased occurrence is handled by substitution. At the special step the new expression reduces to the old one by one J layer. Keeping the other marks at their original values therefore gives
+
+    M_d(x,Pⱼ) = L(Jᵈ x),       M_d(Pᵢ,y) = L(Jᵈ y).                       (7)
+
+No equality of Pᵢ,Pⱼ has been used. We started the paths **inside L**, with a collision of the observed results.
+
+Choose X in C witnessing that j is missing and Y in C witnessing that i is missing. At R fill just the i marks by J^(d−h) X, leaving the j marks literally intact. Call this R₁. By (7) it equals L X since d is even. Join it to L X, then reduce further to a term without Pⱼ. Along this second path keep tracking the j marks from their original levels. They must all disappear. Similarly form R₂ by filling just the j marks at Y, and take a path eliminating every i mark.
+
+**Depth check.** The second paths can reach levels above d. Choose an even D′ ≥ d bounding both extended histories. At R₁ with the j marks now filled by J^(D′−h) y, the second path replays up to β to the same closed endpoint. Only *after* replay, replace J^(d−h) X by J^(D′−h) X at the old i positions in the start expression. These agree in β since J² X = X. No history with newly computed levels is needed. Doing the same for R₂ gives
+
+    M_D′(X,y) = L X,          M_D′(x,Y) = L Y                              (8)
+
+with the other variable **free** in each equation. In particular the inserted X and Y may expose binders and interact with either computation. We never had to skip those interactions.
+
+By [open perpendicularity](../formal/FrontierResearch/Recurrence.lean#L217), (8) makes all closed fillings of M_D′ equal. In (7) with d = D′ and x ranging over C the first axis gives all L x. This contradicts variation. Thus the claim holds.
+
+### The swap that covers every raw input
+
+Use J z = ⟨π₂ z,π₁ z⟩ and C the Church pairs, containing all proper two-cycles. Put
+
+    L z = V(D(π₁ z, Θ (π₂ z))).
+
+Every J-fixed term is a pair with equal components because it equals its own image. Hence all L P_N agree. Meanwhile L ⟨g,K x⟩ = V(D(g,x)) on **arbitrary** closed inputs by Θ(K x) = x. Thus L varies on C. The lemma gives the result. It actually needs just constancy of the observed composite on (g,Θ g). The same argument works with any choice Y in place of Θ since Y(K x) = x.
+
+For every tag outside the exception, each L Z has a reduct all of whose reducts contain P_N. Starting from any equivalent representative one gets such a reduct by confluence. For finitely many good tags take a common further reduct of the witnesses. The literal calls are disjoint by the same no-proper-redex argument. There are arbitrarily many different normal tags containing any chosen closed normal form. A recurrent representative is impossible by choosing a good tag larger than that representative. For arbitrary closed b including terms with redexes, repeat the same proof with J written as (λu.J) b for fresh u, as in [C006](../research/claims/C006.md). Its action has not changed. The construction Jⁱ still makes V₀ normal. A good call for this spelling reduces to the application with the exact original operator (λu.J) b restored. Stop before erasing b. Thus every representative generates b. The spelling and witness may depend on b.
+
+## 15. Two positive searches can force an entire missing family
+
+Can a proof search for each label be enough, perhaps with only a few undecided inputs? This final test uses a **single** missed solution B of the A108 operator C = C_L of §11. It does not assume exhaustion. Take B = b_L(p) at one of the normal tags of A108. Write K′ = λa b.b.
+
+**Theorem.** Take any two disjoint c.e. β-saturated sets of pointed pairs. Call them 0 and 1. Assume just
+
+    (C_L,b_L(p)) is in 1,          (C_(K I),W(I)) is in 0.                (9)
+
+Then both sets miss a family of genuine solutions parametrized by **all ordered pairs of closed β-classes**. Closed terms give the operators G_a and the solutions X_a(u). Different a give different operators. Even the solutions themselves distinguish the whole pair (a,u). In particular at each of infinitely many distinct operators the two tests together miss a closed injection of the whole quotient. The witnesses can depend on the tests.
+
+**Nonvacuity.** Take block 0 to consist of all valid (g,Y g) for programs passing the two repetition tests of [A108 §1](closed-choices.md#1-which-programs-agree), up to β. Enumerate programs, the two powers and their conversion proofs, plus fixedness at g. This includes every pointwise choice pair. Block 1 may be just the class of (C,B). Disjointness follows from A108 at C. Thus even two consistent positive searches covering every choice and one non-choice can be very far from total on P. A partial numerical test consistent wherever it returns can be treated this way by intersecting its answer sets with P and saturating them by β.
+
+**Proof.** Put
+
+    h(t) = t L (K I),            r(t,u) = t p u
+    Q(t,u) = (Cₛ, bₛ(r(t,u)))     where s = h(t),
+
+using the §11 constructions. All pairs are in P. At t = K we get the first pair in (9) for every u. At t = K′ we get the second, again independently of u.
+
+Choose a single waiting term w. Search over all closed a,u for membership of Q(w a,u) in either set. On evidence for 0 command w to equal K K. On evidence for 1 command it to equal K K′. Either command would give the opposite membership at that very pair. Race these events against finding a binder reduct of w, with the response Ω. All events are impossible. Thus w is a zero and neither label holds anywhere on
+
+    (G_a,X_a(u)) = Q(w a,u).
+
+This is one choice of w for the entire family. No comparison for inequivalence is made. Alternatively the violation predicate in w is c.e., β-invariant and proper. Hence **every sufficiently late A083 probe** works for the same tests.
+
+**Separation.** Write hₐ = w a L (K I). Since w has no abstraction reduct, hₐ is a zero and equality of hₐ and hᵦ implies a = b. This uses confluence to cancel each retained spine application. Equality of the operators G_a and G_b implies that of hₐ and hᵦ by applying both to I, peeling W and cancelling an application at two zeros. Equality of the solutions gives the same result by their equations X = W(hₐ X).
+
+For a fixed closed zero h the map r ↦ bₕ(r) is injective **even for nonnormal r**. Write s(r) = Dₕ Dₕ r. In a common reduct of s(r),s(r′), each side is either pending with last operand a reduct of its tag and operator able to expose a binder, or a reduct of h (W(s(r))). Use [exact weak head factorization](../research/claims/C019.md#evidence-for-the-reduction-order) through the two head steps. In the second case the outer application persists and its operator is a zero. Mixed cases are impossible by confluence. Two pending cases give r = r′. Two unfolded cases give a strictly smaller common reduct of s(r),s(r′) inside the W arguments. Descend on endpoint size. Peeling the outer W in bₕ proves the assertion. Finally w a p u = w a p v implies u = v by the same zero cancellation. Thus all advertised separations are in β.
+
+For the particular block 0 above none of the X_a(u) can be obtained by any pointwise choice at G_a. Still **every total bit on P** must put each in its choice block by varying h in §11 with the tag frozen. The row of C and all the newly exhibited rows have infinitely many fixed classes. They cannot witness the finite hypothesis. The other endpoint in (9) is a constant operator with just one solution.
+
+### A sufficient test for *infinitely many* genuine F answers
+
+This gives a weaker domain requirement for the positive attack on two classes. Keep the **same two control pairs** q₁,q₀ of (9), independent of the target F. Let R be partial computable on syntax with outputs respecting β wherever defined on P. Require answers at q₁ and q₀ in **distinct** F-fixed classes. There is no need to decide inequality on other outputs. Consider this test.
+
+    For every closed zero w, there exist closed a,u such that
+       R(Q(w a,u)) halts with an F-fixed answer.                           (10)
+
+One successful input per w suffices. The choices of a,u need not be computable in advance. It is enough to give (10) for unboundedly many indices of the A083 sequence, since a hit is a positive predicate in w. For an algorithm not defined at all equivalent names, use a hit at **some β-equivalent input** throughout. This is still c.e. by dovetailing.
+
+**Either** there is an entire family as in §15 with no successful inputs, **or** one can compute a sequence of pairwise inequivalent F-solutions. In particular (10) gives the latter conclusion. This is a sufficient condition, without an assertion of exclusivity.
+
+For the proof prepare simultaneous waiting names w₀,w₁,… with the usual binder test on each. For each i enumerate hits at wᵢ, fixing the first witnessed output zᵢ if one appears. Search for equality of any two witnessed outputs zᵢ,zⱼ at different indices. On a hit command wᵢ to be K K and wⱼ to be K K′. The selected a,u at the two indices may differ. They drop out at the endpoints in (9). Hence the two answers must belong to the different prescribed classes by conversion invariance, contradicting the equality. Any binder event commanding Ω is also impossible. Use one fair schedule stopping at the first contradictory event. All wᵢ are therefore zeros. If one has no hit we have the missing family proved above. Otherwise the searches compute the desired sequence, with positive fixedness proofs. In the second case the first three outputs already refute an exact two-class cover.
+
+This result uses computability on names and genuine solutions at the hits. It is stronger than just a lower bound on their number under (10). It does **not** produce R from the two given solutions. Merely waiting for equality to q₀ or q₁ realizes the endpoint equations with any prescribed A,B and fails (10). Indeed for w a zero, h(w a) I is a zero, whereas L I and (K I) I expose binders. Apply the compared operators to I and peel W to rule out both endpoint identifications.
+
+For a **positive control** take F = C_Ω. On the c.e. set of pairs equal to Q(t,I) for some closed t, return b_Ω(g) using the supplied operator g. This is F-fixed and respects conversion. It gives distinct endpoints, since the operators at (9) differ and b_Ω is injective. It hits every w by taking u = I. It is undefined at all pairs with operator I since Cₛ Ω has a binder and I Ω does not. Thus this control passes (10) without a return on the entire promise.
+
+**What the bit itself would do.** If the two-class separator existed, simply reading it on Q and returning A or B accordingly would give only A. Section 11 puts all Q in the choice block. The endpoint distinction for R is a substantive extra requirement.
+
+## 16. Checks and handoff for the continuation
+
+The main new arguments are ordinary proofs. I checked Theorem 1.5(i) against the author PDF with the digest recorded for [C010](../sources/README.md#one-injective-transformation). The bit in question is partial computable on syntax with a guarantee on P, as in §9. Its existence at an arbitrary hypothetical two-class operator remains **open**. Nonexistence at the concrete non-choice pairs of §§11 and 15 rules out inferring such a bit merely from missing every pointwise choice. An implementation returning Church Booleans directly fails by §13. A β-invariant set without an algorithm is a different requirement.
+
+**Exploratory Lean test.** Does the last step of §14 work with *different* witnesses X,Y and with a collision only after observation? In a temporary file using Lean 4.33.1 and the existing `FrontierResearch.Recurrence` import, one worker, I checked the following implication. For m with two free variables suppose the two one-variable substitutions m(X,y), m(x,Y) are β-equal to closed u,v respectively. From m(a,c) = b and m(d,c) = v for closed inputs, infer b = v. Use `Mask.inst` for both substitutions and `Recurrence.perpendicular`, then transitivity. Apply with a arbitrary in C, d = Y, c = Pⱼ and v = L Y. Lean reported only `propext` and `Quot.sound`. The imported project source files matched the checkout used for the prebuilt modules. This checks the implication **assuming** (7) and (8). The histories, tag argument, c.e. constructions, applications and full theorem were not checked by Lean. No new Lean files in the repository, rebuild, kernel replay or independent review.
+
+**Small controls.** Run `python3.12 -B experiments/overnight-exhaustion-r2/promise.py` from the repository root. Python 3.12.5, one process, deterministic, [script](../experiments/overnight-exhaustion-r2/promise.py) using [E001](../experiments/fixed-descent/control.py). The script replayed 1,003 contractions by de Bruijn and independent named substitution. It covers the two h constructions including free variables and zeros, the selected failures away from a probe, the two different continuation operators, two spellings of the swap at three tags, one level change, copying, erasure, both selectors in (9), a zero with nonnormal tag and the fixedness calculation for the positive control of (10). A first attempt at restoring the original swap spelling used an unsuitable normal-order prefix and incorrect indices. I corrected the five-binder selector and used the displayed spine followed only by the inserted identity contractions. A missed requested path is UNKNOWN. The negative controls use distinct normal forms or the stated ordinary zero argument.
+
+For each designated output at one, two and three inputs respectively, the script enumerated 4, 16, 256 tables. It obtained 2, 4, 16 tables preserving a local 0 and four local tables at each size. It checked recovery of the changed bit at each nonlocal table. This does not test λ-definability, prove the absence of a common reduct by finite search, simulate the waiting programs or decide the general problem.
+
+SHA-256 for `promise.py` is `7507a4de7c0f81d758a4bf1ec6d3f37f03c4f864f8868916230b8dfa463511de`. The E001 dependency has the same digest as §8.
+
+**Stop and next test.** The raw identity extension and the change from H to Q do not transfer the partial bit to a contradiction. Finite exhaustion gives no such extension by a closed term. Stop this route at the exploration cap. A new positive attempt could try to realize R in (10) at the two endpoints and on one input per late probe. A negative test for a proposed R is to exhibit a single zero w at which all a,u fail. The remaining proof obligation is the actual F-fixedness of successful outputs with that coverage. No finite counterexample, third class for arbitrary F, or solution to Q001 is claimed.
