@@ -1,0 +1,9 @@
+{
+  "base_choices": 256,
+  "first_fields": 24576,
+  "graphs": 4330,
+  "head_steps": 720,
+  "live": 806,
+  "payloads": 120,
+  "powers": 21650
+}

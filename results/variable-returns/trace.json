@@ -1,0 +1,10 @@
+{
+  "accepted": 3997,
+  "actions": 3125,
+  "extra_fixed": 2571,
+  "failed_reflection": 1889,
+  "periodic_powers": 5886,
+  "projection_steps": 1728,
+  "saved_steps": 1344,
+  "words": 19985
+}
