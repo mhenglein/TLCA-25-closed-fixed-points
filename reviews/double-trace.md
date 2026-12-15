@@ -20,6 +20,7 @@ Run `python3.12 -B experiments/double-trace/trace.py` at the repository root wit
 * The two earlier fixtures with graph (one vertex, stop, loop) give opposite answers. At the zero, the position under the right operand's binder has positive exterior charge and passes all column comparisons. At the identity the exact word comparisons pass.
 * For I, K and D the machine checks 2, 3 and 3 tree segments with 4, 6 and 3 entries respectively. K uses the template x x Ω with the argument Ω erased. D uses λv.x v with an extra reduction under the binder. These test lookups, jumps to pending closures, descent and an uninspected nonnormal subterm.
 * Every ordered binary tree of sizes two through four leaves passed (1, 2 and 5 cases). Each row gives k, the two contraction counts A,B and the field cost. Test every omission by comparing the full vector, then reduce the field multiplicity by one to exhibit the shortage. For two leaves the two paths have lengths 55 and 52. Dropping both fields reduces A to 7. A first signed test charged only one dropped field and failed at the other. Charging each separately with −2 passed.
+* The first fresh archive run reached the output comparison and failed on a missing `json` import. Added the import and ran the standalone comparison with the committed output.
 * These finite checks use proof witnesses. They neither decide arbitrary negative conversions nor search all other proofs of a term.
 
 ## Lean
