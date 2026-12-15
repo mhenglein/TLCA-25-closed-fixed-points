@@ -131,7 +131,97 @@ def controls():
     print(stats)
 
 
+def selector_checks():
+    """Paths at free e, including all binders in a growing argument."""
+    field_code = [parse(f"λe r.{coordinate(ident, 'e', 'r', side)}")
+                  for side in (fst, snd)]
+    make = parse("λu v c b h.h c (u (c b)) (v (c b))")
+
+    def field(j, e, payload):
+        return enter(ap(field_code[j], e, payload), 2)
+
+    def read(t, side, c):
+        # Read a field by its three-step reduction, then independently
+        # reconstruct that complete field from the reported input.
+        code, args = spine(enter(t[0], 3))
+        assert code == args[0] and len(args) == 5 and args[3][0] == 0
+        value = shift(args[3][1], -1)
+        assert field(side, c, value) == t
+        return value
+
+    def join(c, u, v):
+        return ((ap(0, shift(c, 2), u, v),),)
+
+    def child(c):
+        return ap(shift(c, 2), 1)
+
+    for j in (0, 1):
+        other = 1-j
+        x = (field(j, 0, ap(s, 0)),)
+        for m, n in ((1, 1), (1, 3), (2, 2), (3, 1)):
+            def interleave(c, j_field, i_field):
+                return (join(c, i_field, j_field) if j
+                        else join(c, j_field, i_field))
+
+            def terminal(w, c, replace=False):
+                nc = child(c)
+                actual = ap(w, nc)
+                if replace:
+                    actual = field(j, nc, ap(s, nc))
+                return interleave(c, actual, field(other, nc, ap(s, nc)))
+
+            def path(w, c, levels):
+                if levels == 1:
+                    return field(other, c, terminal(w, c))
+                nc = child(c)
+                return field(other, c, interleave(
+                    c, field(j, nc, ap(s, nc)), path(w, nc, levels-1)))
+
+            chain = [x]
+            for index in range(n):
+                resolver = (path(chain[-1], 0, m),)
+                a, b = (resolver, x) if j else (x, resolver)
+                z = enter(ap(make, a, b), 2)
+                chain.append((field(j, 0, ap(z, 0)),))
+            c = word(0)
+            for index in range(n, 0, -1):
+                head = step(ap(chain[index], c))
+                next_x = read(head, j, c)
+                pair = step(next_x)
+                for depth in range(m):
+                    u, args = spine(pair[0][0])
+                    assert u == 0 and args[0] == shift(c, 2)
+                    c = child(c)
+                    left, right = args[j+1], args[other+1]
+                    if depth == 0:
+                        left, right = step(left), step(right)
+                    assert read(left, j, c) == ap(s, c)
+                    pair = read(right, other, c)
+                    counts["path edges"] += 1
+                assert pair == terminal(chain[index-1], c)
+                assert pair != terminal(chain[index], c)
+                assert terminal(i, c, True) == wh(ap(s, c))
+                h, args = spine(pair[0][0])
+                c = child(c)
+                assert h == 0 and args[j+1] == ap(chain[index-1], c)
+                counts["changed sites"] += 1
+            assert len(free(c)) == n*(m+1)+1
+            counts["growing paths"] += 1
+
+        # Same code with distinct carried words. Check the forwarded
+        # operator at an open index. Restore the first word by beta.
+        c = word(3)
+        wrong = word(2)
+        expected = step(ap(x, c))
+        fake = step(ap(x, wrong))
+        assert expected != fake
+        assert spine(enter(expected[0], 3))[0] != spine(enter(fake[0], 3))[0]
+        assert step(ap(x, step(ap(i, c)))) == expected
+        counts["parameter tests"] += 1
+
+
 if __name__ == "__main__":
     initial_probes()
     controls()
+    selector_checks()
     print(counts)

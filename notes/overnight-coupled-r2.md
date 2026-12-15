@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
-**A proof condition covering exactly two classes.** [§51](#51-a-fresh-argument-at-each-recursive-call) gives a new operator with two different fixed answers. They exhaust the answers admitting a fixedness join whose left redexes have only permanent free names, or meet the other bounds there. A third class would have to use a variable from a movable binder in every such proof. The unrestricted count remains open.
+**A proof condition covering exactly two classes.** [§51](#51-a-fresh-argument-at-each-recursive-call) gives a new operator with two different fixed answers. They exhaust the answers admitting a fixedness join whose left redexes have only permanent free names, or meet the other bounds there. A third class would have to use a variable from a movable binder in every such proof. [§52](#52-selector-test-for-the-changing-argument) shows that on this form of operator only the reference solution of (104) is on a selector graph, even allowing maps specified by just two values. The unrestricted count remains open.
 
 **The cost can be arbitrarily large.** [§50](#50-selector-success-gives-no-bound-on-the-cost-even-after-changing-spelling) gives one §8 example passing every selector graph test in §19 with exact minimum costs ⌈n v⌉ for n layers, for **every rational v ≥ 1** on different fixed classes. The lower bound holds at every spelling. The later candidate excludes this family by §27.
 
@@ -3173,7 +3173,7 @@ These particular calls do **not** produce extra solutions for §48. Rebuild them
 
 **Route and stopping test.** In §§46–49 even identifying the same origin in every proof left us without a bound on *where* it might open. Try making the protected normal forms at successive calls use strictly more distinct bound names. A single unbounded source must then obtain unboundedly many names by substitution. Test first on the protected solution at different depths, on reduction under a movable binder and on all the standard probes. The aim is an upper bound on all solutions admitting such a bound on names, for one operator. The remaining step would be to produce such a proof for every solution, or defeat the requirement by constructing a third one.
 
-**Result.** There is one new closed F with two distinct closed fixed points S,P. They exhaust the fixed points with **any one** join of the form (105) below in which each contraction on the left uses only permanent free names in its redex. This permits arbitrary amounts of work under binders, including work on closed terms in arbitrary contexts. Some steps with movable names are allowed too. All fixed-point combinators give S. Both reference rows have unique answers. The next question concerns arbitrary selectors of the two equations (104).
+**Result.** There is one new closed F with two distinct closed fixed points S,P. They exhaust the fixed points with **any one** join of the form (105) below in which each contraction on the left uses only permanent free names in its redex. This permits arbitrary amounts of work under binders, including work on closed terms in arbitrary contexts. Some steps with movable names are allowed too. All fixed-point combinators give S. Both reference rows have unique answers. [§52](#52-selector-test-for-the-changing-argument) gives the selector test for (104).
 
 The distinction here is between a redex whose free names stay fixed, and one where those names may be replaced by arguments containing many other names. All variables of the entire operator are bound.
 
@@ -3296,3 +3296,73 @@ At the spelling B⁽ⁿ⁾(P) the minimum display height at c is n. Exposing its
 The [fresh argument check](../experiments/overnight-coupled-r2/fresh_gate.py) checks the six standard and diagonal probes on a small printer with a single K e output at each index. It checks both fields, indices, a new print and one transported wrapper on eight different word lengths for S, P and their F images. It also compares P to F P under the binders, marks the opening, and checks the support count directly. The first fixture counted two extra head steps in the print, corrected to eleven to stop at the literal K e. The run gave 1,404 ordinary head steps, 24 labelled contractions, 64 fields and eight support controls. This is not a test of the self-referential proof enumeration.
 
 A limitation already occurs at the closed term λt.G_t I. Its redex has just one free variable locally. On applying the abstraction to a word of length n it can open the gate with **n+1** different free variables. The fixture checks the commuting square for these substitutions. Treating the temporary t as permanent would give an incorrect bound even on the stated protected example. To get two in total one needs to deal with the use of movable arguments in arbitrary proofs.
+
+## 52. Selector test for the changing argument
+
+**Question.** Does the new argument let a selector reach P or any further answer? Simply referring to §41 would leave two problems. A mark can have one extra operand, and when the call restarts the parameter need no longer be a single letter.
+
+**Result.** For one F with all conclusions of §51, given *any* closed fixed Y, closed V and closed u, in either orientation i ≠ j,
+
+    V yⱼ(Y) = yᵢ(Y),               V u = bᵢ        imply       Y = S.        (106)
+
+Thus **the reference solution is the only solution of (104) on the union of the selector graphs**. For instance a selector for row 1 satisfies V z = y₁(T(z,V z)) on every closed z. At b₀ its value is b₁ by the reference row. Apply (106) with u = b₀ to every solution on its graph. Existence of such selectors follows by self-application with z as a parameter. In fact *each* selector passes through the reference solution. This result for (104) is separate from §19 on the original §8 equations.
+
+### Identifying a supplied coordinate
+
+A supplied coordinate w has literal form λe.Lⱼ,e(Z e) for closed Z. Its erasure properties do not depend on Z being fixed. With no arguments it has two binders before the unsolvable body, with one it has one, and with at least two it has no abstraction reduct. For the last statement, even arbitrary installations into both e and the receiver a leave the five-operand loop. Track whole marks as in §4.
+
+In a finished field at word E with stage name a, outside its payloads, a mark can only supply the **whole field** by w A, or its **whole body** by w A Q. In either event the side must be j and A = E. In the second event Q z = a z at fresh z. Here are the checks.
+
+* As in §4 an installed label after the receiver still has index zero at every complete head block. It cannot cover a positive-level stage or a tail. Extra applications cannot repair the index. No mark can cover a normal subterm or a variable-headed wrapper, since it remains unsolvable.
+* A bare w is closed whereas the proper generator prefixes reaching binders have a free occurrence of a. A new possibility is w A matching a proper prefix reaching **one** binder. For a prefix of the five-argument generator f this could only be f f g t y. Apply both to a fresh b. The forwarded generator from w A b has print receiver b. The prefix from the template forwards the generator with receiver a. At a free index the wrapper heads would have to agree, which they cannot. For the prefix g f g the added argument produces a tail, also impossible. Shorter prefixes have too many binders. These checks apply also inside a nonempty tail.
+* For the whole field install its stage variable to get the body comparison. At a completed level-zero head block the normal forwarded generator contains both the side projection and E in the successor. This forces the side and A →* E. Reduce A to E and compare the forwarded generator at the free index t as in (51). In the print wrapper, Q applied to the expression for the output at t must give a applied to that same expression. It is normal with head t, by the last guard on the object application to E. Marking that argument and replaying with a fresh z gives Q z = a z as before. This also works when A and Q refer to surrounding binders.
+
+If a display at this field used the mark at height h then **Eₕ holds on w E**. Indeed start with the uncontracted mark, abstracting a in the body case. Normalize A to the exact word E by head steps to the spine and then to its separate variable arguments. These steps cost no height. A step before reaching any of the required variable heads either has a further operand or reduces to that permanent head. The receiver argument of §41 still works. In (67), to exclude a substitution which would give G_C and I, replace the two unsolvable fields of the result B(C,−,−) by Ω under its binders. This cannot change the two normal parts. The marks, even under those binders, remain unsolvable with all their operands, while every part of the normal targets is solvable. The result cannot still equal B with the two original fields, which have abstraction reducts. So the reductions to the variable under the receiver's own possibly movable binder are free as well. Using the receiver a or λt.a t at each occurrence in the code is then free. The supplied coordinate itself is unsolvable, so using its outer binder and then its label binder cannot open a protected gate. This proves the assertion. As in §51, Eₕ on w E gives Eₕ on w c by word recovery.
+
+In particular let R(z) be in a local scope containing a word C. Suppose changing disjoint sites z A₁ … Aₖ, including possibly k = 0, gives a reduct of S C. Then
+
+    Dₕ(C,R(w))   implies   Dₕ(C,S C)  or  h ≥ 1 and Eₕ₋₁ on w c.           (107)
+
+A mark cannot cover the head or parameter of B or a part of a leaf. Follow the chosen display as in (69). At a whole-field or body encounter on this display use the preceding calculation. Without one, replay the display with the sites changed. Marks in unused payloads are immaterial. The same statement holds after extending the **first** free letter of C to a longer word on fresh names. The finite replacement and all its reductions admit this substitution. This is important when invoking (107) more than once.
+
+### An additional instruction
+
+Use a single source side j. For a fresh e, specify a literal field chain A(z) = λe.(first field) of positive length m at parameters
+
+    E₁ = e,              Eₗ₊₁ = Eₗ dₗ.
+
+Each field is Lᵢ,Eₗ on its indicated input. For l < m the input is a literal B at Eₗ with the next field in position i, so dₗ is bound by this B. The other position is arbitrary. The last input is R(z) with the evidence in (107) for C = Eₘ. Keep all the local binders, including stage binders. Only this R can contain z. Write Z(w) for T(x,A(w)) with the two entries ordered so that the closed input x is at j and A(w) at i. Require x itself to be a literal supplied coordinate of side j.
+
+For N ≥ 1 form
+
+    w₀ = x,      wₗ₊₁ = yⱼ(Z(wₗ)),          w₀ ≤_K w_N,    K < N(m+1).       (108)
+
+Here ≤ counts all parallel rounds on the left. Require the indicated finite comparison and a proof that Z(w_(N−1)) is fixed. Link this last term in both lists to S. These are finite syntax and proof checks on the resulting operator. Both links force equality to S by (104). No earlier Z is required to be fixed by the instruction.
+
+Suppose P = S and take H minimal as in §51. Only a new output at H needs consideration. A display there gives E_H on w_N c by its literal definition. For l > 0 and h < H, Eₕ on wₗ c gives Dₕ(c,Z(w_(l−1)) c) by projection. At h = H a hit on a print would not yet be excluded. To handle that boundary, **start directly from the given display on the output itself**. Project its i-field. Supplying c in Z and supplying a parameter to A cost nothing by the first-binder check and unsolvability, respectively. Follow the m fields to R(w_(N−1)). The first projection drops one level. The m−1 intermediate B nodes each drop one more. All field projections are now strictly below H. Thus (107) gives E at height at most H−m−1 on w_(N−1) c. An encounter with S is impossible. Continue with this lower bound, where every literal source field projects onto its own input because a print would be below H.
+
+After N such passages the field bound on w₀ c is at most H−N(m+1). Transfer via (108). In a parallel round at most one gate opens on a route, since the two parts of a leaf are normal and the created children cannot be opened in that round. As in §28 this gives E at height at most H−N(m+1)+K on w_N c. This time the bound is strictly below H. Projection gives a smaller display on the very output at H, impossible. Negative bounds anywhere already contradict existence of a display.
+
+### Obtaining the instruction from a violation
+
+Suppose Y ≠ S and (106) holds on the left. Write x = yⱼ(Y) and use H(z) = λe.V z e. At x and u this extra binder gives β-equal spellings of the indicated coordinates since they have abstraction reducts. Choose k with
+
+    x ≤ₖ yⱼ(T(x,H(x)))
+
+in the stated orientation. This is possible by (104). Fix m ≥ max(1,k) before any further comparisons.
+
+Expose the i-field of H(x) at e and lift to H(z). The marked j-coordinate cannot supply that field or its body by the side test. All marks are therefore in payloads. Choose the unique one representing Y e. Its value at u represents S e. Indeed at u the field is the reference label, all of whose payloads have that value. At the selected input expose the B head and follow the i-field again. This works with z free because a mark cannot cover that head or the word. A claim Y C = S C at any word would imply Y = S by lifting a join at the block, then using the abstraction reducts. So the unique choice is always available. Repeat to length m.
+
+At the last input Q(z) take a join Q(u) →* R₀ ←* S Eₘ. Lift the first reduction by marking each installation of u and absorbing applications as in §41. This supplies R(z) and the replacements required by (107). Distinguish the group of occurrences inside this R from all other occurrences at the endpoint of the open reduction from H(z), writing that endpoint as J(z,z). With the first group outside R set to x we have
+
+    J(x,t) = A(t)
+
+openly for the literal chain above. At each finished field the other slots still represent S at the current parameter. The calculation of §16 therefore converts it to the initial label on the selected input even when that input is now varied. Work outwards, without changing the other fields.
+
+Consequently (34) gives a finite a such that for every w,
+
+    x ≤ₕ w    implies    H(x) ≤_max(h,a) A(w).
+
+Every wₗ in (108) equals x by induction, and every Z(wₗ) equals Y. Applying the displayed bound inside the definition of yⱼ and then using the comparison of cost k gives w₀ ≤_(Nk+a) w_N. Take N = a+1. Then Nk+a < N(m+1). This supplies the instruction and forces Y = S, a contradiction.
+
+**Checks and scope.** The [extended fixture](../experiments/overnight-coupled-r2/fresh_gate.py) checks eight routes in both orientations in total. It follows 22 field edges and 14 changed sites. At the last input it checks the actual previous coordinate, rejects the current one and verifies that the replacement gives the unfolded S at the actual accumulated word. It also tests that different words change the forwarded code, and checks a one-step conversion of the parameter. The combined run gave 2,058 ordinary head steps and 24 labelled steps including the §51 controls and six probes. These are finite checks on a constant print program. No upper bound on solutions with unrestricted substitutions follows from (106).
