@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One proof constrains the others.** [§48](#48-one-proof-constrains-every-other-proof) shows that if X differs from S and has a one-round proof, **the same** sources of protected calls must be possible across every proof of that spelling. Two swapped streams give cycles in both fields but fail this test. [§49](#49-deciding-compatibility-on-all-routes) decides compatibility along every infinite route for a given finite set of proofs. Actual occurrence and the total count remain open.
+
 **Many costly steps.** [§47](#47-following-the-identity-in-the-protected-call) uses the source of the identity in a gate to handle unbounded numbers of rounds. In the examples the same work contributes to both the next recursive call and an extra entry. Every uncollapsed answer needs a cycle of possible charges in every proof of the stated form.
 
 **A test directly on fixedness proofs.** [§46](#46-applying-the-test-directly-to-a-proof-of-fixedness) now starts with an arbitrary fixed point. It can disregard charged reductions that never affect the binder of a selected pair. It also handles a moving argument in a second slot where the proposed open transition fails. Completeness of the test remains open.
@@ -2930,3 +2932,131 @@ For this proof the earlier all-entries test sees a star in the auxiliary front, 
 **Controls.** [origin_cycles.py](../experiments/overnight-coupled-r2/origin_cycles.py) verifies the three finite paths through m = 1,2,3 with 6,633, 10,531 and 18,919 different arrows respectively, checking (93) on all of them. The letter tests give failure for all entries and success for the root letters, before checking the number of rounds. At P itself, unfolding (39) gives a charged self-edge for the final I and violates (93) at every rank. The script checks this edge, 108 labelled contractions and the six standard and diagonal probes. It uses the post-decoding value at the same auxiliary slot as §46. A first test compared a pending tail to an already exposed one. The corrected test checks each first entry upon exposure and then the final tail. No general enumeration or lower bound on alternative proofs is checked.
 
 **Limit.** A charged cycle may come entirely from unused data. To settle the count by this route one must exclude, or otherwise handle, the possibility that **all** proofs have such cycles for a further answer. No equality to P follows just from a cycle.
+
+## 48. One proof constrains every other proof
+
+**Obstacle.** A cycle in §47 might just permute two unused streams. Even the cycles for different proofs of the same fixedness equation could be unrelated. The following test requires **one identification that works in all the proofs**. It suffices that one proof uses at most one paid round. The others can cost arbitrarily much.
+
+### The constraint
+
+Use the same literal X and initial abstraction numbers in every (90). Let p range over infinite binary sequences. Write ip for prefixing i, the field to visit first. For a proof a let bₐ be its counts in §47 and Rₐᵢ its arrows (92) in field i. Use the full counts, without the optional omission of invisible charges.
+
+**Theorem.** There is a single F retaining §§41–47 with the following property. If a closed fixed X differs from S, and admits one proof (90) of left cost at most one, there is a function c from binary sequences to abstraction numbers of X, determined by a bounded initial segment, such that **for every** proof a of (90),
+
+    bₐ(c(p)) ≥ 1,             c(ip) Rₐᵢ c(p)     (i = 0,1).                (95)
+
+In particular, for each i there is one number which is charged and has a self-edge in field i **in every proof**. Use the constant sequence i i i … . More generally, reading around any repeating word gives a closed walk with the indicated fields.
+
+For the program take any finite family including a proof of cost at most one. Call that proof the reference. If (95) is impossible, print
+
+    F^(k+1)[X] against S in list 0,        k = maximum left cost.
+
+The finite decision for (95) is in §49. Even checking just the two self-edge conditions is sufficient for the example below. The powers are literal and the §14 printing convention applies. As before every end represents S by the rows. For a given X the intersection of all the charge supports and the two intersections of the arrow sets are already attained by a finite family. There are only finitely many numbers and arrows to remove. Thus separation for this instruction proves the simultaneous assertion, without an algorithm for finding that family.
+
+### Unique labels on a chosen route
+
+Assume P = S and take minimal output height H as in §46. Only a new output needs analysis. Project its k+1 pairs to get a display of X of least height d with
+
+    d + k ≤ H − 1.                                                         (96)
+
+A display means the finite binary tree of §28. For words on syntax nodes make this change to (86). If a,b are the application and abstraction words, prefix
+
+    a [b]                                                                  (97)
+
+to the result of substitution, where [b] is **one symbol** enclosing the full word b. The variable rule stays the same. Each initial word ends in an ordinary source letter. This property persists. The last letter on an abstraction gives its number. The proof of the labelled diamond in §45 works unchanged. Prefixing the application still prefixes the result by the same word.
+
+From a display follow the choices of p, continuing forever after a leaf by opening G I, taking the specified field to the ungated stage and the recursive call there to G I as in (39). Record the word of every pair binder on this route, starting at depth zero. Transferring the display through a free step or a paid parallel round by §28 preserves this whole sequence. The pair binders already present survive. At a leaf the only possible contraction there is the opening itself, since G and I are normal. If it takes place, continue the display exactly as just specified. The labelled squares give the same words as opening the old leaf. This assertion uses no stars.
+
+**Claim.** Let T be any reduct of X and give T any fresh labelling by such words. All displays on T of height at most H−1 have the same sequence for a given p.
+
+Here are two details about using the stage calculations with labels.
+
+* From a finished template, an old slot remains a whole slot at a later finished template, using just reductions in its contents for the labels there. In the exact head factorization of §3 one may carry (97). Indeed in moving a head step ahead of reductions in its components the body steps are substituted and the operand steps copied at the surviving occurrences. These are exactly the same endpoint labels by prefixing and substitution composition. Equivalently in the [indexed parallel proof](../formal/FrontierResearch/WeakHead.lean) use the same counts, ignoring labels in the occurrence sums. The head contraction costs one and its remaining component development costs the body count plus the operand count per surviving copy, as before. Now apply the stage and tail induction to this labelled endpoint. Prefixes on the travelling wrapper never enter its contents.
+* Any reduct of a finished pair can be completed back to finished templates on the outside by free steps. In the §3 completion keep payloads opaque, including each new print under its wrapper. At a variable index the protected print code is normal. On supplying the index the code is already inside the new wrapper. Thus its evaluation is unnecessary. The Scott indices stay normal. The exterior developments only finish generator applications. Their contracted binders are among the five or three initial binders of the two generators. With further operands the steps are free. At a last binder the body runs a stage or tail, or still has the earlier generator variable as head. More explicitly the last argument of f is inserted only as a tail, and the last argument of g only in indices. Neither can supply the head. Before substitution of the earlier generator there is a variable head with arguments, afterwards a loop, possibly already advanced. Neither body can reduce to the extra binder required in G. Partial blocks with unconsumed arguments within the next block retain those arguments. This is also the semantic residual test of §25. No completion inside an old payload is needed.
+
+To prove the claim, push the reference path X →* W across X →* T and complete the result as above. Fix **one** such completed W′ before comparing the displays. We have T →* W′ of cost at most one and W →* W′. Each field of W′ has its distinguished reduct of X and only reducts of literal ends elsewhere. Use on W′ the labels induced from T.
+
+Induct on the depth of the requested word, simultaneously for all such T and labellings. Transfer both displays to W′. At depth zero read its binder. At positive depth, each transferred display has height at most H. Its first chosen slot must come from the distinguished one in that field of W′, since any other choice gives a display of height at most H−1 on an end. So both give displays of height at most H−1 on **the same reduct of X**, with its labels from W′. Apply induction one level earlier. This proves the claim. Using arbitrary labels on reducts avoids any cancellation assumption on the right-hand label maps.
+
+### Reading the identity from the sequence
+
+The sequence determines the number of the leaf identity on this route. Here it is important to read **late** pair binders. In the original P the two written copies of I can have different numbers.
+
+To see the decoding, look after an opening at a recursive call q D₁ D₂ q with I supplied for q. Write a₀,a₁,a₂ for its three application words from inside out, h,j for the words of the first and last q occurrences and A,B for the supplied identity's binder and body words. Write m,n,t for the words on the first two binders and the pair binder of D₁. The next pair binder has word v₂, where
+
+    v₀ = a₀ [h A] B m,        v₁ = a₁ [v₀] n,        v₂ = a₂ [v₁] t.         (98)
+
+The next identity has binder word j A and the same body B. Thus the length of A tends to infinity and its last letter stays the required number. In later copies all a's, h,j,n,t come from the finite normal bodies. Substitution of the second half for r can extend m by concatenating occurrence words at the outer binder of that half. It never encloses those words in new brackets. Indeed r occurs only in the two operand places of q r r q. The copies are closed, so this does not change the interior of the half.
+
+Consequently every bracket symbol contributed by those other words, including m and B, encloses a word of bounded length. Eventually, at each of three successive descents, there is a unique bracket enclosing a longest word. Descend to v₁, then v₀, then h A. The last letter gives the number. This works with arbitrary prior labels and even if the direction changes at each level. Thus the claim identifies this number across all displays in its scope. A single display on X of height d gives a function c depending on the first d choices.
+
+### Why even the longer proofs must agree
+
+Transfer a least display on X along any of the supplied proofs. Its height is now at most d+k. Project in direction i. The chosen slot comes from Uᵢ, by (96) and minimality of H. Following its display from the other path X →* Uᵢ gives another display on X of height at most H−1. The source of the identity on the left along ip is c(ip), unchanged by any further openings. The source on the right along p must be c(p) by uniqueness. Both come from a single abstraction in Uᵢ, giving the arrow in (95).
+
+For the charge suppose bₐ(c(p)) = 0. Take the leaf on p in the least display, at depth l ≤ d. If l = 0, the transfer cannot open it, yet W is a pair. Otherwise transfer first by a and then l−1 times by the reference, projecting each time by the next letter of p. Throughout, after the first projection heights are at most d+k−1. Each reference transfer adds at most one and projection removes one. Thus there is no encounter with an end. **Every** remaining leaf comes from the original selected leaf since we have followed its full address. It had no opening in the first transfer by §47. Its descendants end at depth at most
+
+    l + 0 + (l−1) − l = l−1 < d.
+
+This contradicts minimality and proves (95). The same argument using the reference alone shows that every leaf of a least display is at depth d. If l were smaller, the bound would be l even allowing an opening each time. This finishes the separation proof without assuming that the long proof preserves minimal height on the other branches.
+
+### A permutation in both fields
+
+Use C,t,u,Q,F′ of §46, with t = C(P), Q(v) = ⟨P,v⟩ and u = Q(C(F′[P])). Use fresh names in all the literal insertions.
+
+    N = λr v z.v (λx y.x (λa b.F′[r r Q(z) Q(v)])),
+    X(v,z) = N N v z.
+
+In X(t,t) first change both C(P) to C(F′[P]) by (39). The last two contractions, one in each stream, cost one parallel round. Expose the first cell of v. Its first entry x is F′[P], so the continuation uses that pair and discards the two fields, giving F′[X(u,u)]. These steps are free. In supplying the last stream argument one can exhibit its pair head, incompatible with I. The two selectors have vacuous binders and the streams and pairs use ordinary projections or extra operands. On the right change each t to u by the two steps of C. On both sides reach the ungated fields. This proves (90) with Uᵢ = X(u,u).
+
+The only allowed numbers for the round are the two final identity sources in the original stream arguments. In the distinguished payload each now appears in the **opposite** stream. The corresponding right positions in F′[P] have the opposite number on the last I of each recursive P. In each stream of Uᵢ only the last argument of C can receive these charged numbers from the left, and its right labels use just the code and data of that stream. Hence the relation restricted to the two charged numbers consists of exactly the two arrows interchanging them. This gives a charged cycle in both fields for §47. The star of the opened first entry reaches the outside pair binder through the selector, so both tests of §46 fail on this path as well. There is no charged self-edge. By (95), X(t,t) = S.
+
+Changing Q(z) Q(v) to Q(v) Q(z) gives two charged self-edges in the corresponding proof. The constant colour using either one passes (95) for that proof alone. In fact both examples have a cheaper explanation by §27. Use X(Q(v),Q(z)) as the open expression. This time the first cell has P as a literal entry. Start the projection before opening P, so that opening has a further operand. The next expression uses parameters Q(z),Q(v), in the reversed order for the swap and in the original order for the control. Initialize v,z at t, since Q(t) = t. The distinction concerns the tests on the **given path**.
+
+**Checks.** The question for Lean was whether (97) still gives identical binder words at any two abstraction results. A temporary test via Lean 4.33.1, `lake env lean -j1 --stdin`, on the base syntax used finite lists of source letters and recursively bracketed words. It checked erasure, the labelled parallel diamond and binder agreement, each with `[propext, Quot.sound]`. The bracket order example used no axioms. It did not check stage completion, displays or the printer.
+
+The [stream check](../experiments/overnight-coupled-r2/swap_streams.py) verifies the arrows and stars for the two joins, the four field comparisons, 54 ordinary labelled and 144 bracketed contractions, and the six standard and diagonal probes. In 48 readings it tests the source through six generations in both directions and alternating directions. The first attempted test incorrectly read the **first** literal I as the source retained by P. The corrected check asserts that those sources in the initial P differ. It also corrects capture of a stream parameter by a local generator binder. These are finite fixtures with the small constant printer.
+
+**Limit.** The test eliminates permutations that cannot describe a protected call. It does not prove that a compatible identification represents an actual visit, or that every further fixed class has a spelling with a one-round proof.
+
+## 49. Deciding compatibility on all routes
+
+**Question.** For the proposed printer one must test (95) without knowing the bound on how many initial choices matter. Here is a finite decision for exactly that combinatorial problem. This removes the bound on the search for **compatible numbers**. It does not decide the existence of a display.
+
+Intersect the two arrow relations separately across the given proofs, obtaining R₀,R₁. Try each nonempty subset V of numbers charged in all the proofs, restricting both relations to V. We want a labelling with values in V depending on boundedly many initial letters of each infinite binary sequence, so that at a letter i the current colour points by Rᵢ to the colour one position later. Take success on any subset. In the necessity proof take the actual range for V.
+
+### Finite tests
+
+1. Every z in V needs an incoming edge for each letter.
+2. Start with all singleton subsets of V. At each round also admit a nonempty set A if for **each** i there is an already admitted set Bᵢ such that every z in A has an Rᵢ predecessor in Bᵢ. Require V to enter. Stop at equality if it does not. Let h be its entry round, increased to two if smaller.
+3. For each primitive binary period of length less than h choose a cycle of colours following that word. Require that starting at its specified phase and reading sufficiently many full copies of the period one can end at **any** colour in V. Test this by iterating sets of reachable colours from that phase under a full period. These sets increase since one can always follow the cycle back first. Use one rotation per period.
+
+In 2 the meaning of entry by round l is the following. Start with any requested colour z at a right endpoint. Move l positions to the left. Choose each predecessor using only z and the letters so far read in that direction. The last choice must be independent of z when the letters are fixed. For l = 0 this means the starting set is a singleton. For the step, choose a predecessor in Bᵢ and use its strategy. Conversely take the set of predecessor choices used for i, picking one representative request for each distinct predecessor to continue. One may always continue after agreement by 1. This proves the interpretation.
+
+All tests are necessary on the range of a bounded labelling. For 2 fix a witnessing infinite suffix for each z and prepend the given letters one by one. After the dependence bound the original suffix no longer matters. For 3 use the colour on the infinite repetition at the chosen phase, then replace a sufficiently distant tail by a suffix of any prescribed colour. Conversely given 3, at **each** phase all sufficiently long prefixes of the repetition can lead from its cycle colour to every colour. Go to the tested phase on the cycle, use full periods, then extend using 1. Fix a common length B ≥ 1 sufficient for all these phases.
+
+### Building a labelling that sees only the future
+
+Here are details of sufficiency since two-sided access to the sequence would not suffice for (95). On a binary sequence put markers with the following properties.
+
+* They are at least h apart. A bounded look ahead decides a marker at the current position.
+* For a fixed length R call a position regular if its next R letters, starting there, have a period less than h. A marker and the h positions immediately before it are not regular.
+* Within bounded distance ahead is either a marker or a run of at least B+1 regular positions. Overlapping consecutive regular windows agree on their periodic extension.
+
+To construct them, first use a two-sided sequence. Choose L = h²+2. Adjacent L-windows each having a period less than h extend to the same periodic sequence, since the overlap covers a common multiple of the two periods. List the L-words having no such period. In that fixed order select all occurrences of each word at distance at least h from all previously selected starts. Occurrences of the same word are already spaced by at least h. Every listed occurrence is within h−1 of a selected one. The decision uses a bounded neighbourhood, since each of finitely many rounds increases the required radius by at most h in addition to the initial L letters.
+
+Fix a sufficient radius r and put a marker **r places earlier** than each selected start. This now needs only the future. Choose R ≥ r+h+L. The second property follows since each indicated window contains the selected bad word. For the third, if there is no marker in the next 2r+2h+R+B+2 places, every L-word starting from offset r+h through offset r+h+R+B has a short period. Otherwise a nearby selection gives a marker in the forbidden interval. Their extensions agree, as required. All the rules now work on one-sided sequences by arbitrary extension to the left, using the conclusions at nonnegative positions.
+
+Use the following rules in order, with fixed choices whenever there are several.
+
+* In the h positions immediately **before** a marker use the strategy of 2 taking the marker colour as its request. The position h before it therefore has a known colour independent of that request. If two markers are h apart, this prescription can colour the earlier marker itself.
+* On a run of regular positions use the periodic cycle while more than B positions remain, including on an infinite run. For the last B positions use a path of length B from the matching periodic phase to the colour at the first nonregular position. Choose the path once for each phase and endpoint colour, using 3. If the run has fewer than B positions, use the corresponding **suffix** of that path, extending the repetition to the left to choose its starting phase. A position needs only its own periodic extension and the number of remaining positions up to B. Thus adjacent decisions on the same terminal segment use the very same path.
+* Elsewhere take a fixed predecessor for the current letter of the next colour.
+
+These rules have no conflict by the second marker property and follow the required edges including at the joins. They use bounded look ahead. Indeed a position h before a marker and a regular position with more than B regular positions remaining are both independent of later colours. Such positions are uniformly close ahead by the third property applied starting h places further on. Before reaching one, the marker and periodic rules may refer directly to a later endpoint, but cannot jump over an independent position inside the intervening segment. All local tests have finite windows. This proves sufficiency.
+
+**Controls.** In the [finite graph check](../experiments/overnight-coupled-r2/route_colours.py) take colours aⱼ,bⱼ for j = 0,1,2. For 0 allow all edges within the a's and aⱼ to bⱼ. For 1 allow all edges within the b's and bⱼ to aₖ for j ≠ k. Both constant words admit cycles with the required reach. The tree of test 2 succeeds in four rounds. Yet alternating letters force the two indices to be both equal and unequal on a period-two labelling. Adding b₀ to a₀ as a 1-edge permits the rule using a₀ on 0 and b₀ on 1.
+
+For all 256 pairs of two-vertex relations the decision agreed with a direct search through dependence length two. There were 112 with a constant witness, eight more with a one-letter witness and 136 negative decisions. Only the proof above warrants negative decisions without a supplied length bound. These graph inputs need not be relations realized by fixedness proofs.
+
+**What remains.** Even a positive decision supplies only the bounded labelling. It gives no redex at the selected positions. For instance the unswapped control in §48 passes for the indicated single proof while its actual fixed answer is S.
