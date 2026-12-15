@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Unbounded substitutions in every proof.** [§55](#55-a-necessary-unbounded-substitution-in-every-proof) adds one prescribed entry to the joining map in (104). Exactly two classes admit the §51 first proof test, now including all its mismatch and depth rules. Infinitely many more need a step which can specialize to the protected redex at arbitrarily large depths, in **every** proof of form (105). Only S lies on a selector graph. This is a different operator from the one in §§51–52.
+
 **One exceptional step is enough.** [§53](#53-testing-the-restriction-on-movable-arguments) tests a restriction of §51. It keeps the selector conclusion of §52. Exactly two fixed classes have a proof using only permanent names or extra operands. Infinitely many others need exactly one exception at best. The stronger rules of §51 collapse this family.
 
 **A proof condition covering exactly two classes.** [§51](#51-a-fresh-argument-at-each-recursive-call) gives a new operator with two different fixed answers. They exhaust the answers admitting a fixedness join whose left redexes have only permanent free names, or meet the other bounds there. A third class would have to use a variable from a movable binder in every such proof. [§52](#52-selector-test-for-the-changing-argument) shows that on this form of operator only the reference solution of (104) is on a selector graph, even allowing maps specified by just two values. The unrestricted count remains open.
@@ -3490,3 +3492,179 @@ The Lean question was whether a cut to z in a term using every binder necessaril
     LambdaI m → Cut z m n → Uses z n → Red n v → Uses z v
 
 where Cut allows unchanged syntax, replacement by z and descent through both applications and binders. The first test needed explicit universe-typed binders on the constructors and a direct case split on an impossible variable equality. Lean 4.33.1 via `lake env lean -j1 --stdin` reported **no axioms** for the parallel step, persistence, the positive example cutting the body of an identity, and the negative example with a pre-existing erasing binder. This checks the marker lemma only. The minimum, the integer estimate and the class counts are ordinary arguments for review.
+
+## 54. Checking a stream at every return
+
+**Question and first failures.** Can an extra solution survive the head tests that defeat §53, in the presence of the full two-value test? Freezing the output list at a hypothetical equality gives no bound on the depth of reductions in even one output. Using a visible Church numeral as a counter has another defect. At a variable n, the term n Q t already satisfies (succ n) Q t = Q (n Q t). It supplies the successive shifted data without paying to change t. Neither argument bounds the total count in §51.
+
+**New test.** Retain the word instead. Use it as a variable head in front of each field, and check a third, prescribed entry at every return. Try these three steps.
+
+1. Test both sides of all fixedness equations with the new entries and a free word. Check the ordinary fixed-point combinators, different arities in a mismatching descendant and the shifted data. Rule out the construction if it needs a numerical observation of a variable.
+2. In the first witness allow permanent support, head arity bounds, and exclusions using the matching heads, loops, extra arguments and vacuous binders of §51. Show that on a deep opening the comparison would have to go through a longer word than that certificate examined. Give the exact interpretation of this test. A rule looking straight through a variable which may receive an argument is a separate question.
+3. Recheck the separation of the two old answers and the selector conclusion. Test the argument of §53 adversarially on a redex whose parameter is fixed but whose data are arbitrary. In that case there is no reason for the bound in property 3 of §53. Try to use the prescribed entry to bound the shift when it reaches the root instead. Account for reductions **after** it becomes an operand of a permanent variable.
+
+The scope is a new operator of the form (104), with the extra entry in the joining map T. A positive separation would leave the original stronger program of §§51–52 open. A failed separation would have to explain where the extra entry fails to constrain the comparison. The first six standard and diagonal probes passed in the single-print fixture.
+
+**Why the guard test alone is too weak.** The first fixture used
+
+    λd s.s C ((C d) v) ((C d) U₀) ((C d) U₁)
+
+and an auxiliary operator with q in place of U₁ before supplying I. The real pending operator instead has a label abstraction there. A comparison descending through fixed variable heads would need the arity of C d with one further operand, which grows with the depth. But suppose the auxiliary redex could specialize to the real one with C still movable. Its first operand of s must then normalize to the required word. This fixes the *same* C in the last operand. So that application cannot erase its last argument, and q cannot become the required abstraction. This is a sound exclusion using two occurrences together. Indeed the one exception of §53 with this modified auxiliary function admits that exclusion, so this version fails the stronger test. No separation claim for the guard fixture is needed.
+
+[The calculation](../experiments/overnight-coupled-r2/word_header.py) uses the auxiliary step on the other field, replacing q by I on release. It checks 96 heads, eight last-operand controls, 180 readings, 100 field inputs and 15 simultaneous changes of the extra entry and the next data in 5,786 ordinary head steps including the six probes. The first draft counted q as index 0 under d,s. The corrected index is 2. All counts here are single-print controls.
+
+**Change of plan.** Let the auxiliary operator take a second, freely testable parameter that can *rebuild the entire real operator*. Read the j-th datum inside j successive pairs **without applying any projections**. A binder certified by §25 before the proof cannot become a particular binder of an arbitrarily late entry. A lower bound on the shift at **all already opened nodes** will now replace the upper bound on the location of openings. This also removes the variable guards on the fields.
+
+## 55. A necessary unbounded substitution in every proof
+
+**Target.** Test the full proof rule from §§51–52 and all refinements of its local exclusions that are sound under arbitrary substitutions for movable names. The proposed example has a prescribed extra entry in T. All ordinary fixed points must have this entry, including on every successive return. Try to produce infinitely many answers requiring an unbounded specialization of a single step, without assuming that the step really moves to the corresponding depth. The explicit risk is a permanent name reaching a late entry after an arbitrary reduction of the data. The second risk is loss of the measurement under the replacements in (107). Test both separately.
+
+### Result and quantifiers
+
+There is a variant of (104), still with **two** unknown coordinates, satisfying all of the following.
+
+* The conclusions of §§51–52 hold, including (106) on arbitrary closed inputs. Only S lies on a selector graph. Every fixed-point combinator gives S.
+* S and P are **exactly** the classes with a proof (105) passing the first test of §51. Use the full tests, including arity and mismatches.
+* There are countably infinitely many other classes. For each of the examples and at **every** spelling and **every** join (105), at least one left redex has the following property. With the names of §25 and c kept fixed, substitutions for its other free variables can bring its two parts to the actual G_C and I for **arbitrarily long words C**. No extra operand follows that redex. One such step suffices in the examples.
+
+In particular, even replacing the first test by any effective refinement sound for this substitution test cannot complete the count at two for this construction. This is an obstruction for a family of programs, not a claim that arbitrary substitutions are realized on a route. In fact the exceptional steps in our examples serve only the extra entry and the data for later entries. The argument does not apply to a rule which can ignore a step on the basis of **where the result is used**.
+
+### Terms
+
+Retain the two labels with parameter E from §51. The third entry in addition to the two labels is a prescribed stream. Use ordinary pairs in the stream. All expressions are literal insertions, with the indicated binders. Set
+
+    D′ = λr e z q d s.z e q d s (q r r (e d) z q),
+    g(E,z) = λq d s.z E q d s (q D′ D′ (E d) z q),
+    Aᑫ = λe z.q D′ D′ e z q,       A = Aᴵ,
+    J(u) = λe z d s.z e I d s (u (e d) z),
+    W′ = λr u p.p u (r r J(u)),   tᑫ = q W′ W′ Aᑫ,
+    t = W′ W′ A,                  Q(v) = ⟨A,v⟩.
+
+In particular tᴵ → t. Define the new versions of B, U and T by
+
+    B(C,v,u₀,u₁) = λd s.s C v u₀ u₁,
+    U(C,q,Z) = B(C,tᑫ,M₀,Cd^q(Z),M₁,Cd^q(Z)),
+    T(u,v) = λc.B(c,tᴵ,u (c d),v (c d)).
+
+Now use (103) exactly with this U to define F,S,P,D,G_C. Use (104) with this T. The new entry is fixed by F on **every** input. Reading the two other fields at a word c d still determines both coordinates, by the word recovery of §51 and the abstraction reducts of the coordinates. In particular the same two maps give the bijection on solutions. The new D and G_C are normal at the indicated words.
+
+Use both witnesses and all other instructions of §§51–52. For the first witness we can more generally allow any computably enumerable sufficient tests for the following condition, keeping the original tests. For each redex U₁ U₂ on the left without a further operand, require
+
+    U₁σ →* G_C,     U₂σ →* I        imply      length(C) ≤ K.               (111)
+
+Length counts the operands of c. Quantify over arbitrary simultaneous substitutions on the nonpermanent free names of the redex and all words, allowing fresh names. Keep distinct permanent names fixed, up to consistent renaming. The other free names include names bound above the site by unqualified binders. One K must work for the whole finite left path. The condition itself need not be decidable or enumerable. The claim about examples quantifies over (111) itself, independently of which tests are used. If the first witness uses another effective test, take it to be sound for all its accepted instances with the actual programs. As before the second witness must certify each exemption from a star. Use a B with **any** extra entry in the intermediate nodes, keeping the right arm of (105) literal, so the entry in W of (105) is a reduct of tᴵ.
+
+The distinction from §54 is visible in one calculation. With e,q,d,s free, write body(e,q,d,s) for the body after the three binders of G_e. Let
+
+    Z = λe q d s u.body(e,q,d,s).
+
+Then g(E,Z) reduces to **G_E itself**, under the three binders. The last operand of Z is discarded. The code inside tᑫ in body is independent of Z. This construction is finite.
+
+### Why the earlier two-class proof condition still holds
+
+For P use the display of §51 with arbitrary extra entries at B nodes. Project the old two fields exactly as before. The new entry is ignored. For (111), if a residual opens a leaf, its original two parts with suitable substitutions reduce to those of that very leaf. Indeed up to the contraction at the site the changes to these parts are reductions and substitutions, with no substitutions at the permanent names. Pull the substitutions to the start using stability of reduction under substitution. Distinct enclosing permanent binders stay distinct on the surviving route. Thus the cutoff argument and the proof of P ≠ S in §51 apply. A literal P has a first witness by unfolding, reducing just the initial label calls and leaving the entry as tᴵ. The direct proof for S works too.
+
+Here are details for availability of witness 2. The new head s has four operands. At the two fields, use the same head, loop and cut tests as in §51 to force the gate operand I and both label programs outside the next calls. The extra operand at every required B must equal tᴵ. It **cannot** have any hole of the no-weak-head kind left by §51.
+
+Indeed tᴵ uses every binder. Every subterm of every reduct is solvable. For the latter assertion the two halves W′ are normal. Their application exposes a pair with the current argument and the same call on J of that argument. Under the pending binder for u this starts at a variable u, and after supplying it the entries come from A. Each successive J has a variable head after the binders and just one inner call with the word extended and the same second variable. The pending steps on A and D′ have normal halves and end at the same type of head with one new call. These descriptions also cover reductions under binders. In detail one can first expand any finite number of the W′ calls under u, then supply a reduct of A or J of an earlier entry. Substitution for u places the argument only at these positions, either alone or applied to the two indicated parameters. A partial application at such a site still reaches a binder. This gives the assertion by induction on steps, also for prefixes of every spine. No demand is made on a closed arbitrary operand.
+
+Replace the holes by one fresh z₀. Marks on the actual holes, absorbing applications, cannot survive in a common reduct with tᴵ. Their instances cannot supply a binder or produce a head variable. Thus the replay would lose z₀, contradicting the cut lemma of §53 applied to tᴵ. The same argument applies if the cut is inside a copy of W′ or D′. The check at each later required B works with the transmitted word and I already forced as in §51. This proves the needed extra case in the reconstruction of G_C. Hence any third class has the second witness at every K and cannot have an accepted first witness.
+
+For §52 a supplied coordinate still cannot cover the B head or its parameter. Inside the extra entry the P display imposes no condition. The normal G_C still admits no such marked subterm. In obtaining (108) allow arbitrary extra entries at intermediate B nodes, held at the original specialization when varying the selected payload. At the output of T use the literal tᴵ. Thus (106) follows by exactly the same projections. All printed outputs still equal S by the row equations and both links, so all the kernel and slot statements are unchanged.
+
+### Reading the entries under their binders
+
+Read positions starting at j = 0. Put
+
+    Δ₀(E,z) = g(E,z) I,
+    Δₕ₊₁(E,z) = λd s.z E I d s (Δₕ(E d,z)).
+
+Let dⱼ(v) be the least h for which v reduces to j+1 nested literal pairs, following the second operand at each of the first j, with **first** operand of the last pair exactly
+
+    λe z.Δₕ(e,z).                                                         (112)
+
+Allow arbitrary other operands, including dependence on the pair binders. Thus we read below λp₀.p₀ … (λp₁.p₁ … (…)) inside v. No argument is supplied to any p. This differs from the measurement in §53.
+
+Use admissibility and m of §53 with this new dⱼ. In particular m(v) is the greatest integer a for which dⱼ(v) ≤ j−a eventually, with dⱼ(v)−j bounded also from below. The tests of the printer never compute m. The needed facts are
+
+    m(t) = 0,               m(Q(v)) = m(v)+1,               Q(t) = t.        (113)
+
+For the second equation use the pair with first operand A. To check the first, expose the pairs of t. At position j the operand is Jʲ(A). Supplying the successive two arguments of J and A below the binders gives precisely (112) at h = j, after preparing g at the last word. This is the minimum. As in §53, a parallel step increases a defined dⱼ by at most one and cannot decrease it. Carry the reading to its endpoint by the parallel rectangle. On the read route the only possible change there is opening g, after which the next g is ready in the child by the four preparatory steps. Off the route there is no constraint. None of the stated steps exposing Jʲ(A) or preparing (112) can themselves open such a terminal gate on transfer. Every self-application of the pair-making half has a further operand. The identity step and the first calls on D′ have extra operands. Supplying the first argument of a two-argument call still has another operand. The second argument is the bound variable z, not I. The last pair application W′ W′ u uses a pair-producing operator with two initial binders and first body head the pair variable, unlike g. Thus the minimum equals that at the exposed endpoint. No earlier Δ can be obtained there since each layer persists. For the last equation in (113) use A = J(A) in the second operand after exposing the first pair of t.
+
+The stability under external substitutions and arbitrary changes at hereditarily unsolvable sites from §53 still holds. At the read pairs, no surviving changed head can cover a binder or pᵢ. In the converse replay on a fresh name, a surviving head there cannot join the specified pair spine. Inside (112) use the same argument with the fresh name, since every binder is used and every subterm solvable. In the other operands nothing is required. This proves equality of each defined dⱼ after the changes. Here a hereditarily unsolvable site means one remaining unsolvable after all substitutions on external names and with any further operands, exactly as in §53. Word compression reflects the readings as well. Replacing a free letter by a longer variable-headed block creates no redex and no part of the block can occur in the closed term (112).
+
+### The key bound
+
+**Lemma.** On carrying a display through a left step covered by (111) or an extra operand, the step cannot decrease m in any data that it changes by internal reduction. We use this only for a whole datum sitting as an operand, as specified below.
+
+Follow residuals of the redex, sequentializing a parallel move inside first when necessary. A residual inside a datum still has the extra operand if this was the reason for exemption. In particular a datum itself is never the operator part of a larger application. For a decrease of m one needs increases of dⱼ for arbitrarily large j. For every such j, carry the reduction across a witnessing reading of least height h. Some residual of the same redex must open g(E,z) I there. This is a naked site, so the extra operand case is impossible. Here E is e with h new arguments and h = j + O(1).
+
+We spell out the permanent-name issue. Give a qualified binder a rank by its proof in §25. Initial binders have rank zero. The consecutive initial binders of an operand of a variable with rank r have rank r+1. Free names counted as permanent can start at rank zero. A surviving occurrence of such a variable still refers to a variable of at most this rank. Indeed a protected application retains its variable head and its argument positions in every surviving copy. Under substitution a surviving variable occurrence cannot be captured, and the same proof applies along the copied chain. For a formal marking one may mark the occurrences of the permanent names in the original redex. The argument transports these occurrence marks, with no need to mark all other uses of the binder.
+
+Apply this in the whole surrounding term, reducing inside the datum to the reading. A bound occurrence in (112) cannot be a marked occurrence with original rank ≤ j. To qualify any of its binders one must first qualify pⱼ. Each pᵢ for i > 0 is the binder at the second operand of pᵢ₋₁. The first binders in (112) are in the **first operand** of pⱼ. Any further qualifying chain there uses just these local names since (112) is closed. Thus even if p₀ were initial, the minimum possible rank inside (112) is j+1. This argument also applies to a **previously opened** entry whose first binder is now qualified in the surrounding term.
+
+Take j greater than all the original ranks. No occurrence from a fixed name in the redex can be used at the terminal g or I. As in (111), pull the substitutions on movable names to the start of the two parts. Keep the original fixed names distinct and free throughout. To see why we can do this, replay with separate free names for their marked occurrences. These are variable occurrences all the way to erasure and never supply a binder. None occurs at the required endpoint. Other occurrences, including any introduced by the movable substitutions, can keep their actual names. We obtain reductions to g(E,z) and I with e,z and the new arguments of e free locally. Now substitute c for e and Z for z, choosing the h other names fresh. This supplies the reductions in (111) with length h. Since h is unbounded this is impossible.
+
+In particular, the proof works even if the original redex has **both** permanent and movable names. Merely testing the number of permanent names or showing that z is locally bound would not suffice. The reading under the pair binders is what gives the rank estimate.
+
+
+### A bound at every node
+
+Use a closed normal tag l. With Qᑫ(v) = ⟨Aᑫ,v⟩ let
+
+    N = λr l v c q.B(c,v,M₀,cd^q(H),M₁,cd^q(H)),
+    H = q r r l Qᑫ(v) (c d) q,             Yₗ(v) = λc.I N N l v c I.
+
+In this notation H is inserted under the binders, and N is normal. At a word C the last pending redex is Γ_C(v,v,v) I with
+
+    Γ_C(v*,v₀,v₁) = λq.B(C,v*,M₀,Cd^q(H₀),M₁,Cd^q(H₁)),
+    Hᵢ = q N N l Qᑫ(vᵢ) (C d) q.
+
+The entries may later differ. With I supplied, the recursive calls are the bodies of Yₗ(Q(v)) at C d. By (113) the term Yₗ(t) is fixed. The extra entry is essential here. For arbitrary v we have proved no open transition to F(Yₗ(Q(v))), since that would prescribe tᴵ in place of v.
+
+For any integer b use a **finite** display on a term at a word C.
+
+* A leaf is a reduction to Γ_C(v*,v₀,v₁) I with all three entries admissible and their three m values at least b.
+* Otherwise require a reduction to B with the correct word and with an admissible extra entry of m at least b. As in §51 take a finished template on each side with one selected payload. Require a display of bound **b+1** at each selected payload with the extended word.
+
+Use the same tag throughout. Thus an extra entry at depth n needs m ≥ b+n. The field version with bound b asks for one payload with bound b. Word extension and recovery preserve these displays on X c for closed X. Prepending reductions to the whole term preserves the bound. Every Yₗ(t) c has a display of bound 0 by its pending step.
+
+Here are the transfer rules.
+
+1. A parallel round costs at most one in the bound and adds at most one layer on any route. The outer binders and wrappers persist as in §51. At a leaf the only work inside the operator is in the three entries. Their m values can fall by at most one. Opening the leaf puts the first entry at the new node. In each field remove the initial guards and prepare the next Γ, with all three copies of Q applied to that field's entry. Any substitutions on local names are harmless by stability. This **raises** its lower bound by one, exactly what is required at the child. No newly created redex has to fire in the original round.
+2. A step satisfying (111), or with an extra operand, costs **zero** in the bound even if it opens Γ. Use the lemma in every entry, including all previously exposed entries. In applying it inside the pending operator, each vᵢ is the second operand of the pair variable in Qᑫ, and v* is an operand of s. The same is true of the extra entry at every exposed B. Interior changes in an entry are treated before an opening surrounding it. Thus substitutions at the opening are still handled by stability. Neither the number nor the depth of Γ openings needs a bound.
+3. Projection at a literal B drops one layer and gives the field bound b+1. At an actual label, projection at bound a gives that bound on the input or on an end. An end here and below is approached from an actual print, with all completion and free decoder steps as in §51. In particular a bound on the printed code gives the same bound on the literal output at c. The decoding steps have the original exclusions for all substitutions, since the new G_C still uses its first two binders, and the constructor has a fixed head s with four arguments.
+4. In (107) replace the height h by the bound b and h−1 by **b+1**, dropping the nonnegativity requirement. The word and side comparisons are unchanged. Whole marks on the supplied coordinate at a pending operator can survive only in its three data positions. Everything else there is solvable, even before making any reductions in the data. Similarly a mark inside an exposed extra entry does not matter by stability at (112). For the steps under the receiver's own binder in (67), use the exclusion by replacing both unsolvable labels by Ω, keeping the extra entry. The parts of G_C and I are normal, so after replacement the substitution would still give both of them, impossible since their result has two fields with abstraction reducts. This excludes every such specialization on movable names. Alternatively in the receiving calculation for Γ, the replacements preserve the form of the pending operator outside its data, still giving two abstraction fields. No condition on m of the *supplied coordinate* is assumed.
+
+### Why S cannot have any display
+
+Suppose some prescribed output at c, including S, has a display. Among **all** these outputs take the greatest attainable bound b. It exists because each such bound is an integer ≤ 0. Indeed a literal B with the prescribed entry has only reducts of tᴵ there, of m ≤ 0. An output beginning with a parameter binder reaches that B at c for free. This includes the positive padding of every new first-witness output. For S and a fixed-point combinator applied to F use the same free head steps as in §51. At a naked parameter application the first binder gives the displayed parameter, unlike G_C whose displayed parameter is external. The extra entry is never evaluated on these paths.
+
+At S, projection now gives a display at b+1 on S or an end, impossible. A row output gives the same contradiction on the known field. In the fixed-point combinator case continue along the free open transitions of §51. At each projection an end is impossible, and the new term again has a free path to B with entry tᴵ. Eventually its bound would be positive.
+
+At a padded output first project through the padding, ruling out ends each time since b was greatest. We have a display on X c at a strictly higher bound. Transfer via the first left path in (105), preserving that bound by 2. Project at the join. A print is impossible. The distinguished slot is a reduct of X (c d), so by prepending its reduction and recovering the word we have a display on X c at a bound higher by one. Repeat. Once positive the bound is impossible already at the join because the extra entry there descends from tᴵ. This part uses only (111), **not** witness 2.
+
+At an output in (108) start directly on the i-field as in §52. The m successive fields and then the replacement calculation 4 give a field bound of at least b+m+1 on the preceding w at c. Here m is the chain length, not the function on data. A hit on S or an end at a greater bound is impossible. Iterate to get at least b+N(m+1) on w₀. The K parallel rounds in (108) lose at most K by 1. Hence w_N has a field bound strictly greater than b. Its projection returns to this very output or an end. This finishes the contradiction.
+
+### The actual classes and the missing step
+
+No output has any display. Nor can **any** X with a display at c admit a join satisfying (111). Start with that display and use the repetition at (105) just proved, now with no end possible at any bound. In particular the Yₗ(t) are different from S and P. All their β-equivalent spellings have a display by transfer to a common reduct at finite cost. Thus at every spelling of any of these points, every (105) has a single left site permitting arbitrarily long specializations. Otherwise take the maximum of the finitely many bounds.
+
+For different normal tags use the height of a finite display, irrespective of its lower bound. A comparison would give a display for one tag on the other point. The direct head steps on Yₗ′(Qⁿ(t)) cannot open a leaf of tag l. Before the last step they have extra operands or the parameter-binder mismatch. At the last the two normal tags under q would have to agree. The extra entry can change the bound by a finite amount but cannot change the height. Project one field as in §53 to get a display with the original tag on Yₗ′(Qⁿ⁺¹(t)) at smaller height, since no end has one. This is impossible. Closed normal tags up to bound renaming therefore inject into the remaining classes. All closed syntax is countable.
+
+For the claimed upper bound of one exceptional step put
+
+    A′ = λe z d s.z e I d s (I D′ D′ (e d) z I),      t′ = W′ W′ A′.
+
+Use the one occurrence of A in t on the left before copying. Prepare the gate with four steps with extra operands and contract g(e,z) I under e,z to reach A′. The right side has tᴵ → t →* t′ in its extra entry. In the two recursive inputs use t →* ⟨A,W′ W′ J(A)⟩ →* Q(t′). This matches the left on both sides. All remaining left steps use permanent names or extra operands. The exceptional step indeed admits specializations to every length by taking z to Z and e to the desired word. This proves exactness.
+
+**Limit.** This gives an obstruction even to testing (111) by arbitrary substitution conditions. It leaves open where a permissible specialization can actually arise. It also leaves open the total for the literal program of §§51–52 **without** the prescribed entry. No assertion transfers the count across that change of T.
+
+
+### Checks
+
+[entry_test.py](../experiments/overnight-coupled-r2/entry_test.py) runs the six standard and diagonal controls with a single-print program. The first run lacked the import of probes. After adding it the test reconstructed the entire protected operator under its binders at nine depths, leaving its operand I intact. It also checked 120 readings under pair binders, 100 field inputs and 15 simultaneous matches with the extra entry. It used 2,780 ordinary head contractions. It does not test the self-referential proof enumeration.
+
+The specific Lean question was whether parallel β can move an occurrence of a variable qualified at rank ≤ k into a closed entry at position j ≥ k. A temporary test used a marked copy of the [base syntax](../formal/FrontierResearch.lean), marking variable occurrences with one bit. For an application, the operator receives no new qualification. The operand receives the successor of the rank of the variable head of the operator, if present. At an abstraction extend the context with the current qualification and retain it down consecutive binders. Good requires every marked variable to have rank ≤ k. Substitution at a marked variable with a qualified name keeps the mark on the substituted variable. In a β-contraction the discharged binder cannot be so marked, since the operator has no initial qualification.
+
+The test checked erasure to the original parallel rule, preservation of Good, and that a closed first operand after j right turns has no mark if the incoming rank is absent or ≥ d and k < d+j+1. A marked identity in the first pair at initial rank 0 works at k = 1 and fails at k = 0. The initial version needed explicit constructor universe binders and removal of a redundant generalization. Lean 4.33.1 via `lake env lean -j1 --stdin` reported `[propext, Quot.sound]` on erase, progress, late and cannot. Combined stdin SHA-256 was `2a7154d2addd28dd5c910db4856d2f69a618579a2e470584068018fea02f12bc`. The specialization, integer estimates, class counts and selector proof remain ordinary arguments for review.
