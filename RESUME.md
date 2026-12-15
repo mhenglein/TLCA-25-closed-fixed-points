@@ -1,13 +1,13 @@
-# Compare orbit codes and recovery of fixed points
+# Track calls connected by fixedness proofs
 
-15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/open-invariants.md)
+15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/proof-components.md)
 
-Main reference [0bce7ac](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0bce7ac0a34582fe79228dca6294636984e4a061) at `0bce7ac0a34582fe79228dca6294636984e4a061`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/69424d6bc28186806f472e26335e147331d0ce01) with research through `9aa83c01f7fb6c17a0c478b8e943639d354d0dde`.
+Main reference [b93cc68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) at `b93cc680c04d4a13bb734b0ee6239fb62a97c00c`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/d53e373ee702a62d2339b06ffb966e09b77c36d1) with research through `d72ea8909974c28608713ccb67074deefd0a7cde`.
 
-The draft codes forward orbits meeting at possibly different times, and distinguishes fixed points. Reading syntax and recovering a point by a closed lambda term are different requirements. Two trace scripts matched the recorded JSON and infrastructure passed. The possible finite counts remain open.
+The first sketch finds infinitely many fixed classes for recursion through the specified cyclic code, with a closed injection at prime arity. The second derives necessary matching of calls under finite count. Both trace controls matched the stored results and infrastructure passed. The general fixed point count remains open.
 
 ## Next test
 
-Test whether cyclic permutation of a tuple can force a finite quotient. Check the fixed points of the operator on all closed terms, including inputs outside the encoding.
+Test when a computable injection on term descriptions can be implemented by a single closed term without merging fixed classes.
 
-Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
+Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.
