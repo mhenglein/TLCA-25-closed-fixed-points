@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Infinite sequence from one extra output.** [§43](#43-one-extra-output-forces-an-infinite-descending-sequence) constructs one operator passing §41. For that operator, one nonreference fixed output from a productive solution of (55) on any closed input gives a computable infinite descending sequence of distinct fixed classes. The unresolved step is obtaining such an output from an arbitrary third class.
+
 **Order on all the answers.** [§42](#42-both-fields-intermediate-answers-and-a-strict-order) shows that closed programs keeping S fixed can go in both directions between two fixed classes only when they coincide. Every productive solution of the open equation (55) moves strictly down this order until it reaches S. A finite fixed set would bound all lengths of such descents.
 
 **New two-value result.** [§41](#41-excluding-even-a-map-at-two-points) strengthens the selector test for one operator with at least two fixed classes. If a program sends one field of a fixed pair to its other field and **ever** returns that reference field, the pair is S. This holds for every closed fixed pair, even without a row equation. No total count is proved.
@@ -2516,3 +2518,99 @@ Consequently **any sequence**, even of different productive solutions to (55), m
 **Checks.** In (76) dropping the second equality lets A be constantly S and B constantly Y. The §41 script also checks the last step of the projection argument. With the first position chosen in (75), the two- and three-element tests on a square domain leave only the all-S row when the first input is S and S occurs. On inputs S,Y with a third possible reply Z, the row S,Z survives the test since changing S to Z is unavailable. This is a check on the inference only. It does not yield a program with that row. On chains of sizes 2 through 9 the same script checks all possible next values at each strict step, 36 steps in all. The last possible nonzero value disappears at step n−1. The abstract function taking each positive index down by one realizes this delay and retaining index 1 would already invalidate the conclusion. No such operation on C is assumed.
 
 **Gap.** The order can have just S < P as far as these arguments show. Neither an unbounded descent nor a nontrivial intermediate answer has been constructed. In particular we have not shown that a single productive T must send P to S for the general §41 instruction.
+
+## 43. One extra output forces an infinite descending sequence
+
+**Purpose.** A single strict step in §42 would still allow a third, fourth or last answer above S. The remaining task there was to keep taking steps without reaching S. A new instruction for the **same form** of candidate does this. It also deals with circularity. The evidence for acting on one fixed-point equation may already use the new instruction.
+
+**Theorem.** There is one F with all conclusions of §§41–42, in particular S ≠ P fixed. Consider every term T(f,x) with just these names allowed free and a proof of
+
+    T(f,f x) = f(T(f,x)).                                                 (55)
+
+If T is productive and **any closed X** gives a fixed value T(F,X) different from S, there is a computable infinite strictly descending sequence of closed fixed classes starting at P. Here productive means that T reduces to arbitrarily many consecutive unary f's with both names free. X need not be fixed. The construction of the sequence uses T and the ordinary syntax of F,P.
+
+Thus on this F, take S,P and **all fixed outputs of productive solutions of (55)** on arbitrary closed inputs. The size of this set is two or countably infinite. All the members of the sequence after P belong to this set. Allowing the normalizing solutions at the two inputs S,P changes nothing. Allowing normalizing solutions at arbitrary fixed inputs would include the identity and is **not** covered. We still do not know the size of the full fixed set.
+
+### Slowing one program down
+
+Use q ≥ 1 places. Write [u₁,…,u_q] for λz.z u₁ … u_q with z fresh. Use πⱼ for selection by the corresponding q-argument projection, here numbered from 1. Define
+
+    D(x) = [x,…,x],
+    G(t) = [π₂ t,…,π_q t, f (π₁ t)],
+    T_q(f,x) = π₁ T(G,D(x)).
+
+G as an argument means the abstraction over t. For q = 1 there is just the last entry. For **arbitrary** u one has
+
+    G^q(D(x)) = D(f x),          πⱼ(G^q(u)) = f(πⱼ u).
+
+These follow by taking one projection at a time, cycling once through the indices. We never use [π₁ u,…,π_q u] = u. By (55) iterated q times at G,
+
+    T_q(f,f x) = π₁ G^q(T(G,D(x))) = f(T_q(f,x)).                          (79)
+
+There are two cases by §33.
+
+* If T reduces to fᵈ x then T_q reduces to f^⌊d/q⌋ x. Each full circuit contributes one f. On the remaining fewer than q steps, starting with the first projection, we read an unchanged copy of x.
+* If T is productive, T_q is productive. To expose n heads first expose qn in T with G in place of f. The second projection equation above supplies the n heads, including when the remaining argument is not a tuple. The indicated projections are forward reductions.
+
+For a finite nonempty sequence q₁,…,qᵣ of positive integers use the resulting programs in that order on the same f, each with the preceding output as input. Denote the composite by U(f,x). Require
+
+    ∑ 1/qⱼ ≤ 1.                                                             (80)
+
+Then U satisfies (55) by composition. In the productive case it is productive already by the last program. In the finite case it reduces to fˡ x, where
+
+    l = ∑ ⌊d/qⱼ⌋ ≤ d.                                                       (81)
+
+The sum, not a product of the rounded factors, matters here. For example d = 7 and the three choices 2,4,8 give 3+1+0 = 4. Three choices of 2 instead would give 9 and can violate the required comparison.
+
+### How a single termination at S is used
+
+Use the §41 printer including the earlier rules. In list 0 also accept the following finite data.
+
+1. Take T with proof (55), the sequence satisfying (80), and a closed X with proof that T(F,X) is fixed.
+2. Give a comparison U(F,P) ≤ₖ S counting **all** parallel rounds on the left, as in §19. As throughout this instruction use the literal F of (62) at every substitution, with its two separate Jᵢ applications. Use the ordinary P of §29.
+3. Print against S the literal term
+
+       F^(k+1) (T(F,X)).                                                     (82)
+
+These syntax and proof tests are effective using §14. The comparisons are against this very program. No termination or productivity test on T is used. No existence of some bound k is tested. The witness of a particular k is part of the data. By fixedness the output is convertible to T(F,X). The new link forces the first field to b₀. By the second row in (12) it is S. All ends therefore represent S and the ordinary injectivity argument applies. In particular
+
+    U(F,P) = S    implies    every fixed T(F,X) equals S.                   (83)
+
+This implication uses any β proof for the premise, by confluence and counting rounds. It remains essential to show that (83) has not forced P = S.
+
+### Why the circular test is safe
+
+Suppose P = S. Again let H be the least height of a D display among the literal outputs, including S. The proof through §41 rules out the old outputs at H. At a new one we use this consequence of §§33 and 36. If an expression with f free has n visible unary f's then, when installed with (62), a display at this minimum requires H ≥ n. No requirement on the remainder of the expression or on the other closed fillings is needed.
+
+Indeed follow the raw pair calculation at fresh j₀,j₁ of §36. Before each visible layer a display at G* I is impossible by lifting the marks on the unsolvable Jᵢ. The head steps to the pair and the first call j₀ preserve the bound. Each such pair consumes a level, and a hit on an end after it is impossible by minimality. Continue on the actual raw argument, convertible to the remaining raw expression. The same reasoning works if the n layers are obtained by reduction from the open expression before installation. This is a lower bound at a **minimal printed output** even when P = S is being assumed.
+
+In the productive case (82) has arbitrarily many such layers, impossible. In the finite case (82) has d+k+1, giving
+
+    H ≥ d+k+1.
+
+On the other hand, (81) gives an actual reduction of U(F,P) to Fˡ(P). The latter admits D at height l by reducing the applications to each ordinary pair, keeping its front inputs, and reaching G* I at P. So Dₗ holds on U(F,P) by composition. The comparison of step 2 and §28 fact 1 now give
+
+    Dₗ₊ₖ(S),             l+k ≤ d+k < H.
+
+This contradicts minimality. It makes no difference how long the normalization of T takes, or whether the proof supplied in step 2 uses one of the new links. The extra k+1 copies in (82) are what make the argument strict even at d = 0. Simply calling (83) redundant for normalizing T would use the desired separation circularly.
+
+### The infinite sequence
+
+Now suppose T is productive and T(F,X) fixed and different from S. For every finite sequence with (80), (83) implies U(F,P) ≠ S. Choose qⱼ = 2ʲ for j starting at 1. Every finite prefix satisfies (80). Put
+
+    Z₀ = P,             Zⱼ = T_(2ʲ)(F,Zⱼ₋₁).
+
+Each Zⱼ is fixed by (79). At S the same program takes S to S as proved in §42. Each step is strict by §42 because the program is productive and its input differs from S. Transitivity and antisymmetry give pairwise β-inequivalence over the entire sequence. In particular repetitions cannot be hidden by changing the spelling of an earlier answer. The same argument works on every infinite sequence of positive integers whose reciprocal partial sums are bounded by 1.
+
+### Checks and remaining gap
+
+The specific Lean question was whether the factor-two change preserves the open law when the intermediate value T(G,D(x)) is an **arbitrary term**, with no pair or extensionality assumption. In a temporary stdin test with the [base calculus](../formal/FrontierResearch.lean), write run t g x = t g x and half t f x = π₁(run t G [x,x]). For arbitrary t,f,x of the same term type, including open terms, the check proves
+
+    (∀ z, Beta (run t G (G z)) (G (run t G z))) →
+      Beta (half t f (f x)) (f (half t f x)).
+
+It checks the law at t = λg x.x and proves that rebuilding from the two projections of a free variable does **not** give back that variable. Lean 4.33.1 with one thread reported `[propext, Quot.sound]` for `commute`, `exampleLaw` and `noRebuild`. General q, the literal height comparison and the infinite sequence are ordinary proofs.
+
+Run `python3 -B experiments/overnight-coupled-r2/slower.py` for the [bounded controls](../experiments/overnight-coupled-r2/slower.py). They include the six standard and diagonal probes on the small singleton fixture, 11 projections of arbitrary free tuples, 24 normalizing cases, 24 compositions at one speed, six compositions with different speeds, 18 visible outputs on two infinite examples and 520 prefix costs. There were 3,476 head contractions. These checks do not implement the full enumerator.
+
+**Outstanding question.** Does every fixed Y outside {S,P} give even one productive solution of (55) having a fixed output different from S, possibly with an unrelated input and output? We have no such representation theorem. A negative example would also matter. The new implication isolates precisely where an arbitrary fixedness proof would have to be used.
