@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
-**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph.
+**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph. [§13](#13-a-restriction-for-arbitrary-spellings-of-the-listed-value) gives a necessary condition for finite count independent of how the list programs are written.
 
 ## Question and route
 
@@ -647,3 +647,111 @@ This completes the descent. In particular there is a single closed
 with infinitely many fixed classes R(t) besides b. Every pointwise fixed-point choice at H gives b by §11. Even the literal recursion of §8 with this **same V** and any tag gives b. The change is to the spelling of the recursion before it runs, with the operator H itself unchanged.
 
 The [extra control](../experiments/overnight-coupled-r2/row_tests.py) uses the same finite fixture for (17). For two tags it checks the two binders and head at each last operator, then the two literal fields of F P(t). These four checks add 27 head steps. The new separation claim depends on the ordinary argument, not on a failure to find a join.
+
+## 13. A restriction for arbitrary spellings of the listed value
+
+**New question.** Which of the collapses in §11 are necessary in a finite example, even if the lists are not programmed by proof enumeration? The obstacle is that equality on closed inputs does not identify two operators inside a choice program. Following [A139 §§2–6](fixed-traces.md#2-two-positions-inside-one-output), change a printed position on open inputs while keeping the closed action fixed. Test whether a projection still allows strict descent, and whether many different changes can expose the same extra answer.
+
+**Theorem.** Only one field needs to be a list. Fix i = 0 or 1, j = 1−i and an arbitrary closed B. Take
+
+    F x = the pair with i-th field J x and j-th field B x,
+
+openly, where J = λx.L(x) is a §3 list with each end equal to a closed term. Print programs, repetitions and link classes are otherwise unrestricted. Call a closed X *listed* if it equals an end on this side. Use Kᵢ as in §9, so X Kᵢ extracts field i. Say that a row implementation A **gives access** to a fixed X if some closed M satisfies
+
+    M A = X,                (M Ω) Kᵢ = Ω (M Ω).                           (18)
+
+No uniformity at inputs other than Ω is part of (18).
+
+If F has finitely many fixed classes then at least one is listed. There is a closed family of row implementations, agreeing with J on all closed inputs, including the original J up to β and a further implementation Dₑ for each closed parameter e. For any two different parameters, **no unlisted fixed class is accessible at both**, even with different witnesses M. The same disjointness holds between J and each Dₑ. In particular:
+
+* If the only listed fixed class is S and there are exactly two fixed classes, at most one of these implementations, including J, gives access to the second. More generally the number giving access to any unlisted answer is at most the number of unlisted fixed classes.
+* If a closed M passes the Ω test and M A is F-fixed whenever A agrees with J at all closed inputs, then M J must be listed. It suffices that M A be fixed on the displayed family below.
+* Every pointwise fixed-point choice Y at F must give a listed value. So must every pair obtained by closing a selector in the other field using such a Y. For §8 these are all S. Thus finding one unlisted result in **any** of these tests rules out finite count, with no restrictions on the spelling of the ends.
+
+### Making the variations
+
+Take F literally in pair form, using L(x) in field i. For a tag u put
+
+    Z(u) = R R u,           R = λr t.(the displayed pair for F at r r t).
+
+All closed values of Z are fixed, so under finiteness they coincide by the [finite range property](fixed-traces.md#3-a-parameter-that-tests-closure). This one value S is listed. Otherwise minimize a join for two distinct normal tags. Pending stops ending in the tags cannot meet and an application cannot match an exposed pair. At the pair take field i. The first-payload comparison must return a smaller join of the same two Z's since a match with an end would list S.
+
+For u open, if Z(u) converts to a closed term, then u converts to a closed term. Take a closed reduct and minimize its size among counterexamples. Before the pair appears its last operand is a reduct of u. Afterwards descend into field i. The original input remains in a strictly smaller position by the occurrence argument of §10, valid here for any input with the new binders fresh. Its reduct is closed because only fresh binders intervene. This contradicts minimality. We also use
+
+    Z(⟨e,u⟩) = Z(⟨d,v⟩),  e,d closed and e ≠ d
+       implies u and v each convert to a closed term.                    (19)
+
+Indeed minimize a common reduct for those two Z's. Pending stops would identify e,d. Following the first input of the ith list after the pair would repeat the comparison at smaller size unless one input meets a printed end. Both Z's are then convertible to a closed term. Apply the previous conclusion and project the pairs. This argument allows arbitrary extra free names in u,v.
+
+Choose one actual occurrence of S as an end. Use the two-place expression K(x,z) of [A139 §2](fixed-traces.md#2-two-positions-inside-one-output) at that level, with the order determined by the side of the link. Thus K(x,S) = L(x) at free x. Explicitly move x down to that level by root expansions. If S is the first print replace the reached Bₖ(x) by Hₖ(z,Bₖ₊₁(x) Gₖ). For the second print use Hₖ(x,Bₖ₊₁(z) Gₖ). Compare by a root or tail expansion respectively. In a join of two such outputs each supplied argument meets a supplied argument on the other side or a print, at a proper subterm of the given join. This is the same stage and tail descent of §5, selecting the desired occurrence. It includes comparison against the original L with its one argument.
+
+For closed t use the family
+
+    Aₜ = λx.K(x,Z(t x)),              Dₑ = λx.K(x,Z(⟨e,x⟩)).
+
+Every Aₜ acts as J on closed inputs. At t = λx.I obtain J even under the binder. At t = λx.⟨e,x⟩ obtain Dₑ. These are conversions of operators. No equality of operators is inferred merely from their action.
+
+### An open comparison at an unlisted solution
+
+Write A,A′ for the two implementations being compared, literally J,Dₑ or Dₑ,D_d with e ≠ d. Use body notation A = λx.B₀(x), A′ = λx.B₁(x). In this paragraph B₀,B₁ denote the two whole bodies. Let X be unlisted and F-fixed. Let u,v be open terms with some closing substitutions giving X, possibly different substitutions. At any common reduct r of B₀(u) and B₁(v):
+
+1. The original inputs u,v have a common reduct strictly smaller than r. Neither can meet a print by the closing substitution. Neither can meet an extra Z slot. Close the input to X, filling any remaining free names by I. The extra slot then gives S, a contradiction.
+2. The extra slot on the D side meets a print or the other extra slot. It cannot meet an original input. At a print, closedness for Z and projection apply. Between two extra slots use (19). Thus at least one original input converts to a closed term.
+3. By the smaller join both inputs are already equal to X **with the free names still present**. The smaller join need not be closed. Keep it unchanged.
+
+The closed preimage of X Kᵢ under either implementation consists only of X. Indeed on closed terms either map acts as J, and J y = J X forces y = X by the unlisted input and the list kernel.
+
+### Following the projection without increasing the comparison bound
+
+We give the details for (18), which tests only one field and one inert argument. A raw term p(f) will be called productive here if one can continue indefinitely by the rule
+
+    p(f) Kᵢ →* f p′(f),              continue with p′.                       (20)
+
+The rule may use β-equality in place of reduction. Joining to a free head f gives the same argument up to β, so the property is invariant under conversion and the deterministic weak head path suffices. Replacing f by λx.f x preserves (20) because each displayed call still takes its argument.
+
+If p(A) = X and (p(Ω)) Kᵢ = Ω (p(Ω)), then p is productive. As in §11 lift a reduction to Ω R. A literal operator Ω is impossible since at A the same reduct would have no binder reduct, whereas X Kᵢ is a label. Hence the open head is f with one argument. Cancellation at Ω gives p′(Ω) = p(Ω), and the unique closed preimage gives p′(A) = X. Repeat. The same reasoning applies at A′.
+
+Suppose now there is access to X on both sides. Minimize the size of a common reduct r of two installed terms, allowing the following more general raw terms m,n on the respective sides. Denote installation at the appropriate implementation by a star.
+
+* m* = X even with any extra parameters free.
+* Some substitution for the extra parameters, leaving f free, makes m productive and gives installed value X. The substituted expressions may use f.
+
+Require the same of n. Both conditions hold initially. They persist under raw reduction. They also persist on wrapping f by λx.f x, wrapping f in the substituted expressions too. After installation this uses the fact that A and A′ are actual abstractions.
+
+Use the [records and pairing argument of A139 §4](fixed-traces.md#4-retaining-a-comparison-through-substitution) on the two reductions to r. In brief, wrap f, then read r by a raw reduct on each side. Ordinary syntax is read componentwise. A unary f call can record any reduct of its installed body with its installed argument. A call with extra operands can record any reduct of the whole application. These records advance under β-steps by substitution, moving a unary record to the last case if it supplies a binder. The two readings of r therefore match componentwise, allowing overapplied f against anything and unary f against a binder. At matched unary calls retain a common reduct of the two installed bodies of size at most |r|. The actual raw arguments may be substitution instances of the stored raw arguments. Under matched substitutions compose these instances and keep the stored reduct unchanged.
+
+Now **apply Kᵢ to the two raw readings**. This adds matching ordinary syntax, so the bound on already stored contacts stays |r|. On each side the raw term applied to Kᵢ reaches a unary f even before specializing the extra parameters. Under the substitution from the second condition this follows from (20). A demand for an extra parameter as head before substitution would persist after installation with those parameters free, contradicting the first condition since X Kᵢ reaches a binder. The next argument on each side after that substitution is productive and still installs to X by the unique preimage.
+
+By [synchronization](../formal/FrontierResearch/FixedTraces/Sync.lean) these two final calls have a stored contact. Indeed ordinary head steps match under substitution and a binder versus unary mismatch at a contraction would give an overapplied f, which cannot reach a unary one. Thus for some raw p,q there is a join of B₀(p*) and B₁(q*) of size at most |r|. The actual two arguments are substitution instances of p,q preserving f. Composing substitutions gives the second condition for p,q. In particular p*,q* can be closed to X. The preceding open comparison proves the first condition and supplies a common reduct of p*,q* of size strictly below |r|. This contradicts minimality.
+
+Finally if M Aₜ is always fixed, finite range applied to λt.M Aₜ gives M J = M Dₑ. By the disjointness just proved this cannot be an unlisted class under (18). For a pointwise choice take M f = Y applied to the displayed F with its i-th row replaced by f. For a selector V with V u = B(Cᵢ(V,u)) at every closed u take M f = Cᵢ(V,Y(λu.f(Cᵢ(V,u)))). In each case the choice equation at the switched row gives (18) at Ω, and the closed action of Aₜ gives F-fixedness at every t. This proves the theorem. In the nested case both V and Y can be chosen after the entire pair of programs has been specified.
+
+### Check of the projection step
+
+The question for Lean was whether applying the same projection keeps the bound `nodes r`, even when that projection is absent from the original join. With the declarations of [Pairing](../formal/FrontierResearch/FixedTraces/Pairing.lean) and [Sync](../formal/FrontierResearch/FixedTraces/Sync.lean) the following passed.
+
+```lean
+namespace FrontierResearch.TLCA25SelectorTest
+open T Stages WeakHead Recurrence FixedTraces FixedTraces.Record FixedTraces.Pairing
+set_option autoImplicit false
+variable {A : Type} {f : A} {m n p q r : T A} {c d : Body}
+
+def key (i : Bool) : T A :=
+  lam (lam (var (if i then none else some none)))
+
+theorem gate (i : Bool) (b : Nat) : Same c d b f (key i) (key i) := by
+  cases i <;> exact .abs (.abs (.atom (by simp)))
+
+theorem projected (i : Bool) (l : Reads c f m r) (h : Reads d f n r)
+    (a : Path (app m (key i)) (app (var f) p))
+    (b : Path (app n (key i)) (app (var f) q)) :
+    Contact c d (nodes r) f p q :=
+  Sync.sync (.ap (meet l h (Nat.le_refl _)) (gate i _)) a b
+
+#print axioms projected
+end FrontierResearch.TLCA25SelectorTest
+```
+
+This was one temporary stdin test on Lean 4.33.1 with `lake env lean -j1 --stdin`. With no compiled modules in this worktree, the input used the source declarations of Sync and its dependencies in dependency order, omitting project import lines (38 modules). The axiom report was `[propext, Classical.choice, Quot.sound]`. It checks the contact bound given the two readings and the two paths. It does not check the new hypotheses on the list programs, the construction of the paths, or the full theorem.
+
+**Remaining question.** Could an unlisted fixed class be missed by all the tests here? The finite-count argument needs a way of varying the row without losing fixedness. A recursion can insert the row under a variable gate before passing the identity, as in §§9 and 12. Replacing a whole unary row call there need not reproduce that literal recursion under the binder.
