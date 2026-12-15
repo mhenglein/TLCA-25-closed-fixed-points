@@ -393,6 +393,15 @@ of all fixed trees under C whenever two clocks collide.
 **Limit.** Equal trees still allow different β-classes. The two-loop
 test fails for an unlocated subterm. With L(a,b) = λu.u a b and
 U = V = λp q.p, both sides contain this normal term permanently
-at different addresses. L(Ω,Ω) never contains it. Run
+at different addresses. L(Ω,Ω) never contains it.
+
+Nor does agreement of weak head trees make erasure interchangeable.
+Take P = λz.Ω z and X = λz.Ω I. Both are fixed by λf z.f z and
+have the same weak head tree. For fresh u, substituting (X,P) or
+(P,X) in a (b u) removes u in one development, giving Ω I or
+Ω (Ω I). Substituting (P,P) gives Ω (Ω u), with only self-loops,
+so confluence rules out erasure. This tests the observation alone.
+The two mixed results are not equal and give no collision witness.
+Run
 `python3 -B experiments/route-c/heads.py` to check the relation on
-6,835 open bodies through eight nodes and both negative controls.
+6,835 open bodies through eight nodes and the negative controls.

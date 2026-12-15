@@ -1,5 +1,5 @@
 """Can two separate substitutions expose a common prefix hidden by two loops?"""
-from beta import app, parse, subst
+from beta import app, parse, steps, subst
 from check import terms
 from clocks import check_round, dev
 from phases import contains
@@ -56,7 +56,17 @@ def check():
         return check_round(check_round(t))
     assert value(k, false) == value(false, k) == k
     assert value(false, false) == false
-    print("unlocated occurrences and an active default break the hypotheses")
+    # Erasure can depend on either of two inputs with identical weak trees.
+    p, x = ((OMEGA, 0),), ((OMEGA, I),)
+    f = parse("λa z.a z")
+    for a in (p, x):
+        assert check_round(check_round((f, a))) == a
+    for a, b, result in ((x, p, (OMEGA, I)),
+                         (p, x, (OMEGA, (OMEGA, I))),
+                         (p, p, (OMEGA, (OMEGA, 0)))):
+        t = check_round(((a, (b, 0)),))
+        assert t == (result,) and all(u == t for _, u in steps(t))
+    print("unlocated occurrences, active defaults and hidden erasure checked")
 
 
 if __name__ == "__main__":
