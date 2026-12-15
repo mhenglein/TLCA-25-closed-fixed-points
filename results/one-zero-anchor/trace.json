@@ -1,0 +1,12 @@
+{
+  "guard_pairs": 64,
+  "rounds": 3,
+  "schedules_by_right_moves": [
+    128,
+    384,
+    384,
+    128
+  ],
+  "tagged": 244,
+  "words_including_empty": 31
+}
