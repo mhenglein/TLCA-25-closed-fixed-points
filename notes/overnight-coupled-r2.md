@@ -14,6 +14,8 @@
 
 **Current candidate.** [§22](#22-a-finite-test-for-an-already-running-list) excludes all those running calls by tracking dependence on a substituted input in a finite proof. [§23](#23-five-levels-force-a-single-gate) proves that any individual contraction which still lacks a free certificate and represents five nested applications of F must be the protected gate up to β. Four applications do not suffice. This leaves the cost of work inside arbitrary arguments unresolved.
 
+**The gate test on its own fails.** [§24](#24-moving-the-last-contraction-inside-the-pair) puts a charge in the body of a pair. This gives countably infinitely many distinct classes in the §22 example.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -1463,3 +1465,37 @@ The last input cannot reach a binder. Injectivity of F shows that A I is not in 
 Run `python3 -B experiments/overnight-coupled-r2/head_marks.py` with the [marked reduction control](../experiments/overnight-coupled-r2/head_marks.py). The fixture checks the six standard and diagonal probes again. It transports marks through erasure, duplication, an open argument and a contraction under a binder. It also checks the failed rule which would discard an operator mark. Among 128 tested single positions, 29 gave an early hit and 99 passed the finite clear-loop predicate. At the latter positions the separate weak head run only reports **unknown** after its budget. It cannot substitute for the loop proof. Further controls check the two-, three- and four-level counterexamples and the ordinary five levels, for 34 field comparisons. The run gave 885 ordinary head steps and 136 marked contractions. It does not decide absence of all possible certificates.
 
 **Remaining gap.** Any closed fixed X other than P* reaches its first binder by free steps. Every preceding head contraction with a further operand is free by §21, and every isolated one contracts a whole representative of X, hence is free by (42). The same holds for a presentation equal to X with parameters free. A fixedness proof also compares the bodies *after* that first binder. It may spend a round inside a component which, considered on its own, need not represent a fixed point or even lie in the image of F⁵. The theorem does not give a small cycle budget for all these steps.
+
+## 24. Moving the last contraction inside the pair
+
+**Falsifier for §22 as a two-class candidate.** Having every isolated presentation of an extra fixed point reach its first binder for free does not suffice. There are still countably infinitely many classes. The following argument uses one more binder position than the preceding test and no nonnormal tags.
+
+Use the actual §22 operator. For the ordinary Lᵢᵇ with two variable gates in §14 set
+
+    A(s,r,t) = λb.s (L₀ᵇ(b r r t b)) (L₁ᵇ(b r r t b))
+    D = λr t q s.q A(s,r,t) I
+    Xₜ = I D D t I.
+
+For each closed normal tag t the steps before exposure are
+
+    Xₜ → D D t I → (λt q s.q A(s,D,t) I) t I → (λq s.q A(s,D,t) I) I
+       → λs.I A(s,D,t) I → λs.A(s,D,t) I
+       → λs.s (L₀(Xₜ)) (L₁(Xₜ)).                                         (43)
+
+Each stop up to and including the penultimate one has only the indicated redex. The last operator A(s,D,t) is normal **with s free at that position**. It does not itself present a whole fixed point when applied to I. Its result is the body of the pair. This is why (42) does not apply to that contraction.
+
+**Proof of separation.** For the proof only, charge a redex with operator H and operand V if some simultaneous substitution, now allowed to use a fresh name p in its values, gives
+
+    Hσ = A(p,D,t),                   Vσ = I
+
+by β. Again exempt a redex in operator position. In this test treat enclosing names locally as parameters. One can always choose p fresh by renaming it in the substitution. Stability of the free property under substitution is composition as in §14. The same rectangle and projection proofs work. The last contraction in (43) now costs a round by s ↦ p.
+
+All the finite certificates of §22 still exempt only free steps for this charge. A closed normal operator cannot become the displayed open normal term. Its first binder b is used and it has no second initial binder. At its head one sees the **external** p. An incompatible bound head cannot give that term, and descent through the required matching bound head of G* cannot start. A no-hit test at this operator or just inside its first binder would preclude its displayed weak head form. The operand I has no mismatch. Thus every actual print still has its free path to its literal output, and every printed cycle retains its bound.
+
+Minimize the budget for a comparison from Xₜ to a printed output as in §14 if Xₜ = S. At a literal pair on the right, the head s must be reached inside the binder on the left, so the last step in (43) has been taken. The round cannot advance the newly exposed fields. For the output S itself the first head reduction gives just the literal pair of §14. For a projected output B(Jᵢ), no pending join in (43) can occur. Every subterm of every pending stop is solvable. For the proper application prefixes one can reduce to the remaining abstractions with variable head, and the other pieces are normal. The whole term reaches a pair head. Hence no marked copy of the unsolvable Jᵢ with any operands can survive. Replaying the exterior with Ω would give a pair with a binder on the selected side, impossible. At any exposed join, factor on the right up to the variable head inside its binder as in §14. This gives the field comparison with one round spent in all cases. The descent through the printed outputs is otherwise unchanged. It proves Xₜ ≠ S.
+
+Distinct normal tags give distinct classes. Minimize a common reduct of two such X's. In the first four stops the application arities are 4,3,2,1. In the next two the body arities are 2 and 1 with an abstraction at the head. In the exposed pair the body head is a variable. Matching pending stops would identify the tags. Matching exposed pairs gives by §5 a smaller join of the two calls or a hit on an end. Both are impossible. Thus all the extra solutions, despite §19, avoid all selector graphs.
+
+**What about the semantic test for G*?** The last operator in (43) even admits an ordinary proof of incompatibility with G* under **all** closing substitutions. After a substitution on s, keep the bound b fresh. Its occurrences are all within arguments Lᵢᵇ(b D D t b). Any attempt to expose b from one of those arguments must go through its outside call b with six operands. Prior to that call the label can consume its stage argument, but its body cannot consume anything further. Other reductions can duplicate or erase the entire supplied expression. They do not extract a proper subexpression through the variable head. More explicitly, mark each label as a whole and absorb applications when it supplies its binder, as in §4. Every remaining b lies within a mark, and a mark revealing b as its head does so with at least six operands. In G* the occurrence at the body of each first-level field has three operands. No mark can supply it. Thus it is the **finite certificates** for a free step which are incomplete in this example. We have not ruled out an effective stronger test.
+
+**Control.** The [binder script](../experiments/overnight-coupled-r2/binder_gate.py) checks the four preceding application arities and the two stops under the binder on four distinct normal tags. The final pairs agree literally with the ordinary fields at Xₜ. Together with the shared fixture and six standard and diagonal probes the run used 670 head steps. The strict join descent and protection for all normal tags are ordinary arguments.
