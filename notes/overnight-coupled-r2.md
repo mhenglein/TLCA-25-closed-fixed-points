@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
-**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. It leaves a selector test unresolved.
+**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. The stronger condition on closing a selector still fails.
 
 ## Question and route
 
@@ -399,7 +399,7 @@ By contrast, one closed family of selectors is injective in its label at **every
 
 A smallest comparison at two unequal closed tags either equates them before exposure, descends to a smaller comparison of the same calls after exposure, or matches ⟨u,Vₜ u⟩ with a printed end. The last option forces u = b. In particular a second fixed pair would sit above a first coordinate having infinitely many possible second fields. The first equation may still reject all but one there.
 
-**Blocker and next test.** Can both selector requirements at S coexist with a second solution and no third one, when neither list has the head behavior used in §5? A direct falsifier for any proposed pair is one selector with a different value at the distinguished input. Conversely, exhibiting many values only at other inputs does not settle this. The common-payload argument in §7 cannot remove one more power at S without controlling which occurrence is read on each axis. At an unlisted Y, §8 excludes a second pair of axes but supplies no reason every fixed point would have to admit them. No assertion here reduces the unrestricted problem to two lists.
+**Question at the first checkpoint.** Can both selector requirements at S coexist with a second solution and no third one, when neither list has the head behavior used in §5? A direct falsifier for any proposed pair is one selector with a different value at the distinguished input. Conversely, exhibiting many values only at other inputs does not settle this. The common-payload argument in §7 cannot remove one more power at S without controlling which occurrence is read on each axis. At an unlisted Y, §8 excludes a second pair of axes but supplies no reason every fixed point would have to admit them. No assertion here reduces the unrestricted problem to two lists.
 
 ## Checks and limits
 
@@ -424,3 +424,125 @@ The question is whether a second fixed pair forces a selector to change the dist
 1. Test a simultaneous recursion in which the two fields call one another. On reaching a list end, follow its **other** field. Arrange for that field to expose the other list with the original reference pair. Try to obtain either a smaller join or a counterexample at a pending head stop.
 2. If this gives extra solutions, test whether any selector can reach them at their own inputs. Try to project occurrences of one field through every reduct of the other. Use two normal successor expressions differing on a free index to prevent a match of the whole stage. Check the descent when the common reduct is unfinished, including substitutions at the last binder.
 3. Check the stronger demand from finiteness that solutions obtained by closing a selector in the other coordinate agree as well. Passing the two tests at the distinguished input alone cannot be used as an upper bound. Test explicit head computations in the scoped script. An untested index or term stays undecided.
+
+## 9. A single operator passing both selector tests
+
+**Answer to the selector test.** There are two literal injective lists as in §8 with exactly one listed class S = ⟨b,c⟩ in both lists, and
+
+    u = L₀(⟨u,c⟩)  iff  u = b,          v = L₁(⟨b,v⟩)  iff  v = c.              (12)
+
+Here u,v range independently over **all closed terms**. Consequently every selector of either row has the required value, even a function tested at just that one input. Yet the one operator F x = ⟨L₀(x),L₁(x)⟩ has countably infinitely many closed fixed classes. The extra pairs below cannot be obtained using a selector in either direction (§10). This answers the question about forcing a failed selector from a second point in the negative. It does not give a two-class operator.
+
+The reason for (12) is that each list can check proofs about its own row. The reason for infinitude is different. To check a proposed equality in one field of a simultaneous recursion, follow the *other* field in any printed pair. That field is controlled even if the proof checker in the first field computes for arbitrarily long.
+
+### One finite program
+
+Use the normal generators in §3 with two choices of successor
+
+    s₀(t) = λh j.h (t h j),           s₁(t) = λh j.t h (h j).
+
+Both work on Church numerals. Their normal forms at free t differ. In list i use sᵢ throughout. Write Lᵢᑫ(w,x) for the initial abstraction with a variable q protecting its two initial spines, as in §5. In full, with that list's normal generators f,g,
+
+    Lᵢᑫ(w,x) = λa.q f f g 0̄ (a x) (q g f g 0̄).
+
+The print programs inside f,g take w as specified below. Use I for the identity, K₀,K₁ for the two Church projections on arguments and U = λr h.h (r r h). Define
+
+    W = λw q x.⟨L₀ᑫ(w,x),L₁ᑫ(w,x)⟩,         F = W W I,
+    S = U U F,              bᵢ = Lᵢᴵ(W,S),                 b = b₀, c = b₁.
+
+Write Lᵢ(x) for Lᵢᴵ(W,x) or its ungated version up to β. In literal reductions below keep the I gates. S reaches ⟨b,c⟩ by head steps and S = F S. Define the protected field
+
+    hᵢ(t,w) = t I I (λr u.u u (r r I) Kᵢ) w U.
+
+At any actual index t and w = W it reaches U U F Kᵢ by head steps. Indeed t I I applied to a fresh name reaches that name by head steps. Substitute the indicated normal function. The first abstraction of the resulting projection is exactly bᵢ. Before that abstraction the last argument is U, Kᵢ or b₁. The last case occurs when Kᵢ is applied to the two fields.
+
+For i = 0 write T₀(m) = ⟨m,c⟩ and for i = 1 write T₁(m) = ⟨b,m⟩. At index j let eᵢ(j) supply a closed m with a checked finite proof
+
+    m = Lᵢ(Tᵢ(m)),                                                     (13)
+
+defaulting to bᵢ. Use j as a code for a proposed term and proof so every valid certificate occurs. Here and below the value supplied by interpretation need only equal m modulo β. Put the following **literal Church pairs** in the two slots at that index, with t the index expression.
+
+    list 0:   ⟨e₀(t),h₁(t,w)⟩          ⟨h₀(t,w),h₁(t,w)⟩
+    list 1:   ⟨h₀(t,w),e₁(t)⟩          ⟨h₀(t,w),h₁(t,w)⟩.                    (14)
+
+For precision about the self-reference, first give the template for W two external parameters, a closed program D and a numeral n. Put the protected expression for D n i t in the eᵢ slot. As in [A123 §2](finite-without-return.md#2-normal-generators), replace applications recursively by expressions headed by t I I. This template is a computable syntax construction for any D,n. Now choose D to take n,i,j, read n as the code of a closed program D′ and construct the syntax of W from D′ and the numeral n. It constructs the corresponding F,S,b,c and the two expressions in (13), checks the proposed finite proof at j and interprets the selected closed syntax. Invalid codes have fixed defaults. These are just syntax operations and the closed interpreter. Finally take n to be the code of D. The check then concerns exactly this W, without evaluating the W it builds. It does not assume anything about a failed search or about how many solutions there are. All appearances of w inside the print programs are operands. Thus W itself is normal, and substituting W there leaves f,g normal.
+
+The right end in either list equals S. For every row solution m, realization of its link gives
+
+    m = Lᵢ(Tᵢ(m)) = Lᵢ(S) = bᵢ.
+
+The converse holds by the definition of S. This proves (12). Each left end is now also S up to β, including at invalid certificates. The kernel argument in §3 therefore proves injectivity. This order of proof matters. No injectivity was assumed to verify (12).
+
+### Mutually recursive fields
+
+For variables r,s,t,q write
+
+    P = ⟨q r r s t q, q s r s t q⟩,         Dᵢ = λr s t q.Lᵢᑫ(W,P).
+    Zᵢ(t) = I Dᵢ D₀ D₁ t I,                 X(t) = ⟨Z₀(t),Z₁(t)⟩.
+
+Use literal substitution. Both Dᵢ are normal. The five head steps of Zᵢ(t) give Lᵢᴵ(W,X(t)). Thus X(t) is fixed. Take t from the closed Church numerals.
+
+Until the last step the two occurrences of the recursive call are protected by q. Every pending form has a normal head abstraction and normal operands, with last operand I. Indeed after inserting either half or the tag, every new application containing them in P is still headed by q. The same holds at the two initial spines. Hence the only possible reduction there is the head step. For one fixed i, two pending forms with different tags cannot be identical. Their head arities distinguish the stops. At the last stop t is still visible inside the normal body. At all earlier stops it is an operand. A pending form cannot match a reduct of bᵢ or a pending form of hᵢ(t′,W) at any actual index t′. Factor the latter reduction at its head stop. None of U,Kᵢ,b₁ can reduce to I, since U,Kᵢ are distinct normal forms from I and b₁ is unsolvable.
+
+Suppose there is a common reduct in any of these comparisons, over both i.
+
+* Zᵢ(t) against Zᵢ(t′) for different tags.
+* Zᵢ(t) against bᵢ or a protected hᵢ at an actual index.
+
+Minimize its size. The preceding pending check and exact head factorization force the two initial list abstractions. Apply the first-payload comparison of §5. It gives a strictly smaller join of X(t) with X(t′), with S, or with a literal printed pair of list i. In the first case descend to a field. In the second case factor S up to its literal pair, then descend to a field. In the last case use field 1−i in (14). The smaller comparison is again on the list above, a contradiction. The test applies also to successor expressions before normalization. The projection only needs their convertibility to the indicated numerals.
+
+Consequently the X(t) are pairwise inequivalent and all differ from S. This argument actually works with arbitrary first data in the changing field of (14) as long as the stated normality and protected fields are preserved. It makes no bound on comparison cost for the data.
+
+### Where the stronger finite-count consequence fails
+
+Even the recursion obtained by closing a particular selector in the other field can give extra solutions here. For example write
+
+    Aᵤ = λd v.L₁ᴵ(W,⟨u,d d v⟩),           V u = Aᵤ Aᵤ I,
+    B = λd t.L₀ᴵ(W,⟨d d t,V(d d t)⟩),     R(t) = B B t.
+
+Use literal insertion of Aᵤ Aᵤ I for V u inside B and the pairs. This agrees by β with applying the closed selector λu.Aᵤ Aᵤ I. In particular V b = c by (12). Take distinct closed normal tags t different from I,U,K₀,K₁. The pairs ⟨R(t),V(R(t))⟩ are fixed and pairwise inequivalent. To check this, minimize over comparisons of R(t) against R(t′) for different tags, b₀ or protected h₀, and of V(R(t)) against b₁ or protected h₁. Until their first abstraction the head stops end in t for R(t) and I for V(R(t)). These operands exclude a pending match by exact factorization, including at the last binder. After exposure both sides in each comparison are literal list abstractions. Apply the preceding descent, switching fields at a printed pair and following the first field in the different-tag case. This proves the assertion. Thus the two values required of selectors at b,c and the condition on the results of closing them are genuinely different tests.
+
+## 10. Fixed pairs missed by every selector
+
+**Stronger separation.** For either i, set j = 1−i. For any of the simultaneous solutions X(t) of §9 there is **no** closed V with
+
+    V bⱼ = bᵢ,                 V Zⱼ(t) = Zᵢ(t).                              (15)
+
+In particular none of them lies on the graph of a selector in either direction. The proof uses only the printed class S, the two distinct successor expressions, the literal recursive terms and X(t) ≠ S. It does not impose a running-time bound on any end.
+
+Fix t and suppress it. By injectivity Zᵢ ≠ bᵢ in both coordinates. Call a subterm eligible if it is a reduct of Zⱼ applied to zero or more arguments. Arguments may use any names in scope. With zero arguments the reduct is closed. All eligible terms are unsolvable. After one argument the term cannot reach a binder.
+
+**Where a substitution can act.** In a finished forest of list i with its outer binder, every eligible subterm lies in a payload. Use §4 with the following stronger check.
+
+* A reduct of Zⱼ u cannot be a stage of list i at **any** level. After the first binder of Zⱼ is used, the ungated head blocks still have five steps, even with u in place of the stage name. The gate before the first block adds just one six-argument stop. At a five-argument target, factor the path to a block boundary. In the first normal generator on the spine of the target, the successor of the bound index occurs in an argument of a bound variable. In the source this is sⱼ, unaffected by substituting u for the stage name. Restricted reductions cannot change it to sᵢ. This also excludes any common reduct with a stage, by completing the latter to a finished one. Completion here is used on stages of a finished forest, where the stage name is still free.
+* The same one-argument term cannot reach a nonempty tail, since its immediate operator always has a binder reduct, or an empty G, which expands to a nonempty tail. With two or more arguments the immediate operator has no binder reduct, so only a nonempty tail could match. Its operator would have to be a stage, impossible by the one-argument check or the immediate-operator test. Proper operator prefixes in the generator spines have binder reducts and contain the local stage name. Normal code is solvable.
+* A bare reduct of Zⱼ is closed and hence cannot occupy those local prefixes. At the outer binder it would identify two labels of different lists. Opening that binder and completing on the i side contradicts the one-argument check. These alternatives exhaust the nodes outside the payloads.
+
+An eligible subterm can be marked during an arbitrary reduction. External steps move, copy, substitute into, or erase marks. Internal steps retain eligibility. If a marked operator supplies a binder, absorb the operand into its mark, as in §4. A term differing by arbitrary replacements at the initial disjoint marks can replay this calculation up to further differences at just the final marks. Skip an absorbed step and allow the entire enlarged marked part to differ. Nested marks in the absorbed argument cause no problem. This is a statement about matching the **outside** syntax. It says nothing about reducing the new contents in step with the old.
+
+**Keeping the very same occurrence.** Let R be any reduct of Lᵢᴵ(W,X). It contains an occurrence of a reduct M of X such that
+
+1. replacing just that occurrence by a fresh variable z gives a reduct of Lᵢᴵ(W,z), and
+2. one can continue to a finished forest with the *same literal M* in a payload position, without reducing inside it.
+
+For 1 follow the inserted argument by the first-payload factorization of §5 on just the one reduction. At a visible stop the penultimate argument descends from a X, where a is the stage name. Replace the reduct of X there. At a pending last binder descend inside it to the new item containing the old wrapper. After complete blocks pass to the appropriate item in the tail. Every head block moves the selected wrapper exactly once. The smaller argument, body or tail calculation with z plugs back into the same restricted suffix. This proves 1 by induction on the endpoint, also below pending binders. For 2 complete the resulting open reduction by §3. A finished target from the initial label at z has exactly one copy of z as a whole payload, because a block passes it unchanged, no print contains z, and the wrapper has variable head. This follows as well by the stage and tail induction for finished targets in §3. Substitute M for z along this continuation. No contraction in M is required. The term M is closed, so even the pending binders do not change it.
+
+**Descent.** Suppose (15) holds. Take a common reduct of V Zⱼ and Zᵢ and mark the input of V. Replay with bⱼ. Thus there exists a reduct R of Zᵢ in which replacing some disjoint eligible subterms by arbitrary terms in their local contexts gives a term equal to bᵢ. Choose such an R of smallest size. Allow free names in the replacements, or close any extra names by I.
+
+A pending R of §9 cannot work. Every proper subterm is solvable. Indeed the head and operands are normal, and each proper application prefix still reduces to a normal abstraction with the gate unfilled. The whole R is not eligible by the different-list check and the existence of its binder reduct. With no replacements we contradict Zᵢ ≠ bᵢ.
+
+Hence R comes from the exposed label. Choose M and the continuation above. Carry the marks along it. No mark can enclose M, even initially. Such a mark would persist around its surviving occurrence, whereas in the finished forest the marks must be inside payloads and M itself is a solvable pair. Marks inside M stay at the same positions there because the continuation does not reduce it. Replay with the replacements. At the end the same finished template now represents bᵢ. Every one of its payloads equals S. Indeed all offsets are S, so the weight that is zero at S and one elsewhere has total zero and no negative contributions. The test is on open terms if needed.
+
+In particular the modified M equals S. It differs from M only at the eligible positions inside M. An outer substitution may change the replacement terms in those positions, which is why arbitrary replacements were allowed. Since M is a reduct of the literal pair X, it is a pair of reducts of the two Z's. No eligible position covers the pair, its head, or a proper prefix of its variable-headed body. The modified i-th field thus equals bᵢ and is obtained by replacements in a proper subterm of R reducing from Zᵢ. If an argument witnessing eligibility used an enclosing name no longer in scope, substitute I for that name in the witness. The field itself is closed. This contradicts minimality and proves (15).
+
+The use of two different lists matters. If both projections of a pair were literally the same term at both inputs, I would satisfy (15). The result also differs from a claim that two solutions of one row cannot be chosen. At every other input the explicit family in §8 gives infinitely many choices.
+
+### Checks on §§9–10
+
+Run [the row controls](../experiments/overnight-coupled-r2/row_tests.py) from the repository root with the original [term operations](../experiments/overnight-coupled-r2/check.py).
+
+    python3 -B experiments/overnight-coupled-r2/row_tests.py
+
+The finite fixture repeats one actual Turing row choice per side. It tests the literal term shapes with a nontrivial field on each side, including definition of W, both normal halves, index advance and the correspondence with F. In the first run a last-operand assertion allowed only U and Kᵢ. It failed after the two projections had been supplied their fields. The last operand is then b₁, still excluded by unsolvability. This extra stop is included above. The corrected run on Python 3.12.5 passed 610 head steps, six standard and diagonal probes, twelve protected fields, six row unfoldings, thirty pending stops, six simultaneous fields and two nested pairs. No timeout counts as a negative fact. The fixture does not enumerate certificates, test an infinite range of tags, or prove nonconversion or the substitution argument.
+
+**Remaining question.** Is there an operator passing the stronger condition that closing every row selector in the other coordinate gives S, while retaining a second solution? In (14) preserving the printed opposite field protects the nested recursion too. Removing that protection would require another proof separating the intended second solution. The two open equations of §8 distinguish the listed point, but no implication from being fixed to having those equations is assumed.
