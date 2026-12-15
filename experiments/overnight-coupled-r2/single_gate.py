@@ -1,4 +1,4 @@
-"""Finite controls for the one-redex construction in §§14–15 and §19.
+"""Finite controls for the one-redex construction in §§14–15 and §§19–20.
 
 The two rows use one fixed payload per index. No proof search or test
 for beta inequivalence is performed. Run from this directory with -B.
@@ -93,6 +93,51 @@ def calls():
     assert left[1] == right[1]
     assert root(left[0])[1] == i and root(right[0])[1] == k
     counts["negative controls"] += 1
+
+
+def mixed_fillings():
+    """Independent closed halves with an erased position under local binders."""
+    payload = "(q r r q)"
+    first = label("q", payload, fst, "discard")
+    second = label("q", payload, snd)
+    assert first.count(" v ") == 1
+    f = parse(f"λx h.h {label(ident, 'x', fst)} {label(ident, 'x', snd)}")
+
+    def dependent(name):
+        varied = first.replace(" v ", f" ({omega} {name}) ")
+        return parse(f"λr q h.h {varied} {second}")
+
+    copies = [dependent(n) for n in ("r", "q", "h", "a", "f", "g", "y", "z")]
+    assert len(set(copies)) == 8
+    for d, e in zip(copies, copies[1:] + copies[:1]):
+        # Before the first print, h may still occur in the erased position.
+        head, out = spine(wh(ap(i, d, e, i))[0])
+        assert head == 0 and len(out) == 2
+        # The surviving self-call uses the second half twice.
+        expected = fields(ap(f, ap(i, e, e, i)))
+        assert root(out[0]) == root(expected[0]) and out[1] == expected[1]
+        counts["dependent fillings"] += 1
+
+    # Put four different closed halves into one pending operator.
+    gate = step(ap(copies[5], copies[2]))
+    used = []
+
+    def replace(t):
+        if t == copies[2]:
+            used.append(copies[len(used)])
+            return used[-1]
+        if isinstance(t, int):
+            return t
+        return tuple(replace(u) for u in t)
+
+    varied = replace(gate)
+    assert len(used) == 4
+    out = fields(ap(varied, i))
+    for j in range(2):
+        call = ap(i, used[2*j], used[2*j + 1], i)
+        standard = fields(ap(f, call))[j]
+        assert root(out[j]) == root(standard)
+        counts["independent fields"] += 1
 
 
 def selector_cycle():
@@ -206,4 +251,5 @@ if __name__ == "__main__":
     calls()
     rotations()
     selector_cycle()
+    mixed_fillings()
     print(dict(counts))
