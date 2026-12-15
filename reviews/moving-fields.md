@@ -1,0 +1,20 @@
+# Review of the finite child test
+
+15 December 2026 · [Proof](../notes/moving-fields.md) · [Issue](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7747125634)
+
+**Status.** Ordinary proof. The extension gives a closed injection even for arbitrary composite arities, arbitrary other fields, more than one nested level and both versions of the rotation code. This supersedes the open injection case in [Cyclic quotients](../notes/cyclic-quotients.md) without changing its infinitude argument. The finite congruence uses actual fixed inputs. There is no test here for F being in the family and no general implication from finite exhaustion.
+
+Three separate read-only reviews considered the operator and state of a displayed node, transfer through the finite equations including possible changes at pending applications, and the power argument with arbitrary open body. The checks supported the proof. Points worth keeping explicit follow.
+
+* A closed zero need not be recognizable. To exclude it in the operator one must normalize the iterate on the free variable, after advancing by cofinality. The state reading uses only typed control and transports actual fields. Arbitrary terms inside fields may erase.
+* Selection only propagates to children already near for the large equivalence. Every vertex of the given path meets that test after the edit. An entire pending application is an exchange. The trailing half alone need not be an exchange. An additive cost may depend on the terminal, but the slope is fixed before choosing the label or doing the edit.
+* A mark around the free terminal in a literal path cannot be an intervening tuple prefix. Its local head variable would be free. This check also gives the exact sum rule for the lengths of open paths.
+* The early [open restriction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7747245631) on collisions is not a premise. Even a tree enumerating every closed class is accommodated. The proof needs no effective choice of the slope and does not infer that all solutions lie in one slow family.
+
+**Bounded replay.** Run `python3.12 -B experiments/moving-fields/trace.py` from the checkout. The [script](../experiments/moving-fields/trace.py) imports the [cyclic controls](../experiments/cyclic-quotients/trace.py) and uses independent named and de Bruijn substitution for every contraction. The [fixture](../results/moving-fields/trace.json) has SHA-256 `392dc8d3d47fdf04c7aafee43ec60626024c3cafa9529046d73691502702b378`.
+
+For arities 2,4 in that order, direct then decoded, the search through five contractions from literal nodes with fields Ω applied to distinct normal tags gave 36,42,36,44 spellings. In 2,084 proper closed occurrences outside the fields it checked explicit reductions to a binder, with 645 head steps total. It also changed the fields to reducible terms and verified the same reading order. Six clock runs guard the application F z itself with F z reducing to R(I,R(z,Ω,z,I),K,I). They check one block and a separate open two-application expansion with four displayed levels before insertion. Neither enumeration proves the theorem.
+
+**Lean test.** Through single-worker Lean 4.33.1 stdin, `import Init`, the three isolated implications `Coarse.inherit`, `Coarse.slope`, `Coarse.incompatible` checked without axioms. They assume respectively the child matching and finite saturation premises, a uniform one-level transfer from generators and basis to the next basis level, and a fast bound with monotonicity against failure at time pb at depth p+1 for b > c. The last uses p = c+e. These check only the abstract implications. The λ-syntax, matching, uniform transfer hypothesis and whole theorem have no kernel certification here.
+
+**Next test.** Without the displayed fields, can substitutions of zeros force a common bound for the observations that distinguish two fixed classes? A count on constructed slow families alone cannot decide [Q001](../research/questions/Q001.md).
