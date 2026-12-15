@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Using the result of a step.** [§57](#57-following-the-recursive-field-through-changes-of-state) rebuilds the two examples just below with a finite graph test. It sends the escaping families to S while keeping P distinct. The total count for the rebuilt operators is open.
+
 **Unbounded substitutions in every proof.** [§55](#55-a-necessary-unbounded-substitution-in-every-proof) adds one prescribed entry to the joining map in (104). Exactly two classes admit the §51 first proof test, now including all its mismatch and depth rules. Infinitely many more need a step which can specialize to the protected redex at arbitrarily large depths, in **every** proof of form (105). Only S lies on a selector graph. [§56](#56-trying-the-test-without-a-third-entry-of-the-answer) restores the two original fields by reserving a nonfixed print instead. Both differ from the literal program of §§51–52.
 
 **One exceptional step is enough.** [§53](#53-testing-the-restriction-on-movable-arguments) tests a restriction of §51. It keeps the selector conclusion of §52. Exactly two fixed classes have a proof using only permanent names or extra operands. Infinitely many others need exactly one exception at best. The stronger rules of §51 collapse this family.
@@ -3720,3 +3722,35 @@ Now maximize the bound over the ordinary outputs, including S and excluding the 
 **Checks.** [reserved_slot.py](../experiments/overnight-coupled-r2/reserved_slot.py) uses the real reserved stream and a two-binder control instead of the positive-level enumeration. The first draft put A directly in the normal generator and failed the normality assertion. The corrected guard uses Aʲ under a binder and supplies I at zero. Both root and empty-tail expansion give t at zero. At positive level the control exposes the other head. The six standard and diagonal probes, 16 old inputs, 24 literal two-slot joins and 48 head controls passed in 1,764 ordinary head steps. This is a finite test of the movement and syntax, not of the number of classes.
 
 **Remaining issue.** Deleting the reserved value destroys the data slot used for the bound. Conversely an exclusion that looks at where the exceptional work goes could still send these examples to S in a new program. The substitution condition alone cannot do that for this operator.
+
+## 57. Following the recursive field through changes of state
+
+**Result.** Rebuild either program of §§55–56 with the instruction below. It still passes (106), keeps S and P distinct, and sends **all** the Yₗ(t) just constructed with the new code to S. The graph instruction also preserves separation and (106) without either extra entry, starting with §§51–52. It allows mutual recursion, a different field at each state, and many possible next slots. The computation changing the hidden data need never join its initial value at bounded cost.
+
+### Finite evidence
+
+Use a finite directed graph, with a term Tᵢ(w,z) at each vertex. Here w stands for the present word and z denotes any finite tuple of parameters. At a vertex one may also require finitely many β-equations on the parameters, with finite equational proofs for their use. Allow the rules of congruence and β on terms with these hypotheses fixed, **not** substitution in a hypothesis while claiming the same assumption. Use only fresh binders in congruence, never abstracting a free name of an assumption. In particular an equation on an actual input says nothing about arbitrary other inputs.
+
+Supply a closed X with a proof that F X = X, and an initial vertex whose term at w = c and the given initial parameters is X c. A finite reduction of X c to that instance is also enough, at cost k for k ordinary steps. Prove all initial hypotheses. At every vertex give the following data.
+
+1. Openly reduce Tᵢ to a B at w. Finish **one** specified field at w d with the actual generators. In the §55 version leave the extra entry arbitrary. Neither the opposite field nor this extra entry has any further obligation. Count hᵢ steps which may open leaves, allowing the other steps free only with the exclusions valid at **all** instances. Extra operands and mismatches of rigid bound heads suffice in the examples. Count ordinary steps if in doubt. No equations on z may be used to perform reductions for free.
+2. Account for **every** slot of that field. Allow a reduct of a literal print at w d. Also allow a slot provably equal under the vertex hypotheses to a one-binder pair λp.p M N. In any other slot require a reduct of Tⱼ(w d,σ) for a specified target vertex j. Here σ may use the old variables and local names. Prove the target hypotheses at σ from the current ones. Record the edge i → j. The reductions from the prints or targets to the slots need no cost bound. They are actual reductions, open in the parameters.
+3. On each directed cycle require strictly negative sum of the edge weights hᵢ−1. It suffices to check simple cycles including loops.
+
+For example the hypotheses in 2 allow the guard v = t with update v ↦ Q(v), since Q(t) = t. They do **not** allow dismissing a slot on the grounds that it equals S. A display can occur on S in the very contradiction we must rule out.
+
+For the weight calculation add an edge of weight hᵢ−1 to a new sink at each dismissed slot. Let L be the maximum weight of a simple path, including the empty path. Print the literal padded output of §51 with p > k+L in both lists against S. This instruction is effective by the same finite proof checks as in §51.
+
+### Why it works
+
+The links imply X = S for accepted inputs by the two equations. To check separation assume P = S and minimize the display height H on the ordinary outputs as in §51. For §56 the reserved t cannot have a display at all. Every display implies a reduct with the two binders of B and head s, incompatible by confluence with a one-binder pair. This remains true at the free names on any route.
+
+At a new output the p layers give a display at the initial instance of height ≤ H−p+k. At a vertex with display height h, transfer along 1. A literal B cannot be a leaf, so projection on the specified field gives a slot of height ≤ h+hᵢ−1. The sink edges include this last step at a dismissed slot. All path weights are ≤ L by deletion of negative cycles. Thus every projected height is strictly below H. A newly introduced print or a specified reduct of a print is impossible. A pair is impossible by its head. Any other choice gives the same bound at the indicated next instance by prepending the reduction to the selected slot. If this continued forever the path weights would tend to minus infinity, since each simple cycle costs at least one and the graph is finite. This proves the contradiction.
+
+The other output arguments in §§51–52 use only minimality at prints and the syntax of the two labels. They still apply, including the t-slot check of §56. This proves separation and retains the selector conclusion. The argument uses no fixedness, equality to X or height minimum at the intermediate states.
+
+### Applying it to both escapes
+
+Use one vertex with term I N N l v w I, at initial v = t. Remove the parameter binder of Yₗ(t) c in one step. Reduce to B and the first finished field as in §55 or §56. Until the last I is supplied the steps have further operands. The last pending operator cannot be G: under q the head q of the recursive input has **six** operands instead of four, independent of v. In §56 the initial run under q already has the different tail. Reaching the first stage uses extra operands or the stage exclusion. Thus h = 0. The recursive slot is the same vertex at w d and Q(v). In §55 ignore the extra entry. In §56 the other slot is v, a pair by the guard above. This gives weight −1 and proves the assertion. Fixedness still uses (113) as before. The new instruction changes the operator, so this does not give an accepted proof for the old programs.
+
+**Checks and limit.** With the two small fixtures from §§55–56, use a fresh free variable v distinct from every word letter, apply six head steps to the vertex and three to each field body. Both sides at depths 0,1,3,6 and three tags had exactly the next input I N N l ⟨A,v⟩ (w d) I. The other occurrences of v were exactly in the extra entry or at the new front. This gave 48 field checks and 12 standard and diagonal controls in 345 head steps. As a negative control the direct loop of P opens G once, giving weight zero. Allowing zero cycles would link P to S. The missing completeness step is to produce a graph or another accepted proof for an **arbitrary** third fixed point. A finite join alone may send a slot to a reduct of X after enough charged work to violate 3.
