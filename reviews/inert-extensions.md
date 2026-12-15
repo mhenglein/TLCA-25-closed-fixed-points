@@ -1,0 +1,23 @@
+# Checking the inert extension and the three promises
+
+15 December 2026 · [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7750363426) · [Proof](../notes/inert-extensions.md) · Local base `e9353bc7eb3d152e10e49f13ba00f3b121d797bf`
+
+**Status.** Ordinary proof of finite counts in theories and two sharp bounds for stronger coverage requirements. The smaller proof tree is a necessary test for β via [C010](../research/claims/C010.md). Its computable paths are unresolved. [A109](../notes/choice-orbits.md#4-an-exact-boundary-for-oracle-searches) treats protection of inequalities for histories against oracle enumeration. Here the enumeration is of equations in a theory with a specified complete fixed set. The two tests of the oracle concern different promises.
+
+**Review.** Separate readings checked replacement and the mixed peaks, and the closed-diagram and oracle arguments. Key points from those checks were as follows.
+
+* A rule applies to a **closed** subterm. In testing an uncolored suffix ending at an abstraction only the outer binder is protected. A marked occurrence inside that body is harmless. A colored suffix cannot terminate at Ω or h. Keeping both of the latter uncolored protects the operator even when a test spine is built around a filling.
+* For h x reaching an anchor, at the first root step the current x is closed and of the same color. This suffices at a join. In particular the whole argument has a reduction to the anchor, even if a prior step was needed to erase a free variable.
+* A simpler initial version charged totality by waiting for each successive task. It was important to protect a failed wait against accidental β agreement with a prefix operator. Rule (1) avoids a totality test by including the failed waits in color 0. A further difference is that the halting lower bound uses exits to projections, while the binary diagonal list uses exits **only** to fixed anchors.
+* The low diagram construction needs finite branching at the level of truth assignments. The path for a c.e. theory instead chooses among finitely many answers only after positive proofs. It must revisit proofs as new equations enter the closure. [C010](../research/claims/C010.md) preserves all periods. Its use for a hypothetical finite count therefore permits proper cycles.
+
+**Lean probe.** Can the zero at a failed wait mimic the required h-prefix or a terminal anchor with arbitrary tags? Lean 4.33.1 on stdin, one thread, importing [Address](../formal/FrontierResearch/Address.lean), checked the following in namespace FrontierResearch.Address.InertExtension. From Inert d on closed syntax, for arbitrary closed x,y,z,k,t,
+
+    two       ¬ Beta (d x y) (omegaTerm k)
+    three     ¬ Beta (d x y z) (omegaTerm k t).
+
+For the anchor test take d x as the inert operator in the first statement. A local split lemma on Red separated the children of inert applications by induction, with the root case excluded by Inert. Church–Rosser and rigidity of Ω then force a reduct of d to the self-application binder in the first test. The second test strips one final argument to use the first. The first draft stopped at a reduction of d to that binder. Applying Inert closed the goal. Final axiom reports for both were propext and Quot.sound. No formal file, extra axiom or proof of the full model.
+
+**Finite checks.** Python 3.12.4, `python3.12 -B experiments/inert-extensions/trace.py`, deterministic. [Code](../experiments/inert-extensions/trace.py) SHA-256 `5c8245c9a9dda99ec015db67c73736d78fee445292dd982f209af5588015a344`. [Fixture](../results/inert-extensions/trace.json) SHA-256 `d455b10a31ba99f95357f7183ca2c9d5b25ae1c37abf324dd5d9a83aff36a73f`.
+
+Enumerate terms with up to five nodes counting each primitive term as one node, with one free name available. Fill that name with each of four closed terms. Add copying terms and towers through depth six. Explore complete finite β-reduction graphs for the tests in this sample, aborting if adding a 501st vertex. β-steps use [two substitution implementations](../experiments/regular-separation/probe.py). At each of 3,072 distinct starts check prefix action and each applicable extra step. At each of 14,083 ordered extra-step pairs look for a join with at most one more such step each. For 3,121 mixed pairs with nonidentity β-step allow at most one β-step on the extra side, and search the extra closure of the β side. All checks passed. Three deliberately unsafe replacements in the tests of Ω, h and the identity changed color. Sixteen literal unfoldings of a productive stream were replayed separately with no classification inferred from that finite computation. The experiment decides neither all colors nor any infinite path question.
