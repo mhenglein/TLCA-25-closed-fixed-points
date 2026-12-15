@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Every mixed split.** [§63](#63-every-split-of-the-diagonal-with-two-different-sources) extends the selector result on the §41 operator to any binary D agreeing with F at all closed diagonal inputs and using one input per field. Even a selector taking an entire pair as argument reaches a fixed value only at S.
+
 **Where the infinite runs can hide.** [§61](#61-where-a-missed-infinite-computation-must-start) narrows §36 to the copies removed by one specific reduction in a proof at free f and x. Missing an infinite run requires an infinite sequence with (119). [§62](#62-transmission-through-an-argument-and-the-cost-of-testing-it) requires matched copies to transmit through their arguments and gives a stronger test using several later records together. This concerns the §33 programs, a subset of the possible fixed answers.
 
 **One intersection for every pair of selectors.** [§60](#60-exactly-one-intersection-per-pair-of-selectors) combines A149 with the one-sided test of §11. No map recovers a first field from a second on two different fixed answers. Every pair of selectors intersects just once. Yet the intersections carry all closed β-classes, varying the first selector. They fail the §8 reference test in that direction.
@@ -4088,3 +4090,62 @@ Indeed under the retained list every subsequent Q just precomposes its continuat
 The temporary Lean question was whether permitted parallel reduction before the extra permission has a diamond and joins successive reductions. On §35's marked syntax via `lake env lean -j1 --stdin`, Lean 4.33.1 reported [propext, Quot.sound] for Free.diamond and join and no axioms for doDrop and noDrop. These controls allow a marked application and block a marked abstraction. Combined input SHA-256 `6490b48980a494a755e7b496f9c0c14abd41055996930c60c17b20ab46e85526`. The enlargement, (121)–(122) and the printer remain ordinary arguments.
 
 **Limit.** The live copies must transmit to *shifted copies of one another*, and their marked states must resist even pooling. No contradiction to this combination is established. A proof for all such open programs would still leave the representation of arbitrary fixed points open.
+
+## 63. Every split of the diagonal with two different sources
+
+**Return to §8.** Take the single operator F of §41, so F x = ⟨L₀(x),L₁(x)⟩ and S ≠ P. Let D be **any** closed binary term satisfying
+
+    D(z,z) = F z     for every closed z.                                    (123)
+
+No open equation is required. A test at Ω described below locates one input for each field. Call the split mixed if these are different inputs. In that case, for **every** closed V with
+
+    V y = D(V y,y)    for every closed y,
+
+we have
+
+    V S = S,             F(V u) = V u    iff    u = S     (u closed).       (124)
+
+The same holds exchanging the inputs. This tests selectors on **entire pairs**. With just one input used by both fields, D(x,y) = F x would allow V to be any constant fixed answer. Here and below an equation on all closed applications does not license replacement of a function under a binder.
+
+### Locating the sources
+
+At D(Ω,Ω) use (123) and §16. Reach a literal pair of finished templates. In each there is one payload reducing to literal Ω. All the others equal S with the stage and pair names free. Reduce the two chosen payloads to Ω. This is possible since every step of Ω repeats Ω. Lift the path with the two input names distinct and free. No marked occurrence of Ω can supply a binder and none fits outside payloads. At each chosen position we get a literal input name or Ω. The latter is impossible by (123) at I. This gives a template expression for D(x,y) with the two indicated sources and further payloads A(x,y) satisfying
+
+    A(z,z) = S     at every closed z, openly in the local names.             (125)
+
+This follows for z ≠ S because the chosen z already uses up the one nonreference position, and for z = S because all positions must give S.
+
+The assignment does not depend on the chosen path. In fact no A at any closed inputs can equal P. If it did, close all other parameters by I and apply (48) directly with A(Ω,Ω) = S. Using (125) at two different arguments Ω x and Ω y would be invalid. A display at the supposed P value transfers to S, impossible by §28. Thus at (P,S) a field in a finished template has a P slot precisely if its chosen source is the first input. This statement is unaffected by changing the template, by the indicator calculation of §3. This proves uniqueness.
+
+### A test at the inert input
+
+Suppose D uses the first input in field i and the second in field j. The implication in (124) needs only
+
+    V S = S,                 V Ω = D(V Ω,Ω).                               (126)
+
+Indeed V Ω admits a pair of finished templates with a designated V Ω in field i and Ω in field j. Other slots can have arbitrary values. For the moment use just this shape, with no equation imposed on V elsewhere.
+
+For any m expose m consecutive such nodes starting at V Ω. Follow the designated position of field i. At each node expose field j as well, with the designated slot literally Ω. These are actual reductions. Take common reducts with the templates from the equation, finish the blocks and follow the chosen single-use wrappers. A designated V Ω may be reduced during the join, so use confluence again for the next node. The argument works with intervening names free.
+
+Lift this whole path to V y with y free. The marks on the argument Ω stay inside the payloads, avoiding each exposed pair and each template outside the payloads. At each designated Ω in field j the resulting slot must be y. Literal Ω there would survive even at y = S, whereas every slot along this path at S must represent S.
+
+If V u is a fixed Y, the first such occurrence shows u is Y or S by §16. If Y = S it must be S. If Y ≠ S we have u = Y. Every selected payload down the i path with another exposed node must give Y, since a value S could not have Y in its j slot. Take one more node than needed. With fresh z₀,z₁, use H(z₀,z₁) = πᵢ(V ⟨z₀,z₁⟩). The open paths just constructed have arbitrarily many consecutive selected Y values when the variables are the two labels of Y. At the reference labels the answer is bᵢ. This contradicts the path bound after (71). This proves (124) under (126).
+
+### Why all selectors have the reference value
+
+I used the synchronization argument in Xuyang Peng, [*Order completeness of the untyped λ-calculus*, v1](https://hexagonmath.org/pdf/2612.01329v1), pp. 3–5, in particular the one-interval argument in Proposition 2.5, consulted 15 December 2026. Only the following elementary simultaneous calculation is needed. For any two selectors V,W in opposite directions take a fixed point X of V ∘ W and put Y = W X. Then
+
+    X = V Y = D(X,Y) = W X = Y.
+
+Thus X is F-fixed by (123). This alone does not locate X among the fixed points.
+
+In the lifted template for D replace A(x,y) at every other position by A(t x,t y), leaving the designated names untouched. Denote this operation by Dₜ. It satisfies (123) for all closed t. At I it is D on all applications, by open reduction. At t₀ = λv.I it is the literal split with fields Lᵢ(x),Lⱼ(y) by (125) and §16, even openly at x,y. Define
+
+    Vₜ(y) = Θ(λx.Dₜ(x,y)),         Wₜ(x) = Θ(λy.Dₜ(x,y)),
+    X(t) = Θ(λx.Vₜ(Wₜ(x))).
+
+By the calculation above X(t) is always F-fixed and both selectors fix it. At t₀ the first selector fixes S by the reference row equation (12). Hence X(t₀) = S by (126). By §29, X(I) = S since X(Ω) is fixed too. Both V_I and W_I therefore fix S and pass (126) in the appropriate directions. Synchronize an **arbitrary** V for D with W_I. Their common value must be S by (124) for W_I. This proves V S = S and finishes (124). The same argument works in the other direction.
+
+In particular, any pointwise choices of the two sections, even using different choices and different implementations, have exactly the one common value in this calculation. This is an obstruction to representing an arbitrary fixed answer by coordinated selectors. It leaves open the existence of answers with no such representation.
+
+**Control.** [split_inputs.py](../experiments/overnight-coupled-r2/split_inputs.py) checks the two simultaneous unfoldings on a small singleton printer. It gives each field a second slot using both arguments and both local names under a discarded argument. Both orientations and 36 slot readings pass. Following the recursive term with the other input free gives eight path checks. No test on the small printer establishes (123) for other terms or the exclusion at (126).
