@@ -1,17 +1,13 @@
 # TLCA 25 · Research checkpoint
 
-14 December 2026 · [Main](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/0bce7ac0a34582fe79228dca6294636984e4a061) · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Previous draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/5f35c04280b3f1c4753754f82a380c7191f6656f)
+15 December 2026 · [Main](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/0bce7ac0a34582fe79228dca6294636984e4a061) · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Previous draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/8339989a10a76d104f402ac6f60da7c80134d732)
 
-This branch extends the earlier archive. Use the current Global Attack Board on main for active work. The earlier formal tree is historical. No new Lean or LaTeX files are part of this checkpoint. Keep this draft separate from main.
+**Draft for review.** Keep this checkpoint separate from main. Follow the Global Attack Board on main. Earlier formal files are historical. This checkpoint adds no Lean or LaTeX files.
 
-A151 gives a conditional infinite-family construction and limits of finite-state separation. E004 reproduced the stored 98 comparisons and the folded-call and grammar controls. The counterexample to a menu of spellings does not exhaust all solutions.
-
-[Section 8](notes/regular-separation.md#8-what-a-search-using-actual-exhaustion-would-add) strengthens the example. For this particular operator, the fixed classes include an injective copy of all closed β-classes. The written argument was independently reviewed and the extended E004 controls passed. This is a limitation of the proposed distinction method. The example has infinitely many classes.
+The [selection argument](notes/fixed-input-tests.md) limits independent substitutions in sufficiently padded clock collisions. The stored phase and copying traces matched and the regular-separation probe passed. These checks cover finite examples only. Neither the classifier nor the spectrum is settled.
 
 ## Next check
 
-Test whether exhaustion of all closed fixed classes can force separation where a finite menu fails. Run python3.12 -B experiments/regular-separation/probe.py directly.
+Test whether the promise of finite exhaustion yields a distinguishing context outside the padded substitution construction. Respect the pivot away from that construction.
 
-## Scope
-
-Research checkout through `76c3b526ac3ff2245fc6d84f04d100d053b4c71a`. Only the selected research files are captured. Draft results are provisional.
+Research checkout through `25563fa2cfd88eca30b496c15c741687a657df7f`. The linked issue records ownership and review status.

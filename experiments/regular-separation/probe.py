@@ -381,11 +381,81 @@ def restart_control():
     return rows
 
 
+def wrapper_control():
+    # The free 0 in w is the location of the operator. It can be used
+    # repeatedly and below binders, including inside a discarded branch.
+    wrappers = [
+        0,
+        app(I, 0),
+        app((1,), omega),
+        app(K, 0, (app(0, 1),)),
+        app((app(K, 1, (2,)),), app(0, omega)),
+        app((app(0, 0),), (1,)),
+    ]
+    rows = {}
+    for name, f, a, b in cases():
+        w0 = operator((), f, a, b)
+        v = half((), w0)
+        rec = app(v, v, w0)
+        # Also close the open base K f z with a nonnormal argument.
+        for kind, base, args, actual in [
+            ("", f, [], f),
+            ("_open", (app(K, f, 0),), [app(I, code(omega))], app(K, f, omega)),
+        ]:
+            q = app(I, code(base))
+            params = [app(arg, 0) for arg in args]
+            lengths = []
+            for w in wrappers:
+                cw = app(I, code((w,)))
+                compiled = (app(cw, 0, app(q, 0, *params)),)
+                goal = code(subst(w, actual))
+                t = compiled
+                for i in range(61):
+                    if t == goal or i == 60:
+                        break
+                    pos = next((p for p, u in walk(t) if redex(u)), None)
+                    need(pos is not None, "wrong compiled spelling")
+                    t = one(t, pos)
+                if t != goal:
+                    raise TimeoutError("operator code")
+                t, target = app(decode, compiled, rec), app(q, J, *(app(arg, J) for arg in args), rec)
+                for j in range(81):
+                    if t == target or j == 80:
+                        break
+                    t = head(t, 1)
+                if t != target:
+                    raise TimeoutError("operator wrapper")
+                lengths.append([i, j])
+            rows[name + kind] = lengths
+    return rows
+
+
+def simultaneous_control():
+    # Each pair of paths contracts disjoint redexes from the same source.
+    rows = []
+    for h in range(3, 8):
+        ids = [I] * h
+        tag = app(lam(h + 1, 0), *ids, I)
+        t = app(lam(h + 2, app(0, 1)), *ids, tag, 0)
+        for n in range(h, 0, -1):
+            p = (0,) * (n + 1)
+            q = (0, 1) + (0,) * n
+            need(p[:2] != q[:2], "overlap")
+            v = one(one(t, p), q)
+            need(v == one(one(t, q), p), "commutation")
+            t = v
+        need(head(one(t, (0, 1)), 2) == app(0, I), "stripped tag")
+        need(head(tag, h + 1) == I, "tag delay")
+        rows.append([h, h + 3, h + 1])
+    return rows
+
+
 def run():
     counts = exercise()
     return {"cases": counts, "regular": regular_control(5), "switch_lengths": flip_control(),
             "folds": loop_control(), "driver": driver_control(),
-            "restart": restart_control()}
+            "restart": restart_control(), "wrappers": wrapper_control(),
+            "simultaneous": simultaneous_control()}
 
 
 if __name__ == "__main__":
