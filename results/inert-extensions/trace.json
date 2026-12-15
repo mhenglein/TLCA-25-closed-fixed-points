@@ -1,0 +1,17 @@
+{
+  "color_0": 1659,
+  "color_1": 132,
+  "depth_0": 1202,
+  "depth_1": 62,
+  "depth_2": 5,
+  "depth_3": 3,
+  "depth_4": 3,
+  "depth_5": 3,
+  "depth_6": 3,
+  "extra": 5473,
+  "extra_pairs": 14083,
+  "mixed_pairs": 3121,
+  "starts": 3072,
+  "stream_prefixes": 16,
+  "unsafe_replacements": 3
+}

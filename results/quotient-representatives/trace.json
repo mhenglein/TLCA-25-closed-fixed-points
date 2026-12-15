@@ -1,0 +1,14 @@
+{
+  "constant_controls": 32,
+  "exact": 384,
+  "excess": 1152,
+  "failed_congruence": 11892,
+  "input_steps": 8832,
+  "joins": 3822,
+  "partial": 768,
+  "pending_inner_steps": 32,
+  "proper_selectors": 1230,
+  "returns": 14760,
+  "tables": 19683,
+  "unfold_steps": 64
+}
