@@ -20,6 +20,8 @@
 
 **Strongest positive test so far.** [§29](#29-all-choices-on-all-implementations-agreeing-at-closed-inputs) combines [changing inputs](#27-a-certificate-with-a-changing-input) with the [inert substitution lemma](#28-following-one-input-in-each-field). A single operator has **at least** two fixed classes. Every fixed pair on a selector graph, every pointwise choice even on an implementation agreeing at closed inputs, and the moving stream example give only the first class. A function taking only fixed values and attaining either known class is constant modulo β. An upper bound on arbitrary fixed points is missing.
 
+**How the answers can interact.** [§32](#32-when-a-power-of-f-can-be-passed-through-a-program) classifies programs commuting with F and attaining P at a fixed tuple. [§33](#33-a-decision-problem-with-just-two-free-variables) reduces one possible attack to normalization under a promise. [§34](#34-a-sharp-loss-of-predecessors-away-from-both-axes) shows why the two equations from §8 cannot directly give a third answer. Even four prescribed values force every pair of non-S inputs to lose predecessors within a sharp bound.
+
 **Behaviour on the known answers.** [§30](#30-deciding-the-height-test-at-a-specified-depth) decides whether the protected call can be displayed within a specified depth, without a bound for arbitrary proofs. [§31](#31-what-a-program-can-do-on-the-two-answers) shows that **every operation preserving {S,P} is constant or a coordinate projection there**. No program can keep S and P and repair both mixed pairs of fields to fixed points, even allowing other fixed answers.
 
 ## Question and route
@@ -1824,3 +1826,141 @@ For any input, specialize the index to a function ignoring as many arguments as 
 Run `python3 -B experiments/overnight-coupled-r2/early_input.py` for the [bounded controls](../experiments/overnight-coupled-r2/early_input.py). With a fixed print K they check four early wrappers including copying followed by erasure, four old tail suffixes, six receivers, and two wrong receivers that nevertheless pass at the actual print. The six probes of §21 are included. The run gave 733 head steps. A separate truth table check on arities 1–3 leaves exactly 3, 4, 5 possible tables under the two restrictions used in (50). Dropping the restriction on changing slots admits disjunction. The check tests these implications, not their derivation for all terms.
 
 **Next obstacle.** An arbitrary extra fixed answer need not be an operation on the known pair. Conversely the finite table argument cannot by itself turn an input with two copies of P into a fixed point. Test whether allowing an operator whose *iterates* become fixed would change the projection conclusion, and whether a finite fixed set would supply such an operation.
+
+## 32. When a power of F can be passed through a program
+
+**Test.** A proposed repair could work only after many iterations, or convert one fixed equation to another at a different speed. In (50) even the output on the S face was left open when other answers were allowed. We can decide that face as well if the program takes deep images into deep images. There is a finite threshold for this test. It comes from **one successful evaluation at P**, not a decision on all fixed inputs.
+
+Let M be a closed term of m ≥ 1 arguments. Suppose it takes one tuple of fixed inputs to P for the operator of §31. There exists a computable choice of h ≥ 1 from such a tuple and proof, with the following property. Suppose n₁,…,nₘ are positive and
+
+    M(F^n₁ x₁,…,F^nₘ xₘ)  belongs to im Fʰ                                 (52)
+
+for all closed x₁,…,xₘ. Then either the expression in (52) always equals P or there are an index p and 0 ≤ d < h for which it always equals
+
+    F^(nₚ+d) xₚ.                                                          (53)
+
+The same result holds **openly** if (52) is witnessed by a term with the x's free. The choice between the two conclusions and, in the second case, p,d can be made before seeing the n's. In particular the induced action on *all* fixed tuples is constant P or a projection, even without a separate assumption that these replies are fixed.
+
+**Proof.** Use the display in §31, with the two labels of each fixed input supplied separately. Choose field 0 throughout, and h at least one and at least the height of this finite display. One can obtain such a display by enumerating reductions and finite trees of witnesses. Stop on encountering a source mark as in §31, or at G I.
+
+In (52) one can specialize that same open replay using the labels carrying F^(nⱼ−1) xⱼ from argument j. At each template encountered, if its parent is a term F(U), the followed payload has value S or U. Thus after k stages the retained value is S or the k-th predecessor of the whole output. These predecessors exist as far as needed by (52). Uniqueness is by injectivity and all these calculations allow local names. With no encounter, G I gives P at the bottom, hence P at the top. With an encounter in the (d+1)-st field read on the path, (51) forces the corresponding predecessor or S to be F^(nₚ−1) xₚ. For xₚ ≠ S the latter is not S, giving (53). This already proves the open result, since a free variable cannot equal S.
+
+For the closed result fix the other inputs and vary just xₚ. If (53) fails at S then the output there is different from S, but the path at the encounter reports S. As in §31 there must be a first switch. At this template the slot giving the actual next predecessor is different from the followed slot. Its value differs from S. For every xₚ ≠ S this same slot instead has value S, because the followed slot then gives the unique non-S predecessor. Close the intervening names by I. This constructs a term of xₚ with exactly two values, contradicting the [finite range argument](fixed-traces.md). This step uses a family on **all** closed xₚ, with no extensionality inference at a free name. It also explains why just checking (52) on the two fixed inputs would not prove the conclusion on arbitrary closed terms.
+
+### Changing the speed
+
+Suppose for fixed positive a,b₁,…,bₘ that
+
+    M(F^b₁ x₁,…,F^bₘ xₘ) = Fᵃ(M(x₁,…,xₘ))                               (54)
+
+on all closed arguments. If **any** value at fixed inputs is P, then exactly the following possibilities remain.
+
+* M is constantly P on closed arguments.
+* For some p with bₚ = a and d ≥ 0, M(x₁,…,xₘ) = Fᵈ xₚ on closed arguments.
+
+Iterate (54) k times with ak ≥ h. In the constant case cancel F^ak using fixedness of P. In the other case (53) gives
+
+    F^ak(M(x₁,…,xₘ)) = F^(bₚ k+d) xₚ.
+
+Apply Fᵃ and compare with k+1. If a and bₚ were different, cancellation would make **every** xₚ periodic. Even Ω cannot lie in the first image since it has no abstraction reduct. Thus a = bₚ and cancellation proves the result. The same proof gives the open application identity from an open (54). In particular a unary program commuting with F even just on closed inputs and fixing P agrees there with a power of F or is constantly P.
+
+### Changing the operator
+
+Use instead equations from arbitrary closed unary Hⱼ to F, taking bⱼ positive powers on the left of (54). Suppose an Hⱼ output is a pair of unsolvable labels of the same list format as §3, but with successors whose normal syntax at a free index differs from that of **both** target lists. One may for instance use additional, distinct, ignored normal branch codes in the Scott successor, keeping the same head arities. Suppose this holds for every j. The labels need not have the target kernel. If M maps any tuple of Hⱼ-fixed inputs to P, then M is constantly P on all closed inputs.
+
+Indeed mark the two labels of each source as in §31. No encounter with either target field is possible. The unchanged successor at a variable index would have to match as in (51), independently of any applied operand. After enough iterations of the intertwining equation the result is in im Fʰ. The no-encounter argument gives P and cancellation finishes. The assertion also holds if the label data in a source pair are not copies of the same input. Only the given fixed tuple needs the indicated label representations, since the replay allows **arbitrary** new labels. For this last sentence the other source outputs must still be pairs, or agree with pairs after the indicated iteration.
+
+**Checks and limits.** The projection followed by any fixed number d of F steps satisfies (54) when bₚ = a and really needs the shift d in (53), as evaluation at Ω shows. An ignored coordinate can have any speed. Constant P works even when all speeds differ. Constant S satisfies the equation too but misses the premise. No claim follows about a program that only carries fixed points to fixed points and never attains P. The remaining possibility in the counting problem is a further answer with no such connection to P. In particular forming a second description by a different pair of lists gives no automatic map satisfying (54).
+
+## 33. A decision problem with just two free variables
+
+**Target.** Could a single family of programs defeat the candidate without ever being a selector? Here is a test using only the free variables f,x. It removes the list programs from the **input** to a possible undecidability argument.
+
+Consider a term T(f,x) with no other free names, together with a finite proof
+
+    T(f,f x) = f(T(f,x)).                                                  (55)
+
+For brevity write T(x) when f is unchanged. Compare openly, without specializing either variable. We allow x to be unused. Is T normalizable on these promised inputs? Failure of decidability would already prove **infinitely many fixed classes for the §29 candidate**. It would not by itself do so for arbitrary operators.
+
+### The reduction to the counting question
+
+Every such T either reduces to fᵏ x for a natural number k, or exposes arbitrarily many consecutive f's with one operand. For this, T(x) must have a weak head form since T(f x) does, and installing f x cannot supply a binder. A binder is impossible. A head x must have zero operands by comparing the arities in (55). A head f must have exactly one, giving T(x) →* f U(x). Cancellation of the free f gives U(f x) = f U(x). Repeat. The second alternative has no finite normal form by confluence.
+
+For **every** solution of (55) put Z = T(F,P). It is a closed fixed point, since T(F,F P) = F(T(F,P)). We claim the exact test
+
+    Z = P    iff    T normalizes.                                         (56)
+
+One direction is immediate. For the other we prove a more general fact, independent of (55). If T has n visible f's in succession at free f and x, a display Dₕ on T(F,P) **with T(F,P) = P** requires h ≥ n.
+
+Write F using two unary label operators J₀,J₁ in a literal pair. At first keep fresh variables j₀,j₁ in their place and install λv.⟨j₀ v,j₁ v⟩ for f and P for x. Call this raw term B. At one visible layer it reduces to the pair with fields jᵢ B′, where B′ uses the next visible remainder of T. The installed term B[J] is the relevant specialization, using the spelling F = λv.⟨J₀ v,J₁ v⟩ before the two applications are contracted. The bound concerns this spelling. It is β-equal to the operator of §14 with the current printers, so this choice does not affect fixedness or (56).
+
+No raw term with this visible layer can have B[J] →* G I. Indeed Jᵢ is unsolvable with any operands. Mark its occurrence as in §4 and replay the reduction with jᵢ free. No mark survives at G I, since every subterm there is solvable. The resulting equation B = G I is impossible. On projecting a field the raw side has head jᵢ and the other has a binder. This reasoning also applies with extra free names whose instantiation is not needed.
+
+Factor the raw head computation to its pair with variable head s. After installation these same head steps preserve the bound on D as in §30. Before exposing the binder, a naked step that could be protected would allow the path to G I just excluded. Inside the binder the head is s. We have spent one level now and obtained Eₕ₋₁ in each field. The first raw field computes to j₀ B″ with B″ equal to B′. Keep the local s free. After installation, head steps up to this call preserve E by the label argument of §30. Applying J₀ to the argument also does so. Project the resulting ordinary label as in §28. A hit on a print is impossible since the ends represent S. We obtain Dₕ₋₁ on the installed B″, which equals P by injectivity and is still raw-equivalent before installation to the next remainder. Repeat with that raw term. This gives h ≥ n. If there are arbitrarily many visible layers, (56) follows from the existence of a finite display on every representative of P.
+
+More explicitly the iteration only needs an equation of the raw term to a pair ⟨j₀ B′,j₁ B′⟩, with B′ admitting the remaining layers. Head factorization gives the actual fields convertible to those expressions. On the next raw term the same equations follow by transitivity. This avoids moving a height bound backwards and forwards through an arbitrary conversion. One can also start with any fixed input A in place of P. In the infinite case T(F,A) is fixed and cannot be P.
+
+If the fixed set is finite, take one representative of each class with P distinguished. Parallel search through the finitely many conversions from Z terminates with the correct answer to (56). This is an existence implication about a decision algorithm, not an effective extraction of a list from a finite-count assertion. Even a procedure recognizing only the complement of P on certified fixed terms would suffice, by racing it against positive search.
+
+### Both alternatives and a failed halting encoding
+
+The finite cases fᵏ x all satisfy (55). The infinite case need not erase the parameter. For example with Q(t) = ⟨I,t⟩ set
+
+    A = λr x.⟨I,r r (f x)⟩,           C(x) = A A x,
+    B = λr t.f(r r Q(t)),              T(x) = B B (C(x)).
+
+Then C(x) →* Q(C(f x)). So T(f x) →* f(B B Q(C(f x))) ←* f(T(x)). Every expansion of T displays another f. No reduct loses x. Initially it occurs once in the argument of C. In a pending C call the two steps keep it once and do not apply it. At exposure it is the operand of f in the next C call. The two B steps likewise carry their argument once without calling it, wrapping it in Q. The displayed constructors cannot discard these positions. The same calculation installed at F, with a **fixed** x, falls under (47) using a changing t and therefore gives S.
+
+A tempting encoding is to inspect a computation for one more step at each successive f, returning x on termination. Finite normalizations are easy, but a proof of (55) is required also when the computation never terminates. In particular a construction that first puts the entire input under C with C(x) = Q(C(f x)) and Q independent of x cannot achieve *any* finite case merely by observing C. For arbitrary H without x one has H(C(x)) = H(Qⁿ(C(fⁿ x))) for each n. Every surviving x on the right stays under the intact fⁿ wrapper, even if used as an operator with more arguments. This cannot reduce to fᵏ x when n > k. The same argument applies with several such registers, and allows Q to depend on f. It rules out storing all dependence on x this way. The test is still open when a second copy of x can be used by the computation outside these registers.
+
+## 34. A sharp loss of predecessors away from both axes
+
+**Result.** This one needs none of the special choices of gates, no separation proof for P, and no test of the print at a fresh index. Take **any** of the singleton-list operators of §8 with the geometry of §§3–4 and all ends equal to the fixed pair S. In particular it applies in §§14 and 29. Allow arbitrary closed N and positive p,q. Even the following **four** tests suffice, where Ω = (λx.x x)(λx.x x), I is the identity and K is the first projection.
+
+    D = ⟨Ω,Ω⟩,       E = ⟨I,K⟩,
+    N(D,S) = Fᵖ D,   N(E,S) = Fᵖ E,
+    N(S,D) = Fᑫ D,   N(S,E) = Fᑫ E.                                      (57)
+
+Then for **every two closed pairs** X ≠ S and Y ≠ S,
+
+    N(X,Y) is outside im F^min(p,q).                                      (58)
+
+X,Y need not be fixed or different from one another. Neither coordinate of either pair must normalize. In particular **every** witness for the two equations (11) at S fails at the mixed input, even with only closed-axis laws. If U ≠ S is fixed, N(U,U) is not even periodic. The upper bound min(p,q)−1 on predecessor depth is attained.
+
+### How the two copies separate
+
+Take p ≤ q by symmetry. Work in the ordinary expression
+
+    B(a,b,c,d) = N(⟨a,b⟩,⟨c,d⟩).
+
+Write S as the pair of its labels s₀,s₁. Starting at B(Ω,Ω,s₀,s₁), expose a path of p fields ending in **literal D**. At a subsequent payload one can have additional local names, kept free. At each step the current value is Fʳ D with r positive. Expose its pair head and finish field 0. By §16 exactly one payload gives F^(r−1) D and every other one gives S. Indeed D ≠ S, and injectivity prevents any of the indicated powers from equalling S. Proceed into the distinguished payload, and at the end reduce to literal D using confluence, since every reduction in D repeats it. We need only the followed field of each pair, not an expansion of its other field.
+
+Replay this path at **four free names** a,b,c,d with marks for the two occurrences of Ω and the two supplied labels. A copy of Ω cannot supply a binder and can only lie in a payload of a finished field. For the label marks use §4, absorbing operands and keeping just the outermost marks. Inside every followed field the only potential obstructions to an open path are a whole marked field or a once-applied label occupying the level-zero body. Here is why neither is possible, even if the supplied receiver uses a or b.
+
+At the **first** such obstruction, fill a,b by s₀,s₁ and c,d by Ω,Ω. All earlier followed templates are untouched outside payloads. By (57) the result must represent Fᑫ D. Thus by §16 the current pair represents S or F^(q−j) D, where j < p is the number of fields already traversed. Both have ordinary labels in their two fields. At the obstruction, however, one gets Ω or λv.Ω W for some W. Ω cannot supply the required binder. The latter body cannot reach a finished level-zero stage, since every step preserves the inert head with its two one-binder halves. This is impossible. No marked label can survive in literal D itself. The only subterms of D which are unsolvable are the Ω's, and no applied label can reduce to Ω. Indeed with one argument a label has the recurring stage head stops of §4, with a tail as last operand that cannot reach a normal form, unlike the last half of Ω. With more arguments its operator cannot expose a binder. A bare label has a binder.
+
+At D either copy of Ω could still be literal or come from one of the original two Ω's. Fill a,b by I,K and c,d by s₀,s₁. At the end of the same skeleton the terminal pair is E or S by (57). Its coordinates are drawn from I,K,Ω. None is a label and they are pairwise distinct. Consequently it must be E in this order. The **open** replay ends with ⟨a,b⟩. All these steps are actual reductions at free arguments. Skipped absorptions leave an application in the replay and never force an argument to be evaluated.
+
+Now specialize the open skeleton at B(s₀,s₁,Ω,Ω). At the bottom of the followed path is S. At the top is Fᑫ D. While the path stays on the successive predecessors there is a unique distinguished position in each field. Since F^(q−p) D ≠ S, there must be a first switch, at some field j with 1 ≤ j ≤ p. In that field a **different** payload R(a,b,c,d) satisfies
+
+    R(s₀,s₁,Ω,Ω) = F^(q−j) D,           R(Ω,Ω,s₀,s₁) = S.                 (59)
+
+The second equality holds because it was an unused position in the original path. Keep any intervening binder names free.
+
+Starting with the first equation of (59), follow q−j fields down to D. Replay with the occurrences of the labels and Ω replaced by fresh variables for a,b,c,d respectively. At any first obstruction fill the names as in the second equation of (59). This time every earlier reached payload would equal S, and the field obstruction is impossible as before. At depth zero use just the terminal comparison. To identify the terminal pair now use B(s₀,s₁,I,K) = Fᑫ E in the **whole** replay. After j fields including this other slot and then q−j more, the terminal pair must be S or E, again forcing E. Hence the second path ends with ⟨c,d⟩ openly. Run this second reduction in its separate slot. There is a single skeleton with the two literal pairs at the ends of the two paths, and with the two paths in different slots at the j-th field.
+
+### The obstruction and its sharpness
+
+Give the four free arguments the coordinates of X and Y. Suppose the result lies in im Fʲ. After j−1 fields the current pair along the common path still has a predecessor, including if it has become S. At the split field at most one payload can differ from S. But a slot representing S forces **every** payload on the rest of its path to represent S. Neither terminal is S. This is a contradiction, proving even the exclusion of im Fʲ. The argument needs no further predecessors beyond the split.
+
+For sharpness let N₀ be the one-step construction of (11) at level zero. Its fields have one front and one child slot. For p ≤ q take
+
+    N(x,y) = F^(p−1) (N₀(x,F^(q−p) y)).
+
+Both full open equations hold. Every mixed output has at least p−1 predecessors by construction and fewer than p by (58). At p = 1 there is none. If just the two tests at D were imposed, copying literal D into the terminal positions would escape the argument. For example take N constant F D with p = q = 1. It passes both D tests with every output in the image. For unequal powers the full four tests are used only as stated, not at an unknown fixed answer.
+
+**Consequence for collisions.** The [two-input construction for actual histories](axes.md#the-two-input-term-used-to-join-copies) supplies precisely the open axes for a collision at S. At any other fixed pair U each actual mixed value therefore has finite predecessor depth, for **all** such histories. In particular for any operation with those axes no positive iterate of its mixed value can be fixed, since F is injective. The method does not require passing to a second classifier lift, and does not identify all possible actual histories with arbitrary operations satisfying (57). It rules out deducing a third fixed point by iterating such a mixed value. It does not supply an upper bound on all solutions.
+
+### Checks for §§32–34
+
+Run `python3 -B experiments/overnight-coupled-r2/power_paths.py` for the [literal joins](../experiments/overnight-coupled-r2/power_paths.py). The small list fixture has the actual equation S →* F[S]. Both ends at every index print S by the normal index guard, with no universal enumeration. The six standard and diagonal probes pass. The checks include the free-variable example at five shifts, and both field joins for (p,q) = (1,1), (1,2), (2,3) on D and E. They compare the field inside the unchanged outer powers after using F S = S. There are 24 field joins, 12 mixed slot checks and 683 head steps in the run. The first draft of the fixture counted three copies of the end code and failed before the probes. There are six, with three more in the empty tail. Negative checks distinguish normal forms at a free f, and the distinct *syntax* at D and E. These are bounded controls, no proof of inequivalence of arbitrary inputs or of (58).
