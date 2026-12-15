@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One intersection for every pair of selectors.** [§60](#60-exactly-one-intersection-per-pair-of-selectors) combines A149 with the one-sided test of §11. No map recovers a first field from a second on two different fixed answers. Every pair of selectors intersects just once. Yet the intersections carry all closed β-classes, varying the first selector. They fail the §8 reference test in that direction.
+
 **Agreement at closed arguments.** [§59](#59-agreement-at-every-closed-argument) gives an injective F with S ≠ P fixed and F X A = F Y A for every closed X,Y,A. At the exact selector test only S occurs. Comparing the row results after each closed first argument admits a constant selector through any answer. The total for this F remains open.
 
 **What the extra answers can compute.** [§58](#58-all-closed-tags-and-the-operations-on-the-resulting-answers) embeds every closed β-class as a tag in each of §§55–56. On S, P and the normally tagged answers every closed operation preserving that set is a constant or projection. Even those restrictions leave an infinite set.
@@ -3921,3 +3923,54 @@ This proves (106). In contrast, fix **any** solution Y and set V = λz.yᵢ(Y). 
 Also V yⱼ(Y) = yᵢ(Y) exactly. For Y ≠ S this V fails already on the exact equation at bⱼ. Consequently an upper bound obtained by substituting the weaker test for a selector equation would miss the distinction at the reference row itself.
 
 **Checks and limit.** [parallel_inputs.py](../experiments/overnight-coupled-r2/parallel_inputs.py) uses one closed link with A = I and Z = K. Root expansion on one side and tail expansion on the other join literally on both coordinates after forward decoding. The same paths fail on the free variable, K and Ω, verified by the two different first entries. The fixture tests six probes, 84 triples and stored pairs, and 28 comparisons of the S,P inputs in 1,364 head steps. An earlier test left out the raw entry and so did not justify β-injectivity. These checks do not run the general printer or prove any inequivalence. The exact total for (116) is open. The special links remove a possible distinction at closed arguments but do not bound the substitutions of §51.
+
+## 60. Exactly one intersection per pair of selectors
+
+**Question.** Can the reference input in (106) be replaced by an arbitrary second fixed answer? I could not simply repeat §52. If changing a mark gives a reduct of the other answer instead of S, the display may pass to that other spelling with no encounter. There is then no proof of the required decrease. Here is a different construction. It handles arbitrary pairs of answers in **one** direction and determines exactly what happens in the other. It tests an attempted upper bound by uniqueness of intersections. It also gives a sharp reason for keeping the §8 test.
+
+Use a new F X = ⟨A X,B X⟩ of the literal form of §8. Both lists are injective. Only A is required to list just the reference class S = ⟨b,c⟩. Call W,V selectors if for all closed u,v, respectively,
+
+    W v = A ⟨W v,v⟩,                   V u = B ⟨u,V u⟩.                    (117)
+
+**Result.**
+
+1. The right equation has a unique second field at every given u. Every V therefore passes through **every** fixed pair. In fact for any closed M there is exactly one class v with v = B ⟨M v,v⟩. Consequently no map from the second field can return the first at two distinct fixed pairs. Every W passes through **exactly one** fixed pair. For **every** W,V both composites have just one fixed class each and their graphs intersect in that one pair.
+2. Applying any pointwise fixed-point choice to F, to the first row at c, or to the first row using any V gives S or its first field, respectively. Here the last operator is λu.A ⟨u,V u⟩. Applying a choice to either composite always returns the corresponding coordinate of its unique answer.
+3. There is a closed family Wₜ of selectors satisfying their equation even openly. At **every** closed v, t ↦ Wₜ v is injective on all closed β-classes and avoids b. The resulting unique intersections are also injective in t, for any V. Thus this operator has countably infinitely many fixed classes. In particular **each** of these Wₜ fails the §8 test at c. This is not the example of §59.
+
+### Two different instructions
+
+Use the normal W of §9 for assembling the pair of lists, writing it here as W* to avoid confusion with (117). Use F = W* W* I, the S and the two distinct successors of §9. Write A,B for the actual abstractions on the two initial inputs. Check proofs by syntax with the completed codes as in §9.
+
+In B use the contractive injection of [A149 §§1–3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2ad3d9f5d14d13d4a22868fbeca4788227e726ee/notes/congruence-feedback.md#1-the-condition) with base relation β. To see directly what is needed here, for any closed x,y with a finite proof of x = y in the applicative congruence generated by
+
+    B(H x) = B(H y)         for all closed H
+
+and β, link H x,H y for every closed H. As in A149 all successful tests force actual equality by realization, hence all these links are β-redundant. Defaults in B can be I,I. In particular B is injective by §3. If v,v′ both solve v = B(K v) for any closed K, their equation holds in that congruence with x = v and y = v′. Thus they are equal. Existence is by ordinary self-application. This proves 1 by taking K v = ⟨u,v⟩ and K v = ⟨M v,v⟩. In the latter case with M = W the first equation is automatic. Graph intersection and the two composites correspond by application of the selectors.
+
+In A use **only** the first side of the one-Ω choice instruction of §11, plus defaults. Check that M Ω is a pair with first field Ω (M Ω). For T = M A require either that it is fixed, or that T = ⟨u,R u⟩, u = A T and R b = c. Print T against S. In the fixed case, the link gives first field b and the unique second field at b is c. The second case gives the same conclusion directly. Thus all A ends equal S. The applications in 2 follow from §11, taking R constant c or any V, and using V b = c from 1. No arbitrary M is assumed a pointwise choice.
+
+The literal A prints matter. Use the right end and defaults ⟨h₀,h₁⟩ with the two protected fields of §9, and the left ends with (17) of §11. The latter first decode M with the index guard and use μ₀ in place of A. As in §11 use P(f) for the decoding expression applied to a free f, so the whole output really is P(μ₀) up to the initial **head** dispatch. A dispatch on a concrete finite test can select the indicated code using the alternates as operands, before evaluating their contents. None of the B tests requires any head calculation at run time in the A argument.
+
+### Why the one intersection can vary
+
+Using §9's L₀^q with the variable gate q, put
+
+    D = λr t z q.L₀^q(W*,⟨q r r t z q,z⟩),
+    Wₜ(z) = I D D t z I,                X(t,z) = ⟨Wₜ(z),z⟩.
+
+This D is normal. The first abstraction exposed by Wₜ(z) is precisely the literal field A on X(t,z), with the initial gates still in place. Before that the spine lengths are 5,4,3,2,1, with last argument I throughout. At each stop all reductions under the head and in the arguments are confined to t,z or copies of them. They occur only as operands in the remaining body. Thus a common pending stop equates the tags by confluence, even on nonnormal data. At the last stop the operator with q still bound has two initial binders and a variable head q below them. Its only possibly unsolvable subterms lie inside the data.
+
+Here is the detailed first-field descent for Wₜ(z) ≠ b. Compare X(t,z) against any A end, allowing also the pair S with fields b,c. At a right end or default the first actual field uses the path h₀ of §9. Its pending stops have last operand the Turing half U, K₀ or the reference second field, all different from I. The exposed b is the initial A field on S.
+
+For a left end P(μ₀), after head dispatch use the P,Q calculation of §11. Allow the successive open expressions in that calculation. With T₀ = M Ω, the invariant is P(Ω) = T₀ and Q(Ω) = Ω T₀, with possible local names still free. A pair comparison exposes the first field Q(μ₀). Such a Q reaches a raw f P′ by head steps or has a reduct headed by literal Ω with one operand. The latter cannot meet Wₜ(z) which reaches an abstraction. At f P′ we have P′(Ω) = T₀. Supplying μ₀ gives the first label on P′(μ₀).
+
+No Q(μ₀) can meet a **pending** Wₜ(z). If so it could continue to the last pending operator applied to I with possibly changed data at different positions. Exact factorization to this target requires a one-operand stop and separate reductions of its two parts. Before the raw demand for f, normalize the two parts up to the indicated pattern and mark μ₀, absorbing operands. All positions required outside the data in that operator and in I are solvable. No unsolvable mark survives there. Replay with f free, changing the data arbitrarily. Applying the replayed operator to I still gives an abstraction, contradicting the raw head f. At the demand the unsolvable μ₀ itself cannot give the operator. After that demand the last arguments before the label are K₀ or a second field, as in §11. They cannot give I. This extends the normal-operator check there to arbitrary data in the displayed operand positions.
+
+Minimize the size of a common reduct over these pair and first-field comparisons. Include X(t,z) against any of the indicated P(μ₀) and against S or a literal A print. A pair gives the first-field comparison at smaller size. At two exposed A labels the first payload of the Wₜ(z) side either meets the other input or an A print, giving another permitted pair comparison at smaller size. As in §5 one can read the actual subjoin at the transported occurrence before completing any more blocks. This is impossible. Starting from a comparison with b itself uses just the exposed b case. Thus Wₜ(z) ≠ b for all closed t,z.
+
+Finally compare Wₜ(z) and Wₜ′(z′) for unequal tags at a smallest common reduct. A pending stop is impossible. In the exposed case the first payload cannot meet a print by the preceding argument. Comparing X(t,z) with X(t′,z′) gives the same comparison strictly lower in the first field. This proves 3 since any common fixed pair from two selectors would give equality at the very same second input. A closed term for its second coordinate is Θ (λv.B ⟨Wₜ(v),v⟩).
+
+**Checks and limit.** [one_graph.py](../experiments/overnight-coupled-r2/one_graph.py) uses the nested finite fixture of §11, not the contractivity test. An initial run included four extra probes written for a different dispatcher arity and hit the head budget. Using the actual F as in §11, all six standard and diagonal probes passed. The five tags including Ω and Ω K gave 150 different pending stops, 30 first-field checks and five actual simultaneous unfoldings, in 348 head steps. Equivalent tags can already meet before exposure. The check concerns these reductions only.
+
+The loss of control is specific. A has no instruction here linking **all** pairs ⟨m,c⟩ with m = A ⟨m,c⟩. Adding it would break the comparison with the A prints. The proof in §9 used the other field at exactly this point. B now has unrestricted β-redundant prints and the proof cannot simply switch to it. The implication from unique intersections to a finite total is false. The simultaneous reference requirement in both directions remains material.
