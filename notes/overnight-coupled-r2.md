@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
-**Where the infinite runs can hide.** [§61](#61-where-a-missed-infinite-computation-must-start) narrows §36 to the copies removed by one specific reduction in a proof at free f and x. Missing an infinite run requires an infinite sequence with (119). This concerns the §33 programs, a subset of the possible fixed answers.
+**Where the infinite runs can hide.** [§61](#61-where-a-missed-infinite-computation-must-start) narrows §36 to the copies removed by one specific reduction in a proof at free f and x. Missing an infinite run requires an infinite sequence with (119). [§62](#62-transmission-through-an-argument-and-the-cost-of-testing-it) requires matched copies to transmit through their arguments and gives a stronger test using several later records together. This concerns the §33 programs, a subset of the possible fixed answers.
 
 **One intersection for every pair of selectors.** [§60](#60-exactly-one-intersection-per-pair-of-selectors) combines A149 with the one-sided test of §11. No map recovers a first field from a second on two different fixed answers. Every pair of selectors intersects just once. Yet the intersections carry all closed β-classes, varying the first selector. They fail the §8 reference test in that direction.
 
@@ -4029,3 +4029,62 @@ The [finite comparison](../experiments/overnight-coupled-r2/shift_events.py) use
 A temporary Lean question tested the restart at a skipped head step. Using the §35 syntax and permitted parallel relation, after firing that abstraction with a fresh bit there exists a permitted parallel step to a decoration of the **same erased target**, and a later bit hit at layer d gives a hit there at d. Via `lake env lean -j1 --stdin`, Lean 4.33.1 reported [propext, Quot.sound] for restart and launchedHit, no axioms for the identity and vacuous controls. Combined input SHA-256 `a0a54abce315d9cea9c0a944018e474e80303416929c9ac69b6058a106ba2215`. The first test draft lacked type annotations on the inductive rules. This tests existence of the decorated step and hit. The tracking of individual copies, (119) and the application to the printer are ordinary proofs.
 
 **Gap.** A removed copy can depend on arbitrary arguments for binders surrounding the original redex. I have no general comparison of their G sets. Ruling out (119) in every missed run would cover the promised programs for §36, still short of covering every closed fixed point.
+
+## 62. Transmission through an argument and the cost of testing it
+
+**Obstacle.** The deleted copies in (119) can carry arbitrarily deep data in operands which are immediately discarded. This section rules out those copies as the only explanation of a missed run. It also gives a family passing (119) for arbitrarily long finite strings of matches. We still lack an upper bound on all closed solutions.
+
+### Which copies to keep
+
+Write e ↝ u if at e we start a bit **only on the supplied first argument**, then fire e without marking the result root, and see the bit on the abstraction of u. Use §35 thereafter. This implies leading in the old sense. It is preserved and reflected on survivors by §61. Indeed the initial argument reductions preserve the new root bit. Substitution in the body and the comparisons from then on are exactly the permitted comparisons of §35. Substituting f x at x does not change this relation during an infinite run.
+
+Every infinite chain of §39 at strictly increasing layers can be replaced by one with eᵢ ↝ eⱼ for all i < j. For consecutive events e,u of that chain consider all ancestors of u in the layer of e, starting with e itself or a step to which e leads. Take the last such ancestor v. Then v ↝ u. Otherwise the bit reaching u had to come from the bit on the **result** of v. A bit there can first reach an abstraction about to fire only at the use of that result on a further operand. Until then it stays at the root of the result as the latter takes head steps. With no operand, or if a variable gives the next output first, this bit is lost. Its first use therefore gives a later ancestor in the same layer, a contradiction. The argument uses that transport of two bits together is the union of their separate transports. The choices for consecutive intervals concatenate, since ↝ followed by ordinary leading implies ↝.
+
+In particular one may use this chain in §61. With kᵢ and bᵢ as there, take the selected, strictly increasing kᵢ. For i < j,
+
+    bᵢ ↝ U^(kⱼ−kᵢ) bⱼ.                                                      (121)
+
+Move the original link back kᵢ times. Thus the copies in (119) have to come from events admitting arbitrarily long strings of matches as i increases, with **specific transmissions** between those strings. The bᵢ are the indices before projection, not the records Aᵢ at deletion.
+
+Every chosen copy at deletion must itself transmit through the argument. All the earlier projection steps on the left preserve the selected link since they preserve its source. Consequently its abstraction cannot be β-equal to a vacuous one, even if that equality first appears after substitution. Reduce its body to omit the bound name and project the link across the reduction. There is then no transmitted bit. Nor can its argument lack an abstraction reduct. Before being needed as functions the copies remain intact. A bit on the root of such a copy can only reach an event by reaching an abstraction supplying that event. This proves a §35 criterion even for unboundedly many removals. It suffices that each left step either removes only finitely many events or always has one of these two exclusions. An open reduction to a vacuous abstraction suffices for all its copies. A permanent variable head on the supplied argument is another sufficient exclusion.
+
+### A stronger effective test after the contraction
+
+For a record R write M(R) for the state just after firing it with only the argument bit, including all further operands. Use permitted parallel reduction from §35. We can also allow contractions with marked abstraction **if its body is β-convertible to one omitting its bound variable**, as tested by finite proof after forgetting bits. In this version require every target u in the test to have a witnessed outgoing ↝ as well. Call the resulting conversion ≡₀.
+
+The parallel diamond still holds. The extra permission is preserved by reduction and capture-avoiding substitution, using an omitted-variable reduct before substitution. At a root contraction the two mixed cases use the same substitution square as in §35. If one branch kept the root, its resulting abstraction is still eligible. When both contract, the common body and argument give the same result by composition and the bit rule. The remaining cases are structural. Consequently a finite zigzag gives a permitted join. Bare componentwise β-equivalence of records gives ≡₀ of their M states. Use common reducts in their unmarked bodies and operands, set the argument bit on both sides and substitute.
+
+Let d₀ count the largest depth of protection at x attainable by such reductions of a marked term as in §35, ignoring bits when reading the blocks. Allow infinity. This is invariant under ≡₀ since present blocks survive every reduction. For any link e ↝ u as above on a finite run to fⁿ x,
+
+    d(Rₑ) ≤ d₀(M(Rₑ)) ≤ d(Rᵤ) < ∞.                                       (122)
+
+The first bound uses independent reductions of components before the marked substitution. For the second, project the observation from M(Rₑ) across permitted steps. The bit square of §35 still applies. Now a step carrying a bit can be lost only at a vacuous abstraction up to β. The chosen u cannot be lost. Its outgoing transmission proves nonvacuity and its abstraction stays in that same β-class as we project. As before no intact block can be consumed before u, and taking components there does not split a block. This proves (122).
+
+Here is one certificate, allowing any finite tuple of later records. Choose e and finitely many uⱼ with e ↝ uⱼ and an outgoing ↝ at each uⱼ. Give positive integers pⱼ. Show, by ≡₀, that M(Rₑ) can be expressed by a marked context with no x, supplied with the **unmarked** components of σ^pⱼ R_{uⱼ}. This excludes a finite run. The middle quantity in (122) would be at least the minimum of pⱼ+d(R_{uⱼ}), and at most every d(R_{uⱼ}). An x-free reduct alone suffices. Thus the §36 enumeration may include all the promised programs passing this test.
+
+In particular for a missed run M(Aᵢ) **cannot be so generated even by pooling components of arbitrarily many later Aⱼ, without further shifts**. Otherwise use Aᵢ =β σ^(1+kᵢ) R_{eᵢ} and likewise for j. The operation M commutes with σ, which moves a bit at x to the root of its replacement. Cancel σ^(1+kᵢ) to get the certificate with positive differences. For cancellation take a permitted join. Each arm lifts as in §38 since inserting a variable-headed block creates no redex. The extra permission reflects as well. If the bound name disappears after inserting the block, lift that ordinary reduction. Insertion did not lose an occurrence of the bound name. Recover the bits by restoring each block's root bit at x. This proves the claimed cancellation. No replacement of ≡₀ by unrestricted β is allowed in this argument.
+
+### A control for the shift requirement
+
+Fix m ≥ 1 and put n = 2m. Let J = λw.I. A list here means right-associated application ending in I. Use either one of the following two choices throughout.
+
+    K(a) = J a             or          K(a) = (λz.z a) J,
+    E(x) = λp.list of K(p(fʲ x)) in order j = 0,…,n,
+    Q(t) = λp.t (λa.p(f a)),
+    H = λr t.f (t I r r Q(t)),             T(x) = H H E(x).
+
+All E(x) and Qⁱ(E(x)) reduce to λp.I. In particular the ordinary H recurrence certifies an infinite run. For a different proof (118), unfold on the left to f(H H Q(E(f x))) by reducing the first E(f x) I to I. Inside Q(E(f x)) perform the substitutions only, getting the list with exponents 2,…,n+2. Drop the last entry and then the penultimate one by reducing the corresponding K to I and applying that I. On the right drop the first two entries of E(x). Both end with exponents 2,…,n.
+
+At layer l ≥ 1 of **T(x)** we reach Q^(l−1)(E(x)) I in front of H,H and the next register. Its continuation applied to fʲ x reduces to f^(j+l−1) x. At each K the first contraction passes a bit to the returned I, then through any remaining list to H. Indeed the marked I raises the root of the entire rest of the list, and that bit stays on its root until it supplies I. The next H calls lead to one another through r. The second choice transmits even with just the argument bit, since J supplies the discarded application.
+
+In (118) the **one** step dropping the last K on the left removes a live event at every layer l ≥ 2. At that deletion the record has d exactly n+l. The variable-bearing operand in the first choice reduces to f^(n+l) x, or the abstraction in the second choice to λz.z (f^(n+l) x). These are normal. Every other component reduces to an x-free term. This gives (119) by the depth bound alone. The shifts on these K events in T are
+
+    U(l,j) = (l+1,j−2)     for j ≥ 2,      undefined for j = 0,1.
+
+Indeed under the retained list every subsequent Q just precomposes its continuation by one f. Neither projection touches any retained K except for substitutions in the argument or body. Thus each removed last entry has **m** forward matches, with m arbitrarily prescribed before choosing the program. There is no single example here with unbounded lengths. Nor does (121) hold between these copies. Every first contraction of a later K has a literal redex already present inside E, whose immediate abstraction cannot acquire a bit from earlier steps. In the second choice the data are still trapped at the marked J by the strict §35 permission, but the extra vacuity rule releases them. All other entries and the next register then reduce to x-free terms. This tests the individual proposed restrictions, not failure of every certificate on this example.
+
+**Checks.** [shift_events.py](../experiments/overnight-coupled-r2/shift_events.py) now also verifies the exact two joins, matches and skipped positions for both choices at m = 1,2,3 through m+4 layers. There were 80 register matches, 24 launches reaching H, 12 retained second steps and 12 shifts on the six selected strings. The script uses the ordinary substitution separately from the marked projections. I corrected a missing import and the de Bruijn input for f x before running both checks. The combined file passes with 37,865 ordinary steps, 2,970 bit steps and the six standard and diagonal probes.
+
+The temporary Lean question was whether permitted parallel reduction before the extra permission has a diamond and joins successive reductions. On §35's marked syntax via `lake env lean -j1 --stdin`, Lean 4.33.1 reported [propext, Quot.sound] for Free.diamond and join and no axioms for doDrop and noDrop. These controls allow a marked application and block a marked abstraction. Combined input SHA-256 `6490b48980a494a755e7b496f9c0c14abd41055996930c60c17b20ab46e85526`. The enlargement, (121)–(122) and the printer remain ordinary arguments.
+
+**Limit.** The live copies must transmit to *shifted copies of one another*, and their marked states must resist even pooling. No contradiction to this combination is established. A proof for all such open programs would still leave the representation of arbitrary fixed points open.
