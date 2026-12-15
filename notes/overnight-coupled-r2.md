@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**A finite test for programs.** [§45](#45-a-bound-on-the-first-use-of-an-input) bounds the first use of a supplied fixed answer using two reduction paths at a closed test operator. It certifies some infinite runs even with a changing hidden argument. Repeated squaring shows why the bound needs a hypothesis.
+
 **Programs tested only on infinite examples.** [§44](#44-testing-programs-only-on-infinite-examples-with-distinct-inputs) removes the open-law assumption for a larger class of programs. They need only return a fixed point when the operator has infinitely many fixed classes and the supplied fixed inputs are distinct. At the candidate, a fixed result outside S and the supplied inputs would force infinitely many different classes.
 
 **Infinite sequence from one extra output.** [§43](#43-one-extra-output-forces-an-infinite-descending-sequence) constructs one operator passing §41. For that operator, one nonreference fixed output from a productive solution of (55) on any closed input gives a computable infinite descending sequence of distinct fixed classes. The unresolved step is obtaining such an output from an arbitrary third class.
@@ -2689,3 +2691,72 @@ works at every fixed x and exposes arbitrarily many f's. At free x a comparison 
 **Checks.** The [extended script](../experiments/overnight-coupled-r2/slower.py) also checks three inert inputs, seven data projections, nine tag recoveries, 36 finite cases across three argument positions and six outputs of the last infinite example. The first version of the check of the tag forgot to charge for applying G. With that head step included the combined run gives 4,513 head steps including the §43 controls and six initial probes. Infinite promises and the actual proof enumerator are not tested by a bounded run.
 
 **Limit.** A program taking the constant value of a particular fixed Y works at this one F. It fails the Ω test. There is no representation here of every third class by a program passing the other tests. In particular this result does not count all closed fixed classes or exclude a selector chosen by an external algorithm from the syntax of F.
+
+## 45. A bound on the first use of an input
+
+**Obstacle.** In §44 a new answer from a productive program would imply infinitely many answers. Can we certify that an actual program is productive and so force the answer S by §36? This section uses two closed tests. It needs neither an open proof at f nor estimates on the density of the events in §§35–40. It gives a stopping rule with an explicit failure condition.
+
+### A boxed stream
+
+Keep the Ω test of §44. Also use
+
+    box(x) = λz.z x,      B = λx z.z x,
+    K = λr t z.z (r r t),      Aᵢ = K K cᵢ
+
+with distinct closed normal tags cᵢ, for example numerals. Require r = p B A₁ … Aₘ to be B-fixed. The Aᵢ unfold to their own boxes. They are distinct. In a smallest join, pending calls have their literal last tags, exposed boxes give a smaller join and a pending call cannot be an abstraction. Thus the promise in §44 entails this test. The two closed tests suffice for the dichotomy there, since the alternative fᵈ(Ω R) would, by injectivity of B, give a B-fixed term headed by Ω.
+
+Choose **any** witness
+
+    r →* U,                  r →* box(U).                                  (85)
+
+Confluence supplies one since r = box(r). Give each syntax node of r its own letter. Mark the letters in the supplied inputs Aᵢ, including their descendants in the original syntax tree. A syntactically identical subterm elsewhere in p is not marked.
+
+Reduce to arbitrarily many successive boxes. Starting at zero, let eⱼ be the word on the j-th box binder, using the following convention for labels. All words are nonempty. The notation w·M prefixes w to the root word only. At an occurrence of a substituted variable having word c, insert c·N in place of the variable. At a contraction with application word a and binder word b put
+
+    ((λx.M)ᵇ N)ᵃ   →   (ab)·(M[x := N]).                                  (86)
+
+For background see J.-J. Lévy, [*Sharing in the Evaluation of lambda Expressions*](https://pauillac.inria.fr/~levy/pubs/88icot.pdf), 1988, §3, p. 186, consulted 15 December 2026. We use ordinary concatenation and **do not** add the binder label to the supplied argument. We need neither optimality nor a theorem identifying families of redexes.
+
+The words eⱼ are independent of the reductions. In detail, prefixing twice concatenates the prefixes, and substitution commutes with prefixing. Hence the ordinary substitution composition proof works, including at the root of a replaced occurrence. Take parallel β with (86) at a contracted root after parallel changes inside. A parallel step stays parallel when both roots receive the same prefix, by associativity at a contracted root. It is preserved by pointwise parallel substitutions, by this prefix property in the variable case and composition at a contraction. In the parallel diamond the only mixed case at a redex joins the two bodies and operands separately. Contract on the side retaining the root. Use substitution followed by prefixing by ab on the side which contracted. Two contractions use the latter construction on both sides. This proves confluence, and a displayed box prefix retains all its binder words through every continuation. Ordinary paths lift by (86).
+
+In the finite alternative p f a₁ … aₘ →* fᵈ aᵢ the **first** eⱼ containing a marked letter is e_d. In the productive alternative no eⱼ contains one. Indeed lift the open reductions before interpreting f and the aᵢ. Substitution of the supplied terms appends their own root words after the accumulated occurrence words. Each exposed application of B uses only its own letters and unmarked prefixes on the application and operator. The input itself at d supplies the marked binder of its first box. This argument allows arbitrary costs inside erased arguments.
+
+### Two linear maps from one finite proof
+
+Give U fresh node letters. Its box words wⱼ exist since U = r. Each arm of (85) supplies a map from the letters of U to nonempty words in the letters of r. Use the words decorating U itself on the first arm and its copy inside the box on the second. Call these maps α and δ, extended by concatenation. Then
+
+    eⱼ = α(wⱼ),                eⱼ₊₁ = δ(wⱼ).                               (87)
+
+Indeed applying a word map commutes with (86). Decorate U first with its own letters, reduce inside it, and apply either map. In the second arm the outside box is left untouched. Its own binder word gives e₀.
+
+Write [w] for the count vector of a word w. Put Eⱼ = [eⱼ]. Use rational matrices A,D with columns [α(s)],[δ(s)] at the same letter s. Columns may be discarded if they cannot be used for a transition **starting before** the first mark. For example start with the letters of e₀ except marks. Whenever every letter of α(s) is available, add all unmarked letters of δ(s). Iterate to closure and retain just the columns with all their α letters available. By (87) this retains every column used before the first hit, even for the transition into that hit. At every such step there is a vector v with
+
+    Eⱼ = A v,                  Eⱼ₊₁ = D v.                                 (88)
+
+Compute subspaces, starting with N₀ = {0}, by
+
+    Nₖ₊₁ = {D v : A v ∈ Nₖ},       N = eventual Nₖ.
+
+These form an increasing chain by linearity and monotonicity. Equality once suffices for termination. They measure which differences could grow out of zero in the linear calculation. Use the following **test and bound**.
+
+> If all vectors in N vanish at the marked coordinates, then a first hit, if finite, has index at most
+>
+>     b = dim((im A + N)/N).                                              (89)
+
+In particular, testing the first b+1 binders decides the §44 alternative in this case. There is no search for a conversion out of an infinite reduction.
+
+**Proof.** Modulo N the rule Av ↦ Dv is a well-defined linear map on the image of A in the quotient. Continue it linearly in any way to the whole quotient. Suppose the first hit is d. The classes of E₀,…,E_d follow this one map up to and including d. All entries before d have zero marked coordinates and the last has a nonzero one. Therefore E₀,…,E_d are independent modulo N. Otherwise take a dependence ending at entry j with nonzero last coefficient and shift it d−j steps. The last term then has a marked coordinate which the others and N lack. The first d classes belong to the image in (89), proving the bound. A first hit at zero works even if no column remains.
+
+The same proof works with counts of consecutive blocks of any chosen length k, padding on the right with a sentinel and counting one block per letter. The k-letter block starting at s determines the output blocks starting anywhere in α(s) or δ(s). Each following letter contributes at least one symbol. Use these columns in (88), marking blocks containing any marked letter. This is a finite test at each k.
+
+### Consequence for the candidate and a stress test
+
+Use §36 with the additional collection of programs passing the two closed tests and (89), with no mark through index b. Include any positive block length. This is effective by enumeration of finite witnesses. The proof above proves their productivity with all arguments free. Thus on one §44 operator every fixed output from such a program on **arbitrary closed inputs** must equal S. In particular this rules out these programs as the source of a nonreference descent in §44. It does not require the full promise there. Symmetric fixedness proofs at rigid names in [A119](symmetric-proofs.md#1-what-the-test-decides) supply both closed tests.
+
+A uniform fixed k cannot give an unconditional bound (89) for all programs. Use L = λg x.g (g x) and (Lⁿ f) a₁. The first hit is 2ⁿ. The installed syntax has O(n) nodes, so the bound at fixed k is at most O((n+1)ᵏ) regardless of the size of (85). The N condition must fail eventually for **every** witness at that k. This is a limitation of the count criterion. Ordinary evaluation succeeds on each such finite example.
+
+**Checks.** The [script](../experiments/overnight-coupled-r2/box_words.py) installs the open bodies directly, using I and K₀ as tags. It compares an independent closure machine with (86), checks both arms of (87) over 113 adjacent pairs, and checks erasure at 453 labelled contractions. The plain and changing-register infinite examples both pass the filtered letter test with b = 22. Dropping the support filter in an earlier run obscured the changing-register example. The first four squaring tests have first hits 2,4,8,16. Only the first passes. At n = 4 the dimensions are 7 and 8 for letters and adjacent pairs, both with a marked direction in N. No conclusion uses a negative bounded search. The six §44 fixture probes also still pass on the single-print shape.
+
+For the critical confluence step a temporary Lean 4.33.1 test via `lake env lean -j1 --stdin` with the base syntax checked erasure of the word-labelled parallel rule, its diamond and equality of the outer binder words reached from a single term. The three reports were `[propext, Quot.sound]`. The example with application [1], binder [2], variable [3] and input root [4] gave [1,2,3,4] without axioms. The linear bound, the program and the total count are outside this check.
+
+**Remaining issue.** Failure of the N condition may reflect a signed linear combination which is impossible as a reduction. It remains to certify all productive instances, or exhibit one which escapes the actual printer. There is still no passage from an arbitrary fixed point to a program with both closed tests.
