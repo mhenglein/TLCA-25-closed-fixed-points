@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Many costly steps.** [§47](#47-following-the-identity-in-the-protected-call) uses the source of the identity in a gate to handle unbounded numbers of rounds. In the examples the same work contributes to both the next recursive call and an extra entry. Every uncollapsed answer needs a cycle of possible charges in every proof of the stated form.
+
 **A test directly on fixedness proofs.** [§46](#46-applying-the-test-directly-to-a-proof-of-fixedness) now starts with an arbitrary fixed point. It can disregard charged reductions that never affect the binder of a selected pair. It also handles a moving argument in a second slot where the proposed open transition fails. Completeness of the test remains open.
 
 **A finite test for programs.** [§45](#45-a-bound-on-the-first-use-of-an-input) bounds the first use of a supplied fixed answer using two reduction paths at a closed test operator. It certifies some infinite runs even with a changing hidden argument. Repeated squaring shows why the bound needs a hypothesis.
@@ -2843,3 +2845,88 @@ The extra slot prevents the direct open transition X(v) = F[X(Q(v))] at fresh v.
 **Controls.** [direct_words.py](../experiments/overnight-coupled-r2/direct_words.py) runs the six ordinary and diagonal probes and checks 35 labelled steps. The protected call P fails both tests at the marked outside binder. The two moving calls give respectively two and four marked sites and pass as stated. The script checks the four fields with the small constant printer. For the second call it checks the printer's original K₀ output and explicitly substitutes the decoded auxiliary front at just that position. The self-referential enumeration itself is outside this fixture.
 
 **Gap.** This applies to arbitrary syntax, including proofs with no program argument to vary. It does not show that every X different from P admits a passing proof. In particular (91) can combine letters from visits to different copies. Nor is a retained letter proof of an actual opening.
+
+## 47. Following the identity in the protected call
+
+**Obstacle.** The root-only test in §46 has a one-round bound. Even a calculation which is copied into the next input **and** another printed slot can have many rounds. Here is a test directly on (90) with no such bound, including a family with unbounded numbers of actual gate openings in the chosen proof. It uses only the source of one abstraction.
+
+### Test and result
+
+Use the same join (90). Give each abstraction of X its own number. When reducing, an abstraction which survives keeps its number. Substitution copies numbers. Equivalently read the last letter of each abstraction word in (86). These numbers are stable under the parallel squares, including simultaneous substitutions. Use the same initial numbers on X in every path.
+
+Choose one field i. For each abstraction position in Uᵢ draw
+
+    s → z                                                                  (92)
+
+where s is its source number from the left path to W and z its source number on the right path X →* Uᵢ. These are positions in the distinguished payload only. The two numbers can differ even if the copies look identical after erasure.
+
+Allow any k paid parallel rounds on the left. In each round consider the operand of each contracted redex **before** the round.
+
+* If the operand is an abstraction, allow its number. More generally a displayed reduction of the operand by itself to an abstraction permits using just that resulting number. Keep outside variables free in this check.
+* Otherwise allow every number.
+
+Let b(s) count the rounds allowing s at least once. Require nonnegative integer ranks satisfying
+
+    ρ(s) ≥ b(s) + ρ(z)     for every arrow s → z.                           (93)
+
+Equivalently no directed cycle visits a vertex with positive b. Necessity follows by summing. Conversely take maximum total cost over walks starting at each vertex, using b on departures. Removing repetitions cannot lower that total. The test is finite.
+
+**Result.** One can add all successes to the same operator, retaining P ≠ S. Every closed X passing is S. There is a necessary condition on any remaining answer X ≠ S. In **every** such proof of fixedness and **each** choice of field there is a cycle of abstraction origins along which a paid operand remains possible. This does not infer that any of the steps really opens a gate.
+
+### Why the same number pays twice only under a restriction
+
+In a D display as in §28 put a number on each leaf G I. Take the number on the sole abstraction of the **operand** I. Transfer the display through the left path of (90). Ordinary steps in the templates preserve this number, since the entire closed leaf survives until its own redex is contracted.
+
+If a residual step opens this leaf, the original step must allow its number. Indeed the operand of a surviving redex has undergone only copies, substitutions or internal reductions, without being used as operator. If it already had an abstraction reduct with number s, that reduct persists as an option under substitutions, with its outer abstraction retaining s. Confluence with numbers, as in §45, forces s at the identity reached in the display. This argument allows reductions under binders before copying.
+
+Opening G I makes a pair. In each field the recursive call is
+
+    q D* D* q     with q replaced by that I.
+
+The first copy is consumed. The **last** copy is the operand in the new leaf G I after the two preliminary steps. Thus every descendant leaf in the continued display has the same number. Each parallel round raises a branch by at most one level, by §28. A leaf of depth l and number s can therefore have descendants at depth at most l + b(s) after the entire left path. One may also omit any chosen charges certified invisible by the all-entries test of §46, by starring just those charges. The same induction there works because it considered displays of all heights.
+
+### Adding the instruction without circularity
+
+Let M be the greatest rank. Use the §14 interpreter to print the literal
+
+    F^(k+M+1)[X]
+
+against S in list 0. Use ordinary literal pairs on these powers. The proof (90) suffices for fixedness, so the rows force X = S and all ends represent S before separation.
+
+Suppose P = S. Use the same minimum H over the actual outputs. At a new one project through the k+M+1 pairs. A cheaper end is impossible. We obtain a display on X in which **every** leaf of depth l and number s satisfies
+
+    l + ρ(s) ≤ H − k − 1.                                                  (94)
+
+If the right side is negative we are done. Otherwise transfer through (90). Before projecting we can use even the coarse bound k, so every leaf is at depth less than H. W is a literal pair. Its selected slot in field i must come from Uᵢ, since a print would give a cheaper witness. As in §46, keep the reductions in this slot and prepend X →* Uᵢ from the right. This gives another whole display on X.
+
+Each new leaf comes from an old leaf, possibly with several openings before the projection. If its number on the new display is z, we have s → z. Indeed its identity binder comes by copying an abstraction in Uᵢ. Starting the same reductions with the other numbers gives exactly the two origins in (92). Thus its depth l′ satisfies
+
+    l′ + ρ(z) ≤ l + b(s) − 1 + ρ(z) ≤ l + ρ(s) − 1.
+
+There is a decrease on **all** retained branches, despite arbitrary duplication in the original proof. Iterate, using (94) at every step. Finite displays are nonempty, giving a contradiction. The padding is important here. We used the coarse estimate before knowing that the relevant slot would actually give an arrow.
+
+### A computation which feeds both slots
+
+Here we use exactly the first print A(t) of §46, including the same C, P and F′. Write Pⱼ′ = (F′)ʲ[P], with P₀′ = P. For any m ≥ 1 let
+
+    Tₘ(s) = ⟨P₀′,⟨P₁′,…,⟨Pₘ₋₁′,C(s)⟩…⟩⟩,          t →* Tₘ(Pₘ′),
+    vₘ = ⟨I,Pₘ′⟩,       h(v) = π₀ v,              Q(v) = ⟨h(v),h(v) P⟩,
+    E(w) = h(w) (A(Tₘ(π₁ w))).
+
+Use zero-based pair projections. With the two fields of §46, write
+
+    Jᵢ(r,w) = λa.H₀(E(w), B₁(r r w) G₀),
+    N = λr v.(λw.⟨J₀(r,w),J₁(r,w)⟩) (Q(v)),
+    X(v) = N N v.
+
+All terms depend on m. In X(vₘ), first expose the application to Q(vₘ). Compute that operand to ⟨I,P⟩ and then to vₘ by unfolding P in m generations. In each generation take the two free preliminary steps on every current copy of P, then open all the G I redexes in one parallel round. Now apply the waiting abstraction once. Both fields have X(vₘ) itself in the distinguished position. Their front entries reduce to A(Tₘ(Pₘ′)), just as on the other side by one stage expansion and the displayed reduction of t. This is (90) with **identity** right paths X →* Uᵢ.
+
+The steps outside these rounds on the left are free. The application taking r has an extra operand. The abstractions taking v and w reduce under their binders to pairs with the five-argument loops in the fields, as in §46. Projecting either pair uses a single-binder pair head, projection with an extra operand and a vacuous binder or identity. Neither projection requires reducing the data Pₘ′.
+
+The charged identity in the first generation originates in the literal P in the **first N**. In all later generations it has precisely this same number s by the leaf calculation. In Uᵢ, both N's are copies of the **second N**. The only way for s to occur in Uᵢ is therefore in its last argument. Likewise a number from the initial vₘ can go only to a position in that argument. Give every abstraction in either initial N rank m, and all the others rank zero. All arrows out of s end at rank zero and b(s) = m. All arrows from rank zero stay there. This proves (93) for arbitrary m, hence X(vₘ) = S.
+
+For this proof the earlier all-entries test sees a star in the auxiliary front, because the already unfolded state was copied into the tag. The root-only bound of one fails at m ≥ 2. Also the proposed open transition to F[X(Q(v))] fails even on a closed control. At v = ⟨λx.P,I⟩ we have E(Q(v)) = P ≠ S. The common recursive payload cancels in the score of §3, leaving one excess occurrence of P. We do not exclude a different proof with a smaller cost or another transition.
+
+**Controls.** [origin_cycles.py](../experiments/overnight-coupled-r2/origin_cycles.py) verifies the three finite paths through m = 1,2,3 with 6,633, 10,531 and 18,919 different arrows respectively, checking (93) on all of them. The letter tests give failure for all entries and success for the root letters, before checking the number of rounds. At P itself, unfolding (39) gives a charged self-edge for the final I and violates (93) at every rank. The script checks this edge, 108 labelled contractions and the six standard and diagonal probes. It uses the post-decoding value at the same auxiliary slot as §46. A first test compared a pending tail to an already exposed one. The corrected test checks each first entry upon exposure and then the final tail. No general enumeration or lower bound on alternative proofs is checked.
+
+**Limit.** A charged cycle may come entirely from unused data. To settle the count by this route one must exclude, or otherwise handle, the possibility that **all** proofs have such cycles for a further answer. No equality to P follows just from a cycle.
