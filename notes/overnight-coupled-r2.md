@@ -20,6 +20,8 @@
 
 **Strongest positive test so far.** [§29](#29-all-choices-on-all-implementations-agreeing-at-closed-inputs) combines [changing inputs](#27-a-certificate-with-a-changing-input) with the [inert substitution lemma](#28-following-one-input-in-each-field). A single operator has **at least** two fixed classes. Every fixed pair on a selector graph, every pointwise choice even on an implementation agreeing at closed inputs, and the moving stream example give only the first class. A function taking only fixed values and attaining either known class is constant modulo β. An upper bound on arbitrary fixed points is missing.
 
+**When the new test must work.** [§37](#37-decidability-when-only-one-large-rank-is-needed-per-layer) covers one large rank per output, even with arbitrarily many low steps. [§38](#38-what-a-run-missed-by-the-test-must-contain) gives a quadratic lower bound on different records in a missed run. [§39](#39-a-single-infinite-chain-and-gaps-between-its-layers) gives an infinite chain of dependent contractions, and a bound on the gaps it would need.
+
 **A further extension.** [§35](#35-recognizing-an-infinite-run-from-two-head-steps) gives a finite certificate of non-normalization under one open equation. [§36](#36-allowing-any-effective-collection-of-infinite-runs) lets one operator send **all fixed outputs of any chosen effective list of productive programs** to S, while retaining P. It identifies an exact decision problem for covering the entire §33 family. This gives no bound on the total count.
 
 **How the answers can interact.** [§32](#32-when-a-power-of-f-can-be-passed-through-a-program) classifies programs commuting with F and attaining P at a fixed tuple. [§33](#33-a-decision-problem-with-just-two-free-variables) reduces one possible attack to normalization under a promise. [§34](#34-a-sharp-loss-of-predecessors-away-from-both-axes) shows why the two equations from §8 cannot directly give a third answer. Even four prescribed values force every pair of non-S inputs to lose predecessors within a sharp bound.
@@ -2078,3 +2080,150 @@ Indeed if 1 holds, enumerate the nonnormalizing terms by running the decision pr
 If normalization is undecidable, every one of these operators has infinitely many **different** answers already among T(F,P) under (55). Indeed a finite list of representatives would decide the same question by parallel search. If decidable, clause 2 concerns this family only. It does not represent arbitrary fixed terms.
 
 **Controls and remaining issue.** The first probes on the unchanged singleton shape in [event_paths.py](../experiments/overnight-coupled-r2/event_paths.py) check two standard and four diagonal fixed arguments. They instantiate the small printer, not the arbitrary enumerator or a universal fixed-point search. No global claim rests on this check. An actual choice with L as in the first example above is unconditional. I have neither a proof that the graph test finds every nonnormalizing solution to (55), nor a presentation of every fixed answer by such a T. These are separate gaps.
+
+## 37. Decidability when only one large rank is needed per layer
+
+**Result.** On the promise (55), there is an algorithm deciding normalization under the following additional promise. In the infinite case there exists a bound b such that, apart from finitely many layers, **each layer has at most one head step of rank greater than b**. The algorithm does not need b. A layer can have arbitrarily many other steps. In particular this covers at most one contraction between successive outputs. In all the infinite cases covered here, the two-event test of §35 succeeds with p = 1. Thus the unconditional §36 program with that test already sends all the corresponding T(F,X) to S for X fixed.
+
+### The rank and the comparison
+
+Use Peng's numerical labels, [v1, §3, equation (7), Lemmas 3.1–3.2](https://hexagonmath.org/pdf/2612.01327v1). Start all nodes at zero. For a head contraction with application label a and abstraction label r, raise the argument root to at least r+1 before substitution, and the result root to at least max(a,r+1). At a variable raise the replacement root to at least the variable label. The rank of that event is r. Continue after an output on the operand as it is. The rank refers to the particular term being run.
+
+Suppose T is infinite. We use two consequences of those lemmas.
+
+* The ranks are unbounded.
+* There is a constant c such that every sufficiently high event at layer l has a matching event one layer later with rank at least r−c. The earlier components equal the later ones with x replaced by f x.
+
+For the second consequence use the event in f(T(x)). Its layer there is l+1. Project by (55) into T(f x). The observation there is just the original observation with that substitution. For this last assertion, a head x would have terminated the original run. Head substitutions commute with installing f x up to bound names and the stated root raisings. No inserted part is demanded as operator. Thus the ranks of the matched steps are the original ones. The fresh name x causes no closedness issue in the projection proof, which transports open parallel reductions. One can also obtain c directly by a common reduct, taking a bound on the contracted ranks and the pointwise label differences there, as in that proof.
+
+### A contraction which produces a new rank
+
+Take the first head event of some very large rank r+1. Choose an earlier event e of rank r whose increment contributes to that abstraction label. Such an e exists. Before the first use of rank r+1 or greater, an occurrence of label r+1 must come from an increment at rank r, followed by copies and maxima. One can follow any contributing occurrence backwards. No rank can be skipped at its first appearance as a head step. Equivalently, propagate a separate bit from the head abstraction at e as in §35. The later abstraction in question must receive it. This bit implication follows by induction on the operations max and addition of one, following the chosen contribution.
+
+Write l for the layer of e. Choose r large enough that l and l+1 are beyond the exceptional layers and r−c > b+1. This is possible since each layer is finite. Denote the high match in l+1 by e′. The only steps above b in these two layers are e and e′.
+
+The record at e must have just **one** operand. If there were a further operand, the partial result of the contraction, with its root raised to r+1, would have to expose an abstraction to consume it, or reach a variable head. Raising a root persists at the root through head reduction. Consuming the next argument would therefore give another high event in this layer. At a variable head the only possible output is a bare f receiving precisely the untouched remaining operand. The chosen contribution would disappear there, with no further effect on the computation. Both cases are impossible.
+
+So write the event as (λt.B) A. The new bit on the whole result cannot reach any later head abstraction. It remains on the whole root until an output drops it. The contributing bit must pass by the argument A. Follow the head calculation with the argument temporarily replaced by a fresh z. There is a first demand for z as head, after h outputs. Indeed without a demand no copy of the argument contributes to a head step.
+
+The term A must have an abstraction reduct. A mark put just at its root can contribute to a later head abstraction only by reaching such an abstraction. Before a demand, its copies remain intact in the actual weak head calculation. Upon a demand on A, if it only reaches a variable head, either the computation stops or f emits its operand. In the latter case the mark at the head or the application root is lost. The same applies to all copies. Divergence on demand is incompatible with the infinite sequence of outputs. Thus at the **first** demand there must be a further operand. The abstraction reached from A then fires with rank at least r+1. This cannot be in layer l, so h ≥ 1.
+
+### Why the next match must use this argument
+
+Suppose e′ is not the contraction of that first demanded abstraction. It cannot come after it in layer l+1 by uniqueness of the high step there. Nor can it be an internal head contraction while exposing the demanded abstraction. Such a step would have the further operand waiting and hence at least two operands, whereas e′ has one. It must therefore occur **before** the demand. Run to that point with z still free. The operator at e′ cannot contain z. Here is the label argument for this assertion.
+
+* In the ordinary observation any subterm of positive root label has no dependence on a binder surrounding it. Weak head steps and output moves are at the outside, never under an abstraction. The two root raisings at a contraction mark terms with only the external names free. Inserting an argument under a binder avoids capture. An already positive subterm therefore cannot acquire a dependence on that binder. In particular all occurrences of variables bound in a state of this calculation have label zero.
+* Right after e in the calculation on z, every proper subterm containing z with label greater than b+1 must be z itself. The other previously high subterms inside B could not contain t. The whole root can also be high. Until e′, every further contraction has rank at most b. A newly inserted argument which contains z and was not just z cannot get a high root by that increment. An existing high application **properly inside** the term cannot contain z, so contracting it introduces no occurrence of z there. A high label at the whole root stays on the whole root or is dropped at an output. Substitution at a bound variable adds no positive label. These facts prove preservation of the assertion, allowing z itself its high bit or label throughout. In the actual filled calculation the same ranks hold until the first demand, since the filler has not supplied a head.
+
+At e′ the operator is a proper abstraction of rank at least r−c > b+1, proving the assertion. Its single operand must therefore carry any remaining dependence on z.
+
+Now supply a fresh argument to the operator of e′. The first demand on that argument occurs after exactly h outputs, by the component comparison with the first operator. In detail, the observation on (λt.B) z ends after h outputs at z with some operands. The operator comparison transports this finite head form by confluence and factorization. Replacing x by f x in the later operator cannot turn any earlier demand on x into a demand on z. It would still end at x, possibly after one more f, or get stuck at a head of the wrong arity. Thus the count h is unchanged. Substituting the actual later operand, which may contain z, cannot demand any z before those h outputs. But one output was already passed between e and e′. The old demand after h outputs would now take at least 1+h. This contradiction proves that e′ uses the marked argument. Its abstraction still carries the bit, even after exposing it by internal head steps. The two checks of §35 therefore both succeed.
+
+Race ordinary normalization against enumeration of these finite certificates, with the given proof of (55). In the finite case no false certificate is possible by §35. In the promised infinite case one is now guaranteed. This does not decide the additional promise itself.
+
+### Checks and a limit of the argument
+
+For a natural number m put m successive delays of the form (λw.U) x around r (I r), with w fresh at every step. Let D be λr.f applied in its body to this delayed term. Use T = D (I D). Then T = f T and x is erased by β. In layer j > 0 there are m delay steps, then j identity steps with an extra operand, all of rank zero. The final event has rank j. Thus even a bound on the number of steps per layer would be too restrictive to include this example.
+
+An independent match can occur **at arbitrarily large ranks** without the sparsity assumption. Using Q,C of §33, take
+
+    M = λr t u.f (u (r r Q²(t))),    D(t) = M M t,
+    T(x) = D(C(x)) D(Q(C(x))).
+
+Each layer of three contractions increments by one the powers of Q on both registers. Since Q(C(f x)) = C(x), (55) holds. The two register computations alternate. In layer j, starting at zero, the three ranks are floor(j/2), floor(j/2)+1 and j+2. The first two come from the r and t binders of the register now being exposed. The r supplied to its next copy carries one more than its current rank. The root of the entire **other** register was raised by the last u contraction, accounting for the third rank when that register next reaches its u binder. Marking the first head abstraction of a layer does not mark the first in the next layer. It does mark the first two layers later. Their component comparison works after x is replaced by f² x. The example therefore passes §35 despite the failed adjacent match.
+
+Run `python3 -B experiments/overnight-coupled-r2/head_ranks.py` for the [numerical and bit controls](../experiments/overnight-coupled-r2/head_ranks.py). I initially counted the delays after the wrong output and overestimated the growth of the first two ranks in the two-register run. The actual starts and the formula above use the layer in which the step fires. The corrected checks cover 30 sparse layers with m = 0,1,3 and ten layers of the alternating example, with 231 rank and 15 bit steps checked against 246 ordinary steps.
+
+**Remaining issue.** With more high steps, a fresh abstraction containing z can itself be raised to high rank before the next match. This invalidates the indicated independence argument. The two-register example is not a counterexample to completeness of the graph test. I have no bound on the number of intermediate high steps for an arbitrary promised T.
+
+## 38. What a run missed by the test must contain
+
+**Target.** The rank test in §37 can have many high steps in a layer. Even counting different records up to β overstates what these steps can do. Here is a necessary quadratic lower bound that also works after ignoring data irrelevant to the final x. This gives a second promise on which the algorithm from §37 terminates.
+
+Work throughout with an **infinite** T under (55). An event e leads to a later event u if the bit of §35, started at e, marks the abstraction of u. This is transitive. All subsequent bit operations are monotone and the observation on erasures is unchanged. With the numerical ranks from §37, a rank-R event ends a chain of R+1 such events, one at each rank 0,…,R. Trace the rank back through maxima, retained copies and root raisings until the increment at rank R−1. Repeat. At each chosen increment, its contribution to the later abstraction is exactly one of the ways in which the bit is transmitted.
+
+### How to count
+
+For a record A let G(A) consist of β-classes generated by its components using arbitrary expressions with no x except through these components. More precisely one may apply an arbitrary λ-term on fresh formal parameters and f to the tuple. This allows arbitrary closed terms and ignores components not used in the expression. The relation is on open terms with f,x as before and is closed under composition by substitution.
+
+Let t(A) be the **least number of head contractions until the next f output** among independently β-equivalent component representatives of A. The assembled terms all have the required next output by confluence. We need not have an algorithm for minimizing. Count one entry for the triple
+
+    (layer, G(A), t(A)).                                                   (63)
+
+Keep the layer, even if two triples agree otherwise. This count is at most the number of events, and also at most the number of componentwise β-classes counted separately per layer.
+
+Two facts are useful.
+
+1. If e leads to u **in the same layer**, then t strictly decreases. Choose a tuple realizing the minimum at e and take componentwise common reducts with the actual record. The head count to the next output cannot increase on reduction. This follows by projecting the observation as in §35 with all bits zero. The observation starting on the common tuple still has u by §35, and its actual record there is a componentwise reduct. It has already used at least the contraction at e. Thus t at u is strictly smaller.
+2. The substitution σₖ of fᵏ x for x reflects β-equality, even on open terms. No redex is created by putting this block at x. Every reduction lifts by the identical exterior steps and the result again has the indicated substitution. From the literal result recover the original by deleting the k nearest f's on the way out from each x. A join therefore gives a join before the substitution. Also t is invariant upon this substitution at an infinite record. One inequality follows by specializing the minimizing computation, which never demands x. For the other, take a componentwise common reduct of the substituted tuple and a minimizing tuple for its class. It lifts by the preceding argument. Before the next output the lifted computation cannot demand x since this is an infinite record. Head count does not increase from the minimizing tuple to the common reduct, giving the reverse inequality.
+
+### The count
+
+Fix a positive integer c large enough for the rank comparison **backwards** by one layer. Specifically by Peng's projection in the other direction, every event of rank r ≥ c has an earlier match one layer back, of rank at least r−c, with components equal to σ₁ applied to the later ones up to β. Use T(f x) as the source of the high event and f(T(x)) for the match. The observation with x replaced is the same as in §37. There cannot be such a high event in layer zero.
+
+Suppose §35 never succeeds, even allowing the weakened component test there. In any initial segment ending at an event of rank R, for **all** integers b ≥ 0 and k ≥ 0 with b+ck ≤ R there must be at least
+
+    (R−b−ck+1)(k+1)                                                        (64)
+
+different entries (63) among events of rank at least b.
+
+Take the final R−b−ck+1 vertices of the rank chain just described. For each vertex record it and k successive backwards matches. All these events lie in the segment and have rank at least b. We claim no two cells give the same entry.
+
+* For vertices originally in the same layer, a collision requires the same shift. For different vertices, t differed strictly before the shifts by fact 1 and still differs by fact 2.
+* Otherwise write A,B for the earlier and later original records, and i,j for the shifts. Equal final layers force j > i. Equal G would express every component of σᵢ A in terms of σⱼ B without any further x. Such an expression is σᵢ of the same expression in σⱼ₋ᵢ B. Cancel σᵢ by fact 2. The original events satisfy the weakened test with p = j−i since they are on the same chain. This is impossible.
+
+This proves (64). For instance take b = floor(R/4), k = floor(R/(4c)). The count is at least R²/(8c) for positive R. Hence an infinite solution to (55) with a sequence of these prefix counts divided by R² tending to zero at arbitrarily large ranks is recognized by §35. Even counting all events suffices when that larger count is subquadratic on such a sequence. The algorithm still only searches for finite certificates or a normal form. It does not attempt to check the asymptotic condition or compute the sets G.
+
+### A control with exponentially many addresses
+
+Take Q,C as in §33, and put
+
+    D₀ = λn w.w,       Dᵢ₊₁ = λn w.Dᵢ ⟨I,n⟩ (Dᵢ ⟨K,n⟩ w),
+    H = λr d t.f (d I (r r (λn w.d ⟨I,n⟩ (d ⟨K,n⟩ w)) Q(t))),
+    T(x) = H H D₀ C(x).
+
+All Dᵢ equal D₀ by β. Using C(x) = Q(C(f x)) after one output proves (55). At layer j ≥ 1, before the next three contractions of H there are 2(2ʲ−1) contractions traversing a binary tree. The two contractions at depth l < j use ranks j+1−l and j+2−l. At the root this is the preceding d argument raised on substitution. In the two subtrees their copies as operators keep their old labels. Raising the root of the right pending application does not raise the label of its operator. The subsequent H events have ranks j,j+1,j+2. These formulas follow by induction starting at layer zero, which just has the three H events.
+
+Even the first events at depth l have 2ˡ distinct records, since their addresses are different normal pairs made with I and K. Thus many **high** rank records remain if one counts just modulo componentwise β. On the other hand, throughout this traversal the argument carrying the pending computation is always convertible to the term at the next entry to H. Every operator is convertible to D₀ or I and all addresses are closed. Therefore the sets G coincide for these traversal records. The value t is uniformly bounded. Choose D₀ or I for the operator, and a term already headed by f for the pending computation, which exposes the next output. This uses at most two steps. Including H adds at most three more entries per layer. At the end of layer j the largest rank is j+2. The quotient count thus meets the subquadratic criterion. Directly the first H step also marks the first H step one layer later. The altered d and t operands meet the shifted comparison. This example has actual changing register syntax and arbitrary amounts of internal work.
+
+The extended [rank check](../experiments/overnight-coupled-r2/head_ranks.py) adds layers zero through six of this computation. It verifies all 120 traversal addresses against direct tree recursion, checks normality and within-layer uniqueness, and tests the ranks at both events per address. The combined counts are 492 numerical steps and 15 bit steps compared with 507 ordinary steps. No numerical run determines (63) for arbitrary terms.
+
+**Limit.** A long chain in one layer can have many distinct t values. Many layers can also pass before the next new rank. I have no general subquadratic estimate.
+
+## 39. A single infinite chain and gaps between its layers
+
+**Question.** Do the arbitrarily long chains used in §38 belong to unrelated finite pieces of computation? There must also be an infinite chain. This gives an obstruction involving only the sets G in (63), without counting separate steps of one layer.
+
+### Existence of the chain
+
+For **any** infinite observation of unary f outputs, not necessarily with (55), there are events e₁,e₂,… with each leading to the next in the sense of §38. We must justify this even if a single marked operand has arbitrarily many future copies.
+
+Here is an ordinal version of the bounded rank argument in [Peng, Appendix A](https://hexagonmath.org/pdf/2612.01327v1). Fix an ordinal κ. Give nodes labels at most κ. Replace raising by lowering, taking minimum at a root and on substitution at a variable. At a weak head contraction with abstraction label r choose **any** q < r. Lower the argument root to at most q before substitution, and lower the result root to at most q and at most the application label. A zero abstraction label forbids the contraction. Also allow moving to an immediate subterm, lowering its root arbitrarily. These choices do not need to be finitely branching.
+
+No infinite path of these moves starts at any finite labelled term. For completeness, call a term safe if it has no such path. Safety passes to subterms, to renamings and to a lowering of the root label. For renamings the shape of every move is unchanged. A root lowering can only limit the possible moves. For a head step under that lowering, the abstraction label and the available choices of q are unchanged, and the result has the corresponding extra lowering at its root. Safety of a **safe initial function** applied to a stack of safe arguments follows if all head moves on the full application give safe terms. Indeed a head move in a prefix extends to the same move under the remaining arguments. Its result at that prefix is a subterm of a safe term. Check the prefixes starting with the given safe function, from shortest to longest, for safety after child moves as well.
+
+Say a term is ready if after any renaming and root lowering, applying it to any finite stack of safe arguments with arbitrary application labels gives a safe term. A variable is ready. Renaming and root lowering preserve readiness. So does application to a safe argument, by adding it to the front of the stack.
+
+Substitution of ready terms in a safe term gives a safe term. Induct over the well-founded moves from that safe term. Use readiness at a variable, the body induction at a binder with the new variable mapped to itself, and readiness of the head at a variable spine with safe substituted arguments. At an application with a head redex, both immediate children after substitution are safe by induction. Each head move after substitution is the substituted version of an original move with unchanged q, also safe by induction. This uses composition of substitutions and commutation with root lowering, both by structural induction using associativity and commutativity of minimum.
+
+For each ordinal s ≤ κ prove by transfinite induction that lowering the root of **any safe term** to at most s makes it ready. For fixed s use another well-founded induction on moves of the safe term, allowing renaming, any further lowering and any stack of safe arguments. A head step inside the function uses the second induction, since the resulting function has root still at most s. Otherwise a head contraction uses the initial abstraction to consume the first supplied argument. Its chosen q is strictly below s. By the outer induction the supplied argument lowered to q is ready. The body is safe and stays safe after substituting that argument by the substitution result. Lowering this result to q makes it ready again, by the same outer induction. This treats the rest of the stack. Child moves are covered by the prefix observation, starting with the safe function. At s = 0 there is no second case. At s = κ every safe term is ready. Structural induction now proves all finite terms safe, using readiness of the function at an application.
+
+If the claimed infinite chain did not exist, order the events by the relation of leading to a later event and assign to each event the ordinal
+
+    h(e) = sup { h(u)+1 | e leads to u }.
+
+This is well-founded recursion in the direction of successors. Choose κ larger than all these ordinals. Start the observation with every node labelled κ and use q = h(e) at event e. Each choice is legal. Just before e the label on its abstraction is the minimum of κ and the values h(v) of earlier events v whose individual bits reach it. This follows by tracking a set of contributing events at each node. Lowering to h(v) inserts v and all minimum operations take unions at the level of sets. These are exactly the bit transports of §35. All contributing v have h(v) > h(e). At an output just move to the operand without changing the label. This contradicts safety. The infinite chain follows.
+
+### Consequence under (55)
+
+Take a subsequence of the chain with strictly increasing layers l₁,l₂,…, possible since each layer is finite. Each earlier vertex still leads to every later one. The j-th selected event has rank at least j−1, since each transmission from a step raises to at least its rank plus one before the contribution can reach a later abstraction.
+
+Suppose no certificate of §35 succeeds. Take any i and nonnegative k with
+
+    c (lᵢ₊ₖ − lᵢ) ≤ i−1.
+
+Move each of these k+1 records backwards to layer lᵢ by the comparison in §38. The resulting sets G there must all differ. Equality, even inclusion from an earlier shifted record into a later shifted one, gives precisely the successful comparison by cancellation in §38. In particular, if every layer has at most K distinct G, then
+
+    lᵢ₊ₖ − lᵢ > (i−1)/c      for k = K and every i.
+
+Summing over indices separated by K shows at least quadratic growth of these layer numbers along the chain. This works with arbitrarily many distinct t values per layer. Thus a uniform bound on G together with **any** such chain visiting layers of subquadratic growth along a subsequence gives another sufficient condition for the §35 search to succeed. Neither a bound on G nor a density conclusion about the infinite chain has been proved in general.
