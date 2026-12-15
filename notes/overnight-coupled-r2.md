@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**A test directly on fixedness proofs.** [§46](#46-applying-the-test-directly-to-a-proof-of-fixedness) now starts with an arbitrary fixed point. It can disregard charged reductions that never affect the binder of a selected pair. It also handles a moving argument in a second slot where the proposed open transition fails. Completeness of the test remains open.
+
 **A finite test for programs.** [§45](#45-a-bound-on-the-first-use-of-an-input) bounds the first use of a supplied fixed answer using two reduction paths at a closed test operator. It certifies some infinite runs even with a changing hidden argument. Repeated squaring shows why the bound needs a hypothesis.
 
 **Programs tested only on infinite examples.** [§44](#44-testing-programs-only-on-infinite-examples-with-distinct-inputs) removes the open-law assumption for a larger class of programs. They need only return a fixed point when the operator has infinitely many fixed classes and the supplied fixed inputs are distinct. At the candidate, a fixed result outside S and the supplied inputs would force infinitely many different classes.
@@ -2760,3 +2762,84 @@ A uniform fixed k cannot give an unconditional bound (89) for all programs. Use 
 For the critical confluence step a temporary Lean 4.33.1 test via `lake env lean -j1 --stdin` with the base syntax checked erasure of the word-labelled parallel rule, its diamond and equality of the outer binder words reached from a single term. The three reports were `[propext, Quot.sound]`. The example with application [1], binder [2], variable [3] and input root [4] gave [1,2,3,4] without axioms. The linear bound, the program and the total count are outside this check.
 
 **Remaining issue.** Failure of the N condition may reflect a signed linear combination which is impossible as a reduction. It remains to certify all productive instances, or exhibit one which escapes the actual printer. There is still no passage from an arbitrary fixed point to a program with both closed tests.
+
+## 46. Applying the test directly to a proof of fixedness
+
+**What changes.** No program on other operators, open fixedness law or decision on hidden data is required here. Start with an arbitrary closed X and a join witnessing its actual fixedness. The new test can disregard arbitrarily many paid steps by proving they cannot open a protected call in a display. A second version works even when a paid step reaches an auxiliary entry in the list. This matters at equality in the old bound of §14.
+
+**Theorem.** There is one F retaining §§41–45, in particular S ≠ P and (66), for which **every** X admitting either certificate below is S. Furthermore, after separation, the second letter test alone rules out X = P even with no cost bound. A proof failing either test gives no conclusion about the class.
+
+### What to check
+
+Use (86). Start with a distinct letter on each node of X. Supply finite reductions
+
+    X →* W ←* F[X]                                                         (90)
+
+with F[X] the literal pair, W a pair of finished templates, and on the right track the distinguished input in each field by §5. Write Uᵢ for the resulting payload and retain the two induced reductions X →* Uᵢ. Keep one distinguished position per field even if other payloads happen to agree with it. We may require the ordinary initial gates on the right to be removed first and the stages to advance by whole blocks, interleaving reductions in payloads. In particular all other payloads must be reducts of literal ends. Such a witness is available for any fixed term by confluence and completion from the right. The extra tests below need not hold on it.
+
+Decompose the left path into certified free steps and paid parallel rounds of §14 with the exemptions through §25. At the start of each paid round prefix a new letter * to the application node of **each** contracted redex, then use (86), developing inside first. Stars count as labels only, not as λ syntax. On each X →* Uᵢ use ordinary letters alone, starting from the same lettering of X.
+
+For a node s of a distinguished payload let α(s) be its word in the corresponding X →* Uᵢ and δ(s) its word on the left in W. Form a set R of letters by one of the starting rules below and close it under
+
+    all letters of α(s) in R     implies     add all letters of δ(s).      (91)
+
+Use every node of both payloads. **Pass if the star stays out of R.** The test ends on a finite alphabet.
+
+1. **All entries.** Start with all letters in W outside the two distinguished payloads, including the root. Any number of paid rounds is allowed.
+2. **Root only.** Start with just the letters on the root of W. Allow at most one paid parallel round, with arbitrarily many free steps before and after.
+
+For either success print F[X] against S at list 0. All data are finite and tested with the actual program as in §14. The added outer pair does not change the β-class. The ordinary row rule first makes the new end S, so the earlier conclusions on the ends and the open kernel still hold. There is no need to decide whether anyone has found the best proof.
+
+### Where a charged opening leaves its mark
+
+Display Dₕ(X) as in §28, with one selected slot in each field of every pair and G I at the leaves. Follow this display through the left path by the same residual squares as in §28. These squares work with (86), by the labelled diamond of §45. In using a square, keep the residuals of the chosen step or round, including when the competing path acts inside a copied operand. This is exactly the mixed case of that diamond. When introducing stars at an intermediate term, lift the current path from that term to its display again with the added prefixes. Erasing stars recovers the previous words.
+
+A displayed pair binder survives with its word, apart from possible additions of stars. The reason is that the wrapper of a selected payload moves intact, so the binder is never applied. A surviving step at a leaf G I can only be the root contraction there, since both halves are normal. It cannot be free. If a residual of a paid redex contracts there, its application word contains a star. A residual application keeps its old word, possibly with a prefix, including under substitution. By (86) the new pair binder then has a star. The display can be continued with the two recursive inputs and fresh G I leaves as in §28. The marked binder survives all later transfers. A single round adds at most one level along any branch.
+
+It follows that if the resulting display reached from W has **no star on any displayed pair binder**, the original height bound h still holds there. In particular we do not try to infer a cost merely from the presence of a redex in an argument.
+
+### Why the finite calculation suffices
+
+Suppose P = S and choose the least height H on the printed outputs as in §29. At a new output, projection of the literal F[X] gives D on X at height at most H−1. Indeed the alternative is a literal end at that smaller height. Write d for the least height on X, so d < H.
+
+In test 1 consider every display on X, at any finite height. In test 2 consider just displays at height at most d. Transfer the considered displays through (90). We claim that every displayed pair binder on the W side of each transfer has all its letters in R. Also, before transfer its word on X has all its letters in R.
+
+Prove this together by induction on depth, starting at the outside pair. For a pre-existing pair the ordinary word is unchanged, by the squares above. Thus it suffices at each depth to check the W side, allowing also pairs newly opened there. At zero use the word at the root of W. Now follow the first selected slot in its field.
+
+* In test 1, if this slot comes from anywhere except the distinguished payload, all its letters come from the initial exterior set. This includes new prints created after W. Replace the two distinguished payloads by fresh names and complete the same stage blocks. Each travels inside its own wrapper exactly once, never supplying code or an argument to another payload. Hence all the rest, with any further internal reductions, only uses the exterior letters.
+* In test 2 the transferred display has height at most d+1. A selected payload outside the distinguished one would give D at height at most d on a literal end, impossible. This is where the one-round hypothesis is used.
+* In the remaining case the chosen occurrence descends from Uᵢ. It carries a display obtained by reductions in that payload. Its words are obtained by replacing each fresh node letter s of Uᵢ by δ(s). No outside prefix enters the payload itself, since the **whole wrapper** is the travelling operand. The same reductions preceded by X →* Uᵢ on the right give a display on X, with α(s) instead. It is a considered one, in test 2 because its height is at most d. The binder under consideration occurs there one level earlier. The induction hypothesis gives all the letters of its α word. Concatenation and (91) give the whole δ word, as required.
+
+This proves the claim without assuming that two different reductions select the same slot. Hence no leaf opened in transferring a display of minimum height d. We have D at height at most d from W. Since W is a literal pair, d = 0 is impossible. Otherwise projection gives D at most d−1 on an end or on Uᵢ and hence on X. Both contradict minimality. This proves separation. The old instructions use their own proofs at H unchanged.
+
+For the last assertion of the theorem now suppose X = P with P ≠ S established. Consider all displays again. In the second bullet an end cannot have D at **any** height since it represents S. Thus the root-only argument goes through for arbitrarily many rounds. The same minimality argument at d proves that no such proof can pass. This last version cannot simply be added to the printer. Using P ≠ S inside the separation proof would be circular.
+
+### A test with a moving argument in a second slot
+
+Here is a concrete distinction between the rules. Use the shared fields Mᵢᴵ in (39). Write F′[x] for their literal pair and retain the actual three-step reduction P →* F′[P]. Set
+
+    C(x) = B B x,       B = λr x.⟨x,r r F′[x]⟩,
+    t = C(P),           Q(v) = ⟨P,v⟩,             u = ⟨P,C(F′[P])⟩.
+
+Then t →* u in two steps and Q(t) →* u in three, the last one at the actual G I inside C. Define
+
+    D′ = λr t q.⟨M₀ᑫ(q r r t q),M₁ᑫ(q r r t q)⟩,
+    A(v) = I D′ D′ v I.
+
+Reserve the **first** print P₀ of both lists for A(t), paired with S. This one instruction is compatible with all previous tests. It has an ordinary fixedness proof by the four steps A(v) →* F′[A(v)]. These steps are free. Before the last there are extra operands, and in the last the first field's inner bound head q has four operands instead of three at the input. This prevents agreement with (39) by §21. At minimum H a display on A(t) would therefore give one on A(t) or an end at smaller height. Its link forces S by the old rows. The literal program computes the syntax from its own index as in §14, leaving all other instructions at later indices.
+
+Write Bⱼ and Hⱼ in the notation of §3, using the appropriate list in each field. At the stage variable a take
+
+    Rᵢ(x,v) = λa.H₀(A(v), B₁(x) G₀),
+    N = λr v.⟨R₀(r r Q(v),Q(v)), R₁(r r Q(v),Q(v))⟩,
+    X(v) = N N v.
+
+All occurrences mean literal insertion. The two head steps of X(v) are free. The first has another operand, and the next already has the five-argument loop in the first field before v is supplied, giving the no-hit test in §22. On X(t), use the common u in each of the four copies of Q(t) after these steps. This gives a pair W with distinguished payloads X(u) and with two other slots A(u). On the right expand each ordinary field once, reduce its first print to A(t) and reduce the state t to u in both slots. Thus (90) holds, proving fixedness. On the left the four G I contractions form one disjoint round.
+
+The exterior set in test 1 already contains stars in A(u). Test 2 passes. In X(t) give the nodes inside the last argument t a separate part of the alphabet. The outer pair binder uses none of them. In each X(u) the α words at positions in u use **only** this part, by the two steps inside the original t. The δ words at every other position of X(u) contain neither letters of t nor stars. Thus (91) never adds either. Dropping the auxiliary slot and using the ordinary stage B₀(x) in each field gives the simpler moving call. Both tests then pass, since the only copies of t on the left are inside the two distinguished payloads.
+
+The extra slot prevents the direct open transition X(v) = F[X(Q(v))] at fresh v. Every reduct of A(Q(v)) still contains v. Otherwise minimize the size of a v-free endpoint over reductions of A(t′) for all reducts t′ of Q(v). The normal half D′ carries the tag through each pending stop, and t′ retains v. At exposure mark the entire wrapper a A(t″) in one field, with t″ a reduct of t′. This wrapper cannot supply a binder and must survive at least once in the given endpoint. Indeed replacing it by a fresh name before reduction still permits the exterior computation. If the name disappeared, confluence with the ungated initial stage would contradict the single-use calculation of §5, since every completed descendant of that stage retains the name. Thus there is a strictly smaller v-free endpoint from A(t″) inside a surviving wrapper, impossible. The auxiliary value therefore cannot equal the closed S openly. In the comparison of the two templates the common X(Q(v)) contributes the same weight on both sides. Giving weight one to the class of the auxiliary value and zero to every other class in §3 leaves an excess of one on the changed side. This excludes that open transition, without excluding all other possible certificates for the closed answer.
+
+**Controls.** [direct_words.py](../experiments/overnight-coupled-r2/direct_words.py) runs the six ordinary and diagonal probes and checks 35 labelled steps. The protected call P fails both tests at the marked outside binder. The two moving calls give respectively two and four marked sites and pass as stated. The script checks the four fields with the small constant printer. For the second call it checks the printer's original K₀ output and explicitly substitutes the decoded auxiliary front at just that position. The self-referential enumeration itself is outside this fixture.
+
+**Gap.** This applies to arbitrary syntax, including proofs with no program argument to vary. It does not show that every X different from P admits a passing proof. In particular (91) can combine letters from visits to different copies. Nor is a retained letter proof of an actual opening.
