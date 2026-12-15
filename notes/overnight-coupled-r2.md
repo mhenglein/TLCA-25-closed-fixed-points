@@ -12,6 +12,8 @@
 
 **Sharing the program.** [§21](#21-sharing-the-generator-still-leaves-infinitely-many-solutions) rules out two for a second design. It removes the whole family from §15. A tag kept in a running list under the gate gives infinitely many new solutions, even with tests of any finite head prefix. The proof allows arbitrary reductions before opening the gate.
 
+**Current candidate.** [§22](#22-a-finite-test-for-an-already-running-list) excludes all those running calls by tracking dependence on a substituted input in a finite proof. [§23](#23-five-levels-force-a-single-gate) proves that any individual contraction which still lacks a free certificate and represents five nested applications of F must be the protected gate up to β. Four applications do not suffice. This leaves the cost of work inside arbitrary arguments unresolved.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -1357,3 +1359,107 @@ For either competitor V, equality would give a least comparison budget from an a
 **Control.** The [shared gate script](../experiments/overnight-coupled-r2/shared_gate.py) uses the small constant-print fixture. Run `python3 -B experiments/overnight-coupled-r2/shared_gate.py`. It checks Curry, Turing and four diagonal terms, sixteen bound heads, eight shared fields, retention through twenty-four block boundaries, six active fields and eighteen blocks before the identity is supplied. Restoring seventy-two successor operands gave literal equality with the ungated stages, with 917 head steps overall. No universal printer, inequality or upper bound is tested by this run.
 
 **Next question.** Can a finite test distinguish an already running body from the normal variable head predicted by the gate, *when* installing the gate is known to give a real list? Nontermination on an arbitrary open input has no such general decision procedure. The list's recurring head computation gives extra information.
+
+## 22. A finite test for an already running list
+
+**Question.** In §21 the open label body diverges even before q receives I. Is this distinguishable by a finite certificate when we have a proof that the installed program reaches an actual stage? It is. The following test uses any given finite reduction to that stage, including reductions inside arguments.
+
+Use weak head reduction, stopping at the first binder or a variable with any operands. Write †U for a unary mark. Its erasure is U. To transport marks through an ordinary reduction on the erasure, lift the specified steps, looking through marks to find the redex. Reduce at all depths with the rule
+
+    (†ᵏ(λx.M)) N   →   †ᵏ(M[N/x])                   (k ≥ 0).                (41)
+
+Marks surrounding the application itself remain outside. Substitution copies or erases marks in N and keeps marks surrounding occurrences of x.
+
+**Observation.** Delete each outermost †U to a single fresh free name d, ignoring U. Ask whether weak head reduction reaches d with any number of arguments. This answer is invariant under (41), even under arbitrary binders.
+
+For k = 0 this follows from ordinary β and invariance of the variable head by head factorization and confluence. A step below a mark has no effect on deletion. For k > 0 outside other marks the deletion changes one d V to d. Either the head calculation of the enclosing context never demands that site, or its first demand gives d in both cases. More explicitly, put an extra fresh variable at the site and run weak head reduction. Before a demand on that variable the identical steps work under either filling. On demand both give head d. This includes copying, erasure and arguments V mentioning local names. It is important to put the k marks **back on the result**. For example (†I) I would otherwise change a hit to a binder.
+
+Call an unmarked term a loop here when it has the form
+
+    H J U V W R                  with any additional operands,
+    H, J each of form   λf g t y z.f f B C D E.
+
+The four trailing operands in either body are arbitrary and can differ. The first block calls J with J as its first argument and each later block does so again. An ordinary finished stage is such a loop. A nonempty tail has an extra operand, and the empty tail expands to one. This syntax only tests the arity-five loop.
+
+On a marked version of the displayed term, check the application spine including extra applications, then in **both** H and J check the five binders, the five body applications, the head f and the first-argument f. A mark on one of these nodes means a hit. A mark elsewhere is immaterial. Indeed the first block needs the outside spine and H down to its operator f. The second uses J, with the copy of J passed through the first argument of the body of H. The third needs the first argument of the body of J too. In the absence of a hit the same sequence of operator and first-argument nodes repeats forever. Under deletion the ignored operands may now contain d, but none ever supplies the operator or the next copy of it.
+
+**Decision on the promised inputs.** Given an open expression U, a simultaneous substitution σ, and a reduction of Uσ to such a loop, mark each inserted term at its root before transport. One can include the identity substitutions on all remaining free names. Then U has **no weak head form** iff the displayed test finds no hit. In that case no simultaneous substitution in U has a weak head form.
+
+In fact when marking all free names the initial deletion simply identifies those names with d. The expression U cannot expose an abstraction since Uσ would do so and cannot then equal the loop. A variable head in U is exactly a head d after this identification, by lifting the calculation one step at a time. Conversely if U never exposes a head, the same infinite head steps persist at every substitution. To test a subset of the names, the same reasoning detects a demand on that subset, leaving the other names distinct from d. No decision procedure on arbitrary unsolvable terms has been used.
+
+### A check on the argument of a marked abstraction
+
+The question for Lean was whether the replacement of d V by d above remains valid when V depends on intervening binders. Use [WeakHead.Path](../formal/FrontierResearch/WeakHead.lean) and let `hit d m` mean that some endpoint of such a path from m has head variable d with arbitrary arguments. Take the compatible relation `Rel d` with identical variables, pointwise applications, abstraction using `Rel (some d)` under the binder, and the two directions of `app (var d) v` versus `var d` for arbitrary v. A temporary test checked
+
+    hit_iff (a : Rel d m n) : hit d m ↔ hit d n.
+
+The proof mirrors each weak head contraction by one on the other side, using substitution which preserves d. It also checked the instance inside a binder with an arbitrary open v and a negative control at an abstraction. Lean 4.33.1 accepted the test on the two source modules through WeakHead via `lake env lean -j1 --stdin`, omitting the project import line. The axiom report for `hit_iff` was `[propext]`. The transport, finite loop predicate and application below are ordinary proofs.
+
+### One more certificate in the program
+
+Return to the shared target G*, I of (39). Add the following to the tests in §21. At a node reached through matching bound heads and binders of the normal target, allow a finite reduction to exhibit the test above on the actual subexpression, treating its enclosing names as free. Accept a **no-hit** witness. One may stop under any number of matching initial binders, including before an expected binder. The actual subexpression can never reduce to the required normal subtree after any substitution. A visible normal subtree under the matching heads cannot be erased by further reduction. Thus this is a sound free certificate. The certificate includes the substitution, the finite reduction and all positions needed to check it. There is no oracle. The predicted normal target is constructed from program syntax alone as in §14.
+
+Call the resulting operator F again, always with its own printers. P* ≠ S, the cycle test and the conclusion about all selector graphs follow exactly as in §21. This time **all** Zₜ of (40) equal S. The body of either field of Gₜ at free q is already a loop. Use identity substitutions on the free names. No one of them is a head or first-argument f on the recurring path. Thus the last gate costs zero. Take as cycle vertex the literal pair **after** the last gate. Its first field reduces for free to the ordinary stage on Zₜ, using only the two steps on each changed successor operand. Advance the inserted Zₜ by the three free steps to the same vertex. The right side of the comparison removes the ordinary I gates. This is a one-edge certificate of cost zero. All uses of the active lists here are with the new printers. The distinctness proof in §21 was for the earlier operator.
+
+## 23. Five levels force a single gate
+
+Use the §22 operator. Call a redex A B **unrecognized** if there is no finite certificate of exemption for that redex in isolation. Here A starts with an abstraction. This definition does not count the optional exemption for having an extra operand. It allows all reductions in the two parts provided by the finite tests. In particular it does not assert that a procedure for recognizing failure terminates.
+
+**Theorem.** For any such redex, even with free parameters, and any closed Y,
+
+    A B = F⁵(Y)  openly,   A B unrecognized
+      implies   A = G* openly,   B = I openly,   Y = P*.                     (42)
+
+Conversely G* I has these properties at Y = P*. Thus every redex presenting a whole fixed point other than P* admits a finite exemption. Five cannot be replaced by four for the tests just specified. This is a statement about **one** contraction. It is not yet an upper bound on the number of fixed classes.
+
+### Reduction to holes
+
+Follow the two finite normal targets G*, I by head reduction of A,B. At an expected binder expose one binder if possible and continue. At a variable with its arguments use the whole application spine, matching the head and number of operands before entering each operand. An actual extra binder or incompatible bound head would give a finite test. If the head belongs to the free parameters of A,B, stop there and mark the entire remaining expression as a hole. Use fresh names so these parameters are never captured. Also stop with a hole wherever the corresponding subexpression has no weak head form. This description is by cases, without claiming an algorithm to locate such holes. The finite number of successful head reductions gives actual reducts of A,B of the shapes G*, I with disjoint subtrees replaced by holes. Cuts may be under a proper prefix of a binder sequence. They do not split a variable-headed spine between its operator and the last operand.
+
+The following facts about these holes will be used.
+
+* At every subsequent substitution of the program's own binders, with the original external parameters still free, no hole can expose an abstraction or an internal bound head. A free parameter head stays free. In the other case absence of a weak head form persists. Neither kind of hole can reduce to a **closed** term in normal form, or to normal code using only the required surrounding bound names.
+* No instance of any hole can reduce to a stage of a finished forest or a tail there. A free external parameter cannot head such a term. For a hole without weak head form, such a reduction, expanding the empty tail once if necessary, would give the no-hit certificate of §22 at the cut. One can close additional local names before the test since the loop uses only the two generators' own bound heads.
+* In a reduction to a pair of finished fields, or to one finished field, every surviving hole lies inside a payload. To see this, mark each whole hole. It never supplies a binder. Other contractions preserve its description by substitution, copying or erasure, and inner reductions keep a reduct of that instance. It cannot cover any binder or required bound head, any part of the normal code, or a proper spine prefix which can reach a binder. The only remaining positions outside payloads are stages or tails, excluded above. Therefore one can replay the **exterior** reduction with arbitrary changes to the holes, even with their original normal subtrees using the local binders. The result has the same filled template except possibly inside payloads. This assertion does not require the payloads to keep their values.
+
+These facts concern only the untouchable parts in the displayed reduction, not arbitrary replacements in the program. In particular they let us test **one** cut at a time. Fill every other cut by its corresponding ordinary syntax and put a fresh variable z at the selected cut. If a finished shape becomes impossible, that cut could not have been present.
+
+### Which parts of one field are forced?
+
+Here is the check for a single layer. Its two fields have the form in (39), with arbitrary inputs xᵢ at the two indicated positions. We require the pair to be convertible to F(U), with the equalities open in any surrounding names. Allow the described cuts in the outside pair, the gate operand I and the fields. Apply the previous observation to a finite reduction to finished fields, available by confluence and §3. All the following single-cut tests use the same original binders, with fresh z.
+
+1. Losing a necessary outside binder or the pair head prevents the required pair. A cut of I or its body makes a demanded q call stop at z. A cut of the field or its body does the same. Within the call q R f g use R = λu w.u u w o (a xᵢ) (w u w o). Cutting either binder of R or the entire body prevents the first stage. A proper cut in a variable-headed body leaves its head and arity as written.
+2. A cut in either normal generator gives a normal generator containing z. At every completed root block the first two operands must be the original f and g. In detail, here the entire code except the single cut has been restored. The application starts with the same f in operator and first-operand positions, possibly both changed. A changed f whose cut removes a binder or the headed body stops at z. Otherwise each block has five steps and its head and next first argument are the supplied f, unless the argument occurrence was itself cut. In that case the next operator or its next first argument is z. A cut of a forwarded g or index likewise leaves z in the corresponding slot or the generator code. At any five-operand boundary able to match a finished stage the unaltered first two operands are required. This excludes a cut anywhere in the generator syntax. The same reasoning with ordinary generators excludes a cut of the first u or w **operand** in R or any part of the initial index o. These slots are passed on unchanged.
+3. Cutting the wrapper a xᵢ as a whole leaves z in a payload position where a headed wrapper is required. Moving it into the tail does not repair it. The first-payload argument of §5 follows this very wrapper through a finished target. In the initial tail w u w o a cut of the entire call leaves z where a terminal or nonempty tail is required. With a cut of one operand, before expansion the three-operand tail cannot be the required literal terminal. After expansion its first child is a stage on the supplied f, g and successor index. Cutting u stops that child at z, cutting w puts z in its g slot, and cutting o puts a normal term containing z inside its successor. None can reach the required finished child. The old tail itself is retained under any new items from root blocks.
+
+This leaves **only** the inputs xᵢ. With the actual holes there, the outside syntax is now ordinary. Each field equals Lᵢ(xᵢ) after the displayed reductions with the actual substitutions made in xᵢ. By injectivity on open payloads in §3, xᵢ = U, in the respective open contexts. There is no assumption that U differs from S. When it equals S, all offsets and all payloads denote S.
+
+### How long a missing argument can stay hidden
+
+Use the outer check on A B with actual output F⁵(Y). It gives the ordinary syntax outside each q D* D* q and fixes B. Work in each field with the enclosing names still open. A cut of the entire input is impossible because the input now equals F⁴(Y), which has a binder. The leading q takes the supplied I. After the identity step write the remaining input as
+
+    d e j = F⁴(Y),           d,e of shape D* with possible cuts.
+
+Here j is I if the final q was retained and is a whole hole otherwise. Neither d nor its body after the first binder can be a whole hole. Thus it can take its two arguments. The one-layer check on this application forces j to be uncut and all of d except its two inputs q r r q to be ordinary. For each input the result is F³(Y), so neither the whole input nor its first r can be cut. We obtain
+
+    e e′ j′ = F³(Y),
+
+where e′ is e or a whole hole and j′ is I or a whole hole. Apply the same check to e in operator position. It forces the last I, and all of e except its inputs q r r q. These now have value F²(Y). The first r must have been retained and its filling e′ must reach a binder, so e′ is e. This already eliminates the possible cut of the **second** r in d. The remaining call in each field of e has the form
+
+    e e″ j″ = F²(Y),
+
+with e″ again e or a whole hole. The next check forces j″ to be the uncut I. Each new input has value F(Y), so its operator, the supplied e″ in the first r position, must reach a binder. It follows that e″ was e. This eliminates the last possible cut of the second r in e. This reasoning takes place in all fields, not just along one branch. Using a hole more than once or letting it refer to a local name does not change either exclusion.
+
+No cuts remain. The original A,B therefore reduce to G*, I respectively. The assumed equality and injectivity of F give Y = P* by cancelling five times. Conversely the actual redex G* I has no exemption by soundness and its value is fixed. This proves (42).
+
+**Two failed shorter bounds.** I first expected three levels to suffice, since at the third level both halves have been used as operators. The second occurrence of the recursive parameter can still be missing. Let e be D* with both inputs q r r q replaced by q r Ω q. Let A be G* with both inputs q D* D* q replaced by q D* e q. The only missing pieces in A are Ω at places expecting r. These have no incompatible visible head and cannot pass the no-hit test. They are closed, every reduct is literally Ω and the test uses the five-operand loop. Above them the matching variable heads and binders are unchanged. The two initial binders remain used, A has no normal form and I is the correct operand. Yet
+
+    A I = F(D* e I) = F²(e e I) = F³(e Ω I) = F⁴(Ω Ω I).
+
+The last input cannot reach a binder. Injectivity of F shows that A I is not in the image of F⁵. This example defeats both three and four levels. A cut of the **first** r instead would give just three levels. Taking e to be Ω itself gives just two. These are tests for this particular family of finite certificates. For example, a separate certificate for the literal Ω would remove the displayed obstruction.
+
+### Checks and gap
+
+Run `python3 -B experiments/overnight-coupled-r2/head_marks.py` with the [marked reduction control](../experiments/overnight-coupled-r2/head_marks.py). The fixture checks the six standard and diagonal probes again. It transports marks through erasure, duplication, an open argument and a contraction under a binder. It also checks the failed rule which would discard an operator mark. Among 128 tested single positions, 29 gave an early hit and 99 passed the finite clear-loop predicate. At the latter positions the separate weak head run only reports **unknown** after its budget. It cannot substitute for the loop proof. Further controls check the two-, three- and four-level counterexamples and the ordinary five levels, for 34 field comparisons. The run gave 885 ordinary head steps and 136 marked contractions. It does not decide absence of all possible certificates.
+
+**Remaining gap.** Any closed fixed X other than P* reaches its first binder by free steps. Every preceding head contraction with a further operand is free by §21, and every isolated one contracts a whole representative of X, hence is free by (42). The same holds for a presentation equal to X with parameters free. A fixedness proof also compares the bodies *after* that first binder. It may spend a round inside a component which, considered on its own, need not represent a fixed point or even lie in the image of F⁵. The theorem does not give a small cycle budget for all these steps.
