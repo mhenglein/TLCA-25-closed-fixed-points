@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
-**Unbounded substitutions in every proof.** [§55](#55-a-necessary-unbounded-substitution-in-every-proof) adds one prescribed entry to the joining map in (104). Exactly two classes admit the §51 first proof test, now including all its mismatch and depth rules. Infinitely many more need a step which can specialize to the protected redex at arbitrarily large depths, in **every** proof of form (105). Only S lies on a selector graph. This is a different operator from the one in §§51–52.
+**Unbounded substitutions in every proof.** [§55](#55-a-necessary-unbounded-substitution-in-every-proof) adds one prescribed entry to the joining map in (104). Exactly two classes admit the §51 first proof test, now including all its mismatch and depth rules. Infinitely many more need a step which can specialize to the protected redex at arbitrarily large depths, in **every** proof of form (105). Only S lies on a selector graph. [§56](#56-trying-the-test-without-a-third-entry-of-the-answer) restores the two original fields by reserving a nonfixed print instead. Both differ from the literal program of §§51–52.
 
 **One exceptional step is enough.** [§53](#53-testing-the-restriction-on-movable-arguments) tests a restriction of §51. It keeps the selector conclusion of §52. Exactly two fixed classes have a proof using only permanent names or extra operands. Infinitely many others need exactly one exception at best. The stronger rules of §51 collapse this family.
 
@@ -3668,3 +3668,55 @@ Use the one occurrence of A in t on the left before copying. Prepare the gate wi
 The specific Lean question was whether parallel β can move an occurrence of a variable qualified at rank ≤ k into a closed entry at position j ≥ k. A temporary test used a marked copy of the [base syntax](../formal/FrontierResearch.lean), marking variable occurrences with one bit. For an application, the operator receives no new qualification. The operand receives the successor of the rank of the variable head of the operator, if present. At an abstraction extend the context with the current qualification and retain it down consecutive binders. Good requires every marked variable to have rank ≤ k. Substitution at a marked variable with a qualified name keeps the mark on the substituted variable. In a β-contraction the discharged binder cannot be so marked, since the operator has no initial qualification.
 
 The test checked erasure to the original parallel rule, preservation of Good, and that a closed first operand after j right turns has no mark if the incoming rank is absent or ≥ d and k < d+j+1. A marked identity in the first pair at initial rank 0 works at k = 1 and fails at k = 0. The initial version needed explicit constructor universe binders and removal of a redundant generalization. Lean 4.33.1 via `lake env lean -j1 --stdin` reported `[propext, Quot.sound]` on erase, progress, late and cannot. Combined stdin SHA-256 was `2a7154d2addd28dd5c910db4856d2f69a618579a2e470584068018fea02f12bc`. The specialization, integer estimates, class counts and selector proof remain ordinary arguments for review.
+
+## 56. Trying the test without a third entry of the answer
+
+**Question.** Can the obstruction in §55 occur in the two original fields with no third test component in T? Use the syntax of (103)–(104) as written in §51. Change only what is printed. Reserve level zero for the same ordinary stream t from §55 on both sides of each link. Use the original program at the positive levels, with all proof checks referring to this new code.
+
+This is a test of one extra **nonfixed** listed class. S should be the only listed *fixed* class. Check that a slot at t cannot exchange places with a genuine answer when a selector input is changed. Then insert the shifting data at the first slot after a root expansion and test whether an arbitrary completed join still detects them. Failure to exclude an exchange, or reliance on a particular order of expansions in an arbitrary join, would invalidate the proof. This leaves the stricter version printing only S in §§51–52 as a separate question.
+
+### Result
+
+The program just described has the full conclusion of §55, including the arbitrary substitution statement. T is now exactly
+
+    T(u,v) = λc d s.s c (u (c d)) (v (c d)).
+
+There are still just two coordinates and now just the old two label fields following c. This locates the obstruction inside the lists themselves. The price is t as a nonfixed listed value. At each word E the listed classes are precisely S E and t, and only S E is a fixed answer evaluated at E. The term t has one binder followed by a variable head with two operands. Every fixed answer at a word has two binders before the variable head.
+
+Take t, A, Q, W′, g, the intrinsic readings and the rank lemma from §55. Use the original normal code of §51 with a special level-zero output. This can be printed via the constant function λc.t installed at E, or directly with the normal level test in the fixture. The positive-level decoder stays guarded at a variable index, with the same side and word in the successor. All earlier syntax is rebuilt, in particular the body in the substitution for z in §55.
+
+### The slot calculation
+
+After both row links and both links for general outputs, every positive-level output denotes S as in §51. The new level-zero link is redundant at every word, so the open kernel is still β. In a finished label at level zero representing the initial label on a fixed answer X E, the number of t slots is **exactly the number of nonempty tail nodes at level zero**. This follows by giving t weight one and everything else weight zero in §3. At all the remaining slots there is one X E and otherwise S E, by the corresponding weights, with every such slot S E if X = S.
+
+Two details about using this count are important.
+
+* When X differs from S, the X slot can still be varied openly while keeping the others fixed. Use a common finished extension with the initial label. The two unique occurrences travel to the same slot, since every other slot has value t or S E. Replay these two paths, substituting the new argument on both sides and skipping the reductions in the selected inputs. The travelling wrappers survive intact. This proves the required equation, without inferring interchangeability from the counts alone.
+* In §52 when x is replaced by u, each t slot on the x side remains t. Indeed x is a supplied coordinate. Its marked copies with any arguments cannot survive anywhere in a reduct of t, since every subterm there is solvable by §55. Replay without the marks. The number of t slots is unchanged, since the template is the same and the two inputs at x and u are both fixed answers. Thus the selected X slot at x **must** have value S E at u. It cannot be a new t slot.
+
+For the separation of P the ordinary height display never occurs on t at any word. A reduct of t has the single pair binder as soon as it exposes one. A B or the opened G_C I has two binders. The same exclusion applies to reducts of its print by confluence. Thus all projections away from the distinguished slot in §§51–52 either give the old contradiction by height or run into this exclusion. The second witness for X different from S,P still uses the unique X slot just described. The earlier input argument applies with t and S E both counted as prints. For clarity, the proof there tracks a particular old wrapper to a required position in a common completion. The only uniqueness needed in following it back is uniqueness of X. Every slot arising in the other pieces or added later still has value t or S E. The normal generators are tested as wholes at finished stages, so the programmed change introduces no new hole in the test of §23. In §52 the open comparisons of receivers use a normal expression headed by the variable index, still present in the new program. These checks give S ≠ P, the two-class proof condition and (106).
+
+### The shifted call
+
+At the stage binder a, use the literal alternative
+
+    H₀(v, B₁(x) G₀)
+
+in place of the initial stage on x. It is obtained from that stage by a single root block and reading the print, when v = t. Use a normal pending expression by replacing the initial run under q in Mᵢ,E^q(x) by
+
+    λu w.u u w 0 (a v)
+        ((u u w 1 (a x) (w u w 1)) (w u w 0)),
+
+where 0 and 1 stand for the normal zero and the actual successor of zero with the indicated side and E. Supply the same two generators. At q = I it takes the three initial steps to the alternative just given.
+
+Use the normal N and Yₗ(v) of §55 with the following changes. Remove the extra entry from B and use these alternative labels, with v as the new front of each and the old recursive call as x. At Γ use separate data v*ᵢ,vᵢ for the new front and the state in Qᑫ(vᵢ) in each field. The call on t is fixed, using t = Q(t). In the one-exception join use t′ in both new fronts on the left and the right. On the right reduce the printed t to t′ and the separate occurrence in each old input to Q(t′). The auxiliary redex still rebuilds the whole G_C with z specialized as before.
+
+For the integer display replace the condition on the extra entry at each exposed B by this condition in **each** finished field. Require a slot of admissible data with m ≥ b, different from the selected slot with display bound b+1. No order between these slots is imposed. Require m ≥ b at all four data in a leaf. Opening it does exactly the required work in both fields. The two slots remain distinct under any later movement of the old wrappers, and both can be followed with the same reductions. Hence the transfer bounds of §55 apply, including the changes at supplied coordinates. If using only a field bound in (107)–(108), require just the selected slot, as before. Replacing marks in the other measured slots preserves the readings.
+
+Every output still has bound at most zero. To check this, expose an actual label on a fixed input by the free steps. In a row output take the known field, and in (108) take the supplied x field of the fixed output. Even if x was supplied on some arbitrary Z, its input Z E equals that fixed output at E, by injectivity and the fixedness of the output. On transferring the display to the literal label, the slot with admissible data must come from t. It has a pair head after one binder and so cannot come from the actual input or from a positive-level print. In making this comparison, if the code for the print has already been reduced arbitrarily, carry the free decoding path across that reduction. The same proof as in the rank lemma preserves m. The result is a reduct of t, so m ≤ 0. The argument applies to the label of an unfolded fixed-point combinator at each renewed step too.
+
+Now maximize the bound over the ordinary outputs, including S and excluding the dummy t which has no B display at all. Projection gives the contradiction of §55. For the iteration at a join (105), its two finished fields come from actual labels with fixed input, so the identical upper bound zero applies there as well. This proves the impossibility of (111) on every spelling of the Yₗ(t), and their separation from S,P. The descent for distinct tags is unchanged. At exposure project to the old recursive call of the alternative field. Its only other old slot contains data equal to t and cannot have a B display. New slots are prints and are excluded as above. Thus the full count is again countably infinite.
+
+**Checks.** [reserved_slot.py](../experiments/overnight-coupled-r2/reserved_slot.py) uses the real reserved stream and a two-binder control instead of the positive-level enumeration. The first draft put A directly in the normal generator and failed the normality assertion. The corrected guard uses Aʲ under a binder and supplies I at zero. Both root and empty-tail expansion give t at zero. At positive level the control exposes the other head. The six standard and diagonal probes, 16 old inputs, 24 literal two-slot joins and 48 head controls passed in 1,764 ordinary head steps. This is a finite test of the movement and syntax, not of the number of classes.
+
+**Remaining issue.** Deleting the reserved value destroys the data slot used for the bound. Conversely an exclusion that looks at where the exceptional work goes could still send these examples to S in a new program. The substitution condition alone cannot do that for this operator.
