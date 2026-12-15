@@ -1,0 +1,58 @@
+{
+  "identities_in_one_round": 16,
+  "inactive_control": {
+    "activations_after_join": 0,
+    "join_lengths": [
+      59,
+      59
+    ],
+    "syntactic_leaves": [
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "layers_by_developments": [
+    [
+      1,
+      2,
+      4,
+      8
+    ],
+    [
+      2,
+      4,
+      8,
+      16
+    ],
+    [
+      3,
+      6,
+      12,
+      24
+    ],
+    [
+      4,
+      8,
+      16,
+      32
+    ],
+    [
+      5,
+      10,
+      20,
+      40
+    ]
+  ],
+  "parallel_pairs": 42,
+  "spine_witness_lengths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}
