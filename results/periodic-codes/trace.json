@@ -1,0 +1,13 @@
+{
+  "laws": 6,
+  "special_calls": 8,
+  "arities": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "guarded_returns": 45,
+  "contractions": 232
+}
