@@ -1,0 +1,21 @@
+# Review of substitution into an open fixed point
+
+15 December 2026 · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7747679113) · [Proof](../notes/substitution-kernels.md)
+
+**Status.** Ordinary proof, including the halting reduction. The results about open labels concern **realizations of equations**, not a count of the closed solutions of an unrestricted operator. The known [A108](../notes/closed-choices.md) supplies the singleton choice range with multiple fixed points for the direct key. The free-variable step also depends on [Open invariants §3](../notes/open-invariants.md#3-one-common-set-of-codes), in particular on the contractive injection of [A149](../notes/congruence-feedback.md). No new statement about the syntax of that injection is used.
+
+Separate read-only reviews checked three points.
+
+* The union of pending discards in the two histories can be contracted. A discard cannot fire a nonvacuous two-half redex. After removal a strict nesting leaves a recovery inside the middle label. Neither an exterior bound name nor the tester variable z is left free in the recovered program after abstraction. Arbitrary reductions of closed keys work.
+* The additional Ω S wrapper in the halting reduction gives the same closed value even across indices. Without it, the nonhalting labels used to establish genericity would be injective on closed terms. The genericity conclusion requires the two solutions at the same F, with the same individual closed S-value.
+* For the zero-code test each coordinate may be varied separately. Freeze the other coordinates to one closed code before using the two-code theorem. The free-variable reduction of that unary map replays with those other inputs free because frozen zeros cannot supply binders. No unproved reflection from pointwise agreement is needed.
+
+The initial attempt to combine a finite set of equations (1) into a single nonidentity equation has an elementary obstruction even before asking about finite counts. At Ω z a context fixing that term openly must be identity. A surviving marked copy contains z and the only possible position in the unchanged Ω z is the root. With nonidentity stabilizers one can overlay a finite set of proofs, but comparing the resulting inner subterms can require new proofs with no demonstrated descent. Section 2 bypasses this issue for the packet terms.
+
+**Bounded replay.** Use `python3.12 -B experiments/substitution-kernels/trace.py` at the checkout. Each contraction in the [script](../experiments/substitution-kernels/trace.py) uses [the de Bruijn and named implementations](../experiments/regular-separation/probe.py). The [fixture](../results/substitution-kernels/trace.json) has SHA-256 `d0184dc330a49042f2822a5ab91fd87df18e05ce98f406d8ee6f4d3e38d65ee5`.
+
+At the direct identity key and label z, the search through nine steps gives 369 spellings and 945 edges. Removing the marked discards from opposite ends gave identical results in 77 cleaned spellings, removing up to nine per input. Reading the surviving packets at I,K,Ω gave the respective boxes in 20,580 steps in total. The 231 outer comparisons used these cleaned readings in the middle, with distinct equivalent copies in the other positions and a reducible outer key. The two histories agreed after 11,403 steps on the transported copies in addition to the packet steps. This is a syntax check. It does not implement the infinite choice or contractivity arguments.
+
+**Lean probe.** Single-worker Lean 4.33.1 through stdin with `import Init` checked `Realize.assignment` (propext) and `Realize.noRecovery` (Quot.sound). The first assumes the abstract assignment criterion, an anchor, the constant closed range and a case split on the existence of a recovery. The second rules out recovering a distinguishing label from a tuple equal componentwise at two assignments. No λ-syntax, decidability of recovery or main theorem was formalized. No changes to the library.
+
+**Remaining obstacle.** Compiling free variables into expressions on one formal fixed point can lose all variation on closed solutions. The proof provides no way to detect the missing closed assignments by a promised classifier.

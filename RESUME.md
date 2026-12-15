@@ -1,13 +1,13 @@
-# Bound erasure depth for a finite tree with closed divergent leaves
+# Compare open substitution with closed fixed-point realizations
 
-15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/erasing-observations.md)
+15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/substitution-kernels.md)
 
-Main reference [b93cc68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) at `b93cc680c04d4a13bb734b0ee6239fb62a97c00c`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/ce4d337eb642fb88378dce670d8ac1ddb3acfdc5) with research through `54c66c90d42f7495723a9b00dbe5cdf70d1ed288`.
+Main reference [b93cc68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) at `b93cc680c04d4a13bb734b0ee6239fb62a97c00c`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/64bf20cf751e617dd4adb82259a51d14b9714a1f) with research through `853804800f4892604e802e04cb1ee194d5dca118`.
 
-Given one fixed point with a finite displayed tree and closed divergent leaves, the draft gives either a closed injection of all closed beta classes into the fixed classes or a uniform bound on finite erasure depths. The hypothesis is needed in the argument. The [rate transfer](notes/rate-transfer.md) and [orbit tests](notes/orbit-returns.md) are included. All three trace fixtures and infrastructure passed. One unavailable pre-reset link now points to its construction in issue 146. These are informal results. The original count remains open.
+The draft constructs terms that behave independently on an open input with two distinct closed realizations, yet agree on every closed filling. This does not supply further closed fixed points. The [delayed opening tests](notes/delayed-openings.md) and [cyclic fields](notes/moving-fields.md) are included. All three trace fixtures and infrastructure passed. These are informal results. The general count remains open.
 
 ## Next test
 
-Test which terminal trace constraints survive duplication and whether they bound erasure depth without the tree hypothesis. Distinguish runs that never reach a terminal visit.
+Test whether a nonconstant assignment can be realized by closed fixed points while retaining the equations for a single input. Check for additional fixed classes outside any proposed finite list.
 
 Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.
