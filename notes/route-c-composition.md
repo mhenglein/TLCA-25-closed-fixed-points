@@ -69,13 +69,17 @@ proof gives a procedure generating infinitely many inequivalent solutions.
    Use complete developments D and [cofinality](route-c-clocks.md#comparing-two-rates).
    Set Mⱼ(x) = Dʲ(f x), Δⱼ = λa.Mⱼ[a a/x], Pⱼ = Δⱼ Δⱼ.
    Filling x with a non-lambda commutes with one development if the
-   filling also takes that development. Thus D Δⱼ = Δⱼ₊₁ and
-   D Pⱼ = Mⱼ₊₁(Pⱼ₊₁). Starting with B₀(x)=H[x] and putting
+   filling also takes that development. Apply this first to a a under
+   the binder and then to Pⱼ, literally an application for every j.
+   Thus D Δⱼ = Δⱼ₊₁ and D Pⱼ = Mⱼ₊₁(Pⱼ₊₁).
+   Starting with B₀(x)=H[x] and putting
    Bⱼ₊₁(x) = (D Bⱼ)[Mⱼ₊₁(x)/x] gives
 
        Dʲ(H[Y f]) = Bⱼ(Pⱼ),      Bⱼ(x) =β H[fʲ x].
 
-   For large j the left side literally lacks z. Hence Bⱼ lacks z.
+   By cofinality the z-free reduct reduces forward to the left side
+   for all large j. No free names are introduced, so the left side
+   literally lacks z. Hence Bⱼ lacks z.
    Substitute U and use confluence to obtain a z-free reduct on the
    right. Likewise, if Y f reaches n lambdas omitting certain names
    in the body, so does fᵈ x for all large d. Indeed take H the identity.
@@ -93,10 +97,12 @@ Start with F (λz.[z]). Its left reading is F E(u). By (1) it reduces
 to a common reduct with E(G u), necessarily λz.body with no free
 omitted name in the body.
 
-Lift that path on the marked syntax. A step inside a kept argument
-lifts recursively. No step can use a marked call as a lambda, since
-its left head is the free u. All other contractions are ordinary,
-with substitution in **all** marker fields, even hidden ones.
+Induct on the chosen left path, maintaining a marked term with that
+left reading and a reachable right reading. Follow the address of
+each contraction. At a marker a redex must lie in a kept argument,
+since the free head u cannot supply a lambda. Descend into that
+field, repeating at nested markers. Contract at the located redex,
+substituting in **all** marker fields, even hidden ones.
 For example (λq.[q]) N steps to [N] even if the left reading hides
 the only field. For either reading R and a binder q fresh for u,y,
 R(M[N/q]) = R(M)[R(N)/q]. Induct on M with capture avoided. At a
@@ -128,8 +134,10 @@ y replaced by T_c(w). Transform the call to
 
 Here λz rebinds the original n input names just in t*. Inner binders
 surrounding this call remain in scope. The transformed kept fields
-are computed by the same rule recursively. No omitted variable
-escapes, since untransformed fields occur only under the new λz.
+are computed by the same rule recursively. Follow an omitted name
+from the root of R. Until the first hidden field the transformation
+follows ordinary nodes or kept fields. At the marker hiding it, its
+copies occur only in full readings t* inside the new λz binders.
 The displayed names k,a,w are fresh. For m = 0 the kept list and
 its binder disappear.
 
@@ -153,17 +161,18 @@ name. Conversely if X z retains one, L I and L (λp.I) are already
 distinct, so fact 1 applied to L generates the sequence.
 Finitely many erasures hold together by confluence.
 Thus X =β E(V) for V obtained by abstracting the kept names over
-the resulting body. All fixed X reach n lambdas by the weak head
-test applied to X and L I. In particular Y F does. Applying fact 2
+the resulting body. In the finite case all fixed X must share the
+n initial lambdas of L I, since a missing lambda is a finite weak
+head difference. In particular Y F has them. Applying fact 2
 again with f = F gives the claimed d. If there is no d, the count
 is infinite and at most countable by finite syntax.
 
 Conversely, given the open witness d, substitute an arbitrary fixed X
 for x. Then X =β Fᵈ X reaches such a prefix by confluence, so is E(V)
 as above, independently of finiteness. Finally E is injective modulo β
-on terms reaching m lambdas. Apply
-E(V) to fresh inputs and abstract the kept names, then contract the
-m lambdas of V. For m = 0 just apply to the inputs. Hence E(V)
+on terms reaching at least m lambdas. Apply E(V) to fresh inputs,
+abstract the kept names and contract the first m lambdas of V.
+For m = 0 just apply to the inputs. Hence E(V)
 fixed implies V =β G V by (1), and the converse follows directly.
 This proves the count including all solutions.
 
