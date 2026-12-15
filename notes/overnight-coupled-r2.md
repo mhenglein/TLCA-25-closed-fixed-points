@@ -6,15 +6,17 @@
 
 **Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph. [§13](#13-a-restriction-for-arbitrary-spellings-of-the-listed-value) gives a necessary condition for finite count independent of how the list programs are written.
 
-**Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters. [§16](#16-changing-the-entire-program-on-open-inputs) proves a stronger necessary condition for finite count, testing **every** program that agrees on closed inputs. Even this freedom does not let a fixed-point combinator reach the extra pairs constructed in §15.
+**The protected pair.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters. [§16](#16-changing-the-entire-program-on-open-inputs) proves a stronger necessary condition for finite count, testing **every** program that agrees on closed inputs. Even this freedom does not let a fixed-point combinator reach the extra pairs constructed in §15.
 
 **The two selectors together.** [§17](#17-fixed-pairs-on-both-selector-graphs) finds a single pair of selectors at the §11 operator with infinitely many common solutions. Ordinary fixed-point combinators on their composite already suffice. [§18](#18-infinitude-on-the-very-same-two-graphs) proves that even one such extra answer forces infinitely many common pairs of the same selectors. This is a stronger test than closing either selector in one row.
 
 **Sharing the program.** [§21](#21-sharing-the-generator-still-leaves-infinitely-many-solutions) rules out two for a second design. It removes the whole family from §15. A tag kept in a running list under the gate gives infinitely many new solutions, even with tests of any finite head prefix. The proof allows arbitrary reductions before opening the gate.
 
-**Current candidate.** [§22](#22-a-finite-test-for-an-already-running-list) excludes all those running calls by tracking dependence on a substituted input in a finite proof. [§23](#23-five-levels-force-a-single-gate) proves that any individual contraction which still lacks a free certificate and represents five nested applications of F must be the protected gate up to β. Four applications do not suffice. This leaves the cost of work inside arbitrary arguments unresolved.
+**The finite test.** [§22](#22-a-finite-test-for-an-already-running-list) excludes all those running calls by tracking dependence on a substituted input in a finite proof. [§23](#23-five-levels-force-a-single-gate) proves that any individual contraction which still lacks a free certificate and represents five nested applications of F must be the protected gate up to β. Four applications do not suffice. This leaves the cost of work inside arbitrary arguments unresolved.
 
 **The gate test on its own fails.** [§24](#24-moving-the-last-contraction-inside-the-pair) puts a charge in the body of a pair. This gives countably infinitely many distinct classes in the §22 example.
+
+**Changing inputs.** [§25](#25-keeping-names-that-cannot-be-supplied-with-arguments) blocks the binder example. [§26](#26-a-hidden-stream-with-an-exact-cost) gives β-equal terms whose directed comparison costs grow by exactly one at each recursive call. The same estimate for a new fixed point is conditional on avoiding printed entries.
 
 ## Question and route
 
@@ -1499,3 +1501,72 @@ Distinct normal tags give distinct classes. Minimize a common reduct of two such
 **What about the semantic test for G*?** The last operator in (43) even admits an ordinary proof of incompatibility with G* under **all** closing substitutions. After a substitution on s, keep the bound b fresh. Its occurrences are all within arguments Lᵢᵇ(b D D t b). Any attempt to expose b from one of those arguments must go through its outside call b with six operands. Prior to that call the label can consume its stage argument, but its body cannot consume anything further. Other reductions can duplicate or erase the entire supplied expression. They do not extract a proper subexpression through the variable head. More explicitly, mark each label as a whole and absorb applications when it supplies its binder, as in §4. Every remaining b lies within a mark, and a mark revealing b as its head does so with at least six operands. In G* the occurrence at the body of each first-level field has three operands. No mark can supply it. Thus it is the **finite certificates** for a free step which are incomplete in this example. We have not ruled out an effective stronger test.
 
 **Control.** The [binder script](../experiments/overnight-coupled-r2/binder_gate.py) checks the four preceding application arities and the two stops under the binder on four distinct normal tags. The final pairs agree literally with the ordinary fields at Xₜ. Together with the shared fixture and six standard and diagonal probes the run used 670 head steps. The strict join descent and protection for all normal tags are ordinary arguments.
+
+## 25. Keeping names that cannot be supplied with arguments
+
+**Change to the test.** In (43), s is bound by the pair abstraction. In the first-payload position the pair is itself the operand of the stage variable a. No later reduction of that label can supply an argument to the pair abstraction. Can we use that fact in the test for free steps? Here is a version that works.
+
+Use G* and I of (39). Keep the §22 certificates. In the **entire left term at the step**, identify binders by the following rules.
+
+* Every consecutive initial binder of that term qualifies.
+* In the scope of such a binder, find any occurrence of its variable heading an application spine. The initial binders of any of its operands qualify, recursively. Use ordinary fresh naming throughout.
+
+At a tested redex one may treat names bound by these enclosing binders as distinct fixed names in the finite head tests. In particular an occurrence of such a name as head where the target needs its own locally bound variable certifies a mismatch. Names external to the whole term may also be treated as fixed when the proof will have no subsequent substitution on them. We use closed vertices and closed terms in the actual program here.
+
+**Justification of the charge.** Define a free step relative to its whole term as follows. Track the specified redex along arbitrary further reductions without contracting that copy. It is free if no surviving copy, now or later, is an application without a further operand whose two parts are convertible to G* and I respectively. In testing conversion there regard the surrounding names as free. A copy here is an ordinary residual, including substitution into the body or operands. A newly created redex resulting from contracting the specified one is not a residual of that redex.
+
+The two rules on binders are sound by induction on their derivation. An initial binder cannot be consumed. The application of its variable cannot consume any argument. It can itself move or be copied or erased. In every surviving copy the indicated binder in an operand is still protected, since the enclosing variable is still the head. Substitution cannot capture the binder or change that occurrence of the variable. Hence the displayed head mismatch persists at every residual by confluence and substitution on the *other* names. All old tests are also sound.
+
+The free-step rectangle in §14 still holds. In the square opposite a single free step, each residual is free relative to the reached term, since any continuation there is a continuation of the original tracking. When the step is copied the residuals are disjoint. A parallel move can be sequentialized inside first. This proves the same bound on composition. In projection retain only the reductions inside an operand, possibly below binders. If a projected step could have a forbidden residual, run that continuation in its occurrence inside the whole term. A naked application stays naked at the root of an operand. At a deeper node its immediate parent is the same as in isolation. Thus the projected step remains free. In particular this applies to each closed field and to the selected content of a wrapper a X. When projecting along a moving wrapper, use this argument separately at each free step in the retained copy as in §14.
+
+There is **no general assertion of stability under changing the context** for the new test. At a projected certificate the substitution s ↦ Kᵢ is on the right of a comparison with the left field of the protected call. The latter starts closed and is unchanged throughout. Thus that use still works. The printed syntax has the old free printing path, and no extra rule is needed for a paid parallel round. As a result the proof that P* ≠ S still holds. The row and selector conclusions of §19 follow unchanged, since the all-paid proof there remains valid.
+
+**First check.** Use these new printers. Every Xₜ in (43) now equals S. Take its literal pair after (43) and, in the first label, run (43) in the original input. The preceding steps are free by the old tests. In particular the last operator before reaching a binder has first binder q as its head, unlike G*. When the step inside the pair is reached, a is the initial stage binder and the pair is the operand in a Xₜ. The pair binder s therefore qualifies. The head s in A(s,D,t) proves a mismatch. This gives a cost-zero cycle, even if the normal tag was chosen after writing the two programs.
+
+**Local scope.** The rule also handles a step in the body with result s U V, or a wrapper with result a U, at one of the indicated fixed names. For a naked contraction (λq.N) W, inspect N under q. It can have no initial binder in these cases. If it had no weak head form it could not give the indicated variable head. Its head is q or the indicated name. Both give a mismatch, since G* requires a second binder. More generally a naked contraction convertible to a real stage or tail is free by the §22 test. If N has no weak head form, use its specialization at W and complete to a loop. A head q is incompatible, any other head variable would persist and a binder is impossible. A similar argument applies to a label λa.(stage). If a binder is present under q, run the loop test or the head test on its body. These assertions concern the whole value at the tested position. They do not cover arbitrary subterms of that value.
+
+## 26. A hidden stream with an exact cost
+
+**Test.** If every step needed to expose the visible pair is free, can all the other work be done in parallel at some bounded cost? Here is an obstruction at the level of a moving input. We also give the precise condition needed to transfer it to a new fixed class.
+
+Write F[x] for the literal pair of ordinary labels on x. Use P = P* and the §25 operators and costs. For closed u set
+
+    B = λr x.⟨x,r r F[x]⟩,               C(u) = B B u,
+    Q(u) = ⟨P,u⟩,                       tₘ = Qᵐ(C(P)).
+
+Thus C(u) reaches ⟨u,C(F[u])⟩. Since F[P] = P, C(P) = Q(C(P)), so all tₘ are convertible. Nevertheless the minimum h in the semantic comparison satisfies
+
+    min { h | tₘ ≼ₕ tₙ } = max(0,m−n).                                    (44)
+
+In particular shifting by one always costs one in the indicated direction. One cannot replace the proof of agreement of the tags by an arbitrarily cheap average just because all their finite entries give the same β-class.
+
+**Lower bound.** For every k the comparison P ≼ₕ Fᵏ[P] requires h ≥ k. Use the compulsory last step of (39) and project the field and the wrapper as in §21. An encounter with any end is impossible by P ≠ S. Repeat on the next literal power. Now suppose m ≥ n. Advance the left tₘ one more pair inside its m existing tails, using the left rectangle. The entry at position m, numbering from zero, is P. On the right, after n pairs the deterministic successive first pairs of C expose at position m precisely F^(m−n)[P]. More precisely, factor the path on the right to the pair head, then take the indicated child and repeat. The actual endpoint may have reduced the entry, which is exactly what a comparison allows. Repeated projection keeps the budget h on the left. This proves the lower bound.
+
+**Upper bound.** P ≼₁ F[P] by (39), with the ordinary gates on the right removed and the initial sharing operations on the left free. Conversely F[P] ≼₀ P by the same field calculation, with (39) taken on the right. All the free steps used on the bounded sides here have the original context-independent certificates. The two steps exposing C(u) are also free. The first operator has at least three binders, and the next has two binders with the *second* as head. The first argument at that head in the operator is the first variable, incompatible with the required field binder of G*. Compare Q(C(P)) and C(P) after this exposure using the comparison between P and F[P] inside the tail C. It costs one in the forward direction and zero in reverse. Enclose in the same number of Q's and compose. This proves (44).
+
+### Putting the shift in a recursive call
+
+For a closed normal tag b define the following literal terms. D* is the normal half of (39). Insert q D* D* q in place of P until the gate opens.
+
+    N = λr b t q.⟨L₀ᑫ(V),L₁ᑫ(V)⟩,        V = q r r b ⟨q D* D* q,t⟩ q,
+    U(b,t) = I N N b t I,                 Yₘ(b) = U(b,tₘ).
+
+N is normal. For **all** closed t the five head steps give
+
+    U(b,t) →* F[U(b,Q(t))].                                                (45)
+
+They are free by the binder counts and the six-operand head q in the ordinary first field, regardless of t. Each Yₘ(b) is fixed by (44), with all m giving the same class for each b. They differ from P by the minimum-budget comparison below.
+
+**Conditional result.** If Y₀(b) ≠ S then
+
+    min { h | Yₘ(b) ≼ₕ Yₙ(b) } = max(0,m−n).                                (46)
+
+For two different normal tags, equality of the corresponding classes is possible only at S.
+
+For the lower bound in (46) minimize the size of a common reduct violating it, allowing any m,n. In a pending comparison both sides are at the same one of the five arities. Internal reductions are confined to the supplied streams or their copies. At each such stop at least one copy remains in an operand, compared directly with a copy on the other side. The budget projects there, contradicting (44). At exposure each first field is an ordinary list on the next call. The exact comparison of §5 with the bounded projection of §14 gives a smaller join for the two next indices with the same bound. A hit on an end instead would imply Y₀(b) = S. This proves the contradiction. For the upper bound lift the concrete comparisons of (44) into U, using the context-independent steps. The different-tag proof is the same minimum argument without the budget. The literal normal b is retained at each pending stop.
+
+**Checking separation from P without moving a join.** Suppose Y₀(b) = P. Use the budget for (39), minimize it over comparisons P ≼ₕ Yₘ(b) for any m and advance the right side by the free steps of (45) using composition. The last step on P costs one. Projection compares its input with the next Y or an end at a smaller budget. The latter is impossible since P ≠ S. This gives a contradiction. This argument avoids any assumption about preserving the size of a join after reducing the sharing operations.
+
+Hence the family either gives S for every b or yields infinitely many classes. Indeed under finite count two normal tags collide, so one value is S. For arbitrary closed b the equality (45) and fixedness still hold. Finite range of the term in b then forces all values to be the same. **We have not proved which alternative holds for the §25 printer.** A plain comparison between the tags does not rule out hitting a printed end. In particular (44) is unconditional and (46) is not.
+
+**Control.** Run `python3 -B experiments/overnight-coupled-r2/stream_tag.py` for the [moving stream check](../experiments/overnight-coupled-r2/stream_tag.py). The constant-print fixture checks six probes, eight calls across two tags, sixteen stream entries with a small initial term, and the two different spellings before matching, in 722 ordinary head steps. This supplies no evidence of an unconditional third class.
