@@ -1,0 +1,27 @@
+{
+  "steps": 108,
+  "equations": 131,
+  "terminal": 13,
+  "cycle_pairs": 52,
+  "long": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "short": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "blocks": 2351,
+  "tapes": 24,
+  "final_step": 416,
+  "passes": 5196,
+  "moves": 592
+}
