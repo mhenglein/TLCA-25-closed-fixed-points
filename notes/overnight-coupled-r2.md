@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One test for arbitrary state updates.** [§67](#67-one-ignored-input-test-for-arbitrary-updates) removes the path restriction. If F sends λc.Ω to a constant function, then either a whole power of F sends every input to constant functions, or there is a computable sequence of pairwise different nonconstant fixed classes. The same holds for ignoring any specified subset of arguments. The remaining count in the first case reduces to an operator on fewer arguments.
+
 **A total count for changing arguments.** [§66](#66-when-the-parameter-only-enters-recursive-calls) proves one or countably infinitely many for a class of operators with a state argument. It allows different, nested updates and arbitrary interactions among the recursive calls. A direct use of the state outside these calls is still a problem.
 
 **One feedback test at Ω.** [§64](#64-replacing-a-divergent-input-and-keeping-two-different-answers) gives one F with S ≠ P both unchanged under arbitrary closed replacements of Ω in any expression giving that answer. [§65](#65-two-probes-for-a-power-and-one-for-a-feedback-system) classifies every program agreeing with a power of F at two diagonal inputs, Ω and any other class. If a feedback system at Ω has a reachable cycle with an exit to an input, S is the only possible periodic output. A cycle without an exit is still open.
@@ -4355,3 +4357,104 @@ A concrete instance relates (λr t c.r r t c) applied to itself and **any** tag 
 Run `python3 -B experiments/overnight-coupled-r2/state_calls.py` for the [local tests](../experiments/overnight-coupled-r2/state_calls.py). Nine controls each passed six standard and diagonal calls. A first harness incorrectly required the result of one unfolding to contain the original spelling even for Curry. It now accepts a reduct already on the same path. Four changing or nested bodies gave twelve literal unfoldings, twelve pairs of disjoint sets of pending prefixes, 64 checks of the two copies of a reducible tag and 705 small reducts retaining the parameter. An initial one-path test unnecessarily rejected c c because of its second occurrence. The maximal-cell argument permits it. The check now also rejects a genuine occurrence outside the cells. The bounds do not certify the dichotomy.
 
 **Remaining issue.** Can appearances in the header and in the printed programs be separated from those in the calls at every common reduct? An occurrence in an extra copy of the header could have an enclosing application able to reach a binder. The alignment proof has no reason yet to omit such an occurrence.
+
+## 67. One ignored input test for arbitrary updates
+
+**Question.** Section 66 separates pending calls by following a path inside each argument. An update may hide all paths, even in a loop that uses the recursive function itself. Can this give a second fixed class by keeping a dependence on an argument?
+
+**Answer.** No, provided one test passes. In the unary version, test whether
+
+    F (λc.Ω) = λc.U                   for some closed U.                   (134)
+
+Under (134), either infinitely many fixed classes need the input, or **a positive power of F at a free variable** always returns a constant function. In the latter case the entire fixed count is that of D b = F (λc.b) I. All periodic classes correspond, with exact periods. The result includes arbitrary closed solutions and arbitrary updates. It does not settle a finite count inherited from D.
+
+For example take F g = λc.B (g (A c)) for arbitrary closed A,B. If a positive power of B sends a free variable to a closed term, there is exactly one periodic class. If a positive power of A does so, all periodic classes are the constant functions at periodic classes of B. If neither does so there are infinitely many **nonconstant** fixed classes. In fact Fᵏ h c = Bᵏ(h(Aᵏ c)) needs c in the last case. A reduct has the form of a reduct of Bᵏ z with the occurrences of z filled separately by h W where Aᵏ c →* W. The head h is free. The cases with a closed value follow from the same power formula and taking multiples of periods. This illustrates the result but the proof below needs no common shift, commutation law or orbit bound.
+
+### The test with several arguments
+
+Fix n ≥ 1 and keep any proper subset J of the argument positions, possibly empty. Use x for the ordered tuple of n arguments, y for its retained subtuple and c for the others. Define
+
+    S b = λx.b y,           R h = λy.h x[c := I,…,I],           D = R ∘ F ∘ S.
+
+A tuple after a lambda denotes a list of binders and after a term a list of operands. The empty list does nothing. Write ηₙ h for the **term** λx.h x, without an η rule. Write C for the terms convertible to S b, or equivalently to an n-binder term whose body omits all of c. On closed terms one may take b closed. We use S R S = S and R S b = η_|J| b.
+
+**Theorem.** Suppose F is closed and F(S Ω) belongs to C. Then F preserves C, even at a free b. Exactly one of the following holds.
+
+1. For some k ≥ 1, Fᵏ h belongs to C at a **free** h. Every periodic class is in C. The operators S and R are inverse on the periodic classes of D and F and preserve the actions there.
+2. A computable sequence of closed F-fixed terms **outside C** has pairwise different β-classes.
+
+The assumption is a test of a whole term, not agreement only after supplying closed arguments. The conclusion in case 1 is stronger than membership of all fixed points in C. A single periodic answer outside C, or even an open answer outside C, rules out case 1.
+
+### Lifting the one test
+
+Use a fresh b. From the hypothesis reduce F(S Ω) to n binders with a body omitting c by confluence. Lift to F(S b). Mark the inserted Ω. Inside it a contraction leaves it unchanged. It cannot supply a binder. So a reduction can be lifted by copying and deleting marks under substitution and omitting their internal steps. No mark can cover any of the n binders and replacing marks by b does not introduce c. This proves preservation.
+
+Here is a more precise reading on the same path. Begin with F g on the left and F(S b) on the right, g fresh. Track partial uses of g. At j supplied operands, 0 ≤ j ≤ n, a matched block has the forms
+
+    g M₁ … Mⱼ,           λxⱼ₊₁ … xₙ.b (N₁,…,Nⱼ,xⱼ₊₁,…,xₙ)|J .              (135)
+
+The restriction means supply the selected operands in order. The retained Mᵢ are matched to Nᵢ recursively. The other Mᵢ are arbitrary. Outside blocks use matching syntax. Binders avoid capture. Right steps under the remaining binders of a block can act only in the retained operands, since b is a variable. These operands do not depend on the remaining binders. Applying a partial block just increases j, keeping the new operand pair if retained. Ordinary redexes match by substitution. Thus each right step lifts to zero or more left steps. At the occurrence supplied to F start with the single block g versus S b at j = 0.
+
+If the left endpoint exposes only l < n binders, it must end there in a block g M₁ … Mⱼ. The right block has exactly n−j binders before the variable b, so j ≤ l. At j = l, every λx₁ … xₗ.u with u closed is fixed, including the case l = 0. To get infinitely many outside C choose u = Ω t for different closed β-classes t, for instance Church numerals. These terms expose no further binder and their last operands separate. At j < l each substitution of a term with at least j initial binders adds at least l−j to the number present. Starting with a free variable, the first step exposes l. Thus some power Fᵃ h has at least n binders and the same holds for every larger power. This also holds with a = 1 if the endpoint already exposes n. We henceforth assume this last eventual binder property.
+
+For the construction, start again, with F(ηₙ g) versus F(S b). We now use **only full blocks**, j = n in (135), with matching ordinary abstractions around the initial block. A full block on the right cannot be the operator of a contracting root. The same lifting proof gives
+
+    F(ηₙ g) = λx.B(g,x).                                                    (136)
+
+Each free occurrence of a c in B lies in an **ignored operand** of a full call g M₁ … Mₙ. Indeed the right body lacks c. In a full block the retained operands have their own matching, so we can continue the inspection into each of them. No restriction applies inside ignored operands, including to occurrences of g. In particular this argument works if recursion uses part of the state before it consumes the rest.
+
+### A change of state that commutes with the equation
+
+For t arbitrary introduce the functions
+
+    Vₜ(c) = λw.t (w c),              Gₜ r = λx.r y (Vₜ(c)).
+
+We construct a closed program in t giving Eₜ with the open law
+
+    F(Gₜ r) = Gₜ(Eₜ r).                                                       (137)
+
+Give Eₜ binders r, y and one new parameter v. Translate the body of (136), preserving ordinary syntax and the local binders. At a full call replace its retained operands Mᵢ by their recursive translations. For its ignored operands in order write N for the tuple obtained by **plain substitution** of Gₜ r for g, with c temporarily kept as variables. Replace the call by r applied to the translated retained operands and to one last operand
+
+    λw.v (λc.w N).
+
+Any extra arguments are outside this call and are translated in the ordinary way. The λc here binds precisely the omitted state variables of the old arguments. There is no unbound c left in the translation. At v = Vₜ(c) the displayed operand reduces to λw.t(w N), just Vₜ(N). Thus the new body, supplied this v, is the old one with Gₜ r for g, by induction including all retained operands. Since Gₜ r already has n binders, ηₙ(Gₜ r) = Gₜ r by β. This proves (137).
+
+At t = K I, where K I = λu.I, every Gₜ r is in C. At t = I there is an open section
+
+    U h = λy v.v (λc.h x),               G_I(U h) = ηₙ h.                     (138)
+
+The n binders on the right are essential.
+
+### Cutting an arbitrary proof of absence
+
+Take T = λp f.f (p p f), Θ E = T T E. For every closed t put
+
+    L t = Gₜ(Θ Eₜ).
+
+These are closed fixed points of F by (137). L is itself a closed term. If L I belongs to C, a positive power Fᵏ h belongs to C. Here is the justification for cutting even a proof that works far inside the recursion.
+
+For any closed E and any finite context H, if H(Θ E) reduces to a term lacking some specified free variables, then H(Eᵐ z) has a representative lacking them at some finite m and a fresh z. Use a formal symbol q → E q. Read q by T T E′, independently at each site, E →* E′. A parallel step there can change E′ and contract T T. Complete the head to E″ (T T E″) for the current E″. This matches q → E q followed by steps in the outer E. At an ordinary application a root contraction needs an ordinary left abstraction since the reading of q is an application. Thus the proof by substitution and the parallel rectangle in §66 applies, giving a continuation to a reading of a formal endpoint. A variable absent at the concrete endpoint is absent formally. Label q's by generation and replace each at generation j by Eᵐ⁻ʲ z for m larger than every generation used. This respects the derivation up to β and preserves absence. This argument needs no bound on all possible histories.
+
+Apply it to the body r y (V_I(c)) at r = Θ E_I with x free, omitting c. After abstracting x, G_I(E_Iᵐ z) belongs to C. Substitute U(Fᵃ h) for z where Fᵃ h already has n binders. By (137) and (138) we get
+
+    G_I(E_Iᵐ(U(Fᵃ h))) = Fᵐ(ηₙ(Fᵃ h)) = Fᵐ⁺ᵃ h.
+
+This gives case 1. Preservation and taking multiples of periods put every periodic answer in C. On C, S R is the identity and S D = F S everywhere by preservation. All positive outputs of D already have |J| binders, so R S is the identity on them. This proves the assertion about periods.
+
+### Pairwise separation
+
+If case 1 fails, L I lies outside C while L(K I) belongs to C. The [finite range theorem](../formal/FrontierResearch/Flexible.lean) already gives infinitude. Here are explicit instructions for a computable sequence **all outside C**. Membership in C has a finite certificate, by enumeration of β-proofs or of reducts exposing the required binders with the omitted names absent.
+
+Given earlier outputs X₀,…,Xᵢ₋₁ outside C, build a term t which searches in parallel for a certificate of L t ∈ C or of L t = Xⱼ for any j < i. On a first hit of the first kind it returns I. On a first hit of the second kind it returns K I. Break ties deterministically. The input to this search is its own syntax. Concretely write the search program P on an input code p to use the syntax of the application of the term coded by p to the numeral for p. Take t = P applied to the numeral for the code of P. Syntax construction, proof enumeration and finite tests are computable. Only the indicated result on convergence is needed. The same coding device underlies [Flexible.steps](../formal/FrontierResearch/Flexible.lean).
+
+A first hit would make the certified statement false by the two values of L. Hence Xᵢ = L t is outside C and distinct from all earlier terms up to β. The construction of the **syntax** at stage i never waits for a failed search to finish. This proves case 2 and excludes an argument based only on different spellings of one fixed point.
+
+### Checks, scope and the selector question
+
+A useful special case is a fixed point λx.Z, with n vacuous binders and Z closed with **no abstraction reduct**. Mark Z instead of Ω in the first lifting argument, allowing its own internal reductions and keeping the marks closed. This proves preservation with J empty. If F has finitely many fixed classes, one can strip those n binders from every periodic point and study D instead. Z need not be recurrent or have bounded reducts.
+
+**Lean question.** Does an arbitrary reduction after substitution of λc.b for g still allow all erased occurrences of c to be accounted for inside g calls? In the unary case the temporary test used a paired reading of terms with ordinary variables, application and binders, plus g versus λc.b and g A versus b. It proved lifting for parallel reduction and its transitive reflexive closure. In particular, if f (λc.b) reduces to λc.M with c absent from M, f g reduces either to g or to λc.N with every c in N covered by some g A. It accepts g (c c) and rejects bare c. After specifying the plug substitutions and removing redundant generalizations, Lean 4.33.1 on stdin with one thread reported `[propext]` for `trace` and no axioms for the negative control `naked`. The general arity argument, transport, cut and sequence are ordinary proofs.
+
+Run `python3 -B experiments/overnight-coupled-r2/continuation.py`. The [finite check](../experiments/overnight-coupled-r2/continuation.py) starts each of 25 examples with the standard and diagonal probes. At 20 passing inputs it compares (137), (138) and the constant specialization by pure β-reduction with free arguments under binders. Five controls fail the ignored-input hypothesis. In particular F g = λa b.g a with n = 3 and J = {2} in one-based notation sends λx y z.p y to λa b y z.p y. The third argument occurs. The first run wrongly classified it as a positive example. Keeping the first argument instead passes. After correction there were 150 probes, 29 transported calls and 60 open equations with a bound of 1,000 contractions per normalization. This checks examples, not the universal theorem or any count by search.
+
+For the §8 pair constructor the single binder is the receiver s in λs.s (L₀ g) (L₁ g). This occurrence persists even at K Ω. More binders cannot be exposed there. The new theorem rules out obtaining **exactly two by an additional dependence on a state** when the test passes. It does not give the count for the two lists. In a new use of the test one must either remove a genuine difference between fixed answers or control the resulting D. Taking F g = λc.D(g I) would simply retain the original problem.
