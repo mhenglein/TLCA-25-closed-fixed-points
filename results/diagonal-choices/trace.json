@@ -1,0 +1,74 @@
+{
+  "column_lengths_B_then_A": [
+    [
+      1,
+      1,
+      4,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "contractions": 7705,
+  "direct_decisions": [
+    [
+      "unbounded",
+      3
+    ],
+    [
+      "unbounded",
+      3
+    ],
+    [
+      "unbounded",
+      3
+    ],
+    [
+      "unbounded",
+      3
+    ]
+  ],
+  "direct_measurements": 38,
+  "direct_visits": 456782,
+  "final_m_j_cost": [
+    [
+      2,
+      12,
+      32765
+    ],
+    [
+      3,
+      9,
+      118097
+    ],
+    [
+      4,
+      7,
+      87381
+    ],
+    [
+      5,
+      6,
+      78125
+    ]
+  ],
+  "open_bridges": 12,
+  "path_pairs": 12,
+  "rank_decisions": [
+    [
+      "unknown",
+      0
+    ],
+    [
+      "bounded",
+      3
+    ]
+  ],
+  "truncated": 1,
+  "unit_costs": 25,
+  "visits": 11109
+}

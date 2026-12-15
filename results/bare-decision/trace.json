@@ -1,0 +1,179 @@
+{
+  "abstract_graphs": [
+    [
+      3,
+      3,
+      true
+    ],
+    [
+      3,
+      4,
+      false
+    ]
+  ],
+  "local": {
+    "examples": [
+      {
+        "late": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "max_calls": 26,
+        "wrapper": false
+      },
+      {
+        "late": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "max_calls": 26,
+        "wrapper": true
+      }
+    ],
+    "finite_paths": 312,
+    "lifted_steps": 20930,
+    "onset_tests": 754
+  },
+  "proofs": [
+    {
+      "K": 2,
+      "checked": 29,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 26,
+      "nodes": 13,
+      "observed": true,
+      "row": true
+    },
+    {
+      "K": 2,
+      "checked": 35,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 32,
+      "nodes": 16,
+      "observed": true,
+      "row": true
+    },
+    {
+      "K": 3,
+      "checked": 51,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 48,
+      "nodes": 16,
+      "observed": true,
+      "row": true
+    },
+    {
+      "K": 2,
+      "checked": 61,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 58,
+      "nodes": 29,
+      "observed": false,
+      "row": true
+    },
+    {
+      "K": 3,
+      "checked": 48,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 45,
+      "nodes": 15,
+      "observed": true,
+      "row": true
+    },
+    {
+      "K": 3,
+      "checked": 57,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 54,
+      "nodes": 18,
+      "observed": true,
+      "row": true
+    },
+    {
+      "K": 4,
+      "checked": 75,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 72,
+      "nodes": 18,
+      "observed": true,
+      "row": true
+    },
+    {
+      "K": 3,
+      "checked": 96,
+      "defect": 0,
+      "graph": [
+        1,
+        1,
+        true
+      ],
+      "layer": 93,
+      "nodes": 31,
+      "observed": false,
+      "row": true
+    },
+    {
+      "K": 9,
+      "checked": 471,
+      "defect": 3,
+      "graph": [
+        1,
+        4,
+        true
+      ],
+      "layer": 468,
+      "nodes": 52,
+      "observed": false,
+      "row": true
+    },
+    {
+      "K": 10,
+      "checked": 543,
+      "defect": 1,
+      "layer": 540,
+      "nodes": 54,
+      "observed": false,
+      "row": false
+    }
+  ],
+  "specialization": 525
+}
