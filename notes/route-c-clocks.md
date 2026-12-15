@@ -5,6 +5,9 @@ The full count remains open. These are ordinary proofs in λβ.
 
 **Results.** A finite count would bound what can be seen in a linear
 number of complete developments, even with an arbitrary open observer.
+A finite count above one would also force every sufficiently high
+**open** power to retain arbitrarily many disjoint closed copies of
+one fixed class [even with the input hidden](#what-open-powers-must-retain).
 A separate argument works when every fixed point has Böhm tree ⊥.
 In particular, for arbitrary closed A and G there are infinitely many
 fixed classes if, for fresh x,
@@ -101,15 +104,17 @@ n. Fix that P. For every positive integer a, for all sufficiently large s,
 **simultaneously for every context C**, possibly with other free variables,
 **all variable-headed prefixes visible in D^(a s)(C[P]) occur in a reduct
 of C[Fˢ Ω]**,
-where Ω = (λu.u u)(λu.u u). Here one reads a literal λ-chain followed
-by a variable applied to arguments, recursively at any of those arguments,
-and stops at an unexposed head redex.
+where Ω = (λu.u u)(λu.u u). Start at the root. Read a node only if
+it is literally a lambda chain followed by a variable applied to
+arguments. Recurse only on arguments of a node already read. Otherwise
+stop without looking below it. Thus (λz.I) (u V) shows nothing.
 
 Choose n in the fiber with bₙ > a. By (1) take r with P →* Dʳ Kₙ.
 Then C[P] →* C[Dʳ Kₙ] →* Dʳ(C[Kₙ]) for every C, with the **same** r.
 By monotonicity and extra developments,
 D^(a s)(C[P]) →* D^(s bₙ)(C[Kₙ]) whenever a s + r ≤ s bₙ.
-Exposed prefixes survive all reductions. By (3) the endpoint is Bₛ[Kₙ/x].
+Every step below a read node stays in one of its arguments, so the
+entire prefix survives by induction. By (3) the endpoint is Bₛ[Kₙ/x].
 No exposed prefix sees inside a Kₙ since it starts with a head redex.
 Replacing these copies by Ω keeps the prefixes. Join Bₛ[Ω/x] with
 C[Fˢ Ω] to finish. This is a rate condition, stronger than eventual
@@ -139,6 +144,7 @@ always uses M = F x. For example F x =β λr.T T I (x r) I works via
 C[x] = x I. The displayed result at the top takes C[x]=x and l=h=1.
 
 **Reading a node.** Require a literal T T already on the raw left path.
+Failure ends the reading immediately. No preliminary steps are allowed.
 Only then perform weak head contractions, stopping just before T T
 with exactly three arguments. Every reduct of T T W U V meets this
 test. At this stop the two last
@@ -190,8 +196,8 @@ h(s+1) nodes. The length of the intervening reductions is immaterial.
 
 In contrast, Bₗₛ =β C[F^(l s) x] by (3). Apply the assumed open equation
 s times to obtain a nest with hs designated nodes ending at C[x].
-At the outermost copy the input is F^(l(s−1)) x, then F^(l(s−2)) x,
-and so on. Join this nest with Bₗₛ **before filling x**. Substitute Kₙ
+After j whole copies the designated subterm is C[F^(l(s−j)) x].
+Join this nest with Bₗₛ **before filling x**. Substitute Kₙ
 in the resulting paths. The resulting reduct of Bₗₛ[Kₙ/x] admits a
 permitted reading to the terminal field after exactly hs nodes.
 Indeed each designated child is still available by the node calculation
@@ -220,3 +226,90 @@ Run [clocks.py](../experiments/route-c/clocks.py) with
 with inside-out contraction by a named reducer, checks both strip arrows
 on small terms, and checks periods and moving fields. The proofs above
 do not infer an unbounded claim from the finite tests.
+
+## What open powers must retain
+
+**Ordinary proof.** Suppose 1 < |S(F)| < ∞. There are one fixed class P
+and one cutoff s₀ with the following property. Take **any** s ≥ s₀
+and context C distinguishing two fixed points, meaning their images
+are β-inequivalent. For fresh x, any closed normal A and any k ≥ 1,
+
+    C[Fˢ x] has a reduct all of whose reducts contain k disjoint
+    closed subterms in P, each containing both A and a redex.
+
+The witness can depend on all the choices. The cutoff depends only
+on F. In particular, even with C the identity, arbitrarily high
+normalizable open powers would rule out a finite count above one.
+No condition on the Böhm trees or lambda reducts of solutions is needed.
+
+**A clock one can follow through arbitrary steps.** Use local notation.
+Let N be a closed normal tag. Guard applications of F as in the first
+clock to get Fⁱ. Take Q as before but exchange the last two arguments
+supplied by J and use
+
+    V = λa i.i (λz.i Fⁱ (a a)) N        J = λa.a Q I … I V a I
+    K = J J                             b = 2n+8
+    E(x) = (λi.i (λz.i Fⁱ x) N) I       E(x) →* F x.
+
+Use fresh z. For the last reduction take two developments then one
+ordinary root step. The first two steps of K give
+Q Q I … I V Q I I … I V J I. The next n+4 consume the first group,
+then n+1 leave V J I. Its one step gives E(K). The b terms before
+that endpoint are the **phases**. Each is a closed application with
+a unique redex and contains J. Each belongs to [K]β, a fixed class.
+Equation (3) applies unchanged with M = E(x) since all b phases are
+non-lambdas.
+
+Mark disjoint phases of one clock. An internal step advances the
+phase or, on reaching E(K), marks the new K. An external step moves,
+copies or erases whole marks. It cannot consume a mark as the lambda
+of its redex. These cases exhaust the steps, even under binders.
+At each stage replace the current marks by **any** fixed Z. The
+result stays in the same β-class along the path. For external steps
+this follows from substitution with closed fillings, including zero
+and multiple copies. For internal steps use Z =β E(Z) at the last
+step. Thus starting with K marked, the replacements always give Z
+modulo β.
+
+**A uniform cutoff.** Enumerate the closed normal terms. For each j
+use the tag λu.u A₁ … Aⱼ. For this tag infinitely many n share a
+fixed class. Some class P is chosen for infinitely many j. Choose
+one such tag and two of its clocks Kₘ,Kₙ in P, the latter larger in
+syntax size than every phase of the former. Take r with Kₘ →* Dʳ Kₙ
+by (1). Fix s₀ ≥ 1 with s₀ bₙ ≥ r. For every C and s ≥ s₀,
+
+    C[Kₘ] →* C[Dʳ Kₙ] →* D^(s bₙ)(C[Kₙ]) = Bₛ[Kₙ/x].
+
+Track the initial Kₘ copies. Each final phase is disjoint from every
+displayed Kₙ. It cannot contain Kₙ by size or lie properly inside
+Kₙ since Kₙ has no proper redex. So the phases already occur as closed
+subterms in **open** Bₛ. Replacing these occurrences by Z and filling
+x with Kₙ gives C[Z] modulo β, for every fixed Z. In particular they
+cannot all have vanished.
+
+**Changing tags after the cutoff.** For the requested A choose another
+of the selected tags containing A. Choose k different clocks in P with
+this tag and n large enough that every J is larger than V. Phases of
+different chosen clocks cannot overlap. Each contains its own J and
+none of the others. Indeed the phases are applications built from J,
+V, I and towers of lambdas ending in I. A different J cannot occur in
+such a tower or V, or properly inside J by the same inspection.
+
+At each selected occurrence in Bₛ take a common reduct of its phase
+and all k new clocks. This exists by confluence since they belong to P.
+Reduce to it at that occurrence. For each new clock **separately**
+mark the phases from its path to the common reduct. Replacing that
+group by Z gives Z there modulo β. Thus after filling x with Kₙ it
+still gives C[Z] overall. In any further **open** reduction the same
+equation persists by the marking argument and then substitution for x.
+If any group disappears, the result of that replacement is independent
+of Z, contradicting the two distinct images under C. Hence every
+group survives, and their phases are disjoint. Finally join this open
+witness with C[Fˢ x] using (3). The property persists at the join.
+
+**Boundary.** The theorem forces closed subterms inside an open power.
+The input x may still be essential. We have no contradiction for an
+operator generating such subterms on its own. Run
+`python3 -B experiments/route-c/phases.py` to check the unique steps,
+open identities and boundary cases. For constant F every mark can
+disappear. A reducible tag can break uniqueness.
