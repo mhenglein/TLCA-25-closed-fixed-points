@@ -20,6 +20,8 @@
 
 **Strongest positive test so far.** [§29](#29-all-choices-on-all-implementations-agreeing-at-closed-inputs) combines [changing inputs](#27-a-certificate-with-a-changing-input) with the [inert substitution lemma](#28-following-one-input-in-each-field). A single operator has **at least** two fixed classes. Every fixed pair on a selector graph, every pointwise choice even on an implementation agreeing at closed inputs, and the moving stream example give only the first class. A function taking only fixed values and attaining either known class is constant modulo β. An upper bound on arbitrary fixed points is missing.
 
+**Limits on external tests.** [§40](#40-why-external-tests-cannot-force-a-useful-chain) shows that finite observations using only outputs and marks placed from outside the tested term cannot tell an infinite run from all long finite ones.
+
 **When the new test must work.** [§37](#37-decidability-when-only-one-large-rank-is-needed-per-layer) covers one large rank per output, even with arbitrarily many low steps. [§38](#38-what-a-run-missed-by-the-test-must-contain) gives a quadratic lower bound on different records in a missed run. [§39](#39-a-single-infinite-chain-and-gaps-between-its-layers) gives an infinite chain of dependent contractions, and a bound on the gaps it would need.
 
 **A further extension.** [§35](#35-recognizing-an-infinite-run-from-two-head-steps) gives a finite certificate of non-normalization under one open equation. [§36](#36-allowing-any-effective-collection-of-infinite-runs) lets one operator send **all fixed outputs of any chosen effective list of productive programs** to S, while retaining P. It identifies an exact decision problem for covering the entire §33 family. This gives no bound on the total count.
@@ -2227,3 +2229,68 @@ Move each of these k+1 records backwards to layer lᵢ by the comparison in §38
     lᵢ₊ₖ − lᵢ > (i−1)/c      for k = K and every i.
 
 Summing over indices separated by K shows at least quadratic growth of these layer numbers along the chain. This works with arbitrarily many distinct t values per layer. Thus a uniform bound on G together with **any** such chain visiting layers of subquadratic growth along a subsequence gives another sufficient condition for the §35 search to succeed. Neither a bound on G nor a density conclusion about the infinite chain has been proved in general.
+
+### Why first demands alone do not settle density
+
+The argument in §37 uses the restriction on intervening steps. With several such steps, even a very early use of the new operand can let an older contribution pass through it independently. For example put
+
+    O = λv.v v,          A = λw.f(O (λs.f(w s))),
+    B = λs.f(A s),       C = λs.f(B s).
+
+The successive states are
+
+    O A → A A → f(O B),       O B → B B → f(A B),
+    A B → f(O C),             O C → C C → f(B C).
+
+Marking O in O A marks both contractions of layer zero. It marks neither contraction of layer one, then marks the A in A B at layer two. Starting instead on O in O B marks both contractions there, then none until B C at layer four. The older contribution inside B did not need the new one at its root in order to reach layer two. Both occurrences of O demand their argument immediately. This example does **not** satisfy the needed comparison of A with B. After normalization inside them their bodies have respectively two and three f's before the bound head. The example tests the proposed inference about marks only.
+
+## 40. Why external tests cannot force a useful chain
+
+**Obstacle.** Could a change of the operation supplied for f arrange a long chain of marked calls even when the original infinite run has none at the required layers? The following limit applies to **every** finite collection of tests observing outputs and marked contractions from outside. It applies also to tests built after seeing the preceding observations. It leaves open the use of internal records as in §35.
+
+### What can be observed
+
+Take an open term T(f,x) exposing arbitrarily many unary f's, whether or not it satisfies (55). A test is any finite context with occurrences of T, possibly copied, put under binders or instantiated with arbitrary terms for f,x. Use the bit rules of §35. One may start marks anywhere in the context, including on the arguments supplied for f,x and on the root of a whole occurrence of T. All **interior** nodes of T itself start unmarked. One may equivalently give the context the function λf x.T(f,x) with these rules for its body.
+
+Run weak head reduction, continuing on the operand at an output of a specified free name with one operand. Record outputs and the contractions with bit one on the abstraction, including the number of operands at each such contraction. A terminating weak head stop may also be recorded by its outer shape, namely an abstraction or a variable and its arity. The test cannot read the syntax inside suspended operands, measure the number of omitted contractions or detect an infinite wait.
+
+**Theorem.** Any finite prefix of this trace occurs unchanged as a prefix for **every sufficiently large n** when all tested occurrences of T are replaced by fⁿ x before supplying the arguments. In particular, no sound positive test using just such data can ever recognize a nonnormalizing term under (55). Every fⁿ x is itself a promised normalizing term. For finitely many observations take the maximum of the bounds. An adaptive test using only this information makes the same choices on that same finite transcript.
+
+### Proof
+
+Take the actual successive remainders T₀ = T, T₁, … in the open observation, so Tᵢ reduces by weak head steps to f Tᵢ₊₁. This observation continues indefinitely by weak head factorization and confluence. Write a cell with entries U,V for a suspended instance Tᵢ(U,V). Both entries are labelled terms. Other cells can occur inside them. Carry the bit of the whole instance on the cell. Substitution on cells acts on the entries, and raising a root bit just raises the cell's bit.
+
+When the cell is needed at the head, replace it by
+
+    U (next cell with the same entries),
+
+leaving the original cell bit on the application and giving the next cell a zero bit. This replacement itself gives no trace entry. To check it, perform the actual open head steps to f Tᵢ₊₁ under the substitution f := U, x := V, with any further operands waiting. Until reaching f, none can demand either supplied name as head. Such a demand would already have stopped the open steps. All contracted abstractions in those steps are unmarked. A bit on the entire instance remains on its root, even when the root application contracts. It does not enter an argument or become a bit on the contracted abstraction. Thus the steps copy or discard labelled entries exactly by ordinary substitution, ending with the labels prescribed above. This also works if there were zero steps.
+
+Formally this check is stable under substitution in the surrounding term. In an instance keep the two formal names distinct from every local binder. Substitution on the ordinary unmarked syntax commutes with installing the substituted entries by composition of capture-avoiding substitutions. At a replaced variable only its root bit could be added, and the internal variables of the instance have zero bits. A bit carried on the cell is additional to the underlying root label and commutes with this calculation. This proves the stated cell operations, including copying into nested binders. Steps made by the surrounding context agree literally after the indicated expansion of cells.
+
+For a finite trace prefix run to its last observation. Only finitely many cells need expansion on this path. An expansion using zero actual steps just exposes an already present application. A string of such expansions at the head passes into a strictly smaller supplied term, so produces no infinite extra wait. On fⁿ x the very same cell rule works for n expansions down a chain before the last cell would supply V. Choose n larger than the total number of expansions just used. No last cell is needed. This gives the identical prefix, as claimed.
+
+### A bound for a class of attempted tests
+
+Suppose Y(x), D and W are terms with
+
+    W(Y(x)) = Y(f x),               D(Y(x)) = fᵏ x
+
+openly at f,x, with no x in D or W. Mark only the initial abstraction at
+
+    (λu.D u) T(W,Y(x)).                                                   (65)
+
+Then for **any** productive T as above the number of marked contractions is bounded by the finite number at (λu.D u) Y(x) with the same initial mark. Every marked event occurs by layer k. Thus a monitor of this form cannot supply recurrent marked calls arbitrarily far down the run. The conclusion concerns descendants of the initial mark. There can be many unmarked steps and there need not be a next output.
+
+Indeed with fⁿ x in place of T the operand of (65) is convertible to Y(fⁿ x). Take a common reduct of the operands. Project the observation from both sides as in §35. Neither operation can lose a marked step. They have exactly the same marked events with their layers because each step that was not skipped is matched with the same abstraction bit and each skipped contraction had bit zero. The two head computations reach the prescribed normal word, so no extra tail of marked contractions is possible. At Y(fⁿ x) the calculation is the one on Y(x) up to reaching x, followed by n literal outputs and no further contractions. This proves the uniform bound on the finite cases. Apply the prefix theorem.
+
+For example use
+
+    Y(x) = λs.s (λv.x),      W = λr s.s (λv.f(r (λa.a v))),
+    D u = u (λa.a I).
+
+Then W(Y(x)) reduces to Y(f x), and D(Y(x)) reduces to x. At the first launch, the argument I gets a mark which can be carried through later stages. The abstraction λa.a v formed around it need not have a mark. In the reference computation there are four marked contractions, all before any outputs.
+
+**Check.** Run `python3 -B experiments/overnight-coupled-r2/event_paths.py` for the [bit controls](../experiments/overnight-coupled-r2/event_paths.py). The new cases check 14 steps from the two marked positions of §39. They also check the four hits in all nine finite cases n = 0,…,8 and through eight outputs of the infinite B B (C(x)) of §33. The combined file gives 347 ordinary steps, 287 bit steps and six earlier fixed probes. The proof of the prefix result uses no cutoff.
+
+**Stop on this route.** Counting written copies of f fails already at (λu.u (u x)) f. Tracking just the first demand misses carried calls as in §39. Forcing a bit chain from outside cannot distinguish the two cases by finite observations as above. I leave open the completeness of the **internal** record test and the decision problem (55). The next route returns to the fixed-point equation and the selector requirement directly.

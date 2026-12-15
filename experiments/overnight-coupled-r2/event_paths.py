@@ -1,10 +1,10 @@
-"""Head event and counterexample checks for §§35–36. Run with python3 -B.
+"""Head event and counterexample checks for §§35–36 and 39–40. Run with python3 -B.
 
 Marks wrap nodes. Multiple marks at the same node count as one. The plain
 comparison uses the ordinary, unmarked beta code after every step. The
 standard probes run first on the recursive singleton fixture in power_paths.
 """
-from check import ap, counts, i, ident, lam, normal, pair, parse, step
+from check import ap, counts, i, ident, lam, normal, pair, parse, spine, step
 from head_marks import erase, kind, plug, tick
 from power_paths import apply_many, fixture
 from shared_gate import enter
@@ -100,6 +100,66 @@ def finite():
         counts["independent records"] += 1
 
 
+def carried():
+    # Two calls of the very same operator one layer apart. The two
+    # operands differ. The first mark travels inside the second operand.
+    o = parse("λv.v v")
+    a = parse("λf w.f ((λv.v v) (λs.f (w s)))")[0]
+    b = parse("λf a s.f (a s)")[0]
+    b = step((b, a))
+    for start in (0, 1):
+        t = (o, a)
+        if start:
+            t = drop_f(checked(checked(t)[0])[0])
+            assert t == (o, b)
+        t = (tick(o), t[1])
+        for layer in range(start, 5):
+            for _ in range((2, 2, 1, 2, 1)[layer]):
+                t, hit = checked(t)
+                assert hit == (layer in ((0, 2, 4) if start == 0 else (1, 4)))
+                counts["carried steps"] += 1
+            t = drop_f(t)
+            if layer == 1:
+                assert erase(t) == (a, b)
+
+
+def outside():
+    # A parameter v moves through all stages. Its interior mark does not
+    # give an unbounded number of marked contractions. Variables f=0, x=1.
+    monitor = parse(f"λt.t (λk.k {ident})")
+    y = parse("λx f s.s (λv.x)")[0][0]
+    w = parse("λf r s.s (λv.f (r (λk.k v)))")[0]
+    a = parse(f"λf r x s.s {ident} (r r (f x))")
+    b = parse(f"λf r t.f (r r (λs.s {ident} t))")
+
+    def run(t, expected, stop):
+        layers, hits = 0, []
+        for _ in range(150):
+            h, args = spine(erase(t))
+            if h == 0:
+                assert len(args) == 1
+                t = drop_f(t)
+                layers += 1
+                if stop and layers == expected:
+                    break
+            elif h == 1:
+                assert not stop and layers == expected and not args
+                break
+            else:
+                t, hit = checked(t)
+                if hit:
+                    hits.append(layers)
+        else:
+            raise AssertionError("UNKNOWN: external monitor budget exhausted")
+        assert hits == [0] * 4
+        counts["outside hits"] += len(hits)
+
+    for n in range(9):
+        run((tick(monitor), apply_many(w, n, y)), n, False)
+    aa, bb = step((a, w)), step((b, w))
+    run((tick(monitor), ap(bb, bb, ap(aa, aa, y))), 8, True)
+
+
 def controls():
     # An application mark survives substitution onto a marked variable.
     nested = ((tick(0),), i)
@@ -116,4 +176,6 @@ if __name__ == "__main__":
     moving()
     finite()
     controls()
+    carried()
+    outside()
     print(dict(counts))
