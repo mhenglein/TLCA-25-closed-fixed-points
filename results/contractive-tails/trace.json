@@ -1,0 +1,12 @@
+{
+  "constant_rewrites": 7,
+  "moved_payloads": 45,
+  "pending_children": 25,
+  "target_hits": [
+    420,
+    68,
+    2
+  ],
+  "tested_powers": 13670,
+  "unknown": 68
+}

@@ -1,0 +1,45 @@
+{
+  "bad_first_six_block_lengths": [
+    8,
+    8,
+    9,
+    15,
+    4,
+    5
+  ],
+  "contractions": 1735,
+  "driver_and_body_visits": 529106,
+  "exterior_visits": 2616,
+  "final_stage_m_n_body_peak": [
+    [
+      2,
+      13,
+      66228,
+      93
+    ],
+    [
+      3,
+      9,
+      118454,
+      47
+    ],
+    [
+      4,
+      7,
+      87611,
+      30
+    ],
+    [
+      5,
+      6,
+      78302,
+      23
+    ]
+  ],
+  "gate_visits": 177718,
+  "histories": 110,
+  "rescaled_groups": 6381,
+  "stages": 39,
+  "tall_intervals": 799,
+  "weighted_prefixes": 1320
+}
