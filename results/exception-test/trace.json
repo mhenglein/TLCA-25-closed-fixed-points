@@ -1,0 +1,14 @@
+{
+  "masks": 16,
+  "layers": [
+    0,
+    8,
+    6,
+    1,
+    1
+  ],
+  "insertions": 2,
+  "recursive_returns": 3,
+  "erasure": 1,
+  "contractions": 96
+}
