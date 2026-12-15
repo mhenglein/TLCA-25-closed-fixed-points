@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**What the extra answers can compute.** [§58](#58-all-closed-tags-and-the-operations-on-the-resulting-answers) embeds every closed β-class as a tag in each of §§55–56. On S, P and the normally tagged answers every closed operation preserving that set is a constant or projection. Even those restrictions leave an infinite set.
+
 **Using the result of a step.** [§57](#57-following-the-recursive-field-through-changes-of-state) rebuilds the two examples just below with a finite graph test. It sends the escaping families to S while keeping P distinct. The total count for the rebuilt operators is open.
 
 **Unbounded substitutions in every proof.** [§55](#55-a-necessary-unbounded-substitution-in-every-proof) adds one prescribed entry to the joining map in (104). Exactly two classes admit the §51 first proof test, now including all its mismatch and depth rules. Infinitely many more need a step which can specialize to the protected redex at arbitrarily large depths, in **every** proof of form (105). Only S lies on a selector graph. [§56](#56-trying-the-test-without-a-third-entry-of-the-answer) restores the two original fields by reserving a nonfixed print instead. Both differ from the literal program of §§51–52.
@@ -3754,3 +3756,88 @@ The other output arguments in §§51–52 use only minimality at prints and the 
 Use one vertex with term I N N l v w I, at initial v = t. Remove the parameter binder of Yₗ(t) c in one step. Reduce to B and the first finished field as in §55 or §56. Until the last I is supplied the steps have further operands. The last pending operator cannot be G: under q the head q of the recursive input has **six** operands instead of four, independent of v. In §56 the initial run under q already has the different tail. Reaching the first stage uses extra operands or the stage exclusion. Thus h = 0. The recursive slot is the same vertex at w d and Q(v). In §55 ignore the extra entry. In §56 the other slot is v, a pair by the guard above. This gives weight −1 and proves the assertion. Fixedness still uses (113) as before. The new instruction changes the operator, so this does not give an accepted proof for the old programs.
 
 **Checks and limit.** With the two small fixtures from §§55–56, use a fresh free variable v distinct from every word letter, apply six head steps to the vertex and three to each field body. Both sides at depths 0,1,3,6 and three tags had exactly the next input I N N l ⟨A,v⟩ (w d) I. The other occurrences of v were exactly in the extra entry or at the new front. This gave 48 field checks and 12 standard and diagonal controls in 345 head steps. As a negative control the direct loop of P opens G once, giving weight zero. Allowing zero cycles would link P to S. The missing completeness step is to produce a graph or another accepted proof for an **arbitrary** third fixed point. A finite join alone may send a slot to a reduct of X after enough charged work to violate 3.
+
+## 58. All closed tags and the operations on the resulting answers
+
+**Question.** Could a program use the extra answers of §56 to select between the original two? In particular, can a program giving S somewhere produce *any* of those answers without receiving both of its fields? A mark could now enter the tag itself. This section treats that case.
+
+Use **either original operator of §§55–56**, before §57. Put
+
+    E(l) = Yₗ(t),            B = {E(l) | l closed},            D = {S,P} ∪ B.
+
+Here B and D denote sets of classes, not the constructor and the normal half. The program E is one closed abstraction on l. There is no requirement of a normal form on its argument.
+
+**Result.**
+
+1. E embeds **all** closed β-classes in the fixed answers outside S,P. Its values still need an unbounded specialization in every proof (105).
+2. Give a closed operation H a tuple of supplied coordinates yⱼ(U), with arbitrary sides and closed U. Suppose it returns E(l). Either its inputs include **both** y₀(E(l)) and y₁(E(l)), or there exists one closed operation R such that
+
+       H(v) fixed   implies   H(v) = E(R(v))                               (114)
+
+   on **all** closed tuples v of the same arity, even tuples of noncoordinates. Thus one other fixed reply outside B forces both contacts at the original input.
+3. For any positive arity, the closed operations taking D into D are, on D, exactly the projections, constants and operations E ∘ R for arbitrary closed R. On the subset consisting of S, P and the E(l) for closed **normal** l, only projections and constants preserve the subset. The same holds on restricting the normal tags to any nonempty selection.
+
+The results do not assume that D contains all answers. In particular (114) is conditional on fixedness, not on membership in D.
+
+### Keeping track of an arbitrary tag
+
+First allow a separate arbitrary tag at the two written positions of each Γ leaf of §§55–56. It may have any free names in scope. Use the integer display there, with **no** condition relating these tags. The proof excluding displays on printed points still works. Here are the checks on broadening the leaves.
+
+* A tag is a separate argument under q. Inside the pending operator all work is inside the data or the tags. Steps within the tags do not affect any measured entry. Opening the leaf substitutes I and installs the generators, and supplies the resulting tags as arguments to N. Each recursive call can use its own resulting tag at both new positions. Nothing is demanded of that argument. The estimates for the data and the increase by one are unchanged. For §56 take the complete pair λm.m A v at the new call even if the second operand used m locally. The shift of the intrinsic reading works under that binder, since it never applies the pair.
+* In the supplied-coordinate argument of §55 a mark can now also survive in a tag. Every subterm of the pending operator outside the data and tags still has a head normal form with these arbitrary arguments. Indeed the new subterms containing them have a variable head after their binders, or are prefixes of the indicated spines. The normal programs elsewhere are unchanged. Changing a mark inside a tag is unrestricted. The two fields after supplying I still expose abstractions even after these changes. Thus the receiver argument, transfer rules and maximum-bound contradiction use exactly the same projections. The absence of a display on a print extends to all β-equivalent spellings by transfer to a common reduct at finite cost.
+
+It follows as before that a fixed point with any such display admits no (105) satisfying (111). Each E(l) is fixed by (113) and has a display at c. The one-exception path does not reduce l.
+
+For distinctness one can also require both tag arguments at every leaf to be **β-equal** to one specified external expression l. Choose all new internal binders fresh for l. This restriction persists under reduction and opening, even if the displayed arguments themselves contain local variables. When using it we do not need the arbitrary changes of marks in (107). There are no displays of even the broader kind at S or an end.
+
+At **the same word C**, possibly with surrounding names free, we have
+
+    Yₗ(t) C = Yᵤ(t) C    implies    l = u.                                (115)
+
+The expressions l,u can themselves use letters of C. If equality holds, transfer a display with tag l to the right by confluence. If u differs, direct exposure there cannot open a leaf carrying l. In fact through the first application to C the parameter binder returns that parameter, unlike Γ with its external word. After the parameter step and up to the last step the calls have extra operands. At that last step the two tag positions under q contain u and the spines are rigid there. A residual opening would give u = l. Hence expose the two fields at no increase of height and project one of them. No end is possible and in §56 the other old slot t cannot display the required head either. This gives the same test one level lower at the next call with data Q(t). Repeat with Qⁿ(t), keeping l,u unchanged. Height cannot decrease forever. This proves (115) and part 1.
+
+### Recovering a tag from one path
+
+Consider a closed fixed answer X applied to a fresh c. Suppose a reduction gives a path through finitely many displayed nodes and one Γ leaf with arbitrary tags. At each nonterminal node require the correct head and word, but just **one** finished field and one continuing slot there. At the terminal require the full Γ leaf with admissible data as above. The path may have length zero.
+
+At each node the value is X C at its word C. To see this by induction, its chosen field represents the actual label on X (C d) by fixedness. A slot leading to a leaf cannot represent S at that word. Indeed if it did, the same slot calculation one level on would again give S or, in §56, t. The stream t cannot have the required head, and S cannot have a Γ leaf. This is finite backward induction along the path. Thus the only possible continuing value is X (C d), by the slot counts. The same reasoning works with the other local names still free.
+
+Open the terminal leaf and read the recursive input in its first field. Write U = C d for the next word, r for the tag after supplying the local arguments, and v for the new stream. The recursive input is
+
+    I N N r v U I.
+
+It has a two-binder answer head and can be prepared to another Γ leaf, since the new data are admissible. Thus the input represents X U. In §55 exposing it shows v = t by the prescribed entry. In §56 its exposed field has front v with a pair head, so the slot calculation there again gives v = t. Consequently X U = Yᵣ(t) U.
+
+Here r might still mention bound names from the path. Rename the names other than the letters of U and apply (115) at the same U. Thus we may close all those other names by I without changing the tag class. Write the result r(c,d₁,…,dₖ), with U = c d₁ … dₖ. One more unfolding of X and Yᵣ(t) shows that they still agree at U dₖ₊₁, **keeping r unchanged**. More explicitly apply their equalities at U, expose the first field below the binder for dₖ₊₁ and cancel its injective label. Alternatively substitute c d₁ for the first letter of the original equality with the later letters shifted. By (115),
+
+    r(c,d₁,…,dₖ) = r(c d₁,d₂,…,dₖ₊₁).
+
+Iterate k+1 times. The final right-hand side has no occurrence of any original letter except inside the block c d₁ … dₖ₊₁, which contains a new letter. A common reduct with the left cannot contain this block. The substitution of this variable-headed block creates no redex, so its elimination lifts. The other argument positions now contain only fresh variables which must also disappear. Thus r has a reduct with none of the letters and equals r(I,…,I). This also justifies the earlier removal of the nonword names by taking a common reduct after renaming. Word recovery and the abstraction reducts of X and Y give
+
+    X = E(r(I,…,I)).
+
+This last independence step matters: a closed program producing a fresh tag function of the growing word would not by itself supply a single closed tag.
+
+### The two contacts
+
+At the indicated tuple of part 2 follow H's output at c to a display with tag l. Such a display exists by transfer from E(l). Mark the supplied coordinates as in §52. Follow only side i from root to leaf, where i can be chosen independently to be 0 or 1. At a finished chosen field the only encounters outside the slots are the whole field or its whole body. By the side and receiver calculation in §52 either one supplies yᵢ(E(l)). Indeed the chosen field equals the label on E(l) at its actual parameter by the path argument. Equality of labels at a common word gives equality of the inputs there. A closed U with U at that word reaching the answer head must itself reach an abstraction, so word recovery and abstraction give U = E(l).
+
+If there is no such encounter on this path, replay it with the supplied coordinates replaced by variables. A mark cannot cover a displayed head or its parameter. It can survive in an ignored field, a nonselected slot, the ignored header, or inside the tags or data at the terminal leaf. The substitutions in the data preserve admissibility by §§53–55. Thus every replacement still yields a path of the required form. Read the first tag at the opened terminal as above, closing the local names and word letters by I. This is one expression in the variables for the supplied coordinates, including the arguments of any absorbed applications. Abstract these variables to obtain R. At every replacement with a fixed reply the preceding recovery proof gives (114). This proves part 2 by using a missing side. There is no assertion that changing an arbitrary tag leaves it fixed.
+
+If a contact was encountered, keep the path **up to that encounter**. When the inputs are replaced by supplied coordinates of the same sides on fixed answers, and the reply W is fixed, the chosen input at that contact is now a coordinate on S or W. Indeed the earlier selected slots all represent S or W: in §56 t cannot continue to the next answer head. At the last field apply the receiver check again with the new argument. In particular if the contacted coordinate was replaced by a coordinate on U ≠ S then W = U.
+
+There is also a singleton version with P in place of B. Starting at P use the height display with G as terminal. S and the printed ends have no such display. The one-path proof is shorter: the terminal opens at P at its word and word recovery gives P. No mark can occur in G or I. Hence without the contact every fixed reply is P, and with the contact the same conclusion W = U holds on replacements with U ≠ S.
+
+### Operations
+
+Supply a program M with its arguments reconstructed by T in (104) from the two coordinates of each input. This changes no evaluation on fixed inputs. Suppose M maps D to D. If it takes both a tagged value and a value outside B, part 2 forces a contact at the tagged reply. If its range is contained in {S,P} and has both values, use the contact at P instead. In either case there is an input position j such that on **every** tuple whose j-th entry is not S, the reply is that entry.
+
+Hold the other inputs fixed. At the remaining value S in position j the reply cannot be tagged: use part 2 on just the two coordinates of this S, with the other arguments held constant. Neither can supply the required tag's coordinate, yet replacing S by P gives P. Nor can the reply be P, by the singleton version and replacement by any tagged input. It must be S. This proves projection on the whole domain.
+
+If the range lies in B, use part 2 at the all-S tuple. It gives (114) on coordinates, hence a closed tag operation on the original inputs by composing with their coordinate maps. Constants and E ∘ R do act as asserted. If only normal tags are admitted and this last case occurs, R gives a normalizable tag at the all-S tuple, by (115). Supply that tuple as reconstructed labels again. No marked unsolvable coordinate can survive with any operands in a normal form. Replay to that same normal form at all tuples. The tagged output is therefore constant. Conversely the unrestricted E ∘ R case truly allows more operations. For example E itself varies injectively, but E(S) ≠ S. This proves part 3.
+
+In particular **no** program can recover two different normal tags from their respective fixed answers. The same normal-form replay from one evaluation would force the same result at the other. This does not affect syntactic construction of the injection.
+
+**Checks.** [tag_inputs.py](../experiments/overnight-coupled-r2/tag_inputs.py) tested the pending and exposed forms with open, word-dependent, looping and reducible tags, with 80 expanded slots and 16 checks that extending the word leaves the installed tag unchanged. Both sets of six probes ran. The combined count was 538 head steps. On four symbols the separate table check fixes a contact coordinate and allows all replies on its zero row. Changing the zero input to the other family excludes 510 of the 512 resulting binary tables, leaving the two projections. This tests the last inference assuming the contact rules. It does not check the hypotheses of those rules or the full printer.
+
+**Limit.** These restrictions apply even though the answer set is infinite. They do not produce a new answer for §57, where E(l) is already S for all the closed l by the same graph proof, leaving l unevaluated.
