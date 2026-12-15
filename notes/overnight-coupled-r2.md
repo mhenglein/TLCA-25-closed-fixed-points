@@ -20,6 +20,8 @@
 
 **Strongest positive test so far.** [§29](#29-all-choices-on-all-implementations-agreeing-at-closed-inputs) combines [changing inputs](#27-a-certificate-with-a-changing-input) with the [inert substitution lemma](#28-following-one-input-in-each-field). A single operator has **at least** two fixed classes. Every fixed pair on a selector graph, every pointwise choice even on an implementation agreeing at closed inputs, and the moving stream example give only the first class. A function taking only fixed values and attaining either known class is constant modulo β. An upper bound on arbitrary fixed points is missing.
 
+**Behaviour on the known answers.** [§30](#30-deciding-the-height-test-at-a-specified-depth) decides whether the protected call can be displayed within a specified depth, without a bound for arbitrary proofs. [§31](#31-what-a-program-can-do-on-the-two-answers) shows that **every operation preserving {S,P} is constant or a coordinate projection there**. No program can keep S and P and repair both mixed pairs of fields to fixed points, even allowing other fixed answers.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -1693,3 +1695,132 @@ The specific Lean question was whether a reduction on one filling can be replaye
 For a single parallel round, induct on the round. At a shared abstraction contract using simultaneous substitution of three related operands. At a masked operator take idle steps on both other sides and extend Cover by one application. The proof works on open terms. The test also checked an applied mask and excluded a variable versus a bare abstraction in the middle. The first attempt had redundant induction arguments. After removing them, Lean 4.33.1 via `lake env lean -j1 --stdin` reported **no axioms** for `Tri.replay`. This checks the exterior replay only. It does not verify the predecessor argument, the displayed-witness transfer, the printer or the choice theorem.
 
 The [stream and mask fixture](../experiments/overnight-coupled-r2/stream_tag.py) now places a changed application in the discarded initial generator of §15 and keeps G I in the original input. The first test used the wrong index for the stage name under five local binders. The corrected version checks that each change hits exactly one site. Four absorbed applications and twelve later positions retain the same selected input across both lists. Changing the input itself to Ω fails this test as expected. The combined script gives 891 head steps including the earlier probes. These are shape checks with small example prints.
+
+## 30. Deciding the height test at a specified depth
+
+**Question.** In §29 could a different reduction to the same pair expose the protected call sooner? Simply reducing both sides of a proof of fixedness to a common term can **increase** the height in §28. We want a test on the original syntax. A false negative here would wrongly discard the very class we need to protect.
+
+**Result.** Use the actual operator of §29, including P ≠ S. For any term X convertible to a closed fixed point, even with extra free names, there is an effective alternative.
+
+* Report a reduction X →* G I.
+* Give two new terms X₀,X₁ each convertible to X, possibly open in additional names. On this branch D₀(X) is false and, simultaneously for all h ≥ 0,
+
+      Dₕ₊₁(X)   iff   Dₕ(X₀) and Dₕ(X₁).                                   (49)
+
+Consequently Dₕ(X) is decidable for **each specified h** on the promised inputs. One can give the promise as a conversion and fixedness proof. The algorithm need not read a proof distinguishing X from S. Its alternatives do not decide whether *some* h works.
+
+### The head of the pair
+
+Compute by weak head reduction to the first abstraction. There is one since X represents a fixed point. On the way inspect each stop of form A B with A an abstraction and no further argument. Race two finite searches at that stop, one for A →* G and B →* I, the other for a certificate of exemption in §23. Each stop is convertible to a fifth image. By (42) one search succeeds and by soundness the two cannot both succeed. Use the §22 tests with the actual printer syntax, keeping the external names free. Exact [weak head factorization](../formal/FrontierResearch/WeakHead.lean) to G I shows that the first search must succeed somewhere if D₀(X) holds. The suffix in this factorization reduces inside the operator body and the operand only.
+
+If there is no such success, continue inside the binder to its variable head. This gives λs.s U₀ U₁. All the head steps taken preserve Dₕ at each height in both directions. Forwards, a step with another operand stays in operator position in every surviving copy. A naked step before the binder has just failed the gate test. Inside the binder the whole body at a naked step has variable head s after reduction, incompatible with G I. The binder cannot be supplied. Thus these steps are free for the rectangle in §28. Backwards just compose reductions. Hence we need Eₕ on each Uᵢ.
+
+For a field, expose its abstraction λa and choose **any** reduction of the body to a finished level-zero stage with one distinguished slot convertible to X and all the others convertible to S. Find these data, including the conversions, by finite proof enumeration using §16. Ignore names bound outside a slot when testing its conversion, that is, keep them free on both sides. They need not be absent from its syntax. Passing to the first abstraction preserves Eₕ. A naked field step represents a label with an unsolvable body, so cannot be a protected pair gate. We will use the chosen reduction to locate the input, **without** running its internal steps on the input.
+
+### Reading an early input
+
+Work under a free a. The following procedure takes a reduction to a specified stage or tail, and follows one distinguished slot of its finite target.
+
+1. For a stage Hⱼ(T,V), use exact weak head factorization to stop at
+
+       K M Y,          K →* f₀ f₀ g₀ j̄,       M →* a T,       Y →* V.
+
+   Here j̄ denotes the actual index of this list. The rest of the spine, including the head abstraction, is part of K. One can search for the factorization with the stated reductions. For the front slot, run weak head reduction of M to a Z and return Z. Exact factorization gives Z →* T. For a slot of V, continue with Y and its proof.
+2. A tail on the selected route has a nonempty target W V where W is a stage at j+1. Factor to a weak head stop A B with A →* W and B →* V. The operator A can never reach a binder, so the application cannot contract at the root. Continue on the side containing the slot.
+
+There are finitely many descents in the chosen target. This returns a term convertible to the designated payload. In particular the two fields give X₀,X₁ of the required classes. It also gives the easy direction of (49). One can reach the chosen templates with those earlier inputs left intact, since all other operands and code can reduce separately.
+
+### Why an alternative route cannot do better
+
+Suppose first that X ≠ S. In **every** finished version of each field, exactly one payload is convertible to X. Every other one represents S and cannot have D by §28. Both X and S lack normal forms. For each, even one of its labels has an unsolvable body.
+
+Use the following elementary facts about comparisons in §3, also for subtrees. A stage cannot equal a nonempty tail. The latter is an application whose operator never reaches a binder. If they were equal, take a common reduct and complete on the stage side. The operator of the resulting finished stage can reach a binder, which is impossible on the tail side. An empty tail expands to a nonempty one. Stages at different levels of the same list cannot be equal, since the unchanged normal index at a completed head block would have to match both. The same holds for tails by taking a nonempty expansion and comparing the two operators. At any one level the multiplicity of a chosen class other than S in stages or tails is invariant between finished versions. This is the score of §3 with zero offset, since neither print has that value. These arguments apply with the outer names still free.
+
+Call a hit on a stage or tail a reduction to a finished version there with some payload satisfying Dₕ. Passing to the indicated weak head stops preserves a hit. Forwards use the same rectangle as in §28, tracking the selected wrapper in the completed stage or tail. The naked head steps represent computations without a weak head form and the other steps have further operands. Backwards compose reductions. On a nonempty tail at A B, any finished result must still be nonempty, since the terminal g₀ f₀ g₀ j̄ has an operator reaching a binder. Thus the comparison splits in the two operands. Only the side with the distinguished slot can supply a hit, by the multiplicity calculation and the single occurrence in the full field.
+
+At the stage stop K M Y there are two cases. It is essential to mark an **entire operand**, before the reductions in K. This allows even a different prefix K which copies its arguments while being evaluated.
+
+* If the selected slot is at the front, mark M. On any path to a finished stage the residuals of M stay whole. It has head a with one argument after weak head reduction and cannot supply a binder. At the endpoint a surviving mark outside the payloads must be an entire wrapper. Indeed M cannot have normal form, be a stage or tail, or be a prefix reaching a binder. There must be such a wrapper. Otherwise replay with a fresh u for M. The result is still a finished stage, with changes confined to payloads. But reducing K first gives f₀ f₀ g₀ j̄ u Y. The first-wrapper calculation of §5 carries that bare u once to a position requiring a headed wrapper a T′. Complete a join on the finished side to obtain the contradiction. The marked wrapper therefore supplies the unique X. In it the argument descends from Z by exact factorization to this wrapper. A hit gives Dₕ(Z).
+* If the selected slot is in the tail, mark Y. Its target is nonempty. It cannot supply a binder or have normal form. A surviving mark outside the payloads must be a whole tail, since a stage, a prefix reaching a binder and a wrapper with head a are impossible. Again there must be one. Otherwise the replay with a fresh v for Y would give a finished stage convertible to f₀ f₀ g₀ j̄ M v. Each completed front expansion retains v as the old tail below its new items. Comparing down those applications would require v to reach a terminal or a nonempty tail. At a surviving marked tail the level and the count of X are as in V by the comparison above. Thus this occurrence contains the unique X. A hit gives one on Y.
+
+In either replay the fresh variable is put at the original site, and internal steps are skipped. Reductions inside a surviving mark are genuine reductions from the original operand because K cannot capture its free names. Other copies inside arbitrary payloads need not be excluded. They cannot supply a *second* payload of value X. The argument with a bare u or v uses only the deterministic stage blocks, with Y or M independently reducible to the indicated target. In particular it does not presume that the guessed early spelling was already a finished generator.
+
+This proves the difficult direction by induction down the finite chosen route. If X = S, every returned Xᵢ equals S as well. All D tests on both sides of (49) fail by §28. This last case is also why this decision procedure, as proved, cannot simply be used inside a new printer to **prove** P ≠ S.
+
+**Check on quantifiers.** At P the first alternative holds. At the literal pair F[P] it fails and both returned inputs have height zero. At Fⁿ[P] the minimum is n by induction, or directly by projecting at literal labels and excluding S. Merely changing the spelling of one and the same fixed point therefore gives unbounded heights. At S the second alternative repeats to every finite depth. None of these checks bounds the height in terms of a proof that a given spelling is fixed.
+
+## 31. What a program can do on the two answers
+
+**Question.** Could an arbitrary program combine fixed answers, take the two coordinates from different sources, or repair them after such a change? §29 tested functions on **all** closed arguments or on all implementations. We now test a program only at the specified inputs. Even a table of four entries can be impossible.
+
+Keep the §29 operator with the applied print program of §14. Use its ordinary outer protection κ(t) from §15. Write C for the full set of closed fixed classes. No assumption on its size is made. All functions in this section are closed λ-terms, and equality is β alone. The following assertions are ordinary proofs.
+
+1. **Operations on the two known answers.** Every m-argument operation carrying {S,P}ᵐ to {S,P} is constant or a coordinate projection there. In particular no swap, conjunction or disjunction on these two values is possible. For a binary operation already prescribed by three corners as disjunction, the fourth corner **cannot even be a different fixed class**.
+2. **Operations on C.** Suppose every input from Cᵐ has an answer in C. If the value P occurs, either the operation is constant P there, or one index p satisfies
+
+       input at p different from S   implies   answer equals that input,
+       answer equals P               iff       input at p equals P.          (50)
+
+   In fact this holds on any product Dᵐ with {S,P} ⊆ D ⊆ C, requiring just that all the replies on that product lie in C. In the second case we do not assert that an input S at p forces S if additional replies are allowed.
+3. **Mixed inputs.** If the arguments are individual labels Lᵢ(X) which can vary independently, with X equal to S or P, no program with fixed answers on the product can attain both P and another fixed class. This includes any proposed operation that fixes both known answers and repairs both mixed pairs of fields to fixed points. One of those two repairs must fail. Even using one pair of fields at a time with no condition on any other inputs gives this obstruction.
+
+### An applied label cannot change which input it reports
+
+For fresh a let Bᵢ(Z) denote the initial ungated stage of list i at a with payload Z. Use the actual print code as in §15, so E₀(t) at free t in the normal generator is a normal expression with **head t**. Indeed the outer application of the program to its index, including padding, is protected by κ(t). This is a choice of syntax in the preceding construction. No test for extensional equality of printers is used.
+
+Suppose Lⱼ(Z) Q = Bᵢ(Y) openly at a, with Z closed. Other external names in Q are allowed. Complete a join to a finished stage of list i. Along the path on the left the level-zero head blocks of §4 have fⱼ[Q/a] as their forwarded first operand, up to reduction. At a finished boundary it must reduce to fᵢ. The bound variable f heads the generator body even after installing Q, so the displayed successor in the child is compared literally. Its Kⱼ forces j = i. Comparing the print wrapper with t fresh forces
+
+    Q E₀(t) →* a E₀(t).
+
+The installed expression E₀(t) cannot supply a binder, has no internal step and contains the fresh t. Mark it. At the endpoint some mark survives since t occurs, and the only possible site is the entire E₀(t). It cannot occur as its own proper subterm. Replay on a fresh z. This proves Q z →* a z. It suffices even when Q is not β-equal to a. At every use of the stage name in the code or initial wrapper there is an operand. Reducing these applications gives the ordinary initial stage on Z, hence Z = Y by §3. For an unapplied label matching the whole field the same conclusion follows by installing a. This proves
+
+    Lⱼ(Z) Q = Bᵢ(Y)    implies    j = i and Z = Y.                           (51)
+
+The nonnormality of Z is irrelevant. The open comparison of the **program at a variable index** matters. Comparing only the prints produced at closed indices would not justify the conclusion about Q.
+
+### Reading a single path to the protected call
+
+We give the useful partial-input statement first. Fix i ∈ {0,1}. Let T be any expression on a finite list of arguments. Give each argument a label Lⱼ(Z) of a specified type j, with arbitrary closed Z. One may also leave arbitrary constants fixed in T. Suppose the result is P. Then one of the following holds.
+
+* For **any** other fillings, if the result is fixed, it is P.
+* There is a particular argument of type i originally carrying P. If this argument is given Lᵢ(W) for any closed W and the other arguments are changed arbitrarily, then **any fixed result Y** satisfies W = Y or W = S.
+
+There is also a field version. Start with T giving Lᵢ(P) and in the implication require the new result to be Lᵢ(Y) with Y fixed. Use the same alternatives, referring to Y. No claim is made for results failing the indicated condition.
+
+For the proof take a reduction to a display of §28, which exists since the original value is P. For the field version an E display exists by the same rectangle starting on the ordinary Lᵢ(P). Follow only **one** path, taking field i each time and one selected slot there. At every pair on this path the value is P. Indeed the children of an input equal to P at a finished field have values P or S, and S has no D. Thus exactly one slot in each followed template has value P. Stop at G I.
+
+Mark the supplied labels as wholes, as in §4. Retain outermost marks and absorb a further application whenever the marked operator supplies a binder. Replay on fresh independent variables instead of the labels, skipping computations within marks. A surviving mark represents the corresponding original label with some operands. In the replay it has the corresponding free argument name with the same number of replayed operands. They can contain other argument names. This does not assert independence of operand computations.
+
+No mark can cover an exposed pair head or any part of G I. The marks are unsolvable, and the latter term and every one of its subterms are solvable. In the followed fields §4 permits only a bare label at the entire field or a once-applied one at its level-zero body, outside payloads. If neither occurs on the path, the replay still has a path to G I with all the same stages after **arbitrary** fillings. If the new answer Y is fixed, each successive payload is Y or S, with the intervening names still free, by §16 applied successively. Since G I is P ≠ S we have Y = P.
+
+Otherwise stop at the first such field. By (51) it comes from an original label of type i carrying P. Above it all the followed templates remain in the replay and unrelated payloads may change. If this one argument is filled by Lᵢ(W) and the result is fixed, the field reached by the path must be Lᵢ(Y) or Lᵢ(S). Apply (51) again, now to the **new** operand if present. Thus W is Y or S. In particular this argument does not assume that an operand built with other inputs remains the same when those inputs are changed. These proofs also apply under external names, or those names can be closed by I in a subproblem whose two values are already convertible to closed terms.
+
+### Why the position does not switch
+
+For (50), write each input X as ⟨L₀(X),L₁(X)⟩ in T, using fixedness. Regard the two labels of each pair as separate arguments in the proof just given. Choose a tuple giving P. If the answer is not constantly P, the path must stop at one of the labels of a position p carrying P. At every tuple with a non-S input there, the reply must equal that input. This proves the first implication and one direction of the second.
+
+Suppose another tuple with S at p gives P. Change just that input to P, leaving all the rest of this new tuple in place. Call the two tuples b and b⁺. Both replies are P. Use the **same open replay up to the first hit**, obtained from the original tuple, on b and b⁺. At the hit, (51) gives the value S for the input to this field on b and P on b⁺. Up to this hit each selected payload at b⁺ must denote P, working back from the hit, since no field of S can have a payload P. At b the path starts at P and ends at S. If the hit is in the first field taken there is already a contradiction. Otherwise at some template it passes from P to S.
+
+In that template a **different** slot therefore gives P at b. At b⁺ the different slot must give S, since the followed slot already gives P. The term in the different slot is an expression of just the two labels at p after fixing the other inputs and closing any extra names by I. At b both supplied labels carry S. By the single-path statement, since neither carries P, its value P cannot change to a different fixed value at b⁺. This contradiction proves (50). It precludes using a second slot as an alternative source of P when the first source is turned off.
+
+The result on the two known answers follows by taking D = {S,P}. For the disjunction table with S as zero, both mixed inputs would give P while neither coordinate is P at both mixed inputs. If the fourth entry were any fixed answer, (50) would fail.
+
+For independent mixed inputs, take a tuple giving P and suppose a fixed answer different from P occurs too. The single path in field 0 forces one type-0 input carrying P to suffice. Keep this label but give **every** type-1 argument its S value. The result must still be P. Now the single path in field 1 has no possible source of P, forcing P at every fixed reply, a contradiction. This argument works on independent label products in which a type-1 entry can be set to any specified non-P value. If there are no type-1 arguments, the second path alone suffices.
+
+**Consequences for selectors.** If a unary V sends L₀(P) to L₁(P), then for **any** u, V u = L₁(Y) with Y fixed implies Y = P. Use the field version with i = 1. In particular even a bare map interpolating the fields at P and any other fixed pair fails. The same holds in reverse. More generally if a program on fixed inputs sends a particular X ≠ P to P then *all* its fixed replies on fixed inputs are P, even without totality there. This rules out a swap.
+
+**Why this does not count the fixed classes.** Interpreting disjunction by (11) at S already fails at (P,P). The level-zero row there has two occurrences of P, whereas a label has at most one, by §16. Thus those open equations do not automatically give a binary operation preserving the fixed set. To exclude a two-element set by (50) one would need another term whose required table follows from the existence of just the two fixed answers. The projection and constant operations alone are consistent with that size.
+
+### Checks
+
+The specific Lean question was whether the receiver in (51) works at a fresh name solely from the comparison at the variable index, even if the operands of the indexed expression can mention that index themselves. With [the base definitions](../formal/FrontierResearch.lean), let FromIndex r mean that r starts at the newest variable none followed by any finite number of operands. The temporary test checked
+
+    FromIndex r →
+      Beta (app (ren some q) r) (app (var (some a)) r) →
+      Red (app q (var z)) (app (var a) (var z)).
+
+For any input, specialize the index to a function ignoring as many arguments as there are in r, then returning that input. Congruence and substitution give equality of the applications. At a variable input use confluence and normality of a z for the forward reduction. Thus normality of r is unnecessary in this alternative proof. A two-operand instance and the counterexample q = λw.a c working at c but failing at z ≠ c were also checked. After correcting field notation for Rigid.eq, Lean 4.33.1 by temporary stdin on the base declarations reported [propext, Quot.sound] for fresh. This checks the receiver step only. No full formalization or independent review.
+
+Run `python3 -B experiments/overnight-coupled-r2/early_input.py` for the [bounded controls](../experiments/overnight-coupled-r2/early_input.py). With a fixed print K they check four early wrappers including copying followed by erasure, four old tail suffixes, six receivers, and two wrong receivers that nevertheless pass at the actual print. The six probes of §21 are included. The run gave 733 head steps. A separate truth table check on arities 1–3 leaves exactly 3, 4, 5 possible tables under the two restrictions used in (50). Dropping the restriction on changing slots admits disjunction. The check tests these implications, not their derivation for all terms.
+
+**Next obstacle.** An arbitrary extra fixed answer need not be an operation on the known pair. Conversely the finite table argument cannot by itself turn an input with two copies of P into a fixed point. Test whether allowing an operator whose *iterates* become fixed would change the projection conclusion, and whether a finite fixed set would supply such an operation.
