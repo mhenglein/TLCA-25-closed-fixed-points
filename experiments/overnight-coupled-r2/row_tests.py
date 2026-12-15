@@ -1,4 +1,4 @@
-"""Literal beta checks for the selector constructions in §§9–11.
+"""Literal beta checks for the selector constructions in §§9–12.
 
 Each finite fixture repeats one choice in each row. The second checks
 nested recursion on both inert inputs. Neither runs the proof enumerator.
@@ -139,6 +139,28 @@ def nested(w):
         counts["nested pairs"] += 1
 
 
+def gated_selector(w):
+    # Compare the gated pair to the same F as the nested print fixture.
+    _, labs = spine(wh(ap(w, w))[0][0][0])
+    l0, l1 = [((shift(l, -1, 1),),) for l in labs]
+    # d,x,q under three binders. The same call at the second occurrence
+    # uses t in place of x. Both are de Bruijn index 1.
+    call = ap(0, 2, 2, 1, 0)
+    b = (((after(ap(l1, 0, pair(1, call)), 2),),),)
+    a = (((after(ap(l0, 0, pair(call, ap(0, b, b, call, 0))), 2),),),)
+    assert normal(a) and normal(b)
+    for tag in (i, k):
+        left = ap(i, a, a, tag, i)
+        right = ap(i, b, b, left, i)
+        expected = fields(ap(w, w, i, pair(left, right)))
+        for j, term in enumerate((left, right)):
+            gate, arg = after(term, 3)
+            assert arg == i and lam(gate) and lam(gate[0])
+            assert spine(gate[0][0])[0] == 1
+            assert step((gate, arg)) == expected[j]
+            counts["gated selector fields"] += 1
+
+
 def test_nested_prints(w):
     # Verify the change of field, both inert tests and both real fields.
     om = parse("(λx.x x) (λx.x x)")
@@ -180,4 +202,5 @@ if __name__ == "__main__":
     fixed_checks(enhanced)
     test_nested_prints(enhanced)
     simultaneous(enhanced, (k,))
+    gated_selector(enhanced)
     print(dict(counts))
