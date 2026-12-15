@@ -1,0 +1,11 @@
+{
+  "action_pairs": 261432,
+  "constant_square": 257,
+  "no_reversal": 332,
+  "nonconstant_map": 242,
+  "offset_sets": 700,
+  "phase_tests": 364,
+  "resets": 36,
+  "tables": 3413,
+  "unfoldings": 1296
+}
