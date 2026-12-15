@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Programs tested only on infinite examples.** [§44](#44-testing-programs-only-on-infinite-examples-with-distinct-inputs) removes the open-law assumption for a larger class of programs. They need only return a fixed point when the operator has infinitely many fixed classes and the supplied fixed inputs are distinct. At the candidate, a fixed result outside S and the supplied inputs would force infinitely many different classes.
+
 **Infinite sequence from one extra output.** [§43](#43-one-extra-output-forces-an-infinite-descending-sequence) constructs one operator passing §41. For that operator, one nonreference fixed output from a productive solution of (55) on any closed input gives a computable infinite descending sequence of distinct fixed classes. The unresolved step is obtaining such an output from an arbitrary third class.
 
 **Order on all the answers.** [§42](#42-both-fields-intermediate-answers-and-a-strict-order) shows that closed programs keeping S fixed can go in both directions between two fixed classes only when they coincide. Every productive solution of the open equation (55) moves strictly down this order until it reaches S. A finite fixed set would bound all lengths of such descents.
@@ -2614,3 +2616,76 @@ It checks the law at t = λg x.x and proves that rebuilding from the two project
 Run `python3 -B experiments/overnight-coupled-r2/slower.py` for the [bounded controls](../experiments/overnight-coupled-r2/slower.py). They include the six standard and diagonal probes on the small singleton fixture, 11 projections of arbitrary free tuples, 24 normalizing cases, 24 compositions at one speed, six compositions with different speeds, 18 visible outputs on two infinite examples and 520 prefix costs. There were 3,476 head contractions. These checks do not implement the full enumerator.
 
 **Outstanding question.** Does every fixed Y outside {S,P} give even one productive solution of (55) having a fixed output different from S, possibly with an unrelated input and output? We have no such representation theorem. A negative example would also matter. The new implication isolates precisely where an arbitrary fixedness proof would have to be used.
+
+## 44. Testing programs only on infinite examples with distinct inputs
+
+**Obstacle removed.** The proof of (55) in §43 promised that the program worked on every f, including this candidate. Even [the symmetric proofs of A119](symmetric-proofs.md#1-what-the-test-decides) concern rigid names. Can we use programs required to work only in the **infinite** case, with an arbitrary number of **distinct** answers supplied? Neither requirement can be taken for granted for the program at F,S,P.
+
+**Theorem.** There is one F retaining §§41–43 and the following property for every arity m ≥ 1. Let p be a closed program satisfying just this promise.
+
+> At every closed h with infinitely many closed fixed classes, and every m pairwise inequivalent closed fixed inputs of h, the result of p on h and those inputs is fixed by h.
+
+Write t = p f a₁ … aₘ at fresh names. There are two possibilities.
+
+* t reduces to fᵈ aᵢ for some i and d ≥ 0. At **every** closed operator and fixed inputs the result is that input.
+* t is productive in f with all m arguments free. If p on F and **any closed inputs** gives even one fixed value different from S, the fixed classes of F contain an infinite strictly descending sequence.
+
+In particular, in the finite case any such program on fixed inputs to this F returns an input or S whenever it returns a fixed value. In the second alternative the reply can only be S, even if some inputs repeat, or none is fixed. There is no requirement to decide whether a proposed p satisfies the promise.
+
+### One inert test
+
+Take Ω = (λx.x x)(λx.x x). It has infinitely many fixed classes. For distinct closed normal tags c the terms
+
+    A_c = B B c,                B = λr t.Ω (r r t)
+
+unfold to Ω A_c. Compare two at a smallest common reduct. Before the second head step the last argument is the normal tag and the operator reaches a binder. After it the operator is Ω, which cannot reach a binder. So both are pending, equating their tags, or both have unfolded and yield a smaller join by cancellation. This is also the constant-state case of [A108 §4](closed-choices.md#4-exact-control-on-zeros). For this argument use any finite number of these tags. The one test is ordinary fixedness at Ω on those inputs.
+
+Suppose t passes this test. Then it either reduces to fᵈ aᵢ, exposes arbitrarily many unary f's or reduces to fᵈ(Ω R) with **literal** Ω. To prove it reduce the specialization to Ω V with V equal to the tested result. Lift with the supplied terms marked. None can supply a binder. If a whole mark covers the application it can only be a supplied answer, giving aᵢ. A whole f would still be Ω, different from Ω V. Otherwise the operator Ω cannot contain a mark properly since its halves are normal. No supplied answer can become Ω. Thus the operator is literal Ω or a mark for f. In the latter case the open argument passes the same test, since its specialization equals V. Repeat. The literal alternative is impossible when t also yields a fixed point at F, since cancelling the d outer applications by injectivity would leave Ω R′ fixed. Every fixed point of F reaches a binder.
+
+With the full promise the literal alternative is impossible even without any application at F. Use Ω Ω as a second zero, taking distinct fixed inputs there by the same tag proof. Cancel d outer applications. The remaining Ω R′ cannot be fixed at Ω Ω by comparing the two rigid operators. This gives the dichotomy on t. The first test alone would allow the constant program A_c.
+
+### Why the slow programs are defined where needed
+
+Use the tuples of §43 with one extra place. Take distinct closed normal tags c₁,…,cₘ. Put
+
+    Dᵢ(x) = [x,…,x,cᵢ],                q copies of x,
+    G(t) = [π₂ t,…,π_q t, f(π₁ t), π_(q+1) t],
+    H_q(f,x) = π₁(p G D₁(x) … Dₘ(x)).
+
+At **every** closed f and f-fixed x, these m inputs are distinct fixed points of G by the last projection. G has infinitely many fixed points by varying that tag over all closed normal numerals. The promise therefore gives a fixed result under G, and q iterations followed by the first projection give
+
+    H_q(f,x) fixed by f            whenever x is fixed by f.                (84)
+
+This includes the case where f itself has only one fixed class. In particular H_q(F,S) = S. Indeed f ↦ H_q(f,Θ f) is a pointwise fixed-point choice, so use §29 and Θ F = S. No assumption on p at coincident inputs was needed.
+
+Still with f,x free, if t reaches fᵈ aᵢ then H_q(f,x) reaches f^⌊d/q⌋ x regardless of i. If t is productive then H_q is productive by the projection calculation in §43. In the latter case, (84) and H_q(F,S) = S give the strict step of §42 on C above S. Its proof uses only these evaluations and the unbounded open f prefix. The full equation (55) was used there to provide the evaluations, so is unnecessary here.
+
+### The finite test in the program
+
+Add the rule in §43 with these H_q in place of T_q, t in place of T, and m closed inputs in place of X. Use only the Ω test above in place of the proof of (55). Keep the supplied proof of fixedness at F, the reciprocal sum bound and the comparison of the composite at P with S. For each certificate print F^(k+1) applied to the actual result as in (82).
+
+All new ends are S by the row argument **before** using injectivity. Hence the literal Ω alternative at any certificate is impossible. In the two remaining cases the height proof in §43 goes through without a change of bound. In particular it does not need (84) to prove separation. It only needs the raw output lengths or arbitrarily many raw layers. The supplied inputs at F need not be fixed even in the finite-length case. The program does not perform a search over infinite examples. This is a single additional instruction, with m part of the finite data.
+
+Consequently if a productive p as in the theorem gives a nonreference fixed result at F, every prefix of
+
+    Z₀ = P,             Zⱼ = H_(2ʲ)(F,Zⱼ₋₁)
+
+avoids S. Now use (84) and strictness. Each program f,x ↦ H_q(f,x) itself works on a single fixed input for every f. Finite composites do as well and remain productive. Thus infinitely many different fixed classes are already obtained from **one** supplied input P by programs obeying even this stronger promise.
+
+### What could replace the full promise?
+
+The proof also gives a test on a countable set of applications of p. Suppose t passes the Ω test and returns a **new** fixed value at F, different from S and all the supplied inputs. Then neither finite alternative is possible. For every q = 2ʲ on the displayed sequence it suffices that H_q(F,Zⱼ₋₁) be fixed and H_q(F,S) = S. This already proves infinitude. To supply the latter equality one can test fixedness at just two operators. Write
+
+    A(u) = λv.⟨u v,J₁ v⟩,          M(u) = H_q(A(u),Θ(A(u))).
+
+If M(J₀) is F-fixed and M(Ω) fixed under A(Ω), the first projection of M(Ω) is Ω(M(Ω)). The projected test of §14 gives M(J₀) = S, as needed. All these tests of H_q can be supplied by fixed answers from p on the corresponding tagged G's. Each G here has infinitely many distinct fixed classes, since its underlying operator has at least one fixed point. Thus besides the actual new answer this version needs only the one inert test and the indicated family of tests with distinct fixed inputs. The countable hypothesis is for the implication, not for admission to the finite printer.
+
+This includes the symmetric rule of [A110 §7](finite-templates.md#7-the-symmetric-test), since a symmetric proof specializes to a β proof at any two fixed inputs. Even with one name the open equation (55) cannot be assumed. For example
+
+    D = λr t.f (r r (f t)),               p(f,x) = D D x
+
+works at every fixed x and exposes arbitrarily many f's. At free x a comparison of D D (f x) with f(D D x) forces the left to expose f. Indeed before consuming its input the operator reaches a binder. After cancelling that f it compares D D (f² x) with D D x. In a smallest join over all such comparisons with exponents differing by two, the pending inputs cannot agree and exposing both gives a smaller join with the same difference. D is normal at free f. Thus this example is outside (55).
+
+**Checks.** The [extended script](../experiments/overnight-coupled-r2/slower.py) also checks three inert inputs, seven data projections, nine tag recoveries, 36 finite cases across three argument positions and six outputs of the last infinite example. The first version of the check of the tag forgot to charge for applying G. With that head step included the combined run gives 4,513 head steps including the §43 controls and six initial probes. Infinite promises and the actual proof enumerator are not tested by a bounded run.
+
+**Limit.** A program taking the constant value of a particular fixed Y works at this one F. It fails the Ω test. There is no representation here of every third class by a program passing the other tests. In particular this result does not count all closed fixed classes or exclude a selector chosen by an external algorithm from the syntax of F.
