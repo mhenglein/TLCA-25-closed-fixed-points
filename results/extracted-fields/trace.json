@@ -1,0 +1,24 @@
+{
+  "checked_edges": 2400,
+  "depths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "exposed": 36,
+  "filled_terms": 423,
+  "isolated_lengths": [
+    2,
+    5,
+    14,
+    50,
+    194,
+    770
+  ],
+  "pending": 45,
+  "recovered_calls": 368,
+  "skeletons": 232
+}
