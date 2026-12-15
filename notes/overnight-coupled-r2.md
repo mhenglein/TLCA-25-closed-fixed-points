@@ -20,6 +20,8 @@
 
 **Strongest positive test so far.** [§29](#29-all-choices-on-all-implementations-agreeing-at-closed-inputs) combines [changing inputs](#27-a-certificate-with-a-changing-input) with the [inert substitution lemma](#28-following-one-input-in-each-field). A single operator has **at least** two fixed classes. Every fixed pair on a selector graph, every pointwise choice even on an implementation agreeing at closed inputs, and the moving stream example give only the first class. A function taking only fixed values and attaining either known class is constant modulo β. An upper bound on arbitrary fixed points is missing.
 
+**A further extension.** [§35](#35-recognizing-an-infinite-run-from-two-head-steps) gives a finite certificate of non-normalization under one open equation. [§36](#36-allowing-any-effective-collection-of-infinite-runs) lets one operator send **all fixed outputs of any chosen effective list of productive programs** to S, while retaining P. It identifies an exact decision problem for covering the entire §33 family. This gives no bound on the total count.
+
 **How the answers can interact.** [§32](#32-when-a-power-of-f-can-be-passed-through-a-program) classifies programs commuting with F and attaining P at a fixed tuple. [§33](#33-a-decision-problem-with-just-two-free-variables) reduces one possible attack to normalization under a promise. [§34](#34-a-sharp-loss-of-predecessors-away-from-both-axes) shows why the two equations from §8 cannot directly give a third answer. Even four prescribed values force every pair of non-S inputs to lose predecessors within a sharp bound.
 
 **Behaviour on the known answers.** [§30](#30-deciding-the-height-test-at-a-specified-depth) decides whether the protected call can be displayed within a specified depth, without a bound for arbitrary proofs. [§31](#31-what-a-program-can-do-on-the-two-answers) shows that **every operation preserving {S,P} is constant or a coordinate projection there**. No program can keep S and P and repair both mixed pairs of fields to fixed points, even allowing other fixed answers.
@@ -1964,3 +1966,115 @@ Both full open equations hold. Every mixed output has at least p−1 predecessor
 ### Checks for §§32–34
 
 Run `python3 -B experiments/overnight-coupled-r2/power_paths.py` for the [literal joins](../experiments/overnight-coupled-r2/power_paths.py). The small list fixture has the actual equation S →* F[S]. Both ends at every index print S by the normal index guard, with no universal enumeration. The six standard and diagonal probes pass. The checks include the free-variable example at five shifts, and both field joins for (p,q) = (1,1), (1,2), (2,3) on D and E. They compare the field inside the unchanged outer powers after using F S = S. There are 24 field joins, 12 mixed slot checks and 683 head steps in the run. The first draft of the fixture counted three copies of the end code and failed before the probes. There are six, with three more in the empty tail. Negative checks distinguish normal forms at a free f, and the distinct *syntax* at D and E. These are bounded controls, no proof of inequivalence of arbitrary inputs or of (58).
+
+## 35. Recognizing an infinite run from two head steps
+
+**Question.** In §33 we need a way to tell whether a term satisfying (55) ever reaches x. The following is a finite certificate of the infinite case. It permits an input to change at every step, without demanding a literal recurrence. I do not know whether it is complete.
+
+**Source and scope.** I used the observation and record of Xuyang Peng, [*Double Fixed Points and Uniform Universal Generators*, v1](https://hexagonmath.org/pdf/2612.01327v1), §2.2 and Lemma 3.2, pp. 4–6, consulted 15 December 2026. The survival argument below uses a bit in place of the numerical ranks of §3 there. The question here concerns a finite terminal x, not the double fixed point or the words of generators in that paper. The argument using the final copies of f below is needed in addition to survival.
+
+### Test
+
+Observe T by weak head reduction. When the head is the free f with exactly one operand, continue on that operand. A layer counts how many such outputs have been passed. At each contraction record the head abstraction followed by all operands in order. A record thus represents an entire term
+
+    (λu.B) A₁ … Aₖ,                     k ≥ 1.
+
+Choose two events e,e′ in order, separated by p ≥ 1 outputs. Test the following.
+
+1. Let σ replace x by fᵖ x. Each component at e is convertible to the corresponding component at e′ after σ. Require finite proofs. The two records must have the same length.
+2. At e mark just the head abstraction. Follow the observation up to e′. The abstraction about to be used at e′ must carry a mark.
+
+The bit at the root of a term can be set without changing any child. In substitution a marked variable sets the bit at the root of its replacement. At a β-step with application bit a and abstraction bit b, set bit b on the argument before substitution, then set a OR b on the resulting root. Setting a false bit leaves the old bit unchanged. At an output f U continue with U unchanged. In particular a bit on the application itself is not a bit on the function.
+
+**Theorem.** If both tests pass, T cannot normalize to fⁿ x for any n. Under promise (55), it therefore gives infinitely many unary f's. For this theorem the first test can even be weakened. Allow each earlier component to be an arbitrary expression in the shifted later components, f and any other names except x, up to β. This permits omissions and repetitions. Without the promise the two tests do not assert productivity.
+
+### Why the later event survives
+
+Reduce the components of the first record independently by arbitrary finite reductions. Then the indicated later event still occurs, with components reducts of the old ones and in the same layer relative to e.
+
+For clarity call a parallel step permitted when it contracts only redexes with bit zero on the abstraction. Take precisely the ordinary rules of parallel reduction, with the bit rule above at a contraction. Setting a bit at the root on both sides preserves a permitted step. For a root contraction this uses associativity of OR. A root bit on the application leaves the abstraction bit unchanged. Substitution of pointwise permitted steps also preserves permission. This follows by induction, setting the bit at a variable, lifting substitution at a binder, and using substitution composition at a root contraction. The latter law follows by the ordinary structural induction with the OR calculation at a variable.
+
+Compare a head step to a permitted parallel step from the same source. If the parallel step contracts that redex, the abstraction bit was zero and the head result reaches the parallel result by a permitted step. Otherwise the head redex remains with the same bit, its components related by permitted steps, and after the corresponding head step the results are related by a permitted step. This is the substitution property just proved at the contracted pair, then the application rule up the spine. At an output f U the step just relates the two operands. Thus a finite observed segment projects across a permitted step, possibly losing events with bit zero. The indicated last event has bit one and survives. Repeat across the component reductions. Initially no internal step can use a marked abstraction. The only mark is at the outermost abstraction, which is left in place. Erasing bits gives the required ordinary reductions.
+
+### The last copies of f
+
+For a finite tuple R let d(R) be the supremum of m such that its components reduce separately to terms in which **every** x occurs inside a literal fᵐ x. Take d = ∞ for unbounded m, including the case where all occurrences can be erased. The condition is equivalent to each component being convertible to some V[fᵐ x/x]. Indeed a reduct of such a term still has the indicated copies. A block fᵐ x has no redex and never supplies an abstraction. Use confluence for the reverse transport. Blocks are preserved even at an operator position with extra operands.
+
+Suppose T normalizes to fⁿ x. Then d is finite at each event of this run, bounded by the number of remaining f's. Reducing components first cannot lose the final x. If there were more surrounding f's than the remaining length, the normal form would be impossible. At the two records R,R′ the first test gives
+
+    d(R) ≥ d(R′) + p.                                                     (60)
+
+This also follows under the weakening. Use expressions containing only the shifted components, and reduce separately in every occurrence.
+
+Reduce the components at e to attain d(R). By survival the later event is still reached. Until then no surviving x can lose even one of its d(R) surrounding f's. A β-step cannot enter the block or use it as an abstraction. If the observation entered a block as output at the root there would only be a literal sequence of f's and then x, with **no later contraction**. At the later record no block is split between components. A block cannot contain the head redex or one of its application prefixes. Thus the component reducts witnessed there give d(R′) ≥ d(R). This contradicts (60).
+
+The same proof works on a finite directed graph of records in a single run. Draw a weight-zero arrow from R to R′ when the marked survival check succeeds in that order, even within one layer. Draw an arrow of weight p ≥ 0 from R′ to R for the component test with x replaced by fᵖ x. In that test either order of events is allowed, with no restriction on their layer difference. All the arrows give lower bounds on d at the destination by d at the source plus the weight. Any positive circuit rules out a finite run to fⁿ x.
+
+### Both sides of the test
+
+At B B (C(x)) of §33 take the first event and the corresponding event p layers later for any p > 0. The first two components are B,B at both times. The last components are C(x) and Qᵖ(C(x)), matching after σ by expanding C. The marked abstraction passes its mark to the argument B, used in operator position in the next layer. This continues at every layer. This gives a finite proof even though x is never erased.
+
+Dependence is essential. For any p > 0 use
+
+    T(x) = (λt.fᵖ ((λu.x) t)) I.
+
+The two events p layers apart match componentwise after the same substitution. In the first abstraction contract the redex under the binder. Yet T normalizes to fᵖ x, satisfying (55). The second abstraction receives no mark. The second event can indeed be removed by the reduction inside the first component.
+
+### Checks
+
+The specific Lean question was whether the head step with bit one survives a competing permitted parallel step, with capture-avoiding substitution under arbitrary binders. A temporary test using the [base syntax](../formal/FrontierResearch.lean) defined one Boolean at each node, the rule above, and the relation Free of permitted parallel steps. It checked
+
+    Head b m n → Free m p →
+       (b = false ∧ Free n p) ∨ ∃ q, Head b p q ∧ Free n q.
+
+The test also checked substitution for Free, erasure of a marked contraction to ordinary substitution, erasure of Free to Par, and the consequence at b = true. The first drafts needed explicit polymorphic recursion, the overlapping root case and the identity for setting a false bit. With those corrections Lean 4.33.1 through `lake env lean -j1 --stdin` reported [propext, Quot.sound] for retained, Free.erase, eraseFire and control. This tests the local projection step. The iteration on records and argument with d are ordinary proofs.
+
+Run `python3 -B experiments/overnight-coupled-r2/event_paths.py` for the [bit checks](../experiments/overnight-coupled-r2/event_paths.py). At each step the erasure is compared to the ordinary β computation. Eight gaps for each example and two bit controls passed. Including the six initial standard and diagonal probes on the small singleton printer, there were 42 marked and 99 ordinary head steps. These runs do not show completeness of the two-event test.
+
+## 36. Allowing any effective collection of infinite runs
+
+**What this removes.** Charging for every conversion inside an argument, even one buried in a changing register, can fail as in §26. The following addition to §29 needs no bound on those costs. It accepts any computably enumerable collection of open terms certified to keep emitting f. There is a sharp limit to what one can conclude from this. The existence of one such example covering **all** the instances of (55) is equivalent to decidability in §33.
+
+Write R(f,z) with a finite list z of additional free variables. Say R is productive if for every n it reduces to fⁿ Uₙ with one operand at every f. Fix any computably enumerable set L of productive R. The set is chosen in advance and must be sound on ordinary terms with f free. It need not be closed under conversion. For instance include every term with a proof of (55) and a successful test of §35, including the graph test. One can also include all expressions in a finite list with proofs that each reduces up to β to f applied to another on changed parameters, with f held fixed. Iteration and confluence prove productivity for that test.
+
+**Theorem.** There is an F of §29, with all the conclusions there including P ≠ S, such that for every R in L and **arbitrary closed** fillings u,
+
+    X = R(F,u),    F X = X      imply      X = S.                            (61)
+
+The fillings need not be fixed points or normalizable. Only the single installed answer has to be fixed. No change of the free variable f is licensed in the proof of productivity. The operator is constructed from an enumerator for L, with the soundness assumption used in the proof, not tested by that operator.
+
+### Construction
+
+Use the two printers of §29. Add the following instruction in list 0. At a finite computation witness for membership of R in L, take the terms u and a finite proof of fixedness of the installed term. Print the term against S. For the **literal syntax of this output** use
+
+    R(λv.⟨J₀ v,J₁ v⟩,u),                  Jᵢ = λw.Lᵢ(w).                    (62)
+
+This choice is β-equal to installing the original F. Construct the output by substitution on syntax as in §14. In particular the proof of fixedness is checked against the actual program with the new instruction. There is no need to know whether any u has a normal form. The bounded compiler and the padded interpreter are unchanged. For these new ends, the link forces the first field to b₀. The old row condition forces the second to b₁. Hence all ends still represent S. This argument uses the row links before any separation of P. It proves (61).
+
+### Why P still survives
+
+Suppose P = S and minimize the height of D over the literal outputs, including S, as in §29. Denote that minimum by h. No literal end has D at any height below h because of the free reduction to its output. Every old type of output is impossible at h by exactly the same proof in §29. For a new output, the projection in §33 works even **before** separation, with one change. At a chosen slot of a label we now rule out an end by minimality, without using P ≠ S.
+
+Here are the details. Keep two new free variables jᵢ in place of Jᵢ in (62). At each stage we have a raw term β-equal to
+
+    ⟨j₀ B,j₁ B⟩
+
+for the next raw remainder B, because R emits another f. The raw term can contain other local variables. Its installation at Jᵢ cannot reduce to G I. Otherwise marking these unsolvable inputs and their applications lifts the reduction to G I with the jᵢ still free, impossible on either projection. The terms supplied for u can be anything, including G I. We mark only the two functions installed at the specified sites.
+
+Run the raw head steps to the pair with its bound variable as head, and run them after installation too. Every such step preserves D at its current bound as in §30. A naked head step susceptible to opening the protected leaf would allow a reduction to G I. A step under the pair binder with eventual variable head cannot do that either. Thus the bound must be positive. In the first field get E at one smaller bound. Follow the raw field to its required free head j₀ with one operand B′ convertible to B. These head steps after installation preserve E. At a naked step the value is an unsolvable abstraction, so a protected pair is impossible. Apply J₀ to the operand, then project the label. We obtain D at the smaller bound on a literal end or on B′ after installation. The former is impossible. The latter restarts this argument with B′ and one less unit. The raw equation for B′ suffices because the next head steps are taken on B′ itself. No estimate on reductions backwards along a conversion is used. At zero the next visible pair is already impossible. This proves separation.
+
+In particular, although h was not known to the printer, it sufficed in the argument to expose h+1 layers in (62). **An arbitrary fixed finite cutoff is unsound.** For any proposed cutoff n, the term fⁿ x installed at P gives P itself, has a fixedness proof and passes the cutoff. Printing this instance would force P = S.
+
+### The exact decision barrier for this test
+
+Consider all terms T satisfying (55) with a proof. The following two assertions are equivalent.
+
+1. Normalization on those inputs is decidable.
+2. Some operator of the form in §29, allowing the sound additions above, has
+   T(F,P) ∈ {S,P} for **every** such input.
+
+Indeed if 1 holds, enumerate the nonnormalizing terms by running the decision procedure on terms with proofs. By §33 they are productive. Use these as L. For any fixed A, every such infinite T gives T(F,A) = S by (61), while each normalizing T gives A. This proves 2 and more. Conversely, by (56), race the conversions T(F,P) = S and T(F,P) = P. Exactly one succeeds under 2. The proof of (56) applies to the enlarged programs since it uses just the visible pair, the display argument and separation.
+
+If normalization is undecidable, every one of these operators has infinitely many **different** answers already among T(F,P) under (55). Indeed a finite list of representatives would decide the same question by parallel search. If decidable, clause 2 concerns this family only. It does not represent arbitrary fixed terms.
+
+**Controls and remaining issue.** The first probes on the unchanged singleton shape in [event_paths.py](../experiments/overnight-coupled-r2/event_paths.py) check two standard and four diagonal fixed arguments. They instantiate the small printer, not the arbitrary enumerator or a universal fixed-point search. No global claim rests on this check. An actual choice with L as in the first example above is unconditional. I have neither a proof that the graph test finds every nonnormalizing solution to (55), nor a presentation of every fixed answer by such a T. These are separate gaps.
