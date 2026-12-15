@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Selector result.** [§19](#19-one-inert-input-excludes-every-extra-point-on-any-selector-graph) proves that the one operator from §14 has **only the reference fixed pair on any selector graph**, in either orientation. Even solving the row at one further input Ω would suffice. Yet it has countably many distinct fixed pairs outside every graph. This rules out using graph coverage as an automatic upper bound.
+
 **Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph. [§13](#13-a-restriction-for-arbitrary-spellings-of-the-listed-value) gives a necessary condition for finite count independent of how the list programs are written.
 
 **Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters. [§16](#16-changing-the-entire-program-on-open-inputs) proves a stronger necessary condition for finite count, testing **every** program that agrees on closed inputs. Even this freedom does not let a fixed-point combinator reach the extra pairs constructed in §15.
@@ -1151,3 +1153,92 @@ Here is the needed open comparison. Suppose u,v can each be closed to X up to β
 These are exactly the preimage and restart hypotheses of [A139 §5](fixed-traces.md#5-restarting-with-free-names). In brief, the record comparison of §13 is used without the projection. At a smallest join of two installed productive terms allow extra parameters, provided a substitution makes the raw term productive and installs to X, and the installed term before substitution has a binder reduct. These conditions force a unary raw head call even before substitution. A demand for an extra name would persist at the installed binder. At the matched calls, the stored join of the two bodies has size no larger than the old join. Each stored argument can be closed to X, by composition with the witnessing substitutions and the unique preimage property. The open comparison just proved gives a smaller join of their installations, with a binder reduct on both sides since X is a label. This contradicts minimality. Finally Y f is productive by [A139 §6](fixed-traces.md#6-from-closed-choices-to-the-theorem). This proves (31).
 
 **Scope and check.** The theorem allows H x and C x to disagree at a free x. The hypotheses do not ask for a uniform procedure to decide agreement. The argument only needs productivity of Y f and C-fixedness of Y at the implementations used here. For a concrete infinity test, if (31) fails at least one of the three families used above is nonconstant on closed terms. They are z(t), Y Hₜ and Y at λx.K(N(x),Z(t x)), in that order. Use the next family only if the preceding one is constant, since its construction uses that conclusion. For any nonconstant one, pick two closed parameters giving distinct answers. The finite-list diagonal of §15 gives a computable sequence of different classes within it, then projection back onto both graphs uses x ↦ ⟨x,V x⟩. This does not decide which family or parameters to use from syntax. The proof relied on neither normality of x nor the open law for either selector. In §17 the pointwise choices Yₜ already witness failure at the composite itself. An arbitrary extra fixed class has not been shown to be a choice even when it lies on both graphs.
+
+## 19. One inert input excludes every extra point on any selector graph
+
+**Answer for §14.** The single operator from §14 has each of the following properties.
+
+* Each row at its reference input has just its reference answer.
+* Every fixed pair on the graph of **any** selector of either row is S. In particular every closure of either row, by any means, gives S. This covers the composite test of §18 too.
+* It has countably infinitely many closed fixed classes by §15. Thus **every one** outside S avoids **all** these graphs. No description of the point by a gate or a tag is needed.
+
+In fact for arbitrary closed x,V it suffices that
+
+    ⟨x,V x⟩ is F-fixed,             V Ω = J₁(⟨Ω,V Ω⟩).                       (33)
+
+Then ⟨x,V x⟩ = S. The symmetric result holds in the other direction. No condition on V at the reference input or at any third term is required. Conversely the reference pair has a full selector through it in each orientation by §8 and (12).
+
+**Route.** The difficulty with printing arbitrary graph certificates was the switch of fields at a row certificate. A long proof of a selector equation cannot simply be paid for at each switch. Nor can one subtract the depth of a list entry from a parallel budget. While an entry is moving, the whole recursive argument can advance at the same time. Instead **use the parallelism to produce a short certificate** of the kind the existing program already prints. No change to either list is made.
+
+### A bound for overlapping reductions
+
+In this section count **all** parallel rounds, with no free contractions. Write U ≤ₕ W for [Compare](../formal/FrontierResearch/Directed/Budget.lean), a common reduct in at most h rounds from U, with no bound from W. Thus ≤ₕ implies ≼ₕ and any finite witness is an allowed certificate for the cost in §14. We need addition under composition, stability under a fixed context and the following estimate.
+
+Let H(z) reduce in d rounds to R(z,z) with z free. One group of occurrences in R will be held at x and the second group will vary. Suppose
+
+    R(x,y) ≤ₑ B(y)    with y free,            x ≤ₕ w.
+
+Then
+
+    H(x) ≤_{max(h,d+e)} B(w).                                                (34)
+
+The two arguments in R may be used arbitrarily often. The positions are specified **after** the d rounds. They need not have separate ancestors.
+
+To prove it let N = max(h,d+e). Take an N-round path from x to a common reduct u with w, padding with idle rounds. Write p for the point after d rounds. Run the path from H(z) in parallel with these d rounds, giving H(x) ⇒ᵈ R(p,p). Simultaneous substitution in a parallel step copies the already advanced argument into each surviving position.
+
+There is a comparison R(p,y) ≤ₑ B(y) since R(x,y) reduces to R(p,y). This uses the parallel rectangle [Compare.left](../formal/FrontierResearch/Directed/Budget.lean#L56), **keeping y free**. Pad its left path to N−d, say to a common reduct T(y). Run that path together with the remaining N−d rounds from p to u in the second group. The result is T(u), also a reduct of B(w). This proves (34). Adding the two costs h and d+e instead would destroy the argument below.
+
+### Seeing one input through arbitrarily many rows
+
+We first work in any §8 example. Suppose (33) holds and ⟨x,V x⟩ ≠ S. Then x ≠ b by injectivity and x has a binder reduct. In particular x differs from Ω. Write v = V x. Define literal terms for m ≥ 1 by
+
+    D₁(y) = L₁(⟨y,v⟩),            D_{m+1}(y) = L₁(⟨x,Dₘ(y)⟩).
+
+For each m there exists a finite cₘ such that for **every** w and h,
+
+    x ≤ₕ w    implies    V x ≤_{max(h,cₘ)} Dₘ(w).                            (35)
+
+We justify the open comparison needed in (34). Start with V z. More generally use any expression Q(z) taking the two values V Ω and v at Ω and x respectively. Allow extra free names provided these two equations hold with the names free. Expose Q(Ω) and finish the template of list 1 as in §16. It has one distinguished payload ⟨Ω,V Ω⟩ up to β and all other payloads equal S. Indeed the distinguished pair differs from S because b reaches a binder. Expose its pair head, reducing its first component to Ω, and lift this finite reduction with z free.
+
+The first component lifts to z or to literal Ω. At x the distinguished position must hold S or ⟨x,v⟩. Both first components admit a binder, excluding literal Ω. Thus it is z. Since x ≠ b, this position at x holds ⟨x,v⟩ and all others hold S. The lifted second field Q′(z) again satisfies exactly the two equations, including with its extra binders free. We have proved this from just the two values of Q. No equation at an arbitrary fresh variable is assumed.
+
+Do this m times, always in the second field just found. We get an actual finite path
+
+    V z →* R(z,z)
+
+where the second group consists of the single displayed first component at depth m. Hold **every other** surviving occurrence of z at x. By the template calculation in §16, now with y free at that one position,
+
+    R(x,y) = Dₘ(y).
+
+Indeed the final second component is v up to β, all preceding first components are x and all other payloads at each level are S, with the local names still free. Work from the inside out. Take d for the first path and e for some left budget of this open conversion. Apply (34) with cₘ = d+e. This proves (35). There is no uniform bound on cₘ as a function of m in the argument.
+
+### The cycle
+
+Choose k with x ≤ₖ L₀(⟨x,v⟩), using fixedness. Fix m ≥ max(1,k) **before** choosing the number of repetitions n. Set
+
+    W₀ = x,                          W_{r+1} = L₀(⟨x,Dₘ(Wᵣ)⟩).
+
+Every Wᵣ equals x up to β. If x ≤ₕ Wᵣ then (35) and the fixed outer context give
+
+    x ≤_{k+max(h,cₘ)} W_{r+1}.
+
+In particular x ≤_{nk+cₘ} Wₙ. Take n = cₘ+1, so
+
+    nk+cₘ < n(m+1).                                                         (36)
+
+This is a certificate for (23) using exactly n(m+1) steps. Start with the literal pair ⟨x,v⟩. Use the comparison with Wₙ in field 0 to enter ⟨x,Dₘ(Wₙ₋₁)⟩. Follow field 1 for m steps, reading off each next literal pair. This leads to ⟨Wₙ₋₁,v⟩. Its first field is already the next required list when n−1 > 0. Continue with that index decreased by one and stop at ⟨W₀,v⟩, exactly the starting pair. Every edge except the first costs zero by literal equality. All pairs on this route equal the original fixed pair by conversion and have finite fixedness proofs. Notice that the budget on the first edge need not be small.
+
+Thus in **any** singleton-list example a nonreference point satisfying (33) has cycles with arbitrarily small average cost. For the latter assertion take m arbitrarily large with k fixed and then n arbitrarily large compared with cₘ. In §14 just (36) suffices. The program enumerates the certificate and §14 forces all its pairs to equal S, a contradiction. This argument does not need a uniform way to decide (33) or to recognize which answers are unlisted. It uses only existence of the finite proofs required by the printer. This proves the result.
+
+### Checks and remaining issue
+
+The temporary Lean question was whether (34) holds when the argument is copied before its two groups are separated. Use `put M x` for substitution of x into a term over Unit. For r over Bool let `diag r` rename both variables to the single variable, and `partialFill r x` substitute x for false and that variable for true. The checked type was
+
+    Rounds d H (diag r) → Compare e (partialFill r x) B → Compare h x y →
+      Compare (max h (d+e)) (put H x) (put B y).
+
+Lean 4.33.1 accepted this with `lake env lean -j1 --stdin` using the three source modules through [Directed.Budget](../formal/FrontierResearch/Directed/Budget.lean) in dependency order, omitting project import lines. The axiom report for the bound was `[propext, Quot.sound]`. This tests the parallel estimate only. The template extraction, cycle construction and conclusion about all graphs are ordinary arguments.
+
+The [single call control](../experiments/overnight-coupled-r2/single_gate.py) now also runs a cycle on explicit λ terms with the same list contexts and fixed sample prints. Take R = λr z.L₁(⟨z,r r z⟩), V z written literally R R z, A = λa.L₀(⟨a a,V(a a)⟩), x = A A. Here k = 1 and m = 1. At n = 3 the first comparison takes five parallel rounds for a six-edge cycle. First unfold x down just the repeated argument of V three times. Then take the two rounds for **all** three nested V calls at once. The result Uₙ is defined by U₀ = x and U_{r+1} = L₀(⟨x,L₁(⟨Uᵣ,V Uᵣ⟩)⟩). The right term Wₙ reduces to Uₙ by induction, since Wᵣ and x both reduce to Uᵣ. The control checks these shapes at n = 1,2,3 and all literal transitions in the last cycle. Skipping the first switch fails the equality. These are finite controls, not a run of the proof enumerator.
+
+**Limit.** There is no proof of exactly two fixed classes. The selective argument needs a program giving the second field at x while solving its row at Ω. It cannot be assumed for arbitrary fixed pairs. In §14 all the additional fixed pairs of §15, and any further ones, fail this test in both directions. The next issue is whether one can handle a mere map taking b to c and x to v without the inert equation. Its marked occurrences can be hidden below a pending call rather than exposed as the actual first component at the next stage.

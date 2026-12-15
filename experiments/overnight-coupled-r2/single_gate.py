@@ -1,4 +1,4 @@
-"""Finite controls for the one-redex construction in §§14–15.
+"""Finite controls for the one-redex construction in §§14–15 and §19.
 
 The two rows use one fixed payload per index. No proof search or test
 for beta inequivalence is performed. Run from this directory with -B.
@@ -6,7 +6,7 @@ for beta inequivalence is performed. Run from this directory with -B.
 from itertools import accumulate, product
 
 from check import (ap, counts, fields, fst, i, ident, k, k2, lam, normal,
-                   head_path, omega, parse, probes, snd, spine, step, wh)
+                   head_path, omega, pair, parse, probes, snd, spine, step, sub, wh)
 
 
 zero = "(λx p y q.x)"
@@ -95,6 +95,87 @@ def calls():
     counts["negative controls"] += 1
 
 
+def selector_cycle():
+    """An all-paid six-edge example with literal labels, ignoring the prints."""
+    left, right = (parse(f"λx.{label(ident, 'x', side)}")[0]
+                   for side in (fst, snd))
+
+    def l0(a, b):
+        return sub(left, pair(a, b))
+
+    def l1(a, b):
+        return sub(right, pair(a, b))
+
+    # V(z) = B B z, x = A A. One round on x, two on V(z).
+    b = ((l1(0, ap(1, 1, 0)),),)
+    bb = ap(b, b)
+    opened = step(bb)
+
+    def v(z):
+        return ap(bb, z)
+
+    a = (l0(ap(0, 0), v(ap(0, 0))),)
+    x = ap(a, a)
+    assert step(x) == l0(x, v(x))
+    assert step(step(v(0))) == l1(0, v(0))
+
+    # Site numbers refer to occurrences in a left-to-right traversal.
+    # Test the old root before recursing and contract after its children.
+    def advance(term, phase, select=()):
+        events = []
+
+        def develop(t):
+            if t == x:
+                if phase == "seed":
+                    events.append(t)
+                    if len(events) in select:
+                        return step(t)
+                return t
+            if t == b or isinstance(t, int):
+                return t
+            if phase == "half" and t == bb:
+                events.append(t)
+                return step(t)
+            if phase == "call" and not lam(t) and t[0] == opened:
+                events.append(t)
+                return step((opened, develop(t[1])))
+            return tuple(develop(u) for u in t)
+
+        result = develop(term)
+        assert events and (not select or max(select) <= len(events))
+        counts["paid rounds"] += 1
+        return result
+
+    # From x reach U_n with both copies of the child advanced alike.
+    # Also make the actual W_n chain with only the first copy advanced.
+    u = [x]
+    w = [x]
+    vx = v(x)
+    for n in range(1, 4):
+        u.append(l0(x, l1(u[-1], v(u[-1]))))
+        w.append(l0(x, l1(w[-1], vx)))
+        p = x
+        for j in range(1, n + 1):
+            p = advance(p, "seed", (j,))
+        p = advance(advance(p, "half"), "call")
+        assert p == u[n]
+        # W_n reduces to U_n by induction under the two contexts.
+        # First use W_{n-1} ->* U_{n-1}, then x ->* U_{n-1}.
+        assert w[n] == l0(x, l1(w[n-1], v(x)))
+        assert p == l0(x, l1(u[n-1], v(u[n-1])))
+        counts["parallel joins"] += 1
+
+    chain = [(x, vx)]
+    for j in range(2, -1, -1):
+        chain.extend(((x, l1(w[j], vx)), (w[j], vx)))
+    assert chain[0] == chain[-1]
+    assert l0(*chain[1]) == w[3] and 3 + 2 < len(chain) - 1
+    for j in range(1, len(chain) - 1):
+        assert chain[j][j % 2] == (l0, l1)[j % 2](*chain[j + 1])
+    assert l0(*chain[2]) != w[3]  # skipping a switch fails
+    counts["cycle edges"] += len(chain) - 1
+
+
 def indices():
     terms = [zero, zero]
     for depth in range(5):
@@ -124,4 +205,5 @@ if __name__ == "__main__":
     indices()
     calls()
     rotations()
+    selector_cycle()
     print(dict(counts))
