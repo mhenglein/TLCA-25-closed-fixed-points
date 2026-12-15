@@ -18,6 +18,8 @@
 
 **Changing inputs.** [§25](#25-keeping-names-that-cannot-be-supplied-with-arguments) blocks the binder example. [§26](#26-a-hidden-stream-with-an-exact-cost) gives β-equal terms whose directed comparison costs grow by exactly one at each recursive call. The same estimate for a new fixed point is conditional on avoiding printed entries.
 
+**Strongest positive test so far.** [§29](#29-all-choices-on-all-implementations-agreeing-at-closed-inputs) combines [changing inputs](#27-a-certificate-with-a-changing-input) with the [inert substitution lemma](#28-following-one-input-in-each-field). A single operator has **at least** two fixed classes. Every fixed pair on a selector graph, every pointwise choice even on an implementation agreeing at closed inputs, and the moving stream example give only the first class. A function taking only fixed values and attaining either known class is constant modulo β. An upper bound on arbitrary fixed points is missing.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -1570,3 +1572,124 @@ For the lower bound in (46) minimize the size of a common reduct violating it, a
 Hence the family either gives S for every b or yields infinitely many classes. Indeed under finite count two normal tags collide, so one value is S. For arbitrary closed b the equality (45) and fixedness still hold. Finite range of the term in b then forces all values to be the same. **We have not proved which alternative holds for the §25 printer.** A plain comparison between the tags does not rule out hitting a printed end. In particular (44) is unconditional and (46) is not.
 
 **Control.** Run `python3 -B experiments/overnight-coupled-r2/stream_tag.py` for the [moving stream check](../experiments/overnight-coupled-r2/stream_tag.py). The constant-print fixture checks six probes, eight calls across two tags, sixteen stream entries with a small initial term, and the two different spellings before matching, in 722 ordinary head steps. This supplies no evidence of an unconditional third class.
+
+## 27. A certificate with a changing input
+
+The stream in §26 suggests a change in what one should require of a cycle. The call form can repeat without its input returning. This gives a genuinely stronger **format** for finite evidence. It does not assert that the old printer missed a class.
+
+Keep the §25 rules. Add to list 0 a link to S for each closed fixed starting term certified as follows. Choose a finite nonempty circle of expressions Tᵢ with finite lists of variables. Give substitutions σᵢ which express the **next** variables using the current ones, and give open certificates
+
+    Tᵢ ≼ₕᵢ F[Tᵢ₊₁ σᵢ].                                                     (47)
+
+The notation F[ ] is literal insertion. For these open proofs use only rules valid after arbitrary substitution on the variables, including the original tests of §22 and the permanently bound names of §25. The external variables are not permanently bound. Require each nonempty initial sum of hᵢ−1 through one circuit to be negative. Choose closed initial values and prove the resulting starting term is fixed by the actual program. Print this literal term. There is no equation returning the variables to their initial values.
+
+The construction is effective. Substitution into the finite open paths preserves the bounds, by simultaneous parallel substitution with idle steps on the values. Internal names used as fixed names still have the qualifying binders, with fresh names as needed. In a no-hit test, absence of a weak head form persists under substitution. The check of the original open certificate suffices. In particular we need no recomputation of a no-hit test using a new term as a replacement for the certificate's own witness. As in §14 the lookup and interpretation have a free path to the literal output.
+
+Each new printed pair of ends is equal to S by fixedness of the starting term, the new link and the row result. If P = S, use the same least comparison budget of §14. At this type of output compose with (47) after the current substitution, advance the protected call and project. At the j-th step the remaining budget is at most the original one plus the corresponding initial sum. A hit on an end would be strictly cheaper. With no such hit the sums tend to minus infinity by repeating the circle. At a return we do **not** use minimality at the new state. That state need not be printed. This proves separation. It works unchanged with the further certificates in §29, whose protection uses another form of the same decrease.
+
+For (45) use one expression U(b,t) with **both** b and t open. Keep b, replace t by Q(t) and take h = 0. Thus for these printers every closed instance of (45) that is fixed equals S. This includes the family in §26 at **all** m, and also any other t satisfying Q(t) = t. No equality of streams needs to have a cheap proof. The [stream fixture](../experiments/overnight-coupled-r2/stream_tag.py) also checks the open transition, including substitution of a changed free input, with 728 head steps before adding the controls in §29.
+
+## 28. Following one input in each field
+
+Here is a different test. It will let us compare **all** implementations that agree at closed arguments. The key is to stop charging for a change inside a list entry which the proof never needs to visit.
+
+Use one of the shared calls (39) in §§22–27. Write G for G*, P for P* and keep the exact syntax of the two lists. The following witness is a property of a spelling, before quotienting by β.
+
+* A witness of height zero for U is a reduction U →* G I.
+* A witness of height at most h+1 may be a height zero witness, or a reduction to a literal pair of finished templates, with **at least one** selected payload in each field itself displaying a witness of height at most h. Nonselected payloads are arbitrary. All witnesses can be displayed together by further reductions just inside the selected payloads.
+
+Write Dₕ(U) for existence of a witness of height at most h. For a field by itself use a finished template with one payload satisfying Dₕ, and write Eₕ for this condition. Surrounding names may be free. The prescribed G I at a leaf is closed. Any substitution on external names preserves a display. Write D(U) when some finite height works.
+
+### Effect of reduction on a witness
+
+We will need three facts, also to prove protection when enlarging the printer. They do not assume P ≠ S.
+
+1. If Dₕ(U) and U ≼ₖ V then Dₕ₊ₖ(V). The same holds for E. In particular arbitrary finite reductions preserve existence at *some* height. A reduction to a term with a witness also gives one at the same height by composition.
+2. Dₕ₊₁ on a literal pair gives Eₕ in each field. D₀ on a literal pair is impossible. Eₕ on Lᵢ(x) gives Dₕ on x or on a literal end.
+3. Dₕ(P) holds even for h = 0. If P ≠ S and all ends represent S, a closed fixed point has D exactly when it equals P.
+
+For 1 push one free step or one paid parallel round through the reduction to a simultaneous display, using the rectangle of §14 or §25. Track the selected payloads. The stage proof of §10 applies to **each** occurrence in a finished forest. The wrapper a X is used once, stays intact and can be kept unchanged when the stage blocks are completed. To see the latter, replace the payload by its own fresh name during completion, then put the retained contents back. The stage variable is never supplied an argument from outside its binder. The same argument applies recursively inside each displayed pair. A free residual cannot contract any displayed G I, which has no extra operand and has the protected operator and operand already. A paid parallel round can open such a leaf only once. Its new pair has in each field the form Mᵢᴵ(P). Reach the ordinary ungated stage and take P to G I inside the payload. This adds just one level, simultaneously for all the leaves so opened. No restriction is needed in the other payloads. This proves 1 by iteration. For 2 use the pair head and the finished-stage projection of §3 at the selected position. For 3 use 1 and confluence in one direction. Conversely, in a fixed pair every payload in a displayed field is the fixed point itself or S by §16. Apply induction on the height to the selected payloads. They are convertible to closed terms even with the local names free. The base G I represents P. Since P ≠ S, the selected value cannot be S. This proves 3, including for an open representative equal to a closed fixed term.
+
+### A transfer through an inert application
+
+Let Ω have its usual spelling (λx.x x)(λx.x x). Call a position masked when it is replaced by Ω with any finite number of operands. They may mention local names. We compare three expressions on the same outside syntax, differing at finitely many disjoint positions. In one the positions are arbitrary, in the second they are masked, and in the third they are again arbitrary. Write them U, U₀, U′.
+
+**Transfer lemma.** Assume that U₀ is convertible, with external names free, to a closed term which has predecessors of **every** depth under F. That is, for each n ≥ 1 it equals Fⁿ(Vₙ) for some closed Vₙ. This includes every periodic point. Then
+
+    Dₕ(U)  implies  Dₕ(U′).                                                 (48)
+
+No conversion between the different fillings is assumed. In particular replacing part of the syntax is allowed to remove a redex altogether.
+
+Carry marks on the changed positions along the path from U to a display. Internal steps leave the mark. Exterior steps copy, erase or substitute into it. When the marked term supplies a binder, absorb its application into the mark and skip this step in the replay, as in §4. The other two expressions thus reduce to the same display outside new marks, with the middle fillings still headed by Ω. They still satisfy the predecessor assumption. It suffices to prove the assertion by induction on the height starting at such a display.
+
+At G I there can be no change at all. An opaque head Ω with operands never supplies a binder, a required bound head, normal code or a stage or tail. In the last case a finished stage must have a five-binder generator at the head, whereas Ω can only repeat its two one-binder halves. The same exclusion holds for any substitution of local names in its operands. Thus the one-cut proof of §23 applies. In the normal parts G and I a cut halfway along a variable spine may be enlarged to the whole of that spine, still with Ω at its head. A cut covering G or the whole application already prevents a binder. With five levels available, the three applications of the recursive halves and the final input check in §23 exclude every cut. This base case is why just a mismatch of the two outer variable heads would not have sufficed.
+
+At a pair display, reduce the masked version to a pair of finished fields. This is possible because it equals F(V₁). Each selected original payload was the operand of a wrapper a X. We justify carefully that the **same occurrence** is available for induction.
+
+* During this reduction the masked positions can never supply binders. In the finished result all surviving masks are inside payloads by the preceding spine exclusions and the normal generator syntax. Replay the exterior on the original display. The resulting templates agree outside the payloads. In particular every original selected occurrence travels as a whole payload, possibly reduced inside. This is the single-use assertion in 1.
+* If a mask initially contained a selected occurrence, it would have to survive, since in the exterior replay that occurrence survives. Its replayed contents were not reduced internally. At the finished template it would still contain the selected **whole** payload, so the mask itself would have to be the whole payload. But in the masked result every payload is V₁ or S up to β, with local names free. Both reach binders, since V₁ has a predecessor by injectivity of F. No masked term can do this. A mask of the head a of the wrapper is also impossible. It would survive at a required variable head. Thus no mark covers or obstructs a selected occurrence.
+* Omit all steps inside these selected occurrences in the masked calculation. The rest of the path still works. Indeed the wrapper a X is carried as an operand, never called, and no step outside it can require an internal reduction of X. This can also be checked on the exterior replay by replacing X by a fresh name as in 1. A step requiring X to supply a binder there would contradict that same wrapper calculation. The frozen contents can be put back under the same outside pair and stage binders. The final positions are still payloads and have the indicated conversions since a finished template still represents the same label.
+
+Consequently each masked selected payload is convertible to V₁ or S. Each has predecessors of every depth. For V₁, cancel F in F(V₁) = F^(n+1)(Vₙ₊₁). Apply the induction hypothesis at those selected payloads. Replay the frozen exterior on the third expression as well. It may now contain arbitrary fillings, but the skipped steps inside masks are unnecessary and the outside still gives the two finished fields. The induction gives the required witnesses there. This proves (48).
+
+**Finite form.** For height h it suffices that the middle filling be in the image of F^(h+5). At the base use the five levels from §23. Each descent loses at most one predecessor, and S still has them all. The four-level example of §23 also tests this boundary. Mask the second r's of the inner half in G I as there. The result lies in the fourth image but cannot itself have the height-zero witness, since that would put it in the fifth image.
+
+**Consequence for the §25 operator already.** For any closed A,t,u with A Ω having predecessors of every depth, Dₕ(A t) iff Dₕ(A u). In particular if A t and A u are fixed and one equals P then so does the other. It is enough that A Ω be periodic. Thus a function taking only fixed values and attaining P is constant modulo β. This assertion does not require finite count. It does not say that all functions through *other* fixed points are constant.
+
+## 29. All choices on all implementations agreeing at closed inputs
+
+**Result.** There is one operator F of §8 with fixed S ≠ P having all of the following properties. The claims are about closed terms and β alone.
+
+* Every fixed point on a selector graph in either orientation equals S, even under the weaker one-input test of §19.
+* Every pointwise fixed-point choice Y has Y G = S for **every** G agreeing with F on closed arguments. The scalar conclusion of §16 holds too.
+* Let A Ω be periodic for F. If A t and A u are fixed, and one is S or P, then the two are equal. In particular a closed function taking only fixed values and having S or P in its range is constant up to β.
+* All fixed instances covered by the changing-input test (47) are S. The stream example in (45) gives S.
+
+There is still no proof that an arbitrary further fixed point would belong to one of the cases above.
+
+### The additional certificates
+
+Use the §27 program with one extra kind of link at list 0. Take a reduct W of S and select finitely many disjoint sites, possibly under binders. Make two changes at those same sites.
+
+1. In W₀ put Ω with any number of operands at each site. Give a finite proof of Fⁿ(W₀) = W₀ for some n ≥ 1.
+2. In W′ make arbitrary replacements. Give a finite proof of F(W′) = W′.
+
+Require both terms closed. Print W′ against S. These are finite syntactic data including the path to W and all proofs. Bound names at a site may be used in its replacement. Check the certificates against the actual program as in §14 and use the same free interpreter. This does not assume that a program can decide which operators agree on all closed inputs.
+
+The row links alone still give uniqueness in each reference row. Every new output W′ equals S since its first field is b₀ by the link and it is fixed. Likewise for (47), and the original arguments apply to the other links. This proves all ends equal S before proving separation. It gives injectivity on open payloads under the stage binder as in §3.
+
+### Protection of P
+
+Suppose P = S. By §28 some Dₕ holds on S. Choose least h on **any** of the exact printed outputs, including S. A witness at a literal program end gives one at its output at the same height by the free printing reduction. We detail the descent because a general equality to S does not suffice for a height bound.
+
+* For the new output W′ use (48) to get Dₕ(W). Since S reduces to W, this gives Dₕ(S). For S itself a height zero display is impossible. Its pending outer application R R has an operand not convertible to I, and contracting it exposes a pair. Factor an actual pair display through this first head step. Each field starts as Lᵢ(S). Project to S or an end at smaller height. At an ordinary reference-row output use its unchanged field bⱼ in exactly the same way.
+* At a cycle vertex in §14, take the displayed field corresponding to (23). Its E height is lower by one. Applying (23) raises that height by at most its stated price. Project again to an end or to the next pair. For (47), compose at the whole term first, giving a display on a literal F pair, then use the field and payload. In either case the running bound changes by at most hᵢ−1. A hit on an end contradicts minimality. Without a hit the strictly negative initial sums over the repeated circle become unbounded below.
+* At a projected output use B(Jᵢ) with B(Ω) = T and T Kᵢ = Ω T as in §14. A height zero display would reach G I. No marked Jᵢ with any operands can occupy any of its solvable subterms, so Ω would permit the same path, impossible. Otherwise factor the pair display up to its variable head, on the open side as in §14. Put s = Kᵢ in the selected field to get E at height one smaller on Q(Jᵢ), where Q(Ω) = Ω T. This substitution preserves the display since every selected leaf G I is closed. The head computation of Q(f) reaches f B′(f) with B′(Ω) = T. Installing Jᵢ supplies the ordinary label before its body is reduced. At the chosen position we have a smaller witness on an end or on B′(Jᵢ). In the latter case restart at that smaller height.
+
+All outputs lead to a contradiction. This proves P ≠ S. In particular the height-zero test at the *masked* term in §28 needed only availability of five predecessors. It did not assume the separation now being proved.
+
+### From a family to a literal change in S
+
+Suppose A t = S, A u fixed and A Ω periodic. Choose a join A t →* W ←* S. Mark the argument t in this path, absorbing any application in which it supplies a binder. Replay on A Ω and A u. At the final disjoint outermost marks the former gives W₀ with Ω at the head of each changed position, and the latter gives W′ with arbitrary fillings. These are actual reducts, since on an absorbed application one simply skips the step on both replays. Thus they have the required proofs by conversion. This is exactly a certificate of the new kind, proving A u = S. No upper bound on the costs of the proofs identifying W₀ or W′ is necessary. At P the statement is already (48) and §28 fact 3. Neither direction assumes the range is finite.
+
+Finally let G ≈ F in the sense of §16. In the two-template spelling of G there, replace each auxiliary Uₗ(x,a,s) by Uₗ(t x,a,s), leaving the distinguished input x untouched. Call the resulting operator Gₜ. We use **three** specializations.
+
+* At t = I one has Gₜ = G by β.
+* At t = λx.I each auxiliary equals S even with x free, since the original argument to Uₗ is now closed. Thus Gₜ = F as operators by the template calculation.
+* At t = Ω we know only Gₜ ≈ F. For closed x the term Ω x is closed. There is no need to show that the auxiliary values are S with x free at this specialization.
+
+Let A t = Y Gₜ. For every one of these three specializations the pointwise choice law gives an F-fixed point. The projected certificate of §14 gives Y F = S. Thus the second specialization gives S, the third licenses the change and the first gives Y G = S. This is why the new test takes two **arbitrary** fillings besides the masked one. It would be invalid to identify Ω x with a constant at free x.
+
+More generally for **any** closed M whose values at all programs agreeing with F on closed inputs are fixed, if one such value is S or P then all of them are that value. Connect that program first to F, then F to any other one, using the same three specializations. For a scalar implementation H in §16 the answer paired with the selector is fixed on the corresponding graph. It is S by §19. These statements distinguish agreement on closed inputs from equality in an open equation. They use no presumed totality check on codes of choices.
+
+**Remaining question.** If there is a third class, each of the preceding tests now misses it even with arbitrary closed arguments and all implementations in the stated scope. Can a fixed point outside the two classes avoid both a changing-input certificate and every such change from S? We do not know that every fixed point is the value of a choice under any implementation.
+
+### Checks of the substitution step
+
+The specific Lean question was whether a reduction on one filling can be replayed on **both** other fillings, including a contraction whose operator was changed and substitutions under local binders. Define Cover by Ω and arbitrary successive applications on the right. The ternary relation Tri has identical variables, compatible application and abstraction, and one more rule `Cover n → Tri m n p` with m,p arbitrary. Using the [base syntax](../formal/FrontierResearch.lean), the temporary test proved
+
+    Tri m n p → Red m q → ∃ v w, Red n v ∧ Red p w ∧ Tri q v w.
+
+For a single parallel round, induct on the round. At a shared abstraction contract using simultaneous substitution of three related operands. At a masked operator take idle steps on both other sides and extend Cover by one application. The proof works on open terms. The test also checked an applied mask and excluded a variable versus a bare abstraction in the middle. The first attempt had redundant induction arguments. After removing them, Lean 4.33.1 via `lake env lean -j1 --stdin` reported **no axioms** for `Tri.replay`. This checks the exterior replay only. It does not verify the predecessor argument, the displayed-witness transfer, the printer or the choice theorem.
+
+The [stream and mask fixture](../experiments/overnight-coupled-r2/stream_tag.py) now places a changed application in the discarded initial generator of §15 and keeps G I in the original input. The first test used the wrong index for the stage name under five local binders. The corrected version checks that each change hits exactly one site. Four absorbed applications and twelve later positions retain the same selected input across both lists. Changing the input itself to Ω fails this test as expected. The combined script gives 891 head steps including the earlier probes. These are shape checks with small example prints.
