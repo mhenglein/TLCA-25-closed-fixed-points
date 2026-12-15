@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Order on all the answers.** [§42](#42-both-fields-intermediate-answers-and-a-strict-order) shows that closed programs keeping S fixed can go in both directions between two fixed classes only when they coincide. Every productive solution of the open equation (55) moves strictly down this order until it reaches S. A finite fixed set would bound all lengths of such descents.
+
 **New two-value result.** [§41](#41-excluding-even-a-map-at-two-points) strengthens the selector test for one operator with at least two fixed classes. If a program sends one field of a fixed pair to its other field and **ever** returns that reference field, the pair is S. This holds for every closed fixed pair, even without a row equation. No total count is proved.
 
 **Selector result.** [§19](#19-one-inert-input-excludes-every-extra-point-on-any-selector-graph) proves that the one operator from §14 has **only the reference fixed pair on any selector graph**, in either orientation. Even solving the row at one further input Ω would suffice. Yet it has countably many distinct fixed pairs outside every graph. This rules out using graph coverage as an automatic upper bound. [§20](#20-the-exact-answer-for-every-parameter-in-15) classifies the whole §15 family and embeds every closed β-class among the additional solutions via t ↦ P(Ω t). Even a map between the two corresponding pairs of coordinates fails for every unlisted P(z).
@@ -2434,3 +2436,83 @@ The first stdin test had two incorrect field-notation uses of the rigidity lemma
 Run `python3 -B experiments/overnight-coupled-r2/two_values.py` for the [bounded tests](../experiments/overnight-coupled-r2/two_values.py). The fixture uses a single actual reference print, with a different spelling of S whose three unfolding steps are free. Its last operator and the protected one are different closed normal forms. Put R(z₀,z₁) = ⟨z₀,z₁⟩. Both reference labels supplied there give the first pair of S. For (m,N) = (1,1), (1,3), (2,2) in both starting directions expand S along the chosen fields, alternating for the second step if present. These give (70) with K = 0. The code compares the resulting literal terms with the direct construction. It also checks the previous vector at the end of each path and rejects an off-by-one comparison there. Receiver controls include a, λt.a t, λt.a (I t) and the failing λt.a a. There are 527 head steps, six standard and diagonal probes, two gate fields, 42 receiver applications, 24 paths and six example certificates. This tests shapes and the finite unfolding used for the costs, not execution of the full proof enumerator or absence of other fixed points.
 
 **Next question.** The long path argument uses both types of source labels. When a program on a fixed pair admits S as an alternative result, must every dependence on the original pair be through one of its own two supplied fields? This matters for attempts to force another answer by combining the two known ones. No source need be present at all in an arbitrary closed solution.
+
+## 42. Both fields, intermediate answers and a strict order
+
+**Question.** Can one evade (66) by using both fields, or by mapping through an intermediate fixed answer and back? These arguments are for **the same F as §41**. Write C for its full set of closed fixed classes. No new link is required. Use β alone without assuming C finite.
+
+### A field that must be supplied
+
+Continue with (71), in particular Y ≠ S. To find a source in H, complete its field at x while marking the supplied labels. If no mark covers the field or its level-zero body, the calculation lifts with z free. In the resulting template take the unique payload equal to Y at x, expose the pair, and follow field i again. This works just as in the last part of §41. If the process kept avoiding the two encounters, it would give a path of length max(1,k), impossible by (72)–(74). Thus it stops at one of those encounters. By (51) the marked source is an entry l of type i.
+
+The preceding path and that source are now fixed. Change the inputs to **any** labels of their respective types, with entry l given Lᵢ(U). Suppose the new result is Lᵢ(W) for some fixed W. There is then the implication
+
+    U = S    or    U = W.                                                  (75)
+
+Indeed every preceding template still exists. The first followed payload there is W or S, and the succeeding ones are W or S by induction. Once the path reports S, it continues to do so. At the encounter the marked field or its applied body must match the indicated label. Apply (51), which works also for the changed operand with names still free. This proves (75). U itself was not assumed fixed.
+
+There is a second consequence about factoring the operation. Suppose the whole H(z) in (71) is given by
+
+    B(A₁(z),…,Aₙ(z)),
+
+where B has no other dependence on z, and **at x** each Aᵣ(x) equals some Lⱼ(Uᵣ). Then at least one of these intermediate labels equals **yᵢ of type i**. For if not, mark these labels in B with separate variables. There can be no encounter along the i-only path, since at every step the field must be yᵢ. This uses (51) and the choice of the Y payload. Thus B has the arbitrarily long open paths. Substitute the unevaluated Aᵣ(z) for their variables on those paths. These are open paths in H with the required values at x. Applying §41 gives a contradiction. There is no requirement that the Aᵣ(v) are labels.
+
+### Going out and back
+
+Suppose A,B are closed programs on one input. Suppose A(Y), A(S) are fixed and
+
+    B(A(Y)) = Y,                 B(A(S)) = S,            Y ≠ S.              (76)
+
+Then A(Y) = Y and A(S) = S. In particular no program can exchange S and any other fixed point.
+
+To prove the first equality, apply the factoring conclusion to the i-th field of the composite. Supply Y or S as a pair of its literal labels. Between A and B reconstruct the pair from its **two projections**. This changes neither of the specified evaluations, since each intermediate answer is fixed. The intermediate labels at Y have to include yᵢ, so injectivity gives A(Y) = Y. Now B(Y) = Y and B(A(S)) = S. Apply (75) to B on pairs of labels with W = S and U = A(S). This proves the second equality. For an exchange use the same program twice. No action on other fixed points was assumed.
+
+In particular, on C set U ≥ W if a closed program carries U to W and S to S. This is a **partial order**. Reflexivity and transitivity use identity and composition. For two distinct candidates for equality in antisymmetry, one different from S can be used as Y in (76). The least element is S by the constant map. The element P is maximal by §31. No fixed class other than P can be sent to P by a program also taking the different value S at S. This does not assert that all points lie below P.
+
+### A sharp test for a mixed pair
+
+Let M on two **individual labels** satisfy
+
+    M(b₀,b₁) = S,               M(y₀,y₁) = Y,             Y ≠ S.
+
+If X,Z are any closed terms and M(L₀(X),L₁(Z)) is fixed, then
+
+    X = Z = M(L₀(X),L₁(Z)).                                                (77)
+
+Apply (75) to each projected field of M. For a fixed reply W both X,Z belong to {S,W}. If only one of X,Z is S, hold that label at its reference value. The other input label would give the opposite output field at W, and on its reference input give the reference field. This contradicts (66) for W ≠ S. The only case with both inputs S has reply S. This proves (77), including when the proposed inputs were not known fixed. The result is sharp on the whole domain. The operation pairing its arguments is fixed exactly for X = Z fixed, by injectivity of the two labels.
+
+For a unary M fixing S and some Y ≠ S, apply this to M on the pair of labels. In particular for **every closed** X,
+
+    M(F X) fixed       implies       M(F X) = X and X fixed.               (78)
+
+This is only a necessary condition when M need not preserve all fixed values. For example M = I attains equality in the condition.
+
+### Operations on fixed classes
+
+Let D be any subset of C containing S and at least one other element. Suppose a closed m-ary operation M, m ≥ 1, maps Dᵐ to D. If M gives Y ≠ S at the all-Y input for some Y in D, and gives S somewhere on Dᵐ, then **M is a single coordinate projection on Dᵐ**.
+
+In fact supply the two literal labels of each pair separately. Use (75) on field 0 to obtain a coordinate p such that whenever its input is different from S, that input is the answer. Suppose some tuple with input S at p has answer Z ≠ S. Change just that input to Z. This new tuple is in the domain and also has answer Z. Compare the two evaluations on the same open path to the encounter. At the encounter the reported values are respectively S and Z. On the second path all selected payloads above must therefore give Z, since S has only S payloads. If the encounter were immediate the first reply could not be Z. Otherwise on the first path there is a first change from Z to S. A different slot at that template gives Z on the first path and S on the second, by uniqueness of the nonreference payload. Fill all other inputs as before, insert both labels on a variable in coordinate p, and close the extra local names of this slot by I. Its expression gives a unary program exchanging S and Z. This is impossible by (76). Thus the projection holds also at S.
+
+The following consequences clarify how much of the earlier assumption on P was needed.
+
+* On **every** two-element set {S,Y} in C, all closed operations preserving it are projections or constants. Otherwise, if the all-Y input gives S and some tuple gives Y, move from that tuple to all Y by changing one S input at a time. At a change of reply from Y to S the corresponding unary section would exchange the two. If the all-Y input gives Y and S occurs, use the projection just proved.
+* On all of C every operation attaining P is either constantly P or a projection. In §31 the nonconstant case already forces a coordinate p to give the answer whenever that input is not S. Its proof supplies the same open path to a contact. The preceding change-of-slot argument with Z applies at the remaining inputs since C contains Z. In particular every surjective operation Cᵐ → C given by a closed term is a projection.
+* Suppose a unary program maps C to C and fixes S. If it has a finite cycle outside S it is the identity on C. Indeed use one full turn in (76), taking A to be the first step and B the remaining ones. A fixes a member of the cycle, so the unary projection result applies. If C is finite of size n, every other such program sends all of C to S in at most n−1 iterations. This last assertion is conditional on finiteness.
+
+The domain matters in the argument at p. If Z were allowed as an output without being an available input we could not perform that substitution. The mixed test (77) does not need this closure hypothesis.
+
+### Returning to the open equation
+
+This gives a uniform consequence for the principal obstruction in §33. Let T satisfy (55) and write M(X) = T(F,X). One has M(S) = S **without assuming a decision procedure**. Indeed take any ordinary open fixed-point combinator Θ. Then Θ F = S by §29. At free f the term T(f,Θ f) is openly fixed by (55), so the same choice conclusion applies to it. Also M sends C to C and commutes with F.
+
+If T is productive, M has **no** fixed member of C except S. Otherwise write the input Y ≠ S using its two labels. In field i the program
+
+    H(z₀,z₁) = πᵢ T(F,⟨z₀,z₁⟩)
+
+satisfies (71) at the labels of Y and of S. For any m the productive open computation exposes m literal powers of F on the remaining expression, still with z₀,z₁ free. The projected field and each following field can be finished with the recursive argument in the front position. At Y, cancellation of the outer powers by injectivity shows that all these selected payloads give Y. This contradicts the long path claim. In contrast, a normalizing T acts as the identity on C.
+
+Consequently **any sequence**, even of different productive solutions to (55), moves strictly down the order until S is reached. In a finite C of size n every composition of n−1 of them is constant S there. Conversely a sequence of r such steps ending away from S would certify at least r+2 distinct fixed classes, counting S. This is an implication for actual values, not just distinct spellings of these programs.
+
+**Checks.** In (76) dropping the second equality lets A be constantly S and B constantly Y. The §41 script also checks the last step of the projection argument. With the first position chosen in (75), the two- and three-element tests on a square domain leave only the all-S row when the first input is S and S occurs. On inputs S,Y with a third possible reply Z, the row S,Z survives the test since changing S to Z is unavailable. This is a check on the inference only. It does not yield a program with that row. On chains of sizes 2 through 9 the same script checks all possible next values at each strict step, 36 steps in all. The last possible nonzero value disappears at step n−1. The abstract function taking each positive index down by one realizes this delay and retaining index 1 would already invalidate the conclusion. No such operation on C is assumed.
+
+**Gap.** The order can have just S < P as far as these arguments show. Neither an unbounded descent nor a nontrivial intermediate answer has been constructed. In particular we have not shown that a single productive T must send P to S for the general §41 instruction.

@@ -1,4 +1,4 @@
-"""Finite tests for the two-value instruction of §41. Run with python3 -B.
+"""Finite tests for the two-value instruction and its consequences in §§41–42. Run with python3 -B.
 
 Use the single-print data of power_paths. These tests inspect literal
 beta steps and small path certificates. They do not run the enumerator
@@ -125,9 +125,45 @@ def instruction(f, s):
             counts["certificates"] += 1
 
 
+def finite_controls():
+    # Finite hypotheses only. No assumption about lambda definability.
+    from itertools import product
+    for inputs, outputs in ((2, 2), (2, 3), (3, 3)):
+        # Fix the first coordinate as the supplied one in (75).
+        # All choices on the face x=0. The other rows have value x.
+        rows = range(inputs)
+        ok = []
+        for face in product(range(outputs), repeat=inputs):
+            if 0 not in face:
+                continue
+            if any(0 < v < inputs for v in face):
+                # Replacing x=0 by x=v keeps the same output v.
+                # The sibling in the proof would have to exchange 0,v.
+                continue
+            ok.append(face)
+        if inputs == outputs:
+            assert ok == [(0,) * inputs]
+        else:
+            assert (0, 2) in ok  # no row x=2 to compare
+        counts["faces with no forced exchange"] += len(ok)
+
+    # Worst case over strict decreases in a chain of n abstract values.
+    for n in range(2, 10):
+        live = set(range(n))
+        for j in range(1, n):
+            live = {y for x in live for y in range(max(1, x))}
+            assert live == set(range(n - j))
+            counts["descent steps"] += 1
+        assert live == {0}
+        # A fixed nonzero entry spoils the bound, even for a weak decrease.
+        assert all(max(1, x - 1) <= x for x in range(1, n))
+        assert max(1, 1 - 1) == 1
+
+
 if __name__ == "__main__":
     program, reference = fixture()
     gate(program, reference)
     receivers(program, reference)
     instruction(program, reference)
+    finite_controls()
     print(dict(counts))
