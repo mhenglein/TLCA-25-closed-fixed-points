@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Where the infinite runs can hide.** [§61](#61-where-a-missed-infinite-computation-must-start) narrows §36 to the copies removed by one specific reduction in a proof at free f and x. Missing an infinite run requires an infinite sequence with (119). This concerns the §33 programs, a subset of the possible fixed answers.
+
 **One intersection for every pair of selectors.** [§60](#60-exactly-one-intersection-per-pair-of-selectors) combines A149 with the one-sided test of §11. No map recovers a first field from a second on two different fixed answers. Every pair of selectors intersects just once. Yet the intersections carry all closed β-classes, varying the first selector. They fail the §8 reference test in that direction.
 
 **Agreement at closed arguments.** [§59](#59-agreement-at-every-closed-argument) gives an injective F with S ≠ P fixed and F X A = F Y A for every closed X,Y,A. At the exact selector test only S occurs. Comparing the row results after each closed first argument admits a constant selector through any answer. The total for this F remains open.
@@ -3974,3 +3976,56 @@ Finally compare Wₜ(z) and Wₜ′(z′) for unequal tags at a smallest common 
 **Checks and limit.** [one_graph.py](../experiments/overnight-coupled-r2/one_graph.py) uses the nested finite fixture of §11, not the contractivity test. An initial run included four extra probes written for a different dispatcher arity and hit the head budget. Using the actual F as in §11, all six standard and diagonal probes passed. The five tags including Ω and Ω K gave 150 different pending stops, 30 first-field checks and five actual simultaneous unfoldings, in 348 head steps. Equivalent tags can already meet before exposure. The check concerns these reductions only.
 
 The loss of control is specific. A has no instruction here linking **all** pairs ⟨m,c⟩ with m = A ⟨m,c⟩. Adding it would break the comparison with the A prints. The proof in §9 used the other field at exactly this point. B now has unrestricted β-redundant prints and the proof cannot simply switch to it. The implication from unique intersections to a finite total is false. The simultaneous reference requirement in both directions remains material.
+
+## 61. Where a missed infinite computation must start
+
+**Question.** On the §33 promise, can we test a single reduction in a witness of (55) even if it removes events at unboundedly many layers? Yes. If the graph test of §35 misses an infinite computation, **one individual step** on the T(f x) side has to remove an infinite sequence of copies with the properties below. There is no sparsity hypothesis on the other steps or the opposite side. This is a sufficient criterion for coverage by the §36 printer. I do not know that every proof meets it.
+
+Write σ for replacement of x by f x. Use the layers, bit, depth d and generated classes G of §§35–39. An event is live here if it starts an infinite chain of events, each leading to the next by the bit test. Use actual weak head contractions on the whole term, continuing on the operand after each unary f. A **record** is the head abstraction followed by *all* operands. Take an arbitrary finite join
+
+    σT →* W ←* f T.                                                        (118)
+
+Suppose T is infinite and the graph test never succeeds. Then some single β-step on the left of (118) removes live events at strictly increasing layers, with records A₁,A₂,… taken immediately before that step in the comparison of runs described below. They have
+
+    d(Aᵢ) ≥ i,          G(Aᵢ) ⊈ G(Aⱼ) for every i < j.                      (119)
+
+All removed events of this step are mutually unrelated by the bit test. Thus even an argument giving a comparable pair in every such infinite sequence, for each left step separately, suffices for the graph test to succeed. Here a comparable pair must have the inclusion in chronological order.
+
+### Comparing runs exactly
+
+For one reduction mark the contracted **application** in the initial syntax. In the source run, keep all copies until contracted or discarded. At a marked application there is always the original abstraction at its immediate left, possibly with substitutions made inside. A mark on the application is separate from any bit of §35. Develop these marked redexes from the inside out, never contracting any new unmarked redex. This structural operation commutes with substitution, by induction and substitution composition at a marked application.
+
+At each time the developed state is the corresponding target state. A marked head contraction costs zero target events, by commutation with substitution. Skip it. At an unmarked head contraction the developed state still has the very same redex at the head with componentwise developments. Take this one target step and use commutation again. At f pass to the operands on both sides. This accounts for every target event since every source layer is finite. In particular it gives an ordered bijection of the surviving source events onto all target events, preserving layers. On survivors records change only by reducing components.
+
+Start the §35 bit at **any** source event e, with no previous bits. No still marked application can subsequently have the bit on its immediate abstraction. Indeed the new bits at a head step are added to entire arguments and results and to replacements at variables. A copy of a marked application is transported as a whole, never by rebuilding it around a new operator. Substitution under its binder cannot set the binder bit. An application containing the redex at e cannot itself be a marked redex on the head spine *above* e, since its immediate operator would then be an abstraction. Thus the exception at e itself, if it is marked for skipping, disappears when it contracts.
+
+If e survives, start the same bit at its target event. Repeat the comparison with the bit rule on both sides. Development is now a permitted parallel step of §35. In particular at an ordinary matched contraction the abstraction bits agree, and at a skip the source abstraction bit is zero. This proves that every event to which e leads survives and that leading between survivors is preserved **and reflected**. If e itself is skipped, develop the marked redex there with the new bit. This just supplies a newly decorated version of the same target. The remaining marks still have zero abstraction bits. Again no later event with a bit on its abstraction can be skipped in this comparison. In particular two events skipped at this step cannot lead one to the other.
+
+For a sequence of h reductions compose the partial correspondences. Survivors are closed under passing to events they lead to, with their entire future in this relation carried bijectively onto that of their images. The removed events have chain length at most h. On any one chain the events removed at each step that have reached that comparison are pairwise unrelated, so at most one can be lost there. The record at the point of removal is a componentwise reduct of the original.
+
+### Moving a chain back to the left reductions
+
+The runs on σT and f T are both indexed by events of T. The first has substituted records and the same layers, the second unchanged records and one more layer. No infinite run demands x. Match survivors on the right to survivors on the left by their common target in W. This gives a partial bijection U **on events of T**. If U e is defined, then
+
+    layer(U e) = layer(e)+1,                  Rₑ =β σ R_{U e}                (120)
+
+componentwise. Each of U and its inverse is defined on a set closed under passing to all events led to, and is an isomorphism on these futures. The events without predecessor are precisely the indices removed on the left, and those without successor are the indices removed on the right.
+
+By §39 there is an infinite chain eᵢ. Pass to strictly increasing layers. Let kᵢ count the possible successive inverse moves from eᵢ. This number is finite by the layer equation and nondecreasing by the future property. It tends to infinity. Otherwise move a constant tail back by that common number of steps. It becomes an infinite chain of indices removed on the left, which is impossible. Pass to strictly increasing kᵢ and write bᵢ = U^(−kᵢ) eᵢ. Each bᵢ remains live.
+
+For i < j it is impossible that G(R_{bᵢ}) ⊆ G(R_{bⱼ}). Indeed by (120) this would express σ^kᵢ R_{eᵢ} in σ^kⱼ R_{eⱼ} with no other x. Cancel σ^kᵢ by §38. The earlier record is generated by the later one shifted by the **positive** difference kⱼ−kᵢ. This gives a positive circuit with the bit arrow from eᵢ to eⱼ. The difference need not be the gap of their layers. This is why we use the graph form of §35.
+
+In particular the bᵢ are distinct. They have an infinite subsequence in strictly increasing layers because every layer is finite. Take a further subsequence removed at one and the same step of the left arm. The actual records at removal equal σ R_{bᵢ} up to componentwise β. An inclusion between their G sets would cancel σ to give the forbidden inclusion. Also their d values are at least 1+kᵢ by (120). Their infinite chains have survived up to that comparison. This proves (119).
+
+### Checks against repeated deletions
+
+A step deleting a redex (λz.f M) N with z absent from M and f the external name cannot remove a live event. Every such copy must have no extra operands by the output arity. Its bit is lost at f. This argument works also when the body reaches f M by open head steps with z absent throughout. More generally any fixed bound on d of the live copies suffices. For example a component at every removal reducing to a fixed fᵃ x gives that bound. These tests allow arbitrarily many actual deletions. In the first example below the common join reduces inside both halves on both arms, then unfolds just on the left.
+
+* Put D = λr.(λz.f(r r)) I and T = D D. There are infinitely many vacuous removals. After reducing inside D, the one additional left step at the outside removes just one event.
+* Put D = λr.f(r (I r)) and T = D D. Use D D → f(D (I D)) → f(D D) on the left. The second step removes a live copy in **every** layer from layer two onwards. In layer j ≥ 1 the head takes j−1 identity steps and one D step, by induction on the number of identity wrappers. The innermost identity is removed. It passes the bit to D, whose calls lead to the following D calls. Yet x is absent and all G agree. The first D and the next D already certify the infinite case. Thus requiring only infinitely many live removals would lose the key restriction.
+
+The [finite comparison](../experiments/overnight-coupled-r2/shift_events.py) uses independent bits on the original events and their proposed matches. For eight layers it checked seven projections, 287 causal pairs and 23 skips including 15 vacuous copies and seven events reaching the final D in the second test. The first assertion asked for literal equality of surviving records and counted a removal one layer too early. The first surviving D has operand I D instead of D. The corrected test checks the exact developed states at every step, the survivor layers, the cone relations and the stated skip positions. The six standard and diagonal probes on the small §36 fixture also passed. Run with `python3 -B experiments/overnight-coupled-r2/shift_events.py`.
+
+A temporary Lean question tested the restart at a skipped head step. Using the §35 syntax and permitted parallel relation, after firing that abstraction with a fresh bit there exists a permitted parallel step to a decoration of the **same erased target**, and a later bit hit at layer d gives a hit there at d. Via `lake env lean -j1 --stdin`, Lean 4.33.1 reported [propext, Quot.sound] for restart and launchedHit, no axioms for the identity and vacuous controls. Combined input SHA-256 `a0a54abce315d9cea9c0a944018e474e80303416929c9ac69b6058a106ba2215`. The first test draft lacked type annotations on the inductive rules. This tests existence of the decorated step and hit. The tracking of individual copies, (119) and the application to the printer are ordinary proofs.
+
+**Gap.** A removed copy can depend on arbitrary arguments for binders surrounding the original redex. I have no general comparison of their G sets. Ruling out (119) in every missed run would cover the promised programs for §36, still short of covering every closed fixed point.
