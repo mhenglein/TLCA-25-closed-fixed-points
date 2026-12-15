@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
-**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. The stronger condition on closing a selector still fails.
+**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes.
 
 ## Question and route
 
@@ -545,8 +545,70 @@ Run [the row controls](../experiments/overnight-coupled-r2/row_tests.py) from th
 
 The finite fixture repeats one actual Turing row choice per side. It tests the literal term shapes with a nontrivial field on each side, including definition of W, both normal halves, index advance and the correspondence with F. In the first run a last-operand assertion allowed only U and Kᵢ. It failed after the two projections had been supplied their fields. The last operand is then b₁, still excluded by unsolvability. This extra stop is included above. The corrected run on Python 3.12.5 passed 610 head steps, six standard and diagonal probes, twelve protected fields, six row unfoldings, thirty pending stops, six simultaneous fields and two nested pairs. No timeout counts as a negative fact. The fixture does not enumerate certificates, test an infinite range of tags, or prove nonconversion or the substitution argument.
 
-**Remaining question.** Is there an operator passing the stronger condition that closing every row selector in the other coordinate gives S, while retaining a second solution? In (14) preserving the printed opposite field protects the nested recursion too. Removing that protection would require another proof separating the intended second solution. The two open equations of §8 distinguish the listed point, but no implication from being fixed to having those equations is assumed.
+**Question after §10.** Is there an operator passing the stronger condition that closing every row selector in the other coordinate gives S, while retaining a second solution? In (14) preserving the printed opposite field protects the nested recursion too. Removing that protection would require another proof separating the intended second solution. The two open equations of §8 distinguish the listed point, but no implication from being fixed to having those equations is assumed.
 
 ## 11. All the tagged closures can agree as well
 
 **Route.** The extra nested pairs at the end of §9 are the simplest objection to using (12) as evidence for finite count. Try adding these pairs themselves to the links. The opposite field is then arbitrary and the descent in §9 breaks. Instead inspect the field in which the recursion closes. Ask for just two equation proofs at inert operations in the style of [A108](closed-choices.md#2-why-the-tests-can-be-repeated). Test the pending stops against the normal gate of §9, then follow the same field through every subsequent pair. To rule out circularity the descent must already work before any new endpoint has been proved equal to S.
+
+**Result.** A second example has (12) and the same infinite family of mutually recursive solutions from §9, all still missed by selectors in both directions. In this example the following stronger tests all give **only S**.
+
+* Close **any** selector in the other field by the literal tagged recursion of §8, with **any** closed tag, in either orientation.
+* Close it using **any** pointwise fixed-point choice Y, meaning Y G = G(Y G) at all closed G. This includes every fixed-point combinator with an open law. Even in these first two tests the companion V only needs the prescribed value at the reference input.
+* Apply any such Y directly to F.
+
+Here is the more general statement and the actual program. Let i be either index and j the other one. Write Cᵢ(V,u) for the pair with i-th field u and other field V u, and Jᵢ = λx.Lᵢᴵ(W,x). For z = Ω or Ω Ω, where Ω = (λx.x x)(λx.x x), impose these **two tests on one closed M**.
+
+    M z = a Church pair whose i-th field is z (M z).                       (16)
+
+The other field is arbitrary. At T = M Jᵢ impose one of the following conditions.
+
+1. F T = T.
+2. T = Cᵢ(V,u), u = Jᵢ T, V bᵢ = bⱼ for some closed V,u.
+
+Then T = S. No assertion about M at any other argument is required.
+
+### Construction and coverage
+
+Retain all the row certificates of §9. In list i add a slot for each finite certificate of (16) and either actual condition. Link M Jᵢ to the reference pair. Use the syntax construction of §9 to check the two tests and the actual condition at the very program being built. In particular one may use certificates containing that program. The normal generators remain finite. To specify the literal left end, let A(t) be the protected interpreter outputting the certified M. In the new case use
+
+    A(t) μᵢ(t,w),        μᵢ(t,w) = λx.t I I w w I x Kᵢ.                      (17)
+
+Here these expressions are normal on the free index. At w = W, μᵢ is unsolvable and equals Jᵢ. With an operand R it reaches Lᵢᴵ(W,R) by head steps, since after the index gate it calls F with R and takes the i-th field. There is no copy of the definition of W inside itself. A protected Boolean test at t chooses this case or (14), using the latter for defaults. Use a head expression of the form t I I followed by the protected Boolean and the two normal alternatives. At each actual index the prefix reaches the chosen alternative unchanged, by reducing against fresh names for both alternatives. The right end is always the protected reference of (14).
+
+First (12) follows as before, using just the old links. At a new certificate the i-th field of T is Jᵢ T, hence bᵢ by the new link. In case 1 apply (12) to the other field. In case 2 use V bᵢ = bⱼ. Thus every end is S and the two kernels are β.
+
+To see the promised instances, for a closed V with V bᵢ = bⱼ use
+
+    H(f) = λx.f (Cᵢ(V,x)),           M f = Cᵢ(V,Y(H(f))).
+
+This satisfies (16) and case 2 by the pointwise law. The tagged version uses in place of Y(H(f)) the call D D r for D = λd t.f (Cᵢ(V,d d t)) with arbitrary closed r. At f = Jᵢ one contracts inside D to obtain exactly the body of the tagged recursion. In either case a genuine selector for the other row supplies the condition on V by (12). For the direct case take M f = Y (λx.⟨f x,J₁ x⟩) at i = 0. At f = J₀ the displayed operator equals F by unfolding its pair definition. No η rule is used.
+
+### Why simultaneous recursion still escapes
+
+It remains to check that adding these links did not collapse the competing solutions. Use the same normal Zᵢ(t) as in §9 with the **new** W. We describe all subsequent comparisons needed for one new left end. This is a head calculation, with the expression in (17) used as it stands before any reduction of its operand.
+
+Fix an actual index and write μ for μᵢ(t′,W), using t′ for that index expression. Allow open expressions in f and extra fresh names. For the two inert values z fix the closed pairs T_z = M z of the certificate, up to β. Use two kinds of expressions.
+
+    P(z) = T_z        at both tests,         Q(z) = z T_z       at both tests.
+
+The new end is P(μ) with P(f) = A(t′) f. The following steps can be repeated indefinitely.
+
+* P(f) reaches a pair by deterministic head steps, first exposing the binder and then the body with its bound variable as head and two arguments. The i-th argument is a Q(f), allowing the bound variable among the extra names. For this, at Ω reduce to a common pair with T_Ω. Lift through Ω by inert substitution. Its only reduction leaves it unchanged and it cannot introduce the binder or the variable head. Exact factorization gives the head steps at f. At both tests pair comparison at the open binder gives the required field equation.
+* Q(f) reaches f P′(f) by head steps, with P′ again of kind P. At Ω a common reduct has the form Ω R. Lift it as above. The operator after lifting is f or a literal Ω since neither normal half of Ω contains Ω. The whole lifted term is an application because a lone f would specialize to Ω, never Ω R. A literal Ω as operator is excluded at the second test, where the operator must equal Ω Ω. Cancelling at the inert operator at both tests gives the equations for P′. Factorization at the open f gives the same conclusion for its actual head argument, before the restricted suffix.
+
+The pair comparisons can now keep following the i-th field. There is one possible failure to exclude. Could Q(μ) meet a **pending** Zᵢ before exposing the label? Every pending Zᵢ reduces to its last stop G I, with G a closed normal abstraction having the gate still bound. Thus it suffices to exclude a reduction of Q(μ) to G I.
+
+Factor such a reduction at its weak head stop. Before the first open demand f P′, a possible stop must be an application with a binder and one operand, as the restricted suffix preserves the spine. The binder and operand would separately reduce to the normal terms G and I. These two normalizations lift with f left free. Indeed μ is unsolvable. Mark its copies as in §4, absorbing operands when needed. No surviving mark is possible inside a normal form, so the lifted endpoints are the same. This would give Q(f) →* G I, impossible since Q(f) exposes the free head f and G I is closed. At the demand itself the operator μ cannot reduce to G. After using its binder and before exposing the requested label, the last argument is Kᵢ or L₁ᴵ(W,P′(μ)), neither reducible to I. There are no subsequent application stops before the first abstraction.
+
+Now minimize as in §9, also admitting comparisons of X(t) with these P(μ) and of Zᵢ(t) with these Q(μ) over all certificates and subsequent expressions. In the pair case descend at the actual open binder to the i-th field. In the field case both sides must expose initial labels. The first-payload comparison gives a smaller join against the next pair P′(μ), another printed end, or one of the old competitors. A printed end has either the protected field of (14) or the head path to (17). Since X(t) is a literal pair, a join against an end passes through that head choice. For the latter case descend directly to Q(μ) under the pair binder. All descents use proper subterms of the chosen common reduct. Thus no comparison exists. The argument of §10 applies unchanged because both lists still print only S and the successors still differ.
+
+This gives more than agreement of the two distinguished selector values. The displayed nested constructions cannot disprove finiteness here, even with the selector and the tag chosen after seeing the program. We have **not** shown that every solution of u = H(Jᵢ) u is obtained by those constructions.
+
+### One inert input suffices for this exclusion
+
+In fact the second example can check (16) **only at Ω**, admitting more certificates. In the proof of the Q step, a lifted literal Ω operator is now possible. But then Q(μ) has a reduct Ω R′, so it cannot have a common reduct with Zᵢ. The latter reaches a binder, and Ω R′ cannot. In the f case cancel at Ω and continue exactly as above. No other step used the second test. This is specific to exclusion from the given competitor. For example a constant returning a solution at the inert input passes that one test without ever exposing f. The same method works with the two directions tested at different indices.
+
+The updated [row controls](../experiments/overnight-coupled-r2/row_tests.py) add a second finite fixture for (17). In each orientation a nested selector is used as data. The code checks both actual fields against the full operator, plus the literal same-field equation at Ω and Ω Ω. It checks one simultaneous pair against the revised body and repeats the standard and diagonal tests there. The two fixtures together gave 733 head steps, twelve standard and diagonal probes, twelve protected fields, six row unfoldings, forty pending stops, eight mutual fields, two nested pairs, two full nested checks and four inert witnesses. These checks use two finite programs, each repeating a single kind of link. They do not prove coverage or check the self-interpreter. The earlier count of 610 refers to the [§9 checkpoint](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/7f9697c6711c358d700f06f51a548a4464018fe1/experiments/overnight-coupled-r2/row_tests.py) with additional head steps spent rechecking the proper prefixes.
+
+**Remaining gap.** At the same operator, can every solution belonging to a selector's graph be made equal to S, not just the solutions generated by these choices? This would leave the simultaneous solutions unaccounted for. A proof of exactly two would still have to control **all** solutions and remove the surviving infinite family.

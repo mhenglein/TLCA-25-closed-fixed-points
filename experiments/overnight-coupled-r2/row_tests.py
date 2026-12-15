@@ -1,7 +1,7 @@
-"""Literal beta checks for the selector construction in §§9–10.
+"""Literal beta checks for the selector constructions in §§9–11.
 
-The finite program repeats one certified choice in each row. It uses no
-enumeration or decision procedure. The full coverage proof is on paper.
+Each finite fixture repeats one choice in each row. The second checks
+nested recursion on both inert inputs. Neither runs the proof enumerator.
 Run with python3 -B experiments/overnight-coupled-r2/row_tests.py.
 """
 from check import (ap, counts, fields, fst, head_path, i, ident, k, k2, lam,
@@ -9,7 +9,20 @@ from check import (ap, counts, fields, fst, head_path, i, ident, k, k2, lam,
                    theta, wh, zero)
 
 
-def build():
+def nested_prints(proj, other, reverse):
+    # Executable closed selector: h h u computes the other list at the
+    # pair with u in this field and h h u in the other.
+    def packed(p, q):
+        return f"(λp.p {q} {p})" if reverse else f"(λp.p {p} {q})"
+
+    h = f"(λr u.t {ident} {ident} w w {ident} {packed('u','(r r u)')} {other})"
+    mu = f"(λx.t {ident} {ident} w w {ident} x {proj})"
+    body = packed("(d d l h)", "(h h (d d l h))")
+    m, d = f"(λd l h.{body})", f"(λd l h.l {body})"
+    return f"(t {ident} {ident} {m} {d} {mu} {h})"
+
+
+def build(extra=False):
     # An index t protects the dispatcher. The occurrences of w are operands.
     def anchor(proj):
         return f"(t {ident} {ident} (λr u.u u (r r {ident}) {proj}) w {theta})"
@@ -22,6 +35,9 @@ def build():
 
     def label(s, left, right):
         e, e0 = f"(λd.d {left} {right})", f"(λd.d {b} {c})"
+        if extra:
+            e = (nested_prints(fst, snd, False) if s == succ
+                 else nested_prints(snd, fst, True))
         f = f"(λf g t y z.f f g t (a {e}) ((f f g {s} y (g f g {s})) z))"
         g = f"(λf g t.(f f g {s} (a {e0}) (g f g {s})) (g f g t))"
         return f"(λa.q {f} {f} {g} {zero} (a x) (q {g} {f} {g} {zero}))"
@@ -72,7 +88,7 @@ def inspect_lists(w):
             stage = args[4][0]
 
 
-def simultaneous(w):
+def simultaneous(w, tags=(i, k, k2)):
     # Extract (lambda q x. L_i^q(W,x)) from W W. Strip only the pair binder.
     head, labs = spine(wh(ap(w, w))[0][0][0])
     assert head == 0 and len(labs) == 2
@@ -82,7 +98,7 @@ def simultaneous(w):
     halves = [((((after(ap(l, 0, x), 2),),),),) for l in labels]
     assert all(map(normal, halves))
     pending = [set(), set()]
-    for tag in (i, k, k2):
+    for tag in tags:
         z = [ap(i, d, *halves, tag, i) for d in halves]
         assert z[0] != z[1]
         out = fields(ap(w, w, i, pair(*z)))
@@ -93,8 +109,9 @@ def simultaneous(w):
                 head, args = spine(state)
                 assert lam(head) and args[-1] == i
                 assert normal(head) and all(map(normal, args))
-                if len(args) > 1:
-                    assert normal(wh(state[0]))
+                # Each proper prefix reaches the last normal gate operator.
+                if len(args) == 1:
+                    assert normal(state[0])
                 assert state not in pending[side]
                 pending[side].add(state)
                 counts["rigid pending stops"] += 1
@@ -122,6 +139,29 @@ def nested(w):
         counts["nested pairs"] += 1
 
 
+def test_nested_prints(w):
+    # Verify the change of field, both inert tests and both real fields.
+    om = parse("(λx.x x) (λx.x x)")
+    inert = (om, ap(om, om))
+    f = ap(w, w, i)
+    printed = fields(ap(f, i))
+    for side, lab in enumerate(printed):
+        front = after(lab[0], 6)
+        raw = spine(front)[1][3][1]
+        _, args = spine(raw)
+        m, d, mu, h = args[-4:]
+        whole = wh(raw)
+        assert whole == wh(ap(m, d, mu, h))
+        a, b = fields(whole)
+        assert [wh(a), wh(b)] == fields(ap(f, whole))
+        counts["full nested checks"] += 1
+        for z in inert:
+            value = wh(ap(m, d, z, h))
+            main = fields(value)[side]
+            assert after(main, 3) == ap(z, value)
+            counts["inert witnesses"] += 1
+
+
 def fixed_checks(w):
     f = ap(w, w, i)
     for name, point in probes(None, f):
@@ -136,4 +176,8 @@ if __name__ == "__main__":
     inspect_lists(controller)
     simultaneous(controller)
     nested(controller)
+    enhanced = build(extra=True)
+    fixed_checks(enhanced)
+    test_nested_prints(enhanced)
+    simultaneous(enhanced, (k,))
     print(dict(counts))
