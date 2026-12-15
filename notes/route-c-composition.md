@@ -35,10 +35,16 @@ original operator G₀ by λu.λv.G₀ u v preserves (1) by β. The count
 below concerns this G, since expansion can change the fixed classes
 of G₀. For m = 0 use G as given.
 
-If |S(F)| is finite, E induces a **bijection** from S(G) to S(F).
-In particular every F solution then ignores all omitted arguments.
-If any solution reaching n lambdas retains one of them, the proof
-gives a procedure generating infinitely many inequivalent solutions.
+**Dichotomy under (1).** Look for a positive d such that Fᵈ x, for
+fresh x, reduces to n initial lambdas whose body uses none of the
+omitted names.
+
+* If such d exists, E induces a **bijection** from S(G) to S(F).
+* Otherwise S(F) is countably infinite. In particular every finite
+  case has a finite open witness. There is no claimed decision bound.
+
+When a solution reaching n lambdas retains an omitted name, the
+proof gives a procedure generating infinitely many inequivalent solutions.
 
 ## Two facts used below
 
@@ -57,7 +63,8 @@ gives a procedure generating infinitely many inequivalent solutions.
    input, without running the search. Repeat with the enlarged list.
 
 2. Put Y f = Δ Δ, Δ = λa.f (a a). If H[Y f] loses a fresh z, then
-   for all sufficiently large d, H[fᵈ U] loses z for any closed U.
+   for all sufficiently large d, H[fᵈ U] loses z for any U without
+   free z, including a fresh variable.
    Here H is a context possibly mentioning z, and f is closed.
    Use complete developments D and [cofinality](route-c-clocks.md#comparing-two-rates).
    Set Mⱼ(x) = Dʲ(f x), Δⱼ = λa.Mⱼ[a a/x], Pⱼ = Δⱼ Δⱼ.
@@ -70,7 +77,12 @@ gives a procedure generating infinitely many inequivalent solutions.
 
    For large j the left side literally lacks z. Hence Bⱼ lacks z.
    Substitute U and use confluence to obtain a z-free reduct on the
-   right. This allows arbitrary copying and erasure inside f.
+   right. Likewise, if Y f reaches n lambdas omitting certain names
+   in the body, so does fᵈ x for all large d. Indeed take H the identity.
+   The prefix and absence now persist literally in Bⱼ(Pⱼ). Since Pⱼ
+   is a closed application, all n lambdas must already belong to Bⱼ.
+   Replacing the displayed Pⱼ by x preserves both properties, then
+   confluence transfers them to fʲ x.
 
 ## Factoring the input
 
@@ -142,13 +154,43 @@ distinct, so fact 1 applied to L generates the sequence.
 Finitely many erasures hold together by confluence.
 Thus X =β E(V) for V obtained by abstracting the kept names over
 the resulting body. All fixed X reach n lambdas by the weak head
-test applied to X and L I.
+test applied to X and L I. In particular Y F does. Applying fact 2
+again with f = F gives the claimed d. If there is no d, the count
+is infinite and at most countable by finite syntax.
 
-Finally E is injective modulo β on terms reaching m lambdas. Apply
+Conversely, given the open witness d, substitute an arbitrary fixed X
+for x. Then X =β Fᵈ X reaches such a prefix by confluence, so is E(V)
+as above, independently of finiteness. Finally E is injective modulo β
+on terms reaching m lambdas. Apply
 E(V) to fresh inputs and abstract the kept names, then contract the
 m lambdas of V. For m = 0 just apply to the inputs. Hence E(V)
 fixed implies V =β G V by (1), and the converse follows directly.
 This proves the count including all solutions.
+
+## An exact test for composition
+
+For F y =β λz.G (y (h z)) openly, use the first applicable line.
+An operator loses its input at depth d if its d-fold iterate applied
+to a fresh variable has a reduct without that variable.
+
+| Condition for some positive depth | Exact count for F |
+| --- | --- |
+| G loses its input | 1 |
+| h loses its input | The count for G |
+| Neither ever does | ℵ₀ |
+
+Thus if h has two distinct fixed classes, only 1 and ℵ₀ are possible
+for F. Indeed losing the input forces a singleton by substituting
+each solution for the fresh name. Now Fᵈ x is β-equivalent to
+
+    λz.Gᵈ (x (hᵈ z)).
+
+Erasure by either power suffices. Conversely if Gᵈ v retains v and
+hᵈ z retains z, so does the displayed body retain z. Track the copies
+of x (hᵈ z) in place of fresh v. No copy can supply a lambda. Every
+outer step projects to a step of Gᵈ v by replacing copies by v, so
+some copy remains. Each surviving copy still contains z. Confluence
+then rules out the specified open witness.
 
 **Boundary.** No input is available to vary when all solutions have
 no lambda reduct. Also (1) is an open hypothesis. Merely agreeing on

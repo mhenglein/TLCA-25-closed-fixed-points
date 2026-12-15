@@ -1,6 +1,7 @@
 """Try to break input encoding at nested calls, binders and erased arguments."""
 from beta import lam, parse, steps, subst
 from clocks import check_round, dev
+from phases import locations
 import reference
 
 
@@ -107,7 +108,34 @@ def test_approximation():
     print(count, "exact approximation endpoints")
 
 
+def test_iterations():
+    # Normalize open powers, including a function that drops its input only
+    # on the second iteration. A neutral u prevents boundary contractions.
+    def power(f, n, t):
+        for _ in range(n):
+            t = f, t
+        return t
+
+    ops = [parse(s) for s in ("λx.x", "λx.x (λp q.q)", "λx.x x",
+                              "λx y.y (x (λp q.q))", "λx y.y")]
+    alive = lambda f, n: bool(list(locations(nf((power(f, n, 0),))[0], 0)))
+    assert alive(ops[3], 1) and not alive(ops[3], 2)
+    count = 0
+    for g in ops:
+        for h in ops:
+            f = (((g, (1, (h, 0))),),)
+            for n in (1, 2, 3):
+                # Close the free u and z with two binders for the named reducer.
+                lhs = nf((((power(f, n, 1), 0),),))
+                rhs = nf(((power(g, n, (1, power(h, n, 0))),),))
+                assert lhs == rhs
+                assert bool(list(locations(lhs[0][0], 0))) == (alive(g, n) and alive(h, n))
+                count += 1
+    print(count, "open powers, including delayed erasure")
+
+
 if __name__ == "__main__":
     test_equations()
     test_projection()
     test_approximation()
+    test_iterations()
