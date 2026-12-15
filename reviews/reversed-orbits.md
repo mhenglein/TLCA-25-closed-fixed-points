@@ -1,0 +1,21 @@
+# Review of amplification in reversed orbits
+
+15 December 2026 · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7720604068) · [Proof](../notes/reversed-orbits.md) · [Trace](../experiments/reversed-orbits/trace.py) · [Counts](../results/reversed-orbits/trace.json)
+
+## Proof risks
+
+* The first proposal used one inner step. The equation reverses a displacement there but does not amplify it. The [changed test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7720703343) uses at least two. A reviewer checked the comparison at multiples of the period, including simultaneous activity under several pending binders. In a zero row there is a single terminal pair of halves outside the state and the zero parameters. The number of exposed plus pending rows can rise only by one per round. A second reading checked the right-to-left order in the weight calculation and supplied the crossing identity with an intervening gap.
+* The classifier requires a separate argument. One reader checked the exact guarded Θ and the ten-step stage and eight-step tail. Guarding only the first copy of the old Θ would lose literal recurrence. A different reader checked the two uses of the original witness. To preserve the state budget in cancellation, advance just the requisite head steps, using parallel substitution. To bound a forced prefix, keep the *changed* state and parameter after a round and induct on the remaining bound. Those are different inductions. This avoids the [failed delay estimate](../notes/regular-separation.md#why-a-delay-in-the-spelling-need-not-pay-for-the-next-comparison).
+* Independent review of the combined note found no gap. An unaccepted row needs every end excluded, both partners included. Taking Ω as the fallback end avoids presupposing an accepted digit. Membership is needed only up to β. The tag at a pending solution has to be chosen differently in the two constructions. Projection recovers any fixed parameter even when it has no normal form.
+* The unrestricted fixed-point question concerns **one** closed operator. The enforced relation does not imply commutation. Every word still has infinitely many fixed classes. The parameter-preserving obstruction to a different one-map test assumes the map returns pairs on pairs. Neither an arbitrary feedback nor the unscaled reversal is decided. These are ordinary mathematical arguments using earlier results, without new formal verification.
+
+## Finite checks
+
+Run `python3.12 -B experiments/reversed-orbits/trace.py`. Python 3.12.4, deterministic, no packages. Source SHA-256 `231a0d36041ed520c948f15c46381dc133d8d96c67caa5e1685f6ae11e3bb2cd`. Result SHA-256 `575cb2c7e6c1f5964ada1e4d43b665ee71b09c149519c3c094aaa5975305bbc8`.
+
+The [E004](../experiments/regular-separation/probe.py) check compares each of 78 contractions using de Bruijn and fresh-name substitution. An initial builder recursed on a variable name as though it were a compound term. Treating names and indices as leaves fixed the test. A separate inspection checked the path coordinates and inputs.
+
+* Two literal list paths reach the same term from opposite ends. The data are a finite control with identity enumerator and successor, starting pair ⟨I,I⟩ and partner returning ⟨K,I⟩. No c.e. set is searched in the trace.
+* For d = 2,3 the recursive controller starts normal. Four unfoldings test open and reducible inputs. In two other runs the state and parameter change **in the same round** as the initial redex. At Ω, five pending rows are created before any state is consumed for d = 1,2,3.
+* For d = 2,3,4 compare all 48,387 ordered pairs of words through length six, empty word included. Direct integer action at 0 and 1 checks the weights and composition order. The 1,026 commuting nonempty pairs involving R also have their common powers tested by that action. This arithmetic does not decide β-conversion on terms.
+* Independently enumerate counts 0 through 5 on each of 1 through 4 layers. Test all six initial discrepancies 1 through 6 for d = 2,3,4 against the predicted threshold. These 72 checks concern exposed counts only. No absence of a reduction or a period is inferred by bounded search.

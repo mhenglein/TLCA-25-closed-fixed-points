@@ -1,15 +1,13 @@
-# TLCA 25 · Research checkpoint
+# Separate common periodic points from single-operator counts
 
-15 December 2026 · [Main](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/0bce7ac0a34582fe79228dca6294636984e4a061) · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Previous draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/32fbcf1e3a69a6ee0041e79682ef33c9c3c10567)
+15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Research note](notes/reversed-orbits.md)
 
-This is a provisional research checkpoint. Use the current Global Attack Board on main. Older formal files remain archived. No new formalization or typesetting was performed.
+Main reference [0bce7ac](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0bce7ac0a34582fe79228dca6294636984e4a061) at `0bce7ac0a34582fe79228dca6294636984e4a061`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/c1b308bfb068b2b8dfa24573346a62421f886312) with research tracked through `67cfa04834484a81ef7f8f74f78c977e71e0b0a2`.
 
-## [Test branching recursion with solution-dependent state changes](notes/guarded-arguments.md)
+The proposed pair construction can prescribe common periodic classes while each single word has infinitely many fixed classes. The stream argument gives a conditional obstruction to distinguishing solutions. Both traces passed, including 48,387 word pairs and 18,480 periods. The spectrum for a single arbitrary operator remains open. The infrastructure checks passed.
 
-The new sketches cover marked answers, powers on encoded values and a reduction for guarded systems with state. All three stored traces and the infrastructure check passed. The reference to the exceptional tester now points to the existing single-block construction.
+## Next test
 
-## Next check
+Test whether a guarded dependency cycle survives substitutions under additional binders in a finite head view.
 
-Test what remains of the state erasure argument outside the classifier hypotheses. The unrestricted spectrum is open.
-
-Research checkout through `3c4ac246a0e844a83dfc98c09ef3c8360cda2c40`. Recheck the issue for current ownership before resuming.
+Follow the Global Attack Board on main. Earlier formal work remains archived. Keep new formalization and typesetting on hold.
