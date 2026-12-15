@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**A proof condition covering exactly two classes.** [§51](#51-a-fresh-argument-at-each-recursive-call) gives a new operator with two different fixed answers. They exhaust the answers admitting a fixedness join whose left redexes have only permanent free names, or meet the other bounds there. A third class would have to use a variable from a movable binder in every such proof. The unrestricted count remains open.
+
 **The cost can be arbitrarily large.** [§50](#50-selector-success-gives-no-bound-on-the-cost-even-after-changing-spelling) gives one §8 example passing every selector graph test in §19 with exact minimum costs ⌈n v⌉ for n layers, for **every rational v ≥ 1** on different fixed classes. The lower bound holds at every spelling. The later candidate excludes this family by §27.
 
 **One proof constrains the others.** [§48](#48-one-proof-constrains-every-other-proof) shows that if X differs from S and has a one-round proof, **the same** sources of protected calls must be possible across every proof of that spelling. Two swapped streams give cycles in both fields but fail this test. [§49](#49-deciding-compatibility-on-all-routes) decides compatibility along every infinite route for a given finite set of proofs. Actual occurrence and the total count remain open.
@@ -1547,7 +1549,7 @@ At a tested redex one may treat names bound by these enclosing binders as distin
 
 The two rules on binders are sound by induction on their derivation. An initial binder cannot be consumed. The application of its variable cannot consume any argument. It can itself move or be copied or erased. In every surviving copy the indicated binder in an operand is still protected, since the enclosing variable is still the head. Substitution cannot capture the binder or change that occurrence of the variable. Hence the displayed head mismatch persists at every residual by confluence and substitution on the *other* names. All old tests are also sound.
 
-The free-step rectangle in §14 still holds. In the square opposite a single free step, each residual is free relative to the reached term, since any continuation there is a continuation of the original tracking. When the step is copied the residuals are disjoint. A parallel move can be sequentialized inside first. This proves the same bound on composition. In projection retain only the reductions inside an operand, possibly below binders. If a projected step could have a forbidden residual, run that continuation in its occurrence inside the whole term. A naked application stays naked at the root of an operand. At a deeper node its immediate parent is the same as in isolation. Thus the projected step remains free. In particular this applies to each closed field and to the selected content of a wrapper a X. When projecting along a moving wrapper, use this argument separately at each free step in the retained copy as in §14.
+The free-step rectangle in §14 still holds. In the square opposite a single free step, each residual is free relative to the reached term, since any continuation there is a continuation of the original tracking. Across one opposing parallel step the copies of this single step are disjoint. This assertion need not hold across an entire path. For example in (λu.u u) A with A = λx.(λy.y) x, duplicate A then apply one copy to the other. The residuals of the step in A are now nested. Iterate the single square, or use a parallel move sequentialized inside first. This proves the same bound on composition. In projection retain only the reductions inside an operand, possibly below binders. If a projected step could have a forbidden residual, run that continuation in its occurrence inside the whole term. A naked application stays naked at the root of an operand. At a deeper node its immediate parent is the same as in isolation. Thus the projected step remains free. In particular this applies to each closed field and to the selected content of a wrapper a X. When projecting along a moving wrapper, use this argument separately at each free step in the retained copy as in §14.
 
 There is **no general assertion of stability under changing the context** for the new test. At a projected certificate the substitution s ↦ Kᵢ is on the right of a comparison with the left field of the protected call. The latter starts closed and is unchanged throughout. Thus that use still works. The printed syntax has the old free printing path, and no extra rule is needed for a paid parallel round. As a result the proof that P* ≠ S still holds. The row and selector conclusions of §19 follow unchanged, since the all-paid proof there remains valid.
 
@@ -3166,3 +3168,131 @@ These particular calls do **not** produce extra solutions for §48. Rebuild them
 [stream_rates.py](../experiments/overnight-coupled-r2/stream_rates.py) checks with small constant-print rows. The six standard and diagonal probes passed. Six charged schedules match eleven streams in nine outside openings, including the two-layer cost three at 3/2. Five ordinary schedules match nine streams, including the same example at thirteen ordinary rounds. The script checks 4,914 placement and time inequalities. It tests both fields with the same next call and shares that computation at the next depth. It does not test the negative equality assertions or the enumeration itself.
 
 **Consequence for #150.** Even the full graph conclusion of §19 and the two-value exclusion at a further class leave its minimum cost per layer arbitrarily large. The later candidate must use more about the actual printer or the live positions to bound those costs. A third class for it, or coverage of all its fixed proofs, is still missing.
+
+## 51. A fresh argument at each recursive call
+
+**Route and stopping test.** In §§46–49 even identifying the same origin in every proof left us without a bound on *where* it might open. Try making the protected normal forms at successive calls use strictly more distinct bound names. A single unbounded source must then obtain unboundedly many names by substitution. Test first on the protected solution at different depths, on reduction under a movable binder and on all the standard probes. The aim is an upper bound on all solutions admitting such a bound on names, for one operator. The remaining step would be to produce such a proof for every solution, or defeat the requirement by constructing a third one.
+
+**Result.** There is one new closed F with two distinct closed fixed points S,P. They exhaust the fixed points with **any one** join of the form (105) below in which each contraction on the left uses only permanent free names in its redex. This permits arbitrary amounts of work under binders, including work on closed terms in arbitrary contexts. Some steps with movable names are allowed too. All fixed-point combinators give S. Both reference rows have unique answers. The next question concerns arbitrary selectors of the two equations (104).
+
+The distinction here is between a redex whose free names stay fixed, and one where those names may be replaced by arguments containing many other names. All variables of the entire operator are bound.
+
+### Construction
+
+Call C a word if it is a variable c applied to a list of **distinct** variables all different from c. The empty list gives c. Each layer adds a new argument on the right. Use fresh d and s throughout. Write
+
+    B(C,u,v) = λd s.s C u v
+
+with the indicated binding in u,v. In a field use the shared label M of (39) with one additional parameter E. Use the successor
+
+    sᵢ(n) = λx p y q.y n I Kᵢ E.
+
+The last argument, ignored by κ, now stores E. Each end of the list at E prints a specified closed term **applied to E**. Use the same occurrence of the parameter in this application and in the successor. In code on a variable index the application itself is guarded as in §14. Apart from the change to the successor and print, the generators are unchanged. Write Mᵢ,E^q(Z) for this syntax and Lᵢ,E(Z) for Mᵢ,E^I(Z). They still use the single wrapper a Z. Define
+
+    U(C,q,Z) = B(C, M₀,Cd^q(Z), M₁,Cd^q(Z)),
+    F = λx c.U(c,I,x (c d)),                   S = R R,
+    R = λr c.U(c,I,r r (c d)),
+    D = λr c q.U(c,q,q r r (c d) q),
+    G_C = λq.U(C,q,q D D (C d) q),             P = λc.I D D c I.           (103)
+
+Here **Cd means the single term (C d)**. In U the indicated d in Z is bound by B. Parenthesize U's arguments before literal insertion. Reserve the redex G_C I for each word C. Its two parts are normal. The steps
+
+    P C → I D D C I → D D C I → (λc q.U(c,q,q D D (c d) q)) C I
+        → G_C I → U(C,I,I D D (C d) I)
+
+give fixedness of P after comparing under the first binder. S unfolds directly. F, S and P in this section use the new syntax.
+
+For clarity the corresponding **two equations on closed coordinates** are as follows.
+
+    T(u,v) = λc.B(c,u (c d),v (c d)),
+    yᵢ(X)  = λe.Lᵢ,e(X e),          bᵢ = yᵢ(S),
+    u = y₀(T(u,v)),                  v = y₁(T(u,v)).                        (104)
+
+Use actual lambda abstractions in these definitions. Then T(y₀(X),y₁(X)) = F X. Fixed X correspond bijectively to solutions of (104) by these two maps. No conversion of an arbitrary w to λe.w e is needed. In particular X c = X′ c for closed fixed X,X′ and fresh c implies X = X′ because both have abstraction reducts. The coordinate maps here carry an extra argument compared with §8.
+
+The stage, travel and completion calculations in §§3, 5, 10 work openly at each word E. At a fixed E the new indices are normal and distinct, and the successor still writes the side in its syntax. The parameter itself never supplies a binder. The ignored argument does not change decoding. In particular one can use §14 to print literal syntax Z E for a closed Z. Decode Z and leave its object application to E intact, for example using κ(n) applied to the decoded operator and then to E. No subterm of E needs reduction. The two finite programs know each other's syntax as in §14. Their tests below use supplied **finite** witnesses. References to the programs in a witness are checked against that syntax.
+
+### Displays using all the names
+
+At a word C define the height test Dₕ(C,A) as in §28, with the following new shapes.
+
+* At zero require A →* G_C I.
+* At h+1 allow this or a reduction to B(C,u,v) with both fields finished templates of their respective sides at C d. Choose one payload in each field displaying Dₕ at C d. Use the fresh d of this node in **both** fields.
+
+We use D for the normal half in (103) and subscripts for the height predicate. Other names in A may remain free. Ignore these names for the list comparison only in the sense of *keeping them free* in every equation. The test for a label at E, written Eₕ on the field with parameter E understood, asks for a finished template with one Dₕ(E,−) payload.
+
+Opening a leaf continues this display by one level. The new fields reach their ordinary first stages, the inputs reach G_(C d) I, and all the previously bound variables are still in this new gate. In moving a display through a single β-step, an existing outer binder survives, as do the selected wrappers. The only way to increase height is to open a leaf. It contributes at most one level on each route, since the two parts there are normal. Use the squares and completion of §§28, 46. In particular this bound holds when there are many copies opposite the original single step. A literal field Lᵢ,E(Z) with Eₕ gives Dₕ(E,Z) or Dₕ on a literal end applied to E, by the same projection.
+
+For a closed Z and any word C,
+
+    Dₕ(C,Z C)  iff  Dₕ(c,Z c).
+
+Substitute C for c for the forward construction from the right-hand condition. Conversely, installing the block C at fresh c creates no redex, even when there are further operands. Every step lifts and leaves intact copies of the block. Contract each such block back to the single free c in the **description** of the display. All deeper words, indices, generators and protected calls then have exactly the required earlier forms. New local variables were chosen fresh. This is syntax recovery, not a β contraction of C.
+
+The following facts about movement of a redex will be used.
+
+* Treat c and the binders of §25 as permanent. A surviving redex whose free variables all have such binders or are c cannot acquire any new free variable **relative to the redex**. Renaming and copying may change which fresh copy of a binder is in use, but no argument is substituted for one of these variables. Internal reductions can only lose free variables. If the redex has t such free variables, an opening at depth l therefore requires l+1 ≤ t. In fact G_(c d₁ … d_l) I has precisely those l+1 distinct free variables. Closed redexes of this kind never open a leaf.
+* Also allow a redex whose entire result openly reduces to λd s.s (c V₁ … Vᵣ) A₀ A₁, even with temporary variables in the arguments. Any opening must have depth r. The outside head c with r operands persists under all substitutions for the other names. Compare it at the residual by confluence. An incompatible permanent head, or a different outer shape certified by a head reduction, can exclude openings altogether.
+* An extra operand, or a certified mismatch of the normal operator or operand as in §§21–25, excludes an opening. Only use tests valid for **all** possible words at that site. For example the vacuity tests of §14 still hold because the first two binders of G_C are used. A redex reducing to a stage or a tail cannot open a leaf, by the loop test. The free decoding paths just described use only these exclusions. The first reduction R R in S c has another argument and the next operator uses its own first binder as the displayed parameter, unlike G_C.
+
+All these tests refer to the redex **before** contracting it. The outer head tests on its result mean a finite reduction from the redex in isolation with external names free. In particular a substitution for a movable name needed to meet a test cannot be assumed. These rules are sufficient conditions. They do not purport to decide possible openings.
+
+### Two finite witnesses
+
+Give a closed X and a proof of its fixedness. Choose a join
+
+    X c →* W ←* U(c,I,X (c d)),                                            (105)
+
+where W has the B head and finished fields. On the right use the initial stages and complete blocks as in (90). In each field the distinguished payload is a reduct of X (c d), and every other payload is a reduct of a literal print at c d. Such a join exists by confluence and completion. It is part of the data which reductions supply these payloads.
+
+1. Supply some K ≥ 0. For every left contraction in (105) either exclude opening by the tests above or certify that openings have depth at most K. Use the variable bound or the displayed arity bound. There is **no** bound on the number of contractions.
+2. Separately start at X c and reduce to expose **one route of K+1 successive B nodes**. Follow a chosen field and a chosen slot at each step. At each such field require a finished template, with every slot other than the chosen one a reduct of a literal print at that parameter. The unchosen field needs no work. Mark every contracted application which has no supplied certificate excluding an opening. Use stars and rule (86) as in §46, one ordinary step at a time. Require that the word on the **first** binder of each of these K+1 nodes contains no star.
+
+The paths need not agree or have the same costs. In 2 one may use the known word C at a whole call when the redex reduces to λd s.s C A₀ A₁ with all its external names permanent. Indeed any opening here must be at exactly C by the displayed parameter and confluence. Thus the mismatches on the two normal targets can then be tested for this one C.
+
+For a success put p strictly larger than K plus the total number of left steps of 1 and steps of 2. Link **both** lists to S using the closed output B⁽ᵖ⁾(X), where B⁽⁰⁾(X) = X and B⁽ⁱ⁺¹⁾(X) = λc.U(c,I,B⁽ⁱ⁾(X) (c d)). This is literal insertion. In particular the actual output is not an unevaluated iteration instruction. Its class is X.
+
+Add these initial instructions too.
+
+* Use S by default. For a solution of row i in (104) with the other coordinate bⱼ, link T(u,v) against S in list i. In the actual output inline the known coordinate at the word, so the j-field is the literal label on S (c d). The other field may use the supplied solution.
+* For every closed Y with a finite proof Y f = f(Y f) at free f, link Y F against S in both lists.
+
+As in §14 these families can be scheduled with a finite test at each index. The row instructions first force both reference rows to have unique solutions. Indeed at a fresh e the link gives equality of the two labels on T(u,v) e and S e in that row. Abstract e and use the row equation. Thus the row output equals S. The two links at a fixed X give both coordinates of S and hence X = S. This works even when their levels differ. All ends therefore represent S applied to the appropriate parameter. The kernel in **each list at that parameter** is β by §3. As in §16, if a finished field represents a label on Z then all its payloads represent S at this parameter except for one representing Z, with all positions representing S when Z does.
+
+### Why the instructions preserve P
+
+If P = S, confluence applied at free c and transfer of the display on P c give a display of finite height on S c. Minimize the height H on Z c over the indicated closed outputs Z, including S. The free printing paths and the word equivalence above exclude a display below H on any reduct of any actual print. They exclude one even with other surrounding names free.
+
+S c itself cannot realize H. Expose its first B by free steps and project one field. A leaf at zero is impossible on a literal B and otherwise a smaller bound follows on S or a print. The same argument on the known field works for a row. The outer application of its inlined output is free because the displayed parameter is bound by its first binder.
+
+At Y F c, weak head reduction of Y f reaches f A with A = Y f openly. Install F and keep the extra operand c. These head contractions are free. The operator F then has an extra argument, and supplying c to its result is free by the same first-binder mismatch. Project a field. A print below H is impossible, so we have a display one level lower on A[F/f] (c d). Repeat on A with f free since A = Y f. This gives an impossible descent. It covers arbitrary fixed-point combinators, regardless of normalization.
+
+At a new output project p times. This gives a display on X c of least height h ≤ H−p. If h were greater than K, transfer it through the first left path. No leaf can now get deeper than h. A leaf already deeper than K cannot open, and an opening at depth K adds at most one before any further openings on that branch are excluded. In W, projecting either field cannot encounter an end, even one created during completion. Its display would have height below H. So we get a display of height at most h−1 on a reduct of X (c d), hence on X c. This contradicts minimality of h.
+
+Thus h ≤ K. Transfer this display along the second path. The height throughout is below H by the choice of p. In the field chosen at each successive node the display must use the indicated slot. Every other slot either comes from a reduct of a print or is a new print. Its height would be below H. The displayed first binders therefore agree with the tested binders down this route. More explicitly, complete the exterior on the two sides of each square as in §46. The original slot travels once and its wrapper is never used as an operator. A selected slot from any different position would give the excluded display on a print. A known B binder on the chosen route persists with its word during these completions.
+
+At some depth at most K the original route was a leaf. To get this many B nodes that leaf **had to open**. Its residual application has a star by the marking convention and the rectangles of §46. This puts a star on the new first binder, which survives. This contradicts 2. We have proved separation without assuming that any negative height test is decidable under P = S.
+
+### Why witness 2 is available for every third class
+
+Now suppose X differs from both known classes. Fix any K. The height test itself never succeeds on X c. For if it did, the argument of §28 would apply using the word equivalence, with S excluded at every chosen payload. The terminal gate would force X = P. What is needed here is an actual finite witness 2, including the absence of stars.
+
+First, on any spelling of X C at the head, weak head steps exposing the first binder are free. Indeed at a naked redex A B (A an abstraction) we know the result has the specified outer parameter C. Test A,B against G_C,I with all external names fixed. In the absence of any mismatch the proof of §23 gives A = G_C and B = I, which would imply X = P by word recovery and the abstraction reducts. Here are the details of the changes to that proof.
+
+* A head different from the expected external variable, or with the wrong arity, is now a finite mismatch as well. Thus the remaining holes have no weak head form. The no-hit test of §22 excludes a future stage or tail in just the same way. A hole cannot supply any part of the normal word. At each B the additional argument of s is the exact specified word. Any cut there is therefore excluded.
+* The generators are still normal at these words. All their syntax, including the stored word in the successor, is required on a finished stage. So the one-layer check in §23 again leaves only the two recursive inputs. Injectivity at C d identifies them with X (C d).
+* After the first q step the input has shape D₁ D₂ E j with possible cuts. The first two terms are copies of D with cuts. The new operand E is C d with possible cuts. The last operand is I or a hole. The additional binder of D₁ passes E as the displayed word. A hole in either of the initial binders or the body before all arguments are accepted prevents the required result. The next one-layer check thus forces E exactly and forces j. Within a subsequent input the update is a variable-headed application of this word to the new d. A cut of that expression or its last operand is ruled out by the same next check. With both copies of D used as operators the remaining second occurrences of r are forced by demanding the next binder as in §23. Here one can continue to any finite depth since X is fixed. In particular the checks apply at every occurrence, including the last word argument of the second half.
+
+After exposing the binder, passing to the head s and then to the selected label and stage uses free head steps. At naked steps the fewer remaining binders before a variable head, or the certified loop under a binder or at the root, exclude a protected opening. On the initial computation at a selected field these binders are permanent. Use exact factorization to read an **early input** as in §30 at the distinguished occurrence in a finished join. The parameter C d remains fixed during this reading. All weak head steps to the stops there either have further operands or give an actual stage, tail or a headed wrapper. The ordinary head and loop exclusions apply. At a nonempty tail the operator cannot reach a binder.
+
+Complete the separate components to the chosen templates, leaving the early input intact as in §30. More precisely at a stage stop reduce the operator prefix to its indicated normal code and index, and the operands independently, keeping the selected branch. At a tail stop the two children can reduce independently. At a front stop reach the wrapper a Z by head steps alone. Complete every other component as in the given join. This keeps every other slot a reduct of a print. Arbitrary charged work in those separate components puts **no** star in Z, since the path to that operand does not contract the application containing it. The same holds for all earlier B binders. Z itself represents X at the next word. It can have other free names, now permanent since the template is finished and the wrapper travels intact. At a later call in such a wrapper one may use the tests relative to these names, by §25 and the wrapper calculation. Repeat at Z. This constructs the second path through any requested K+1 nodes. Only its affirmative finite data are used by the program.
+
+It follows that **witness 1 alone implies X = S or X = P**. In particular every fixedness join of any third class, at any spelling, would need a left contraction with a free variable from a movable binder, without even a fixed arity or exclusion certificate as above. This does not say that such a contraction really supplies a long word.
+
+### Checks and the remaining issue
+
+At the spelling B⁽ⁿ⁾(P) the minimum display height at c is n. Exposing its first n nodes is free, and no end has any display after separation. At the bottom we can reach G_C I. There is a first join with depth bound n, by opening the protected calls at that depth and completing the exposed labels. In counting support here, first finish all the enclosing stages with their inputs intact. All names on the way to those calls are then permanent in the sense of the wrapper argument. A smaller cutoff for that spelling would conflict with the minimal-height argument in the first half of the separation proof with all ends now excluded. Thus no single cutoff on all spellings is possible.
+
+The [fresh argument check](../experiments/overnight-coupled-r2/fresh_gate.py) checks the six standard and diagonal probes on a small printer with a single K e output at each index. It checks both fields, indices, a new print and one transported wrapper on eight different word lengths for S, P and their F images. It also compares P to F P under the binders, marks the opening, and checks the support count directly. The first fixture counted two extra head steps in the print, corrected to eleven to stop at the literal K e. The run gave 1,404 ordinary head steps, 24 labelled contractions, 64 fields and eight support controls. This is not a test of the self-referential proof enumeration.
+
+A limitation already occurs at the closed term λt.G_t I. Its redex has just one free variable locally. On applying the abstraction to a word of length n it can open the gate with **n+1** different free variables. The fixture checks the commuting square for these substitutions. Treating the temporary t as permanent would give an incorrect bound even on the stated protected example. To get two in total one needs to deal with the use of movable arguments in arbitrary proofs.
