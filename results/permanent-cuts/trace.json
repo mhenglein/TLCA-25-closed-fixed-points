@@ -1,0 +1,9 @@
+{
+  "cycles": 32,
+  "spine_samples": 48,
+  "contractions": 7156,
+  "map_pairs": 900,
+  "nontrivial_history_shifts": 412,
+  "slot_graphs": 21345,
+  "max_slot_rounds": 6
+}
