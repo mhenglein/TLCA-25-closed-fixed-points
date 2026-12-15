@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**A total count for changing arguments.** [§66](#66-when-the-parameter-only-enters-recursive-calls) proves one or countably infinitely many for a class of operators with a state argument. It allows different, nested updates and arbitrary interactions among the recursive calls. A direct use of the state outside these calls is still a problem.
+
 **One feedback test at Ω.** [§64](#64-replacing-a-divergent-input-and-keeping-two-different-answers) gives one F with S ≠ P both unchanged under arbitrary closed replacements of Ω in any expression giving that answer. [§65](#65-two-probes-for-a-power-and-one-for-a-feedback-system) classifies every program agreeing with a power of F at two diagonal inputs, Ω and any other class. If a feedback system at Ω has a reachable cycle with an exit to an input, S is the only possible periodic output. A cycle without an exit is still open.
 
 **Every mixed split.** [§63](#63-every-split-of-the-diagonal-with-two-different-sources) extends the selector result on the §41 operator to any binary D agreeing with F at all closed diagonal inputs and using one input per field. Even a selector taking an entire pair as argument reaches a fixed value only at S.
@@ -4262,3 +4264,94 @@ If these equations hold on all closed tuples, using just calls and parameters as
 Both qualifications matter. With no exit, V constantly P satisfies V y = B(V y,V y). With no cycle, V y = B(y,y) has value P at P. Also (130) alone need not supply a periodic result. For example take the recursion V y = B(V y,B(y,P)). Then no V u can be S by injectivity. All such closed recursions have solutions by the fixed point theorem.
 
 **Checks and gap.** [split_inputs.py](../experiments/overnight-coupled-r2/split_inputs.py) uses the small reference printer and starts with the six standard and diagonal probes. It checks 24 input assignments at depths one to three, compares with separate applications of F, and tests the literal Ω exception at I. There are also 60 inert substitution comparisons, 36 slot checks, eight path steps and two simultaneous unfoldings. These are finite controls. The new instructions and coverage of the selector tests are ordinary proofs. An arbitrary closed fixed point gives a cycle with **no** exit. We still have to exclude or exhibit a third such answer.
+
+## 66. When the parameter only enters recursive calls
+
+**Question.** Can we eliminate the extra answers in §65 by making each call carry a changing argument? One attempt was to constrain the output on two equal arguments and let the two solutions correspond to the two projections. A raw equation with two normal projections as solutions already fails by the [normal-point result](../research/problem.md). We should hide the choice inside a term that has no normal form. Try storing all information about an argument inside its next recursive uses, even under a divergent operator. The following obstruction concerns the **total** fixed set. It does not presume a list representation.
+
+Let F be closed with
+
+    F g = λc.B(g,c)                      (g free).                          (131)
+
+In B mark disjoint applications g A. The argument A has a path to a free c given by
+
+    A ::= c  |  A N  |  Z A,                                                (132)
+
+where N is **arbitrary** in scope and Z is any closed term with no abstraction reduct. An application on the path cannot have an operator that reaches a binder. The parts off the path can have redexes. For instance all of
+
+    g (c d),       g (Ω c),       g (c (g c)),       g (c c)
+
+are allowed. The calls may occur under binders or in operator position with more arguments. Require every free c in B to lie inside a marked application.
+
+**Dichotomy.** If also every free g in B lies inside the marked applications, then exactly one alternative holds.
+
+1. Some positive Fᵏ sends a free variable to a closed value. There is exactly one closed periodic class.
+2. A closed term maps **all** closed β-classes injectively into the closed fixed classes of F.
+
+In particular two distinct fixed classes imply countably infinitely many. This covers arbitrary interactions of the different calls, with different updates and unbounded numbers of steps under binders.
+
+Even allowing g elsewhere, the injection still follows unless
+
+    Fᵏ h c has a representative without c, for some k ≥ 1 and fresh h,c.       (133)
+
+In that exception every periodic answer is a constant function of c. This is a restriction on an iterate at a **free** input. For example the injection follows if just one fixed solution needs c, even if there is no known second solution. With unrestricted g one cannot simply discard the exception. For any closed D, take F g = λc.D(g I). Then (133) holds and the fixed classes correspond exactly to those of D by taking and making a constant function.
+
+### A controller with an identifiable last argument
+
+The method uses the marked calls in [A140 §2](open-fixed-equations.md#2-one-free-tag-for-several-operators) and the comparison with a pending argument in [the reversed-orbit draft §3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2ad3d9f5d14d13d4a22868fbeca4788227e726ee/notes/reversed-orbits.md#3-a-row-with-controlled-exceptions). Here the visible name at a call can move into a new expression at each step. The label we wish to distinguish can be any closed term.
+
+Use K = λv.I, T(t) = λk.k t and a normal W defined below. Put
+
+    Q(t) = T(t) K W W T(t).
+
+Write W = λr u c.B′. In B replace g by u K r r u. Protect ordinary applications M N by writing u K M′ N′. Leave a marked call as the **unprotected** application of the replacement for g to the changed A. On its indicated path keep the applications A N and Z A unprotected, with N and Z themselves translated by the ordinary translation. There is a small syntactic detail for Z A. If Z is an application, its translation has head u. A closed Z without an abstraction reduct can be neither a variable nor a lambda. Thus all these unprotected applications also have variable heads. Use fresh names and apply these instructions at the designated sites even under ordinary applications. This makes W normal. Supplying W for r while u is still bound leaves a normal body since r occurs only as operand.
+
+Q(t) reaches λc.B′[W/r,T(t)/u]. Each protection T(t) K reduces to I. Erase the application guards, retaining the actual Q(t)'s installed for g. This proves
+
+    Q(t) →* λc.B(Q(t),c) = F(Q(t)).
+
+It also exhibits a closed term in the tag after abstracting t. Until the first abstraction is exposed, **every** reduct of Q(t) is an application with last operand T(t′) for some t →* t′. Its operator can still consume that operand. Indeed the head goes through K t, I, W W and the normal binder on u, keeping the last operand. Steps inside the two copies of the tag need not agree.
+
+### Why a surviving parameter separates tags
+
+At fresh c read a term using variables other than c, application, abstraction and the following additional expressions, called cells in this proof.
+
+    Q′ A,           Q(t) →* Q′,          A as in (132).
+
+If Q′ is an abstraction λd.M require the same reading for M with d distinguished in place of c. Use finite readings only. A contains c. Its unexamined parts need no reading.
+
+This description persists under **arbitrary** reductions from Q(t) c.
+
+* Ordinary substitution of a term with a reading for another free variable preserves the description. A cell's Q′ is closed, and in the argument the path head c and closed Z's persist. Replacing the distinguished name d of a reading by a whole (132) argument on c also preserves it, by composing the paths. Keep local binders fresh in both statements.
+* Reduction inside such an argument preserves at least the chosen path. Neither kind of application on it can contract. A reduct of Z is still a closed term with no abstraction reduct. There is no condition on contractions off the path.
+* A step of a pending Q′ either leaves it pending or exposes the body of W with W and some T(t′) installed. This body has the reading in the new variable. The marked calls start with actual Q(t′), and each protected copy of Z is convertible to Z, so still cannot reach a binder. Further steps in a body already read are covered by induction on that reading. A step consuming the argument of a cell now uses substitution for the distinguished name. An ordinary application can fire only with an ordinary abstraction on the left, since a cell itself is an application.
+
+Suppose Q(t) and Q(v) meet, and Q(t) c has no reduct without c. Minimize the size of a common reduct of the **closed functions**. If this is an application the final operands equate the tags, by stripping T. Otherwise its body, with binder renamed c, has the two readings and contains c. Take a cell maximal by containment among the cells of **both** readings in this body. Follow its chosen path to c. This occurrence is covered by a cell of the other reading. That cell cannot be a proper ancestor by maximality. It cannot be strictly inside on the path, since its operator would reach an abstraction and no application there permits that. Hence the cells agree in position. Their common operator is a strictly smaller common reduct of Q(t), Q(v). This is impossible. The argument does not require all the occurrences of c in a cell to follow its chosen path.
+
+Thus if no Q(t) c loses c, the claimed injection follows. It remains to prove the strength of even **one** loss.
+
+### Reading an erasure
+
+Use a formal constant b with the rule b → λd.B(b,d), in addition to β. Begin at b c. Read each b concretely by Q(t′) with t′ a reduct of the given t, separately at each occurrence. **Every** finite β reduction of Q(t) c has a continuation to such a concrete reading of an expression reachable from b c by the two rules.
+
+Here are details of this completion. For one parallel step from a concrete reading, induct on the expression. At b the operator T(t′) K must still give I before the two W's can contract. One parallel step cannot yet consume the final tag. Finish the head steps, taking its current tag, and clear the guards as above. This gives a reading of the expansion of b. At an abstraction or a retained application apply induction inside. At a contracted root the operator was already an ordinary abstraction since the reading of b starts with an application. Finish the two continuations in the substituted term as well, copying them into all residuals of the operand. This gives the reading of the corresponding β contractum with the two inside continuations performed before contraction. The reading commutes with this substitution because the calls are closed. For the induction on successive steps, move the next parallel step across the previous continuation by the parallel rectangle, obtaining at most one parallel step from the completed side. Reapply the argument just given.
+
+Suppose some reduct of Q(t) c lacks c. We obtain a formal endpoint lacking c, since the reading of b cannot remove a variable of the formal syntax. Give each original b generation zero and its new recursive occurrences generation one higher at each expansion. Copy generations at β steps. Choose k strictly larger than every generation in the finite derivation. Replace b of generation j by Fᵏ⁻ʲ h. Each step is respected up to β by (131). This proves (133). Conversely (133) gives a loss at every Q(t) by substitution and fixedness. Taking a multiple of a period at least k proves the claim about periodic points, using that positive iterates have abstraction reducts.
+
+When g occurs only inside the designated applications, the formal endpoint also lacks **b**. To see this, read the formal expressions as before, banning b in ordinary syntax. At a cell allow b A or (λd.M) A where M has a reading with d distinguished. Inside A there is again no restriction off the path. A b expansion at a cell respects the description by the placement of **both** variables in B. Expansions off the path in A do not affect it. Substitution and reduction are handled as before. Consequently a b can survive only within some cell, which itself would contain c. The same replacement by powers therefore gives Fᵏ h c equal to a closed value. Abstract c and use (131) to obtain a constant open power, with no use of η. Such a power identifies all periodic points by taking a sufficiently large common multiple of their periods. There is a fixed point by the displayed Q(t) construction. This proves the dichotomy.
+
+### Tests of the argument
+
+* For a split into two state arguments, the simpler proposal of using one answer depending just on the first and the other just on the second already has a third solution by the [erasure test in A142 §3](slot-depth.md#3-the-remaining-erasure-question). The tagged solution cannot lose either parameter. In (131) with c one of these parameters we now get infinitely many, with no independence condition on the other answer. One can put the chosen argument first by a permutation if F always returns the indicated number of abstractions. Before applying the original F undo the permutation on its input by an abstraction in those arguments. This gives a bijection on fixed classes since all fixed terms have those abstractions.
+* For example F g c = λd s.s (g (c d)) (g (Ω c)) is covered. It has distinct constant functions as solutions. For explicit ones use Pₜ = L L t with L = λr v d s.s (r r v) (r r v). In a smallest join of Pₜ with Pᵤ, two applications force t = u by the last operand. Two abstractions give a smaller join in the first child, since reaching the binders factors through λd s.s Pₜ Pₜ and the corresponding second body. The constants λc.Pₜ are fixed. The new Q solutions all need c. The two different updates need not commute.
+* A reset such as g I is not a marked call. A direct appearance of c in a header or in the generator is not covered either. In particular §51 has direct appearances. One cannot omit the placement condition just because the recursions carry c too.
+
+**Question tested in Lean.** Can a finite arbitrary reduction be completed while preserving a reading by a fixed solution? In the repository syntax let Read J extend a relation J by equal variables, application and abstraction. Assume J survives renaming and separate substitutions, has no literal lambda on the left, and one parallel step from a J source can be completed to a Read J source whose reading equals the original target by β. The temporary test proved
+
+    Read J m n → Red m p → ∃ u v, Red p u ∧ Read J u v ∧ Beta n v.
+
+A concrete instance relates (λr t c.r r t c) applied to itself and **any** tag to any abstraction. This tests a recursive unfolding including reductions inside the tag. It is for the operator λg c.g c, not the general printer. After fixing the induction parameters and removing a redundant generalization, Lean 4.33.1 on stdin with one thread reported `[propext, Quot.sound]` for `cofinal` and `trialLaws`. The literal controller, formal generation argument, alignment and applications above are ordinary proofs.
+
+Run `python3 -B experiments/overnight-coupled-r2/state_calls.py` for the [local tests](../experiments/overnight-coupled-r2/state_calls.py). Nine controls each passed six standard and diagonal calls. A first harness incorrectly required the result of one unfolding to contain the original spelling even for Curry. It now accepts a reduct already on the same path. Four changing or nested bodies gave twelve literal unfoldings, twelve pairs of disjoint sets of pending prefixes, 64 checks of the two copies of a reducible tag and 705 small reducts retaining the parameter. An initial one-path test unnecessarily rejected c c because of its second occurrence. The maximal-cell argument permits it. The check now also rejects a genuine occurrence outside the cells. The bounds do not certify the dichotomy.
+
+**Remaining issue.** Can appearances in the header and in the printed programs be separated from those in the calls at every common reduct? An occurrence in an extra copy of the header could have an enclosing application able to reach a binder. The alignment proof has no reason yet to omit such an occurrence.
