@@ -1,0 +1,8 @@
+{
+  "distinct_shifts": 15,
+  "guard_readings": 128,
+  "lattice": [
+    9375,
+    899
+  ]
+}
