@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. It leaves a selector test unresolved.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -181,3 +183,234 @@ with b now free. Neither is possible. Fill w by P and use the other reduction at
 Finally put w = S. The closed axes and fixedness of S give, at b = B and b = Z respectively, values Bᵢ and Zᵢ. Pack the two vectors as Church tuples X and Y. In the replayed template replace each bⱼ by the jth projection of a variable t and put w = S. Every payload is now of the form U t a up to β. Equation (3) gives Bᵢ = Zᵢ in Δ(X,Y) for every i. Repacking gives X = Y there, contrary to (4) and the differing coordinate. Thus the entire C012 sequence is pairwise inequivalent. Countability follows from finite syntax.
 
 The proof only used the ordinary implications of C012 for the chosen decoder and normal tags. It distinguishes those specializations from the arbitrary fixed-point combinators in §2.
+
+## 5. An attempted escape with the same kernel
+
+Now change the list program but retain the kernel β. Let the **whole previous answer** determine a new parameter and use a second computation on that new parameter. The aim is for the second computation to force both reversed equations. We can force one of them at every solution, and both at exactly two solutions. The bound on all solutions fails even though **every fixed-point combinator gives the same answer**, as do all the normal probes for one specified decoder. The second computation can be chosen after specifying the general form of the construction.
+
+This uses the rotation in [C022](../research/claims/C022.md) and [A108 §3](closed-choices.md#3-agreement-and-the-missed-components). The changes are the freely programmable second field inside the feedback, a normal presentation for the whole controller including the test for the two parameters, and a list which covers a second probe family that carries the controller itself. We do not infer nonexistence of a different implementation from these examples.
+
+### Literal program
+
+K and K′ are λj k.j and λj k.k. Use a normal closed W described below. For the written W let
+
+    F = W W I K,              V = W W I K′,
+    C(c) = ⟨c,V c⟩,           F x →* C(L(x)).                                (6)
+
+Here C and L(–) are templates. The second coordinate really receives the new first one. Use the §3 generators with closed list ends, no alarm and one extra gate at the initial calls,
+
+    L(x) = λa.I f₀ f₀ g₀ 0̄ (a x) (I g₀ f₀ g₀ 0̄).
+
+Reducing the gates gives the earlier initial shape. Keep them for exact-endpoint comparisons. Use the normal decoder A = λu n.n n I K. For any closed r set
+
+    d = λr w v p y.y (v v r A w),
+    T(r) = (d r W) (d r W) r A W.
+
+The head steps reach F(T(r)) literally. After normalizing the halves for normal r these are C012-style probes with decoder A and code W. We make no identification with the particular bracket-compiled probes of §4.
+
+The list links all of the following to the Turing choice Θ F, with repetitions.
+
+1. Y F for all closed Y with Y f = f(Y f) openly. Enumerate finite proofs, with Θ as fallback.
+2. T(r) for every closed r, by interpretation of syntax.
+
+Here are details ensuring that the program is finite and the *literal* first step of the comparison works. In W write w for the future copy of W and q for the future I. In L use q in the two gate positions. In the generators put w only as the last operand of a dispatch expression. At the variable index t that expression is
+
+    flag(t) P Q data(t) d w,
+    P = λr d w.r (w w I K),        Q = λr d w.d r w (d r w) r A w.
+
+The two programs at t are protected as in §3, with a variable-headed prefix t I I so the whole expression is normal with t free. The flag selects the branch and the data supplies Y or r. At each actual index the flag is β-equal to K or K′. Use the first branch with Turing data for the partner. All successful dispatches reduce up to β to the specified ends. They also have the following head behavior. Reduce the flag with **fresh variables** for the two branches. It reaches the selected variable with no arguments by exact factorization, since it is convertible to that variable. Thus the selected P or Q is entered with the literal remaining arguments untouched. In particular w is supplied literally. On the first branch the actual data term applied to f is productive by its open equation, even if not yet normalized. On the second the calculated r need not be reduced.
+
+For any closed program U of two arguments w,c, write a normal expression U°(q) with U°(I) = U by protecting every application with q. Use
+
+    W = λw q m.m (λx.⟨L_{w,q}(x), w w I K′ (L_{w,q}(x))⟩)
+                 (λc.q U°(q) w c).
+
+All applications outside the displayed notation have variable heads in normal bodies. In particular W is normal, (6) holds by the selector, and V c = U W c. The symbols f₀,g₀ with w filled by W are still normal because the copy is an operand. This construction makes no call to an interpreter on an arbitrary supplied λ-term.
+
+### All programmed choices agree
+
+The links give equality of L on all the listed answers. Every listed answer is fixed by F, so (6) gives equality of those answers themselves. This order avoids assuming agreement while constructing the list. Hence every link was β-redundant and the kernel of L is exactly β. Write A₀ = Θ F. All productive specializations used below reach a first pair with an actual L as first field. Only those on the list have been asserted equal to A₀.
+
+### Solutions outside that class
+
+For every closed t use the following literal insertions.
+
+    D = λu t.L(C(u u t)),       Y(t) = D D t,       X(t) = C(Y(t)).
+
+Then Y(t) →* L(X(t)) and X(t) is fixed. We claim that X(t) reflects β-equality of t and never equals A₀.
+
+We need the first-payload comparison with its strict decrease. For any join of L(x),L(y) there is a strictly smaller join of x with y or with a literal printed end. This uses the [stage and tail argument of A136 §2](inner-delay.md#2-the-open-argument), as follows. Track the wrapper a x. Each full five-step expansion moves it into the new first item. At a stage stop before consuming it, compare the penultimate operands. After consuming it with the tail still pending, enter the body of the last binder. The corresponding stage on the other side must also be pending since the operator there is an abstraction, whereas at earlier stops it is an application. For a selection in the old tail, pass directly to that last argument. In a nonempty tail a stage operator never exposes a binder, so descend into the selected child, first expanding an opposite empty tail if needed. The two extra I steps leave the stage arguments visible and keep the empty tail pending respectively. These comparisons use weak head factorization to the **given** endpoint. The recursive descents enter a strict subterm. A visible common wrapper a M gives a join inside M. On the other side only the initial input or a printed end can supply its operand.
+
+Consider as competitors all productive p(F), all T(r), and the literal printed ends. Every competitor reaches a first pair ⟨L(Z),V (L(Z))⟩ by deterministic weak head steps, with Z again a competitor. Indeed a productive term exposes F applied to the next productive tail, a T exposes F applied to itself, and dispatch has the head behavior just checked.
+
+Minimize the common-reduct size over comparisons of X(t) with a competitor or with X(s) at t ≠ s. In either comparison reach the first pair on each side by exact factorization. The first component of X(t) retains a final argument reduced from t until exposing the literal L. Two pending stops equate the tags. A pending application cannot meet an abstraction. Thus both first components expose L. The first-payload comparison now gives a smaller join of X(t) with the other X(s) or a competitor. This contradiction proves the claim. The same argument excludes every productive competitor, without testing its fixedness.
+
+Hence even with the freedom to choose U in (6), including dependence on the controller through w, there are countably infinitely many fixed classes. Every one of these new X(t) lies **inside** the coding C(im L). This reverses the behavior of the specified probe test for §3's program with the same kernel. The example does not refute an infinitude theorem for other classifiers.
+
+### Forcing one equation exactly and testing the other
+
+For w = W choose as parameters
+
+    c₀ = π₁(Θ F),        c₁ = Y(I),          P = {c₀,c₁} modulo β.
+
+They differ by the preceding result and the common graph C. These formulas are available inside U at a variable w. Write w w I K for F, w w I K′ for V, and use the same L template at w,I to form D. This last expression depends only on the dispatch code and w. It does not require inserting the full syntax of U into itself.
+
+Use the two row operations A_c,R_c of [reversed orbits §§3–4](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2ad3d9f5d14d13d4a22868fbeca4788227e726ee/notes/reversed-orbits.md#3-a-row-with-controlled-exceptions) with exponent two. To implement their exceptional block inside U, print Ω and every ⟨cᵢ,t⟩ with i = 0,1 and t ranging over interpreted closed terms. This uses the two expressions just given, with w a parameter. Pair each entry with Ω. No test of inequality or quotation is used. Take U w c to be Θ applied to this row's R_c.
+
+Now **every** fixed Z of F is C(c) for c = L(Z). Its second field is R_c-fixed by construction. The reversed-orbit exclusion outside P implies that this field is also A_c-fixed only when c ∈ P. In P both rows are constant at the same value, so this is sufficient too. Exactly A₀ and X(I) pass, by projection and (6). But every X(t) for t ≠ I fails the A_c test and remains F-fixed. Thus both desired answers and the single common answer of all fixed-point combinators coexist with an explicit injection of spurious solutions. Only the interpretation using both row tests needs the reversed-orbit exclusion. The leakage theorem for arbitrary U stands without it.
+
+## 6. Putting the changing parameter in the list address
+
+A different escape is to let the list itself depend on the proposed answer, so the two sides of a comparison need no longer have the same links. For example let the address store the old parameter together with the result of a test on the whole pair. This can even be a test for the two specified parameters. The following obstruction allows arbitrary tests and does not use a smallest join for their implementations.
+
+Use §3's f₀,g₀, with any fixed programs normal on their free variables. Allow **arbitrary terms** as indices instead of numerals. In the notation H(t,M,U) and G(t) replace j̄ by t. At an expansion use the successor expression s(t), with no requirement to normalize or invert it. It can be any expression normal on its free variables. Choose a closed B satisfying at free x
+
+    B x = λa.H(t(x,a), M(x,a), G(r(x,a))).                                (7)
+
+The terms t, M and r are arbitrary. The two indices need not agree. The test is whether some closed D satisfies
+
+    D (λa.r(x,a)) = x                                                      (8)
+
+openly. For example r(x,a) = ⟨x,h(x,a)⟩ works whatever h does, including divergent computation. The parameter may instead be recovered by a long computation. This gives no promise of a smaller join after applying D.
+
+**Result.** Under (7)–(8) all C012 probes for B are distinct. For (6) this applies to a replacement first field L′(x) whenever B c = L′(C(c)) has form (7)–(8) at c. Every B-fixed c then gives a different fixed C(c) of the new update. In particular the address may store the whole previous pair, from which the first coordinate recovers c. This proof needs no ability of a closed λ-term to read the address out of the resulting unsolvable stage.
+
+**Reading the terminal index.** Use finished stages as in §3, allowing arbitrary indices at each occurrence, including the terminal G. Under the outer binder follow the last operand of the root stage, then last operands down the tail until the terminal G(r). Read the closed abstraction over a of that r, leaving any external variables free.
+
+This reading is well defined up to β on all such representations. Indeed in an arbitrary reduct of the stage, exact head factorization leaves a last operand descended from the current tail. Even just before firing the pending tail binder this remains the last operand. A full expansion only prepends an item to the tail. A nonempty tail always has an operator with no binder reduct, and its two children reduce independently. In contrast, at a pending G the operator still reaches a binder and the last operand descends from the terminal index. Finishing its expansion adds another item and leaves G at the **same index**. Thus in a common reduct first remove the last operand from the stage for comparison, then descend along the two tails while the operators have no binder reduct. The tests agree since the common syntax agrees. The descent must stop and the two terminal indices there have a common reduct. This argument also proves injectivity of B by (8).
+
+A reduct of such a finished template still has a further finished template preserving the reading. Use the full developments of §3, leaving changed indices unnormalized and allowing further reductions in them. All generator and stage positions outside the index and payload slots still contain a free occurrence of a locally or are normal. Hence a closed C012 seed at a finished endpoint must occur in a slot. Cutting those seeds preserves the template shape, with possible changes to the reading.
+
+**Removing one power.** If distinct probes collide at S, C012 gives a term N such that
+
+    N(x,S) = Bᵖ x,                N(S,y) = Bᵠ y                           (9)
+
+with p,q initially the same positive integer. These equations are open. The simultaneous cuts giving C012 work unchanged with fresh variables in place of the final closed terms, since every moved mark is closed. We show that when p,q are positive we can replace them by
+
+    p−1,                           q+d−1
+
+for some d ≥ 1. Only p has to decrease.
+
+Use a path from N(x,S) to a finished template, possible by the first equation and (7). Apply §4's seed cut just to S. The resulting template represents N(x,Bᵈ y) for large d. Let T(x,y) be the syntactic terminal reading of **that one template**. Specialization at S in either variable preserves its shape. By (9) these two specializations represent Bᵖ x and B^(q+d) y respectively. Reading their terminal indices and applying D therefore gives the required new axes for D(T(x,y)). There is no equation saying that a decoder for a template exists uniformly as a closed term.
+
+After finitely many steps N′(x,S) = x and N′(S,y) = Bʲ y with j positive. But S is unsolvable by (7) and fixedness. A reduction to the free variable x lifts through replacement of S by y. Mark S as in §4, absorbing operands whenever it supplies a binder. A surviving mark would be a reduct of an unsolvable applied to arguments, so cannot be x. Hence N′(x,y) = x. This would make Bʲ constant, contradicting injectivity.
+
+The proof fails at a precise point for a hidden address, for example r(x,a) = J x with the injective J of §3. No D as in (8) can exist. Such a D would recover x,y from the labels in (3) and give (4) for arbitrary x,y. Mere injectivity of a syntactic reading cannot justify the passage from (9) to the next pair of axes.
+
+## 7. Hiding the address behind another classifier
+
+Even without (8) a second list can be used as an address. There is a useful necessary condition that depends on the **printed terms**, not just the kernel. Use any fixed normal-generator list J of §3, now **without** requiring the alarm. Call S listed if some printed endpoint equals S, comparing with the stage name a free if it occurs. Let B have at least two distinct periodic classes. Each of the following is sufficient for every collision value S of the C012 probes for B to be listed.
+
+* A closed E and positive l satisfy E(Bˡ x) = J x at a fresh x.
+* Equation (7) holds with E (λa.r(x,a)) = J x openly.
+
+This holds for each such reading separately. In particular, if two available lists have no common listed value, all the probes are distinct. The same conclusion holds if one list prints no B-fixed value. No decision procedure for these hypotheses is required.
+
+**Proof.** Start from (9), taking p,q large. Obtain a term T with
+
+    T(x,S) = J(Bᵘ x),            T(S,y) = J(Bᵛ y),                        (10)
+
+where u is strictly smaller than p. In the first case take E applied to N, so u = p−l, v = q−l. If p or q is less than l, first raise that exponent to l by precomposing its input with a power of B. This preserves the other axis since B S = S. Raise q to at least l+1. In the second case use the terminal reading in §6 followed by E, giving u = p−1 and v = q+d−1. We keep q positive.
+
+Apply the cut to S in T(x,S) on a path to a finished forest. As before this gives a single template representing T(x,Bᵉ y) for a positive e, with payloads Pᵢ(x,y,a). Its offsets in the score of §3 are fixed printed ends, independent of x,y. Specialization at y = S gives the left side of (10). Specialization at x = S gives J(B^(v+e) y). Weights may now be indicators on terms with the extra **free** variables x or y. The proof of fact 1 is unchanged with these names free.
+
+In the first specialization, Bᵘ x needs x. Otherwise a power of B is constant, impossible on the two periodic classes by taking a large common multiple. Thus Bᵘ x cannot equal any endpoint. Its equivalence class for the list is its β-class alone. Giving that class weight one gives zero for every offset, so there is exactly one position i with Pᵢ(x,S,a) = Bᵘ x. By the same reasoning exactly one j has Pⱼ(S,y,a) = B^(v+e) y.
+
+Both selected positions have value S at x = y = S. If S is unlisted, weighting its class at that specialization again gives exactly one position. Hence i = j. Setting a to I in that payload now gives (9) with exponents u and v+e. This decreases the first exponent even if one had to pad it to l.
+
+At exponent zero, N′(x,S) = x. Cut S in a reduction to x. No seed fits at that endpoint, so N′(x,Bʰ y) = x for large h. Setting x = S makes a power of B constant, a contradiction. This last step works even for solvable S. The argument therefore also works if no positive power is openly constant, without assuming two periodic points.
+
+**Example and boundary.** Use in (7) the terminal index ⟨J x,K₀ x⟩ independent of a. Take one list with all endpoints I and another with all endpoints K. Each classifier is injective. Neither has a closed left inverse, since every output is unsolvable and a normal answer from one such input would persist on all inputs by genericity. The index separates inputs, so B has no constant open power. The proof uses only this last fact in place of the two periodic classes and therefore gives infinitely many fixed classes here. More generally the two lists can have nontrivial links if no power is constant and the listed sets are disjoint.
+
+If S is listed, the offset count can exceed zero and the two selected positions can differ. For example at a level-zero link with both ends S use the literal expanded root with first payload x and first tail item carrying y, leaving the old empty tail after it. Setting x or y to S gives respectively J y by the root expansion or J x by the empty-tail expansion. At (S,S) the score is 2−1. This local example rules out the proposed uniqueness inference at a listed answer. It does not supply the rest of a finite example.
+
+### Sharpness of the collision test with two readings
+
+There is an actual two-component update with **two injective lists, a singleton intersection of listed classes and a collision of the whole probe family for one normal decoder**. It still has infinitely many other solutions. This tests whether two readings of the old answer can impose both constraints more tightly than the reply function of (6).
+
+Use the controller of §5 with first branch
+
+    λx.⟨L₀(x),L₁(x)⟩
+
+and an unused normal second branch I. Here both lists use the same dispatch with this new W. On the second list exchange the two endpoint programs, reversing every link. Both use q instead of I at the initial gate positions inside W. As before W is normal, F = W W I K and every literal end reaches a pair with first field L₀(Z), where Z is again a competitor. Both lists link every programmed answer with Θ F. Thus the images of every listed answer agree in **both** coordinates, and fixedness makes the answers themselves equal. Both lists are injective and the two sets of listed classes are the same singleton. For §7 remove the initial I gates by conversion. For the actual colliding probes use A,W from §5, with W now the two-component program. The two-axis proof uses only their normality and A x W = F x openly.
+
+One cannot now simply prescribe the second coordinate as a function of the first on all inputs. Instead choose a closed V satisfying
+
+    V c = L₁(⟨c,V c⟩)
+
+by ordinary self-application. Put C(c) = ⟨c,V c⟩, D = λu t.L₀(C(u u t)), Y(t) = D D t and X(t) = C(Y(t)). The first coordinate is correct by unfolding Y(t), the second by the displayed equation for V. The smallest-join argument of §5 reads only the first component of each competitor. It therefore proves the same separation, including from every listed value. This works even for an arbitrary second row B(x) in place of L₁(x), by using V c = B(⟨c,V c⟩), as long as the first list retains the specified literal head behavior. Agreement of the programmed choices in the second coordinate used the actual second list.
+
+Thus one common printed class really permits a collision. Neither a collision nor covering all fixed-point combinators enforces the desired upper bound.
+
+## 8. What remains at one listed class
+
+Consider F x = ⟨L₀(x),L₁(x)⟩ with **arbitrary** §3 lists without the alarm, each printing only representatives of S = ⟨b,c⟩, itself fixed. Both classifiers are injective. Here the literal spelling of a printed representative is unrestricted. The argument of §5 about the first pair of each end can fail.
+
+### An exact test on arbitrary fixed points
+
+Keep F x = ⟨L₀(x),L₁(x)⟩ but now let each list print any number of different classes. Require that at each level the two ends of the link are β-equal to one another, openly if they use a. Thus both lists have kernel β by §3. The programs need not agree. For **every** closed fixed point Y of F the following are equivalent.
+
+1. Y is listed in both lists, possibly at different levels.
+2. There is a term N(x,y) with the two **open** equations
+
+       N(x,Y) = Fᵖ x,          N(Y,y) = Fᑫ y                                (11)
+
+   for some positive p,q.
+
+In fact condition 1 gives p = q = 1. Condition 2 does not require a probe, a fixed-point combinator producing Y, or a bound on the number of solutions.
+
+**From lists to equations.** In either list choose a level j where both ends equal Y. Use the free stage variable a and put
+
+    Tⱼ(x,y) = Hⱼ(x,Bⱼ₊₁(y) Gⱼ).
+
+At y = Y expand the empty tail of Bⱼ(x). At x = Y expand the root of Bⱼ(y). The two results are the respective specializations of Tⱼ. For k decreasing from j−1 to 0 put
+
+    Tₖ(x,y) = Hₖ(Pₖ,Tₖ₊₁(x,y) Gₖ).
+
+The root expansion on both axes propagates the two equalities to level zero. Abstract a in each list and pair the results. This gives (11).
+
+**From equations to lists.** Suppose list i misses Y. We will lower p by one keeping q fixed. Write Y = ⟨b′,c′⟩ with b′,c′ the literal level-zero labels L₀(Y),L₁(Y), using a closed representative of Y inside them. At fresh x,u,v take
+
+    T(x,u,v) = πᵢ N(x,⟨u,v⟩).
+
+Then T(x,b′,c′) = Lᵢ(F^(p−1) x). Reduce to a finished template. Project the two supplied labels back to u,v by §4. The level comparison still holds between different lists. After one application a label has index zero at every five-argument stage stop. It cannot supply a positive-level stage of either list. If a mark covers the outer binder or its whole body, specializing x to Y in the projection would give a variable or an abstraction with variable head. But
+
+    T(Y,u,v) = Lᵢ(F^(q−1) ⟨u,v⟩)
+
+has an unsolvable body. Thus every surviving outer mark is in a payload. This gives a single finished template for T(x,u,v) with u,v free.
+
+Put u = L₀(y), v = L₁(y) in this template. Its value at y = Y is Lᵢ(F^(p−1) x), and at x = Y it is Lᵢ(Fᑫ y). The count in §7 gives one common payload position. Indeed F is injective, so each open argument needs its free variable. At the common specialization the argument Y is unlisted in list i. Taking the selected payload at a = I gives (11) with p lowered by one. This step projects the **two fields of Y** in place of the tagged seed cut. It applies even if Y has no such seed.
+
+At p = 0 reduce N(x,⟨b′,c′⟩) to x. The same projection gives N(x,⟨u,v⟩) = x because no mark around an unsolvable label with any number of operands can survive at x. At x = Y this forces Fᑫ to be constant on all pairs, contradicting injectivity. This proves the equivalence.
+
+For the original singleton lists, S is therefore the **only** fixed point with (11). In particular a proposed second fixed Y cannot be sent to S by a closed D with a closed R satisfying R(F(D x)) = Fᵈ x openly for any positive d. Otherwise use R(N(D x,D y)) with the one-step witness at S. This rules out, for example, an invertible change of coordinates commuting openly with F and exchanging the two answers. An exchange only on the two answers gives no such conclusion. The infinite example in §7 checks this boundary. Every extra X(t) fails (11), yet is fixed.
+
+### Testing selectors
+
+A remaining necessary condition follows by adapting [A105 §6](joint-images.md#6-changing-the-first-component). If the fixed set is finite, **every** closed selector V satisfying
+
+    V u = L₁(⟨u,V u⟩)    on all closed u
+
+must give V b = c. Indeed form X(t) as in the last example. Two distinct normal tags must collide. At a smallest join for those two fixed tags, the first-payload comparison cannot return the same comparison at smaller size. It must reach a printed end. Thus X(t) = S, forcing V b = c. In fact X(t) = S for all closed t under finiteness by the [finite range argument](fixed-traces.md). The term λt.X(t) takes only fixed values. This works with the roles exchanged, using the other projection. For any one orientation the proof only needs the single listed class on the compared side.
+
+By contrast, one closed family of selectors is injective in its label at **every** u ≠ b. Put
+
+    Dᵤ = λd t.L₁(⟨u,d d t⟩),        Vₜ u = Dᵤ Dᵤ t.
+
+A smallest comparison at two unequal closed tags either equates them before exposure, descends to a smaller comparison of the same calls after exposure, or matches ⟨u,Vₜ u⟩ with a printed end. The last option forces u = b. In particular a second fixed pair would sit above a first coordinate having infinitely many possible second fields. The first equation may still reject all but one there.
+
+**Blocker and next test.** Can both selector requirements at S coexist with a second solution and no third one, when neither list has the head behavior used in §5? A direct falsifier for any proposed pair is one selector with a different value at the distinguished input. Conversely, exhibiting many values only at other inputs does not settle this. The common-payload argument in §7 cannot remove one more power at S without controlling which occurrence is read on each axis. At an unlisted Y, §8 excludes a second pair of axes but supplies no reason every fixed point would have to admit them. No assertion here reduces the unrestricted problem to two lists.
+
+## Checks and limits
+
+Run [the standalone check](../experiments/overnight-coupled-r2/check.py) from the repository root with Python 3.12 and no packages.
+
+    python3 -B experiments/overnight-coupled-r2/check.py
+
+The check contracts explicit de Bruijn terms. It tests substitution under binders with a free variable, checks normality of the controller and compares the actual pair fields against their prescribed unfoldings. In three finite dispatch examples it uses Curry, Turing, four diagonal arities and four decoder probes, including a divergent tag. It also checks the recursion in the opposite order and tests a two-list instance. The address check follows the terminal argument, including pending head stops and a divergent field, and compares the decoded term to the original argument.
+
+For §8 the check keeps x,y free under the stage binder, builds the mixed expression at levels 0 through 4 and specializes one name at a time. With both ends I, both literal joins pass. Replacing the second end by K breaks the predicted empty-tail join at all five levels. This checks the construction of the axes, without requiring the chosen test endpoint I to be fixed. A failed literal join does not prove inequivalence.
+
+Python 3.12.5 gave 6,291 head steps, 10 pairs of axis tests, 675 address checks and six fixed probes for the address example. There were 12 first ends, 12 partners, 30 fixed probes and 12 rotated joins for §5, plus 10 probes and four joins for the two-list example. The initial Curry expression had a redex under a binder and failed the normality check. The final test protects the application with the index. The first version of the test also dropped the pair binder at the wrong de Bruijn cutoff. The direct substitution check caught this and now passes.
+
+These are finite controls. The three dispatch examples repeat a single branch against Turing, with a zero in the auxiliary reversal. They do not execute the full proof enumerator, the alarm, or a test for all closed solutions. The separation arguments and use of the earlier drafts are ordinary mathematics for review. No new formal verification or independent review is claimed.
