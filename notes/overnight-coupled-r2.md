@@ -6,7 +6,7 @@
 
 **Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters. [§16](#16-changing-the-entire-program-on-open-inputs) proves a stronger necessary condition for finite count, testing **every** program that agrees on closed inputs. Even this freedom does not let a fixed-point combinator reach the extra pairs constructed in §15.
 
-**The two selectors together.** [§17](#17-fixed-pairs-on-both-selector-graphs) finds a single pair of selectors at the §11 operator with infinitely many common solutions. Ordinary fixed-point combinators on their composite already suffice. This is a stronger test than closing either selector in one row.
+**The two selectors together.** [§17](#17-fixed-pairs-on-both-selector-graphs) finds a single pair of selectors at the §11 operator with infinitely many common solutions. Ordinary fixed-point combinators on their composite already suffice. [§18](#18-infinitude-on-the-very-same-two-graphs) proves that even one such extra answer forces infinitely many common pairs of the same selectors. This is a stronger test than closing either selector in one row.
 
 ## Question and route
 
@@ -1095,3 +1095,59 @@ Once labels are exposed, apply the first-payload comparison as in §11. At two o
 **Consequence.** Even on one selector graph the full fixed set of λx.J₀(⟨x,V x⟩) can contain infinitely many solutions supplied by ordinary fixed-point combinators at a **single other** operator C. For this C every such solution is also on the other selector's graph. This does not assert that the two operators agree on all closed inputs. Indeed at I, their first payloads have different first components C I and I. The former is a label.
 
 The [row controls](../experiments/overnight-coupled-r2/row_tests.py) check both open selector equations, the open law for the two tags I,K₀ used in the fixture, the different literal pairs of (27), sixteen pending stops and six standard and diagonal probes of C. The first version demanded normal operators at the first three stops of (29). The failed assertion exposed D D inside a binder, handled explicitly above. The corrected check, including the check that the argument at each probe is an earlier stop of that probe, counts 106 head steps in its new part. These tests on a finite fixture do not verify (28), injectivity or inequivalence.
+
+## 18. Infinitude on the very same two graphs
+
+**Question.** Is a single composite choice as in §17 enough to refute finite count in **every** §8 example? Merely treating C as the scalar operator of §16 would be invalid. Its argument is buried in a second label. Test whether that copy is visible at Ω even through a program agreeing with C only on closed inputs.
+
+**Theorem.** Use any two singleton lists of §8, with arbitrary spellings of ends. Take any closed A,V satisfying just
+
+    A y = J₀(⟨A y,y⟩),          V x = J₁(⟨x,V x⟩)                          (30)
+
+at every closed y,x. Put C = λx.A(V x). Suppose the two graphs have only finitely many common pairs modulo β. Then S is one of them and for **every** H ≈ C and every pointwise fixed-point choice Y,
+
+    Y H = b.                                                                (31)
+
+Thus one result different from b forces infinitely many distinct common pairs of these **same** A,V. In particular the whole F has infinitely many fixed classes. The test with the roles exchanged follows by swapping the fields. It needs no proof that Y H differs from all other attempts, nor any assumption of a finite total count for F.
+
+Indeed x ↦ ⟨x,V x⟩ gives a bijection between fixed classes of C and the common pairs. Each such pair is fixed by F. The selectors and C are injective on closed classes by (30) and list injectivity.
+
+### The reference point comes first
+
+Write a literal body, with the list supplied by syntax as in §3,
+
+    B(x) = L₀(⟨C x,L₁(⟨x,V x⟩)⟩),         R = λr t.B(r r t),     z(t) = R R t.
+
+The operation λx.B(x) agrees with C on every closed input by (30). All closed z(t) are therefore C-fixed. A collision at two different closed normal tags forces ⟨z(t),V z(t)⟩ = S. Otherwise minimize the size of their join. Before the outer binder appears the unchanged last operands are distinct. On exposure of the two B bodies, follow the first payload. Its value on each side is the same unlisted pair. At a printed end we would have S. Thus the two literal pairs meet. Take their second components and apply the first-payload argument again. The same unlisted pair occurs here too. In the resulting smaller pair join take the first components to recover a strictly smaller comparison of the original tags' calls. This is impossible.
+
+Under the finite hypothesis a collision occurs, and all z(t) for arbitrary closed t agree by finite range. Thus z(t) = b, V b = c and A c = b. We will need the pair
+
+    Z(t) = ⟨z(t),V z(t)⟩.
+
+For any open u, if Z(u) is convertible to a closed term, so is u. Project to z(u) and take a smallest closed reduct of z(u). At a pending stop a reduct of u is the last operand. Otherwise take the literal payload occurrence in §10, then its second field, then the payload occurrence of that label and its first field. A smaller closed reduct of z(u) would result. All intervening binders are fresh for u. This argument uses the actual positions before completion of a forest.
+
+### Recovering the nested argument
+
+By §16, lift H Ω to an outer template in H x whose distinguished payload at Ω equals ⟨C Ω,V Ω⟩. This differs from S since V Ω = c would imply Ω = b by the second row and injectivity. Lift the pair spine. In its second field lift the label V Ω to an inner template. Its distinguished payload at Ω is ⟨Ω,V Ω⟩. Lift this pair as well, taking the first component down to Ω before lifting. Extra stage names and pair binders may occur in the resulting expressions.
+
+That last component is x or a literal Ω. At x = I, the outer payload must be S or ⟨C I,V I⟩. In either case the inner field is a label, c or V I. Hence the inner payload is S or ⟨I,V I⟩, excluding literal Ω in its first component. So the component is x. At every closed u ≠ b the outer selected pair cannot be S, for then the inner label would be c and every one of its payloads S. Thus the outer pair is ⟨C u,V u⟩ and its inner selected pair is ⟨u,V u⟩. All other payloads at both levels are S. At u = b these same equalities follow from the reference point already proved. They hold openly in every intervening binder.
+
+As in §16 these data give a closed family Hₜ with Hₜ ≈ C for all closed t, H_{I} = H for the identity parameter I, and
+
+    H_{λw.I} = λx.L₀(⟨D x,L₁(⟨x,E x⟩)⟩),        D ≈ C,   E ≈ V.            (32)
+
+In detail, replace x by t x in all nondistinguished payloads of both templates. In the outer selected pair's first field and the inner selected pair's second field retain x and replace each free intervening name v by t v. The equalities at closed x persist by substitution. At t = λw.I all other payloads now equal S even with x free. The two retained fields now depend only on x. Apply the sufficiency calculation of §16 first inside and then outside. At t = I use the fact that H has a binder reduct since H Ω does. This proves (32) without η. By finite range Y H equals Y applied to the literal operator in (32).
+
+### Comparing two implementations
+
+Write N(x) = ⟨D x,L₁(⟨x,E x⟩)⟩ and take the two-place expression K in the outer list from §13. Consider
+
+    B₀(x) = L₀(N(x)),     B₁(x) = K(N(x),Z(x)).
+
+These are the endpoints, up to β, of λx.K(N(x),Z(t x)) at t = λw.I and t = I. All closed parameters give operations agreeing with C on closed inputs. So Y at both operations has a single value X up to β. It is C-fixed and C has only that preimage of X. Suppose X ≠ b. Then ⟨X,V X⟩ is unlisted.
+
+Here is the needed open comparison. Suppose u,v can each be closed to X up to β, possibly by different substitutions. At a common reduct r of B₀(u) and B₁(v) the two N inputs must meet. Neither can meet a print, and N(u) cannot meet Z(v). Indeed close u to X and close all remaining parameters arbitrarily. This gives the unlisted pair against S. Also Z(v) cannot meet N(u) and hence meets a print. Thus v is convertible to a closed term, necessarily X. In the smaller join of the N inputs take the second fields and follow their first payloads. Neither inner pair can meet a print, by its own closing substitution. Hence there is a join of u,v strictly smaller than r. Both are already equal to X with parameters free.
+
+These are exactly the preimage and restart hypotheses of [A139 §5](fixed-traces.md#5-restarting-with-free-names). In brief, the record comparison of §13 is used without the projection. At a smallest join of two installed productive terms allow extra parameters, provided a substitution makes the raw term productive and installs to X, and the installed term before substitution has a binder reduct. These conditions force a unary raw head call even before substitution. A demand for an extra name would persist at the installed binder. At the matched calls, the stored join of the two bodies has size no larger than the old join. Each stored argument can be closed to X, by composition with the witnessing substitutions and the unique preimage property. The open comparison just proved gives a smaller join of their installations, with a binder reduct on both sides since X is a label. This contradicts minimality. Finally Y f is productive by [A139 §6](fixed-traces.md#6-from-closed-choices-to-the-theorem). This proves (31).
+
+**Scope and check.** The theorem allows H x and C x to disagree at a free x. The hypotheses do not ask for a uniform procedure to decide agreement. The argument only needs productivity of Y f and C-fixedness of Y at the implementations used here. For a concrete infinity test, if (31) fails at least one of the three families used above is nonconstant on closed terms. They are z(t), Y Hₜ and Y at λx.K(N(x),Z(t x)), in that order. Use the next family only if the preceding one is constant, since its construction uses that conclusion. For any nonconstant one, pick two closed parameters giving distinct answers. The finite-list diagonal of §15 gives a computable sequence of different classes within it, then projection back onto both graphs uses x ↦ ⟨x,V x⟩. This does not decide which family or parameters to use from syntax. The proof relied on neither normality of x nor the open law for either selector. In §17 the pointwise choices Yₜ already witness failure at the composite itself. An arbitrary extra fixed class has not been shown to be a choice even when it lies on both graphs.
