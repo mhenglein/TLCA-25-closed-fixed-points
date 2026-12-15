@@ -8,6 +8,8 @@ number of complete developments, even with an arbitrary open observer.
 A finite count above one would also force every sufficiently high
 **open** power to retain arbitrarily many disjoint closed copies of
 one fixed class [even with the input hidden](#what-open-powers-must-retain).
+If two solutions have [different weak head trees](#when-two-fixed-points-have-different-weak-head-trees),
+an explicit sequence of fixed points is pairwise inequivalent.
 A separate argument works when every fixed point has Böhm tree ⊥.
 In particular, for arbitrary closed A and G there are infinitely many
 fixed classes if, for fresh x,
@@ -260,16 +262,22 @@ a unique redex and contains J. Each belongs to [K]β, a fixed class.
 Equation (3) applies unchanged with M = E(x) since all b phases are
 non-lambdas.
 
-Mark disjoint phases of one clock. An internal step advances the
-phase or, on reaching E(K), marks the new K. An external step moves,
-copies or erases whole marks. It cannot consume a mark as the lambda
-of its redex. These cases exhaust the steps, even under binders.
-At each stage replace the current marks by **any** fixed Z. The
-result stays in the same β-class along the path. For external steps
-this follows from substitution with closed fillings, including zero
-and multiple copies. For internal steps use Z =β E(Z) at the last
-step. Thus starting with K marked, the replacements always give Z
-modulo β.
+**Lifting arbitrary paths.** Write Sⱼ = Dʲ K for 0 ≤ j < b. Use
+fresh constants pⱼ interpreted as Sⱼ. Besides ordinary β on this
+syntax allow pⱼ → pⱼ₊₁ and p_{b−1} → E(p₀) at the last phase.
+Every ordinary step of the interpretation lifts to one such step.
+Indeed a redex inside Sⱼ is unique and uses the indicated rule.
+For an outside redex, its lambda must already be present in the
+decorated term since no Sⱼ is a lambda. Contract there. Interpretation
+commutes with substitution by structural induction since all Sⱼ are
+closed. This covers copying and erasing under binders. Even in
+p_{b−1} U, a step consuming U becomes possible only outside the new
+p₀ after the phase rule. Thus induction lifts every finite path.
+
+Now interpret **all** pⱼ by a fixed Z. Ordinary steps still reduce
+and phase steps give equalities by Z =β E(Z). Starting with p₀
+the replacements therefore always give Z modulo β. Starting with
+C[p₀] gives C[Z]. No assertion that individual marks survive is needed.
 
 **A uniform cutoff.** Enumerate the closed normal terms. For each j
 use the tag λu.u A₁ … Aⱼ. For this tag infinitely many n share a
@@ -280,7 +288,10 @@ by (1). Fix s₀ ≥ 1 with s₀ bₙ ≥ r. For every C and s ≥ s₀,
 
     C[Kₘ] →* C[Dʳ Kₙ] →* D^(s bₙ)(C[Kₙ]) = Bₛ[Kₙ/x].
 
-Track the initial Kₘ copies. Each final phase is disjoint from every
+Lift this path from C[p₀] for clock m. Each remaining mark still
+denotes one of the bₘ phases regardless of the length of the path.
+Other unmarked computation may manufacture arbitrary syntax.
+Each marked phase at the endpoint is disjoint from every
 displayed Kₙ. It cannot contain Kₙ by size or lie properly inside
 Kₙ since Kₙ has no proper redex. So the phases already occur as closed
 subterms in **open** Bₛ. Replacing these occurrences by Z and filling
@@ -289,19 +300,23 @@ cannot all have vanished.
 
 **Changing tags after the cutoff.** For the requested A choose another
 of the selected tags containing A. Choose k different clocks in P with
-this tag and n large enough that every J is larger than V. Phases of
+this tag. Each new J contains V, which contains N, which contains A.
+Thus every new J is strictly larger than all three, even if A includes
+an old J. We compare only the new clocks with each other. Phases of
 different chosen clocks cannot overlap. Each contains its own J and
 none of the others. Indeed the phases are applications built from J,
 V, I and towers of lambdas ending in I. A different J cannot occur in
 such a tower or V, or properly inside J by the same inspection.
 
-At each selected occurrence in Bₛ take a common reduct of its phase
-and all k new clocks. This exists by confluence since they belong to P.
-Reduce to it at that occurrence. For each new clock **separately**
-mark the phases from its path to the common reduct. Replacing that
-group by Z gives Z there modulo β. Thus after filling x with Kₙ it
-still gives C[Z] overall. In any further **open** reduction the same
-equation persists by the marking argument and then substitution for x.
+Number the selected occurrences in Bₛ from 1 to t. At each site i
+take a common reduct of its phase and all k new clocks. This exists
+by confluence since they belong to P. Reduce to it at that site.
+Let Gᵢⱼ be the marks from clock j's path to the common reduct at i.
+Group j is the union of Gᵢⱼ over **all** t sites. Replacing group j
+alone by Z gives Z modulo β at **every** old site, so after filling
+x with Kₙ it still gives C[Z] overall. In any further **open** reduction
+the same equation persists by lifting the path for that one group
+and then substituting for x.
 If any group disappears, the result of that replacement is independent
 of Z, contradicting the two distinct images under C. Hence every
 group survives, and their phases are disjoint. Finally join this open
@@ -313,3 +328,71 @@ operator generating such subterms on its own. Run
 `python3 -B experiments/route-c/phases.py` to check the unique steps,
 open identities and boundary cases. For constant F every mark can
 disappear. A reducible tag can break uniqueness.
+
+## When two fixed points have different weak head trees
+
+**Ordinary proof.** In this case the last section's Kₙ for a single
+tag, say I, are **pairwise** inequivalent. The test includes seeing a
+lambda with divergent body on just one side. It even suffices to see a
+difference under a common open context.
+
+Read a finite prefix from the root. Read a lambda and recurse on its
+body, or a variable with its full list of arguments and recurse on any
+of them. One may stop at any point. Say a term exposes the prefix if
+some reduct has it literally. These are the finite observations of the
+Lévy–Longo tree. They persist by induction, so are β-invariant by
+confluence. They include finite Böhm observations.
+
+**Two loops.** Write Ω for the self-loop above. Suppose in an open
+expression L(a,b) the same prefix is exposed by both L(U,Ω) and
+L(Ω,V). Then L(Ω,Ω) exposes it. Here U,V can be any closed terms.
+
+To prove this, relate triples built from identical variables by
+componentwise abstraction and application. Also allow arbitrary triples
+in which the third and at least one other term are inert, meaning
+literal Ω applied to zero or more arguments. The three expressions
+are related. Simultaneous substitution of a related triple for a
+variable preserves the relation by induction, since substitution
+cannot change an inert head. So does one complete development.
+Indeed inert terms stay inert. At an application, if the function
+triple uses the inert rule, so does the result. Otherwise all three
+functions have the same outer constructor, so either all contract
+using the substitution fact, or none contract at the root.
+
+By cofinality take the same development count large enough to see
+both prefixes literally. The third shows the prefix too. At a read
+lambda the inert case is impossible. At a read variable spine follow
+the function children to its variable. The inert case is impossible
+at every such step because neither of the first two is inert there.
+Recurse on the resulting related children. This proves the assertion.
+
+**Applying the test.** If clocks for two distinct n join at R, each
+brings a group of phase marks. They are disjoint by the inspection
+above (J is always larger than V). Replace the two groups in R by
+variables to get W(a,b). Write P for either clock. By marking and
+congruence, for every fixed X,
+
+    W(X,P) =β X =β W(P,X)        and        W(P,P) =β P.
+
+For any context H, every prefix exposed by H[P] is exposed by
+H[Fᵈ Ω] for all large d. Indeed at round d b it is literal in
+B_d[P/x] by (3) and cofinality. No read enters P, a root redex.
+Replace P at those holes by Ω and use the open equation in (3).
+The same reasoning works with any closed filling instead of Ω.
+
+Now take any prefix exposed by C[X]. Apply this approximation to
+H[z] = C[W(X,z)] and to H[z] = C[W(z,X)] with the same large d.
+For L(a,b) = C[W(Fᵈ a,Fᵈ b)] the prefix is therefore exposed by
+L(X,Ω) and L(Ω,X), using Fᵈ X =β X. The two-loop calculation gives
+it in L(Ω,Ω). Replacing both Ω fillings by P preserves it, since
+the paths can ignore all internal self-loop steps and Ω cannot supply
+a lambda. Thus C[P] exposes it. Conversely every prefix of C[P] occurs
+in C[Fᵈ X] =β C[X] by the same approximation. This proves equality
+of all fixed trees under C whenever two clocks collide.
+
+**Limit.** Equal trees still allow different β-classes. The two-loop
+test fails for an unlocated subterm. With L(a,b) = λu.u a b and
+U = V = λp q.p, both sides contain this normal term permanently
+at different addresses. L(Ω,Ω) never contains it. Run
+`python3 -B experiments/route-c/heads.py` to check the relation on
+6,835 open bodies through eight nodes and both negative controls.
