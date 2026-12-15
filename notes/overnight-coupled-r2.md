@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Inside the two fields.** [§68](#68-ignored-arguments-inside-an-output-tree) tests which surrounding variables each hole of an output tree may use. One successful preservation test and a single periodic exception force infinitely many fixed classes. [§69](#69-the-two-lists-pass-even-timed-tests-of-missing-variables) proves that every output of the §64 lists has a spelling with the very same parallel times under all such observations, including after arbitrary contexts. The two distinct fixed answers survive that test too.
+
 **One test for arbitrary state updates.** [§67](#67-one-ignored-input-test-for-arbitrary-updates) removes the path restriction. If F sends λc.Ω to a constant function, then either a whole power of F sends every input to constant functions, or there is a computable sequence of pairwise different nonconstant fixed classes. The same holds for ignoring any specified subset of arguments. The remaining count in the first case reduces to an operator on fewer arguments.
 
 **A total count for changing arguments.** [§66](#66-when-the-parameter-only-enters-recursive-calls) proves one or countably infinitely many for a class of operators with a state argument. It allows different, nested updates and arbitrary interactions among the recursive calls. A direct use of the state outside these calls is still a problem.
@@ -4458,3 +4460,137 @@ A useful special case is a fixed point λx.Z, with n vacuous binders and Z close
 Run `python3 -B experiments/overnight-coupled-r2/continuation.py`. The [finite check](../experiments/overnight-coupled-r2/continuation.py) starts each of 25 examples with the standard and diagonal probes. At 20 passing inputs it compares (137), (138) and the constant specialization by pure β-reduction with free arguments under binders. Five controls fail the ignored-input hypothesis. In particular F g = λa b.g a with n = 3 and J = {2} in one-based notation sends λx y z.p y to λa b y z.p y. The third argument occurs. The first run wrongly classified it as a positive example. Keeping the first argument instead passes. After correction there were 150 probes, 29 transported calls and 60 open equations with a bound of 1,000 contractions per normalization. This checks examples, not the universal theorem or any count by search.
 
 For the §8 pair constructor the single binder is the receiver s in λs.s (L₀ g) (L₁ g). This occurrence persists even at K Ω. More binders cannot be exposed there. The new theorem rules out obtaining **exactly two by an additional dependence on a state** when the test passes. It does not give the count for the two lists. In a new use of the test one must either remove a genuine difference between fixed answers or control the resulting D. Taking F g = λc.D(g I) would simply retain the original problem.
+
+## 68. Ignored arguments inside an output tree
+
+**Why move inside the tree?** In §8 the receiver s is necessarily used. Even a function returning a pair of constant functions fails (134). A constraint on the **fields** can still test two coupled recursions at once. This section gives a total-count test for arbitrary finite trees. Section 69 checks how far it can go on the actual lists.
+
+Use a finite [C004 view](../research/claims/C004.md). It consists of holes, binders and variable heads with their full lists of children. All displayed heads are bound. At each hole i specify a subset yᵢ of its surrounding binders xᵢ in order. The other binders are forbidden **at this hole**. Membership means admitting a reduct with that exact view and none of the forbidden names free in the respective subterms. At an open input allow any additional external names in the holes. The condition is stable under further reduction and hence under β-conversion as an existence condition. Number the holes separately, with no equality requirement among them.
+
+Write C for this condition and V for the view alone. In the test expression O fill each hole i by Ω yᵢ, applying Ω to **all** permitted names there, not the forbidden ones. Thus O satisfies C.
+
+**Theorem.** For a closed F, the single test F O ∈ C is equivalent to preservation of C, including at open inputs. If it passes then exactly one of the following holds.
+
+* Fᵏ h ∈ C for some k ≥ 1 at a free h. Thus every periodic point belongs to C.
+* There is a computable sequence of pairwise β-inequivalent closed F-fixed terms **outside C**.
+
+If the test passes there is also a closed fixed term **inside C**. In particular a finite fixed count forces each such preserved restriction to hold at one uniform open depth. This does not decide whether a candidate witnessing a failed test has a finite count.
+
+### The induced system
+
+Denote by H(u) the given view with uᵢ xᵢ in hole i. Each uᵢ is external to the displayed binders, using fresh names to avoid unintended capture. Let nᵢ be the length of xᵢ. For a tuple u of functions with at least nᵢ binders, their classes are recovered uniquely from H(u). Compare at each hole of a common reduct and abstract its surrounding variables. Conversely every term showing V has this form up to β, by abstracting the contents in just that way. No closed projector from the displayed term back to its functions is assumed.
+
+Reduce F O to the required view with omissions. Lift this reduction using H(z) at free zᵢ in place of O. Each marked Ω can only copy, disappear, or stay intact up to its own repeating step. It cannot supply a binder, be a required binder or be on a required variable spine. To lift to H(z), mark the whole Ω yᵢ, with its current arguments, and ignore reductions inside it. It remains inert even after substitutions. A surviving copy now carries zᵢ applied to all the inherited arguments. The endpoint gives, by abstracting contents, a tuple of closed operations E with nᵢ-binder outputs and
+
+    F(H(z)) = H(E(z)).                                                        (139)
+
+For the second lift use
+
+    O(b) = the view with bᵢ yᵢ at hole i,                                    (140)
+
+with independent fresh bᵢ. This time mark only each original head Ω, retaining all reductions in the arguments. The second lift preserves the omissions, since replacing a head mark by bᵢ introduces no forbidden name. Equivalently E preserves the condition on tuples
+
+    uᵢ = λxᵢ.bᵢ yᵢ            for all i, with the bᵢ independent.
+
+Indeed specialize (139) at these u, use the second lift, and recover the coefficients. This proves preservation of C. The converse is immediate from O ∈ C.
+
+### One common state for every hole
+
+If there are no holes, F fixes the given normal form and the unrestricted argument below suffices. Otherwise collect every forbidden argument of every hole in one list, keeping a **separate slot per occurrence in that list**. Use Church tuples with their usual projections, including singleton tuples. If there are no forbidden arguments use the unrestricted view argument below directly, obtaining a point in V by solving E simultaneously.
+
+For functions u, form a term L u taking **one** parameter c. Its output is the Church tuple with entries
+
+    λyᵢ.uᵢ xᵢ       with the forbidden positions of xᵢ filled by the
+                   corresponding projections from c.
+
+Conversely for an arbitrary h let Rᵢ h take xᵢ as arguments, install its forbidden arguments at their designated positions of c with all other positions filled by I, then take component i of h c and apply it to yᵢ. Thus Rᵢ(L u) = λxᵢ.uᵢ xᵢ. These are β identities, with the binders retained. L u is a constant function if u has the omissions. Conversely if L u is constant, R(L u) has the omissions. This recovers them on all saturated tuples, meaning tuples with at least the respective nᵢ binders.
+
+Apply §67 to the closed program
+
+    D h = L(E(R h)).
+
+For h = λc.b every entry of R h has the omissions, so D h is constant. We have R D = E R. Fixed classes of D correspond bijectively to fixed tuples of E by R and L, since the tuples are saturated and every fixed h equals L(R h). By (139) these in turn give **distinct** fixed classes of F, exactly those showing V. A constant-function fixed point of D exists by solving b = D(λc.b) I by self-application. It gives the asserted point in C. The same self-application on tuples supplies a point in the absence of any forbidden arguments.
+
+If §67 gives the infinite sequence, take H(R h) for its terms h. None belongs to C, by the recovery calculation. Otherwise some Dᵐ sends a free variable to a constant function. At every term H(u) with u saturated, (139) gives
+
+    Fᵐ(H(u)) = H(Eᵐ(u)) = H(R(Dᵐ(L u))) ∈ C.
+
+This also works for open saturated u by substitution. So it remains only to enter V. In particular nothing about evaluation of an arbitrary term as a Church tuple was assumed.
+
+### Entering the unrestricted view
+
+If Fᵃ h shows V for some a ≥ 1, use its saturated tuple above. If no such a exists, take the closed [C012 probes](../formal/FrontierResearch/Probes.lean). Every one misses V by [Generation.approximate](../formal/FrontierResearch/VisibleRecursion/Generation.lean). Otherwise observing it with I in p rounds gives the same view on I(Fᵖ⁺¹ Ω). Pass to Fᵖ⁺¹ Ω by confluence and restore the free variable at the original Ω. The same reasoning about marked copies works since a displayed head is bound. A collision of two probes would make all fixed terms agree on V by [packSol](../formal/FrontierResearch/Probes.lean) and [collisionViews](../formal/FrontierResearch/Bohm.lean), contrary to the point inside C. This proves the second alternative even in this case. The two uses of computable sequences do not require an effective test of which case applies.
+
+### Examples and checks
+
+Take the view λs.s (λu.□) (λv.□), initially forbidding all surrounding names at both holes. Let p,q be the ordinary projections of an input g. Use
+
+    F g = λs.s (λu.q (u s)) (λv.p (v s)).
+
+This passes although both fields use s. The loose view appears immediately. From field j and argument W each projection inserts Kⱼ for the receiver s, appending it on the right of W and switching to the other field. Hence for every positive n the first projection of Fⁿ h applied to a fresh u has normal form
+
+    (h K_{n mod 2}) (u K₀ K₁ K₀ …)
+
+with n appended projections. It cannot lose u. The new theorem gives infinitely many answers using a forbidden name.
+
+In contrast F g = λs.s q p passes but its generic powers do not reach the two inner binders. This uses the unrestricted-view branch.
+
+Run `python3 -B experiments/overnight-coupled-r2/hole_views.py` for the [finite fixtures](../experiments/overnight-coupled-r2/hole_views.py). They check the induced equation, both recovered functions with the correct two binders, and the output of D on a constant function with a free value. There were 78 standard and diagonal probes, 27 open comparisons, eight power checks and nine constant specializations. Four choices of restrictions failed the single test. One such failure is F g = λs.s (λu.q u) (λv.p v) when only the left field may use its own argument. It moves that dependence to the right. This is also a counterexample to using bare Ω at every hole. All counts are controls. The theorem is an ordinary argument.
+
+## 69. The two lists pass even timed tests of missing variables
+
+**Question.** Can the stronger observation in §68 distinguish two fixed answers of §64 by looking inside their fields? One can first apply a selector, substitute arbitrary argument programs and time the result.
+
+**Result.** Write a field in the ordinary §3 form λa.B₀(X), with the initial gates removed by reduction. Keep the generators, the protected variable index code of §14, and **closed** X. In any expression, replace any finite collection of these fields by
+
+    λa.Ω a.                                                                 (141)
+
+Use either side of the pair, independent X's and any surrounding syntax. Even for open expressions, every finite view of §68, with forbidden variables specified separately at the holes, has the **same least number of parallel rounds**, including infinity. One can forbid ambient variables as well as local names. A parallel round may keep a redex, or contract it after reducing both parts in parallel. It cannot also contract a newly formed redex.
+
+Consequently each fixed class of §64 has a representative giving exactly the same times as the pair of two copies of (141), under all these tests and in all contexts. The assertion even covers every closed input in the image of F, with that choice of spelling. The existence of a view, including the omissions, is invariant on the classes. For instance for any H, if H X z can lose the fresh z at one fixed class, it can do so at every fixed class. This is the erasure question of [A142 §3](slot-depth.md#3-the-remaining-erasure-question) on these answers. Exact times are **not** asserted at arbitrary spellings of the same classes.
+
+### The position that keeps the receiver
+
+In the ordinary stage at a receiver Q the head starts at
+
+    f₀ f₀ g₀ o (Q X) (g₀ f₀ g₀ o).
+
+An f₀ has five initial binders f,g,t,y,z and body
+
+    f f g t (Q E(t)) V.
+
+Here E(t) is a normal term headed by its own bound index t. It has no other free name. Indeed the actual output program is closed and its applications are protected by κ(t) of §14, with a protected outer application at the print. The same argument works with any such normal neutral E(t). No assumption about what it does at a numeral is needed. V stands for the rest of the generator. Use f₀ for the five-binder generator, not the whole operator F.
+
+Follow the path from the root taking the body at a binder and the left child at an application. Stop at two generators D₁ D₂. Allow either generator the displayed five binders and head f f g t with **any** last two operands. In D₂ impose the extra condition that its penultimate operand is one of
+
+    Q E(t),            M[E(t)/w] with Q = λw.M.                              (142)
+
+Q here can have evolved. It has no names bound by the path or by these five binders. Neither generator depends on the binders along the path above the pair. Along this path count +1 for descending through an application and −1 for descending under a binder. The count stays nonnegative and finishes at four just before D₁ D₂.
+
+All this persists. In particular the whole stage never supplies a binder or a variable head, even after arbitrary substitutions.
+
+* Contracting D₁ D₂ replaces the tracked pair by the two copies of D₂ at the new head, under four binders and with four operands. This preserves the count condition. If the redex is kept, continue to follow the second generator.
+* Contracting a redex on the path above the pair removes an application and its binder. Its substitution does not enter the tracked generators with new arguments, by the independence just stated. Reductions away from the path do not change its shape. These arguments apply inside out in a parallel round, including when several pending binders are consumed.
+* A parallel step in (142) costs **at most one parallel step on Q**. In the first form, either the application stays or a binder consumes E(t). In the latter case keep that binder on the recorded receiver, using its reduced body. In the second form lift the step through the substitution. E(t) is normal and cannot introduce a redex at its boundary. This recovers a parallel step on M and therefore on λw.M. In particular (142) contains every free variable of the recorded Q, since w is bound and the other names are fresh. All these invariants survive substitution of arbitrary terms for external names.
+
+### Matching all rounds
+
+Use auxiliary syntax with an inert unary symbol Z. Allow ordinary parallel reduction under it. Write Z(A) with the free variables of A. Interpret Z(A) by the actual stage above at the interpretation of A, or by Ω applied to that interpretation. Use separate symbols for different fields, retaining the side and the original closed X in the choice of interpretation.
+
+To project a concrete history to that syntax, use ordinary matching at variables, applications and binders. In addition match a stage in the path condition above to Z(A) when its recorded receiver Q matches A recursively. Use finite matchings. A concrete occurrence may have advanced far past its first head step. Nothing inside the other operands of a tracked pair needs to match. For the second interpretation simply match Ω Q to Z(A) under the same receiver condition.
+
+The free names of the auxiliary term are a subset of the concrete ones, by (142). Matching respects substitution, using the receiver induction at a stage and the independence of its local binders. Every concrete parallel round projects to a parallel round on the auxiliary term with the matching restored. Prove this by induction on the matching. At a stage use the three checks above, applying the induction to the extracted step on Q. At Ω Q the only change in Ω is its repeating step. An outer contraction in ordinary syntax needs a literal binder, so a tracked stage cannot supply it. Use substitution in the ordinary contracting case. This also handles occurrences duplicated inside other occurrences, without induction on the size after substitution.
+
+A view in a concrete endpoint can therefore be read in the auxiliary endpoint. No tracked stage or Ω Q can cover a required constructor or an initial part of a displayed variable spine. At holes use inclusion of free names. Conversely **every** auxiliary round is realized in one concrete round in either initial interpretation. A step in the argument of Z can be taken simultaneously in all the copies of that argument, leaving the surrounding generator code unchanged. The initial interpretations introduce no free names and commute with substitution, since the payloads and programs are closed. Thus views with omissions transfer back too. Start from λa.Z(a) at each chosen position. This proves the exact comparison. The same projection and replay work with tests at several prescribed times of a common finite history.
+
+For the actual single test of §68 the payload can even be the free h of F h if h is external to the context and **not forbidden**. The only extra free name in replay is then h. Thus any of those views seen at one fixed answer is already seen at F h at open depth one. The timed conclusion on closed inputs did not require this extension. Nothing here identifies the classes by β or forces a selector through a second pair. In fact §64 has S ≠ P. A test for a repeated subterm **up to β** or for a particular internal redex is outside this argument.
+
+### Checks
+
+**Question in Lean.** Does the step on (142) project within a single parallel round? In the base syntax let e have only itself as a parallel reduct and not be a binder. The stdin test checked the two constructors of At e Q W in (142) and
+
+    At e Q W → Par W W′ → ∃ Q′, Par Q Q′ ∧ At e Q′ W′.
+
+After splitting the possible application steps before inverting renaming and substitution, Lean 4.33.1 with one thread reported `[propext, Quot.sound]` for `At.tick`. The positive neutral x I and the negative λu.x controls used no axioms. This checks the local reading, not the whole path, view comparison or printer.
+
+Run `python3 -B experiments/overnight-coupled-r2/receiver.py`. The [small printer check](../experiments/overnight-coupled-r2/receiver.py) uses actual generator syntax. It starts with the six standard and diagonal probes. Both sides, eight receivers and three schedules gave 288 parallel rounds, including 50 where the generator redex and work inside its second operand fire together. At each round it checks the remaining head count, (142) for a possible next receiver and the free-name condition. A binder control shows why neutrality matters. With Q = λw.w z and e = λu.I the application loses z but Q cannot. The first interactive inspection imported a different fixture of the same name. The saved check uses explicit imports. These finite paths do not establish the unbounded theorem.
