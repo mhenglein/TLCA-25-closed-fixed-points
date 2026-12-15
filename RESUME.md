@@ -1,13 +1,13 @@
-# Recognize one fixed class under a rank condition
+# Relate uniform loss of input access to a query graph
 
-15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/bare-decision.md)
+15 December 2026 · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Source](notes/paired-inputs.md)
 
-Main reference [0bce7ac](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0bce7ac0a34582fe79228dca6294636984e4a061) at `0bce7ac0a34582fe79228dca6294636984e4a061`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/c90cf1e901b3dcbc79bdb4fab08aa2a44a888c62) with research through `4f8ec4a56fd61e1158f0c4920ba09111218cc216`.
+Main reference [0bce7ac](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0bce7ac0a34582fe79228dca6294636984e4a061) at `0bce7ac0a34582fe79228dca6294636984e4a061`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/daca104d998bb784459f1188720abbfe558bcaf0) with research through `fc3eb5369403f1db642c66be91c0f425dd873d31`.
 
-For the specified operators the draft gives a finite recognition test when the first path of a supplied join has full column rank in its visit matrix. A noncopying first path suffices. All three trace results matched the recorded JSON and the infrastructure gate passed. The argument leaves unrestricted joins and the general fixed-point count open.
+Assuming finitely many fixed classes, the draft equates uniform loss of input access with vanishing of a power of the query matrix. A finite Böhm tree suffices. Both trace scripts matched the recorded JSON and infrastructure passed. The general fixed-point count is unresolved.
 
 ## Next test
 
-Test the comparison for repeated closed factorizations on two fields with different rates of growth. Track the restriction to closed inputs.
+Test whether a long-lived stack slot can preserve both open equations even when all pushed arguments eventually return. Check the case of a loop that never evaluates its terminal input.
 
 Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
