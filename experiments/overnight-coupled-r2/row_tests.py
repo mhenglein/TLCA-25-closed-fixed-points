@@ -1,4 +1,4 @@
-"""Literal beta checks for the selector constructions in §§9–12.
+"""Literal beta checks for the selector constructions in §§9–12 and §17.
 
 Each finite fixture repeats one choice in each row. The second checks
 nested recursion on both inert inputs. Neither runs the proof enumerator.
@@ -161,6 +161,58 @@ def gated_selector(w):
             counts["gated selector fields"] += 1
 
 
+def both_graphs(w):
+    # Two fixed selectors and the single composite, formed before any tag.
+    _, labs = spine(wh(ap(w, w))[0][0][0])
+    l0, l1 = [((shift(l, -1, 1),),) for l in labs]
+    rec = ap(0, 2, 2, 1, 0)
+    d0 = (((after(ap(l0, 0, pair(rec, 1)), 2),),),)
+    d1 = (((after(ap(l1, 0, pair(1, rec)), 2),),),)
+    assert normal(d0) and normal(d1)
+
+    def a(y):
+        return ap(i, d0, d0, y, i)
+
+    def v(x):
+        return ap(i, d1, d1, x, i)
+
+    # The row equations really hold with the other input still free.
+    assert after(a(0), 4) == after(ap(l0, i, pair(a(0), 0)), 2)
+    assert after(v(0), 4) == after(ap(l1, i, pair(0, v(0))), 2)
+    c = (a(v(0)),)
+    assert step(ap(c, 0)) == a(v(0))
+    d = parse("λr t f.f (r r t f)")
+    early = set()
+    for tag in (i, k):
+        # Leave f open first. After installation recheck the exact stops.
+        raw = ap(d, d, tag, 0)
+        assert after(raw, 3) == ap(0, raw)
+        x = ap(d, d, tag, c)
+        path = list(head_path(x, 9))
+        assert len(path) == 9
+        assert path[3] == ap(c, x) and path[4] == a(v(x))
+        for j, r in enumerate(path[:-1]):
+            last = c if j < 3 else x if j == 3 else i
+            assert r[1] == last
+            if j < 3:
+                op, args = spine(r)
+                # D D recurs below the pending binder after step one.
+                assert normal(op) == (j == 0) and len(args) == 3 - j
+                assert r not in early
+                early.add(r)
+            counts["composite pending stops"] += 1
+        # The fields expose two different literal pairs before conversion.
+        assert path[-1] == after(ap(l0, i, pair(a(v(x)), v(x))), 2)
+        assert after(v(x), 4) == after(ap(l1, i, pair(x, v(x))), 2)
+        counts["two-graph pairs"] += 1
+
+    for name, point in probes(None, c):
+        path = list(head_path(point, 18))
+        assert any(t[0] == c and t[1] in path[:j] and step(t) == a(v(t[1]))
+                   for j, t in enumerate(path) if not lam(t)), name
+        counts["composite probes"] += 1
+
+
 def test_nested_prints(w):
     # Verify the change of field, both inert tests and both real fields.
     om = parse("(λx.x x) (λx.x x)")
@@ -203,4 +255,5 @@ if __name__ == "__main__":
     test_nested_prints(enhanced)
     simultaneous(enhanced, (k,))
     gated_selector(enhanced)
+    both_graphs(enhanced)
     print(dict(counts))

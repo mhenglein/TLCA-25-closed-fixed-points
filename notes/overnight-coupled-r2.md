@@ -6,6 +6,8 @@
 
 **Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters. [§16](#16-changing-the-entire-program-on-open-inputs) proves a stronger necessary condition for finite count, testing **every** program that agrees on closed inputs. Even this freedom does not let a fixed-point combinator reach the extra pairs constructed in §15.
 
+**The two selectors together.** [§17](#17-fixed-pairs-on-both-selector-graphs) finds a single pair of selectors at the §11 operator with infinitely many common solutions. Ordinary fixed-point combinators on their composite already suffice. This is a stronger test than closing either selector in one row.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -821,6 +823,20 @@ We need the following facts about this directed bound.
 
   Indeed the join has exposed the pair. The last step in (21) is not free. At that stop there is no other redex, so the paid round cannot also change the new fields. The same deduction works whenever the join exposes the pair and the right side has a known first pair of fields, by exact head factorization on the right.
 
+### Check of free reductions
+
+Can the free side of the first rectangle above always stay free, even if the ordinary side contracts a surrounding redex? A temporary Lean test used the definitions in [the base file](../formal/FrontierResearch.lean). For arbitrary closed G and I, let Safe G I m n mean
+
+    ∀ σ : A → Closed, Beta (sub σ m) G → Beta (sub σ n) I → False.
+
+Use exactly the constructors of Par for Free G I, requiring Safe G I (lam m) n at each contracted root **before** the two child reductions. A free parallel step expands to ordinary free steps by contracting inside first. The root still qualifies by stability. The test checked stability under renaming, arbitrary substitution and parallel reduction of both children, then the following square.
+
+    Free G I m n → Par m p → ∃ q, Par n q ∧ Free G I p q.
+
+The proof follows Par.diamond. Free substitution for a pair of pointwise Free substitutions handles the case in which the ordinary side contracts a surrounding root. When only the free side contracts the root, the residual root on the other side uses stability under parallel reduction. When both contract, each residual is obtained by substitution.
+
+Lean 4.33.1 accepted the test via `lake env lean -j1 --stdin` with the unchanged base source followed by the temporary declarations. The axiom report for the square was `[propext, Quot.sound]`. This checks the local square for the semantic relation. It does not verify the finite certificate tests, the projection through a list, the program compilation or the two-class question. No exploratory Lean file is part of the branch.
+
 ### The proof cycles
 
 Take any nonempty finite cycle of literal closed pairs T₀,…,Tₙ₋₁, each with a finite proof of F Tₖ = Tₖ. They need not be spelled alike. For each k choose i independently, with a certificate
@@ -1013,3 +1029,69 @@ At exposure compare the i-th fields under the actual pair binder. By F-fixedness
 Apply first-payload descent on the left against the finished template on the right. A print or any auxiliary payload on the right is S up to β, even with s and the stage name free, since p′(G) is closed. Thus the unlisted X meets the live occurrence of p′(G), at a strictly smaller join. This is impossible by the choice of p. The argument requires neither normalizing data nor different tags at this last comparison.
 
 The scalar alternative of §16 cannot yield these X either. Its output pair must lie on the chosen selector graph, which §15 excludes. Thus simply allowing all closed implementations will not supply a representation of every fixed point, even for the single operator of §14.
+
+## 17. Fixed pairs on both selector graphs
+
+**A stronger test.** In §11 take a selector A for the first row and V for the second. A fixed point x of C = λx.A(V x) gives the fixed pair ⟨x,V x⟩. These correspond exactly to the fixed pairs on **both** graphs. Closing a single selector as in §11 uses a different operator, for example λx.J₀(⟨x,V x⟩). Can one pair of selectors have even one extra common point after all those closures have collapsed? Test a tagged fixed-point combinator at C. The problem is that its pending term can display a whole copy of C, which is unsolvable and could hide an installed row from (17).
+
+**Result.** At the very operator of §11 there are two fixed **open** row selectors A,V for which countably many fixed pairs lie on both graphs. Even applying ordinary fixed-point combinators to their single composite gives infinitely many different classes. This holds also in the version of §11 with just one inert test. All the assertions of §11 about choosing a fixed point directly or closing one selector still hold.
+
+Use B₀,B₁ for the two versions of the half B in §12, with literal insertion as there. The following expressions A(y),V(x) abbreviate their right sides. This A is unrelated to the interpreter in (17).
+
+    B₀ = λd y q.L₀ᑫ(W,⟨q d d y q,y⟩),    A(y) = I B₀ B₀ y I,
+    B₁ = λd x q.L₁ᑫ(W,⟨x,q d d x q⟩),    V(x) = I B₁ B₁ x I,
+    C = λx.A(V(x)),                     D = λr t f.f (r r t f).
+
+Thus A(y) reaches L₀ᴵ(W,⟨A(y),y⟩) and V(x) reaches L₁ᴵ(W,⟨x,V(x)⟩) in four head steps, even with the inputs still free. Both are injective on closed inputs by the list kernels and pair cancellation. For a closed normal tag t (for example a Church numeral) put
+
+    Yₜ = λf.D D t f,         Xₜ = D D t C,         vₜ = V(Xₜ),     uₜ = A(vₜ).
+
+The law Yₜ f = f(Yₜ f) holds with f free. We have Xₜ →* C Xₜ → uₜ. Thus ⟨Xₜ,vₜ⟩ is fixed and is on both graphs. In the comparisons below retain the **two** initial pairs
+
+    uₜ   →*  L₀ᴵ(W,⟨uₜ,vₜ⟩),          vₜ  →*  L₁ᴵ(W,⟨Xₜ,vₜ⟩).             (27)
+
+The first one is also the first exposed label for Xₜ. Replacing its input by the second pair using conversion at a smaller join without justification would lose the bound.
+
+### Why the composite cannot hide the inert test
+
+Write J = J₀ as an actual abstraction λw.L₀ᴵ(W,w). The following auxiliary statement uses the already proved fact that all ends in both lists equal S. It does **not** assume Xₜ ≠ b.
+
+There is no expression q(f,x) and closed z,T with
+
+    q(J,x) = A(V(x))   at free x,       q(Ω,z) = Ω T,       T K₀ = Ω T.        (28)
+
+Suppose otherwise. Minimize the size of a common reduct for the first equation, allowing all q satisfying (28). Put P(x) = ⟨A(V(x)),V(x)⟩. This is not S with x free, since V takes different values. The raw weak head path of q must reach f p(f,x). Indeed at J it reaches a binder, excluding a free head x or divergence before using f. A binder on the raw path is impossible at Ω,z. The head f must have exactly one operand, since installing Ω there gives a term equal to Ω T. In particular p(Ω,z) = T.
+
+A pending stop of A(V(x)) cannot be the join. As in §12 such a stop can reach (λq a.q …) I, keeping the two binders and the head shown. At demand J p the operator is unsolvable. After its contraction there is already a binder. Before demand the two-binder head shape of the operator lifts with f free by unsolvability of J. At Ω,z this still leaves a binder after the one operand, a contradiction.
+
+So both labels are exposed. First-payload comparison gives a smaller join of P(x) and p(J,x), since P(x) cannot meet an end. The pair head of p(J,x) lifts to the raw term p(f,x) by unsolvability of J. More explicitly the binder and then the variable head with two arguments must appear before any head demand on J. A head demand on x would persist with x free. Factor the reduction to this actual pair join at that head. Let q′(f,x) be its raw first field with the pair binder replaced by K₀. At Ω,z it equals T K₀. At J it joins A(V(x)) at the first field of the smaller join, since that field from P(x) does not contain the pair binder. The substitution of K₀ therefore does not increase its size. This contradicts minimality and proves (28).
+
+### The stops before the first row runs
+
+The new stops to check, before reaching uₜ, are
+
+    D D t C,     (λt f.f (D D t f)) t C,     (λf.f (D D t f)) C,     C Xₜ.   (29)
+
+In the second expression the bound t is fresh for the external tag. Allow arbitrary restricted reductions at each stop. C has exactly two binders before its body admits no more, while Xₜ has one and has the first list's colour. By colour here we mean only the distinct successor check in §10. Thus neither C nor Xₜ can match the final arguments U,Kᵢ,b₁ of the old reference stops, or I at the ordinary row gates. Also C ≠ J, since at I this would identify the pair P(I) with I by injectivity. Consequently C ≠ μ₀ for every actual index in (17).
+
+We must exclude a join in (29) with a Q(μ₀) from §11. Write μ for that installed term, and T for the pair in its Ω test, so Q(Ω) = Ω T and T K₀ = Ω T. At a proposed join mark μ as in §4 and restore f at its sites with any absorbed operands retained. Restoring gives an expression evaluating to the old endpoint up to β at μ, and to Ω T up to β at Ω.
+
+No mark can cover the whole application in (29). A bare μ has a binder. With at least two arguments it cannot reach a binder. At one argument the initial operator μ is unsolvable and different from C, whereas the operators before C is used are solvable. After using the binder of μ the last argument before exposure is K₀ or a label of list 1, excluding both last arguments in (29). No mark can cover the whole copy of C used as final argument or as operator in these stops, since μ differs from C and μ with any positive number of arguments has at most one binder.
+
+The copy of C is therefore restored as λx.q(f,x) with q(μ,x) = A(V(x)) openly, hence q(J,x) = A(V(x)). At the first three stops the operator, a reduct of D D t, reaches λf.f Z with one argument Z. This head form lifts through the marks, since μ is unsolvable. At Ω it applies the restored C to some z. At the last stop of (29) it is already applied to an argument. Close any other free names by I. In either case q(Ω,z) = Ω T, contradicting (28). In particular the argument does not treat C as normal or assume it is unmarked inside.
+
+### Separation
+
+Minimize join size over the comparisons in §11, now taking either Xₜ or uₜ as first field and vₜ as second. In detail, compare fields of the same orientation at distinct tags, or one such field against its reference, a protected reference stop, or a Q(μᵢ) of §11. For comparisons of distinct tags allow both choices of first field on either side. The common tag in the two components of each pair in (27) is kept.
+
+The old reference and Q comparisons exclude pending stops by §12 and (29). For the two-tag comparisons use the following checks.
+
+* Two last stops C Xₜ and C Xₛ give a smaller join on Xₜ,Xₛ. A last stop cannot meet one of the first three in (29) by the binder counts of their operands. Two of the first three stops give a smaller join of D D t with D D s, which is impossible.
+* To see the latter fact, minimize a join of D D t with D D s or of D D t g with D D s g at fresh g. For the first comparison an application ends in the unchanged tag, and a binder has body g R with R a reduct of D D t g or its counterpart. For the second comparison, before the head g is exposed pass to the operators. Afterwards pass to the sole arguments. The two phases cannot mix because D D t reaches a binder and g cannot. Every descent is strict. In particular D D **can reduce under the pending binder**.
+* At the ordinary row gates, pending stops of the same field have four, three, two and one operands in turn. At equal stops the input y or x, or a reduct of it, is still present at a proper position. In the last operator it occurs as a whole operand in the pair protected by q. Thus a join gives a smaller join of vₜ with vₛ, or of Xₜ with Xₛ. A pending gate cannot meet (29) by the last operand check.
+
+Once labels are exposed, apply the first-payload comparison as in §11. At two original inputs descend to a field of the two pairs in (27). At S or a printed pair descend to the protected field, or to the field tested at Ω in the case of (17). For a comparison with Q, its next pair again has the two-test or single-test property of §11 and gives the next Q in the same field. All these joins are strictly smaller. This proves that the pairs are pairwise inequivalent and different from S.
+
+**Consequence.** Even on one selector graph the full fixed set of λx.J₀(⟨x,V x⟩) can contain infinitely many solutions supplied by ordinary fixed-point combinators at a **single other** operator C. For this C every such solution is also on the other selector's graph. This does not assert that the two operators agree on all closed inputs. Indeed at I, their first payloads have different first components C I and I. The former is a label.
+
+The [row controls](../experiments/overnight-coupled-r2/row_tests.py) check both open selector equations, the open law for the two tags I,K₀ used in the fixture, the different literal pairs of (27), sixteen pending stops and six standard and diagonal probes of C. The first version demanded normal operators at the first three stops of (29). The failed assertion exposed D D inside a binder, handled explicitly above. The corrected check, including the check that the argument at each probe is an earlier stop of that probe, counts 106 head steps in its new part. These tests on a finite fixture do not verify (28), injectivity or inequivalence.
