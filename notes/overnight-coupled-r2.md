@@ -4,6 +4,8 @@
 
 **Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph. [§13](#13-a-restriction-for-arbitrary-spellings-of-the-listed-value) gives a necessary condition for finite count independent of how the list programs are written.
 
+**Latest example.** [§14](#14-reserving-a-single-pair-of-recursive-calls) collapses all those explicit choices except one new call without a tag argument. It covers every fixed pair with a proof cycle below the stated cost. [§15](#15-the-parameter-that-the-first-call-discards) shows why exactly two still fails. In the new family there are two classes on all normalizing parameters and countably infinitely many on arbitrary closed parameters.
+
 ## Question and route
 
 Can a **single** closed operator force both constraints of a two-answer system by changing the parameter during feedback? Count all closed solutions modulo β alone, including nonnormal solutions. A positive result needs both an inequivalent pair and a proof that every fixed point yields one of those answers. Testing fixed-point combinators cannot give that bound.
@@ -755,3 +757,192 @@ end FrontierResearch.TLCA25SelectorTest
 This was one temporary stdin test on Lean 4.33.1 with `lake env lean -j1 --stdin`. With no compiled modules in this worktree, the input used the source declarations of Sync and its dependencies in dependency order, omitting project import lines (38 modules). The axiom report was `[propext, Classical.choice, Quot.sound]`. It checks the contact bound given the two readings and the two paths. It does not check the new hypotheses on the list programs, the construction of the paths, or the full theorem.
 
 **Remaining question.** Could an unlisted fixed class be missed by all the tests here? The finite-count argument needs a way of varying the row without losing fixedness. A recursion can insert the row under a variable gate before passing the identity, as in §§9 and 12. Replacing a whole unary row call there need not reproduce that literal recursion under the binder.
+
+## 14. Reserving a single pair of recursive calls
+
+**New target.** Keep both row tests, all the closures of §11, and one mutual pair. Try to collapse every other solution. The problem with adding arbitrary fixed-point proofs as links is that they include the solution one means to preserve. For a graph V one might instead project the changed input back out of a proof of V b = c as in §10. This only controls the second field. A position changed in the first field can cover precisely the field needed when a printed end makes one switch sides. Also the argument of §10 uses inequivalence already proved. It cannot assume it to prove that a larger list preserves the same pair.
+
+Here is a different test. Pick just two specific closed redexes, one for each field of one pair. Charge for an unfolding **only when the step could contract one of them**. Test whether proof enumeration can collapse every fixed pair with even one inexpensive field, and whether an arbitrary remaining pair must then agree with the protected pair. Check specifically the head steps of the other tags, the examples on selector graphs and alternative ways of writing both gates. A surviving third point defeats the proposal for two, even if all the named tests for finite count hold.
+
+### Why remove the explicit tag?
+
+If we reserved just one value of X(t) in §9 and collapsed even one other value to S, we would already lose. The function of t would take two values and hence infinitely many by the finite range theorem. It takes only fixed values. So use a **single call for the whole pair, with no tag input**. We can reserve just one redex. This will handle even the two earlier families of extra solutions, on and off a selector's graph.
+
+**Result.** There is a single operator F of the form in §8 and a closed fixed P ≠ S for which all of the following tests return only S.
+
+1. Both individual row equations at the reference inputs have the unique answers (12). All the choices of §11, including all tagged closures of all selectors in either direction and all pointwise fixed-point choices, give S.
+2. All the simultaneous pairs of §9 and the nested pairs of §12, **with every closed tag**, give S when formed using these new lists.
+3. Every fixed pair with a proof cycle as defined below of total cost less than its length gives S. A proof need only advance **one field at a time**. This includes arbitrarily long computations on arbitrary closed solutions, with no promise of normalizability or a selector.
+
+These tests alone do not imply two classes. [§15](#15-the-parameter-that-the-first-call-discards) gives a computable sequence of pairwise different further solutions for this very operator. Every solution in that sequence defeats the third test at **every** spelling and on every cycle. None lies on a selector graph.
+
+### The single call
+
+Use the same normal spines as in §§3 and 9. It is convenient to change the representation of the natural numbers. Here are all the changes. Keep I and the two Church projections Kᵢ. Use
+
+    o = λx p y q.x,                 sᵢ(n) = λx p y q.y n I Kᵢ I,
+    κ(n) = n I I (λv p k q.I) I.
+
+These are Scott numerals with dummy arguments and an ignored branch label Kᵢ. In list i the actual indices are o and its successive sᵢ images. They are closed normal terms, the successor on a variable is normal, and κ gives I at each actual index. In a print program replace each application U V by κ(n) U′ V′ recursively, with n the index. The successors occur literally in the generators. The block, tail and first-payload proofs use just these properties, not Church iteration. In particular the two successor bodies are still different at a bound index. No controller variable w is needed. The code of the printer will determine the syntax of both lists.
+
+Use Jᵢ = λx.Lᵢ(x) for the ordinary list with both initial I gates retained. Write Lᵢᑫ(x) for the corresponding form with q at those two gates. Define by literal insertion
+
+    F x = ⟨L₀(x), L₁(x)⟩,               R = λr.⟨L₀(r r), L₁(r r)⟩,
+    S = R R,                             bᵢ = Lᵢ(S),
+    D = λr q.⟨L₀ᑫ(q r r q), L₁ᑫ(q r r q)⟩,
+    G = λq.⟨L₀ᑫ(q D D q), L₁ᑫ(q D D q)⟩,
+    P = I D D I   →   D D I   →   G I   →   ⟨L₀(P), L₁(P)⟩.                            (21)
+
+Both S and P are fixed. Both D and G are normal. Before the pair is exposed the only steps of P are as displayed. Reserve the **one** redex G I. The two first binders of G are used. Its head normal form has exactly two initial binders with the second as head and two arguments.
+
+### Which steps can be ignored?
+
+Call a redex A B (A an abstraction) free of charge if no closing substitution on its parameters makes A = G and B = I simultaneously. This property persists under substitution, under reducing either part, and on copies. A finite test is enough for the enumeration. Admit as certificates any of the following, also after indicated finite reductions inside A or B.
+
+* A is a closed normal form different from G, or B is a closed normal form different from I.
+* A has a vacuous first or second binder, that is, the corresponding bound variable does not occur in its scope.
+* A shows an incompatible head form. It starts with at least three binders, or reaches a head normal form whose head is bound there and whose number of initial binders, head position or number of arguments differs from G.
+
+These tests are sound by confluence and fresh naming. For example loss of a bound argument persists in every further reduction. We do **not** assert completeness for free steps. In proofs we use the semantic property, in certificates only the finite tests.
+
+Write U ≼ₕ V if they have a common reduct with a path from U using at most h paid parallel rounds, interspersed with any number of free steps. There is no bound on the path from V. Each paid round may contract any set of pre-existing redexes, inside first. A certificate displays both paths, with finite witnesses for the free steps. This refines the ordinary budget of [A136 §1](inner-delay.md#1-the-test) by allowing the extra free steps. In particular even **arbitrary** steps can be paid for.
+
+We need the following facts about this directed bound.
+
+* Costs add under composition. For a parallel round against a parallel round use the parallel diamond. More precisely one may develop the residuals of one specified round on the other side. For a free contraction against an arbitrary parallel round, the residuals of that contraction are still free. They have the operator and operand reduced, copied or substituted, or there are no residuals. To see the rectangle directly, induct on the parallel round. Under a binder or in separate operands compose the child diagrams. At the same root as the chosen free redex do the inside reductions and substitute, with no residual of that root. At a surrounding root the copies from the operand go into the corresponding variable positions and a step in the body survives with the operand substituted. Below the chosen root the resulting root still has the free property. Thus the side starting with a free step may complete by a parallel round, and the side starting with the round needs only free steps. Concatenating rectangles proves the assertion. The pushed free steps need not have decidable certificates.
+* Projecting a join of two literal pairs to either field preserves the bound. Moreover
+
+      Lᵢ(U) ≼ₕ Lᵢ(V)    implies    U ≼ₕ W
+
+  for W either V or a literal end of list i. Here one must retain the **original** left budget. Mark the whole wrapper a U as a fresh variable on that side. It cannot contract against its surroundings. As in [A129 §8](join-cost.md#8-what-the-average-test-changes), each surviving copy has a path inside it from a U at the old budget. In one parallel round the internal steps in a copy form one parallel round and any enclosing copying uses those already reduced contents. Free steps inside remain free on projecting the closed U. The marked path has exactly one surviving position by the stage and tail induction of §5, since the front is moved once and each old tail is retained once. Apply that induction to the **marked** path, keeping the chosen filling in the terminal position. At the common endpoint the other side supplies a wrapper at that position coming from V or an end. This gives the assertion without rearranging the paid steps on U.
+* If P ≼ₕ T with T a literal pair then h ≥ 1 and, for either field i,
+
+      Lᵢ(P) ≼ₕ₋₁ Tᵢ.                                                       (22)
+
+  Indeed the join has exposed the pair. The last step in (21) is not free. At that stop there is no other redex, so the paid round cannot also change the new fields. The same deduction works whenever the join exposes the pair and the right side has a known first pair of fields, by exact head factorization on the right.
+
+### The proof cycles
+
+Take any nonempty finite cycle of literal closed pairs T₀,…,Tₙ₋₁, each with a finite proof of F Tₖ = Tₖ. They need not be spelled alike. For each k choose i independently, with a certificate
+
+    (Tₖ)ᵢ ≼ₕₖ Lᵢ(Tₖ₊₁),                         indices modulo n.             (23)
+
+If the sum of hₖ is strictly less than n, every Tₖ will collapse. Only **one rotation** is printed. Start just after the last maximum of the partial sums of hₖ−1 (including the initial sum zero). Every nonempty prefix through one circuit has negative sum for this rotation. This holds before wraparound by the last maximum and afterwards by the negative total. The same then holds for every nonempty prefix of the repeated circuit.
+
+The printer will also include the following tests.
+
+* For each i use all row certificates (13) with pair Tᵢ(m) as in §9. In this use of Tᵢ(m) the other coordinate is literally b₁₋ᵢ. The cycle notation Tₖ above is separate.
+* Use the certificates in §11 with just Ω, and in fact allow only the **projected** test (M Ω) Kᵢ = Ω (M Ω) in place of the pair test. Keep either actual condition of §11 for T = M Jᵢ. These are certificates at list i.
+* For each successful cycle above use its chosen starting pair at list 0. All links have right end S. Defaults give S at both ends.
+
+All this can be done by a single pair of finite programs. The next point concerns their literal reductions. Mere convertibility to the specified syntax would not give the needed directed bound.
+
+### Printing syntax with no charge
+
+In each list at each actual index we require a forward reduction by free steps to the specified **literal** closed term. Here is one implementation. In the programs computing with data, translate
+
+    λx.M      to     λx p.M′       (p fresh and unused),
+    M N       to     M′ N′ I.
+
+Every simulated contraction takes two free steps. The first has a vacuous second binder and the next a vacuous first binder. The translation commutes with substitution. Use Scott numbers with a second ignored field at each successor, exactly as above before and after padding. The ordinary program can ignore that field when reading the index. The additional protection by κ(n) is removed first, even under binders. At a literal index the Scott steps have vacuous binders, and the identity consuming an operand is closed normal and different from G. Thus this preliminary removal costs nothing either.
+
+Compute the syntax to print as data with bound indices. A final recursive interpreter runs on this data and an environment, using the same padded operations for the interpreter itself. At a variable fetch the indexed environment entry. At an application **juxtapose** the two recursive results, without padding that object application. At a binder return an **ordinary** λx over the recursive call on the body with x pushed on the environment. These two operations are literal syntax in the two corresponding branches. All data selection, recursion, lookup and environment extension use the padded operations. For example the application branch takes the two codes l,r and returns (run l env) (run r env), padding the calls to run but leaving their juxtaposition alone. One can take ordinary self-application for recursion and pad its calls as well. By induction on the printed syntax there is a free reduction to the exact requested term, reducing inside both sides of an object application and under its binders without contracting any object redex. In this induction environments store the actual bound variables and the lookup simply returns one. The data computation to the finite syntax tree can be done before interpreting it. This proves the required bound, regardless of the size of the printed term.
+
+As in §9 use a program with its own code number as an extra argument. From that number one can construct the protected syntax of both printers and hence of F, G, S, bᵢ and Jᵢ by syntax operations alone. The program checks one proposed certificate per index against **this** syntax. It checks the finite tests above by syntactic comparison and supplied reductions, never by deciding a universal quantifier over substitutions. The output in the projected case is the code of M Jᵢ, without first evaluating it. In the row case print the literal pair. This also specifies a total output for invalid inputs and avoids any call to the tests while constructing the program text.
+
+### What the links force
+
+The row links first give (12) as in §9, with no reliance on injectivity. At a projected certificate the new link forces the i-th field to bᵢ, so the actual condition gives T = S exactly as in §11. At the start of a printed cycle the link forces field 0 to b₀. The other row forces field 1 to b₁. Work backwards around the cycle. If Tₖ₊₁ = S then (23) gives field i of Tₖ equal to bᵢ and the other row gives Tₖ = S. Thus every literal end is equal to S. Both classifiers are injective by §3.
+
+The direct and nested choices of §11 pass the projected test. For the other assertions consider the pair terms of §§9 and 12, omitting the now unused W. Each displayed first field unfolds by free steps to the first label on that very pair, giving a cycle of length one with cost zero. For §9 all the pending operators except the initial identity and the last one have at least three initial binders. For §12 the same holds for the first field, using literal insertion of the other call as there. At the last gate in **either** construction the operator reaches λq a.q … with the **first** binder as head. In G the head is the second binder. This check does not reduce the tag. Thus all the old simultaneous and nested families collapse, including nonnormal tags.
+
+In fact this last argument applies to the scalar gate
+
+    A = λd t q.L₀ᑫ(⟨q d d t q,V(q d d t q)⟩),      m = I A A t I
+
+for arbitrary closed V and t whenever ⟨m,V m⟩ is fixed, also in reverse order. The pending head check needs no assumption whatsoever about V. The computed field supplies the cost-zero step.
+
+### Why P survives
+
+Suppose P = S. Among comparisons P ≼ₕ E with E one of the specified printer **outputs** including S, choose least h. We use the exact outputs of the free reductions. A comparison to the original literal end at an index yields one to its output at no added charge by composition.
+
+For E = S apply (22) using the first literal pair of S, then project a label. This gives a comparison at cost at most h−1 to S or another end, impossible. At a row certificate use the opposite field b₁₋ᵢ in (22) with the same conclusion.
+
+At a cycle start apply (22) in the orientation of (23), compose with (23), and project the label. Each step takes the running bound k to k+hₗ−1, with l the current cycle position, and either encounters a literal end or continues to the next T. At an end the bound is already strictly below h by the choice of rotation. With no end, even one circuit returns to the start at a strictly smaller bound. A zero bound before (22) is itself impossible.
+
+It remains to check a projected certificate E = M Jᵢ. Put T = M Ω. Allow comparisons to B(Jᵢ) at any subsequent step, where B(f) is open in f with B(Ω) = T. Initially B(f) = M f. Here
+
+    T Kᵢ = Ω T.
+
+A common reduct with P cannot be a pending stop in (21). Such a stop reaches G I. Before a demand on f in B(f), reaching this application after installation requires, by factorization, an operator and operand reducing to the normal forms G and I. Both normalizations lift with f free since Jᵢ is unsolvable. This would give B(Ω) = G I, incompatible with its projected equation. Indeed (G I) Kᵢ reaches a binder and Ω T never does. A demand on f at the head, even with further operands, cannot account for a reduct at G I either. Such a demand after installation is unsolvable, whereas G I reaches a pair with variable head.
+
+Thus a join must expose the pair. Its head and two fields lift to a head form λs.s B₀(f,s) B₁(f,s) on the raw side by the same unsolvability. In the selected field put s = Kᵢ. This leaves the left field unchanged, since that field in (21) is closed. Call the resulting raw field Q(f). We have
+
+    Lᵢ(P) ≼ₖ₋₁ Q(Jᵢ),                    Q(Ω) = Ω T,
+
+where k was the current bound. For the first comparison, factor up to the variable head inside the pair binder on the right, then use its corresponding child reduction at s = Kᵢ. At Ω the head calculation gives the second equality.
+
+As in §11 the head path of Q(f) now reaches f B′(f) with B′(Ω) = T. A literal Ω at the operator would preclude the binder on the left. Installing Jᵢ gives the first abstraction exactly Lᵢ(B′(Jᵢ)). Project once more. Either we hit an end with smaller bound or restart at B′(Jᵢ) with smaller bound. The latter cannot repeat indefinitely. This exhausts the outputs and proves P ≠ S. The argument neither assumes that an unlisted answer is a choice nor infers that the listed answers exhaust the fixed set.
+
+## 15. The parameter that the first call discards
+
+The call (21) has no tag argument. This does not stop its variation. We give the general observation first, then describe **which tags can escape in §14**, including an effective way to obtain infinitely many.
+
+Take any two lists as in §8 with only S printed, and the call P of (21). Suppose in the *first* copy of the first row's generator f there is a subterm E in its normal body with the following property. Inserting `z E` there for a fresh variable z recovers the original at z = I. When the initial f is applied to the unchanged f,g, the zero index, the wrapped payload and the tail, the change disappears by β for every z. We use a position that can also be filled by two distinct closed normal terms instead of E, still disappearing and still in normal code. The parent of the position is an application with the position as operand. Do not change any other occurrence in the initial spines. Make this one change in the first field of D, writing D(z), and set
+
+    P(z) = I D(z) D(z) I.
+
+Unfolding gives P(z) = F(P(z)) for all closed z, and P(I) = P. The initial f is consumed, leaving the original generators for all subsequent steps. This is the reason for changing **one copy** only.
+
+For the Church indices of §3 one such position always exists if the generators are normal on their variables and their first print at zero is S. Indeed E₀(n) is normal with n free, while E₀(0̄) has no normal form, since S is a pair of unsolvable labels. Thus n must occur as operator in some application n E in E₀(n). At zero that application erases E. Alternatively, in either displayed Church successor of §9 the expression n h already has this property. For the padded indices of §14 use a protection κ(n) in E₀(n), for example the outer one of the applied print program. Its second argument I is discarded at zero. In this case we will vary that **argument itself** as z, so that z = I restores the text exactly.
+
+**Consequently, for any such lists, P unlisted implies infinitely many fixed classes.** To see this, assume finite count. The whole closed function of z is constant. Use z = λw.e and λw.d for different closed normal e,d in the first version, contracting the replacements under the binders before starting the calls. In the padded version use z = e,d. If they give one unlisted answer, minimize a join between those two literal calls. The stops before exposure are rigid. The three stops all have last operand I and have three, two and one operands on their spines, respectively. At corresponding stops the inserted normal arguments would have to match. A pending application cannot be an exposed pair. After exposure pass to the **unchanged second field**, where the first-payload comparison gives a strictly smaller join of the original calls or a meeting with an end. The latter would list the answer. This contradiction proves the assertion. It uses neither a certificate bound nor the design of the printer in §14.
+
+### Exact comparison of the variations in §14
+
+From here take P(z) with the replacement of the second I of κ just described. For *arbitrary closed* u,v,
+
+    P(u) = P(v)     iff     u = v   or   P(u) = S = P(v).                    (24)
+
+For the forward direction the same minimum argument works when u,v need not normalize. At each pending stop the only additional reductions are inside copies of the varied argument. The occurrence is an operand of the index variable, underneath the still unconsumed first f and a variable gate. Even after the first two head steps there is such a position in the exposed operator's normal pattern. Equality at corresponding pending stops therefore forces u = v. The other cases and converse follow as above and by congruence.
+
+For every closed z with a normal form different from I, P(z) = S. Use its normal form as the argument. After the initial identity, D(z) has three binders. The last operator is closed normal and differs from G at the indicated position. Thus all three contractions are free by the finite tests. Let T be the **actual pair** after them, before any change under its fields. Its second field is L₁(P(z)), which reaches L₁(T) by the same free steps at the one argument. This is (23) with n = 1, h₀ = 0. The pair is fixed as established above, and the cycle forces the claim. In contrast (21) gives P(I) ≠ S. Exactly two classes occur on normalizing parameters.
+
+### Producing the other classes
+
+We spell out the diagonal step to avoid an unjustified inference from different syntax to different classes. Fix K = K₀. Start with S = P(K) and P = P(I). Once a finite list of distinct further classes has been constructed, form a closed term z with the following two searches on **its own syntax**, running in parallel.
+
+1. Look for a β-proof that P(z) = S. On that event return I.
+2. Look for a β-proof that P(z) = P or that P(z) is any earlier further answer. On that event return K.
+
+Use the coding procedure of [A139 §8](fixed-traces.md#8-disjoint-orbits-with-the-same-program). Pad the data program as in §14, including self-application, and leave only the two literal ordinary outputs I,K unpadded. Compute the code of precisely this padded self-application. Equivalently the ordinary function on e first computes the code of the program coded by e applied, with the dummy argument, to the padded numeral for e. Take e to be the code of the padded program itself. Use the resulting application code for z in the two searches. This gives the required closed z effectively without running the searches or quoting an unknown input. An interpreter for a literal I or K is unnecessary since the success bit can just select one of them.
+
+Neither event is possible. The first would make P(z) = P, the second P(z) = S. Each contradicts the distinctness already proved. Append the new P(z) and repeat. This constructs pairwise inequivalent solutions. All the new z lack normal forms by the preceding paragraph, including the fact that z = I is impossible. For example it would be insufficient to search only through numeral tags.
+
+### No selector in either direction
+
+The §10 argument applies to P and **all the terms produced by the diagonal construction**, using the padding specified below. No claim is needed for a general z. Here are the details of the changes needed. Take the two literal fields at F(P(z)), writing them as U₀,U₁. A mark represents a reduct of Uⱼ with any operands, as there. The different Scott successors exclude an occurrence outside the payloads of the other finished list. Suppose V bⱼ = bᵢ and V Uⱼ = Uᵢ. A join in field i, marking the input and replaying with bⱼ, gives a reduct of F(P(z)) with replacements at these sites yielding S up to β. In field j replace the whole Uⱼ by bⱼ. To start directly on the P(z) side, take a common reduct of that term and the constructed reduct of F(P(z)), carrying the replacements forward.
+
+Minimize the size of such a reduct of P(z). A pending stop requires care because **z itself may contain arbitrarily many eligible subterms**. Outside the inserted arguments the pattern is normal except for the displayed pending applications. At every stop the whole term and all proper prefixes reach head normal forms. All other nodes outside the arguments are abstractions with variable head after their displayed binders, variables, or variable-headed applications. Hence the only eligible sites in a pending stop are inside copies of z. Replacing those by arbitrary terms leaves the same outer pattern, possibly with **different** terms at different occurrences. It does not yet follow that the resulting pair is P(z).
+
+The padding prevents this problem. Every abstraction in z is the identity, has a vacuous first binder, or is immediately followed by a vacuous binder. This is true for the literal K as well. The condition persists under reduction. Freshen bound variables before substitution. A vacuous binder cannot acquire a use, a consecutive vacuous second binder cannot be removed inside the first, and any surviving identity stays an identity. New copies come from the two parts of the redex and satisfy the same condition.
+
+Use the **ungated** Uⱼ when making the marks, by conversion. Every reduct of Uⱼ applied to any number of arguments contains an abstraction violating that condition. Follow the spine going through binder bodies and left children of applications. It contains a subterm A B, each of A,B having the pattern
+
+    λf g t y w.f f g t M N.
+
+The initial two f generators have this pattern. Reductions strictly inside either leave it intact. A contraction of A B itself puts B B on the same spine under the remaining binders. A contraction above it substitutes into the surrounding body, keeping the occurrence on the spine. It cannot be in the operand of that contraction. Thus the property persists. Both of the first two binders of A are used. There can be no eligible site inside any reduct of the chosen z. This proves that the pending case has no replacements, contradicting P(z) ≠ S.
+
+At an exposed pair pass to field i. No mark covers the pair or its variable head. Its i-th field comes from the initial list, in the first field possibly with the change in the first f. The occurrence argument of §10 works here too. Until the first block is entered its payload is visible and untouched, and the changed print in that block reduces at zero to an ordinary first print without acting on the payload. To see completion explicitly, replace the chosen payload by a fresh variable first. Join to the unmodified list at that variable by confluence, finish there and restore the **same** selected subterm. In a completed template all outside marks are excluded as in §10. Each modified payload must equal S since the modified field equals bᵢ. Thus the selected occurrence yields a strictly smaller reduct of P(z) with replacements giving S, the forbidden descent. This proves the stated separation from both directions of selection.
+
+**Scope.** In particular there are two classes on all normalizing choices of the new parameter together with the old selector tests and all solutions with the certificates (23). There are countably infinitely many without that restriction. Discarding the visible tag did not produce a two-class operator. Every new solution outside S must pay at least n on **every** length n cycle with the finite charge tests, even allowing changes of representative and orientation. This is a restriction on finite proofs, not a test for inequivalence.
+
+### Controls for §§14–15
+
+Run [the single call test](../experiments/overnight-coupled-r2/single_gate.py) with the same local syntax operations as before.
+
+    python3 -B experiments/overnight-coupled-r2/single_gate.py
+
+The fixture has simple constant prints, using the same padded numerals and protection. The first literal field check failed. I had written D D I at the start of (21), while q r r q actually produces I D D I. The leading identity is restored in (21), the family and the pending-stop count. The paid step is still the last one. The corrected check gave 276 head steps, ten index checks, four discarded arguments including Ω, one negative control and 590 checks of the rotation rule for costs 0 through 3 on lengths 1 through 6. Changing a **used** argument of κ instead breaks the predicted literal join. The controls do not run the enumerator, prove the cost rules, or test the infinitely many diagonal parameters.
+
+**Next question.** Can a genuinely unlisted solution of the two-list form avoid every variation of its implementation by a closed parameter? In §15 even a gate with no tag argument admits a variation at an erased index operand. The argument needs control of the pending terms at a common reduct. A certificate X = F X for arbitrary closed X has not supplied such a gate.
