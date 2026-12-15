@@ -1,0 +1,17 @@
+{
+  "contractions": 237,
+  "shift_joins": 45,
+  "fixed_unfoldings": 4,
+  "supports": {
+    "graphs": 531,
+    "initial_sets": 1845,
+    "incompatible": 2320,
+    "observers": 14537,
+    "maximum_loss_steps": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

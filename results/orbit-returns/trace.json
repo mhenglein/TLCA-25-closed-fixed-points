@@ -1,0 +1,11 @@
+{
+  "offset_tests": 48,
+  "delayed_seeds": 48,
+  "state_and_stream_checks": 27,
+  "contractions": 2127,
+  "finite_graphs": 288,
+  "period_tests": 4356,
+  "false_returns_with_all_states_accepted": 1594,
+  "ray_hits": 45,
+  "ray_misses": 55
+}
