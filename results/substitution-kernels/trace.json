@@ -1,0 +1,13 @@
+{
+  "depth": 9,
+  "inner": {
+    "states": 369,
+    "edges": 945,
+    "clean": 77,
+    "discarded": 1064,
+    "largest": 9,
+    "charges": 20580
+  },
+  "outer": 231,
+  "transported": 11403
+}
