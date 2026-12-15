@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**The cost can be arbitrarily large.** [§50](#50-selector-success-gives-no-bound-on-the-cost-even-after-changing-spelling) gives one §8 example passing every selector graph test in §19 with exact minimum costs ⌈n v⌉ for n layers, for **every rational v ≥ 1** on different fixed classes. The lower bound holds at every spelling. The later candidate excludes this family by §27.
+
 **One proof constrains the others.** [§48](#48-one-proof-constrains-every-other-proof) shows that if X differs from S and has a one-round proof, **the same** sources of protected calls must be possible across every proof of that spelling. Two swapped streams give cycles in both fields but fail this test. [§49](#49-deciding-compatibility-on-all-routes) decides compatibility along every infinite route for a given finite set of proofs. Actual occurrence and the total count remain open.
 
 **Many costly steps.** [§47](#47-following-the-identity-in-the-protected-call) uses the source of the identity in a gate to handle unbounded numbers of rounds. In the examples the same work contributes to both the next recursive call and an extra entry. Every uncollapsed answer needs a cycle of possible charges in every proof of the stated form.
@@ -3060,3 +3062,107 @@ These rules have no conflict by the second marker property and follow the requir
 For all 256 pairs of two-vertex relations the decision agreed with a direct search through dependence length two. There were 112 with a constant witness, eight more with a one-letter witness and 136 negative decisions. Only the proof above warrants negative decisions without a supplied length bound. These graph inputs need not be relations realized by fixedness proofs.
 
 **What remains.** Even a positive decision supplies only the bounded labelling. It gives no redex at the selected positions. For instance the unswapped control in §48 passes for the indicated single proof while its actual fixed answer is S.
+
+## 50. Selector success gives no bound on the cost, even after changing spelling
+
+**Which operator?** Return to the single operator of §§14 and 19, with the original gates (21) and exactly its original printer. It has only S on every selector graph. We now rule out obtaining a short proof for every fixed class from that conclusion. The example also gives an unconditional form of the moving-cost phenomenon of §26. It does **not** use the later, stronger printer of §48.
+
+For literal terms use d(U,V) for the minimum left cost of a comparison in §14 with the semantic exemption for G,I alone. In particular every certificate using those tests gives an upper bound. Let a(U,V) count **all** left parallel rounds, with no exemptions at all. The path on the right is unrestricted in both. Write Fⁿ[U] for n literal layers of the pair with the ordinary labels of (21).
+
+**Result.** For every rational v = m/w ≥ 1 with positive integers m,w, the **same operator** has a closed fixed X ≠ S such that for every n ≥ 1,
+
+    d(X,Fⁿ[X]) = ⌈n v⌉,          d(Y,Fⁿ[Y]) ≥ ⌈n v⌉ for every Y =β X.        (99)
+
+The upper bound at X even has certificates with the finite tests. The classes for different v are distinct. Furthermore, for i ≠ j there is no closed V taking Lⱼ(X) to Lᵢ(X) and some closed input to bᵢ. This last assertion is for the constructed classes. We do not apply the later printer's theorem (66) backwards.
+
+Even under the ordinary parallel convention, with l = w+3, for every Y =β X,
+
+    lim a(Y,Fⁿ[Y])/n = max(l,3v).                                          (100)
+
+This gives unbounded rates with unbounded reduced denominators even in that convention. Take for instance m = w²+1 with w arbitrarily large and coprime to 3. These are rates of **comparison to literal powers**, a different question from timing the first visible constructors in [A015](../research/approaches/A015.md).
+
+### Streams and the two gates
+
+Use P,D from (21) and
+
+    Pⱼ = Fʲ[P],          B = λr x.⟨x,r r F[x]⟩,         C(x) = B B x,
+    Q(x) = ⟨P,x⟩,        tⱼ = Qʲ(C(P)),                 Qᑫ(x) = ⟨q D D q,x⟩.
+
+Here the superscript q on Qᑫ denotes a variable in place of I. All integer powers denote iteration. We have C(x) →* ⟨x,C(F[x])⟩ and tⱼ = t₀ by P = F[P]. None has a normal form. Indeed an arbitrary number of pair constructors can be exposed on the right branch, where each is permanent. In comparing P to Pⱼ the respective minima for d and a are j and 3j. The three steps of (21) are forced in order before exposure and only the last is charged in d. Projection gives the lower bounds by (22), since P ≠ S forbids a print. Unfold in parallel at each new level for equality.
+
+For a vector z of w streams indexed from 0 define
+
+    (Tᑫ z)ᵣ = (Qᑫ)ᵈ(zₛ),          r + m = w d + s,     0 ≤ s < w,
+    T = Tᴵ.
+
+Thus the old arguments change places and acquire prefixes. Use w separate argument places in this notation. Set
+
+    N = λr z₀ … z_{w−1} q.⟨L₀ᑫ(V),L₁ᑫ(V)⟩,     V = q r r (Tᑫ z)₀ … (Tᑫ z)_{w−1} q,
+    Z(A) = I N N A₀ … A_{w−1} I,              X = Z(C(P),…,C(P)).
+
+Use distinct fresh bound names as usual. N is normal. The l head contractions expose F[Z(T A)] with no change required inside A. After n such exposures, stream r has
+
+    t_{dᵣ},            dᵣ = ⌊(r+n m)/w⌋
+
+in the recursive call, if we leave the streams alone. This is division with remainder applied n times. Each stream equals C(P), so X is fixed. At v = 3/2 the two prefixes after one turn have lengths 1 and 2, after two turns both have length 3.
+
+### Why the call is unlisted
+
+We need the stronger assertion that **no** Z(A) equals S when all the closed Aᵣ lack normal forms. No fixedness of Z(A) is assumed here.
+
+Until the last head step the only internal reductions are in copies of the supplied A's. Indeed q keeps the calls, the new entries and the initial generators inert. At the last stop the operator is
+
+    λq.⟨L₀ᑫ(q N N (Tᑫ A)₀ … (Tᑫ A)_{w−1} q),
+         L₁ᑫ(q N N (Tᑫ A)₀ … (Tᑫ A)_{w−1} q)⟩,
+
+allowing independent reducts of each A in the two fields. In this separation argument alone forbid as well all operators of this form with arbitrary closed nonnormalizing arguments and with operand I, testing up to substitution and β as in §20. Each such operator has no normal form since the arguments persist under q. It uses both first binders and has the second as head with two operands. Thus **every free certificate actually used in §14 stays sound**, including in the interpreter. No finite test for this larger forbidden set is being assumed.
+
+If a comparison with a printed output exists, minimize its enlarged cost over all such arguments and outputs, including S. Exposing the pair costs a round. The newly created recursive calls could not start in that round. Work inside old arguments leaves reducts there and the new streams are still nonnormalizing, since each Q-prefix retains its old tail. Consequently either field gives an ordinary label on another allowed Z at the reduced budget. The two Z's need not be identical. This is exactly the decrease needed in §14 for S, a row and a printed cycle.
+
+At a projected certificate a marked Jᵢ with any operands is unsolvable. At every pending stop all subterms outside the stream arguments are solvable, including the whole stop, the prefixes still waiting for arguments and the variable-headed skeleton under q. Thus a pending encounter with the marked term can only change contents inside the streams. Replaying with Ω there still exposes a pair whose two fields reach binders, contrary to the projected condition. Once exposed, use the selected projection of §14. Its label has one of the just described allowed Z's as input, so the budget decreases at a hit on an end or a restart. This exhausts the outputs. Since the unchanged printer has only S as the class of its ends, the assertion follows.
+
+### What a join must compare
+
+From now on use the **original** d or the ordinary a, without the additional forbidden operators. In a join of X with Fⁿ[X], follow one field throughout the first n exposed pairs. The left call cannot stay pending opposite a literal pair. Track its recursive input as in §5 and §14. It cannot meet an end by the separation just proved, so it faces the prescribed next input on the right.
+
+Thereafter, when two calls are compared, either both are pending or both have exposed their pair. In the second case pass to the corresponding recursive inputs again. Each passage works with a **strict subterm of the given endpoint**, so eventually both are pending. Pending stops have respectively l,l−1,…,1 operands on their spines and the internal stream steps do not change that count. Thus the same stops are compared. For every register there is a corresponding pair of stream occurrences, possibly inside the pending bodies. Indeed each of the substitutions of an old stream for its variable places it just once per field with a fixed Qᑫ-prefix, since the subscripts s are a permutation. Read one copy, removing these same prefixes if present. Supplied arguments still on the outside are read directly.
+
+For clarity, reductions inside a tracked stream are restrictions of the actual left rounds, at no greater cost. Before the last gate we may have reduced several copies differently. Keep only the ancestry of the surviving copy. At the gate the new Q-prefixes appear with **fresh literal P** in the entries, since q has only just received I. The whole new call travels inside a wrapper, so the exact slot projection of §14 keeps its contents. This proves the tracking assertion by induction through each passage, without adding the cost of standardizing the left path. One may disregard changes in every other slot. Any further pair of exposures after the first n changes both registers by the same permutation and adds identical prefix lengths on both sides. Thus each stream comparison present at layer n can be read back at the pending endpoint by stripping the matched prefixes, even if their entries have reduced.
+
+In particular the original C(P) inside a left stream of prefix length dᵣ must match the right stream after dᵣ cells. The entry at that position on the left descends from P. On the right it descends from P_{dᵣ}, by exact head factorization of C to successive cells. To read the cell even if it has not yet been exposed in the endpoint, advance on the left to the requisite pair heads by the rectangle and project. This is the proof of (44). It gives lower bounds dᵣ and 3dᵣ, respectively. Taking the largest dᵣ gives the lower bound in (99) at X.
+
+### Matching bounds
+
+Expose n generations in every field. Each generation costs one charged round for the outside gate. The l−1 preliminary steps are free. In particular the intermediate abstractions awaiting stream arguments still have at least three initial binders. Also advance old occurrences of P inside the streams by one full layer per charged round, using the first two free steps of (21) and contracting all last applications in that round. This includes the occurrences under the outside gate. They can be prepared first and the old calls are contracted inside first. A new P in a Q-prefix has to wait for the next round.
+
+Take H = ⌈n v⌉ rounds, using any rounds after n just for the streams. The original P inside C now has H advances. Each entry introduced at generation j has H−j advances. Its zero-based final position is at most
+
+    ⌈(n−j+1)v⌉ − 1 ≤ H−j.                                                  (101)
+
+Indeed all entries from the last n−j+1 generations together form a prefix whose maximum length is given by the same division rule. On the right in each terminal X expand C(P) by dᵣ cells. This puts Pₖ at position k and C(P_{dᵣ}) at the end. Each left entry has advanced at least that far, including the argument of the remaining C. Advance the right copies independently to match. This proves the certified upper bound.
+
+For ordinary parallel rounds the exact answer at X is
+
+    a(X,Fⁿ[X]) = max_{1 ≤ j ≤ n} (j l + 3(⌈(n−j+1)v⌉−1)).                 (102)
+
+For the lower bound, the l head steps in each generation are sequential. The next recursive calls still have variable q at their heads until the last of those steps. The entries added at generation j therefore only become available after at least j l rounds. In some final register the last n−j+1 generations occupy exactly ⌈(n−j+1)v⌉ positions. The deepest of these entries was introduced at j, since every generation adds at least one per register. It must compare to the corresponding Pₖ on the right as above. This costs a further 3k rounds from that occurrence. This proves each lower bound even if another register had already started computing.
+
+Conversely use one ordinary round per outside head step, simultaneously advancing each old P by one of its three steps, at all its current leaves. Continue on just the streams until the stated maximum. There is enough time for the n outside generations by j = n and for the original P by j = 1 since l ≥ 3. The same prefix estimate and the term for j leave each new entry enough steps. Partial advances beyond the needed amount also match by reducing the right side. Formula (102) implies (100) at X since it lies between max(n l,3⌈n v⌉) and that number plus l.
+
+### Every spelling and the stronger selector check
+
+For either cost, passing from X to a fixed representative Y =β X changes the comparisons to literal powers by a bounded amount independent of n. Use the two directed comparisons between X and Y and lift one through Fⁿ by parallel copying. The raw cost of such a lift does not depend on the number of copies. This proves (100) and the corresponding limit v for d. Moreover a comparison of Y with Fⁿ[Y] at cost h gives one at cost k h for k n layers by composition. Dividing by k n and taking the limit gives h ≥ n v. This proves (99) and distinguishes the classes.
+
+Finally suppose V takes Lⱼ(X) to Lᵢ(X) and u to bᵢ. Mark the supplied j-label and replay with u as in §10. No such mark with any operands can cover the i-field or its level-zero body. Complete that field preserving its original input. Since all payloads after the change are S by §16, there is a reduct of X in which changes at disjoint marks give S up to β. Here the old marks are reducts of the j-label with any operands, and we allow arbitrary replacements. Minimize the size of such a reduct allowing X at any stream vector reached by the successive updates T. All these calls are convertible to X.
+
+At a pending stop all changes are inside streams. Any reduct of tₖ changed at such positions still has no normal form, even after closing the new free names arbitrarily. In fact expose any finite number of successive pair heads on the right branch, using confluence with the stream computation if necessary. No surviving mark can cover any of the pair spines there since it remains unsolvable with any operands. Replaying outside marks after the changes still gives that many literal pair heads. They persist, which excludes a normal form. Thus completing the pending stop still leaves in each field a label on a Z with nonnormalizing streams, also if a replacement has captured a pending binder. That label cannot be bᵢ by injectivity and separation.
+
+At exposure the pair spine is untouched. Follow field i again using §10, freezing its corresponding input at the **same occurrence in the given reduct** when completing the stage. The modified value in this position is S. It gives a smaller changed reduct of the next updated call, closing extra names if needed. Both cases are impossible. This proves the two-value assertion even though the second input u was arbitrary.
+
+### Scope and checks
+
+These particular calls do **not** produce extra solutions for §48. Rebuild them with its D* and P* and the same ordinary Lᵢᑫ in N. At the last controller step its q-headed fields have the ordinary list arity instead of the three arguments in (39), a free mismatch. The other steps before the new calls are free too. The open update Z(z) →* F[Z(T z)] now passes §27, so the closed fixed instances equal S. The lower bounds above relied on excluding a meeting with an end, which is no longer justified. In particular (99) cannot be used to claim extra classes there.
+
+[stream_rates.py](../experiments/overnight-coupled-r2/stream_rates.py) checks with small constant-print rows. The six standard and diagonal probes passed. Six charged schedules match eleven streams in nine outside openings, including the two-layer cost three at 3/2. Five ordinary schedules match nine streams, including the same example at thirteen ordinary rounds. The script checks 4,914 placement and time inequalities. It tests both fields with the same next call and shares that computation at the next depth. It does not test the negative equality assertions or the enumeration itself.
+
+**Consequence for #150.** Even the full graph conclusion of §19 and the two-value exclusion at a further class leave its minimum cost per layer arbitrarily large. The later candidate must use more about the actual printer or the live positions to bound those costs. A third class for it, or coverage of all its fixed proofs, is still missing.
