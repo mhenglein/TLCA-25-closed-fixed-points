@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**New two-value result.** [§41](#41-excluding-even-a-map-at-two-points) strengthens the selector test for one operator with at least two fixed classes. If a program sends one field of a fixed pair to its other field and **ever** returns that reference field, the pair is S. This holds for every closed fixed pair, even without a row equation. No total count is proved.
+
 **Selector result.** [§19](#19-one-inert-input-excludes-every-extra-point-on-any-selector-graph) proves that the one operator from §14 has **only the reference fixed pair on any selector graph**, in either orientation. Even solving the row at one further input Ω would suffice. Yet it has countably many distinct fixed pairs outside every graph. This rules out using graph coverage as an automatic upper bound. [§20](#20-the-exact-answer-for-every-parameter-in-15) classifies the whole §15 family and embeds every closed β-class among the additional solutions via t ↦ P(Ω t). Even a map between the two corresponding pairs of coordinates fails for every unlisted P(z).
 
 **Status.** Q001 is open. §§1–4 exclude arbitrary feedback for a new family of answer pairs. §5 gives a single update whose fixed points include exactly two solutions of both reversed equations. Infinitely many others solve only one. §§6–7 test a different way of coupling the constraints. They force a common printed value for two list readings and show why one such value does not prove a finite bound. §8 characterizes exactly which fixed points of a pair of injective lists with β-equal link ends admit two open equations. The [selector continuation](#9-a-single-operator-passing-both-selector-tests) answers that test. Both selector values are forced in an example with infinitely many extra pairs. No selector passes through any of the simultaneous pairs in §9. [§11](#11-all-the-tagged-closures-can-agree-as-well) goes further. All tagged closures of all selectors, and all fixed-point combinators, agree at a second example. It still has infinitely many closed fixed classes. [§12](#12-changing-how-a-selector-is-closed) finds infinitely many of them on a single selector graph, and §10 excludes the simultaneous family from every such graph. [§13](#13-a-restriction-for-arbitrary-spellings-of-the-listed-value) gives a necessary condition for finite count independent of how the list programs are written.
@@ -2294,3 +2296,141 @@ Then W(Y(x)) reduces to Y(f x), and D(Y(x)) reduces to x. At the first launch, t
 **Check.** Run `python3 -B experiments/overnight-coupled-r2/event_paths.py` for the [bit controls](../experiments/overnight-coupled-r2/event_paths.py). The new cases check 14 steps from the two marked positions of §39. They also check the four hits in all nine finite cases n = 0,…,8 and through eight outputs of the infinite B B (C(x)) of §33. The combined file gives 347 ordinary steps, 287 bit steps and six earlier fixed probes. The proof of the prefix result uses no cutoff.
 
 **Stop on this route.** Counting written copies of f fails already at (λu.u (u x)) f. Tracking just the first demand misses carried calls as in §39. Forcing a bit chain from outside cannot distinguish the two cases by finite observations as above. I leave open the completeness of the **internal** record test and the decision problem (55). The next route returns to the fixed-point equation and the selector requirement directly.
+
+## 41. Excluding even a map at two points
+
+**Question.** Can we remove **all** equations on a possible selector apart from its values on two fields? At §19 the second input still had to solve a row. At §31 we removed that requirement when one of the pairs is P. Here the target is every fixed pair, including hypothetical ones outside {S,P}.
+
+**Result.** One F of §29, also allowing the extensions of §36, has S ≠ P and satisfies the following in both orientations. Write yᵣ = Lᵣ(Y) for any closed fixed Y. For every closed V and **any** closed u,
+
+    V yⱼ = yᵢ,          V u = bᵢ,           j ≠ i       imply       Y = S.   (66)
+
+This includes u = bⱼ. It is not necessary to know a normal form of any argument or have a selector law anywhere. In particular, the two values tested separately for particular extra points in §§10, 15, 20 and 31 now fail at **every** extra point of one program. No upper bound on their number follows just from (66).
+
+**Idea.** In a reduction giving a field, mark its sources. If they do not cover the field itself, complete its list and continue through a payload. The sources can be kept out for as many consecutive fields as desired in (66), because the two list generators differ. At the other input each of the resulting payloads must represent S. But converting a payload to S can cost too much, and putting Ω at a source need not give anything fixed.
+
+Instead take the join with S and vary only the occurrences descended from the sources. If no such occurrence is used on the paths to the protected gates, the same display works on a reduct of S. If one **is** used, restart at the source. Make the sources carry a finite sequence of literal copies of the long path. The estimate (34) pays for preparing the path just once. The start of this sequence must be chosen at its **deeply expanded** end to give the required decrease at every encounter with a print.
+
+### A bound at an applied source
+
+Continue with the exact syntax and G, P of §29. Use the applied print code of §31. A useful rule for the protected cost is
+
+    A(t) B(t) = t  openly        implies       this root redex is free,        (67)
+
+where A starts with a binder. Other external names may be kept or substituted. This uses no separation of P from S.
+
+Indeed any substitution making A = G and B = I would have to send t to P up to β. Keep the other images fixed. Write P as its pair of unsolvable labels and put that literal pair at t. A and B still have the normal forms G and I. Replacing the two labels by Ω,Ω preserves these normal forms. Mark the labels in the reduction to the normal form, absorbing applications as in §4. Every marked term remains unsolvable, so none can occur anywhere in the normal form. The resulting equation G I = ⟨Ω,Ω⟩ is impossible, since the two fields of P admit binders. This proves (67), including stability under later substitutions and reductions within the redex. It is a semantic argument for a free step. No printer has to detect arbitrary equations to a free name.
+
+Let w = Lⱼ(Z) literally, with Z closed. Suppose a marked copy has been applied to Q, with the stage name a free, and its reduct occupies the entire body of a finished label. The list must be j by §4 and the successor test. Moreover Q t = a t at fresh t by the open-index argument of (51). That argument only needs a finished **target**, since it compares the normal generator at the level-zero head. It does not need advance identification of the payloads.
+
+Suppose the displayed field has Eₕ using this reduct. Then
+
+    Eₕ(w) holds.                                                           (68)
+
+For the proof, λa.w Q has that display by composition. Reduce Q, still as operand, to a or to λt.a t. Only these possibilities are needed. A variable head of Q must be a without operands by comparison after application. If Q reaches a binder λt.N, its body satisfies N = a t openly. Reduce N at the head to a U and then U to t. This is β reduction, with no appeal to η.
+
+All these reductions can be made for free in λa.w Q. Steps with an extra operand retain it. At naked head steps before exposing Q's head, the result still reaches a or is convertible to λt.a t. Neither can be G I with a fixed. The same exclusion holds in N up to the head a. The binder of a qualifies by §25. On the last path from U to t the name t itself need **not** stay fixed. Each naked head redex on that path satisfies (67). Now apply the label to the normalized receiver. This is free since the label is unsolvable and G is normal. In the second case each use (λt.a t) M reduces freely to a M because a stays fixed. All uses of the label's stage name have such an argument in this code. The result under λa is the literal body of w, leaving Z untouched. Use §28 fact 1. This proves (68). A bare marked label at a whole field gives the same conclusion simply by composition.
+
+### Changing several occurrences
+
+Use a nonempty vector of variables z = (z₁,…,zᵣ) and closed **literal** labels wₗ, of either type. Let R(z) have some additional free names if desired. Suppose we can change disjoint subterms
+
+    zₗ A₁ … Aᵤ,                    u ≥ 0
+
+to arbitrary terms in scope so that the result R₀ is a reduct of S. The operand lists may contain further occurrences of z. The replacement at a site need not be an application. There are no other occurrences of z, since R₀ is closed and the names are fresh. Then
+
+    Dₕ(R(w))    implies    Dₕ(S) or, for some l,   h ≥ 1 and Eₕ₋₁(wₗ).       (69)
+
+This also holds after giving fixed values to the extra names, with the same R₀.
+
+Mark the whole indicated sites after installing w and follow a simultaneous display of §28. An outermost mark always holds a reduct of a supplied label with some operands, possibly under binders. As in §4, absorb the operand if the marked operator supplies a binder. No marked site can cover the pair spine or a part of G I, since these subterms are solvable. In each displayed field all marks are inside payloads, apart from the two possible encounters of (68). At an encounter on the paths of the display, the corresponding field has E at a bound at most h−1. Apply (68). Without such an encounter replay the exterior calculation from R₀, skipping changes within marks and all absorbed steps. The entire display remains, since changes in unselected payloads are immaterial. This gives Dₕ(R₀) and hence Dₕ(S). The argument includes several different source types, and does not presume that a designated payload is different from S.
+
+### The finite instruction
+
+Use a new kind of link to S on list 0. Keep every previous instruction, with certificates checked against the resulting syntax as in §14. The following are finite data.
+
+1. Give R and its replacements as in (69), including the reduction from S to R₀. Use a finite list of extra names α for R besides z.
+2. Choose positive integers m,N and closed vectors w₀,…,w_N of the given length, all entries literal labels. For each l give a certificate
+
+       w[0,l] ≼_K w[N,l],                  K < N(m+1),                       (70)
+
+   using one common bound K. Write w[d,l] for entry l in vector w_d. All-paid comparisons suffice for the main application.
+3. For 1 ≤ d ≤ N require that every w[d,l] is Lⱼ(Z) for its specified type, and Z has the following **literal** path of m fields. Start from a literal pair, take one field which is a literal label on a new payload, and continue with that payload. After m such fields end at R(w_d₋₁) with α replaced by terms in the local scope. Other fields are arbitrary. In this description a label on an open payload may bind the stage name in the payload. Pair binders can similarly bind occurrences in the fields. All insertion sites and all binders are specified.
+4. Close the extra names of R(w_N) by I. Give a proof that this exact term is fixed. Print it against S.
+
+Only the closed term in 4 is required to be fixed. There is no semantic test that Z or the terms in a path are fixed. The instruction can be checked by the finite program of §14. In particular it does not check a claim of nonmembership in S, or have to decide whether (69) has a witness. The replacements and all the required paths are supplied. The row links give (12) first, then the new link makes the printed fixed pair S, as in §29. Thus the lists still have only ends representing S and still have kernel β.
+
+### Protection
+
+Suppose P = S. Use the least height H on the printed outputs, including S, from §§29 and 36. Those arguments still cover all earlier instructions. At any smaller height a literal end is impossible because it prints for free. Also D_H(S) is impossible by the argument for S itself, projecting its first pair. Thus a new output at H gives by (69)
+
+    Eₕ(w[N,l]) for some l,      h ≤ H−1.
+
+Project its literal label, then follow the m indicated fields. Each pair step reduces the bound by one. Each literal label step gives the bound unchanged on its payload or a literal end by §28. The latter is impossible. These projections apply equally with the local names free, using the single-use wrapper with an open payload. Hence there is D at bound h−m on the indicated R(w_N₋₁). By (69) this gives E at bound h−m−1 on some entry of w_N₋₁. The entry need not have the same index. A negative required bound at any step is already impossible.
+
+Continue N times. At w₀ the field bound is at most h−N(m+1). Apply (70) to that entry and use §28 fact 1. We are back at w_N with bound at most h−N(m+1)+K, strictly smaller. Iteration is impossible. This proves P ≠ S. All earlier conclusions stated for this form of operator persist. In particular, no step in the new protection argument assumes the source of a mark differs from S.
+
+### When a long path is impossible
+
+We use a more general form than (66). Fix a closed fixed Y ≠ S. Take a vector x consisting entirely of labels Lⱼ(Y), with either index allowed at each entry. Let H(z) be open only in the corresponding variables z. Suppose a closed vector v of arbitrary terms gives
+
+    H(x) = yᵢ,                    H(v) = bᵢ.                                (71)
+
+Let Z* be the literal pair having H(x) in position i and y₁₋ᵢ in the other. Since Z* = Y we can choose k with
+
+    xₗ ≤ₖ Lⱼ(Z*)                for every entry xₗ of type j.                (72)
+
+Here ≤ counts all parallel rounds on the left as in (34). The finite proofs for (72) and k are chosen **before** any longer path.
+
+A path of m ≥ 1 fields starts with an open reduction of H(z) to a finished template. Select one payload giving Y at x, with all intervening names still free. If another field is wanted, expose a literal pair there, take either of its fields, complete that field to a template and again select a payload giving Y. Repeat up to the m-th selection. Every reduction must work with z free. All labels other than the first may be chosen on the way. Finish with Q(z,α) at the selected payload, where α lists the intervening bound names.
+
+**Claim.** No such path exists for m ≥ k. At each step the selected payload after installing v gives S. Indeed at the first field this holds for every payload by §16. After exposing the pair its fields at v therefore give the two reference labels, and induction gives the assertion. At x each chosen field represents the corresponding label on Y. All its payloads except the selected one represent S.
+
+Take a join Q(v,α) →* R₀ ←* S. Mark the installed v entries. Lift this calculation back to the open Q, replacing each initially marked term by its variable, skipping steps inside marks and absorbing applications. This gives an open reduction to R(z,α) for which changing disjoint subterms headed by z variables yields exactly R₀. The original marked arguments need not themselves be labels. For example a mark that used its supplied argument as a function can leave a whole spine zₗ A₁ … Aᵤ. Changing the whole spine is allowed. No bound on a conversion from R(v,α) to R₀ is needed.
+
+In the resulting reduction from H(z), separate the occurrences of z inside this last R from all the others. Write the endpoint A(z,z), with the **second** group at R. Keep the first group at x, varying the second at fresh t. By the template calculation of §16,
+
+    A(x,t) = T(t)                                                          (73)
+
+openly, where T is the literal chain of m labels ending at R(t,α). Between labels keep literal pairs with the unchanged other field, and keep all the indicated bindings. In fact start at the last template, replace its other payloads by S by conversion, and convert the template into the initial label with this possibly open last payload. Repeat outwards. The other positions are still exactly those evaluated at x. This argument is why the change is made **after** obtaining the selected occurrence by reduction.
+
+Let c pay for the open reduction to A plus the left cost of (73). The estimate (34), simultaneously on the vector, gives for every closed vector w
+
+    xₗ ≤ₕ wₗ for every l       implies       H(x) ≤_{max(h,c)} T(w).         (74)
+
+The proof is unchanged for a vector. Pad the left paths to the same length and make the indicated substitutions simultaneously in each parallel round.
+
+Set w₀ = x. For d ≥ 0 make Z_d just like Z* but with T(w_d) in place of H(x). Set
+
+    w[d+1,l] = Lⱼ(Z_d)         when xₗ has type j.
+
+All these labels have the required literal paths. Inductively w_d equals x componentwise. Indeed T(x) = H(x) by the actual reduction and (73). Likewise R(w_d,α) = Y even before closing α, by the choice of payload and the open reduction. The final closed output therefore has a fixedness proof. By (72) and (74) the left comparison bound to w_d satisfies the recurrence h₀ = 0, h_d₊₁ = k + max(h_d,c). Hence
+
+    xₗ ≤_{Nk+c} w[N,l]          for every l.
+
+Use N = c+1. For m ≥ k, Nk+c < N(m+1). All data in the instruction have now been supplied. The output must equal S, contradicting Y ≠ S. This proves the claim.
+
+### Applying the claim to two inputs
+
+Suppose (66) fails. Use the one-entry vector x = (yⱼ), the alternative v = (u) and H(z) = V z. We can follow **field i only** for arbitrarily many steps. Here is why those reductions exist with z free.
+
+At x, complete the first field to a template by confluence and §3. Mark the supplied label and lift the reduction. No such mark can supply the entire field or its level-zero body, by the different successors. The other exclusions of §4 leave marks only in payloads. Thus the lifted template is already finished with z free. When z is filled back by x, the skipped reductions inside marks can be performed to recover the actual payloads. More precisely the expression at a mark is the supplied label applied to replayed operands. Its installation reduces to the original marked contents, by induction on the internal steps, exterior substitution and absorption. Choose the unique payload representing Y. It can be exposed as a pair. Marked terms cannot cover the pair head or its variable spine because they are unsolvable. Thus this exposure also lifts. In its i-th field repeat the argument. At no point must we expose the opposite field. This gives a path of length max(1,k), contradicting the claim.
+
+**Checks of scope.** At Y = S the constant function with value bᵢ meets the hypotheses. With j = i the identity works at every Y, and the unfilled input can indeed cover the whole field. Without the second value in (66), the constant yᵢ works at every Y. The construction does not impose a test at a fresh variable on V, or require the second input to be inert. It leaves open whether there are any answers besides S and P.
+
+### Checks and remaining question
+
+The specific Lean question was whether (67) really allows **any** later substitution, despite the fact that the argument presented to a receiver can itself be the protected answer. A temporary test with the [base calculus](../formal/FrontierResearch.lean) used Clean for β-normal syntax and Dark for never having a normal result after any substitution and any argument stack. Change permits arbitrary replacements of Dark subterms. The test checked the exterior replay through parallel reduction and the following implication for any free name t.
+
+    Beta (app a b) (var t)
+    Clean g, Clean i, Beta (app g i) u, Change u v, ¬ Beta u v
+    Beta (sub s a) g, Beta (sub s b) i
+      imply False.
+
+Here g,i,u,v are closed. The test includes g = λq s.s (q q) (q q), i = λx.x x. Then u can be the pair of Ω's, v the pair of i's. The negative control has a = λw.t, b = I, t sent to I. The resulting operator λw.I and operand I are both normal and the result is I. The conclusion would be false without the hypothesis about changing the protected result.
+
+The first stdin test had two incorrect field-notation uses of the rigidity lemma and an unfinished definitional equality for Ω. After correction Lean 4.33.1 with one thread reported `[propext, Classical.choice, Quot.sound]` for `freeVariable` and `exampleGate`, and `[propext, Quot.sound]` for `lostAtNormal`. This checks the abstract implication and the two controls. The instantiation with actual labels, (68)–(74), the new printer and (66) are ordinary arguments.
+
+Run `python3 -B experiments/overnight-coupled-r2/two_values.py` for the [bounded tests](../experiments/overnight-coupled-r2/two_values.py). The fixture uses a single actual reference print, with a different spelling of S whose three unfolding steps are free. Its last operator and the protected one are different closed normal forms. Put R(z₀,z₁) = ⟨z₀,z₁⟩. Both reference labels supplied there give the first pair of S. For (m,N) = (1,1), (1,3), (2,2) in both starting directions expand S along the chosen fields, alternating for the second step if present. These give (70) with K = 0. The code compares the resulting literal terms with the direct construction. It also checks the previous vector at the end of each path and rejects an off-by-one comparison there. Receiver controls include a, λt.a t, λt.a (I t) and the failing λt.a a. There are 527 head steps, six standard and diagonal probes, two gate fields, 42 receiver applications, 24 paths and six example certificates. This tests shapes and the finite unfolding used for the costs, not execution of the full proof enumerator or absence of other fixed points.
+
+**Next question.** The long path argument uses both types of source labels. When a program on a fixed pair admits S as an alternative result, must every dependence on the original pair be through one of its own two supplied fields? This matters for attempts to force another answer by combining the two known ones. No source need be present at all in an arbitrary closed solution.
