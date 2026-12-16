@@ -1,0 +1,10 @@
+{
+  "decode": 810,
+  "dispatch": 615,
+  "dispatch_cases": 18,
+  "driver_cases": 54,
+  "enter": 162,
+  "guard": 324,
+  "reduce_tag": 54,
+  "rotate": 252
+}
