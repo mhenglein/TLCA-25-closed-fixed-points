@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Both signals on one binder.** [§90](#90-two-signals-at-the-same-binder) uses a minimum and gives a finite game on the comparison. One extra binder allows all the ordered transmissions in §89 with common endpoints, yet fails the joint test.
+
 **The order of transmissions.** [§89](#89-every-order-of-the-two-transmissions) shows that every periodic choice of two three-letter blocks must occur at sufficient speed in a finite graph made from a proof. One comparison passes every scalar test of §88 but fails the order test.
 
 **Both sides of a proof.** [§88](#88-differences-of-ranks-on-the-two-sides-of-a-return) subtracts the gains on one side of a join from those on the other. The test counts transmission to arguments and to results separately. At the §86 operator it collapses a family with long computations on both sides.
@@ -6242,3 +6244,70 @@ No perfectly read edge for AAR can have length more than five. Thus even the wal
 Run `python3 -B experiments/overnight-coupled-r2/signal_order.py`. The [test](../experiments/overnight-coupled-r2/signal_order.py) checks 360 labelled contractions and 12 probes on two small printer sizes. It verifies the 12 indicated scalar witnesses and six failures for AAR. An initial guess that ARR and AARARR would also always fail the **zero-initial** test was wrong. The register admits a transient gain of nine. In eight shorter comparisons those checks miss the failure, while four longer ones fail. On the literal P, starting at the first I rotates (215) to ARA or RRA. All 124 specified loops up to length five blocks occur. The finite checks use the designated slots before finishing their wrappers, since those steps leave the slots intact.
 
 The graph keeps only one path at a time. A walk reading AAR and another reading ARR need not take the same edges. Nor do arbitrary walks construct a closed solution. The issue is whether all the transmissions can be required to occur together on the same copied call.
+
+## 90. Two signals at the same binder
+
+**Question.** Can every walk in §89 start and end at the same specified node for its length, yet fail to supply both signals at the actual contraction of D? Yes. There is also a necessary test that keeps this requirement for indefinitely many turns of any one comparison.
+
+### A rank using a minimum
+
+Keep §§86–89. Use four nonnegative rational numbers (q,i,x,y) at each node. Combine by coordinatewise maximum. At contraction send the following entries from the operator binder, leaving the other coordinates at the recipient untouched.
+
+    to the argument       i ← q+1,            x ← i+1
+    to the result         q ← 1+min(x,y),     y ← i+1.                         (216)
+
+Use the old entries in every assignment. As usual the application passes all four entries to the result, and each variable passes them to its replacement. Use maximum for these too.
+
+**Theorem.** The §89 operator can also require (210) with b = 3 and cᵢ computed over every node and coordinate of the common term using (216). This applies to every closed fixed class other than S, including P.
+
+Start at a leaf with q = r on its operator binder. At the first identity i is at least r+1. The same first D receives x and y at least r+2 because it is **both argument and result** of that identity step. At the next operator q is at least r+3. This proves the lower bound (211) at q.
+
+There are two points about the minimum. It need not commute with maximum. In a residual square the entire current binder label is available when sending. Root increases on an application do not enter its binder. Hence the proof by substitution composition in §87 works with these two functions of the binder unchanged. Second, across a join the comparison with a signed additive error still holds. Each output entry is an expression in input entries by maximum, minimum and addition of constants. Each of these operations is monotone and commutes with simultaneous translation of its inputs. An untouched coordinate means retaining its existing expression, without introducing a new constant at zero. Thus (212) holds. The instruction and proof using (213) are unchanged.
+
+### A finite game going backwards
+
+There is a useful consequence that does not require guessing any ranks. At each node of each Tᵢ in a comparison give the four entries separate positions. Play from the later spelling **back** towards the previous one.
+
+* At an entry the first player chooses a position of the preceding U whose **right** surviving origin is that node. Charge −3kᵢ for crossing move i. If there is no such position go to a losing sink with a loop of weight −1.
+* Trace the chosen coordinate of its **left** expression in (216) back to a source entry. At a maximum the first player chooses, at a minimum the second chooses. Count one for each increment, zero for other edges. Continue at that source entry.
+
+There must be a starting position and a single choice by the first player at each of its vertices such that **every reachable cycle has nonnegative weight**, whatever the second player chooses. In particular the second player may defer the choice between x and y until the first player has traced a q contribution to a specific firing. This is a finite condition by enumeration. Only the right origins are used here, so the rank test may still give further obstructions.
+
+Here is a proof including the game argument. If some fixed choices at the minima left only strictly negative cycles, add a small positive rational to every edge so they remain negative. At each vertex take the maximum adjusted weight of a path **starting** there, allowing the empty path. These potentials are nonnegative. Each entry has potential strictly above the weight of any allowed edge plus the next potential. Use the potentials on the source entries as the initial ranks. Reading each expression up from the leaves gives an upper bound using those choices at minima, since each actual minimum is no greater than the chosen expression. Thus for each common coordinate the left value is strictly less than the right origin's potential plus 3kᵢ, contradicting (210).
+
+For clarity the game principle is the positional strategy result of Ehrenfeucht and Mycielski (1979), see [Games with perfect information, Theorem 8.11, p. 101](https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Institute_Fakultaet_1/TCS/Lecture_Notes/games.pdf#page=101). The following short argument gives the version needed here. Take discounts δ increasing to 1 from below, with 0 < δ < 1. At every vertex take the maximum or minimum of edge weight plus δ times successor value. Iteration converges to a unique fixed vector by contraction in the maximum norm. Choose attaining edges and pass to a subsequence where the two policies are fixed. With minima fixed, some nonnegative cycle remains by the preceding paragraph. At a vertex on it the discounted value is at least that of repetition of this cycle, by iterating the maximum inequalities. With maxima fixed, any path to a reachable cycle followed by repetition gives an upper bound at that vertex. Multiply by 1−δ and let δ tend to 1. Finite prefixes vanish and each repeated cycle gives its average by the geometric sum. Thus every such reachable cycle is nonnegative. The starting cycle visits a source entry since expression trees are finite and the sink is losing.
+
+### One extra binder
+
+Take the actual halves D and G of (39), and change only the operand I to J = λf z.f z. Use
+
+    V = G J,                    U = J D D J.
+
+On opening, the field gate J applied to its arguments gives exactly the same application as the identity gate. In fact J K f g →* K f g. The two payloads are U and
+
+    J D₁ D₂ J → (λz.D₁ z) D₂ J → D₁ D₂ J → G J.                               (217)
+
+Both halves are D before labelling. Thus V is fixed by β alone. Use the left comparison with k = m splits returning literally to V by (217), and the empty right reduction.
+
+Follow a contribution from the starting G binder. On opening it reaches the first J of U by A. The contraction J D₁ sends R to λz.D₁ z and A to D₁. The contraction at z sends R to the root of D₁ D₂. That application passes to the result unchanged. The contraction of D₁ sends R to the same result. Consequently **both AAR and ARR** reach the new G binder from the old one. Concatenation supplies all block choices at the same endpoints for every number of turns. In particular every periodic test of §89 passes on this comparison. Even with arbitrary starting vectors a chosen sequence of k correct blocks sends three units per block between these binders. For a fixed period choose the initial block position of largest starting entry at that binder. The corresponding endpoint on the right cannot exceed it.
+
+But the x and y transmitted by J arrive at **different binders**. Start (216) at zero. In the four firings, opening and then (217), the labels of the contracted binders are as follows.
+
+| Firing | First turn | Every later turn, with the exception below |
+| --- | --- | --- |
+| G | (0,0,0,0) | (1,0,0,3) |
+| J | (0,1,1,0) | (0,2,1,0) |
+| second binder of J | (1,0,0,2) | (1,0,0,3) |
+| D₁ | (0,1,2,0) | (0,2,3,0) |
+
+On turn two G has (1,0,0,2). To check the recurrence, at each return the only possibly raised labels are on G, the supplied J and the outer binders of the inserted halves in G. They start zero. The new J gets the maximum of its old label and the argument transmission from G. The next G receives the two result transmissions from the last two rows. The new halves come from D₂, taking the maximum of the old second half label and the argument transmissions from the last two rows. Thus those halves have (0,2,2,0) after one turn and (0,2,3,0) thereafter. No transmission enters their interiors. This proves the table and bounds every entry at the return by three.
+
+Since 3 < 3k, (216) fails, forcing V = S. On the protected G I the two signals do meet. The q entry increases by at least three at each turn. The comparison is designed to distinguish the two rank criteria. Other earlier instructions can also reject J, which is a different normal form from I.
+
+### Reproduction
+
+Run `python3 -B experiments/overnight-coupled-r2/same_binder.py`. The [test](../experiments/overnight-coupled-r2/same_binder.py) checks 168 contractions twice, once with ranks and once with separate word lists, at two small printer sizes. It checks 504 returns of specified words to the same binder, 12 joint and 12 separated calculations and 12 probes. It enters the chosen field with its actual gate. Work on the unused field can be done separately without affecting these readings.
+
+The temporary Lean question was whether (216), which does **not** preserve maxima, still gives the labelled parallel diamond and the two different local gains. Lean 4.33.1 on `lake env lean -j1 --stdin` with the base syntax checked erasure, the diamond, the joint and separate calculations and a copying control with [propext, Quot.sound]. The counterexample to preservation of maxima used no axioms. Combined input SHA-256 `d9bbe487ef00abf3066adb422ef00e411bb657ac1b7803c579755a659e7b6514`. No game, global separation or classification is inferred from those local checks alone.
+
+**Gap.** The backward test can still depend on the entire cycle supplied in advance. It does not show that one can answer changes of comparison chosen during the play. Nor does the local minimum require that x and y came from the same earlier step.
