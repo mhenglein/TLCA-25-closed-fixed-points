@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Path weights at every spelling.** [§78](#78-comparing-every-binary-path-across-spellings) strengthens the selector survivor of §77. A third answer must have positive weights on every finite path, consistent with every certified split and comparison. There is a branch on which every segment of length n costs at least n rounds to return. On another test, seven proposed returns fail even though their total weight passes.
+
 **All proofs of a single fixed point.** [§77](#77-one-distribution-for-all-proofs-of-a-fixed-point) returns to arbitrary closed solutions. For one operator passing the selector test with S ≠ P, every answer other than S needs a single probability distribution on its binders satisfying (167) for all fixedness proofs. This holds with no cost limit and extends to (168) for all sequences of joins. Six proofs can fail together even though every prescribed sequence admits a path of charged sources.
 
 **A bound from the last input.** [§76](#76-a-bound-from-the-last-input) compares the two paths in an open program proof (55). It computes a finite linear test for the position of the last x, even with copying. A finite upper bound decides that instance. It can also exclude a last input altogether. The test is sufficient. Its completeness is open.
@@ -5216,3 +5218,102 @@ At five the uniform vector works forever for these five moves with the matrix ar
 Run `python3 -B experiments/overnight-coupled-r2/leaf_mass.py`. The [finite check](../experiments/overnight-coupled-r2/leaf_mass.py) starts with six standard and diagonal probes. It checks the six proofs, 12 completed fields, all 432 indicated matrix edges, two protected edges at P and 50 columns at the equality case. It uses the small generators of §21 with the indicated post-decoding auxiliary value in the first slot. It does not run the self-referential printer. The two actual paid rounds and the transpositions are β-reductions, checked against ordinary substitution at 579 labelled contractions. The simultaneous conclusion is an ordinary proof.
 
 **Gap.** The amounts in (168) need not be realizable by any display. For a third class the proof forces them at every spelling and for every certified move. It would suffice to find one finite failure for every X different from P and S. A positive solution of the inequalities on any finite set does not supply a third point.
+
+## 78. Comparing every binary path across spellings
+
+**Obstacle.** In (168) the allocation may change at every history. Even its total at a return need not be the original one. Here is a separate test in which a spelling always has the same value. It keeps track of the left and right fields to **every depth**. It can detect incompatible costs when summing over a whole level, or over the leaves of one finite tree, gives equality. It does not assume an effective way of distinguishing P from a third answer.
+
+**Result.** One can enlarge the two lists in §77 while retaining its conclusions, including S ≠ P and (66). For every closed fixed X ≠ S of this operator there are positive real numbers
+
+    ν_V(u),          V =β X,           u any finite binary word,                (171)
+
+where V may be open. Use ε for the empty word, m(V) = ν_V(ε), and normalize by m(X) = 1. Values are attached to **literal spellings** up to α. They satisfy all the following requirements simultaneously.
+
+* ν_V(u) = ν_V(u0) + ν_V(u1).
+* For any certified V ≼ₖ W of §14 between these spellings,
+
+      ν_W(u) ≤ 4ᵏ ν_V(u)                     for every u.                    (172)
+
+  In particular V →* W implies ν_V(u) ≤ ν_W(u) by using the empty path from W. Equality holds at every free step. The two directions of (172) bound the ratios uniformly over u for any two spellings, by constants depending on the spellings.
+* Every substitution on the free names of V preserves its values. More generally two fillings as in (48), both equal to X, have equal values when the masked version equals a closed periodic point.
+* If V →* G I, then ν_V(u) = 2^(−|u|) m(V) and m(V) ≤ m(W) for every W. Here G is the shared gate in (39).
+* At a certified split of V with children Z₀,Z₁ as defined below,
+
+      ν_V(iu) = 2 ν_{Zᵢ}(u)                  for i = 0,1.                    (173)
+
+In particular for B(Y,Z) = ⟨L₀(Y),L₁(Z)⟩ with Y,Z =β X one has m(B(Y,Z)) = 2(m(Y)+m(Z)). For the literal F[V] this gives 4m(V). More generally ν_{Fⁿ[V]}(wu) = 2ⁿ ν_V(u) for each word w of length n. For the known class P take m(P) = 1. The spelling B(P,F[P]) has value 10 and its two fields have fractions 1/5 and 4/5 of the total. Thus even the protected class does not have the same distribution at every spelling.
+
+### Which splits count
+
+Supply a reduction of V to a pair of finished fields with one designated payload Zᵢ =β X per field. Supply conversions of the **other** payloads to S. Take local names free in these conversions. Mark paid rounds on this reduction as in §46. Require that the pair binder and **every node of both designated payloads** be star-free. Nothing is required of the marks on the auxiliary slots or the stage syntax. A literal B qualifies using just the initial free steps.
+
+Every spelling in (171) has either a reduction to G I or a certified split. Here and in (172) use the §25 rule on permanent names for a comparison with no subsequent substitution. Also permit as free a whole redex which reaches a variable head with a permanent name, or a loop with a no-hit witness of §22, or one binder with such a loop as body. Indeed G I exposes a pair head. None of these tests can hold at a residual which converts to G I. The variable head stays fixed, and the loop has no weak head form even after substitutions. This is a finite certificate and gives the same rectangle argument.
+
+To verify existence, run the **early input** computation of §30. At a naked stop before the first binder, (42) applies, since the whole spelling represents a fifth image. Use a free certificate or reduce the two parts to G and I. After that first binder the head s is permanent. The naked steps to expose a field or its stage are free by the tests just given. Choose the target with its conversions by completing a join from the literal right pair, as in §16. On the route to each designated slot, take the weak head stops K M Y and A B of §30. All steps on a stage or a tail have extra operands or the corresponding loop certificate. Reaching a Zᵢ under the wrapper uses only extra operands or a permanent head a. Leave Zᵢ unreduced. Finish K and the other operands separately. Those steps may all be paid. They act in disjoint subterms and put no star in Zᵢ or on the pair binder. This proves the assertion even if those completions are very expensive. Local free names at the next split may be kept or closed by substitution.
+
+### Adding the finite test
+
+For a fixedness certificate for X test any **finite** collection of the asserted equalities and inequalities. Supply conversions to X, the named paths, certificates and substitutions. Use literal spellings with a fixed naming scheme. For masked changes supply the periodicity proof. Include comparisons both ways with X for each queried spelling. Use these to impose positive rational lower and finite upper bounds on each queried total. For each queried word include both children at every proper prefix and the addition equations. Nonnegativity suffices on the individual words.
+
+For every queried spelling supply a tree of the above splits to the greatest depth queried there, with the option of stopping sooner at a certified reduction to G I. These validation trees are only witnesses for the test. They need not themselves be included in the linear system. In particular a word on a child in one equation may have its own validation starting at that child. All these finite data exist after separation, by the existence argument above. No decision about X ≠ S occurs in the program.
+
+If rational linear elimination detects infeasibility, print the literal Fᵖ[X] against S. Let K be 1 plus the sum of the costs of **all supplied paths**, counting repetitions in the written trees. Include the paths to check auxiliary slots against S and the comparisons with X. Count ordinary steps when no parallel or free certificate is given. Take p = 10K. This is a single extra instruction of §77. There is no need to enumerate the requested numbers. As in §77 each successful print equals S by the row rule, whence X = S for that print. We have to prove separation.
+
+### Why the costs are compatible before separation
+
+Suppose P = S. Use the minimum H of §77. Only a new print at this minimum remains to be excluded. Project through its p levels. Every alternative ending on a print would have smaller mass than H. Thus X has a display with least total mass M₀ ≤ 2^(−p) H. Every queried spelling has a display of mass at most 4ᴷ M₀ by transfer from X. In fact this estimate does not require a uniform bound on the length of the other side of the comparisons.
+
+To a display D assign the following mass b_D(u) at a word u. Each leaf at address w contributes 2^|w| if u is a prefix of w, and 2^|w| 2^(|w|−|u|) if w is a **proper** prefix of u. Other leaves contribute zero. Equivalently divide a stopped leaf's mass equally at every further branch. Then b_D(ε) is the total, and the two child masses always sum to the parent. Pulling a display back by prepending reductions keeps the whole tree. In the forward transfer of §28 the only tree change is opening leaves. One opening multiplies the contribution of that leaf by **four at every word**, including words extending the leaf. Thus a transfer of cost k multiplies each b_D(u) by at most 4ᵏ.
+
+Choose for every queried V **any** minimum-total display D_V and use b_{D_V}(u)/M₀. The important point is the following local minimum property.
+
+> On the validated words at V, every display on V of total at most 4^(2K) M₀ dominates D_V coordinate by coordinate. All minimum-total choices agree there.
+
+Prove this by induction down the supplied tree. At depth zero it is just minimum total. At a gate stop a single leaf has total 1 and the stated uniform distribution. Any other tree arises as a tree shape by successive openings of this leaf and dominates it.
+
+At a split transfer the display to the finished pair. During all the comparisons used in this induction the total stays strictly below H. In detail one may add the sum of the split costs traversed on the way to the current bound in the exponent of 4. This uses at most another K. Testing a possible auxiliary slot against S costs at most another K. Thus even 4^(4K) M₀ < H suffices. Projection and prepending cost nothing. Any selected occurrence from a new print gives a display on an end below H. A selected occurrence from another old slot yields a display there and hence on S below H, by its supplied conversion. Both are impossible. This reasoning does **not** use P ≠ S or assume that the slots can already be told apart by their classes.
+
+Consequently each selected occurrence descends from the designated Zᵢ. Its wrapper travels intact, with no letter entering the payload from outside, as in §46. The pair binder and all nodes of both Zᵢ are star-free. No displayed pair binder in the transferred tree can have a star. If a leaf had opened in any round, its new pair binder would have kept a star throughout the transfer. Thus the tree did **not** change. It gives the very two subtrees as displays on Z₀,Z₁ by prepending the retained reductions. Conversely any displays on those two terms may be used at the split and pulled back to V. It follows that a minimum-total choice gives minimum-total choices on both children. Induction and the factor 2 in (173) prove the property. The same argument applies at any **requested** split, whether or not that split was the first one chosen for validation. Its child displays of minimum total agree on the queried words by the child validations.
+
+Now transfer D_V along a requested comparison to W. Its total stays within 4^(2K) M₀, so the local minimum property proves (172). The proof of (48) transfers the **same tree** both ways, by retaining each selected wrapper and using induction down the display. Apply this to the masked changes. For a substitution on an open spelling mask the free variables with Ω. The masked spelling still equals X, so is periodic. This includes substitutions which create new redexes. The gate formula and lower bound follow from total 1 at a gate stop. The splitting argument gives (173). We have a solution to a system certified infeasible. This rules out the new print at H and proves P ≠ S.
+
+If X ≠ S, no such failed finite system can occur. Take a diagonal subsequence over the countable constraints as in §77, keeping fixed finite comparisons with X for each spelling as it is included. This gives the simultaneous nonnegative values with strictly positive totals. Each word has positive mass as well, by applying the finite split or gate alternatives along it. This proves (171)–(173).
+
+### A necessary condition for any third class
+
+Assume X ≠ S,P. Starting at **any** spelling V of X take certified splits recursively, choosing representatives V_w at the nodes, V_ε = V. We can close new names with I at every step. A gate stop would imply X = P. Write p(u) = ν_V(u)/m(V). Then
+
+    m(V_w) = 2^(−|w|) ν_V(w).
+    V_w ≼ₖ V   implies   p(wu) ≥ 2^|w| 4^(−k) p(u)   for all u.             (174)
+
+The same formulas hold starting at any descendant. Every return from a nonempty path has k > |w|/2, since p(w) < 1. On some infinite branch **every segment** of length n needs k ≥ n to return to its start. At each split choose the child of smaller total, breaking ties either way. Its total is at most one quarter of the parent's. In particular all spellings of this third class cannot have a common positive lower bound for m. The class P does have one. This distinguishes a necessary feature of the full third class from a failure to find a display in one spelling. The upper comparisons in (172) and (173) also give, for i = 0,1, constants independent of u with
+
+    0 < aᵢ ≤ p(iu)/p(u) ≤ Aᵢ < ∞.                                          (175)
+
+For example take return and outward costs k,l between Vᵢ and V and use 2·4^(−k), 2·4ˡ.
+
+### Seven returns with no compatible path weights
+
+Consider the leaves C of a finite full binary tree of positive depth, supplied with return costs k_w. Set r_w = 2^|w| 4^(−k_w). Necessarily Σ r_w ≤ 1 by (174). At equality p(w) = r_w for all w in C. In fact
+
+    p(wu) = r_w p(u)                    for all w in C and all u.           (176)
+
+For each fixed w sum the inequalities (174) over u of any one length. Both sums equal r_w. This forces equality in every summand. Thus the weights for a sequence of complete codewords multiply, and a final incomplete word v contributes the sum of the r_w extending v.
+
+There is a finite check of (175) for this forced distribution. Read bits in the tree, resetting to the root on reaching w in C and scoring |w|−2k_w there. Score zero at an unfinished prefix. Run two copies starting from the root and the state after reading i. Feed the same continuation u to both and take score differences. Up to the fixed first-bit score and a bounded final correction from the incomplete prefixes, this is the base-two logarithm of the ratio in (175), up to sign. Thus (175) holds for some positive finite bounds if and only if every reachable directed cycle has score difference zero. Repetition of any contrary cycle gives unbounded differences. Conversely deleting zero cycles reduces a walk to a simple path. This equivalence concerns the forced weights only.
+
+For an explicit failure take all costs equal to 3 and
+
+    C = {000, 001, 01, 100, 1010, 1011, 11}.
+
+Here Σ 2^|w| = 64, so the total test passes with equality. Even each shorter test k > |w|/2 passes. But (176) gives
+
+    p((01)^(2n)) = (1/256)ⁿ,             p((10)^(2n)) = (1/4)ⁿ.
+
+The word 0(10)^(2n) starts with (01)^(2n). Hence the ratio for prefixing 0 is at most 64^(−n), violating (175). For the constructed operator, **at every spelling of every third answer, at least one of those seven descendants has no return of cost ≤ 3**. An upper bound of 3 suffices for the argument, since charges may be overestimated. This is a constraint on actual joins. The seven proposed prices alone are abstract data. No claim is made that they are realized by a closed term. With k_w = |w| instead, the uniform distribution meets all these arithmetic tests.
+
+### Evidence and remaining problem
+
+Run `python3 -B experiments/overnight-coupled-r2/branch_prices.py`. The [exact check](../experiments/overnight-coupled-r2/branch_prices.py) runs the six initial probes, checks both exposed fields and the three gate leaves of B(P,F[P]) with the small generators, then checks 390 cylinder identities and 2,096 single-opening comparisons. At the same leaf lengths as the example, 12 of the 24 ordered trees pass the paired cycle test at constant cost 3 and 12 fail. All pass at cost equal to length. Twelve explicit repetitions check the ratio calculation with rational numbers. The proof for unbounded lengths and the construction of the actual lists are ordinary arguments.
+
+**Gap.** No uniform price bound is known on returns from early inputs. An abstract infinite tree with m(V_w) = 4^(−|w|) m(V), uniform conditional weights and return cost |w| passes (174)–(176). To force a third answer to S it would suffice to get a contradiction to (171)–(173) using **some finite set of actual comparisons**. Merely finding a long chain of spellings in a single β-class is consistent with those equations.
