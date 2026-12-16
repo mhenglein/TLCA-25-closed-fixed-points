@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**A bound from the last input.** [§76](#76-a-bound-from-the-last-input) compares the two paths in an open program proof (55). It computes a finite linear test for the position of the last x, even with copying. A finite upper bound decides that instance. It can also exclude a last input altogether. The test is sufficient. Its completeness is open.
+
 **Several changes at once.** [§75](#75-simultaneous-equations-for-arbitrary-changes-of-parameter) tests any nonempty family of the changes in [§74](#74-when-a-change-of-parameter-returns-exactly-the-old-solutions). One additional common periodic class forces infinitely many additional common fixed classes. For projections on coordinates one operator gives the exact intersection. Two such systems with infinitely many extra answers each can have just the original fixed set in common, even if every word keeps an input. This still leaves its size open.
 
 **Weak inputs.** [§73](#73-testing-an-input-only-on-closed-arguments) removes the requirement that a changed operator produce the input. A weak point Y only needs Y A = (F Y) A for every closed A. Any program keeping S and one more fixed answer has a finite test excluding repair of any extra weak point to even a periodic answer. Getting both S and P on weak inputs already requires those inputs themselves.
@@ -5038,3 +5040,80 @@ For B empty the result is exactly F on its periodic classes, by (158). For nonem
 Run `python3 -B experiments/overnight-coupled-r2/parameter_reset.py` and the §71 check. The [local tests](../experiments/overnight-coupled-r2/parameter_reset.py) gave six probes on the original printer, 264 on updated or projected programs, 120 independent checks with unrestricted substitution, seven readings of both items, 25 delay checks, 64 ordered mask pairs, two split inputs, 16 pending and advanced steps and the noncommuting control. The initial large repeated probe exceeded a 20 CPU-second limit. The [revised probe](../experiments/overnight-coupled-r2/whole_inputs.py) skips substitution under the verified closed operator and now checks that its operand repeats an earlier whole term. A first interactive test of (163) lacked the shift import. After correction the controls pass, including the original §71 checks. These use a small printer, without proof enumeration. They do not establish any unbounded count or simulate the undecidability reduction.
 
 **Limit.** This combines two infinite sets of fixed points into precisely one single-operator problem and excludes a finite nonempty excess for arbitrary families (156). Their common part always contains every F-fixed point. Obtaining exactly two by this method is equivalent to the unresolved count for F itself. A change that can remove an unwanted *actual* fixed class has to leave (147) or leave this construction.
+
+## 76. A bound from the last input
+
+**Obstacle.** Sections 70–75 restrict how one can change the operator. They preserve all its actual answers in the finite case. Return instead to (55). We need to recognize infinite runs to exclude new answers by §36. The bound in §45 can fail even at iterated squaring. Here the number being bounded is read from argument positions. It need not fit inside the dimension of the test. The new test uses an open proof.
+
+Take T as in §33 and d ≥ 1. Write σ for replacing free x by fᵈ x. Use actual paths
+
+    T →* fᵈ U,                       T →* σ U.                               (165)
+
+These give the law with shift d. Under (55), either T reduces to fⁱ x with i < d or such paths exist. Indeed σ T = fᵈ T, and σ creates no redex. Every reduct of σ T has form σ V with T →* V. A common reduct with fᵈ T therefore gives σ V = fᵈ U′ literally. If a substituted block starts above depth d then V is a shorter chain ending at x. Otherwise V = fᵈ U and U′ = σ U. The proof uses a fresh free f.
+
+**Test.** There is a finite system of rational linear equalities and inequalities for each possible final occurrence of x in U. If all systems are empty, T cannot normalize. If they give a finite upper bound on the length of the chain, this decides normalization under (55). In either case a negative answer licenses the §36 instruction. The test allows arbitrary duplication, erasure and free uses of f as an argument.
+
+### Labels on whole copies
+
+Give every node a value in a group. In a β-step with binder label b, at each use of that variable with label a, multiply **every** label in the inserted operand by a b⁻¹ on the left. Drop the redex application and binder. Keep all other labels. With a common left multiplication by c the rule commutes with reduction, since
+
+    (c a)(c b)⁻¹ (c u) = c a b⁻¹ u.
+
+Substitution for a free variable at label a multiplies the replacement throughout by a. It commutes with left multiplication of its source, by associativity at that variable. Under a new binder leave the new variable alone. This proves the substitution composition law by structural induction. At a contraction substitution amounts to using the replacement multiplied by b⁻¹. Hence the proof of the parallel diamond in §45 works again. In the mixed case, substituting the joined arguments multiplied by b⁻¹ into the joined bodies gives the common endpoint. Each ordinary path lifts and the labelling of a normal form is unique.
+
+Taking distinct initial free group generators even distinguishes every pair of nodes still present at any one time. Their reduced words are prefix-free and end in positive letters of the original kind. Indeed the paths from b to the different operand labels u in the prefix tree are nonempty and prefix-free, since those labels and b are distinct leaves. Their first edges go back along the last letter of b. Appending these paths to a uses no cancellation at a since a ends in a variable letter, b in a binder letter. Thus they extend a leaf by a new prefix-free family, with the same terminal letters as in the operand. Different uses extend different leaves. The calculation below does not need that full distinction.
+
+### Linear tests
+
+Use invertible affine maps of the rational line as group, multiplying by composition, with the left factor acting last. A bound use has **relative label** a b⁻¹, with b its own binder. A free occurrence has its absolute label. Read U twice in (165), keeping the labels of the x's inside the inserted blocks on the right and throwing away just those extra f's and applications. Denote these readings by g,h in order.
+
+Choose any initial assignment for which every bound use of U in each reading has relative label a translation. Free occurrences need no such restriction. For each bound use j put Δⱼ equal to the translation amount in g minus that in h. At a chosen free occurrence o of x use the difference Δₒ of the two values at 0. If its two slopes differ, discard this origin.
+
+For an occurrence define r to be the number of right edges of applications on the way to it, from the root for free occurrences, from its binder body **minus one** for bound uses. Define l to be the number of left edges minus the number of descents through a lambda, from the same starting positions, with no further subtraction. Both use the raw U. Introduce one unknown mⱼ ≥ 0 per bound use in U. For a possible normal form fⁿ x we must have
+
+    Δₒ + Σ mⱼ Δⱼ = 0          for every allowed assignment,
+    lₒ + Σ mⱼ lⱼ = 0,         n = d + rₒ + Σ mⱼ rⱼ,         n ≥ d.          (166)
+
+Use the same m for all readings. These are necessary conditions, even after allowing rational instead of integral unknowns.
+
+**Proof.** Follow any normalization of U to fⁿ⁻ᵈ x. It can be used on both arms, since the extra blocks are inert and no step can cross one by using it as a lambda. In either reading the new bound uses internal to a moved operand have unchanged relative translations by commutativity of translations. Each occurrence free in that operand, even if bound above the redex, gains the translation of the use at which it is inserted. Its slope stays unchanged. Other uses are unchanged. Thus the last x starts at one o and adds a nonnegative integral combination of the original relative amounts. The coefficients count additions, including copies, and depend only on the path. The two final x labels must agree by the diamond. This proves the first equation and slope test.
+
+The same addition rule holds for r,l. On the body side deletion of a left edge and a lambda leaves both counts unchanged. For a free occurrence in the argument we remove a right edge and gain the path in the body to the use. Paths wholly internal to a copy stay the same. Thus the very same coefficients give the last line of (166), since the path to x in the normal form of U has only right edges. For example, a reading with Δⱼ ≥ rⱼ for all j gives n ≤ d + rₒ − Δₒ. A bound for every remaining origin suffices. Observe T through the bound, testing for the final x as well. Under (55) every requested next head is reached, by §33.
+
+**Finiteness.** A finite set of assignments giving a bound or contradiction already suffices. One can also compute the full linear system. Label a node by z ↦ s z + t. All slope restrictions are monomial equations in the nonzero s's with integral exponents. Enumerate the finitely many admissible sign choices. For the magnitudes use a rational basis of the nullspace of the exponent matrix with denominators cleared. Write the magnitudes as monomials in positive parameters with these basis columns as exponents. This covers all real positive solutions by taking logarithms. With rational positive parameters it gives rational instances. All offsets are now Laurent polynomials in those parameters, linear in the initial t's. Require equality of coefficients for the first equation, and for the two slopes at o. This is exact since a nonzero polynomial cannot vanish at every positive rational tuple, by induction on the variables. Use ordinary linear elimination on (166), retaining n. This procedure needs no bound on the lengths of normalizing reductions. An unbounded interval is inconclusive.
+
+### Sharing is a real test
+
+Let B = λr t.f(r r (f t)) and write C(t) = B B t. Take
+
+    T = (λr.r r (r r x)) B,        U = C(f(C(x))),       d = 1.
+
+After copying B, unfold the outer call for g and the inner one for h. This gives (165). Directly C(t) →* f(C(f t)), so T keeps emitting f. No x is lost. With **only translations** every Δ is zero. Each surviving B has its original internal differences. Each path has put x through the same t use once. The left count at x vanishes and the t use has l = 0, r = 2, allowing arbitrarily large n in (166).
+
+Instead put reflection z ↦ −z on the **two** r's of the outer call in the first abstraction, translation by −1 on the t use in B and identity elsewhere. All the uses of r inside B have relative identity, hence the two copies in the next call come from the second B with no extra action. Both outer B's have reflected t translation +1 and both inner B's have −1, in each reading. Moving the inner call in g by a translation preserves those differences. This gives Δⱼ = 0 throughout and Δₒ = 2. Thus (166) excludes a finite run.
+
+For a control put Z = λs v.s s (f v), E(x) = Z Z x and change the body of B to
+
+    (λu.f(r r (f t))) E(x).
+
+Discard the unused operand in each unfolded call. On the h side also advance the four remaining E(x) to E(f x). The same reading at the old x works, even though two other free x's have slope −1. For the other four origins use only translations, by −1 at the v use of **each** Z and zero elsewhere. Then every bound difference is zero and each of the four has difference +1. This illustrates why we test origins separately.
+
+### Exact finite answers
+
+For m ≥ 2, d ≥ 1 use
+
+    H = λy.(λz.fᵈ z) (I y),       T = (λw.wᵐ x) H,       U = Hᵐ⁻¹ x.
+
+After the common first step, expand only the first H on the g side and only the last on the h side. Thus the two paths cost four steps each. Again using only translations leaves every Δ zero and the use of y has r = 1 and l = 0. The free x has l = 0 as well.
+
+Assign scale i and zero offset to the i-th use of w from the outside, 1 ≤ i ≤ m. In H give each bound use translation by its r value. All remaining labels are identities. In every copy the relative translation of each use has been multiplied by its copy index. In U the copy indices are 2,…,m versus 1,…,m−1. Hence Δⱼ = rⱼ. Expanding H adds its index times d−1 at the argument, since the uses of y,z and the identity input contribute 1,d−1,−1. Thus Δₒ = −(m−1)(d−1). With rₒ = m−1 the equations force **n = m d**, which direct reduction confirms.
+
+### Checks and gap
+
+**Lean question.** Does moving the entire copy using the inverse binder label preserve the parallel diamond even for a noncommutative group? A temporary Lean 4.33.1 test with [the base syntax](../formal/FrontierResearch.lean) and permutations of the natural numbers checked erasure, the diamond and agreement of the outer binder labels. After making the type argument of the recursive labelling function explicit, `lake env lean -j1 --stdin` reported `[propext, Quot.sound]` for `TLCA25Gauge.Free.erase`, `Free.diamond` and `same`, and `[propext]` for `duplicate` and `inner`. This tests the reduction rule. The affine calculation and the counting consequences are ordinary arguments.
+
+The [script](../experiments/overnight-coupled-r2/terminal_use.py) checks the displayed witnesses using signed words and exact rational evaluation. Run `python3 -B experiments/overnight-coupled-r2/terminal_use.py`. It checks 431 contractions against ordinary substitution, 431 prefix tests, three overlap squares, 18 path pairs, five separate origins in the unused-argument example and 16 exact bounds. Reflecting just the first r let a bound difference −2 cancel the terminal difference. The finite control originally tried the identity step before passing the f's. The corrected checks above cover both mistakes.
+
+Run `python3 -B experiments/overnight-coupled-r2/terminal_system.py` for the [independent elimination](../experiments/overnight-coupled-r2/terminal_system.py) on the same path pairs. Instead of using the displayed assignments, it collects coefficients of each offset. A prefix of a word gives the product of the preceding slopes. For an inverse also divide by the current slope and negate the coefficient. Two multiplier monomials agree on all allowed scales just when their exponent difference is in the rational row span of the restrictions and its parity is in their row span modulo 2. This follows from the magnitude parametrization above and elimination on the signs. Distinct sign characters are independent since the sum of a nontrivial character over the finite sign group vanishes by translation. Thus grouping coefficients by these two remainders implements the full first line of (166). The script gets all 16 exact intervals and excludes all six origins on the two infinite examples. With every initial scale fixed at 1 it certifies unbounded intervals on the original example and all 16 finite ones. A cost guard stops large eliminations as unknown.
+
+This strengthens the test on the given paths. A different pair of paths or a different spelling can give a different system. I do not know whether an infinite run under (55) always has some bounded system. Even a positive answer would concern the §33 programs. It would leave the question of other closed fixed points.
