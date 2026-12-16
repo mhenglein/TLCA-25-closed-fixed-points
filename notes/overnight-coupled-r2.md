@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Reading a comparison in both directions.** [§83](#83-losing-information-in-both-directions) needs only the intersection of two computable spaces of differences. On a proof that copies an active input the individual tests fail and the joint test works.
+
 **Changing parameters.** [§82](#82-changing-the-input-without-returning-to-its-spelling) removes the literal return requirement for open systems with arbitrary updates. A closed fixed instance can only be S or P if the chosen outputs carry the next open input and the Ω instance passes a finite predecessor check. The check holds for systems reducing openly to an F unfolding. The general join problem remains open.
 
 **Exactly two with a literal cycle.** [§81](#81-two-answers-for-every-literal-input-cycle) gives a single operator passing §8. Among fixed classes that can return to a written input through a finite cycle of reductions in one chosen field at a time, exactly S and P occur. Costs are unrestricted. It also covers some proper right reductions by (183). Existence of such a cycle for every class remains open.
@@ -5689,3 +5691,66 @@ Set all weights in the last operand t to zero, the others to one. The exteriors 
 Run `python3 -B experiments/overnight-coupled-r2/zero_register.py`. The [control](../experiments/overnight-coupled-r2/zero_register.py) uses the two padded sizes from §81. It checks 12 probes, 128 labelled contractions, 36 finished fields, 3,968 exterior nodes, 16,220 columns with 36 retained, four impossible positive columns and 32 projections with the masked parameter. The general proof, especially the simultaneous inheritance and exemption argument, is for review.
 
 **Remaining gap.** Even allowing arbitrary updates at zero weight does not yet turn a general join with F[X] into a test of this kind. In particular a right step can change syntax that is later needed at a pair head. The register argument does not place such a step outside (187).
+
+## 83. Losing information in both directions
+
+**Obstacle.** A right step that duplicates a term can give two letters the same right reading and different left readings. Section 82 can ignore an unused register. Here even a letter actually needed to get the first pair is allowed to have conflicting readings. The new condition tests which differences can persist under **both** directions of comparison. The count outside this wider set of proofs remains open.
+
+**Result.** Keep everything in §82 except the condition λN = 0. Use the columns retained by (187). Compute two increasing sequences of rational subspaces starting at zero,
+
+    N⁺_{j+1} = {D v : A v ∈ N⁺ⱼ},         N⁻_{j+1} = {A v : D v ∈ N⁻ⱼ}.
+
+It now suffices to require, at stabilization,
+
+    λ(N⁺ ∩ N⁻) = 0.                                                         (191)
+
+In particular neither individual space has to be killed by λ. One can take B to be the number of letters in R, using this smaller number also in the predecessor test and the extra splits. The count is again exactly two under the resulting hypothesis. The operator can also accept larger choices of B.
+
+### Proof
+
+Use the instruction of §82 with (191). Until the periodicity argument the only needed inequalities are the comparisons of widths and positivity at the exteriors. Suppose P = S. As before they give an infinite sequence of small displays, one per comparison. Let eₖ(n) be the vector of ordinary top letters at depth n on the selected route in display number k. Use the vertex alphabets of §82, including the single letter for each vertex's data. Write lₖ(n) = λ eₖ(n). The subscript k counts actual comparisons, **without** taking it modulo the cycle length m. We have
+
+    eₖ(n+1) = D v,     eₖ₊₁(n) = A v,     lₖ(n+1) ≥ lₖ₊₁(n),                (192)
+
+on retained columns, with strict inequality if the first comparison from this display opens a leaf at depth n+1 there.
+
+For fixed k compare the two chains beginning at eₖ(n+m) and eₖ(n). Their ends after n+m and n comparisons agree, since the roots depend only on the vertex. Just the last n comparisons can be aligned, so this observation alone does not give a difference in N⁺. Instead pass to the quotient by N⁺ as in §81. There is a linear J of dimension at most B such that
+
+    [eₖ(n+m) − eₖ(n)] = Jⁿ (Jᵐ−1) [r_{k+n}].
+
+To see what happens in this quotient, use the **vectors** at large depth. They are eventually periodic with period m for the same reason as in (182), since a₂,t themselves repeat along the route after the second use of the half. Hence the displayed difference vanishes for all sufficiently large n at fixed k. Invertibility of Jᵐ on the stable image now gives
+
+    eₖ(n+m) − eₖ(n) ∈ N⁺        for all k and all n ≥ B.
+
+In the opposite direction take a single threshold K for periodicity of e₀ alone. For k ≥ K the vectors e₀(k+n+m), e₀(k+n) agree for every n ≥ 0. Compare them forward through k applications of (192), subtracting the two witnesses v at each step. Thus
+
+    eₖ(n+m) − eₖ(n) ∈ N⁻        for all k ≥ K and all n ≥ 0.
+
+Consequently lₖ(n+m) = lₖ(n) for k ≥ K and n ≥ B. We still have to account for the possibly different values on **different** visits to a vertex. By (192),
+
+    lₖ(n) = lₖ(n+m) ≥ l_{k+m}(n)          (k ≥ K, n ≥ B).
+
+For each residue of k modulo m and each n from B to B+m−1 this is a nonincreasing sequence of nonnegative integers. All these finitely many sequences stabilize. By periodicity in n, for all sufficiently large k there is equality simultaneously for every n ≥ B. Each of the intervening m comparisons is then an equality. In particular no opening at depth greater than B is possible after a sufficiently late time. To cover depth B+1 take the last comparison of such a chain. No effective bound on the time of stabilization was needed.
+
+The route depth now decreases until it is at most B, and remains at most B. The open extra splits of §82 apply on the next return to vertex 0. This proves separation. Their availability at a third class uses just the earlier pointwise domination and (190), so the conclusion follows.
+
+### An actual duplication
+
+Put πᵢ(t) = t Kᵢ with K₀,K₁ the two selectors, J = λu.I, and use the following syntax with F written as the abstraction containing its labels.
+
+    t = (λv.⟨v,J v⟩) I,                Q(t) = ⟨π₀(t), J (λz.π₀(t) z)⟩,
+    H = λr t.π₀(t) (F (r r Q(t))),     V = H H t.
+
+Write H′ for H after contracting J in Q. On the right reduce the written t once and shorten both halves, obtaining
+
+    U = H′ H′ ⟨I,J I⟩.
+
+On the left expose the pair by head steps. Finish the initial gates. In each payload shorten the two recursive halves and reduce Q(t) to ⟨I,J I⟩ by projecting twice, contracting I z under the binder while leaving J in place. This gives U in both fields, proving fixedness. Charge all left steps.
+
+Let x be the body letter of the I supplied for v in t. It occurs in the first pair word. At the body positions of the two copies in U both α columns are x. The first δ column is just x. The second is x plus the application and z in π₀(t) z, with a star. These two columns are retained. Their difference shows that **no** weights with strictness on the marked column can kill N⁺. But the two extra letters are absent throughout A because shortening H removes them. They occur in no other retained δ column. In fact these are the only duplicate right columns among retained ones. All other retained columns are distinct singletons. Thus N⁺ has dimension one and intersects im A only at zero. Since N⁻ lies in im A, (191) holds.
+
+Give weight 5 to nodes in H H and 1 elsewhere. For clarity, the right readings in the two shortened halves are reproduced with equal widths from copies of the second H in the payload, apart from extra prefixes on their roots. The new pair and J syntax in the register come from H and dominate the corresponding right words in t. Each of the two I binders on the right has two unit letters. On the left the first is reached by projection with a host application prefix, the second is the binder of λz. All remaining comparisons are single letters or those described at x. The charged shortening sites in the halves are outside the retained columns. Among the retained columns only the indicated second body has a top star, with strict increase. This is a gain for the **given charged proof**, without a claim that other proofs of this V fail earlier tests.
+
+For a negative control remove J at both places, use π₁(t) in the second item of Q and put π₁(t) around the F call as one more identity. Do not shorten either half. Both copies are now active, and both contribute x to the root. The two extra letters on the left survive in A this time. Write u for their sum and u′ for the corresponding sum in the second H. The first ambiguity creates u and the ordinary recursive copies send u to u′. Thus u,u′ belong to N⁺. In the reverse calculation u−u′ comes from equal readings of the two copied halves. The difference of the two body columns can also supply −u on the D side with zero on the A side. Combining this with the columns sending u′ to u′ shows u′ ∈ N⁻. Hence (191) fails with the displayed weights. The control is itself fixed. No negative result on its class follows from that failure.
+
+Run `python3 -B experiments/overnight-coupled-r2/two_directions.py`. The [comparison](../experiments/overnight-coupled-r2/two_directions.py) runs both programs at both decoder sizes and on both fields. The dimensions of N⁺, N⁻ and their intersection are (1,6,0) with J, (2,10,2) without. The weights fail on each individual space in both examples. The fixture checks 12 probes, 146 labelled contractions, eight finished fields, 32,560 column comparisons, 128 retained comparisons and eight strict columns. An earlier test script tried to consume the entire application spine at a field, and the first unused-argument test projected J I. The current paths contract the correct prefix and project the retained I. These are ordinary proofs and finite controls on one choice of paths.
