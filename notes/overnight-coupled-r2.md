@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Between two openings.** [§87](#87-two-intermediate-steps-between-required-openings) forces two intervening contractions with specified argument and result transmissions on paths raising the integer of §86. Two literal contractions of the gate with enough steps between them can fail this test.
+
 **Which redexes must be contracted together?** [§86](#86-which-simultaneous-reductions-can-increase-a-depth) uses one periodic route with both fields. For a separate operator passing §8, every third class would need a simultaneous integer assignment on all spellings. At each phase at most one old redex can raise it individually. A prescribed set must be developed to raise it in parallel.
 
 **One route for all joins.** [§85](#85-a-common-route-on-which-a-right-step-must-survive) shows that a third class forces an infinite route along which every fixedness comparison at the chosen spelling has a right step with surviving copies at all depths. Both fields and all powers are tested together. Survival alone can be caused by unused data.
@@ -6028,3 +6030,75 @@ For a negative control swap b,y in Y, the arguments to f correspondingly, and th
 Run `python3 -B experiments/overnight-coupled-r2/opening_sets.py`. The [check](../experiments/overnight-coupled-r2/opening_sets.py) uses the two small padded printers, with 12 ordinary and diagonal probes, 808 labelled contractions, 124 parallel subsets, 258 surviving origin checks and 10 full openings. The duplicate test gives eight choices at the two sizes and orders, two forced pair exposures and two restored gates in the changed order. The universal facts about the printer, earliest depths and arbitrary reductions are ordinary proofs for review.
 
 **Gap.** This version keeps the selector conclusion by (203). It does not claim the late width instructions of §§81–85 for the same F. For a third class we now need genuine possible sites of positive cost compatible across all proofs at every spelling. No such class is supplied, and no general contradiction is known.
+
+## 87. Two intermediate steps between required openings
+
+**Obstacle.** Two actual contractions of G I in one path need not account for two levels. Even the first contraction affecting the second, with time for all the intervening steps, is insufficient. We show what must be transmitted, and which original applications and binders must be used. This adds a finite test to the *same kind* of periodic construction as §86.
+
+### Test on an ordinary path
+
+Use the period a and phases p of §86. Use ordered single β-steps, even inside the development of a chosen parallel set. At a step record the original application and operator binder numbers in the starting spelling V. The following two links between steps are computed without knowing whether any fixed term is P.
+
+At a chosen earlier step put the signal A on the root of the argument before substituting it, and R on the root of the result. Start with no other signals. At variable replacement join the signals of the occurrence to those at the root of its replacement. At every subsequent contraction send the signals of the operator binder both to the argument and to the result, and those of the application to the result. Use union. An A or R link means that the corresponding signal reaches the **operator binder** contracted at the later step. The two links can hold together.
+
+**Theorem.** The operator can retain §86 and require the following at **every** ordinary path V = V₀ → V₁ → … → Vₙ between spellings of a third class, at each phase p.
+
+Select in order some of its steps, according to a prefix of the repeating pattern
+
+    Q, I, D, Q, I, D, Q, … .                                                (206)
+
+Here Q means the opening at G I, I means a contraction using the identity, D one using the normal half D of (39). These are roles of **residuals**, not assertions of literal redex shapes on the given path. Every Q must be a paid possibility. Free certificates may be used on the other two roles.
+
+* Through each prefix ending at Vⱼ, the number of Q's must be at least h(Vⱼ,p) − h(V,p). In particular a rise of r ≥ 1 requires at least 3r−2 actual steps.
+* Require these links on every two successive selected steps.
+
+      Q to I       A
+      I to D       both A and R
+      D to Q       R                                                           (207)
+
+* The same finite choices of source numbers below must work on all paths starting at V. Every pair in K(V,p) must be possible for the first Q when a Q is required.
+
+More precisely supply at each (V,p) a nonempty set of numberings of **all** nodes of G I by nodes of V of the same kind, variable, application or binder. Their outer application and operator binder pairs must give exactly K(V,p). They need not be one-to-one. Supply also a single common offset modulo m = |a|. For **each** such numbering there must be a selection as above with the following readings.
+
+Start with its numbered G I. Read the indicated redex's application and binder at each selected step. For Q open the gate and take the next indicated child with the ordinary label exposed, giving I D₁ D₂ I. The two D's may have different numberings. The first direction to take is the letter of p indexed from zero by h(V,p) plus the offset, modulo m. Advance the direction by one at each Q. For I take I D₁ to D₁. For D take D₁ D₂ to the numbered G of the next G I. Always copy origins literally. At each step the two numbers so read must be the ones recorded in the actual path at the selected step. In particular every I uses the identity number of the initial leaf. After the first Q and I and D the next G contains copies of the same second half D₂ at all its D sites. The second Q binder still comes from D₁. Starting at the third Q all D and Q binders come from D₂. The eventual list of pairs in (206) repeats with period 3m.
+
+At any prefix where the number of Q's equals the required difference, finish any pending I and D roles to the next G I for a **comparison only**. Its numbering must be in the image of the supplied set at (Vⱼ,p) by origins from Vⱼ to V. Keep the actual pending call for the next step of the selection. This includes prefixes before the first Q.
+
+### The transfer with pending applications
+
+Use the same printer instruction as (204), with the extra clauses included in the finite consistency tests. Each term in a finite path has a conversion to the tested X. All its phases and prefixes can be included. The new choices range over finite sets once the spellings and the bounds on h differences are supplied. The instruction does not have to find actual displays on those terms.
+
+In the separation proof use the actual minima d from §86. For the offset take d(X,aaa…) modulo m, and for the numbering sets take all the leaf readings in minimum displays. Fix one such display on V and transfer it down the entire path. Change only the handling of an opened leaf. Take the next field and expose its ordinary label, **without doing any work in its recursive call**. That call is exactly I D₁ D₂ I, with closed normal halves and identities. Until it reaches the next G I its only possible contractions are the I and then the D of (206), in order. A projected step elsewhere cannot supply any of their operands or change their contents. Completion of a list can leave this slot alone, by the intact wrapper.
+
+Thus at each given step its residuals at this one site either do nothing or take **one** of the indicated redexes. There is at most one old redex there and its successor is new. Record that step in the second case. At any point finishing the pending I and D for a moment gives an actual display whose depth is the starting depth plus the number of openings. This proves the prefix inequalities. At equality the leaf is a minimum one, giving exactly the required comparison of numberings. A residual application with an immediate binder keeps both names throughout its travel. This proves the reading test. The changes to the definition of a display used here are just a way of doing the projection. The original minimum in §86 uses actual G I leaves.
+
+### Why the links reach the original path
+
+Here the distinction between the two transmissions matters. To compare the reductions mark the binder of the earlier step just before contracting it, in a third colour T. A binder carrying T sends A to its argument and R to its result. Already present A,R pass to both. In applying this rule consume T at that binder. All unions at the roots of applications and at variables retain every colour present, including T. On the actual path this has exactly the effect of the stated signal test.
+
+This extends the bit argument in [§35](#35-recognizing-an-infinite-run-from-two-head-steps). Raising a root by a set of colours commutes with substitution and with parallel steps when done on both sides. Substitution at the root of a variable is union, so substitution composition holds. In a contraction the binder colours determine two fixed sets to put on the argument and result respectively. Root colours of the application are joined only to the result. Consequently the parallel squares work with these colours. In particular one can use the same residual projections as for the undecorated paths. Across a step in an argument the corresponding steps on copies use the substituted colouring, and across a body step use substitution composition. At a common contraction both use precisely the same binder colours. This also follows from the diamond with the mixed redex case proved by substitution, as in §45.
+
+Begin the comparison at the earlier main step with its new T. Lift the path to the current display with this colouring. Its residual in the selected call has T on the immediate binder. A surviving old redex never separates that binder from its application. In particular an exterior substitution can colour the **application** at the root of a whole inserted redex but cannot add anything to the binder one edge below. This fact applies in both directions when comparing the binder colours of a step to those of a surviving residual.
+
+At Q the supplied identity gains A, so the I about to be used has A. At I, the first D obtains A as its argument and R as its result, since the identity returns that very argument. At D the next operator binder, the second lambda of the half, obtains R as the result. The displayed cuts of (39) do not apply that binder or the identity prematurely. In each case the next selected redex therefore has the indicated signals on the projected side. Its immediate binder already had these signals on the actual path, since it projects as a residual. This proves (207), including when the intervening exterior reduction duplicates the earlier redex. The T used in different tests starts afresh. There is no assumption that different copies have independent signals.
+
+This proves consistency before separation. After separation take finite systems and the same countable compactness argument as in §86, now including the numberings and offset. This proves the theorem. One consequence concerns **any infinite reduction** on a third class along which the integer at a phase is unbounded above. For every supplied initial numbering it has one infinite subsequence with (206)–(207) and the indicated repeated origins. Indeed all finite prefixes admit choices, including all prefix conditions. Use finite branching and unboundedness to see infinitely many Q's. Such a reduction exists from every spelling. Join with its literal m-fold unfolding to obtain an increase of at least m by (201) and monotonicity, and repeat.
+
+### A six-step failure
+
+Use J = G I and Z its opened pair, with G the normal operator of (39). Put
+
+    C = (λx.x (λu v.G) I) J,
+    H = λr t v.⟨L₀(r r C v), L₁(r r C v)⟩,        X = H H Z I,        U = H H C I.
+
+In C contract J **first**, then the outside step, apply the pair to its constant branch, take both discarded arguments and finally contract G I again. These are six steps to Z. The two G I steps are the only paid possibilities needed, since the outside binder has its own variable head, the pair binder has a variable head and the branch binders are vacuous. They are actual G I redexes. The second operator inherits R from the first via the pair binder and constant branch. It inherits no A. The argument signal is confined to the two fields, both discarded, and no other operator on the six steps has received it.
+
+Both immediate inputs at X are U and the same is true at U. Since C →* Z this proves fixedness. For a = 01 the six steps inside U back to X would need two Q's by (201) over the two successive early exposures. They have time for both intervening steps. There is even a chain of four transmissions if their sorts are ignored. But there is no first A link and (207) fails. This is a check on the proposed path. Other tests already exclude this example, including the repetition at U. It shows the difference between the two necessary path checks without claiming that these tests alone classify all solutions.
+
+### Reproduction and limit
+
+Run `python3 -B experiments/overnight-coupled-r2/opening_flow.py`. The [test](../experiments/overnight-coupled-r2/opening_flow.py) uses the two small list sizes with 12 probes. It checks 118 contractions against ordinary β, 136 required transmissions, 40 periodic origin comparisons in (39) and both six-step failures. The first program tried a one-argument register with a helper exposing two. The fixture now uses the extra identity input shown above. The full universal printers are not executed.
+
+The temporary Lean question was whether the three colours give a parallel diamond with distinct maps from the binder to the argument and result. With the base syntax, Lean 4.33.1 on `lake env lean -j1 --stdin` checked erasure and the diamond with `[propext, Quot.sound]`. The identity receives both signals, an erased argument gives only the result signal and a duplicated input puts the argument signal on each copy. These three controls used no axioms. Combined input SHA-256 `81e50c7d0bda902c75a152af7270160065bc3faf7c0cf10214f63c703ce5790e`. This does not check the selection of residuals, the printer or the fixed-point count.
+
+**Gap.** The theorem forces specific transmissions and repeated origins even on reductions with arbitrarily much extra work. It still permits a hypothetical sequence of openings that stays hidden on the early computation below every finite depth. It supplies neither an example of a third class there nor a bound excluding such a sequence.
