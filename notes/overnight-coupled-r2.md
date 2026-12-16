@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One choice for all future proofs.** [§92](#92-one-history-for-all-later-choices-of-proof) bounds the entire ordered histories on 29 sites of the protected call. The same histories must respond to every later choice of comparison. Replacing an identity with a fresh copy from its own original site can fail even when every origin number agrees.
+
 **Gains that cannot reach an output.** [§91](#91-can-the-signal-ever-reach-a-pair) removes even genuine protected calls running inside unused data. A stream can exceed all three previous rate tests by arbitrarily much. Its host fails after the indicated positions are excluded.
 
 **Both signals on one binder.** [§90](#90-two-signals-at-the-same-binder) uses a minimum and gives a finite game on the comparison. One extra binder allows all the ordered transmissions in §89 with common endpoints, yet fails the joint test.
@@ -6365,3 +6367,92 @@ Mark the whole initial C(P). No mark reaches any split exterior. Until the final
 Run `python3 -B experiments/overnight-coupled-r2/output_sites.py`. The [test](../experiments/overnight-coupled-r2/output_sites.py) uses two printer sizes and e = 1,2. With 12 probes it checks 268 labelled steps, another 248 with joint ranks, 40 register loops and all four restricted failures. It excludes 160,804 positions and retains 51,472 across the four comparisons. A control attempts to discard just the second D binder in P. That site is absent from the first exposed pair binder but becomes the first D binder at either recursive input and contributes at the next opening. Condition 2 rejects all four proposed exclusions.
 
 This removes a source of arbitrarily large spurious gains on a tested proof. A site feeding the exterior of a list can still pass the test without supplying any actual opening. It remains to control sites that could reach a pair at some arbitrarily late stage.
+
+## 92. One history for all later choices of proof
+
+**Obstacle.** In §§89–90 the walks or strategies may be chosen separately for each proposed comparison. Even the origin numbers of §87 lose the history of a copy before it is used. We give a rule with **one initial choice** that has to work against all changes of comparison made later. The data at a given spelling, phase and excess depth come from a computably finite set. Excess depth is not bounded uniformly. We use only 29 positions of the protected syntax, regardless of the size of the list programs.
+
+### Ordered histories
+
+Number every node of a spelling separately. Write a history as a finite word of numbers and single bracket symbols A[w], R[w], with w itself a history. Start each node with its own number. At an application with history a and operator binder history b put
+
+    A[b]      before the argument history,
+    a R[b]    before the result history.                                      (219)
+
+At variable replacement prefix the occurrence history to the replacement root. These are **words in order**, without idempotence. Every node word ends in a number. Morphisms replacing numbers by nonempty histories act within all the brackets too.
+
+The diamond and residual arguments of §§48 and 87 apply to (219). Prefixing is associative and a prefix on an application prefixes the result only. This gives the substitution and prefix laws used in the parallel square. Substitution for numbers commutes with reduction. At a surviving redex the **whole binder word** at the projected step equals the binder word at the original step. A prefix put on a copy of the redex is on its application, not on its immediate binder. We will never assert the corresponding equality for the entire application word.
+
+At G I start on the prescribed direction of the periodic route and continue by Q,I,D as in §87. Call a site of this G I active if its initial number occurs anywhere in one of the future **operator binder** histories, including inside brackets and including the current Q. The following description gives exactly the active sites.
+
+* Take the G binder, the I binder and its variable, three sites.
+* In the first selected payload q D₁ D₂ q take the two occurrences of q and the first two applications. Also take the first two binders of each D, eight sites in total for this item.
+* For a payload q r r q in a half take the four variable occurrences and the first two applications. Do this in D₁ only for the **next** direction and in D₂ for **both** directions. This gives eighteen more sites.
+
+Indeed write b for the current G binder history, z,v for the binder and variable of I, h,j for the first and last q, a₀,a₁ for the first two applications and u,w for the first two binders of D₁. For one turn the I and D readings and the next G and I binders are
+
+    i = h A[b] z,                       d = a₀ R[i] v A[i] u,
+    b′ = a₁ R[d] w,                      z′ = j A[b] z.                       (220)
+
+The body of I retains v. The new selected call comes from the indicated payload of D₁. In its two r positions with histories s,t the inserted D₂ binders now have outer words s A[d] u₂ and t A[d] u₂, where u₂ was its first binder history. The interiors of D₂ are copied unchanged. This proves sufficiency of the list. It also shows that each named site contributes. In particular the last q is used at the next identity. The second r supplies the next second half whose root is then used via a first half. From the third selected call onwards the interiors come from D₂ and the next m choices visit both directions. The first m+4 complete turns suffice. Alternatively compute the least active sets by adding the three immediate binder supports and taking preimages from the next phase at each turn. This computation terminates on finite sets.
+
+Thus at any given phase, assigning one history to each of the 29 sites determines **all** subsequent binder readings and the new 29 histories after any number of turns. Write Φᵗ for the latter operation with the phase understood.
+
+### The requirement
+
+**Theorem.** An F retaining §§86–91 can require the following simultaneously of any third fixed class X. Use h and the common offset as before. For each spelling V of X, phase p and nonnegative integer e, supply a **nonempty finite set** of lists L of 29 histories over the node names of V. Use the direction of p at h(V,p) + offset + e modulo m for the start of (220). Think of e as additional depth above the minimum. At e = 0 the lists can also be taken with the full origin numberings of §87, consistent on every last letter.
+
+At **each** such list allow an arbitrary next comparison, chosen after L. From V use ordered β steps, either going straight to U, or reaching a finished split as in §88 and selecting U in the next field. In the second case take the payload in direction p₀ before any further work. Write k = 0 or 1 respectively and let p′ be p shifted by k. Further reductions or splits can be taken as new moves. Give also a right path W →* U with W a spelling of X. Denote by δ,α the two substitutions for the numbers of U given by its left and right histories respectively.
+
+There must be a response as follows.
+
+1. Select in order a prefix of (206) on the supplied left steps, allowing an empty prefix. Use the readings of (220) from L. At each selection the **exact operator binder word** of the step, calculated from V, must agree. Q can only use a paid possibility. Let t be the number of Q's. Finish any pending I and D for comparison, making t complete turns. Require
+
+       e′ = e + h(V,p) − h(W,p′) + t − k ≥ 0.                               (221)
+
+2. Give histories J over the names of U on the new active sites. They must satisfy literal word equalities and membership
+
+       δ(J) = Φᵗ(L),                 α(J) belongs at (W,p′,e′).                (222)
+
+   Each history and each inner bracket word must end in a number. The phases match by (221). The new list must again work for **all** next choices. If no right path is needed, use W = U with identity α.
+
+In particular it is not enough to realize all individual cycles by unrelated choices. Any sequence of moves can be requested, with different spellings and joins, and with pauses at ordinary reductions. The initial histories never change retroactively. For example a forward split with no opening and no right reduction can only replace the 29 words by preimages under the specified substitution. Their total number of symbols cannot increase. On an infinite chain of such splits, eventually every number actually used in these histories must therefore be replaced by **one number alone** in each comparison. This last assertion concerns the active positions only.
+
+### Finiteness and proof
+
+First work under P = S as in §86. On a spelling with minimum d(V,p), take the actual site histories from **all** displays of depth d(V,p) + e along p. A display at every such depth is available by deliberately continuing the minimum through e openings. The depth offset is the same as in §87.
+
+Here is a finite bound on these data. Set a multiple l of m strictly larger than e + m + 4. Supply a fixed join
+
+    V →* Z ←* Fˡ[V]
+
+using literal pairs. Include the l free splits, so the minimum on the right is d(V,p) + l. Accordingly on the path from V to Z every one of the proposed displays has to open at least l−e times. Project that path without finishing pending applications early. All three binder readings for the first m+4 turns occur **literally** in its finite list of contracted binder words. This uses the §87 projection with (219). Every active word thus has size at most the largest size in that list, counting all letters and brackets recursively. A number can only be enclosed or concatenated, never cancelled. Take the bound to be at least one. The path and bound are independent of the unknown minimum. The same bound works after separation by including this particular finite comparison in the tests. Joins exist for all spellings and can, for example, be chosen by a fixed proof enumeration.
+
+Transfer an actual display down the requested left steps, recording the residuals and finishing any pending call at the end. Its terminal histories now read Φᵗ(L). At a split it must go through U by the depth margin below. Read the rest of this display with fresh letters on U to obtain J. Prepend the right path. The exact calculations of labels within a selected slot, where exterior prefixes do not enter, give (222) by substitution of words. The depth on W is d(V,p) + e + t − k, proving (221) and the indicated excess. These are simultaneous facts for the same actual sets at every requested spelling. At zero excess take the origin numbering of the same leaf, giving the §87 choices with the prescribed last letters.
+
+To implement the instruction, request finite pieces of these conditions together with the finite systems of §§86–87. Include the bounding joins, comparisons used to bound h and all relevant phases and powers. For a given incoming excess and move, possible t are bounded by the number of left steps and differences of h are bounded by the joins. Thus one needs only finitely many outgoing excesses, with their bounds. In (222) J itself has size bounded site by site by Φᵗ(L) since δ is nonerasing. Enumerate finite candidate sets and responses. One can impose membership conditions on a finite list of moves without imposing any further moves at the target unless requested.
+
+For a certified finite contradiction print Fᴺ[X] against S on both lists. Use N as in (204) **increased by the largest excess in the finite test**, including the target excesses. In K₀ count all supplied paths, including the bounding joins. In the separation proof (205) then allows every transfer used above, with its additional excess, and still excludes any auxiliary or new end by the same margin. For the arbitrary split of a move we allow actual openings, with no star test. The free splits of the bounding powers give the asserted minimum equality by (201). Hence the actual sets would contradict the certificate. This proves separation. For a third fixed class every finite demand is satisfiable or the corresponding link would give X = S. Use the finite bounds and the countable compactness argument of §86 to get the stated simultaneous sets. The proof does not produce a finite display of X itself.
+
+### Reusing the number while replacing the identity
+
+Here are two genuine paths with identical readings of the **origin numbers** at every turn. One violates the history requirement. In D,G of (39), change the last operand q of each recursive call to t. Keep its leading q and both field gates q unchanged. More precisely put
+
+    Dₜ = λr q.⟨M₀ᑫ(q r r t), M₁ᑫ(q r r t)⟩,
+    Gₜ = λq.⟨M₀ᑫ(q Dₜ Dₜ t), M₁ᑫ(q Dₜ Dₜ t)⟩,       T = (λt.Gₜ t) I.
+
+Compare with the protected spelling (λt.G t) I. In each case the first step supplies one source for all identities. In the changed version it supplies that identity separately throughout the body. Write V = G[I] I with [I] denoting t := I. The pending call is I D[I] D[I] I and it takes two steps to V. Thus T is fixed.
+
+In either spelling take the first step, then four turns of Q,I,D down the chosen route. Work directly in the next payload under the field gate. The finished endpoint can be split freely four times to the exposed input V (or G I in the protected case), by finishing the gates and retaining both payloads at each level. In the unchosen fields use the respective pending calls, with their conversions. Thus the path needs at least four Q's by (201) and monotonicity at the first step. The first step in the changed version is free. The operator λt.Gₜ t reduces to a normal form differing from G at a bound occurrence in an inserted half, as in the mismatch test of §21. In the protected control start the count **after** the first step if necessary, keeping the labels computed by it. The two steps inside a pending call have further operands and cannot supply Q. In the changed version all four Q's must therefore be taken at precisely the indicated steps. The intervening I,D steps are forced.
+
+The last number of each history is unchanged between the two runs, on all selected applications and binders. The source positions have the same shapes before the initial substitution. In one case the last q passes the I on, in the other its replacement t already supplied a copy from the same site. All applications and all half binders come from the corresponding positions. This gives agreement by induction on the turns. The individual argument and result links are present too.
+
+Count A brackets **at the top level only** in the history i of each indicated I. At the l-th I, starting at one, (220) forces at least l such symbols. One comes from the current h A[b] z and each previous turn contributed another by the update of z. In the changed spelling every indicated I has just two. One comes from supplying t initially and one from the current opening. The copied halves keep that same one earlier bracket in their interiors. Thus even the third I is impossible. In the control the counts are 2,3,4,… . This example compares the necessary history and origin tests on the given path. The changed operator also permits other exclusions by shape.
+
+### Reproduction and limit
+
+Run `python3 -B experiments/overnight-coupled-r2/binder_history.py`. With two small printers and two routes the [check](../experiments/overnight-coupled-r2/binder_history.py) verifies 212 steps, 72 matching origin pairs, 48 ordered comparisons, 1,488 evaluations of word substitutions restricted to active sites, and 12 probes. It computes the active sets from the transitions and checks size 29 for the protected calls. The finite bound for the full construction is the argument above.
+
+The temporary Lean question was whether the ordered two-bracket rule still has the labelled diamond and whether the I update really retains the old argument brackets. Lean 4.33.1 on `lake env lean -j1 --stdin` with the base syntax checked erasure and diamond with [propext, Quot.sound]. The top-level A count law, the identity substitution formula and the order distinction used [propext]. Combined input SHA-256 `d1702f9d107adf136761292ea8ca9662586194ba94e1591776c5167d8f270e29`. The transfer, bound and consistency theorem remain ordinary arguments.
+
+**Gap.** We can now ask one finite list of histories to answer every later proof. The bound is local to a spelling and excess. Even if the same histories pass through an infinite sequence of early inputs, they need not be the history of a genuine gate at any finite input.
