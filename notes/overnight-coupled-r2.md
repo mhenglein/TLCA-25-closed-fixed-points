@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**All visits before the last input.** [§80](#80-counting-every-visit-before-the-last-input) gives a word equality for finite answers in §33. Four letter counts exclude an infinite computation from the finite case even when the terminal test allows every length. A two-output example shows the limits of the new equations.
+
 **How long a proof can pass.** [§79](#79-following-an-identity-past-arbitrarily-many-openings) gives actual β paths whose first failure of the allocation test occurs at depth 2k+1 for arbitrary k. A count at the first two bracket depths also excludes a variant which funds every history of its supplied move.
 
 **Path weights at every spelling.** [§78](#78-comparing-every-binary-path-across-spellings) strengthens the selector survivor of §77. A third answer must have positive weights on every finite path, consistent with every certified split and comparison. There is a branch on which every segment of length n costs at least n rounds to return. On another test, seven proposed returns fail even though their total weight passes.
@@ -5399,3 +5401,84 @@ The independent #150 check also supplied the following useful simplification of 
 Run `python3 -B experiments/overnight-coupled-r2/late_binders.py`. The [fixture](../experiments/overnight-coupled-r2/late_binders.py) with the small generators checks six probes, 204 labelled contractions, 12 actual openings with all 12 application letters reaching the root, eight fields, 36 arrows and 225,688 letter inequalities at the two shallow depths for k = 1,2. It checks the four horizons and 22 pair words of P. On P the two shallow counts stay constant even as the two deeper counts grow. I also replayed the independent five, six and delayed arithmetic controls. The statements about arbitrary k, survival through arbitrary reductions and separation are ordinary arguments. The independent check covered the earlier linear controls, not these new proofs.
 
 **Gap.** A new print can take over the selected route when it has access to the identity source. Also, the two shallow counts can stay bounded in a surviving component. The next question is whether a component with bounded shallow counts must carry the **whole** protected call. No inference to a third closed class follows from a feasible allocation.
+
+## 80. Counting every visit before the last input
+
+**Scope.** Return to (55) and the two arms (165). This test counts every use of the operator and the input and also every step that gets erased from a path to the last x. It can rule out normalization when (166) allows every positive length. Thus it can enlarge the collection in §36. This tests open presentations of some candidate answers. There is no hypothesis that every closed answer has such a presentation.
+
+### A word equality
+
+Use the call-by-name machine of Jean-Louis Krivine, [*A call-by-name lambda-calculus machine*](https://www.cse.chalmers.se/~coquand/TSUG/Krivine.pdf#page=7), pp. 7–8 of the linked manuscript, execution rules and Theorem 3, consulted 16 December 2026. Use single binders. Add two instructions for the two free names. At each step write down the visited syntax node.
+
+* An application saves the operand with its environment on a stack and enters the operator.
+* A lambda takes one saved argument, binds the parameter to it and enters the body.
+* A bound variable goes to its saved argument, with that argument's own environment.
+* A free f emits one output and takes the sole stack argument as the next program. A free x stops at empty stack.
+
+Start at U in (165) with empty environment and stack. In the case T normalizes to fⁿ x, U normalizes to f^(n−d) x. The run has the specified arities and terminates, by weak head normalization successively at those unary outputs and the last x. In particular all references to the run below concern a proposed **finite** answer.
+
+Give the nodes of T distinct letters. Use (86) on the two paths in (165). On the first arm concatenate the words on each application then its free f, in order through the first d layers. Call the result P₀. Let g give the remaining word on each node of U. On the second arm let h give the corresponding word on each node, using for an x the concatenation of **all** words of its substituted block fᵈ x, applications before their operators. If τ is the visit word on U then
+
+    P₀ g(τ) = h(τ).                                                         (180)
+
+**Proof.** In a run reaching fᵖ x, concatenating the labels on the visits gives the preorder concatenation of the labels in this normal form obtained by (86). To see this, interpret a saved argument by substituting its environment, prefixing the word of each replaced variable at the root of its replacement. Unroll the stack as pending applications, retaining the label of each application. Read an application on the way to its operator. At a lambda the most recent pending application is consumed. Its label, then the words collected on the way to the lambda including its own, prefix the result in just this order by (86). Earlier pending applications stay outside this prefix. At a bound variable, reading the occurrence before the saved argument implements the prefix rule. Thus at an emitted f, the application and head labels of the resulting exposed layer concatenate to the visit segment since the previous output. The argument is entered without that prefix. The last segment gives just the x label. Equivalently maintain in front of the current expression and the pending applications all letters already read, distributing them back to those roots on each pop. Each contraction preserves this description.
+
+The first path now gives the left side of (180). Substituting fᵈ x throughout U does not change any step up to the visit of x. There it gives just the extra block, since the stack was empty. This gives the right side. The two results agree by the labelled diamond of §45. This proof uses the machine to track one run. The trace equation and the following tests use our specific pair of paths.
+
+### Finite test
+
+Give each node i of U a nonnegative rational zᵢ. For each letter j of T write |w|ⱼ for its count. Impose
+
+    |P₀|ⱼ + Σᵢ zᵢ (|g(i)|ⱼ − |h(i)|ⱼ) = 0,
+    z_root = 1,         Σ_x zᵢ = 1,          Σ_f zᵢ = n−d.                  (181)
+
+Add the following equalities.
+
+1. A lambda has the same count as its body. An application has the same count as its operator.
+2. If the operator is literally the free f, the operand has that same count. If the operator is literally a lambda, the operand count is the sum of the counts of all occurrences bound by that lambda.
+3. The total application count equals the total lambda count plus the total free f count. The sum of the counts at operand roots equals the total bound-variable count plus the total free f count.
+
+The actual visit counts satisfy these conditions. The root is never placed on the stack. In 1 the indicated edge is taken immediately at each visit, and no jump enters such a child directly. In 2 each saved argument has a known consumer. After the lambda takes it, entries are precisely the visits of the associated bound occurrences, including under later calls. For 3 count pushes and pops, then count all jumps to saved operands. The counts include visits of variables that stand for other variables. This is why a chain of lookups contributes more than one jump.
+
+A contradiction excludes a normal form. A finite upper bound on n decides the instance by observation through this bound under (55). One may add as lower bounds the visits counted in **any verified prefix**. This still gives a finite certificate of failure if the resulting equations are inconsistent. As in §76, the infinite cases thereby certified license the §36 instruction, also with §§77–79.
+
+### Four letters suffice on an example
+
+Let K₁,K₂ select the first and second argument. Put
+
+    W = λs r z.r r ((z (r r) I) (r r s)),
+    B(w) = λr t.f (w (f t) r K₂),
+    T = (λw.w x B(w) K₁) W,              C(t) = B(W) B(W) t.
+
+The initial applications, including the first selection, give C³(x). Opening one C by its exact head path, including the second selection and the resulting I, gives f(C²(f t)). Thus advancing the outermost C or the innermost C in C³(x) gives (165) with
+
+    d = 1,             U = C²(f(C²(x))).
+
+Here σ T →* f(σ U) ←* f T, so (55) holds. The successive C calls also show directly why the run is infinite. The point is to see what is forced by the **finite** paths.
+
+Number T in preorder starting at 1 and U in preorder starting at 0. Use the displayed syntax without reduction inside the written B or W. U has 291 nodes. At letters 8,44,39,32 respectively the first line of (181) gives
+
+    1 − z₁₄₄ = 0,                     z₇₄ − z₁₄₄ = 0,
+    −z₁₀₉ + z₁₈₃ = 0,                z₂ + z₃₇ + z₇₄ + z₁₀₉ − z₁₈₃ = 0.
+
+The letters are the r binder in B and three uses of r in W. The first two equations give z₇₄ = 1. The third leaves the last with a positive sum and no negative terms. No constraints about stack use are needed here.
+
+**Contrast with (166).** The final x is at right depth five with left count zero. For the permitted affine assignments its two labels agree. Here are details allowing the comparison to be reproduced without a solver. Denote the relative label of a use i at a binder b by [i/b], using the numbers of T and the whole-copy rule of §76. The uses inside W and B retain translations, since copies of both bodies survive in U, where they have conjugates of the original relative labels. Conjugation in the affine group preserves and reflects having slope one. With Aᵢ = [6/2][i/27][6/2]⁻¹ and D₀ = [15/2][36/28][15/2]⁻¹, put
+
+    D = D₀ [22/21] D₀⁻¹ [15/2][41/40][15/2]⁻¹ D₀ [22/21]⁻¹ D₀⁻¹
+        · [15/2][46/26][15/2]⁻¹ [18/9],
+    E = [6/2][46/26][6/2]⁻¹ · (label of node 7).
+
+The two terminal words by direct substitution are Aᵢ D Aᵢ⁻¹ E with i = 31,44. All Aᵢ and D are translations. For the bound use numbered 33 in U, the two relative words are conjugates of [19/8] by A₃₁ A′ [19/8] A″ and A₃₁ respectively, where A′ = [15/2][31/27][15/2]⁻¹ and A″ = [6/2][31/27]⁻¹[32/27][6/2]⁻¹. The conjugators are translations too. This use has r = 1, l = 0, so its multiplicity alone can grow arbitrarily in (166). Use 36 in U has the same two conjugators acting on [22/21], with r = −1, l = 0. All other multiplicities can be set to zero. Thus (166) permits every n ≥ 1.
+
+### Two checks on sufficiency
+
+Take T = (λr.r (r x)) A with A = λy.(λc.c f y) (λh z.h z). First expose the two copies of A, applying the inner A to x. Let U be that application after the first step, with y replaced by x. Fully evaluate the outer operation or the inner one, leaving the other just after its first step. This gives f U and σ U. The free f in U has identical words. Its count alone can grow arbitrarily without the total balances. With the balances it must be one. Indeed the application count is four, the lambda count three, accounting for the single entry of the direct argument at c. The answer for T is two.
+
+Now change A to λy.(λc.c ((λu.c f u) y)) I. Again the actual answer is two. **Every** node of U is visited. Even with both total balances, the equations admit every positive integer j as the count of f in U. In preorder the fourteen counts are
+
+    1,1,1,1, j,j,j,j,j,j, 1,1, j+1,j+1.
+
+Only the root and the x differ between the two readings. Direct substitution checks (181) and 1–3. In particular the argument to the first c can be counted j times. The machine always supplies I there. From this information one can require that its argument be visited exactly once. The displayed equations alone do not express it.
+
+**Evidence.** Run `python3 -B experiments/overnight-coupled-r2/visit_counts.py`. The [fixture](../experiments/overnight-coupled-r2/visit_counts.py) checks 2,348 trace letters, 1,676 finite row tests, 16 exact intervals, both final controls and three versions of W with one to three enclosing r r applications. All three have inconsistent visit equations and unbounded (166). The fixture verifies the four displayed rows and the six whole-copy readings in the first example. These are rational and syntactic checks on specific terms. The general argument is ordinary. No decision procedure on every promised input follows.
