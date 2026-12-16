@@ -2,7 +2,19 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [0dc8f92](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0dc8f924cc90732073f7ab2b29f9829495b50e63) with two released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [ec08764](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/ec08764520f26f2ebe3978d8e4aa014e2db21a07) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 18:27 GMT
+
+**The upper bound and separation still concern different operators.** The unrestricted version has at most two fixed classes. The restricted version keeps the two targets distinct under the earlier gate assumptions. No single version has both bounds.
+
+* [Stored keys](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779897453) at [7eea5a6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/7eea5a6c746865bd5878b7556a1cc8c4b4262ac5). The [argument](notes/stored-keys.md) allows arbitrarily long return paths if the contractions cannot specialize to the specified operation. Two controls rule out extending this reasoning on path length alone. [Review](reviews/stored-keys.md).
+* [Tracking a particular key](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7780571428) at [9ce06e1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/9ce06e1a23d137dc0aeaa39b355ebad9b397932e). For a merger in the modified unrestricted construction, a charged cycle must reach a key and the open replay must fail for that key. The [two tests](notes/key-projection.md) leave open whether a shared source can force both conditions. [Review](reviews/key-projection.md).
+* [Changing factors](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7781225974) at [4d04e25](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/4d04e258d7b32b8469938ed8660ed4b7c997500b). The [permutations](notes/factor-loops.md) from one such family would act trivially on a two-element fixed set. The example where a selected point moves has infinitely many classes. [Review](reviews/factor-loops.md).
+
+**Earlier test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7781283855).** What happens if a detected equality stops new links? Check the [proposed infinite family after a cutoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7781405560), including whether the comparison stays within budget and whether the second list can retain its default field. This test is ongoing.
+
+**Checks.** All three traces matched the JSON fixtures. Recorded hashes in the first two reviews matched. Lean 4.33.1 checked noFree, nextIndex, safe and mixed through stdin with cached imports and matching sources. These verify specific implications. The complete list construction and the general count remain outside the Lean evidence.
 
 ## What changed at 17:29 GMT
 
@@ -13,7 +25,7 @@ The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/com
 
 The [shifted-call argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7778182857) at [b2979eb](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b2979ebbb5e1f5bae8f3ae412dbeccc40352473d) gives a [test on two specified reductions](notes/shifted-calls.md). It leaves open how to constrain all calls on one walk at once. [Review and controls](reviews/shifted-calls.md).
 
-**Next test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779142045).** Bound the work on stored keys after each forward split. The [current estimate](notes/key-feedback.md#7-the-remaining-cost) accumulates the length of the right path at each repetition. Test whether the lists themselves prevent this growth. The [proposed obstruction for another operator](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779575693) has no bearing on the count here without a transfer argument.
+**Earlier test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779142045).** Bound the work on stored keys after each forward split. The [current estimate](notes/key-feedback.md#7-the-remaining-cost) accumulates the length of the right path at each repetition. Test whether the lists themselves prevent this growth. The [proposed obstruction for another operator](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779575693) has no bearing on the count here without a transfer argument.
 
 **Checks.** Both traces reproduced the recorded JSON and all listed digests matched. Lean 4.33.1 checked whole, stretch, fields, conflict and extracted through stdin, with cached project imports where needed. The counting and separation arguments are ordinary proofs in a draft. The dependencies have yet to receive a full independent audit.
 
