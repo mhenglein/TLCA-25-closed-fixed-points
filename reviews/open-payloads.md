@@ -1,0 +1,38 @@
+# Checks on the applied classifier and two-input test
+
+16 December 2026 · [Note](../notes/open-payloads.md) · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7760084928) · Local pre-edit revision `2149d507551b67780d2c3c0cc624551ad2e709cb` (unchanged dependencies since 679b138)
+
+## Review
+
+* The [A123 proof](../notes/finite-without-return.md#reading-a-finished-forest) takes the head letter rigid. The new applied calculation charges the entire argument u M and permits independently reduced copies of both generators. A separate reading checked arities even for open u, and the first operand comparison with different parameters. Two surviving copies of the normal E(t) covering the same t coincide by size. This proves an equality after supplying a fresh argument. It does not identify u and v.
+* The depth example came out of an independent check of whether the label can discard its argument. Rechecking the dependency matters. The literal [A149 construction](../notes/contractive-tails.md#1-contracting-all-the-lists-together) has β-equal printed ends for empty prescriptions, on the **whole raw domain**. The [version using extra addresses](../notes/passive-recursion.md#1-a-classifier-that-contracts-in-every-theory) only gives the required injection on a subdomain and is insufficient for (3) at arbitrary u. Section 2 uses the literal version. At positive n the test compares kernels only. The depth n+1 follows by applying this comparison n times to the two terms at that depth and also to distinct closed answers one step earlier. Both the persistence of equality and its failure on distinct answers were checked. The assumptions in [Driven returns](../notes/driven-returns.md#the-case-of-bounded-erasure-depths) still imply its conditional result.
+* The first application of the power test required H to be the identity and used all-closed rows as in [Extracted fields](../notes/extracted-fields.md#1-four-inputs). Review of the open test confirmed the high-rank operand, recovery on the dormant index and the cancellation at a positive multiple of d. At arity five the first operand of a classifier step really is f again. Its body is normal at a free head variable. At each test the only step in that operand restores Ω. Numerical size alone would not suffice to lift it. The arity argument at G(z) excludes reaching a free head even if that head has no pending arguments.
+* An observer complicates the transfer because there may be binders at intermediate powers. An independent reading checked the open version with one common center and the three cases for Y(z). A further reading checked the [upgrade to arbitrary tags](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7760571786). It is essential to give each **outermost** mark its own variable. The crossing call is fixed at **open** modified tags and can therefore have the extra power around it. In the last two reductions the labels can contain the very input variable. The result is a normal form, so no whole marked redex survives and a single cut depth works. In the divergent case the open head cannot access any slot. A final frame permanent on one reading could change only if control reached a slot in the open run. In the strict case the opposite mixed calls run forever at the head without consulting their labels.
+* For §§4–5 three separate checks examined the finite cut at each axis, preservation of the payload in an arbitrary tail, and matching the two masks. The initially contemplated argument for arbitrary closed payloads failed because a can reappear inside a child after both substitutions. A child can also acquire occurrences of r. Keep the entire positive abstraction, allowing r throughout, and for the stronger statement enumerate free a explicitly by abstracting and reapplying. This differs from substituting a term containing free a into a binder by ordinary capture-avoiding substitution. The [dummy edit](../notes/one-eta-class.md) and the earlier [tail expansion](../notes/contractive-tails.md#what-one-expansion-does) are precedents for changing closed fields.
+* The stronger statement would also be unsafe without positivity of the initial payload. A link list of positive terms does not force that for arbitrary starting arguments. The actual cut may give only a β-equality to an edited forest. Confluence followed by further advances provides the required forward path, allowing additional nodes. In the closed-label case the weight detecting absence of an a-free reduct has zero offsets. Hence no unresolved open occurrence can be compensated by a negative score.
+
+## Kernel check on stdin
+
+Used Lean 4.33.1 with `lake env lean --stdin` under `formal/` with one worker, importing [Generator](../formal/FrontierResearch/Generator.lean). No added formal files. The checked statement for arbitrary variable type A and x,y : T A was
+
+    (exposes x ↔ exposes y) → Beta (test x) (test y) → Beta x y
+
+where exposes x means ∃ b, Red x (lam b) and test x is (ren some x) applied to var none. Read back this statement and the definitions. In the binder branch use [openRed](../formal/FrontierResearch/Generator.lean#L18) twice then apply abstraction congruence. Otherwise both weakened terms also have no abstraction reduct by [unrename](../formal/FrontierResearch/Recurrence.lean#L44). On a common reduct split both applications by induction on Red. The argument components are irrelevant. Abstract the equality of the weakened operators and apply to x to eliminate weakening. This needs no η axiom. Report for reflect was propext, Classical.choice, Quot.sound. Only this cancellation step is checked. In the final use of (8) the two matching binder statuses follow by exchanging fresh names.
+
+## Finite replays
+
+Run from the root
+
+    python3.12 experiments/open-payloads/trace.py | cmp - results/open-payloads/check.json
+
+[Source](../experiments/open-payloads/trace.py) · [Output](../results/open-payloads/check.json). Python 3.12.4 with no random input or external packages. Replay [each contraction](../experiments/regular-separation/probe.py) with de Bruijn indices and [independent fresh names](../experiments/fixed-descent/control.py). The example lists use equal positive printed ends, with a fixed field I in the first list and the local letter in the second. They check the syntax of the arguments. They do not implement the contractivity enumeration or infer inequivalence from different reducts.
+
+* Six choices of u in each version including divergence and a free name. Use no preliminary step or any single step except at the first scheduled head contraction. Check the five and three arities, the next stored argument and the two complete expansions. The initial harness also took the first head step as a preliminary edit, so the expected pending argument list was already one shorter. Excluding exactly that position corrected the test. Totals of 132 forest and 60 tail cases.
+* Check the reader at two separate free variables and the half at both rigid probes. Check the raw field after each number of iterations from 0 through n+1 at n from 0 to 6 with each of two free names. Compare the syntax after following only that field, reaching an identical reduct at n+1. Check the three substitutions in the example x (y a). Total over all checks 1371 contractions.
+
+SHA-256 of source, output and both dependencies in order
+
+    e20f2219d25ac390fb4de62e63fa5b1a38340266508600636d2f5b4ad8d2e337
+    c0162d15f19fda1b5c2e9f4b209ef115adaa9068dd426e8e31ce20548fb09a14
+    d410c4978ede2e9ac681f66f6e0c35c59d3935a39b7415149bd6c11fbe77f67b
+    1c03f70510886297db14587b6895ff2f92c82421b957fd85aa470a9b2366ec0f
