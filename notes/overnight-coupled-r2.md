@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**The order of transmissions.** [§89](#89-every-order-of-the-two-transmissions) shows that every periodic choice of two three-letter blocks must occur at sufficient speed in a finite graph made from a proof. One comparison passes every scalar test of §88 but fails the order test.
+
 **Both sides of a proof.** [§88](#88-differences-of-ranks-on-the-two-sides-of-a-return) subtracts the gains on one side of a join from those on the other. The test counts transmission to arguments and to results separately. At the §86 operator it collapses a family with long computations on both sides.
 
 **Between two openings.** [§87](#87-two-intermediate-steps-between-required-openings) forces two intervening contractions with specified argument and result transmissions on paths raising the integer of §86. Two literal contractions of the gate with enough steps between them can fail this test.
@@ -6180,3 +6182,63 @@ For either cost with γ = 1, the e extra applications increase the r binder rank
 Run `python3 -B experiments/overnight-coupled-r2/return_rates.py`. The [test](../experiments/overnight-coupled-r2/return_rates.py) uses the two small printers with 12 probes, checks 820 contractions, 12 comparisons with 48 common extra openings and 616,034 node comparisons. It uses an explicit abstraction for B, contracted on the left as part of each update. On P itself the comparison of six splits back to P achieves equality in all three tests. An initial expectation of equality at **every** spelling was false. At G I the argument-only bound on the operator is exact but a copy of the other D can retain one extra unit. A first check expecting identical labels throughout a commonly reduced register was also too strong. Only the one-sided difference is required. These are finite controls. The separation argument and (210) are ordinary proofs for review.
 
 **Gap.** This gives a quantitative obstruction with a proper right reduction, including when path length overestimates the relevant cost in both directions. We have not shown that every hypothetical third solution admits a comparison with too small a difference. In particular an input can transmit repeated increases on both channels.
+
+## 89. Every order of the two transmissions
+
+**Obstacle.** A host can supply large increases for **every** cost ratio in §88. Its gains may arrive in an order the protected call cannot use. We force every periodic mixture of the two orders, with a lower bound on speed. The check uses actual reductions, including the join on the right.
+
+### A finite graph for one comparison
+
+Retain §§86–88, including the convention on phases. There is an F with the following additional requirement for every fixed class X ≠ S. Use any cyclic comparison of §88. At move i give each node of Tᵢ its own name. Send the names as follows, recording words chronologically in the alphabet A,R.
+
+* At a redex append A to each word on the operator binder and send the results to the argument root. Likewise append R and send to the result root.
+* The application passes to the result with no new letter. A variable passes to the replacement root with no new letter. Retain the recipient's own contributions too. Initially each name carries the empty word.
+
+Make a graph with separate nodes for the syntax positions at each Tᵢ. At each position of the common Uᵢ on the two arms, read back its **surviving origin** on the right, ignoring all the prefixes. For every left contribution s carrying w at this position draw
+
+    s in Tᵢ   —w→   that origin in Tᵢ₊₁.                                      (214)
+
+The length charged to this edge for the comparison is kᵢ splits, independent of w. In particular a return through a proper reduction on the right uses the actual right origins.
+
+**Theorem.** Take any nonempty finite sequence of blocks chosen independently from
+
+    AAR, ARR.                                                                (215)
+
+Repeat that sequence periodically. There must be a nonempty closed walk in (214) spelling a rotation of a positive power of the sequence exactly. The number of letters on the walk must be at least **three times** the number of splits on it. The test for any specified sequence is finite. Keep the phase in that sequence at each vertex and require an edge to read its entire word at the current phase. Give it score |w| − 3kᵢ. Some simple directed cycle in this finite graph must have nonnegative sum, since a closed walk decomposes into simple cycles. Every cycle uses a positive total number of splits by the cyclic order of moves.
+
+In particular **any infinite sequence** of the two blocks can be read on an infinite path, allowing a start inside an edge. To see this, split nonempty words into single letters and allow empty edges before and after each letter. Take their finite reachability closure, giving a finite graph of single-letter transitions. Periodic repetitions of longer and longer prefixes give paths reading each finite prefix, rotating the walk to the required start. Finite branching gives the assertion. This last step alone makes no speed assertion.
+
+### How to prove the test
+
+Use one rank per letter position in a proposed period w₀. For a letter sent from phase j go to j+1 modulo its length. Add one if the letter is right, subtract a specified positive integer M otherwise. At each node take componentwise maxima, retaining the old ranks as in §88. Sending through a variable or from an application does not advance the phase. Use nonnegative rational initial values. Thus all node ranks remain nonnegative. For φ at a binder take the maximum over phases at the **start of a block** of (215).
+
+The proof of (210) works with b = 3, using φ in place of the scalar rank and using the maximum over all nodes **and all phases** in (209). Indeed the first step sends A. At the identity the same argument receives both A and R, so from the phase that attained φ take whichever letter is required. Then D sends R. Thus φ gains at least three per opening, including at a change of block. On a common suffix the two calculations are maxima of initial entries plus fixed constants, so (212) holds unchanged. These vector operations respect the same residual squares. The operation sending the binder ranks is fixed at a contraction, and taking a maximum at the root commutes with substitution and parallel reduction. To use integer bounds in (213) clear denominators, scaling increments and b too. Add the finite violation tests for these ranks to the §88 printers with the corresponding choice of N. This only adds another case of the same separation proof.
+
+Now suppose the required walk is missing. Temporarily allow wrong letters too. Let v be the number of vertices after including phases, u the maximum edge word length, and take M > v(u+1). Give an edge the sum of its letter increments minus 3kᵢ. Every simple cycle is strictly negative. Indeed a single wrong letter already ensures this, and for correct cycles use the hypothesis. Add ε = 1/(v+1) to each edge score. Every simple cycle is still negative. At each vertex put the maximum score of a path ending there from **any** vertex, allowing the empty path. These finite nonnegative rational values exist by cutting out cycles.
+
+Use the values as initial rank vectors at Tᵢ. Every contribution from the left ending at phase j in Uᵢ is bounded by the corresponding right origin's initial value at j plus 3kᵢ − ε, by the edge inequality. That value itself reaches the same position from the right with no increment, since the survivor's word is empty. Thus cᵢ ≤ 3kᵢ − ε for every move, a contradiction. This proves the theorem. The right path may have supplied **more** than its surviving origins alone. Failure of the vector test need not imply failure of the walk test.
+
+### A fast return in the wrong order
+
+Use B(t) of §88. For an explicit implementation let B be the abstraction of its placeholder and contract B t when updating. Define
+
+    W = λr t v.⟨L₀(r I I I r (B t) v), L₁(r I I I r (B t) v)⟩,
+    H = λx y q.q W,                   T = H I I I H P I.
+
+Use k = m successive left splits with the indicated update, and on the right reduce the register P to the same k-fold expansion as in §88. The selected field at one step contains T with its register updated, proving fixedness. In all comparisons the exterior completion can leave the payload intact.
+
+The scalar test of §88 **passes for this comparison for every starting assignment**. Follow the leading binder of H. It sends R twice through the two unused arguments. At q it sends A to the identity. The identity sends both ways to W, and the first binder of W sends A to the other copy of H, supplying the next leading H. This gives the words RRAAA and RRARA at each split. The best gain is at least
+
+    2γ + 2α + max(α,γ)   per split.
+
+The leading binder is untouched on the right. This argument even permits a different choice between A and R on each turn. Passing here is a statement about this proof, not every possible proof of T.
+
+Now try the single block AAR with M = 100 and zero initial labels. All entries in the selected left term stay at most five, independent of k. Here are details to account for changes in the register. At the start of each iteration the two H copies have possibly raised root labels only. Their interiors, the three explicit identity arguments and the applications of the recursive call still have zero labels. This holds initially, and the next application spine and three identities come from the untouched interior of W. Through the two discarded arguments a contribution starting on the leading H must read RR. It loses at least 99 in doing so, since the cyclic word AAR has no RR. The q binder therefore has entries at most one, allowing a fresh start at the y binder. Its use of the identity and the identity's use of W put at most three on the first binder of W. This also bounds the direct R path through the application q W. Thus both H copies used for the next step have at most four, retaining their old root values by maximum. The binder of t has at most four, so the register receives at most five by the argument rule. The binder of v has at most one by the same RR check, and its argument keeps the maximum of its old value and at most two. Applying B, copied with zero ranks, adds no larger rank around or inside this data. This proves the bounds by induction.
+
+No perfectly read edge for AAR can have length more than five. Thus even the walk test fails since k ≥ 2. This example separates the tests on a fixed comparison without relying on an exhaustive search for scalar assignments.
+
+### Controls and remaining gap
+
+Run `python3 -B experiments/overnight-coupled-r2/signal_order.py`. The [test](../experiments/overnight-coupled-r2/signal_order.py) checks 360 labelled contractions and 12 probes on two small printer sizes. It verifies the 12 indicated scalar witnesses and six failures for AAR. An initial guess that ARR and AARARR would also always fail the **zero-initial** test was wrong. The register admits a transient gain of nine. In eight shorter comparisons those checks miss the failure, while four longer ones fail. On the literal P, starting at the first I rotates (215) to ARA or RRA. All 124 specified loops up to length five blocks occur. The finite checks use the designated slots before finishing their wrappers, since those steps leave the slots intact.
+
+The graph keeps only one path at a time. A walk reading AAR and another reading ARR need not take the same edges. Nor do arbitrary walks construct a closed solution. The issue is whether all the transmissions can be required to occur together on the same copied call.
