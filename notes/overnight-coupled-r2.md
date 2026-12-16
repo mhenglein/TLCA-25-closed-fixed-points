@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Independent changes at the leaves.** [§95](#95-replacing-leaves-independently) lets one change even a single deep copy of P to Ω. This destroys every period. The open pair input still gives all finite trees but cannot have the stated finite certificate.
+
 **A literal copy of the second fixed point.** [§94](#94-forcing-the-entire-program-and-a-copy-of-the-fixed-point) gives a new operator passing §8. Every spelling of a third answer reduces to C[P] with the exact closed P present. Replacing this occurrence by Ω breaks every period. Its copies can persist in data, so total coverage is open.
 
 **A real redex after bounded work.** [§93](#93-a-literal-recursive-call-in-every-spelling-after-bounded-work) forces the literal identity and recursive calls inside a single redex at every spelling of a possible third class. The 29 sites survive arbitrary certified splits along the route. The rest of the list code and the use of this redex remain open.
@@ -6603,3 +6605,61 @@ It follows from 2 at excess zero that each naked step to the first binder preser
 Run `python3 -B experiments/overnight-coupled-r2/program_gate.py`. The [test](../experiments/overnight-coupled-r2/program_gate.py) uses 4,551 labelled contractions, 2,588 observed sites on eleven trees, seven exact decodings including a program containing Ω, and two copied binders after an actual pair computation. Removing the p transmission lost the identity reading on all eleven controls. Twelve ordinary and diagonal probes passed on the small generators. This does not run the self-referential universal program.
 
 **Gap.** We now have an actual closed P with a necessary dependence test. An input can keep that P as data forever. It remains to show that fixedness forces either use as the whole input or an exclusion of such a dependence.
+
+## 95. Replacing leaves independently
+
+**Obstacle.** In (225) replacing P by Ω can disable even an irrelevant use of a pair as an operator. We now keep its pair head and can even change a single deep input. The resulting terms are still capable of exposing pairs and lists at **every** finite depth. What fails is certification by a finite system of the kind below.
+
+Write B(Y,Z) = ⟨L₀(Y),L₁(Z)⟩. Use the construction of §94 with one more finite test. If X is a third fixed class, the same occurrence in (225) can be required to satisfy the following conclusions **simultaneously**.
+
+* Replace that P by **any** finite binary tree built by B, using P at some leaves and Ω at a nonempty set of leaves. The result has no F period, even with external names free.
+* One may instead change P to ⟨Ω,L₁(P)⟩, ⟨L₀(P),Ω⟩ or ⟨Ω,Ω⟩ with the same consequence.
+* In all these cases the resulting term has no finite certificate below. Yet **every** member of the family
+
+      C[⟨u,v⟩],                   u,v arbitrary,                             (228)
+
+  exposes the full tree of pairs and finished fields to every finite depth. This last assertion also holds with u,v fresh. It does not require them to be labels. Thus the open expression in (228) cannot have the finite certificate either.
+
+### Full trees and certificates
+
+Every term has the full tree property at depth zero. At depth n+1 require reduction to a pair with both fields finished and **all** their payloads having the property at depth n. This permits different subtrees at every slot and does not require the pair to lie in the image of F. Use the same single-use wrappers as in §28. Before using separation, the row argument has already made all prints equal to S. Periodic points have the property at all depths, by using a predecessor repeatedly, including with external names free.
+
+The property at each finite depth is stable under β and substitution on external names. Indeed prepend reductions in one direction. In the other use a common reduct, finishing the blocks again with every old wrapper kept. Each old payload is reduced or copied intact, so induction applies. Each new print represents S. This last use of induction starts with the literal S tree, which is available to any finite depth by its own unfolding. Substitution preserves the witnesses directly, taking local names fresh.
+
+A certificate gives a finite list of expressions on parameters. For each, give a conversion to a pair with both finished fields, every slot convertible to a periodic point with supplied proof or to a listed expression on any new arguments. Keep local names free in these conversions. A term qualifies if periodic with proof or convertible to an instance. This implies the property at every finite depth by induction, allowing arbitrary substitutions. In particular B(S,P) qualifies after separation though it has no predecessor by injectivity of both labels. A certificate need not present the same parameters on return.
+
+### Changing a selected occurrence
+
+Fix a fresh symbol z and an expression T(z) with no other free names. Supply a closed Z and a conversion T(Z) = P. Give a reduction of T(z) along a finite path of pairs with finished fields and one selected whole slot at each pair, ending at **literal z**. The empty path is allowed. There is a second allowed ending, a pair with one **whole field** z and no requirement on its other field.
+
+At every location in requirement 5 of §94, forbid a supplied certificate for C[T(Ω)] under these conditions. This is a finite test. Its soundness before separation has to account for other copies of P that may already have opened on the way to the terminal occurrence.
+
+Call a step mixed if it is ordinary β or replaces one z by Z. Use the relation
+
+    M ⪯ N    if    M →*mixed R ←*β N   for some R.                           (229)
+
+It is transitive. A parallel β step and simultaneous replacement of any subset of z's commute with one another. At the redex case on the β side, use the corresponding replacement in the body and every retained copy of the operand. On the replacement side the original redex still contracts. Thus an ordinary path and a mixed path from one source join by mixed steps after the ordinary path and **β alone** after the mixed path. Use ordinary confluence for the ordinary parts. This proves transitivity. The relation includes β-conversion and is stable under contexts with binders chosen fresh.
+
+In a genuine display contributing the specified singleton list, the terminal P comes from the distinguished P in C[P]. Replace the latter by a fresh token a. Allow a → P, taking this step on a copy only when that copy is opened. This lifts the display since P is closed with no other step. It ends with a at the selected slot. Interpret every remaining a as T(z). Each original β step remains β, and a → P is interpreted by T(z) ⪯ P by filling all z's and using the supplied conversion. Any other tokens in the displayed expression lie inside payloads. Indeed a literal P cannot be an exterior redex of a finished template. The code is normal and the generator heads do not have the shape Q. Compose by (229), then apply the supplied path inside the terminal T(z). We have
+
+    C[T(z)] ⪯ D
+
+where D has a path of finished fields ending at z or a whole field z. In particular in a common R of (229) the right arm can be completed, by β alone, to retain that ending. Finish each exterior block, going through the same wrapper. A free z cannot contract. The other field at a whole-field ending is immaterial.
+
+Now replay the mixed arm from C[T(Ω)] by masks as in (48). Begin with every z marked. At z → Z keep the mark around Z, with Ω in the replay. Skip inner steps and absorb applications into the mark whenever it supplies a binder. The replayed term is a reduct of C[T(Ω)]. It has Ω with possible operands at all outermost masks, and a mask covers the final z. That z cannot be newly introduced outside the marks.
+
+This contradicts the full tree property at the path length plus one. For precision, descend a pair at a time, assuming the replay has the remaining required depth. A mask covering that pair prevents its first binder. Otherwise reduce the replay to finished fields with all slots of one smaller depth. Marks headed by Ω cannot supply any binder or required exterior head. Neither can they fill a stage or tail by the spine check of (48). Thus all surviving masks are inside payloads. Replay this exterior reduction on the unmasked display, skipping steps inside masks. The chosen wrapper is retained as in (48). If a mask covers its payload, the corresponding Ω application cannot have the binder required at the next depth. Otherwise keep the chosen payload frozen and descend with its internal masks and the depth decreased by one. At the terminal pair or field the covered z rules out even the required binder. This proves the test, including when a mask initially encloses a larger part of the path.
+
+The proof uses no new bound on the lengths of the mixed paths. Add the finite test to §94 and use the same separation and compactness argument. For a tree in the first assertion take T(z) with the indicated Ω leaves changed to z and Z = P. For the next two single-field changes take Z to be the original label. For ⟨Ω,Ω⟩ use two independent fresh symbols, with their respective labels as replacements. The same proof works with finitely many such symbols, by commuting each replacement with β. Include this version in the finite test.
+
+### Why the open expression really has all finite trees
+
+After separation C[⟨L₀(P),L₁(P)⟩] represents X. Mark just these two labels and take the exterior replay of §31. Use the §15 choice of a variable head at the free print index, available with the padding of §14. At a pair representing X or S no mark can cover the head. On finishing the fields, any surviving mark outside payloads would have to be an entire field or a once-applied label at its level-zero body, by §4. These cases are impossible. The former would identify the input with P by injectivity, and the latter would do so by (51), including operands using other marks. In both cases the input was X or S.
+
+Thus on replaying with u,v free, the same pair and templates remain, with changes only in payloads. In the original term all those payloads represent X or S by §16. Continue at **every** one, carrying the marks with any absorbed arguments. Induction gives the assertion at every depth. This step uses X ≠ P and S ≠ P. Substitution gives all instances of (228). For a nontrivial B tree the root is such an instance. For the single leaf Ω we assert nonperiodicity and lack of a certificate, without asserting existence of full trees. A certificate for the open (228) would also certify its instance at Ω,Ω, which was excluded.
+
+### Check and limit
+
+The temporary Lean question was whether (229) composes with a β-only right arm when a replacement can affect just one copy. In Lean 4.33.1 using `lake env lean -j1 --stdin` with the base syntax, the parallel square, arbitrary path commutation and composition checked with [propext, Quot.sound]. Replacement of just one of two copies and impossibility of a β reduction from a variable to a binder checked with no axioms. The initial input needed explicit types on the path constructors. Corrected input SHA-256 `3a7c6498b81b289cbc8f95a9f16e1694ccee9280ff22bc83855a4a63c7f742cf`. The mask argument and the printer are ordinary proofs.
+
+**Gap.** The question is now whether (228) has any effective proof of its full trees using only information valid before separation. Its actual productivity after separation does not give such a proof.
