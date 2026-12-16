@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Which redexes must be contracted together?** [§86](#86-which-simultaneous-reductions-can-increase-a-depth) uses one periodic route with both fields. For a separate operator passing §8, every third class would need a simultaneous integer assignment on all spellings. At each phase at most one old redex can raise it individually. A prescribed set must be developed to raise it in parallel.
+
 **One route for all joins.** [§85](#85-a-common-route-on-which-a-right-step-must-survive) shows that a third class forces an infinite route along which every fixedness comparison at the chosen spelling has a right step with surviving copies at all depths. Both fields and all powers are tested together. Survival alone can be caused by unused data.
 
 **Both copies active.** [§84](#84-typing-a-joint-use-of-two-inputs) checks signed weights by finite type derivations. It handles the failed example of §83 and a new comparison that cannot pass at individual positions for any nonnegative weights. The total count is open.
@@ -5932,3 +5934,97 @@ For a limit on the new test change the updates to (Q(x),y) and (x,Q(y)). Now bot
 Run `python3 -B experiments/overnight-coupled-r2/early_suffix.py`. The [fixture](../experiments/overnight-coupled-r2/early_suffix.py) uses the two small padded sizes and checks the successive inputs through depth three. It gives 12 standard and diagonal probes, 1,104 labelled contractions, 76 strict changes of syntax, 44 erased changes, 16 wrappers unchanged through one or two actual stage blocks and four alternating returns. The first test code addressed the two identity gates at the application root. They are on the operator spine, so the replay now takes their weak head steps. The ordering argument, the infinite chain and the non-reversibility arguments are ordinary proofs for review.
 
 **Remaining question.** Can survival always be assigned to data that can be dropped in a proof of the kind in §82? Growth of the two coordinates illustrates the risk. A retained copy need never be used. We have no general argument that all such changes can be isolated from the pair computation.
+
+## 86. Which simultaneous reductions can increase a depth?
+
+**Obstacle.** In §85 the right step can be kept alive by data the computation never consults. Also, counting marked steps can give a positive charge to two incompatible choices. We now get a different test on the **left**. It charges a batch of old redexes according to a single set of sites. This set is constrained by *all* other paths at that spelling. The count of required sites can be arbitrarily large even for an actual protected term.
+
+**Result.** Fix a nonempty finite binary word a containing **both** directions. There is a closed F of §8, depending on a, with the two unique reference rows (12), all open fixed-point combinators giving S, and S ≠ P fixed. In particular it passes the selector test in both directions. We use a separate version of the printers. For every third fixed class X use all open spellings V of X and all rotations p of the periodic route aaa… . There are integers h(V,p) and nonempty finite sets K(V,p) of pairs of nodes of V, an application and an abstraction. Think of h as a difference of depths, allowed to be negative. The second node in K is the proposed operator binder at the opening of that application. These choices work **simultaneously**.
+
+1. At any certified split of §78 with chosen inputs Zᵢ, including both early inputs, when ip and p are successive phases, let πᵢ read node origins in V from the reduction to Zᵢ in that field. Then
+
+       h(V,ip) = 1 + h(Zᵢ,p),            K(V,ip) = πᵢ K(Zᵢ,p).               (201)
+
+2. For V →* W of paid cost k, the increase h(W,p) − h(V,p) lies in [0,k]. When it is zero, the origins of K(W,p) form a subset of K(V,p). When it is positive, **every** pair in K(V,p) must be used by some paid contraction on that path. Use the application and the binder of the contracted redex just before contracting, read back to the original V. Substitution on the external names of V does not change h. Nor does a change on both sides of a periodic mask as in (48), when the two spellings represent X.
+3. For a parallel step developing a set J of old redexes in V, use the actual pairs of application and operator binder in J. Let π read origins in V from the result W. Then
+
+       h(W,p) − h(V,p)  =  1   iff   K(V,p) ⊆ J,
+       π K(W,p)  =  K(V,p) ∖ J          when the increase is zero.            (202)
+
+   In particular **at most one single redex** at V can raise the integer for p. A single one does so exactly when it alone comprises K(V,p). With several possible sites the whole set must be developed to give a rise in one parallel step. If a pair is not yet an actual redex, no development of old redexes suffices.
+
+Use the application and binder that survive by ordinary substitution, with fresh original numbers for all nodes. A copy keeps these numbers. No prefix from a contracted application is counted as the origin of a surviving application. In (202) take the development inside first. An outer erased argument may have been developed.
+
+Normalize h(X,aaa…) = 0 at the chosen initial spelling. Iterating (201) for p = aaa… gives h(E_{aⁿ}(V),p) = h(V,p) − n|a|. Thus in **every** join from this earlier input to V, the left path needs at least n|a| increasing steps, **plus** the number on the right. Each increase at an ordinary step requires the unique pair just specified. This is an integer test with no cost restriction on either arm.
+
+### Why use a periodic route?
+
+A first attempt kept the late width cutoff H of §81 and tried to prove that every spelling with a display below H had a unique preferred position in every field, even assuming P = S. The missing estimate was on an auxiliary slot already **reduced from** a raw end. Pulling back a short word at fresh unit weights can increase its width. For example the padded decoder itself can give large weights to all the nodes of its output. A bound only on fresh letters after that path cannot exclude the auxiliary. Section 81 uses bounded multipliers on supplied comparisons. It does not provide them uniformly at arbitrary later exposures. We make no use of the attempted assertion here.
+
+Instead use one path at a time. A display along p uses §28 with just the payload in the next indicated field selected at each pair. It ends at G I. Require both fields finished, but no continuation on the other side. Its depth is the number of pairs before that leaf. Use the shared gate (39). When such a display exists, let d(V,p) be its least depth. Include in K⁰(V,p) the application and operator binder origins of its G I over **all** displays at that least depth.
+
+These displays obey the transfer proof of §28. Push through a reduction, finishing the blocks and retaining the one selected wrapper. A surviving G I is closed and has no contraction except at its root. If opened by a residual, complete (39) to choose its next G I in the required field. One paid round adds at most one level. The cost is zero for the usual free steps. Pulling a display back along any path simply prepends that path and keeps its whole depth. Consequently d cannot decrease on reduction and its increase is bounded by the paid cost. Changes through a periodic mask preserve d by (48). The proof there only needs to keep the one indicated wrapper at each level, and in the masked expression the same predecessor property holds in that slot. A substitution on names is such a change, since the Ω filling still represents the fixed point.
+
+A constant route would present a problem for the row outputs below. We need the opposite field to be visited after a bounded number of steps. The first example is a = 01.
+
+### Reading the origins exactly
+
+Give separate names to all nodes of the initial spelling and follow literal survivors and copies in β reduction. This uses the last ordinary letter of (97), or just the diamond for labels that only record the last letter. In the square projecting a step onto a display, an unopened G I keeps both its application and binder names. Its closed normal operator and operand cannot be changed. When the step opens this leaf, the residual has the application and binder names of the step. Indeed a marked redex can only be erased, copied or changed internally before contracting. No replacement rebuilds its outer application around a different operator binder.
+
+Consider V →* W. At unchanged minimum, prepend this path to every minimum display on W to get the subset assertion in 2. At increased minimum, take any minimum display on V. At least its original leaf must have opened during transfer, or there is a display at the old depth on W. Its pair must therefore occur on the charged path. This proves the positive assertion in 2, including arbitrary sequences of parallel rounds.
+
+In a parallel step with old set J, any pair outside J in K⁰(V,p) can be kept on transfer. The corresponding leaf cannot open. Thus if there is such a pair the depth is unchanged, and **every** such pair is in the image of K⁰(W,p). Conversely all the original application nodes of J are absent, with all their copies, at W. If an old redex application survives to a displayed G I, its operator binder still has its original name. Hence no element of J can be read back from W. Prepending the step at unchanged depth proves the other inclusion in (202). If all pairs are in J the depth must rise and it can rise by only one. This proves (202) for the actual minima. It uses a development of all selected old redexes. Merely contracting some descendants of an old application does not justify deleting its name.
+
+### The printers
+
+Use the normal generators and free decoding of §§14 and 21. In this section m = |a|. Denote by Cᵢ(u) the pair with u in position i and the reference bⱼ in the opposite position j. Always write the reference field literally as Lⱼ(S). Print S by default. In list i, given u = Lᵢ(Cᵢ(u)), print against S the term Rₘ where
+
+    R₀ = Cᵢ(u),                  Rₖ₊₁ = Cᵢ(Lᵢ(Rₖ)).                         (203)
+
+It equals R₀ by the supplied equation. The link therefore gives u = bᵢ. Use both orientations. Also allow §36 for an effective sound collection of productive programs including every Y f with a proof of Y f = f(Y f) openly. Use the literal output of (62).
+
+For a fixedness proof of closed X check **finite contradictions** to 1–3 at the rotations of a. Supply conversions to X for all spellings used. Splits need the certificates in §78, including conversions from auxiliary slots to S. Changes through masks need a proof of periodicity with the other names held free. Include joins between each spelling and X, and between Fˡ[X] and X for 0 ≤ l < m. Use literal powers. These are all finite checks. Sets in the finite test can be tried exhaustively. With the sets fixed the integer tests are differences with integral bounds, including the alternatives of zero or strictly positive difference. They can be checked by finite cycle tests, or by finite enumeration after imposing the comparison bounds below.
+
+For a contradiction take K₀ at least one plus the sum of all path lengths in the supplied data, counting repetitions. Print
+
+    Fᴺ[X] against S,                    N = 4K₀ + 2m + 1.                  (204)
+
+Use both lists. The finite self-reference and decoding convention is unchanged. First the row links give (12). Every linked fixed output in both lists equals S by the two links and fixedness. This includes the literal power in (204), which equals X. Thus every end represents S before any separation proof. Both labels are injective and the conclusions about finished templates in §16 apply.
+
+### Proving separation
+
+Assume P = S. Minimize **single-path depth** over all literal outputs including S and over the m phases. Write H for the minimum. A path exists at S by confluence and transfer from P. No reduct of a raw end has a path below H at any phase. Prepend its reductions at no increase in depth, then use the free decoding path forwards. This use of height is the reason for changing the argument.
+
+S itself cannot be minimal. Expose its pair freely and follow the next indicated field to S or an end, one level lower. At a row output (203) follow the next letter. Until j is reached each i passes to the preceding R, or to a forbidden end. In at most m letters the j field gives S or an end below H. A pair head cannot itself stop at G I. For (62), §36 applies along **either** indicated label at each raw exposure. The installed raw pair cannot stop at G I by its two unsolvable inputs. The free exposure gives one less level at the next productive remainder unless there is an end below H. There is no infinite descent.
+
+At (204) project N times. No choice of an end is possible. Thus X has a path at a phase q of depth at most H − N. For each other phase p choose 0 ≤ l < m with p shifted by l equal to q. Prepend l literal levels and transfer from Fˡ[X] by the supplied join to X. This costs at most l + K₀ in added depth. Transfer by the supplied joins to each queried spelling V. Thus
+
+    d(V,p) ≤ H − N + m + 2K₀.                                               (205)
+
+In particular these minima exist in every requested position. They satisfy 2–3 by the preceding origin calculation.
+
+Take any requested split at V. Transfer a minimum display at ip. Its terminal depth increases by at most K₀. It must pass through the indicated child Zᵢ. A new end is impossible by (205). An auxiliary slot would give a display on S for the next phase by its supplied conversion at a further cost of at most K₀, still below H. The star-free requirement now precludes **any** opening. As in §78 a star introduced at an opening survives on the resulting pair binder. It could only have come from the root binder or the selected subtree at the split, which have no stars. Thus the display, with its original leaf, gives a display on Zᵢ of depth d(V,ip) − 1 by prepending the retained reductions inside that slot. Conversely every display on that child can be used at the split and pulled back, adding one. The two minima agree as in (201). Pullback and transfer also give both inclusions for the origins there. No opening is needed on the transfer, and the whole wrapper preserves both names. This verifies every requested split.
+
+Taking h to be these minima minus d(X,aaa…) and K to be K⁰ meets the finite system certified impossible. This proves separation.
+
+### Getting the simultaneous constraints
+
+After separation consider any third class X. Every spelling has both early inputs with the certificates required in §78. Indeed the first alternative of §30 would give P. Every finite system now holds for some choices or its proof would have caused a link (204). For compactness give h(X,aaa…) value zero. At each phase ip the split at X gives h(X,ip) = 1 + h(Eᵢ(X),p). A fixed join of Eᵢ(X) and X bounds the difference h(Eᵢ(X),p) − h(X,p) on both sides by its two costs. Going around the m phases bounds all h(X,p) in a fixed finite interval. For every other spelling a chosen join with X gives finite bounds in the same way. Include these finitely many comparisons whenever a variable is used. K has finitely many choices at each spelling. Enumerate the countably many constraints and take a subsequence eventually constant at each coordinate. This gives all the stated choices. These h values at a third class are **signed integers** from finite consistency. No actual path to G I at that class is inferred.
+
+### Nontrivial simultaneous changes
+
+All the following local controls use the actual G and I of (39). Let G₀ = G and Gₖ₊₁ = λq.Gₖ q with a fresh q. In Gₙ₋₁ I, n ≥ 1, there are n applications whose redexes can expose G I. Each one can be the last remaining site. Indeed a development of any proper subset leaves the shorter chain of precisely the remaining applications, with their original names. The innermost step under its binder uses λq.J(q) = G literally for J the body of G. The other steps substitute in an application to a variable, or to I at the outside. These observations also prove the chain assertion by induction. Developing all the sites gives the opened pair. Its minimum depth is one by (39) and its binder. Thus for the actual minima every one of the n sites is needed for (202), even though no single site has positive charge when n > 1.
+
+There can even be **two choices from one initial application**. Let K₀,K₁ now denote the first and second Church projections, and take
+
+    Y = λf y b.(λq.b J(q) (f q K₀)) y,             T = (λr.r (r I) I K₁) Y.
+
+The K₀ here is unrelated to the path bound. Leave the redex in Y intact while exposing the two copies. Under the outer q reduce the second projection to the call Y I q K₀. Expose that call too, reducing the first projection under its operator binder. The result is (λq.G q) I, with both applications descended from the indicated one in Y. Either can supply G I.
+
+In contrast, contract the indicated redex in Y **before** duplication. The modified T exposes the opened pair and cannot reach G I. To check this last assertion, the naked weak head stops before the pair binder have, in order, the original outer operator λr.r (r I) I K₁, an argument K₁, an identity operator, an argument K₀, and an operator whose first binder is unused. None can be the stop for G I. The first operator is normal with one initial binder, both projections differ from I, and G uses its first binder. Exact factorization excludes all other paths. Thus the one original step really raises depth, even though either individual copy at the intermediate spelling can be contracted with no rise.
+
+For a negative control swap b,y in Y, the arguments to f correspondingly, and the last two arguments supplied by the outer abstraction. Now after the same step before duplication there is an additional way to retain the gate. The first projection can be evaluated under λy with the final I still waiting. This restores literal G I at a new application origin. Simply counting copies gives the wrong prediction.
+
+Run `python3 -B experiments/overnight-coupled-r2/opening_sets.py`. The [check](../experiments/overnight-coupled-r2/opening_sets.py) uses the two small padded printers, with 12 ordinary and diagonal probes, 808 labelled contractions, 124 parallel subsets, 258 surviving origin checks and 10 full openings. The duplicate test gives eight choices at the two sizes and orders, two forced pair exposures and two restored gates in the changed order. The universal facts about the printer, earliest depths and arbitrary reductions are ordinary proofs for review.
+
+**Gap.** This version keeps the selector conclusion by (203). It does not claim the late width instructions of §§81–85 for the same F. For a third class we now need genuine possible sites of positive cost compatible across all proofs at every spelling. No such class is supplied, and no general contradiction is known.
