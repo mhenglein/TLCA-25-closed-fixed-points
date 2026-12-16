@@ -2,23 +2,28 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-Main reference [b93cc68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) at `b93cc680c04d4a13bb734b0ee6239fb62a97c00c`. This extends [the previous draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6f96d92a4a2e829346b9c42b200e3b8a780a6392) with the [protected-class assignment](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7763096788) through `35fc2a5dc881652f784ea81eae800623fb695de9` and the separate [coupled-equations branch](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/17d16f16c92004b8d452559516f180c16d493237) at `17d16f16c92004b8d452559516f180c16d493237`. The earlier draft used a different base from current main. Follow the board on main and keep this archive separate from main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [5e9286c](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/5e9286c0fd4cf6e4715e7c22deca195ad635d92b) with three released research checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
 
-## Issue 149 · Last completed test
+## [Issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150) · Can there be a third class?
 
-In [one implementation of a classifier](notes/protected-class.md) the named solutions share one open proof of fixedness. If two remain distinct, there are infinitely many fixed classes. The special form of the first defining links matters. This does not apply to all classifiers. See the [review and inputs](reviews/protected-class.md).
+The [candidate](notes/overnight-coupled-r2.md#94-forcing-the-entire-program-and-a-copy-of-the-fixed-point) from [17d16f1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/17d16f16c92004b8d452559516f180c16d493237) gives two distinct classes. Sections 94–95 constrain any third. Section 96 remains a draft.
 
-## Issue 149 · Unfinished argument on periods
+1. [Forward tracking](notes/labelled-cut.md) at [2ec44f8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2ec44f81fa3331d3efd6de0d020d4a7bd8f9f7e9) gives a labelled cut on a supplied route with sufficient margin. A common reduct alone is insufficient. [Controls](reviews/labelled-cut.md) cover duplication, buried marks and a finite test on reachable histories. The missing step is to force such a comparison from an arbitrary third solution.
+2. [Persistent labels](notes/masked-returns.md) at [40aaf03](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/40aaf0379784e929b05fa48fcde7496e03fa9035) give a necessary escape condition under the stated printer and display assumptions. Distinct open terms may still specialize to one closed class. See the [review](reviews/masked-returns.md).
 
-The [question about taking roots](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7763136863) is whether an operator can keep its fixed points and suppress all longer cycles. The [simultaneous reader test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7763277471) produces observable rotations. The [history example](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7763366716) explains why such observations need not give actual periodic terms. The [bounded occurrence argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7763426600) proposes a lift under an extra bound on surviving copies. Those three comments are working arguments. There is no completed source or verified proof for this part.
+**Next test.** Try the [growing register control](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7767420435) on the known class S. If it supports that same escape, identify what distinguishes it from a third solution before strengthening the condition. This test is pending at the recorded revision.
 
-First test the case without a bound. For each finite set of readers, record the finite portion of the Böhm tree that the readers inspect. Check whether the reader equations preserve this portion when the remaining subtrees are supplied by recursion. A successful construction must give a β-return of the term itself. Use the history example as a control.
+## [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · Periodic returns
 
-## Issue 150 · Separate released draft
+The [protected-class argument](notes/protected-class.md) at 35fc2a5 concerns one classifier. The [period argument](notes/period-roots.md) at [8dc6b29](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/8dc6b292fa389d6daf0f81936648dd1e1b938803) lifts rotations to genuine closed cycles under the open reader laws, without bounding surviving copies. [Review and controls](reviews/period-roots.md) distinguish the ordinary argument from its formal iteration lemma.
 
-The [handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7763863339) covers the [candidate and the leaf test](notes/overnight-coupled-r2.md#94-forcing-the-entire-program-and-a-copy-of-the-fixed-point). Sections 94 and 95 constrain a hypothetical third class. They do not exclude it. [Section 96](notes/overnight-coupled-r2.md#96-draft-checkpoint-on-ranks-at-an-intermediate-input) is unverified. Test whether the proposed low cut must be a labelled reduct of the chosen early input. Try duplication and a copy inside another payload. A common reduct alone cannot justify the rank comparison.
+**Next test.** Replace the open laws by observations of actual fixed inputs. Check whether a hidden child or substituted value can be called before the required prefix is exposed. Two arbitrary fixed classes alone do not supply the open laws.
 
-## Verification at handoff
+## Checks on the three added checkpoints
+
+All three Python traces matched their recorded JSON byte for byte. Lean 4.33.1 checked the four conditional statements in the reviews through stdin. They cover abstract iteration, two arithmetic implications and the quantifier step for persistent labels. The general lambda calculus argument, the printer hypotheses and the total count remain outside these checks.
+
+## Checks recorded at the preceding handoff
 
 * The combined draft passed 43 infrastructure tests. The protected-class trace matched the fixture byte for byte, including 410 contractions.
 * The Lean 4.33.1 stdin block in the protected-class review passed using the existing compiled imports. It checks three conditional lemmas, with only `propext`, `Classical.choice` and `Quot.sound` across the reports. It does not certify the general fixed-point count.
