@@ -2,6 +2,8 @@
 
 15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One application at each of two inputs.** [§70](#70-the-selector-equation-after-a-single-application) weakens both equations of the selector test. At a new §64 operator, compare the two results only after applying them to I. Even then only S is on a graph. The weakened row admits infinitely many values at the reference input, so those graphs cannot be excluded by uniqueness in the row.
+
 **Inside the two fields.** [§68](#68-ignored-arguments-inside-an-output-tree) tests which surrounding variables each hole of an output tree may use. One successful preservation test and a single periodic exception force infinitely many fixed classes. [§69](#69-the-two-lists-pass-even-timed-tests-of-missing-variables) proves that every output of the §64 lists has a spelling with the very same parallel times under all such observations, including after arbitrary contexts. The two distinct fixed answers survive that test too.
 
 **One test for arbitrary state updates.** [§67](#67-one-ignored-input-test-for-arbitrary-updates) removes the path restriction. If F sends λc.Ω to a constant function, then either a whole power of F sends every input to constant functions, or there is a computable sequence of pairwise different nonconstant fixed classes. The same holds for ignoring any specified subset of arguments. The remaining count in the first case reduces to an operator on fewer arguments.
@@ -4594,3 +4596,85 @@ For the actual single test of §68 the payload can even be the free h of F h if 
 After splitting the possible application steps before inverting renaming and substitution, Lean 4.33.1 with one thread reported `[propext, Quot.sound]` for `At.tick`. The positive neutral x I and the negative λu.x controls used no axioms. This checks the local reading, not the whole path, view comparison or printer.
 
 Run `python3 -B experiments/overnight-coupled-r2/receiver.py`. The [small printer check](../experiments/overnight-coupled-r2/receiver.py) uses actual generator syntax. It starts with the six standard and diagonal probes. Both sides, eight receivers and three schedules gave 288 parallel rounds, including 50 where the generator redex and work inside its second operand fire together. At each round it checks the remaining head count, (142) for a possible next receiver and the free-name condition. A binder control shows why neutrality matters. With Q = λw.w z and e = λu.I the application loses z but Q cannot. The first interactive inspection imported a different fixture of the same name. The saved check uses explicit imports. These finite paths do not establish the unbounded theorem.
+
+## 70. The selector equation after a single application
+
+16 December 2026 · ordinary argument for review
+
+**Question.** Section 69 makes every field look alike to finite observations with omissions. Compare two terms by actual β-equality instead. In §59 even comparing a row at **all** closed arguments allowed a constant selector through any fixed point. Can just one argument suffice in the opposite direction?
+
+**Result.** Yes. Use the §64 program with the extra instruction below. It is still a single operator F with injective labels, S ≠ P fixed and the results of §§64–65. Write Tᵢ(u,w) for the pair with w in field i and u in the other field j. Let Y be any closed fixed point and yₗ = Lₗ(Y). For **every** closed V, the two β-equations
+
+    V yⱼ I = yᵢ I,          V bⱼ I = Lᵢ(Tᵢ(bⱼ,V bⱼ)) I                       (143)
+
+imply Y = S and V bⱼ = bᵢ. There is no assumption that V gives a correct whole field at either input, or that it solves the row anywhere else. Thus even selectors satisfying the row law only after applying both sides to I meet fixed pairs, in this same weak sense, only at S.
+
+The second equation alone admits **infinitely many** values at bⱼ, even from weak selectors defined on every input. We give the family below. The test in (143) genuinely weakens the input requirements. It cannot separate a hypothetical third answer from P. Both must miss these graphs.
+
+### Comparing applied fields
+
+For any closed receiver R use the stage and tail structure of §3 at a := R. Treat each entire operand R M formerly at a wrapper as a single item. Permit arbitrary terms as items. In a finished forest with m positions representing Lᵢ(X) R, one item equals R X and all the others equal R S. In particular
+
+    Lᵢ(X) R = Lᵢ(Y) R     iff     R X = R Y.                                (144)
+
+For necessity give each item the indicator of its β-class and subtract the indicator of R S once per nonempty tail node, as in §§3 and 16. With R installed, the generator bodies still have the same bound heads, the same number of arguments and exactly one use of the forwarded item. Reductions inside R, even under the generator binders, leave those heads and uses intact. At the index of any actual print, the new item is convertible to R S. The head blocks and descent on a finished comparison therefore prove the same count. In particular a new binder in the item is harmless because the item is never used as an operator. For completion put a box around R E(t) in each generator and around every existing item. Include the whole application, so an interaction of R with E(t) takes place **inside** a box. Forget these contents temporarily. In the outer calculation a box is always a complete operand, or the value of the item variable which is passed on in that position. No step can use a box to supply a binder. A step under the generator binder may change its box. When the actual index is supplied it is still a reduct of the original box at that index, by substitution. Hence exterior completion in §3 works unchanged, inserting items of class R S. On the opposite path to this finished endpoint use head factorization. A five-operand stage still forces a block boundary and an intact item position, regardless of the contents of its operand. The child and old tail of a nonempty tail are again the two immediate subterms. These checks read the same positions from both sides of the join. The empty tail contributes zero. Sufficiency in (144) follows by changing the initial item alone. When a receiver or a payload has free variables, this argument compares items with those variables kept free.
+
+At I contract I E(t) to E(t) inside each generator and remove the initial I on the item. The generators now have normal code. The item of Lᵢ(X) I is X itself. We need this consequence for a term W, a closed X ≠ S and an arbitrary closed U.
+
+    W(Lⱼ(X)) = Lᵢ(X) I,      W v = Lᵢ(U) I,        i ≠ j                     (145)
+
+imply that some closed A satisfies A(Lⱼ(X)) = X and A v ∈ {U,S}. Here W,v are closed.
+
+Reduce the first expression to a finished stage with the indicated normal generators. One can take a common reduct, then finish the remaining blocks, since on the target side all the generator code is normal. Mark the supplied j-label and absorb applications as in §4. All surviving outermost marks lie **inside items**, including possibly a whole item. Indeed a normal part cannot contain one of these unsolvable marks. A once-applied label cannot supply any stage of the other side. At a block boundary the forwarded generator has the opposite successor code, even with its receiver installed. The same stage comparison excludes a tail, including a stage applied to extra operands, by descent to the head stage of the first child as in §4. Multiple extra operands cannot supply a stage.
+
+There is one more check here since the stage binder a is gone. A proper generator prefix reaching a binder could in principle be a **bare** closed label. Supply one fresh variable. If any more binder is left this is impossible. At the last binder of a stage prefix the result is a stage with its own successor code and the fresh last argument. At the last binder of a tail prefix the result is a nonempty tail with that same side's child stage. Neither can be an applied j-label by the preceding comparison. This exhausts prefixes outside the items. Lifting to a fresh variable z therefore gives a finished stage from W z. Take its unique item giving X at Lⱼ(X), and abstract z to form A. The counting argument at v gives the other conclusion of (145).
+
+### Allowing one reference field at the end of a path
+
+The obstruction to applying §65 directly is that Tᵢ(bⱼ,V bⱼ) need not be S. A single reference field at the end suffices for the following extension of (70).
+
+Add a version of that instruction on **both** lists. Use (70) with the §64 extension of step 4 allowing a periodic output, with the following changes.
+
+* In step 1 allow the altered R₀ to be a literal pair with **one** field a reduct of the corresponding bₗ, with the path supplied. The other field is arbitrary. Besides sites headed by source names z, permit sites headed by additional names α, possibly with operands. Cover every free occurrence of z and α at the sites, as in (69).
+* In step 3 supply the α's by **variables bound on the literal path** above the terminal R. They stay free when testing the terminal subterm by itself. In step 4 close them by Ω. The z's are supplied by the indicated literal labels throughout. All other data including (70) are unchanged.
+
+Here R refers to the terminal expression of §41, unrelated to a receiver. The links still imply F M = S for the printed output M, hence M = S by periodicity. This uses the two links before invoking injectivity. The check proving all the ends in §64 still applies. No test by the printer depends on nonmembership in S or on checking injectivity of a receiver.
+
+For separation use the same least height H of §§41 and 64. At any height h ≤ H, a display on R after these substitutions gives an E witness on a supplied label at height at most h−1. To see this follow (69). A marked site for an α is headed by an external variable or by Ω, possibly applied. It cannot supply a displayed field or level-zero stage, enter the normal halves of G I, or supply a piece of a pair spine. A variable here is different from every local head of the display. For Ω use the exclusions of (48). If no supplied label is met on the display, replay gives a display on R₀. But D₀ is impossible on a literal pair and at positive h this gives E at bound h−1 on a reduct of bₗ, hence on bₗ. Projecting its literal label would give D at height below H on S or on an end. Thus a label was met and (68) gives the claimed bound. The descent through the literal paths of (70) now applies without change. In particular the argument permits a different reference field at different certificates. This proves S ≠ P with the added instruction.
+
+### An arbitrary sequence of tests
+
+More generally let X have any positive period. Assume the two equations in (145), now allowing X = S, and suppose there are chains of arbitrarily large lengths m starting with U₀ = U and satisfying
+
+    (πᵢ Uₖ) Rₖ = Lᵢ(Uₖ₊₁) Rₖ         for 0 ≤ k < m,                        (146)
+
+ending at an actual pair Uₘ with one field equal to its reference. Use closed terms throughout and any receivers Rₖ **injective on closed classes**. No agreement across lengths is required. Then X = S.
+
+Otherwise take A from (145) and H(z) = πᵢ(A z), with x = Lⱼ(X). Thus H(x) = πᵢ X. Let Z* have H(x) in field i and πⱼ X in field j. It equals X. Choose a bound k in the one-entry comparison x ≤ₖ Lⱼ(Z*) as in (72), independently of m.
+
+With z free follow a path from H(z) always choosing field i. At x go down the successive predecessors of X, starting with the predecessor X₋₁ given by its period. They all differ from S. The paths exist to every length by the last argument of §41. The only supplied label has type j, so it cannot obstruct the exposure of the i-fields or pair spines. At each step take the unique slot with the predecessor value. In particular the first of these carries X₋₁ although the supplied label carries X itself. Write Q(z,α) for the last payload, with the local names free. Thus Q(x,α) = X₋ₘ.
+
+At v, supply the stage names in order by R₀,…,Rₘ₋₁ of (146), and each intervening pair name by the projection Kᵢ. The last value is **either Uₘ or S**. Indeed A v = U or S. At each field, applying the installed receiver to the open template gives the forest calculation of (144). Each item is that receiver applied to its payload. Hence each payload at this specialization must give the next U or S by injectivity. When S has been reached use Lᵢ(S) at every further step. Taking Kᵢ at the preceding pair binder gives exactly the desired projection even when the fields use that binder.
+
+Take a common reduct with the pair having the prescribed literal bₗ in its reference field, using the reference pair if the result was S. It is still a pair with that field a reduct of bₗ. Lift the reduction from Q(v,α) at the given closed assignments back to free z,α, absorbing the arguments of any supplied program. This yields an open reduct R(z,α) with precisely the replacement evidence required above. The open value at x remains X₋ₘ. The receivers need not be installed again inside the literal paths.
+
+For clarity the cost argument now takes m ≥ max(1,k). As in (73), vary just the occurrences in this last R after reaching the open endpoint. At x the other payloads at each visited field are S. Thus conversion to the literal chain T(t) on R(t,α) works with t free. For some c depending on this whole finite path, (74) gives H(x) ≤_{max(h,c)} T(w) whenever x ≤ₕ w. Starting with w₀ = x take w_{d+1} = Lⱼ(Z_d) with T(w_d) replacing H(x) in Z*. All these labels equal x by induction, with the required m literal fields ending on the bound variables of that path. The cost is at most Nk+c for N steps. Take N = c+1, so this is less than N(m+1). Closing R(w_N,α) by Ω yields X₋ₘ, a periodic answer. The new instruction forces it to S, a contradiction. This proves the general assertion.
+
+For (143) put W z = V z I, v = bⱼ, X = Y and U = Tᵢ(bⱼ,V bⱼ). Use the constant chain with Rₖ = I. Once Y = S, (144) gives U = S and hence V bⱼ = bᵢ. The exact selector of §8 exists by the fixed point theorem and has the reference value by (12), so S really occurs.
+
+### How many values the weakened row law admits
+
+Write f,g,o for the two normal generators at I and zero of side i in the applied calculation. For closed t and u use literal pairs in
+
+    D = λr u t q a.q f f g o Tᵢ(u,q r r u t q) (q g f g o),
+    Vₜ u = I D D u t I.
+
+It reaches λa followed by the identity-gated stage with item Tᵢ(u,Vₜ u), ignoring a. Hence Vₜ u I = Lᵢ(Tᵢ(u,Vₜ u)) I at **every** u. It cannot equal bᵢ as a whole field, by retention of a in §69. In particular Tᵢ(u,Vₜ u) ≠ S. At any fixed u the values Vₜ u are pairwise inequivalent as t ranges over distinct closed classes.
+
+Indeed take a smallest common reduct for two different tags if one exists, minimizing also over all representatives of the given input class. Before the binder a is exposed, the only internal reductions are in u and t. The head stops have different arities, and the tag stays visible in an operand or under q. Two pending stops would equate the tags. Otherwise expose the binders on both sides by exact factorization. Compare the two stages as in the first-payload argument of §5. The initial item is now the entire literal pair. It still travels once as a whole operand through the head blocks and the old tail is carried unchanged. At a pending final binder the item is read in its body, just as for a wrapper. Thus a strictly smaller subterm gives a join with an opposite item, either the other initial pair or a print of value S. The latter is impossible. Projecting the two literal pairs gives a smaller join of the two recursive terms at the fixed u, also impossible. This establishes the separation for arbitrary closed tags, including nonnormal ones.
+
+In contrast replacing I in both tests of (143) by a receiver ignoring its argument permits a constant V with value yᵢ for any fixed Y, by (144). Equations at the correct receiver matter. Neither this argument nor the exclusion after I asserts an upper bound on the fixed classes not lying on the graphs.
+
+### Checks
+
+Run `python3 -B experiments/overnight-coupled-r2/applied_row.py`. The [small printer](../experiments/overnight-coupled-r2/applied_row.py) starts with six standard and diagonal probes. It checks eight proper stage prefixes, two tail prefixes, 150 pending stops, 30 applied row equations, 90 transfers of the unwrapped pair, two constant controls and 12 substitutions at a terminal pair. The first run incorrectly allowed only five steps at successor prints. The guard there takes four more steps than at zero. Using five at zero and nine at successors gives the literal reference. These are finite checks of the terms and paths. The new certificate rule, the exclusion and the count on weak rows are ordinary arguments.
