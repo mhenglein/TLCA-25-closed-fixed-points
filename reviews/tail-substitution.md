@@ -1,0 +1,21 @@
+# Checks on the tail and representation tests
+
+16 December 2026 · [Proof](../notes/tail-substitution.md) · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7753894474) · Local base `cb8a012ea7bd9b923156cd7dbeed58aae1691144`
+
+**Adversarial review.** The first attempted obstruction used an operator with no binder reduct. There an argument mark can never itself supply a binder, so it was important to test an operator that consumes the argument. The first infinite computations included the [register example](../notes/delayed-openings.md#3-deciding-the-promise-on-finite-graphs) and two successive reversals. Dependence on the input at Ω would not show identity on a whole fixed set. Taking a fixed point of the reversal operation itself gives the example in §1.
+
+An independent check confirmed the four head steps, the fact that the new argument is an actual reduct of F² u, and the minimal-join proof at arbitrary labels. The cycle assertion needs the literal Ω a, since general terms with no binder reduct include fixed points. The comparison in §2 originally used just W(Ω) and the double reversal. An independent review supplied the operator comparison for all tags. It only needs finite exposure of the next unary head, so the final version allows all infinite programs. A separate check of §3 confirmed the accumulated stack in the proof of divergence, the proper subterm requirement and the recovery of the binding abstraction even with nonnormal tags. The final review checked the different rotation lengths and requested an explicit distinction between β-inequality and classifier disagreement. The introduction now spells this out.
+
+**Lean test.** Can the syntax itself realize the open commutation and cubic equations, the full sequence of tails and the one-slot transfer? Lean 4.33.1, one thread, `lake env lean --stdin` from `formal/` importing [FiniteSections.Tag](../formal/FrontierResearch/FiniteSections/Tag.lean). In namespace FrontierResearch.TailTest, ·ₗ denotes application, v is D D g x with D from §1, f is A A, q g j x is v g (gʲ(v g x)). liftA h a and keyA a are Gₐ and Kₐ of §3 at operator h. Variables have type T A for arbitrary A. The final run checked
+
+    comm (g x) : Beta (q g 0 (g ·ₗ x)) (g ·ₗ q g 0 x)
+    layer (g) (j : Nat) (x) : Beta (q g j x) (g ·ₗ q g (j+1) x)
+    cubic (x) : Beta (f ·ₗ x) (f ·ₗ (f ·ₗ (f ·ₗ x)))
+    allTails (j : Nat) (x) (h : Beta (f ·ₗ x) x) : Beta (q f j x) x
+    transfer (h a x) : Beta (liftA h a ·ₗ x ·ₗ keyA a) (h ·ₗ (x ·ₗ keyA a))
+
+The proof contracts the three binders of D D g x and the one unfolding of f. Induct on j for gʲ(v g x) at f. For transfer first check C(x) Kₐ = x and Gₐ x = C(h(x Kₐ)) by substitution. Initial runs had a missing namespace and a redundant tactic. The clean run reported no axioms at allTails and propext and Quot.sound at the other four. The head factorizations, separation, path condition, injection and computability consequences are ordinary arguments.
+
+**Bounded control.** Python 3.12.4, `python3.12 -B experiments/tail-substitution/trace.py`, deterministic. [Script](../experiments/tail-substitution/trace.py) SHA-256 `5ecf042afd1c8385d66738a58f3ec1217bd9152cbb8f8a020be6c4f8026cbb97`, [fixture](../results/tail-substitution/trace.json) `c2bc9f0535a871cd74d1c1525149f3e878edc1ae93ba5655ae82b3b843253665`, [probe](../experiments/regular-separation/probe.py) `d410c4978ede2e9ac681f66f6e0c35c59d3935a39b7415149bd6c11fbe77f67b`, [named control](../experiments/fixed-descent/control.py) `1c03f70510886297db14587b6895ff2f92c82421b957fd85aa470a9b2366ec0f`.
+
+The script replays each contraction by de Bruijn substitution and independently with fresh names. PASS on 39 equation checks through tail 16 and 822 rotation stops at lengths two through seven and tails zero through two. An initial test overshot the rotated field by one contraction. The correct count is three for the reversal, two for G and tuple elimination and m for the selector. The all-position search from F z through depth six visited 3801 terms and checked 6732 edges. For three operators, two labels and three starts each, depth two gave 1054 term visits and 2536 edges. These are bounded syntax tests only.
