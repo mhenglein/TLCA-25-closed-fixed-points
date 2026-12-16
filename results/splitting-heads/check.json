@@ -1,0 +1,11 @@
+{
+  "beta_steps": 1236,
+  "bounded_register_controls": 7,
+  "delayed_halves": 7,
+  "depth_checks": 204,
+  "exact_returns": 24,
+  "forced_digits": 2289,
+  "tests_of_J": 100,
+  "tests_of_N": 121,
+  "wrong_operands": 14
+}
