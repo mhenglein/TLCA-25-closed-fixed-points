@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**One route for all joins.** [§85](#85-a-common-route-on-which-a-right-step-must-survive) shows that a third class forces an infinite route along which every fixedness comparison at the chosen spelling has a right step with surviving copies at all depths. Both fields and all powers are tested together. Survival alone can be caused by unused data.
+
 **Both copies active.** [§84](#84-typing-a-joint-use-of-two-inputs) checks signed weights by finite type derivations. It handles the failed example of §83 and a new comparison that cannot pass at individual positions for any nonnegative weights. The total count is open.
 
 **Reading a comparison in both directions.** [§83](#83-losing-information-in-both-directions) needs only the intersection of two computable spaces of differences. On a proof that copies an active input the individual tests fail and the joint test works.
@@ -5836,3 +5838,97 @@ Run `python3 -B experiments/overnight-coupled-r2/typed_width.py`. The [derivatio
 The temporary Lean question was whether the integer rule preserves a typing under parallel β, including substitution under binders and copies. With the base syntax and the integer evaluation of (97), Lean 4.33.1 via `lake env lean -j1 --stdin` checked erasure to ordinary parallel reduction with `[propext, Quot.sound]`. Substitution, preservation and the reached binder number used `[propext]`. The recursive B typing of λx.x x with all zeros and the impossibility of number zero on a lambda labelled one at the root used no axioms. The initial test named two pattern indices eliminated by dependent matching. Using the inferred indices fixed it. Combined input SHA-256 `49a8121d5a2f5a4469faca04b03ef0478909968ceaa3240d630dc7b98e52e851`. This does not formalize the readout at all stages, the linear test or the fixed-point count.
 
 **Gap.** A fixedness join can move work inside an input without a known type certificate controlling the affected positions. We still need either a sufficient class of certificates for every third class, or an actual extra class beyond these tests.
+
+## 85. A common route on which a right step must survive
+
+**Question.** A fixedness comparison always supplies a reduct of the input. Must the steps taken inside it actually persist? A join can have many redundant steps. Also reductions along different routes can stop at different stages of a list. We deal with both problems without any bound on costs or on the number of possible joins.
+
+**Theorem.** There is a single F retaining §§81–84 with the following property. Suppose X is a third closed fixed class. For any nonempty finite list of spellings V₁,…,Vₖ openly equal to X, there are an index j and **one infinite binary route** p with these consequences.
+
+* Write Eᵥ(V) for the early input at address v, defined below. For every prefix w of p, including the empty prefix, every i and every word t longer than w,
+
+      Eₜ(Vᵢ)  cannot reduce to  E_w(Vⱼ)σ                                      (196)
+
+  for **any** substitution on external variables. These terms include the fresh names met on the way. For a singleton list this applies to every starting spelling separately.
+* For every i, every nonempty u and **every** ordinary join
+
+      Eᵤ(Vᵢ) →* Z ←* Vⱼ,                                                     (197)
+
+  some one step on the right has at least one residual at every prefix w of p in every successive early exposure of its source. In fact developing all its remaining copies there cannot reduce back to the early input there, even up to instantiation. The step may depend on the join. The route and j do not.
+
+The common p matters even for a single spelling and two joins, one per field. A change can last for ever in each field followed separately but vanish on mixing them. The argument gives a necessary condition on any extra answer. It does not exclude indefinite survival.
+
+### Comparing exact inputs
+
+We first work at any fixed class X ≠ S, including P. Use the lists of §81. Keep local names free, choosing the same fresh names at corresponding binders. A spelling V may itself be open, with a conversion to a closed term of X. Expose a pair and finished fields. Each field has exactly one payload equal to X, the others equal S by §16. Write Eᵢ(V) for the early argument found in field i by §30, continuing to the actual pair **even at** G I. This last convention is for the present comparison only. We need no free-step certificate for it.
+
+**Earliest input lemma.** The field can be finished with that argument intact. For **any** reduction of V to a finished pair, Eᵢ(V) reduces to its payload of class X in field i. Here this means a forward reduction to the *actual syntax* of that payload.
+
+To prove the second assertion, fix the finite choices locating the early input. Factor the other reduction to the first binder and variable-headed body of the pair and to the field binder. These weak head prefixes are deterministic. The rest acts inside the indicated operands and bodies. This uses exact [weak head factorization](../formal/FrontierResearch/WeakHead.lean). We explain the extra care needed at a stage or tail, which has no weak head form.
+
+Suppose we want to pass to the particular weak head stop of §30 while keeping a reduction to **some** finished target with exactly the other reduction's payload. Pass one weak head step at a time. Until this head redex contracts, all other steps are in its body, its argument or further arguments. If it contracts, take it first and replay these steps by substitution in its result. If it survives, it is still the weak head redex of the finished target. For a stage this is the first contraction of a block. For a nonempty tail it is that of the left stage. A terminal alone cannot have the distinguished payload. Finish that one block at the target, normalizing the index if necessary. All old wrappers travel intact and no old payload needs a step. We can now take the source head step first as in the contracting case. Thus any prescribed finite weak head prefix is allowed, even if the new stage has moved the old front item down a level.
+
+At the chosen stop A B of a nonempty tail, A reaches a stage and can never reach an abstraction. The reduction splits in the two children. The finished target cannot be a terminal there. The unique X is in the same child by the multiplicity comparison of §30. At K M Y of a stage use the whole-operand marks of §30.
+
+* At a selected front mark M. A surviving mark must occupy a whole wrapper somewhere outside the payloads. Otherwise replay with a fresh name for M, contradicting travel of the first wrapper after reducing K to its stipulated prefix. That wrapper supplies the unique X. Factor the path from M to that wrapper through its first head a Z. This gives Z reducing to the exact required argument.
+* At a selected tail mark Y. It reaches a nonempty tail. As in §30 a surviving mark occupies a whole tail outside the payloads, by replay with a fresh name and retention of the old tail. The level and multiplicity comparisons put the unique X there. Continue on Y with the path to that tail.
+
+These arguments use the impossibility of a stage equalling a nonempty tail and of either equalling a wrapper. They do not bound what happens inside unselected payloads. A marked operand cannot supply a binder, so there is a genuine path from it to the indicated surviving mark. Induct down the finite *chosen* target of §30. The possibly larger alternative target supplies only the comparison. This gives the lemma. Existence with the early input intact is the independent completion of the other operands in §30.
+
+Consequently all choices of Eᵢ(V) reduce to each other. Iterate along a word in reading order, starting with E_ε(V) = V. Write →* for reduction allowing zero steps and use ≈ here for mutual reduction. We have
+
+    V →* W   implies   Eᵥ(V) →* Eᵥ(W),           Eᵥ(Vσ) ≈ Eᵥ(V)σ.            (198)
+
+For the first relation prepend the path to a finished exposure at W. For the second carry the chosen weak head steps and their finite target proofs through the substitution. They remain weak head steps, the other slots stay S and the chosen one stays X. Extend substitutions by the identity on fresh names, renaming to avoid capture. Both facts iterate by induction and show independence of choices up to ≈. In particular a later address in a chain of exposures can use any early choices at the intermediate addresses.
+
+### Allowing the binders just passed
+
+Here is the precise small extension of §82 used for this theorem. It avoids assuming that an early argument is closed in the actual syntax. Permit a cycle of open Vᵢ, each certified openly equal to the **same** closed fixed X. In the literal case of §82 let a written update ρᵢ use the local pair and field binders of the current split, as well as the input parameters. Thus a chosen payload is literally Vᵢ₊₁(ρᵢ), possibly underneath those binders. Use the previous auxiliary checks and extra B+1 splits. Print the starting spelling with Ω for its free names. This is a finite instruction under the same self-reference convention. It does not presume X ≠ S.
+
+We detail why the late width argument still works. Upon taking a child keep the two new local names fixed and free. Every filling at the next vertex can therefore be an open term in earlier permanent names. No opening or stage step supplies them with arguments. A display can be read with these names left free. When comparison with an auxiliary or new print is needed, (182) on the actual closed raw ends and the conversions to closed S still apply. A display on an open term convertible to S pushes to the closed common reduct, exactly as before.
+
+Give the host nodes of the open spelling weight one and all filling nodes weight zero, including at their roots. Use a parameter-free exterior in the chosen field as in §82, attainable by the auxiliary joins. At the literal selected argument every nonparameter node of the next spelling has at least one host letter and no filling letter at the top. An open contraction cannot insert a filling letter there. An occurrence of a new local name in an update can have **positive** inherited weight, but the whole installed expression is given zero at the next vertex. Hence all the inequalities needed to retain small displays hold.
+
+More explicitly, on the chosen cyclic route the pair count at depth zero uses only host letters, by the written reduction to the pair. Inductively the count at depth n+1 is obtained from that at depth n in the next child by replacing each host letter with the top count on that literal node in the left path. This is a single fixed linear map on the sum of the host alphabets. Letters in fillings never need to be read in this induction. Each column has sum at least one, at least two with a top star. Thus (185)–(186) apply with zero forward kernel and B at least the sum of the host dimensions. As in §81 the eventual period on each route forbids later openings and gives a return with depth at most B. Apply the extra splits at this return, with the actual open fillings. Exterior positivity and the absence of stars on the designated subterms give the same contradiction as in §82. This proves separation for the added instruction.
+
+After separation at a third class, all the extra witnesses are available. V₀ is openly equal to X, so the starting Ω instance and those of its successive early arguments are equal to X. Take the B+1 early splits before filling. The Ω exemption and the free steps of §82 apply. Completing auxiliary joins to S does not touch the selected payload. Positive exterior widths are automatic away from parameters as we are working with open steps. Hence a cycle of the indicated kind is impossible for a third class.
+
+### A finite order argument
+
+On spellings openly equal to a third class put an arrow T ⇝ U when
+
+    Eᵤ(T) →* Uσ     for some nonempty u and some substitution σ.             (199)
+
+By (198) arrows compose. For example another arrow Eᵥ(U) →* Wτ gives the address uv and the composed substitution, using fresh binders on v. No T ⇝ T is possible. Indeed take successive early splits along u. At the last step continue inside the selected payload to the supplied instance of T. The intermediate early terms are openly equal to X and give precisely the literal open cycle just excluded. The substitutions for earlier occurrences can be identities on inherited variables and the newly available names at a split. Any variables absent from the instantiated target can be dropped.
+
+At level n take the finite list of E_w(Vⱼ) for all j and all words w of length n. Some member has **no incoming arrow** from this list, since otherwise there would be a cycle. For such a member (196) holds at w. Indeed break t after its first n letters. The rest would give an incoming arrow. Conversely any such arrow gives a failure of (196). Call (j,w) good when it has this property. If (196) fails, append the same suffix to t and w. By (198) it still fails. Thus good vertices are closed under taking prefixes with the same j. The finite branching tree has vertices at every depth, giving j and p as asserted. This does not assert an effective choice of p.
+
+### One actual surviving step
+
+Fix (197) and apply (196) with t = uw. At **every** prefix w the term E_w(Z) cannot reduce to an instance of E_w(Vⱼ). Otherwise (198) on the left arm contradicts (196). In the right path from Vⱼ to Z take the successive steps A → C. For at least one such step
+
+    E_w(C) cannot reduce to any instance of E_w(A)                            (200)
+
+for all prefixes w of p. Indeed if each step had a failure at some prefix, (198) would preserve the failures at the longest of these prefixes. Compose the backwards reductions there, substituting in them as needed. This would give the forbidden restoration of E_w(Vⱼ). In particular a right path of length zero is impossible.
+
+Mark the contracted application of that step in A. Carry its copies, losing the mark when it contracts. As in §61, developing the still marked redexes from the inside out commutes with substitution. This gives a projection of **every** path from A to a path from C ending at the developed result. Marked contractions can be skipped. Unmarked ones remain actual contractions.
+
+Take successive early exposures from A along w, leaving the last input T intact, and let D be the development of all remaining marks in T. Then E_w(C) →* D. To see this, project the whole nested exposure by the preceding paragraph. At the finished exterior the only possible marked redexes outside payloads occur on the heads of stages or terminals. Finish their blocks, leaving all old wrappers and D untouched. This is possible also with nested marks by §3, treating each old payload as a fresh symbol while completing. All old selected slots still represent X and every other slot in their fields represents S. Apply the earliest input lemma at the first split of this completed result, then use (198) and repeat at the remaining splits. For the empty word take D = C.
+
+By (200) D cannot reduce to any instance of T. Thus at least one mark remains, even if many other copies have already been used. In an infinite sequence of these exposures the marks at the next input come from marks at the preceding one. Finite branching gives a single infinite chain of surviving copies. This statement requires no independence between different joins.
+
+### Two tests on the same head program
+
+As in §82 let Q(x) = ⟨I,x⟩ and t = b b with b = λb s.s I (b b). Thus t → Q(t). Write
+
+    H = λr x y.⟨L₀(r r A₀ B₀), L₁(r r A₁ B₁)⟩,       V = H H t t.
+
+Use the ordinary labels literally. For the first test put (A₀,B₀) = (Q(x),t) and (A₁,B₁) = (t,Q(y)). Each immediate argument is obtained by taking exactly one step on its own t in V, giving actual fixedness. This right step survives along the constant route in its own field. After n repetitions that coordinate is Qⁿ(t), still with the marked redex t, while the developed one is Qⁿ⁺¹(t). No reverse reduction is possible. A path returning to H H followed by two arguments cannot have contracted the leading H H, since its result takes the last two arguments and exposes the pair binder. Thus the arguments must reduce separately. The normal halves of t and the permanent pair heads only permit increasing the number of Q's.
+
+Taking the opposite field erases the change. In particular E₀₁(V) is literally E₁(V) and E₁₀(V) is literally E₀(V) for the displayed choices, giving a two-step cycle. Neither constant route supplies both survivals. This example is excluded as a third class even by §81 once the alternating cycle is found.
+
+For a limit on the new test change the updates to (Q(x),y) and (x,Q(y)). Now both single steps survive on **every** route in these joins. At word w the two coordinates have as many Q's as occurrences of their respective directions. The proofs from the preceding paragraph apply to both. This supplies the survival condition for just these joins. It does not supply a third class or establish survival for every spelling and join.
+
+Run `python3 -B experiments/overnight-coupled-r2/early_suffix.py`. The [fixture](../experiments/overnight-coupled-r2/early_suffix.py) uses the two small padded sizes and checks the successive inputs through depth three. It gives 12 standard and diagonal probes, 1,104 labelled contractions, 76 strict changes of syntax, 44 erased changes, 16 wrappers unchanged through one or two actual stage blocks and four alternating returns. The first test code addressed the two identity gates at the application root. They are on the operator spine, so the replay now takes their weak head steps. The ordering argument, the infinite chain and the non-reversibility arguments are ordinary proofs for review.
+
+**Remaining question.** Can survival always be assigned to data that can be dropped in a proof of the kind in §82? Growth of the two coordinates illustrates the risk. A retained copy need never be used. We have no general argument that all such changes can be isolated from the pair computation.
