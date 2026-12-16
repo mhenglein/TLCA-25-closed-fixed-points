@@ -1,0 +1,28 @@
+{
+  "bounds": {
+    "latency": 8,
+    "rotation": 5,
+    "weak": 10
+  },
+  "counts": {
+    "axes_joins": 18,
+    "axes_steps": 180,
+    "delay_joins": 54,
+    "delay_steps": 1155,
+    "fixed_joins": 9,
+    "fixed_steps": 99,
+    "growth_steps": 10,
+    "projection_joins": 25,
+    "projection_steps": 1105,
+    "rotation_joins": 5,
+    "rotation_steps": 115,
+    "swapped_joins": 54,
+    "swapped_steps": 825,
+    "weak_head_joins": 10,
+    "weak_head_steps": 200,
+    "weak_joins": 1,
+    "weak_return_joins": 10,
+    "weak_return_steps": 230,
+    "weak_steps": 1
+  }
+}
