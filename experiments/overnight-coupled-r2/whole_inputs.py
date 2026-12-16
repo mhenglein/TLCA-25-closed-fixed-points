@@ -1,4 +1,4 @@
-"""Local term and occurrence checks for §71. Run with python3 -B.
+"""Local term and occurrence checks for §§71 and 74. Run with python3 -B.
 
 The single-print fixture supports the list positions but omits proof
 enumeration. No claim that a hidden tag is actually collapsed here.
@@ -13,12 +13,32 @@ om = parse(omega)
 
 
 def six(g):
+    # These head contractions substitute closed arguments only. Skip g
+    # itself during each descent, since g too is closed. In particular
+    # we need not rebuild the whole printer at each diagonal substitution.
+    def closed(t, depth=0):
+        if isinstance(t, int):
+            return t < depth
+        return all(closed(s, depth + lam(t)) for s in t)
+
+    def replace(t, u, depth=0):
+        if t is g:
+            return t
+        if isinstance(t, int):
+            return u if t == depth else t - (t > depth)
+        return tuple(replace(s, u, depth + lam(t)) for s in t)
+
+    assert closed(g)
     for name, point in probes(None, g):
-        y = point
+        seen, y = [], point
         for _ in range(9):
-            if isinstance(y, tuple) and len(y) == 2 and y[0] == g:
+            h, args = spine(y)
+            if h is g:
+                assert len(args) == 1 and args[0] in seen, name
                 break
-            y = step(y)
+            assert lam(h) and args
+            seen.append(y)
+            y = ap(replace(h[0], args[0]), *args[1:])
         else:
             raise AssertionError(name)
         counts["whole-operator probes"] += 1
@@ -30,6 +50,8 @@ def argument(t):
 
 
 def tag_input(key, x, s):
+    if isinstance(key, tuple):  # A closed update program R in §74.
+        return ap(x, argument(ap(key, ap(s, i, i, k2))), k)
     return {"direct": s, "through": ap(x, argument(s), k), "input": x}[key]
 
 

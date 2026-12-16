@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Several changes at once.** [§75](#75-simultaneous-equations-for-arbitrary-changes-of-parameter) tests any nonempty family of the changes in [§74](#74-when-a-change-of-parameter-returns-exactly-the-old-solutions). One additional common periodic class forces infinitely many additional common fixed classes. For projections on coordinates one operator gives the exact intersection. Two such systems with infinitely many extra answers each can have just the original fixed set in common, even if every word keeps an input. This still leaves its size open.
+
 **Weak inputs.** [§73](#73-testing-an-input-only-on-closed-arguments) removes the requirement that a changed operator produce the input. A weak point Y only needs Y A = (F Y) A for every closed A. Any program keeping S and one more fixed answer has a finite test excluding repair of any extra weak point to even a periodic answer. Getting both S and P on weak inputs already requires those inputs themselves.
 
 **Transporting solutions.** [§72](#72-maps-between-the-changed-operators) classifies all maps between two of the changed recursions when they reach P and the target keeps P. Apart from the constant P they are powers of the source, with equal iteration counts on the two sides. A map fixing S and P cannot even repair a single extra answer from §71.
@@ -4904,3 +4906,135 @@ If Y = S the original calculation could instead use the literal labels of S. A c
 **Lean question.** Can one carry a marked pair through arbitrary surrounding substitutions and use (154) only at an outer application? In the [base syntax](../formal/FrontierResearch.lean) a relation matches a variable x to e(x), a marked λs.s (g false) (g true) to y, and otherwise follows applications and abstractions with the usual lifting. For a raw head step and a matching the test returns a matching at the new raw term up to β on the right. Its hypothesis is y t = t (e (g false)) (e (g true)) for t in the **outer** target context only. Use Bool, id and the closed target context for the result here. With the root and left rules of WeakHead, the temporary Lean 4.33.1 stdin check on one thread reported `[propext, Quot.sound]` for `TLCA25Shadow.step`. The marked-pair and no-step-under-binder controls used no axioms. This checks fact 1, leaving the normal code, finite paths and the conclusions ordinary arguments.
 
 The result obstructs repair even for inputs classified only by applications. It does not prove that every weak point is supplied by a changed operator, or decide how many are genuine fixed points.
+
+## 74. When a change of parameter returns exactly the old solutions
+
+16 December 2026 · ordinary argument for review
+
+**Goal.** Make the open power test of §71 exact for a family in which we can vary the recursive update freely. Then try imposing several of these equations at once (§75). Use the same F, T, N, C, K₀, K₁ and Cₜ as in §§70–71. C is a class of independent pairs. Cₜ = λu v w.w u t is a term. The expression A needs a name z if no reduct of A lacks z. By confluence this depends only on the β-class.
+
+For **any** closed R put
+
+    D s = s I I K₁,          D Cₜ = t,          E_X(t) = X Cₜ K₀,
+    φ_X(u) = N(X,T(u)),
+    H_R X = λs.s (φ_X(E_X(R(D s)))) (L₁ X).                                (156)
+
+These are ordinary finite terms. In particular the R, X and s on the right do not refer to the syntax of the argument. This is the G_B of §71 with B(X,s) = E_X(R(D s)). Every H_R passes (147) and equals F on C. For an independent pair X the expression E_X(t) is its first field even at free t. The following identity holds openly and in both directions by β.
+
+    E_(H_R X)(t) = φ_X(E_X(R t)).                                          (157)
+
+### The least delay and its limits
+
+For free h,z and every n ≥ 1,
+
+    H_Rⁿ h belongs to C    iff    Rⁿ z has a reduct lacking z.              (158)
+
+In fact at the first field of the nth output the only possible dependence on its own s is through E_(H_Rⁿ⁻¹ h)(R(D s)). Apply (157) n−1 times. The result under the outer φ has n−1 more φ's with subscripts independent of s, ending in
+
+    h C_{Rⁿ(D s)} K₀.
+
+Such a φ preserves and reflects the need for s, by retention through T and its front slot in N (§71). At the free h, the last expression needs s iff Rⁿ(D s) does. An erasure here is equivalent to erasure on Rⁿ z by substitution in the two directions z := D s and s := C_z. The pair head and field binders in (156) are already displayed. Losing s in its first field is exactly membership in C, by confluence. This proves (158).
+
+It follows that **all** periodic classes, with their exact periods, are those of F if a power loses z. Otherwise H_R has a computable sequence of pairwise different additional fixed classes. In the first case, if n is least, the nonconstant maps of (150) into F reaching P start at exactly the exponent n−1. In the second case there is no such map.
+
+Every n occurs. Use the n-tuple λs.s x₁ … xₙ with projections πⱼ and let Bₙ z be the tuple with entries z π₂,…,z πₙ,I. After j steps, 1 ≤ j ≤ n, its normal form at free z has entries z π_{j+1},…,z πₙ followed by j copies of I. This includes n = 1. No computable bound in the program size on the least n is possible, even on the promise of eventual erasure. Given a machine, use a program R that searches for a halt by head computation, returning B_{t+1} at halting time t. If it never halts R has no abstraction reduct. Concretely a recursive call on the current configuration and a counter dispatches on the halt bit before returning a binder, else recurs at the next configuration and successor count. A finite tuple program at the computed length can be obtained by the term decoder of §3. Exact head factorization in the nonhalting case keeps each final argument of R and hence z under iteration. A bound on the least delay when it exists would therefore bound every successful halting time on the corresponding code. In particular one cannot decide equality of the fixed sets of H_R and F by an algorithm.
+
+Even computing the least delay on guaranteed positive instances is impossible. Use R z = ⟨M(z K₁),I⟩, where M returns λu.I on halting and never exposes a binder otherwise. The delay is one on halting and two otherwise. In the second case the first field still needs z at the first step, and the second step feeds M the closed I.
+
+### Comparing two different updates
+
+Here is the exact test for (151) with source H_R and target H_Q. For every d ≥ 0,
+
+    H_Q(H_Rᵈ X) = H_Rᵈ⁺¹ X    for all closed X                              (159)
+
+iff Rᵈ(Q z) and Rᵈ(R z) are β-equal at free z **or** both can lose z. It suffices to test (159) at X = Ω.
+
+We need a reflection fact for the open tag. For A,B open only at z,
+
+    T(A) = T(B)    iff    A = B or both can lose z.                         (160)
+
+If one does not need z, use §71 and retention for the other. Otherwise take a smallest common reduct, allowing representatives of the given tags. Before the pair binder, the four successive head stops have four, three, two and one operands. At each the tag is still visible in the last data argument or under the pending q. The protected code under q cannot use it as an operator. Exact factorization therefore either gives equality of the tags or exposes both pair binders. In the latter case follow the first input through the first field by the strict subterm argument of §5. No closed print can meet it since it needs z. The opposite original item would give a smaller join of the same T terms. This proves (160). More precisely an erasing reduct of T(A) contains as a strict subterm an erasing reduct of A. Apply the same single-path projection until reaching a pending stop with the tag. Every recursive descent is to a strict subterm.
+
+For fixed closed X, equality of φ_X(A), φ_X(B) is equivalent to that of T(A), T(B). Use the score in §16 at free z on N, cancelling the identical child X and offset. Also φ_X(A) loses z precisely when A does. Thus through a nonempty stack of these φ's equality is exactly the test on the right of (160).
+
+In (159) both first fields have the very same stack after using (157), acting respectively on
+
+    X C_{Rᵈ(Q(D s))} K₀,                  X C_{Rᵈ(R(D s))} K₀.
+
+If the stated test at z holds these inputs either agree or both lose s, for every closed X. Conversely at Ω their equality or simultaneous erasure passes through the rigid head and through the last slot of Cₜ. Put s := C_z. This proves the test, including d = 0. Section 72 now classifies all maps in (150) reaching P between these operators. Nothing here requires deciding β-equality.
+
+**Remaining obstacle.** No update can delete a fixed class of F. One update can, however, rule out whole families of extra classes of another. The next question is whether imposing both constraints can leave just a positive finite number of the extras.
+
+## 75. Simultaneous equations for arbitrary changes of parameter
+
+16 December 2026 · ordinary argument for review
+
+**Theorem.** Take any nonempty family ℛ of closed updates, even infinite. Impose the equations X = H_R X for every R in ℛ. The following are equivalent.
+
+1. There is a common periodic class outside the periodic classes of F. The periods for different updates need not be specified to agree.
+2. There is a closed A with
+
+       A(R z) = A z   at free z for every R in ℛ,       and A z needs z.     (161)
+
+3. There is a computable sequence of pairwise β-inequivalent common **fixed** classes outside C.
+
+Otherwise the common periodic classes are **exactly** those of F and the actions agree there. Thus even these simultaneous equations cannot select a positive finite number of additional answers. The proof gives a single operator all of whose solutions are additional common answers in case 2. Later we give families for which one operator captures **all** common solutions, with no condition on the candidate solution.
+
+### From a periodic class to a common invariant
+
+Suppose 1 holds. All H_R have the same partial inverse on the union of their images, given by (152). On a periodic point X its successive predecessors are therefore the same whichever update is used. They run around the same finite cycle, of the same least period p, for every R. Write this cycle as Xⱼ, indexed modulo p with Xⱼ = H_R Xⱼ₋₁. No member is in C since on C all updates agree with F and stay in C.
+
+Use the tuple U(z) of E_{Xⱼ}(z). Each entry needs z. Otherwise its value at D s could be made independent of s, and this is the first field in (156) giving Xⱼ by (157). Define a closed tuple operation Φ by taking entry j of its output to be φ_{Xⱼ₋₁} of entry j−1 of its input. Then
+
+    U(z) = Φ(U(R z))                    for every R in ℛ.                 (162)
+
+We have not derived U(z) = U(R z). Instead every Φⁿ(U(z)) needs z, by retention from §74 in each component. Put
+
+    δ = λr u.r r (Φ u),                 A z = δ δ (U(z)).
+
+Two steps on A(R z) and (162) give A z. In any reduct of A z the last operand is still a reduct of Φⁿ(U(z)) for some n ≥ 0. Indeed the weak head computation at each such argument has just two steps before starting at the next one. At the intermediate stop the same argument is still pending. Exact factorization to the specified endpoint preserves the last operand up to internal reduction. This proves (161), without any relation between words of updates or any inverse of Φ.
+
+### From an invariant to infinitely many actual solutions
+
+Fix a witness A to (161). For a parameter X use literal insertion in
+
+    V_X = λr t.N(X,T(r r t)),           W_X(t) = V_X V_X t,
+    G_A X = λs.s (W_X(A(D s))) (L₁ X).                                    (163)
+
+On every input, including open ones, W_X(t) reduces in two head steps to N(X,T(W_X(t))). At closed X,t this equals L₀(X) by §71. Thus G_A satisfies (148). If X is closed and t needs s, W_X(t) needs s too. Otherwise minimize the size of an erasing endpoint. A stop before the binder of N keeps the last argument t up to reduction. At a binder, factor through the two head steps. The front slot of N gives a strictly smaller erasing reduct of T(W_X(t)) by single-use projection, even at an unfinished stage. Section 74 then gives a still smaller erasing reduct of W_X(t), impossible.
+
+Since D C_z = z, A(D s) needs s. Consequently G_A X is outside C for **every** closed X. Apply §71 case 1 to obtain a computable sequence of different G_A-fixed terms. Given the witness A the construction is uniform, with no need to enumerate ℛ. For any such Y we have, openly,
+
+    E_Y(t) = W_Y(A t),           E_Y(R t) = E_Y(t)      for every R in ℛ.
+
+In (156) this makes the first field φ_Y(W_Y(A(D s))) = W_Y(A(D s)) by the two steps in (163). Hence H_R Y = Y for every R. This proves 3. The converse 3 ⇒ 1 follows since the image of F lies in C. All F-periodic classes already occur in every system, completing the proof.
+
+### When one operator gives the exact intersection
+
+For closed R define P_R X = λs.s (E_X(R(D s))) (X K₁). Direct β gives
+
+    E_(P_R X)(t) = E_X(R t),       P_R P_Q = P_(Q R),       P_R H_I = H_R,
+
+where juxtaposition between map letters here denotes composition. There is no η-conversion. In particular for idempotent R, meaning R(R z) = R z openly, P_R is a projection. P_R H_I P_R = H_I P_R by (157). Consequently
+
+    Fix(H_R) = Fix(H_I) ∩ Fix(P_R).                                         (164)
+
+In detail a fixed point of P_R H_I is in the image of P_R and H_I preserves that image. Conversely a common fixed point gives the product equation. For a periodic orbit every point lies in the image, so H_I and H_R act identically on it. In the reverse direction require the H_I orbit to lie in the image. This is a calculation on **all closed inputs**, even though only periodic terms enter the conclusion.
+
+For a finite family of commuting idempotents, take R to be their product. The projections commute by the displayed laws and their common image is the image of P_R. Thus H_R has exactly the required common fixed classes and even the common periodic classes, with the same action. More generally the same argument works for idempotents when a word R in them satisfies R Q = R for each generator Q. Indeed P_Q P_R = P_R, and R is itself idempotent.
+
+Here is an exact intersection even without that word. Take n ≥ 1. Use n-tuples as in §74. An update R makes a new tuple, taking each position either from an input coordinate z πⱼ or from the constant I. Require that every copied index j is itself copied unchanged at position j. The update is then idempotent. For a nonempty family of such updates let B consist of the indices copied unchanged by *every* update. Let R_B copy just B, using I elsewhere.
+
+The common fixed and periodic classes are exactly those of H_{R_B}. To prove this, on an H_I orbit a point X belongs to the image of P_R iff E_X(R z) = E_X(z) openly. This follows from the formula for P_R and the first and second fields of H_I at a predecessor. For any expression E with these invariances, consider E evaluated at the tuple of distinct free variables x₁,…,xₙ. For each index outside B an update omits it entirely. Thus E has a reduct there lacking that name. A common reduct loses all these names at once. Substituting into this expression shows that E(R z) is independent of the entries outside B, giving E(z) = E(R_B z). Conversely R_B R = R_B gives all the invariances from this one. Apply the orbit argument for (164).
+
+For B empty the result is exactly F on its periodic classes, by (158). For nonempty B there are infinitely many extras, using A z = z πⱼ in (161) for j in B. The inclusion of these fixed sets for two masks B and B′ holds exactly for B ⊆ B′. In fact the witness for j in B outside B′ produces a Y with E_Y(z) needing z and E_Y(R_B′ z) able to lose it. By (159) and §72 the same inclusion test decides the existence of a nonconstant map reaching P from H_{R_B} to H_{R_B′} in (150).
+
+**Example.** Take n = 2. One update copies input 1 into both coordinates, the other copies input 2 into both. Every nonempty product is the rightmost factor and retains a free input. Each H alone has infinitely many extras. Yet the common answers are precisely the answers of F. Thus searching for a word of updates that loses the input is not a complete test. In the opposite direction, when the masks have a nonempty intersection, no restriction to normal forms or familiar fixed-point combinators can replace the family (163).
+
+### Verification and limit
+
+**Lean question.** If a reduct of δ δ u loses a variable, must some finite Φⁿ u have a reduct losing it? With the [base calculus](../formal/FrontierResearch.lean) and [weak head factorization](../formal/FrontierResearch/WeakHead.lean), a temporary one-thread Lean 4.33.1 stdin test proves the stronger last-operand assertion for arbitrary f,u in place of Φ,U(z). `TLCA25Retention.lastArg`, the no-binder control and the two-step positive control report `[propext, Quot.sound]`. `loses` for zero free-variable mass reports `[propext, Classical.choice, Quot.sound]`. Lean issued a deprecation warning for `Nat.add_eq_zero`. This checks the retention step only.
+
+Run `python3 -B experiments/overnight-coupled-r2/parameter_reset.py` and the §71 check. The [local tests](../experiments/overnight-coupled-r2/parameter_reset.py) gave six probes on the original printer, 264 on updated or projected programs, 120 independent checks with unrestricted substitution, seven readings of both items, 25 delay checks, 64 ordered mask pairs, two split inputs, 16 pending and advanced steps and the noncommuting control. The initial large repeated probe exceeded a 20 CPU-second limit. The [revised probe](../experiments/overnight-coupled-r2/whole_inputs.py) skips substitution under the verified closed operator and now checks that its operand repeats an earlier whole term. A first interactive test of (163) lacked the shift import. After correction the controls pass, including the original §71 checks. These use a small printer, without proof enumeration. They do not establish any unbounded count or simulate the undecidability reduction.
+
+**Limit.** This combines two infinite sets of fixed points into precisely one single-operator problem and excludes a finite nonempty excess for arbitrary families (156). Their common part always contains every F-fixed point. Obtaining exactly two by this method is equivalent to the unresolved count for F itself. A change that can remove an unwanted *actual* fixed class has to leave (147) or leave this construction.
