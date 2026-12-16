@@ -1,0 +1,10 @@
+{
+  "coordinate_restarts": 68,
+  "delays": [
+    0,
+    16
+  ],
+  "pair_erasures": 108,
+  "renewed_states": 10,
+  "unary_restarts": 15
+}
