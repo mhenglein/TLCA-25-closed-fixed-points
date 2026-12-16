@@ -1,0 +1,53 @@
+{
+  "tests": [
+    {
+      "arity": 0,
+      "depth": 5,
+      "edges": 25,
+      "permutations": 1,
+      "states": 6,
+      "unfolding_steps": 1
+    },
+    {
+      "arity": 1,
+      "depth": 5,
+      "edges": 95,
+      "permutations": 1,
+      "states": 25,
+      "unfolding_steps": 3
+    },
+    {
+      "arity": 2,
+      "depth": 5,
+      "edges": 260,
+      "permutations": 2,
+      "states": 72,
+      "unfolding_steps": 10
+    },
+    {
+      "arity": 3,
+      "depth": 5,
+      "edges": 858,
+      "permutations": 6,
+      "states": 244,
+      "unfolding_steps": 42
+    },
+    {
+      "arity": 4,
+      "depth": 0,
+      "edges": 0,
+      "permutations": 24,
+      "states": 24,
+      "unfolding_steps": 216
+    },
+    {
+      "arity": 5,
+      "depth": 0,
+      "edges": 0,
+      "permutations": 120,
+      "states": 120,
+      "unfolding_steps": 1320
+    }
+  ],
+  "visits": 320
+}
