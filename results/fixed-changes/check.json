@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "beta contractions": 512,
+    "candidate words excluded": 243,
+    "elementary expansions": 68982,
+    "mixed calls": 24,
+    "three-colour trees": 34491
+  },
+  "rows": [
+    [
+      "UUU",
+      ""
+    ],
+    [
+      "ABU",
+      "AABB"
+    ],
+    [
+      "AUB",
+      "ABA"
+    ],
+    [
+      "UAB",
+      "ABA"
+    ]
+  ]
+}
