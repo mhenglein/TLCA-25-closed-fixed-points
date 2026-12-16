@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**How long a proof can pass.** [§79](#79-following-an-identity-past-arbitrarily-many-openings) gives actual β paths whose first failure of the allocation test occurs at depth 2k+1 for arbitrary k. A count at the first two bracket depths also excludes a variant which funds every history of its supplied move.
+
 **Path weights at every spelling.** [§78](#78-comparing-every-binary-path-across-spellings) strengthens the selector survivor of §77. A third answer must have positive weights on every finite path, consistent with every certified split and comparison. There is a branch on which every segment of length n costs at least n rounds to return. On another test, seven proposed returns fail even though their total weight passes.
 
 **All proofs of a single fixed point.** [§77](#77-one-distribution-for-all-proofs-of-a-fixed-point) returns to arbitrary closed solutions. For one operator passing the selector test with S ≠ P, every answer other than S needs a single probability distribution on its binders satisfying (167) for all fixedness proofs. This holds with no cost limit and extends to (168) for all sequences of joins. Six proofs can fail together even though every prescribed sequence admits a path of charged sources.
@@ -5317,3 +5319,83 @@ The word 0(10)^(2n) starts with (01)^(2n). Hence the ratio for prefixing 0 is at
 Run `python3 -B experiments/overnight-coupled-r2/branch_prices.py`. The [exact check](../experiments/overnight-coupled-r2/branch_prices.py) runs the six initial probes, checks both exposed fields and the three gate leaves of B(P,F[P]) with the small generators, then checks 390 cylinder identities and 2,096 single-opening comparisons. At the same leaf lengths as the example, 12 of the 24 ordered trees pass the paired cycle test at constant cost 3 and 12 fail. All pass at cost equal to length. Twelve explicit repetitions check the ratio calculation with rational numbers. The proof for unbounded lengths and the construction of the actual lists are ordinary arguments.
 
 **Gap.** No uniform price bound is known on returns from early inputs. An abstract infinite tree with m(V_w) = 4^(−|w|) m(V), uniform conditional weights and return cost |w| passes (174)–(176). To force a third answer to S it would suffice to get a contradiction to (171)–(173) using **some finite set of actual comparisons**. Merely finding a long chain of spellings in a single β-class is consistent with those equations.
+
+## 79. Following an identity past arbitrarily many openings
+
+**Results.** The same operator can require one further deletion in (168). The proof uses letters at the first two bracket depths of (97). It works even if the declared moves can pay for every finite history. Independently, for each k ≥ 1 there are actual fixedness proofs for the lists on which the first failure of (168) using just that proof is at depth **2k+1**, even allowing every possible routing. The corresponding proof with 2k identities passes at all depths. The new deletion deals with both. These are tests of particular proofs, with no lower bound on the cost of other proofs.
+
+### A finite deletion with no cost limit
+
+At a finite set of spellings declare some pairs (V,s), where s is an abstraction occurrence at V. At each declared pair supply **one** binary move as in §77. Its two destinations may differ. Label the move by (97) without stars, using a distinct initial letter per syntax node, starting the two right payloads with the letters of their destination spellings. Check the following.
+
+1. In W, every abstraction with last letter s is inside one of the two distinguished payloads Uᵢ. Every arrow out of s in direction i goes to a declared pair (Zᵢ,z). One may ignore arrows already certified impossible by the old deletions.
+2. Give each declared pair two nonnegative rational linear counts L and C on words. Use the numbers of occurrences of individual ordinary letters **at depth 0 or 1**, with a separate coefficient at each depth. Depth is the number of containing brackets. Require C ≥ 1 on the word of the root binder of W, using the counts at (V,s).
+3. For each such arrow let δ,α substitute, for a fresh letter per node of Uᵢ, the left and right words of that node, respectively. They preserve brackets. With subscripts p for the present declaration and q for the destination, require
+
+       L_p(δw) ≥ L_q(αw) + C_q(αw),       C_p(δw) ≥ C_q(αw).                 (177)
+
+   Check this on each fresh letter and each singly bracketed letter. These tests suffice for every word w since a deeper letter contributes zero on both sides.
+
+**Conclusion.** No display on V uses the indicated s as source of a leaf identity. Delete all these sources. The problem of achieving this deletion is enumerable, since **any** finite certificate suffices. Add the check to §77, including when §78 is also in use. The construction, proof of separation and prices are unchanged. In particular the conclusion of the deletion has to be proved even *before* separation.
+
+**Proof.** Suppose a display used the indicated s. Take an infinite binary route through that leaf. Continue through all later openings by the literal choice in (39). Let eⱼ be the word of the pair binder at depth j, including e₀ at the root. By (98),
+
+    supⱼ L_p(eⱼ) < ∞.                                                       (178)
+
+Indeed the initial finite path contributes only finitely many words. In the subsequent expression a₂ [a₁ [a₀ [h A] B m] n] t the two possibly growing parts m and A are at depths at least 2 and 3. Only a₂,t and a₁,n can contribute, with their respective shifts. They come from finitely many labelled bodies. In particular copying the second half to the first operand extends the outer binder word m, leaving its later binders untouched. The bound may depend on this display and its entire past. It need not be computable from V.
+
+Transfer the display through the chosen left reduction. Its whole sequence eⱼ survives, as in §48. This uses only the labelled squares and continuation at a newly opened leaf. It does not use the uniqueness claim of that section. At a split before the chosen leaf follow the branch of that leaf. At every subsequent opening each new leaf identity still has source s. The root word is now the word on W, so C_p(e₀) ≥ 1.
+
+The slot on this route in the first field visited must descend from the distinguished payload. Otherwise the selected leaf identity would have come from an abstraction in the exterior of W. This follows by replacing the two distinguished payloads by fresh names in the stage blocks as in §46. Their wrappers travel intact, and none of their contents can be substituted into another payload. This proves the assertion also for a slot first created after W. Thus on the chosen side i we can use the retained reduction in Uᵢ with the right path prepended. We get a child display with the same route after its first bit, and an identity source z along an allowed arrow, as in §77. Even when the original leaf was at the root, use its continued display, since W has a pair binder.
+
+Label Uᵢ afresh before this retained reduction. At each depth j of the child route let wⱼ be the resulting word. As in (91), no prefix enters the contents of the wrapper. Substitution of the node words commutes with all labelled contractions. Hence
+
+    e_{j+1} = δwⱼ,               e′ⱼ = αwⱼ
+
+for the child sequence e′. Repeat at the new declared pair. By induction on j simultaneously for all displays of this kind, C_p(eⱼ) ≥ 1 and L_p(eⱼ) ≥ j. The base uses the root and nonnegativity. The induction step is (177). This contradicts (178). No uniform bound on display heights or on prices of moves was used.
+
+### Rotating the last arguments
+
+Use any k ≥ 1 and N equal to 2k or 2k+1. Use the actual G of (39), variables t₀,…,t_{N−1} and the abbreviation v = t_{N−1}. All extra binders below are fresh. Set
+
+    Z = v r r t_{N−1} t₀ … t_{N−2},        B = ⟨M₀ᵛ(Z), M₁ᵛ(Z)⟩,
+    Hₖ = t₀(t₁(…(t_{N−1} B)…)),
+    Kⱼ = (v (λw.w (λa b.G)) (v G tⱼ)) tⱼ,
+    Hⱼ = v (λw.w (λa b.H_{j+1})) Kⱼ              for j = k−1,…,0,
+    R = λr t₀ … t_{N−1}.H₀,                  X = I R R I₀ … I_{N−1}.       (179)
+
+Each Iⱼ is literally I. The subscripts distinguish the operand binders. R and the one-step result of R R are normal. In particular the leading v in the guards is a variable before the last substitution.
+
+Here is the supplied proof. Take N+2 head steps. In every Kⱼ prepare the inner G Iⱼ by contracting I G with an extra argument. Open all k sites in one parallel round. Take five head steps in each Kⱼ. Indeed I (λw.w (λa b.T)) applied to a pair takes five steps to T, ignoring both components. Each Kⱼ now reads G Iⱼ. Open all of them in a second round. Use the same five steps k times from the outside and the N identities of Hₖ. Take the three initial steps in each M as in (39). The two distinguished inputs are literally X, and the initial ordinary label steps on the right give these same finished fields.
+
+All left steps outside the rounds are free. On entering R there are further operands until the last step. At that step the head under the last binder is the bound v with operands, incompatible with the second binder of G. For the five steps use the extra operands, the single-binder pair head and the last unused binder. The remaining identities and the initial steps in M use the ordinary checks of §21. Thus b(sⱼ) = 2 at the final identities numbered j < k and all other exponents vanish. Both openings at j contribute to the word of the root binder with (86), since the constant body of each continuation is reached on the head path. Neither charge can be omitted by the star test of §46.
+
+In each Uᵢ the complete arrows from the final identities in X are
+
+    sⱼ → s_{j+1 mod N},                 s_{N−1} → leading identity.
+
+The latter has no outgoing arrow and is deletable by the first step. There are no abstractions from any of these identities outside U₀,U₁. Observe that employing v in the ordinary label gates consumes that copy of the identity. The copy in the recursive call stays.
+
+**Survival check.** In fact no reduction deleting a source or arrow by loss of all its copies in §77 removes a rotating edge. Track the final I's, permitting their labels to be permuted on re-entry. They always survive somewhere as literal identities with the same abstraction numbers. To verify this for arbitrary reductions, before supplying v all the guards and both calls in B are blocked by it. Earlier identities can act in Hₖ without erasing B. Each supplied identity has its copy at a final argument of Z, and every unsupplied one is still waiting on the spine. After supplying v, the surrounding Hⱼ preserves the occurrence of H_{j+1} up to reductions in it. In detail the inner call to G yields a pair whose two fields can reduce arbitrarily, but whose head applies its operand to just those two fields. It therefore takes the continuation to G. The last argument then gives the second pair, with the same behavior on the outer continuation. The only alternatives before these head steps are reductions inside the carried bodies, the waiting identities or the two fields. None drop the retained H_{j+1}. The identities of Hₖ preserve B. In each M the input stays inside its own wrapper through the initial three steps and the ordinary blocks of §3. The same reasoning holds at intermediate stops, or complete a stop to the next block with the wrapper opaque and use that loss of a number persists. Thus a deletion would require deleting a permuted final identity in a reduct of the literal recursive call using fewer steps. Formally induct on the number of steps, counting only the steps in the contents of the preserved wrapper for the recursive invocation. Before v was supplied Z was blocked with normal operands. The two paths to each Uᵢ agree on the literal final I at the corresponding position, giving the same survival argument for its pair of numbers.
+
+### The depth needed by one actual move
+
+First use only (168) with this move, returning to X on each side, before the new deletion. Keep the old loss-of-copies deletions. Start with unit mass at s₀. At each step split equally to both children along the rotation, multiplying by 4 at each active position j < k, by 1/4 elsewhere. After the k active steps there is enough to meet the requirement in every branch for k more. At N = 2k the unit is restored, so this works forever.
+
+At N = 2k+1 no start and **no allocation** can reach depth N. A unit starting on a rotating identity has descendants of total at most
+
+    (16/2)ᵏ (1/2)^(N−k) = 2ᴺ/4
+
+across all 2ᴺ branches. Indeed sum (168) instead of choosing a child and follow that initial mass separately. All N positions are visited. Sending mass to the leading identity cannot improve the bound, even if it is allowed at the very last step. Other origins cannot enter a final identity, by the literal form of Z. They never pay for a round and give at most 2^(−N) each. The total required is 2ᴺ. This proves the exact first depth of failure. It also supplies arbitrarily delayed failures with histories coming from β, in place of the abstract two-step example from the independent #150 linear programming check.
+
+**The new deletion.** Declare the leading and final identities with this same move. Take L to count all ordinary letters at depths zero and one, C to count just the final identity binder letters at depth one. The N head applications in Hₖ each give the corresponding [binder word] at the root by (97), hence C ≥ N there. For (177) the right words are singletons. The left words in Uᵢ are nonempty and unbracketed. Each final identity binder has acquired a prefix from the t occurrence and still ends in a final identity binder letter. Thus C cannot decrease and L gains at least the required amount. Both sizes now lose all the charged sources. Equation (167) forces X = S. This is a strengthening for the **supplied** proof. No minimality of this proof among all proofs of the term is asserted.
+
+### Width is a separate issue
+
+The independent #150 check also supplied the following useful simplification of (170). At a spelling with d ≥ 1 retained coordinates one may use **at most d rows per local mixture**, even when the depth grows. Drop rows with zero right side, normalize the others to right side one and consider the finite convex hull of the coefficient vectors used in this mixture. In affine dimension below d use at most d points by affine dependence. In full dimension move along minus the all-ones vector until reaching a proper face, then do the same on that face. More explicitly, when the points of a representation are affinely dependent, vary their weights along a nonzero dependence of sum zero until the first weight vanishes. This preserves the represented point. On a face use only points in the face. After rescaling, the right side is unchanged and no coefficient increased. All operations can use rationals on rational data. The maximum in (170) is monotone, so the strengthening preserves strict failure at the root. At d = 0 a positive requirement already fails there. This argument changes neither the available arrows nor the dependence of allocations on past moves.
+
+### Evidence and gap
+
+Run `python3 -B experiments/overnight-coupled-r2/late_binders.py`. The [fixture](../experiments/overnight-coupled-r2/late_binders.py) with the small generators checks six probes, 204 labelled contractions, 12 actual openings with all 12 application letters reaching the root, eight fields, 36 arrows and 225,688 letter inequalities at the two shallow depths for k = 1,2. It checks the four horizons and 22 pair words of P. On P the two shallow counts stay constant even as the two deeper counts grow. I also replayed the independent five, six and delayed arithmetic controls. The statements about arbitrary k, survival through arbitrary reductions and separation are ordinary arguments. The independent check covered the earlier linear controls, not these new proofs.
+
+**Gap.** A new print can take over the selected route when it has access to the identity source. Also, the two shallow counts can stay bounded in a surviving component. The next question is whether a component with bounded shallow counts must carry the **whole** protected call. No inference to a third closed class follows from a feasible allocation.
