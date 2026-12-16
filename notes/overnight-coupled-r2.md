@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Both sides of a proof.** [§88](#88-differences-of-ranks-on-the-two-sides-of-a-return) subtracts the gains on one side of a join from those on the other. The test counts transmission to arguments and to results separately. At the §86 operator it collapses a family with long computations on both sides.
+
 **Between two openings.** [§87](#87-two-intermediate-steps-between-required-openings) forces two intervening contractions with specified argument and result transmissions on paths raising the integer of §86. Two literal contractions of the gate with enough steps between them can fail this test.
 
 **Which redexes must be contracted together?** [§86](#86-which-simultaneous-reductions-can-increase-a-depth) uses one periodic route with both fields. For a separate operator passing §8, every third class would need a simultaneous integer assignment on all spellings. At each phase at most one old redex can raise it individually. A prescribed set must be developed to raise it in parallel.
@@ -6102,3 +6104,79 @@ Run `python3 -B experiments/overnight-coupled-r2/opening_flow.py`. The [test](..
 The temporary Lean question was whether the three colours give a parallel diamond with distinct maps from the binder to the argument and result. With the base syntax, Lean 4.33.1 on `lake env lean -j1 --stdin` checked erasure and the diamond with `[propext, Quot.sound]`. The identity receives both signals, an erased argument gives only the result signal and a duplicated input puts the argument signal on each copy. These three controls used no axioms. Combined input SHA-256 `81e50c7d0bda902c75a152af7270160065bc3faf7c0cf10214f63c703ce5790e`. This does not check the selection of residuals, the printer or the fixed-point count.
 
 **Gap.** The theorem forces specific transmissions and repeated origins even on reductions with arbitrarily much extra work. It still permits a hypothetical sequence of openings that stays hidden on the early computation below every finite depth. It supplies neither an example of a third class there nor a bound excluding such a sequence.
+
+## 88. Differences of ranks on the two sides of a return
+
+**Question.** Many steps capable of (206) can occur on **both** sides of a fixedness proof. Which gains on one side get cancelled by the other? We give a test on an entire cycle of joins. The right reductions can be arbitrarily long. In particular it is not necessary to return literally to the same input.
+
+**Result.** There is an F retaining §§86–87 with the following property. For any closed fixed class X ≠ S every comparison below must pass (210). The comparison uses an ordinary numerical calculation on the supplied paths. No proof of free cost or star test is needed on a path.
+
+### Data for the comparison
+
+Use nonnegative integer costs α for sending to an argument and γ for sending to a result, with positive sum. Give every node of a term its own nonnegative integer. Use the rank rule of [§37](#37-decidability-when-only-one-large-rank-is-needed-per-layer), with separate costs as in §87. At application rank a and operator binder rank r raise the argument root to at least r+α before substitution, and the result root to at least max(a,r+γ). A variable contributes its rank to the maximum at the root of its replacement. Put
+
+    b = α + max(α,γ) + γ.                                                     (208)
+
+Use a finite cyclic list of spellings Tᵢ openly equal to X. Assign arbitrary ranks lᵢ to each Tᵢ. Track a phase of the period of §86. In move i start from Tᵢ and make a finite number kᵢ of splits in the successive directions of that phase, advancing the phase each time. Start the next move at the resulting phase. Require the phase to close up too. Write k = Σ kᵢ > 0.
+
+* For each split supply a reduction to a pair of finished fields as for (201), with the same conversions of auxiliary payloads to S, **dropping** the star-free requirement. Continue from the selected payload in the indicated field with all its inherited ranks. Keep new names free. Allow ordinary reductions before, between and after the splits. Finish at Uᵢ, with ranks Dᵢ computed from lᵢ.
+* On the other side supply Tᵢ₊₁ →* Uᵢ, with the same external names at the common term, using renaming as needed. Compute ranks Aᵢ there from lᵢ₊₁. There are no splits on this side. Calculate
+
+      cᵢ = max over nodes j of Uᵢ of (Dᵢ(j) − Aᵢ(j)).                         (209)
+
+The necessary test is
+
+    Σ cᵢ ≥ b k.                                                              (210)
+
+Thus a strict reverse inequality, witnessed at **any** labels and pair of costs, forces X = S. A single move taking one turn around the period suffices when that move fails. For example the threshold per field is three for (1,1) and two for either (1,0) or (0,1). Measuring only the heights of the redexes in the path would omit the subtraction in (209).
+
+### Two facts about the first opening
+
+Use a single-path display of depth d, now recording the rank r of the operator binder of the terminal G I. This is the **first** potential opening after d pairs. Give the initial spelling the specified ranks, then carry them through the display reduction. Transfer the display through ordinary steps as in §87. Finish a pending call to G I when needed. If there were t openings the resulting binder has rank at least
+
+    r + b t.                                                                 (211)
+
+Indeed Q sends r+α to I. The identity puts both increases on the first D and the contraction of D sends the result increase to the next operator. The leaf may receive larger ranks from other nodes. The split step selecting a surviving payload does not change this calculation. In detail, after projection finish the outside blocks with the wrapper intact and restrict the reductions to that slot. The wrapper's root ranks never enter its contents. Prepending those inside reductions gives precisely the display on the selected payload, with the ranks induced there. See the labelled slot calculation of [§48](#48-one-proof-constrains-every-other-proof).
+
+Conversely, **if t is positive**, the original r is at most the largest operator binder rank of a step of the given forward path, computed before any projection. Until the first opening the G I binder remains unchanged. At that opening the binder is the residual of the given step's binder. The root of an inserted redex is an application, so the binder below it cannot acquire a root increase from outside. Reductions inside the redex also preserve its immediate binder rank. As in §87 the residual square respects labels. Root increase by a maximum commutes with parallel reduction, and variable replacement uses the same maximum, giving substitution composition. These facts prove the bound even if the display took arbitrarily many steps.
+
+Suppose a transfer through a move selects the specified slots, and prepend its right path to get a display on Tᵢ₊₁. The new depth and rank satisfy
+
+    d′ = d + t − kᵢ,                    r′ ≥ r + b t − cᵢ.                    (212)
+
+For the second assertion the very same reduction from Uᵢ to the leaf can be run with Aᵢ in place of Dᵢ. Every output rank is a maximum of input ranks plus constants. This proves the assertion also for signed cᵢ. In particular we have compared ranks at actual redexes, without an identification of the display chosen at the start with any later minimum.
+
+### The finite contradiction
+
+Add to §86 the instruction for a fixed class X with a certified cycle violating (210). As there, verify all conversions including fixedness. Let K₀ be greater than the total lengths of the comparison paths and conversions including the joins of X with its short powers and with the starting spelling. Let L bound the ranks of the contracted operator binders on **all left paths**, starting with their specified lᵢ and following the actual selected slots. Use L = 0 if there are no contractions. Write C = Σ cᵢ. Choose a positive integer n so that
+
+    n (b k − max(C,0)) > L + b K₀ + Σ |cᵢ|.                                  (213)
+
+Print a link of Fᴺ[X] to S in both lists with N = (n+4)K₀ + 2m + 1. Everything here is computable on finite proofs. The end represents S by the two links and fixedness, as in §86.
+
+To prove separation assume P = S and take the least output depth H as in §86. If a new output is minimal, start at T₁ with a minimum display for the required phase, using (205) with this N. Run the cycle n times via (212), **without minimizing again**. The transfers are valid at every step. Indeed the depth throughout is at most its initial value plus nK₀, and one conversion from an auxiliary slot to S would add at most K₀ more, still below H. Thus no new end or auxiliary can be selected. Nor can a transferred display stop before a requested split, since the finished pair already has its binder. There is no restriction on which of the supplied steps effect openings.
+
+At the end the depth is again at least the initial minimum at the same spelling and phase. So the total number t of openings is at least n k. Look **just before the last move with a positive number of openings**. There have already been at least t − K₀ openings, since each given step can open at most once on this one route. Up to here the sum of the cᵢ is at most n max(C,0) + Σ |cᵢ|. Applying (212) from the nonnegative initial rank gives a rank at least
+
+    b(n k − K₀) − n max(C,0) − Σ |cᵢ| > L.
+
+But the move about to start has an opening, contradicting the bound on the original rank in (211)'s argument. This use of the **last positive move** avoids needing any uniform bound on ranks in nonminimum displays on T₁. The earlier outputs cannot be minimal by §86. This proves separation. Any fixed class violating (210) must now equal S by the instruction itself.
+
+For P one can check the argument independently. Every spelling has a single-path display by confluence from G I. No S spelling has one, by the payload induction of §28 along just that path, using P ≠ S. Hence the required slots are always selected and (212) can be iterated for any n.
+
+### Changing one of the two costs matters
+
+Use B(t) for the one-step opening of G I with t in place of the two recursive calls I D D I, leaving the two field bodies otherwise unchanged. So P →* B(P) in three steps. Use I repeated e times as separate arguments, and let
+
+    H = λz₁ … zₑ r t v.⟨L₀(r I … I r (B(t)) v), L₁(r I … I r (B(t)) v)⟩,
+    T = H I … I H P I.
+
+The z's are unused. Use the fields with their initial shared or ordinary syntax completed to the first stage without entering the payload. Each split updates P by B around it. On the right P reduces to B(P), so both children equal T up to β and T is fixed. For k successive letters on the left use k such splits. On the right apply the three steps at all remaining recursive calls at each level to obtain Bᵏ(P). All initial ranks are zero.
+
+For (1,0), each left move increases the two copies of the leading H binder by one. The leading applied H came from the preceding r, promoted as an argument of the previous abstraction binding r. For e > 0, however, the leading binder is a **discarding** binder. Its rank passes unchanged through the e extra applications by the zero result cost, then reaches the binder of r. The ranks supplied to t and v are at most that same value plus one. In particular no label in the selected term is above k after k splits. The exterior field work never enters the slot. The unchanged H on the right gives c = k < 2k. Thus this entire family collapses to S.
+
+For either cost with γ = 1, the e extra applications increase the r binder rank by e at each split. The newly supplied H inherits at least this rank at its root for the next split. If e ≥ 3 this gives c ≥ 3k already at the leading H against the untouched H on the right. The equal-cost test on this comparison gives no contradiction. The family also allows arbitrarily many additional actual gate openings **on both sides** inside the identical register, with the same failure for (1,0). Applying the same suffix to the two rank assignments cannot increase their maximum difference, by the maximum rule used in (212). The host attaining k remains untouched.
+
+Run `python3 -B experiments/overnight-coupled-r2/return_rates.py`. The [test](../experiments/overnight-coupled-r2/return_rates.py) uses the two small printers with 12 probes, checks 820 contractions, 12 comparisons with 48 common extra openings and 616,034 node comparisons. It uses an explicit abstraction for B, contracted on the left as part of each update. On P itself the comparison of six splits back to P achieves equality in all three tests. An initial expectation of equality at **every** spelling was false. At G I the argument-only bound on the operator is exact but a copy of the other D can retain one extra unit. A first check expecting identical labels throughout a commonly reduced register was also too strong. Only the one-sided difference is required. These are finite controls. The separation argument and (210) are ordinary proofs for review.
+
+**Gap.** This gives a quantitative obstruction with a proper right reduction, including when path length overestimates the relevant cost in both directions. We have not shown that every hypothetical third solution admits a comparison with too small a difference. In particular an input can transmit repeated increases on both channels.
