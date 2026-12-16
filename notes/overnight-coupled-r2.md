@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**A real redex after bounded work.** [§93](#93-a-literal-recursive-call-in-every-spelling-after-bounded-work) forces the literal identity and recursive calls inside a single redex at every spelling of a possible third class. The 29 sites survive arbitrary certified splits along the route. The rest of the list code and the use of this redex remain open.
+
 **One choice for all future proofs.** [§92](#92-one-history-for-all-later-choices-of-proof) bounds the entire ordered histories on 29 sites of the protected call. The same histories must respond to every later choice of comparison. Replacing an identity with a fresh copy from its own original site can fail even when every origin number agrees.
 
 **Gains that cannot reach an output.** [§91](#91-can-the-signal-ever-reach-a-pair) removes even genuine protected calls running inside unused data. A stream can exceed all three previous rate tests by arbitrarily much. Its host fails after the indicated positions are excluded.
@@ -6456,3 +6458,70 @@ Run `python3 -B experiments/overnight-coupled-r2/binder_history.py`. With two sm
 The temporary Lean question was whether the ordered two-bracket rule still has the labelled diamond and whether the I update really retains the old argument brackets. Lean 4.33.1 on `lake env lean -j1 --stdin` with the base syntax checked erasure and diamond with [propext, Quot.sound]. The top-level A count law, the identity substitution formula and the order distinction used [propext]. Combined input SHA-256 `d1702f9d107adf136761292ea8ca9662586194ba94e1591776c5167d8f270e29`. The transfer, bound and consistency theorem remain ordinary arguments.
 
 **Gap.** We can now ask one finite list of histories to answer every later proof. The bound is local to a spelling and excess. Even if the same histories pass through an infinite sequence of early inputs, they need not be the history of a genuine gate at any finite input.
+
+## 93. A literal recursive call in every spelling after bounded work
+
+**Obstacle.** In §92 even the complete readings could describe a call that is nowhere in the term. We now get a piece of actual syntax. No bound on the depth of the supposed display is needed.
+
+Use §92, retaining the exemptions of §§21–22 and adding the local checks below. The two rows, the selector conclusion of §8, the instruction on open fixed-point combinators and the separation S ≠ P still hold.
+
+**Theorem.** Suppose X is a third fixed class. For **every** spelling V, phase and list L of §92 at excess zero, in at most the total number of brackets in L one can reduce V without changing h at this phase to a spelling containing a redex of this form.
+
+    (λq.C) I,         C contains literally  q D₁ D₂ q,
+    Dⱼ = λr t.Bⱼ,     Bⱼ contains literally  t r r t.                       (223)
+
+All indicated binding relations must hold. Use fresh names at intervening binders. The two halves need not be identical. The selected sites in D₂ come with **two** inner calls, allowed to coincide. There is no assertion yet about the rest of the code in C or Bⱼ. The redex has **no** exemption, even in its open context. It is not in operator position and cannot be the whole spelling. If it were the whole, (42) would give X = P.
+
+The list at this new spelling consists of 29 single letters at the indicated positions. Starting there, take **any sequence** of certified splits (201) along the phase, with the supplied reductions. The same literal data survive in the selected inputs, as copies. This includes going indefinitely through the early inputs. The bound to reach (223) can be made independent of L using the computable size bound of §92.
+
+### Clean positions inside an old redex
+
+Here is the point about copies. Use preorder numbers in the initial term, starting at its root, operator before operand. Use (219) on any finite reduction. Every history without brackets is a singleton. A node still bearing just one number keeps its original parent number and child index if it had a parent. Indeed changes at the root of a body or argument give a bracket, also at substitution for a variable. A root of the initial term cannot move to a child with a singleton history. A bound variable that survives keeps the original number of its binder, by capture avoidance. In these assertions read a node's origin as the last number in its history.
+
+Fix an old redex with application number g and immediate binder number c = g+1. Call a word **dirty** if it has an innermost bracket A[b] or R[b] with single number b different from c. Otherwise call it clean. Dirt at the root persists at that boundary through a contraction there or below, and on replacement of a variable there. Using a dirty binder to contract gives dirt at both the argument and the result.
+
+Follow a surviving copy of that redex. At the end, inside this redex connect parent and child whenever the **child** is clean. Connect also every variable to its binder inside the redex. These are undirected edges, even for the binding jumps. Then
+
+    every clean node other than the application, connected to that
+    application by these edges, has a singleton history.                       (224)
+
+Clean nodes in other components need not be singletons.
+
+**Proof.** First, throughout the reduction, every node of origin at most g has singleton or dirty history. Also the operator child of each surviving application of origin strictly less than g has singleton or dirty history. Prove both by induction on steps. For the second assertion, a dirty operator root stays dirty while the application survives. A singleton operator at such an application has origin at most g. If contracted there, its own immediate binder is singleton different from c or dirty by the second assertion before the step. If substituted for there, the variable's binder has earlier origin and the first assertion applies. Both changes give a dirty root. Internal changes leave the root alone.
+
+For the first assertion consider a singleton of origin at most g. To acquire a prefix as a body root it needs contraction of its original parent binder, of earlier origin. As an argument root it needs contraction of its original parent application, also earlier. The operator in the latter case is covered by the second assertion and if singleton has origin at most g. Thus both prefixes are dirty. A variable that is replaced does not retain its origin at the replacement root. All other surviving positions keep their histories or are covered by these cases. This proves the simultaneous induction.
+
+Now trace the selected copy, following its ancestry through duplications. Colour its application, binder, body and operand blue initially. Preserve colours inside it by copying and substitution, a replacement root taking the colour of the argument root. Anything inserted **from outside** into this copy is coloured red throughout, even if it contains another copy of the very same redex. When the selected redex is itself copied, keep its colouring in the copy followed. We maintain the following facts.
+
+* A blue node is singleton or dirty. The only blue binder with origin c is the distinguished binder.
+* Across a change of colour the child is dirty.
+* A variable and its binding node inside have the same colour. If a blue variable is bound outside, its binder has origin strictly less than g.
+
+The binding assertions follow from capture avoidance and the original scopes. An exterior substitution for a blue variable uses a binder of origin less than g, hence singleton different from c or dirty. It puts a dirty root on the incoming term. At a red variable, a blue parent already implies dirt at the occurrence, retained at replacement. An exterior step can also prefix the distinguished application itself, which has origin g and satisfies the preceding induction.
+
+At an interior contraction a blue operator binder must be different from the distinguished one, since we follow a survivor. So it gives dirty prefixes on both sides. A dirty red binder does the same. For a clean red binder the application is red, and the body and argument roots are red or dirty. The substituted occurrences are red. A colour change at a replacement edge thus has dirt from the argument root or from the occurrence. At the result boundary a change from a blue parent to red retains dirt from the application. A blue result root from the red body or inserted argument was already dirty. Nothing underneath a copied root changes colour relative to that root. This proves the three facts. Every connected position in (224) is blue, proving the claim.
+
+### Applying the check to a display
+
+Consider an actual terminal G I in a display from V. It is a subterm of a reduct, retaining the wrappers. Every innermost bracket in its active histories comes from a step with singleton binder history. That binder was already the immediate operator of a redex in V by the parent property. Its application may have acquired prefixes.
+
+Suppose the terminal G binder has singleton history c, and no innermost bracket in any active history uses a different binder. The terminal redex is a surviving copy of the old redex with binder c. Indeed the immediate parent is still its original application. Apply (224). The clean I binder and variable connect directly. From c jump by binding to both selected occurrences of q. Go up from the first through the first two applications, and down to the two half binders in each operand. From these binders jump to the indicated inner variable occurrences and go up the first two applications of their calls. **All 29 positions** are covered, hence all are singletons. We never needed a clean path through the surrounding field code.
+
+The singleton parent and binding properties now give (223) in V. In particular the two children of each *last*, possibly dirty, application force the same parent number, with the indicated sides. The two halves do not have to come from disjoint historical computations. The binder jumps put each occurrence inside its own required scope.
+
+### The finite rule and the descent
+
+For every tested list require the following disjunction.
+
+1. An innermost bracket has singleton b from an actual old operator binder whose one-letter word is **different** from the proposed first Q reading.
+2. The 29 words are singletons at actual sites with the parent and binding relations just proved, including the initial redex and the indicated applications.
+
+This is finite syntax. If the Q reading is longer than one letter it itself contains a bracket. If it is a singleton the preceding argument applies whenever 1 fails. Thus actual displays satisfy the check, at every excess. Also require t = 0 on (201) moves, as proved there by absence of stars on the specified positions, with the extra margin of §92. These checks can be included in that finite contradiction instruction. The same separation and compactness proof works without a larger number of comparisons.
+
+Start with L at excess zero. In case 1 contract **that one old redex** and use the identity right arm at the result. The first Q reading rules out any selection. By (221) and monotonicity of h, the height is unchanged and the new excess is zero. In (222) the source number b no longer survives as the last letter of any node. It can occur in δ only inside an inserted bracket. It does occur in L. Hence the total bracket count of J is strictly smaller than that of L. Repeat to reach 2. At the indicated redex in 2, contracting its binder would remove its singleton, so a zero-selection response is impossible. This contraction cannot be free. Finally on a certified split the zero-selection equation is δ(J) = L with no right path. At singletons this forces singleton preimages, with unchanged excess by (201). Apply 2 again. The distinguished application and binder are an actual copy of the old redex. The argument iterates for every next choice.
+
+### Checks and scope
+
+Run `python3 -B experiments/overnight-coupled-r2/clean_call.py`. The [control](../experiments/overnight-coupled-r2/clean_call.py) tests actual substitutions, with no colour data supplied to the checker. It includes (λx.x x) (λy.(λz.y (z z) z) I) and variants where one copy can enter another. Across 1,626 contractions and 2,107 prefix checks, 85,356 connected site checks passed. There were 1,387 clean **disconnected** positions with nonsingleton histories. Thus ignoring connectivity would be unsafe. With two small printers it verifies the 29 active sites over twelve tests, including a dirty application surrounding each selected call, and sixteen shortening checks. The twelve ordinary and diagonal probes passed. This is an ordinary proof with finite controls.
+
+**Gap.** The required redex can still sit in a register. Its literal local calls alone do not show that it ever supplies the whole input at a finite split. An exemption for a redex equal to a whole answer, as in §23, does not automatically apply to a subterm.
