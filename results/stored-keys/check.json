@@ -1,0 +1,1 @@
+{"actual_steps": 112, "canonical_edges": 2, "completions": 238, "count_steps": 1275, "data_steps": 134, "edges": 546, "guards": 153, "max_prefix": 7, "new_turns": 61, "prefix_steps": 2811, "register_steps": 42, "registers": 6, "residuals": 16, "specializations": 16, "steps": 4374}
