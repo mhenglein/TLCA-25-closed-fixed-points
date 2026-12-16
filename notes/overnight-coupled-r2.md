@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Weak inputs.** [§73](#73-testing-an-input-only-on-closed-arguments) removes the requirement that a changed operator produce the input. A weak point Y only needs Y A = (F Y) A for every closed A. Any program keeping S and one more fixed answer has a finite test excluding repair of any extra weak point to even a periodic answer. Getting both S and P on weak inputs already requires those inputs themselves.
+
 **Transporting solutions.** [§72](#72-maps-between-the-changed-operators) classifies all maps between two of the changed recursions when they reach P and the target keeps P. Apart from the constant P they are powers of the source, with equal iteration counts on the two sides. A map fixing S and P cannot even repair a single extra answer from §71.
 
 **Changing the whole operator.** [§71](#71-two-tests-and-all-the-fixed-points-of-a-changed-operator) finds two applications that determine all closed results G X A. Every passing G with finitely many fixed classes must have exactly the same fixed and periodic classes as F. A passing G can also have infinitely many extra answers or a disjoint infinite fixed set. All three mechanisms are explicit.
@@ -4837,3 +4839,68 @@ Apply p on both sides of (153) until one exponent vanishes. If a > b, a positive
 There must be at least the first operand t₀. The interpretation lifts under binders. Starting with any such matching and Red n n′, the test obtains an exterior reduct m′ with the same matching to n′. At a surrounding redex the interpretation of a substituted operand need only **reduce** to its concrete counterpart. At a marked operator absorbing an argument the new site appends that argument to the exterior spine. This accounts for the uniform operands used above.
 
 With the [base calculus](../formal/FrontierResearch.lean), the temporary Lean 4.33.1 stdin test with one thread reported `[propext, Quot.sound]` for `TLCA25Replay.lift` and no axioms for a site consuming the locally bound argument through I and for exclusion of a naked name as a site. The first draft retained an unwanted hypothesis in two inductions and tried an extra reflexivity step. The corrected check concerns only exterior replay. The generator comparison, the specializations and (153) remain ordinary arguments.
+
+## 73. Testing an input only on closed arguments
+
+16 December 2026 · ordinary argument for review
+
+**Obstacle.** The last test in §72 assumes the input comes from an operator H satisfying two equations on its *whole domain*. There might be other spurious inputs, indistinguishable after application but usable by a repair. Even a single such input can be tested directly.
+
+Keep F of §64 or §70. Call Y weak if Y A = (F Y) A for every closed A. In particular it need not be fixed. There are infinitely many weak classes which are not fixed, by §71 case 1. Here is a more general input condition with closed U₀,U₁,Y.
+
+    Y A = A (L₀(U₀)) (L₁(U₁))      for every closed A.                       (154)
+
+Weakness is the special case U₀ = U₁ = Y. Write Kᵢ for projection i. All equalities are β alone.
+
+**Theorem.** Let M keep S and some actual fixed point Z ≠ S. For each i there is an effectively obtainable m ≥ 1 with the following property. Suppose (154) holds. From T₀ = M Y take m tests on closed terms
+
+    Tₖ Kᵢ I = Lᵢ(Tₖ₊₁) I     for 0 ≤ k < m.                               (155)
+
+Then Uᵢ = S or Uᵢ = Tₘ. Only a finite list of instances of (154), with arguments given by expressions in Y,U₀,U₁, is needed. The list and m can be chosen before seeing the input.
+
+In particular for a weak Y we obtain the following.
+
+* Even **one** equation (M Y) Kᵢ I = Lᵢ(M Y) I forces M Y = Y. Use the constant chain. Any program carrying weak points to weak points and keeping S,Z must be the identity there.
+* If M Y has positive F-period, then Y is F-fixed and M Y = Y. Indeed take predecessors around the cycle. Unless Y = S we get Fᵐ Y = M Y, so Y belongs to the image of F. There Y = Y J and by (154) Y J = F Y. The case Y = S is immediate.
+* If Y is weak but not fixed then M Y is outside the image of Fᵐ⁺¹. Even that much backward iteration would put Y in the image of F. This bound can be attained up to the last step. For M Y = Fᵐ⁻¹(Y J) the construction below can use exactly m fields, and M Y = Fᵐ Y on all weak inputs. The last field comes from applying the supplied pair to J.
+
+There is also a version **without** knowing M preserves any point. If M takes a weak input to P and takes another weak input to an F-periodic result different from P, the first input was P. At *every* weak input different from S at which M gives a periodic result it returns that very input, which is F-fixed. In particular, taking weak inputs to S and P requires those two inputs themselves. No test at any other point is assumed.
+
+### A finite path with two names
+
+Let p = λs.s z₀ z₁ with free names z₀,z₁. For the first theorem apply §42 to the program (M p) Kᵢ at the two literal labels of Z and at those of S. In (71) these give Lᵢ(Z) and bᵢ. Follow field i until the supplied field of the same side is encountered. Use Kᵢ at each pair and I at each stage, and normalize just the code in the applied stages as in §70. This gives raw terms R₀ = M p, R₁,…,Rₘ₋₁ with free names among the z's.
+
+* For 0 ≤ k < m−1 there is a reduction of Rₖ Kᵢ I to a finished stage of side i at I with Rₖ₊₁ in a specified item position.
+* Rₘ₋₁ Kᵢ I reduces to zᵢ Q for some Q. A whole field gives Q = I. A contact with the body gives the operand used there, now with the surrounding names specialized.
+
+Indeed the selected payload of the open template becomes just the item when I is applied. Specialize also the reductions inside each previous selected payload. There is no need to find that slot again after a specialization. All this syntax and the reductions can be found by enumerating finite proofs of the displayed path conditions. Their existence used the two values of M. Their subsequent use requires no additional tests on Z.
+
+### Passing the path to a closed input
+
+In a term on the z's replace any disjoint occurrences of p by Y and the remaining zₗ by Lₗ(Uₗ). Call the result a reading. Replacement is capture avoiding. We need three facts.
+
+1. A step of **weak head** reduction on the raw term can be followed by a β-conversion on a reading, reaching a reading of the next raw term. Ordinary contraction substitutes the corresponding readings, copying marked p occurrences as necessary. When a marked p is the head binder, the operand in the reading is closed. Use (154) once on that operand. The remaining operands can be reattached by congruence. In particular no step calls (154) with a free variable.
+2. If the raw term reduces to a closed normal term, its reading gives that same term. To see this, first put Y in the form λs.s V₀(s) V₁(s). Use (154) at Ω and J. The argument at Ω in §71 forces a binder. A join with Ω followed by two labels can be completed to two finished templates. Lift the exposure from Ω to a fresh s. The head can only lift to s or the literal Ω. The latter cannot give the binder at J. This gives the stated form without claiming that Vₗ(s) = Lₗ(Uₗ) at free s. Now the reading just changes occurrences of free z's to terms, possibly using the name bound at their own p. Follow the reduction to normal form. No such variable can supply a binder in the raw reduction. Carry its replacement through each surrounding substitution, including changes to a bound name used in the replacement. Every copy must be gone at the closed endpoint. This works even if the replacements themselves could supply new redexes.
+3. If the raw term reduces to a finished stage at I as above, a reading is convertible to that same stage layout with new items. Each new item reads a raw term **reducing to** the old item. Use [exact head factorization](../formal/FrontierResearch/WeakHead.lean) at the specified endpoint. Read the weak head segment by fact 1. The suffix preserves the entire application spine, reducing only the head abstraction and individual operands. All generator code at I and all indices there end in closed normal terms, so fact 2 supplies them unchanged. Leave the item untouched. Repeat on the tail. An empty tail has only code and an index. For a child followed by an old tail, the last application in the suffix gives separate reductions on its two sides, to which the same argument applies. Each use of fact 1 starts again on a whole term with just the two free names. No reading of a free receiver is needed.
+
+Start by reading R₀ as M Y. Suppose the current reading represents Tₖ or S, allowing its raw term to reduce to Rₖ. For k < m−1 apply fact 3 with the two additional operands Kᵢ,I. By (155) and the count of §70, the selected item is Tₖ₊₁ or S. Its possibly earlier raw term suffices, by transitivity of reduction, for the next application of fact 3. For the last step use exact head factorization to zᵢ Q. The weak head segment ends at zᵢ with just one operand. Thus fact 1 gives
+
+    Lᵢ(Uᵢ) Q′ = Lᵢ(W) I,               W ∈ {Tₘ,S}.
+
+Compare the forwarded first generator at a fresh index as in (51). With I on the right this gives Q′ E₀(t) →* E₀(t). The normal term E₀(t) is headed by fresh t. Marking it gives Q′ r →* r with r fresh. Such a Q′ must expose a binder and its body reduces to the bound name, so Q′ = I. Now (144) gives Uᵢ = W. The finite tests actually used are Ω,J and the operands at the marked head steps of fact 1. To generate them keep Y,U₀,U₁ as parameters of the readings and follow the finite raw paths, using the right side of (154) at such a step. This proves the theorem.
+
+### When only the output P is known
+
+Suppose M Y = P for a weak Y. Write Y as λs.s V₀(s) V₁(s) by the same two tests. Both Vₗ(s) may be taken to be finished templates. A surviving substituted Ω in the lift at a field occurs only in payloads, by §3. Do the display calculation of §§31 and 72 starting at P, using marked fields in λs.s (v₀ s) (v₁ s) and always taking side i. The exclusion of proper prefixes in §72 used only the generators and the positions of the items. No literal distinguished input is needed for that exclusion.
+
+If there is no contact, any other weak input can be supplied in the same form. A periodic output would have a path to the same terminal G* I, of value P. In each field of a periodic output the payload is S or its predecessor, and from S all further payloads are S. Thus only P itself can give that path. The other periodic output rules this out.
+
+A contact therefore supplies a raw path of the preceding kind. In the exterior reductions put λw.zₗ for vₗ. Contracting their applications gives the raw path on p, discarding the extra operand used only to represent the surrounding pair binder. More precisely, if these contractions happen before the exterior calculation, follow the residual exterior steps. At a site vₗ A all steps inside A can be skipped. No such site supplies a binder in the exterior. Outside these sites the calculation is unchanged. A final site vᵢ A or vᵢ A Q gives zᵢ I or zᵢ Q′ after the test at I. Thus the path is available for every weak input by the preceding reading argument, including the original Y.
+
+If Y = S the original calculation could instead use the literal labels of S. A contact there is impossible by (51), since every encountered field on the chosen display carries P. Absence of contact gives P again at every other periodic reply. Thus Y ≠ S, and the path gives Y = P. Applying the same path to other weak inputs different from S gives the remaining conclusions. For a reply S, the input must therefore be S.
+
+### Local check and scope
+
+**Lean question.** Can one carry a marked pair through arbitrary surrounding substitutions and use (154) only at an outer application? In the [base syntax](../formal/FrontierResearch.lean) a relation matches a variable x to e(x), a marked λs.s (g false) (g true) to y, and otherwise follows applications and abstractions with the usual lifting. For a raw head step and a matching the test returns a matching at the new raw term up to β on the right. Its hypothesis is y t = t (e (g false)) (e (g true)) for t in the **outer** target context only. Use Bool, id and the closed target context for the result here. With the root and left rules of WeakHead, the temporary Lean 4.33.1 stdin check on one thread reported `[propext, Quot.sound]` for `TLCA25Shadow.step`. The marked-pair and no-step-under-binder controls used no axioms. This checks fact 1, leaving the normal code, finite paths and the conclusions ordinary arguments.
+
+The result obstructs repair even for inputs classified only by applications. It does not prove that every weak point is supplied by a changed operator, or decide how many are genuine fixed points.
