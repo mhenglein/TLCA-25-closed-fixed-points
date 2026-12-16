@@ -1,0 +1,1 @@
+{"cases": {"masked": {"check_steps": 452, "nodes": 662, "reading": 690319}, "padded": {"check_steps": 426, "nodes": 624, "reading": 677455}, "plain": {"check_steps": 408, "nodes": 599, "reading": 665527}}, "steps": 1876}
