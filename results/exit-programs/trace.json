@@ -1,0 +1,14 @@
+{
+  "N": [
+    10,
+    11
+  ],
+  "advances": 544,
+  "colored_pairs": 10,
+  "conversion_only": [
+    1,
+    12
+  ],
+  "sharp_queue": 1,
+  "words": 146
+}
