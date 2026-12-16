@@ -1,0 +1,17 @@
+{
+  "closed probe paths": 1,
+  "fixedness paths": 2,
+  "free terminal paths": 6,
+  "identity examples": 4,
+  "omission examples": 6,
+  "open factorization paths": 2,
+  "orbit prefix lengths": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "steps": 1013
+}
