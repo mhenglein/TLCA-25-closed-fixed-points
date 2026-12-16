@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**All proofs of a single fixed point.** [§77](#77-one-distribution-for-all-proofs-of-a-fixed-point) returns to arbitrary closed solutions. For one operator passing the selector test with S ≠ P, every answer other than S needs a single probability distribution on its binders satisfying (167) for all fixedness proofs. This holds with no cost limit and extends to (168) for all sequences of joins. Six proofs can fail together even though every prescribed sequence admits a path of charged sources.
+
 **A bound from the last input.** [§76](#76-a-bound-from-the-last-input) compares the two paths in an open program proof (55). It computes a finite linear test for the position of the last x, even with copying. A finite upper bound decides that instance. It can also exclude a last input altogether. The test is sufficient. Its completeness is open.
 
 **Several changes at once.** [§75](#75-simultaneous-equations-for-arbitrary-changes-of-parameter) tests any nonempty family of the changes in [§74](#74-when-a-change-of-parameter-returns-exactly-the-old-solutions). One additional common periodic class forces infinitely many additional common fixed classes. For projections on coordinates one operator gives the exact intersection. Two such systems with infinitely many extra answers each can have just the original fixed set in common, even if every word keeps an input. This still leaves its size open.
@@ -5117,3 +5119,100 @@ The [script](../experiments/overnight-coupled-r2/terminal_use.py) checks the dis
 Run `python3 -B experiments/overnight-coupled-r2/terminal_system.py` for the [independent elimination](../experiments/overnight-coupled-r2/terminal_system.py) on the same path pairs. Instead of using the displayed assignments, it collects coefficients of each offset. A prefix of a word gives the product of the preceding slopes. For an inverse also divide by the current slope and negate the coefficient. Two multiplier monomials agree on all allowed scales just when their exponent difference is in the rational row span of the restrictions and its parity is in their row span modulo 2. This follows from the magnitude parametrization above and elimination on the signs. Distinct sign characters are independent since the sum of a nontrivial character over the finite sign group vanishes by translation. Thus grouping coefficients by these two remainders implements the full first line of (166). The script gets all 16 exact intervals and excludes all six origins on the two infinite examples. With every initial scale fixed at 1 it certifies unbounded intervals on the original example and all 16 finite ones. A cost guard stops large eliminations as unknown.
 
 This strengthens the test on the given paths. A different pair of paths or a different spelling can give a different system. I do not know whether an infinite run under (55) always has some bounded system. Even a positive answer would concern the §33 programs. It would leave the question of other closed fixed points.
+
+## 77. One distribution for all proofs of a fixed point
+
+**Obstacle.** Section 47 leaves a cycle of possible identity sources in each proof. Section 48 asks whether the sources work together, but needs a reference proof with at most one paid round. Here **no proof has a cost limit**. The new test includes arbitrary changes of spelling and can combine proofs whose charged cycles and all finite sequences of those cycles give no obstruction.
+
+**Theorem.** There is a single closed F of the form in §8 with S ≠ P fixed and with (66) in both directions. It can include the §36 instruction, for example with the successes of §76 under (55) and all the open choices Y f = f(Y f). For **every** closed fixed X ≠ S and every spelling of X, there is a probability distribution μ on the abstraction occurrences of that spelling such that
+
+    Σₛ μ(s) 4^{bₐ(s)} ≥ 4                  for every proof a of (90).          (167)
+
+Here the exponent means bₐ(s) of §47. The *same* distribution must work for all proofs, including arbitrary costs and joins through other spellings. In particular every proof costing one round must permit every source in the support. If only a set C of sources can be charged, at most k ≥ 1 times each, its mass must be at least 3/(4ᵏ−1). This statement counts paid **rounds allowing a source**, without requiring that each possible opening actually takes place.
+
+There is a stronger conclusion about whole sequences of proofs. It implies (167), and a single finite violation at any length forces X = S. In this section powers of four come from a binary tree in which a leaf at depth l has weight 2ˡ.
+
+### The stronger test
+
+Use a finite collection of closed spellings V equal by certified β-conversions to the starting X. Always include X. Number each spelling's abstraction nodes separately. Allow two kinds of moves.
+
+* A unary move is a join V →* U ←* Z between spellings. There is one destination Z.
+* A binary move is (90) at V. It has two destinations Z₀,Z₁. The input on the right in field i can be Zᵢ. Thus the literal right pair is ⟨L₀(Z₀),L₁(Z₁)⟩. Keep exactly the right path and completion conventions of (90), giving Uᵢ in the distinguished slot. One may take both Zᵢ = V.
+
+For each move a use the paid rounds on the left. For a source s use bₐ(s) as in §47. In each destination i draw s →ᵢ z as in (92) from corresponding abstraction positions of Uᵢ, using the two paths. For a unary move use U itself. Set cₐ = 2 for a binary move, 1 for a unary move.
+
+Two optional deletions are useful. Delete a source s at V if some supplied reduction of V leaves no copy of that abstraction. Delete an arrow if some supplied reduction of Uᵢ leaves no occurrence carrying that pair of numbers. One may also disregard surviving occurrences certified unable to become I, for example by a vacuous binder or an incompatible bound head under all substitutions. These reductions cost nothing in the test. They serve only to exclude a possibility. Different deletions can use different paths.
+
+Start with mass x = μ at X. At **every** history require a nonnegative vector x on the current spelling V, zero on deleted sources. At each return to X, including the start, require total mass ≥ 1. For **each** available move from this history separately, it must be possible to give nonnegative quantities t(s,i,z) on its arrows, with
+
+    cₐ Σ_{i,z} t(s,i,z) ≤ 4^{bₐ(s)} x(s),          yᵢ(z) = Σₛ t(s,i,z).        (168)
+
+At destination i continue with x = yᵢ. Thus one move splits the available amount between **both** children. Each alternative move starts again with the entire vector. The histories may remember previous moves and directions. There is no requirement that returning to X restore the initial distribution.
+
+**Conclusion.** There is such a system simultaneously for all finite histories, all spellings and all certified moves and deletions. On any finite tree of tests this is rational linear feasibility. If every finite part works, the simultaneous real assertion follows. The unit starting simplex is compact and, for each fixed history, every coordinate is bounded by the product of the finitely many factors 4ᵏ along that history with k the corresponding total left costs. Enumerate the countable data and pass to a convergent diagonal subsequence of solutions of the finite parts. The inequalities are closed. Every test can include every prefix of its histories. No algorithm is asserted for infinite feasibility.
+
+Taking both children to be X in the first move gives (167) by summation. When the spellings differ, include a unary return from each child to X with left cost lᵢ. The same argument gives the lower bound 2 Σᵢ 4^(−lᵢ) instead of 4. The literal test (167) applies when both right payloads are reducts of X, as in (90).
+
+### Construction and proof
+
+Use the actual shared gate (39), denoting it by G I, the lists with the §41 applied print code, and the §14 free paths to decoded outputs. Start with S, the reference-row instructions with the known field inlined, and the §36 instruction. Include the §41 instruction with the tighter price
+
+    2K < N(m+1)                                                            (169)
+
+in (70). No other earlier optional instructions are needed. For the example below reserve one first print in each list as specified there.
+
+Given a finite system above of depth t and maximum left cost k, check the declarations, the conversions, the initial fixedness proof and a finite contradiction to the inequalities. For example use linear elimination, or the explicit inequalities below. For a success link the literal Fᵖ[X] to S with p = 2 k t + 1. All the checks are finite, using supplied witnesses and the syntax of the actual operator. Use §14 to schedule these checks, including witnesses for the enumeration in §36. The usual row argument first gives the reference rows, then forces every linked fixed point to S, since the linked power equals the fixed point. The reserve reduces to S. Thus all ends have class S, independently of separation.
+
+Use exactly the displays of §28. Their **mass** M is the sum of 2ˡ over their leaves at depths l. For a field count the display in its selected payload, with no extra factor. The following estimates hold even before separation.
+
+1. Projection from a literal pair to either displayed field gives mass at most M/2. In fact the sum of the two field masses equals M/2. A literal label projects at unchanged mass to its input or an end.
+2. A free step preserves availability at the same mass. One paid parallel round gives mass at most 4 M. This is the transfer in §28, where opening a leaf replaces one contribution by two at twice the weight. It preserves the labels of all unopened identity binders. At an opening both new identities come from the old one, by §47. Thus the total descendants of a leaf with source s contribute at most 4^{bₐ(s)} times its original weight, even if some rounds do not open it.
+3. Every deletion is valid on actual displays. Transfer a display carrying the disputed source along the stated reduction. At least one leaf descended from that leaf still carries the source. Its identity comes from a surviving abstraction on the new side, since substitution cannot manufacture an abstraction with a missing number. Such an abstraction can reach I after the substitutions made on the way. This contradicts the deletion witness. For an arrow, label the same occurrence by both numbers and use this argument in Uᵢ. No bound on the new height or mass is used here.
+
+Suppose P = S. Minimize the positive integer mass H on all literal outputs including S. Such a display exists by confluence with P and transfer. No reduct of a literal end has a display of mass below H. Indeed prepend the path from the end and use the free path to its output. As in §29 the free exposure of S and the known field of a row would give a smaller mass. The reserve reduces freely to S. For §36 follow its raw exposures, with projection dividing the mass by at least two and all the indicated head steps free. One cannot continue indefinitely with positive integer mass. This argument needs no height bound.
+
+For §41 the encounter argument (69) now gives either a display on S at the same mass or one on a field source at mass at most half. The replay changes no selected leaf in the first case. In the second it selects a field below at least one pair and uses the free applied comparison (68). The m further projections each divide by at least two. After N passages the factor is at most 2^(−N(m+1)). Returning by (70) costs at most 4ᴷ, a strict decrease by (169). As in §41 every projected end has mass strictly below H. The tighter instruction still proves (66). In the long path argument choose m ≥ 2k′+2, where k′ is the price in (72) fixed before m. With c as in (74), take N > 2c and K = Nk′+c. This satisfies (169), so a selector violation would still give the required instruction.
+
+It remains to exclude the new kind of output at H. Project through the p literal pairs. Each step excludes a cheaper end. Therefore X has a display of minimum mass M₀ ≤ H/2ᵖ. Start from it and give every leaf its identity source as above. At each history let x(s) count the current mass with that source divided by M₀. Take any of the requested moves. Transfer the display by its left side. Even before any projection the mass remains below H, since there are at most kt paid rounds in the entire history. In a binary move both displayed slots must therefore come from the distinguished payloads in W. Any different old slot or any new one during completion would give a display of smaller mass on an end. The selected wrappers travel intact, by §§28 and 46.
+
+In each distinguished payload, prepend the right reduction from Zᵢ. This gives the child display. It counts each resulting leaf at half the weight on the pair. For a unary move just prepend the reduction of the whole term, at unchanged weight. For each leaf of the child count its weight divided by M₀ towards t(s,i,z) using its left and right identity origins. These are numbers on the very same abstraction in Uᵢ followed through the payload reduction. The total descendant estimate in 2 proves (168). Part 3 excludes all the deleted entries. Every return to X gives total at least 1 by minimality of M₀. Carrying out the construction for every finite alternative supplies a solution to the very inequalities certified impossible. This contradiction proves P ≠ S.
+
+Finally if any X ≠ S had an infeasible finite system, it would be linked to S by the instruction. The compactness argument proves the theorem. In particular the proof did not assume that X ≠ P or that the total count was finite.
+
+### Checking the inequalities backwards
+
+At X the vector of coefficients **all equal to 1** gives a lower bound of 1 when paired with the current masses. At every spelling the zero vector gives a lower bound of 0. Keep pairs (v,l) meaning v·x ≥ l. Take nonnegative linear combinations freely. Given such a test (vᵢ,lᵢ) at each child of a move, the parent test is
+
+    v(s) = (4^{bₐ(s)}/cₐ) max_{s →ᵢ z} vᵢ(z),             l = Σᵢ lᵢ,         (170)
+
+with empty maximum zero and deleted coordinates set to zero. This follows by charging each piece sent along an arrow at its destination coefficient, then using (168). At the start max v < l is a contradiction. The formula permits different tests in different fields and branching according to earlier moves.
+
+These backward tests suffice on any finite tree. To see this, characterize the admissible nonnegative parent vectors by induction. Include the local constraints at that parent, removing deleted coordinates. For each move ask whether its two child systems, or single system, can be reached using (168). With a fixed parent vector, the possible transmissions form a compact product of simplices including zero. If the finitely many lower bounds for the children cannot be met, some nonnegative combination of them has maximum attainable value strictly less than the combined requirement. For an elementary argument, take the image of the product under the linear evaluations, and subtract the nonnegative orthant. This is a closed convex set. At its nearest point to the unattainable requirement vector, the difference pointing to the requirement gives a strictly separating functional. Its coordinates are nonnegative because the set is closed downwards. For this combination the maximum is exactly (170), sending each entire available amount to a highest coefficient. Thus the backward inequalities suffice for a move. They describe a polyhedron with finitely many needed tests by ordinary linear elimination of the transmission variables, or by splitting the coefficients into the finitely many choices of maximizers and generating each resulting rational cone by its rays. Different moves impose their conjunction. Apply the same argument with the initial simplex to finish. One may use the forward linear system alone.
+
+### Six individually possible proofs
+
+Here is a concrete control for the distinction between one distribution and individual paths. Use n = 6, with n = 5 as the equality control. Tuple notation means λh.h t₁ … tₖ. Write
+
+    P(u) = I D D u,       Y = tuple of n copies of P(I),
+    A(y) = (λv.S) y,      Jᵢ(t,y) = λa.H₀(A(y), B₁(t) G₀).
+
+Use the respective side's generators in Jᵢ. Reserve the first root print in each list for A(Y) against S. It reduces freely to S by the unused binder. Interpret the two controls with the respective reserve. For the matrix z of n² entries in row order let tr(z) apply z to λu₁ … u_{n²}.tuple(transposed entries), with the fixed transpose permutation. Put
+
+    R = λr y z.⟨J₀(r r y tr(z),y), J₁(r r y tr(z),y)⟩,
+    X = (λq₁ … qₙ.R R (tuple of P(qⱼ)) (tuple with entry qᵢ at (i,j))) I … I.
+
+After the first n steps the matrix is all identities. Keep track of the n **different** final argument binders of X, numbered 1,…,n. In proof aⱼ, advance P in position j of Y by **two** full generations before exposing R. In each generation take the two preliminary steps in (39), then pay one parallel round on all current copies of G I in that entry. Call the changed tuple Y′. Now expose the pair, evaluating the transpose in each field. The entries of the resulting matrix are still identities, with source j at position (i,j).
+
+The right path expands each label by one root block. Decode its first print to A(Y), and advance the same coordinate to obtain A(Y′). Reduce its distinguished X by the n steps and the same two generations. Its matrix has source i at (i,j). Thus the two finished fields agree literally, proving (90) and fixedness. This also gives the proof without the two generations if no entry is advanced.
+
+All steps on the left except the indicated openings are free. For the initial n steps, the last operator with the last q still free exposes the fields beginning with the five-argument loop, excluding G by §22. Earlier ones have further arguments. In (39) the preliminary steps have extra arguments. Applying R uses extra arguments up to the last one, which takes the matrix, a normal form different from I. The tuple exposing its entries has one binder with a variable head of arity n², incompatible with G. The transpose continuation takes further arguments up to its last one, then returns a tuple with head of arity n² instead of two. Each opening uses the identity numbered j by (39). Thus bₐ(s) is 2 at j and zero elsewhere. Both fields have **every** arrow between these n numbers, just by reading the matrix.
+
+Each of the n proofs separately has a charged self-edge. Even for an arbitrary prescribed sequence of these proofs and field choices one can follow charged sources at every step, since the next source can be any number. Each of the supplied proofs has two rounds and the auxiliary slot contains the charged computation. But (167) requires μ(j) ≥ 1/5 for **each** j. This fails at six. Equivalently average the n one-step bounds (170) with equal weights on both fields. The largest starting coefficient at six is 7/8 with required lower bound 1.
+
+At five the uniform vector works forever for these five moves with the matrix arrows. From s send 4^{bₐ(s)}/100 to each of the two times five targets, giving total 1/5 at each target **in each child**. This is a sharp boundary for the displayed inequalities without deletions on these proofs. It says nothing about different proofs of the example. Indeed the unadvanced proof gives S at both sizes. The calculation demonstrates the information in the supplied certificates, not a new fixed class. As a separate control, advancing P itself by (39) uses a single charge and restores the final identity in each child, giving equality in (167).
+
+### Evidence and limit
+
+Run `python3 -B experiments/overnight-coupled-r2/leaf_mass.py`. The [finite check](../experiments/overnight-coupled-r2/leaf_mass.py) starts with six standard and diagonal probes. It checks the six proofs, 12 completed fields, all 432 indicated matrix edges, two protected edges at P and 50 columns at the equality case. It uses the small generators of §21 with the indicated post-decoding auxiliary value in the first slot. It does not run the self-referential printer. The two actual paid rounds and the transpositions are β-reductions, checked against ordinary substitution at 579 labelled contractions. The simultaneous conclusion is an ordinary proof.
+
+**Gap.** The amounts in (168) need not be realizable by any display. For a third class the proof forces them at every spelling and for every certified move. It would suffice to find one finite failure for every X different from P and S. A positive solution of the inequalities on any finite set does not supply a third point.
