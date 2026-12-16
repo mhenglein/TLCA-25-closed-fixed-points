@@ -6663,3 +6663,33 @@ Thus on replaying with u,v free, the same pair and templates remain, with change
 The temporary Lean question was whether (229) composes with a β-only right arm when a replacement can affect just one copy. In Lean 4.33.1 using `lake env lean -j1 --stdin` with the base syntax, the parallel square, arbitrary path commutation and composition checked with [propext, Quot.sound]. Replacement of just one of two copies and impossibility of a β reduction from a variable to a binder checked with no axioms. The initial input needed explicit types on the path constructors. Corrected input SHA-256 `3a7c6498b81b289cbc8f95a9f16e1694ccee9280ff22bc83855a4a63c7f742cf`. The mask argument and the printer are ordinary proofs.
 
 **Gap.** The question is now whether (228) has any effective proof of its full trees using only information valid before separation. Its actual productivity after separation does not give such a proof.
+
+## 96. Draft checkpoint on ranks at an intermediate input
+
+**Unverified handoff for #150.** The last ordinary argument is §95. This section records work in progress only. Keep the two tests below separate from that argument. There is no deduction of a total count here.
+
+### Where the idea came from
+
+The growing key attempt in §51 still allows arbitrary data under a movable binder. Substituting a large word of free names does not make the next operator **use** the word. Reading all nodes in §94 concerns that particular closed program. Its proof does not imply a bound on arbitrary data.
+
+For the open test (165), suppose U has normal form fᵐ x. Write g for the histories (219) on U in the first arm and h for the histories on its image in the second. The second arm replaces each x by fᵈ x. The final x in the common normal form has history given by the **innermost** x of one such inserted block. Prefixes from using that occurrence in U reach the outer application only. So the final x history on the g side is bounded in advance. The preceding d outputs are bounded too. Only the outermost application of the inserted block can have acquired an extra prefix, bounded by looking at the final x on the g side since substitutions of histories do not erase letters. Before this last block, corresponding output layers have the same histories with g and h applied at distance d. A proposed test is to propagate the bound backwards when each g rank dominates the corresponding h rank. Use the maximum nesting depth in (219), optionally assigning nonnegative initial heights to the numbers. Check against §37 on unbounded runs. The open test alone would not cover arbitrary closed solutions.
+
+### Proposed closed test
+
+Return to §94. For a spelling V of a closed fixed point take a comparison following l successive chosen slots back to U with V →* U on the right. Here l is a positive multiple of the period. Supply the completed splits and all auxiliary conversions as in §92. Write g,h for the node ranks on U by the left and right paths from V. The proposed exclusion of a third class requires
+
+    g ≥ h,                       g ≤ h + c l                               (230)
+
+pointwise. One may try different assignments on V for the two inequalities, using the same assignment on both arms within each. Here c is the maximum bracket depth of the old Q binder number in the new Q binder word in the prescribed opening (227). It is positive. In the small SK controls the depth from Q to Q was 18 and that from the E root to Q was 17. On the pair control the two missed sites of §94 were also absent from the **entire** new P. These were exploratory calculations with the existing program gate functions. The general proof must check the new application root as well.
+
+Assume P = S as in (205), and let d be the minimum depth at V. Open the terminal P of a minimum display once. At depth d+1 take the newly exposed P as a cut. The target invariant is a display of depth d+e with a cut at an earlier or equal level k. The whole input there, before further reductions within it, should have all node ranks bounded by a fixed B in the first pricing. For the initial cut use the two binder bounds of §94 and the site coverage just discussed. Increase B to exceed all left binder ranks of the comparison.
+
+Project across the left comparison. At the cut retain a reduct under the supplied residuals, postponing any further work inside. Old wrapper positions travel intact. Residual binder ranks are the ranks of the supplied steps. Thus a reduction inside that cut should keep all its ranks at most B. Use the rest of the display separately. Pull back through the right by starting at V and using the right path to U. The first inequality should retain the bound at the cut, now l levels earlier.
+
+The second inequality addresses loss of the margin in (205) under arbitrarily many repetitions. If t openings occur in a projection, e changes to e+t−l. In the second pricing seek terminal Q rank q ≥ c(e−1), initially automatic for e = 1. Each opening adds at least c and the right pullback loses at most c l. If t > 0, the last opening needs a binder of rank at least q+c(t−1) on the fixed comparison. If its binder ranks are at most K, the new excess is at most 2+⌊K/c⌋. Otherwise the excess decreases. This would permit one fixed margin in the printer.
+
+### First check on resumption
+
+The critical step is to force that low cut to be a **labelled reduct** of the chosen early input of §30 at level k, including before separation. A common reduct alone could introduce higher ranks. At a stop K M Y mark the root of the selected whole M or Y. On the direct path to a template it remains a wrapper or a whole tail. Project the competing display to this path. A different slot should be excluded by (205) with the bounded excess. Check whether the root mark above the cut in the projection forces it already to have been above the cut in the original display. In particular test duplication by K and a copy buried inside an unrelated payload.
+
+If that step works, try §39 on the infinite early observation of a third class. A high event leading to a later one should give, at each intervening cut, a finite reduction sending a mark from some node above B to a permanent exterior spine. Prove persistence under all reductions and cover each residue modulo l. Use the §94 finite requirements to exclude small d. Both this argument and the cut transfer need verification. Even a successful proof would still need a reason that every third class admits a comparison satisfying (230), or another test for the failures.
