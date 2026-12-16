@@ -2,14 +2,27 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [2c57321](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2c573210f7396cf92a8b276b5cd7618ff8b4a01f) with two released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [0dc8f92](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0dc8f924cc90732073f7ab2b29f9829495b50e63) with two released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 17:29 GMT
+
+**The bounds apply to different operators.** The [two-list argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779093724) at [5b62bb3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/5b62bb33b468b5dfdedd590045f98079cdcc3492) gives two versions.
+
+* With unrestricted negative trials, [§1](notes/key-feedback.md#1-the-two-lists-and-the-upper-bound) places every closed fixed term, including divergent ones, in P or S. These classes could coincide. Showing that the two keys differ for this operator would establish exactly two.
+* With only direct returns and the default trial, the separation argument uses the earlier gate and cut results. It excludes extra classes only for the specified returns. Changing the trials changes the operator, so this separation cannot be combined with the first bound. See the [review and outstanding dependencies](reviews/key-feedback.md).
+
+The [shifted-call argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7778182857) at [b2979eb](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b2979ebbb5e1f5bae8f3ae412dbeccc40352473d) gives a [test on two specified reductions](notes/shifted-calls.md). It leaves open how to constrain all calls on one walk at once. [Review and controls](reviews/shifted-calls.md).
+
+**Next test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779142045).** Bound the work on stored keys after each forward split. The [current estimate](notes/key-feedback.md#7-the-remaining-cost) accumulates the length of the right path at each repetition. Test whether the lists themselves prevent this growth. The [proposed obstruction for another operator](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7779575693) has no bearing on the count here without a transfer argument.
+
+**Checks.** Both traces reproduced the recorded JSON and all listed digests matched. Lean 4.33.1 checked whole, stretch, fields, conflict and extracted through stdin, with cached project imports where needed. The counting and separation arguments are ordinary proofs in a draft. The dependencies have yet to receive a full independent audit.
 
 ## What changed at 16:28 GMT
 
 * [Prescribed outputs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7776571917) at [a413b5a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a413b5ab31c25f97388469cff78e5a478eb1f754). Under the earlier gate assumptions, the [row construction](notes/prescribed-outputs.md) recognizes a sequence of marked classes. If a closed program returned A on k designated classes and B everywhere else on the promised inputs, the resulting operator would have exactly k + 1 fixed classes. No such program is known. The note rules out certain choices of outputs and certain variants of the construction. [Review and controls](reviews/prescribed-outputs.md).
 * [Two inert inputs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7777436574) at [48bdc6f](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/48bdc6f6d599af9a95b9f659643edd1e7643e78f). The [join argument](notes/inert-coverage.md) gives a sufficient condition for infinitely many fixed classes when a closed fixed point has no abstraction reduct. The operator must leave its input uncovered in the sense of the note, and a bound on independent head reductions must hold in one presentation. The proof leaves the unbounded case and covered inputs open. [Review and controls](reviews/inert-coverage.md).
 
-**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7777516139).** Can the same pair of finite reductions sustain arbitrarily long shifts on a single walk? Test the [pending arguments](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7777876970) against deletion patterns. Combining events from incompatible walks can give a false positive.
+**Earlier test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7777516139).** Can the same pair of finite reductions sustain arbitrarily long shifts on a single walk? Test the [pending arguments](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7777876970) against deletion patterns. Combining events from incompatible walks can give a false positive.
 
 **Checks.** Both Python traces reproduced the JSON fixtures and all recorded source and output digests matched. Lean 4.33.1 checked feedback, exclude, antichain and window through stdin, using cached project imports with matching sources where required. These are conditional results. The full constructions and the join theorem remain ordinary arguments.
 
