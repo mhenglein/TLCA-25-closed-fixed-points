@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Exactly two with a literal cycle.** [§81](#81-two-answers-for-every-literal-input-cycle) gives a single operator passing §8. Among fixed classes that can return to a written input through a finite cycle of reductions in one chosen field at a time, exactly S and P occur. Costs are unrestricted. It also covers some proper right reductions by (183). Existence of such a cycle for every class remains open.
+
 **All visits before the last input.** [§80](#80-counting-every-visit-before-the-last-input) gives a word equality for finite answers in §33. Four letter counts exclude an infinite computation from the finite case even when the terminal test allows every length. A two-output example shows the limits of the new equations.
 
 **How long a proof can pass.** [§79](#79-following-an-identity-past-arbitrarily-many-openings) gives actual β paths whose first failure of the allocation test occurs at depth 2k+1 for arbitrary k. A count at the first two bracket depths also excludes a variant which funds every history of its supplied move.
@@ -5482,3 +5484,120 @@ Now change A to λy.(λc.c ((λu.c f u) y)) I. Again the actual answer is two. *
 Only the root and the x differ between the two readings. Direct substitution checks (181) and 1–3. In particular the argument to the first c can be counted j times. The machine always supplies I there. From this information one can require that its argument be visited exactly once. The displayed equations alone do not express it.
 
 **Evidence.** Run `python3 -B experiments/overnight-coupled-r2/visit_counts.py`. The [fixture](../experiments/overnight-coupled-r2/visit_counts.py) checks 2,348 trace letters, 1,676 finite row tests, 16 exact intervals, both final controls and three versions of W with one to three enclosing r r applications. All three have inconsistent visit equations and unbounded (166). The fixture verifies the four displayed rows and the six whole-copy readings in the first example. These are rational and syntactic checks on specific terms. The general argument is ordinary. No decision procedure on every promised input follows.
+
+## 81. Two answers for every literal input cycle
+
+**Theorem.** There is a single closed F as in §8 with the two injective lists, (12), all three conclusions about choices in §11, and S ≠ P fixed. Among all closed fixed points with the following property there are **exactly two classes**.
+
+* Choose a finite nonempty cycle of spellings Vᵢ of the fixed point. At each spelling reduce to a pair of finished fields. In **one chosen field** select a payload which is literally Vᵢ₊₁. Require all the other payloads in this field to be β-equal to S. Indices are cyclic. The chosen field can change at each step.
+
+It is enough to have this at any representative of the class. In particular this covers every X reducing to the literal F[X], by completing the two initial gates without touching either occurrence of X. There is **no cost limit** on the paths. No normalizability of an answer, uniform choice of field or control over the payloads of the other field is required. A stronger version below permits a reduced copy of the next spelling under a finite linear test.
+
+The gap in a total count is quite specific. A join from fixedness always gives a **reduct** of the input, which can require work inside that input on the right. We have no general way to make the copy literal or to satisfy the linear test. References to F, S, P in this section refer to their constructions with the **new** programs specified here. This theorem does not require the other cost-based links of §§41–79.
+
+### Why the earlier minimum is a problem
+
+The crucial resource here is the length of a label **long after** the first exposed pairs. At first this seems useless. To read that label at arbitrary depth one must exclude choosing a print instead of the desired input, which in §77 required keeping the total cost below a bound. Instead we make every print expand the lengths at **every syntax node** of the term being printed. This permits following a cycle for arbitrarily many steps. The number of steps to read in the finite certificate is bounded by the dimension of a linear space.
+
+Use (39) and displays from §28. Use (97), with distinct letters per node in each initial spelling. Give letters positive integer weights. Define the width of a word to be the sum of the weights of the ordinary letters **outside all brackets**. Ignore stars. With a display D record its pair words along each binary route, continuing after a leaf by (39), as in §48. Define
+
+    L(D) = limsup as n → ∞ of the maximum width at depth n.                  (182)
+
+This is a positive finite integer. In (98) only a₂ and t contribute after the opening. After entering a recursive call twice these come from the finite labelled bodies, regardless of the growing prefixes on m and A. There are finitely many original leaves. In fact along an eventually periodic route of period m₀ the widths are eventually periodic of period m₀. After the first recursive use, the second copy of the half D* supplies both halves in the next call. Its interior is unchanged. Only the chosen field can change the original application words in that interior. In particular no growth of the identity binder can change this conclusion.
+
+Use the following four consequences. None assumes separation.
+
+1. Transferring a display forward through **any** reduction preserves its whole sequence on every route with inherited labels. This is the transfer of §48, with no assertion of uniqueness among displays. An opening caused by a starred redex puts a star **outside brackets** on the resulting displayed pair word. Indeed the application prefix in (97) stays outside. That pair binder is never subsequently applied.
+2. Taking a subtree can only decrease (182), since a fixed initial segment of the route has been removed. If a node-labelled payload is given fresh unit letters, widths do not increase. Each old label has at least one ordinary letter outside brackets. More generally replacement of letters compares widths by just the corresponding linear inequalities on individual letters. It cannot pull a letter out of a bracket.
+3. At unit weights a supplied path J →* Z gives a display at J from one at Z with L multiplied by at most the largest width of a node in the labelled Z. Use the given path first. Thus going from a display on Y to one on J through Y →* Z ←* J costs just this **right** multiplier. Transferring forward to Z and refreshing its letters costs nothing by 1 and 2.
+4. In a display on a pair of finished fields the selected slot in each field descends either from a payload already present or from a raw list end. For an old slot take that payload with fresh letters. For a new slot start at the raw end as first produced under its wrapper, before evaluation. In both cases we get a display whose L at unit weights is at most the previous L. Use the labelled stage and tail factorization in §48. All further reductions of the contents can be prepended at that initial slot. Its wrapper moves intact, so there is no transfer of a letter into the payload from outside. This also gives the assertion for a literal label after removing its ordinary gates. A label counts the display in its selected payload.
+
+Here and below a **raw end** means the exact closed term printed under a wrapper by the generator with the actual Scott index substituted, before the program computes its answer. We use closed outputs throughout this section.
+
+### A finite test on a cycle
+
+Give the same spelling separate alphabets if it occurs at different vertices. Use m for the cycle length. At vertex i let the distinguished payload in the chosen direction εᵢ now be Uᵢ, with supplied right path Vᵢ₊₁ →* Uᵢ. Supply conversions for all the other payloads of that field to S, keeping local names free. Mark every contracted application on the left just before its contraction, except for any steps with supplied free certificates. It suffices to mark **all** steps. Label the paths by (97).
+
+Give Uᵢ its own fresh letters, one per node. Each has two words, α from its right path and δ from the left path inside the finished field. Define matrices A,D with one column per such letter over all vertices, one row per initial node of all the V's. A column of A counts the ordinary letters at depth zero of the α word in the alphabet at i+1. The D column counts them in the δ word at i. A column is marked when δ contains a star at depth zero. Use the rational subspace
+
+    N₀ = 0,        Nₖ₊₁ = {D v : A v ∈ Nₖ},       N = eventual Nₖ
+
+of §45. This increasing sequence stabilizes in finite dimension. Require positive integral node weights λ, read as a row, satisfying
+
+    λN = 0,       λ D ≥ λ A,       strict in every marked column.            (183)
+
+In the literal case the right paths have length zero. A is a permutation, so N = 0. Unit weights work. Every word has at least one top letter. If there is a top star it has at least two. In the contraction introducing the star, both the application and the result of substitution have an ordinary top letter. Later steps preserve that lower bound wherever that star remains at the top. This proves that the stronger statement implies the literal one.
+
+Write B for the total number of nodes of the V's. Require one further finite witness **only to issue a link**. Starting at V₀, supply B+1 successive splits, following the directions b₀,b₁,… cyclically. The next spelling is the actual selected payload. For each split require a pair of finished fields, with the pair binder and the entire selected payload free of stars. Use the same exemptions as for §78. All other payloads in that field must have supplied conversions to S. The intermediate expressions can be open and are certified equal to V₀. There need be no relation between the first split here and the first edge of the cycle, apart from its starting spelling and direction.
+
+If after separation a third class had such a cycle, this further witness would exist. At each spelling use the early computation of §30 as in §78. A bare gate stop would give P. Head exposures of the required pair and input are free, by (42) and the permanent heads and list loops. Complete the other parts with the chosen input left intact. They cannot place a star on it or on the pair binder. By §16 all other slots in that field equal S. This explains the need to prove soundness of the finite instruction without assuming that the early computation already decides whether we have S or P.
+
+### Making the links
+
+Use the row links with literal opposite field, the projected Ω links of §14 and S by default. One can include the §36 instruction with any of its sound collections, for example the one in §80. Also check the cycles, (183) and the extra finite witness above, including the fixedness and common class of all Vᵢ. For a success add V₀ against S in list 0. As usual each index checks just finite data against the actual syntax. The row argument of §§9 and 14 first forces (12) and then every certified output to S, including V₀. This precedes the proof of separation. The two lists are injective.
+
+For every comparison of an auxiliary payload to S in a cycle or the extra witness, use a supplied join as in 3. Let M ≥ 1 bound all their right multipliers, and let W ≥ 1 be the largest weight in λ. At the raw end for this cycle choose an integer p > MW. At all other ends p = 2 suffices.
+
+Use the interpreter of §14 to print the desired output O with p identity applications inserted **at each node**, including variables, recursively below binders and on both sides of applications. More precisely build the tree on padded children, and surround that tree by I applied p times. Interpret this literal syntax first. Then remove the added identities from the inside out, leaving the actual object redexes alone. Each final node of O has at least p ordinary letters at depth zero in its word from the raw end. Indeed even with one initial letter per node of the padded syntax, one such identity adds the application letter and the body variable letter at the top. This works for applications as well as for binders. All steps can be free, though (182) needs no cost estimate. The padding count uses only finite paths and weights from the certificate. It does not need the size of a display. The self-code convention of §14 constructs the programs and the syntax they test without running those tests during compilation.
+
+### Separation by late widths
+
+Assume P = S. Minimize L at unit weights over displays on **raw ends**, in both lists. Denote the minimum by H. There is a display since all ends equal S, using confluence and transfer from P. A minimizing display transfers to the literal output O and at unit weights there satisfies
+
+    L ≤ H/p.                                                                 (184)
+
+This follows from 1–2 and the lower bound at every node of O. The construction uses a minimum on the terms **before** the interpreter runs. Using the same minimum on its results would not give (184).
+
+There is no display on S of unit width L < H. In fact unfold S by its free step to the two labels on S. By 4 no raw end is possible, so the selected display in either field gives a display on S of smaller height with L still below H. This is impossible, since height zero cannot pass a free step to a pair. The same deduction using the known opposite field excludes row outputs at (184). The default S is excluded too.
+
+For the §36 outputs run exactly the raw exposures in that proof. They use free steps forwards, then descend into one actual argument of a literal label. No comparison is taken backwards except prepending the reductions in the retained payload, with the labels inherited from that payload. Hence L stays below H by 1–4. At each exposure the height decreases. No raw end can be used, giving the same contradiction.
+
+For completeness, the projected outputs also only require forward steps and descent. Start with M′ Jᵢ for the actual program M′ in the certificate, put T = M′ Ω, so T Kᵢ = Ω T. Run from a raw B(f) with B(Ω) = T, initially M′ f. A display after installing Jᵢ forces a pair head. It cannot stop at G I. Reaching that application would survive replacing the unsolvable Jᵢ by Ω, by marking it with absorbed operands as in §14. Every subterm of G I is solvable. Its projection admits a binder, contrary to Ω T. Expose the raw pair head by the free steps of §30. A demand for the marked name cannot give this head. Follow field i and supply Kᵢ for the pair binder, giving a field Q(Jᵢ) with Q(Ω) = Ω T. This substitution preserves the displayed tree and does not increase L at fresh unit weights. Indeed replay the reductions with the substitution. Each displayed G I is closed and unchanged with its labels, including all later openings. The new letters introduced by substitution cannot occur in these closed leaves during this replay.
+
+The head path of Q(f) reaches f B′(f), with B′(Ω) = T, as in §14. A raw literal Ω head would be incompatible with the field abstraction after installation. The naked steps at the field are free since it has an unsolvable body, and applying Jᵢ gives the literal label. By 4 we get a strictly smaller display on B′(Jᵢ) with L still below H or an impossible raw end. Repeat. This excludes every projected output.
+
+### Iterating the chosen comparisons
+
+At a new cycle output (184) gives a display on V₀ with L in its **weighted** alphabet at most WH/p < H/M. Call such a display small. Transfer it along the left path of the first edge. The selected slot of the chosen field must come from U₀. A new end would contradict minimality of H by 4. An old auxiliary slot gives by 3 a display on S with L < H, also impossible.
+
+Prepend the right path at the chosen payload. The display on V₁ is again small. In detail, start the retained reductions in U₀ with fresh letters. Each pair word w in its continuation yields δ(w) in the parent and α(w) in the child. This is because the stage blocks keep the wrapper intact and labelled reduction commutes with replacing letters by words. The two widths are λ D v and λ A v, where v counts the top letters of w. Formula (183) applies at **every** such pair, including the entire continuation of every leaf. Take the maximum and limsup. Thus we may iterate forever without changing the threshold, despite arbitrary numbers of openings.
+
+Let Eᵢ(n) be the count vector of ordinary top letters on the pair at depth n along the prescribed direction sequence in a current small display at vertex i. This notation refers to that particular display. Use the next display at i+1 obtained as above. Then for an appropriate nonnegative vector v,
+
+    Eᵢ(n+1) = D v,                   Eᵢ₊₁(n) = A v.                          (185)
+
+If the transfer opened a leaf at depth n+1 on this route, one top letter counted by v has a marked column, by 1. Thus λ strictly decreases across (185). The root vector Eᵢ(0) is just the known count rᵢ on the binder of the finished left pair. Transfer to that pair preserves the root word even if the original display was a single leaf.
+
+Modulo N there is a linear map J sending A v to D v. Indeed A v ∈ N implies D v ∈ N. Extend the map arbitrarily to the full quotient and use bars for classes. Repeated projection gives
+
+    overline(Eᵢ(n)) = Jⁿ overline(r_{i+n}).
+
+In particular the widths lᵢ(n) = λ Eᵢ(n) do not depend on the small display chosen. They are eventually periodic of period m by (182). In fact
+
+    lᵢ(n+m) = lᵢ(n)                     whenever n ≥ B.                       (186)
+
+To see this, the image of Jᴮ is stable and J is invertible on it. For n ≥ B, let z = Jⁿ (Jᵐ−1) overline(r_{i+n}), with 1 the identity map. The functional induced by λ vanishes on (Jᵐ)ᵗ z for all sufficiently large t by eventual periodicity. It therefore vanishes at z. For example the span of that tail is stable under Jᵐ and thus also its inverse on the stable image. This proves (186).
+
+For n ≥ B take m successive comparisons starting at lᵢ(n+m). By (183) they are nonincreasing, and end at lᵢ(n), equal by (186). In particular **no transfer can open a leaf on the route at depth greater than B**. The statement at depth B+1 follows by taking the last comparison, or by starting the chain one vertex further around the cycle. Every vertex is reached by the iteration, and strictness at any one transition would contradict equality of the corresponding widths.
+
+Let d be the depth of the leaf on that route in a current small display. After a transfer and projection to the chosen child, if d > B then the depth is d−1. If d ≤ B then the resulting depth is at most B, since even successive new openings on that route can occur only through depth B before projection. Consequently some return to V₀ has a small display with d ≤ B.
+
+Now use the additional B+1 splits. Change to unit weights. The same threshold H/M suffices at every split, since these are literal selected payloads with no right paths. No other slot is possible, by 3–4. There is no opening along the selected route. A star at the root or anywhere in the selected subtree would have to come from the binder or one of the letters of the selected payload. Both are star-free. Each split therefore decreases the depth by one, an impossibility. This proves separation.
+
+Finally a third class with a cycle satisfying (183) would have all the additional witnesses by the early computation, hence be linked to S. Both S and P themselves have literal cycles, by one unfolding and by (39), respectively. This proves the theorem.
+
+### Controls for the proof
+
+For a proper right path let V = I P, with P as in (39). Reduce on the left by dropping I, then open P and expose the two ordinary fields, each with literal P. On the right use I P → P for that payload. The top words in A are disjoint, all singletons except the root word of length three. Thus N = 0. At the root column D has length one, so unit weights fail. Give weight 1 to the three letters of the exceptional word and 3 to every other node. Every δ word uses at least one of the latter letters, by the literal recursive calls in (39). No top star is in the payload if only the actual opening is marked. Thus (183) holds. There cannot be a successful extra witness at this spelling after separation. The theorem classifies a class admitting these comparisons, without declaring both known answers equal.
+
+For a growing example put
+
+    R = λr t.t (F (r r (λz.t z))),               X = R R I.
+
+Take the occurrence of F literally as an abstraction with its two labels. Expose it and in each new input reduce the body of the last abstraction by I z → z. This is a literal cycle. In the iterated top words the body of the identity gains two letters each time, for the application and for z. Its old body contributes at the top, because the supplied t receives exactly one argument. There is also a one-time prefix from substituting the input into the label. With one letter per node the widths are 5 at zero and 6+2n at depth n ≥ 1. Consequently X cannot equal P. Indeed after separation a display on X would project at every step to the unique non-S occurrence, forcing the same growing words, contrary to (182). Hence X = S. This computation illustrates the need to consider unbounded proposed widths, quite apart from the number of charged steps.
+
+A failed attempt at growth used N′ = λr t.t (r r t) and t = (G I) (λa b.F). It also gives a literal cycle at N′ N′ t. The added prefixes on t go **inside brackets** when the operator takes the recursive argument. The widths are 3 and then 4, with no later increase. The initial experimental assertion of sustained growth failed. The revised test retains this case.
+
+Run `python3 -B experiments/overnight-coupled-r2/late_width.py`. The [fixture](../experiments/overnight-coupled-r2/late_width.py) uses two small padded decoders returning K, with the six ordinary and diagonal probes at each size. It checks 1,004 labelled contractions, 24 padded syntax nodes under binders and at the root, 16 finished fields, 5,884 weighted columns, four failures with unit weights, 40 protected projections and 28 each of the growing and constant controls. The actual universal interpreter, arbitrary cycles, the quotient argument and separation are ordinary proofs for review.
+
+**Remaining gap.** For a third class **every** cycle would have to fail (183), even at every change of spelling and every choice of direction. In particular no representative could reduce to its own literal unfolding. The test does not yet force any of these cycles to exist.
