@@ -1,0 +1,15 @@
+{
+  "layers": {
+    "depth": 6,
+    "states": 665,
+    "steps": 1863
+  },
+  "packets": {
+    "comparisons": 24576,
+    "wrong_without_address": 10128
+  },
+  "release": {
+    "cases": 27,
+    "steps": 111
+  }
+}
