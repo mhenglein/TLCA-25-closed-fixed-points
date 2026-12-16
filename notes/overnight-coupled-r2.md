@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Both copies active.** [§84](#84-typing-a-joint-use-of-two-inputs) checks signed weights by finite type derivations. It handles the failed example of §83 and a new comparison that cannot pass at individual positions for any nonnegative weights. The total count is open.
+
 **Reading a comparison in both directions.** [§83](#83-losing-information-in-both-directions) needs only the intersection of two computable spaces of differences. On a proof that copies an active input the individual tests fail and the joint test works.
 
 **Changing parameters.** [§82](#82-changing-the-input-without-returning-to-its-spelling) removes the literal return requirement for open systems with arbitrary updates. A closed fixed instance can only be S or P if the chosen outputs carry the next open input and the Ω instance passes a finite predecessor check. The check holds for systems reducing openly to an F unfolding. The general join problem remains open.
@@ -5754,3 +5756,83 @@ Give weight 5 to nodes in H H and 1 elsewhere. For clarity, the right readings i
 For a negative control remove J at both places, use π₁(t) in the second item of Q and put π₁(t) around the F call as one more identity. Do not shorten either half. Both copies are now active, and both contribute x to the root. The two extra letters on the left survive in A this time. Write u for their sum and u′ for the corresponding sum in the second H. The first ambiguity creates u and the ordinary recursive copies send u to u′. Thus u,u′ belong to N⁺. In the reverse calculation u−u′ comes from equal readings of the two copied halves. The difference of the two body columns can also supply −u on the D side with zero on the A side. Combining this with the columns sending u′ to u′ shows u′ ∈ N⁻. Hence (191) fails with the displayed weights. The control is itself fixed. No negative result on its class follows from that failure.
 
 Run `python3 -B experiments/overnight-coupled-r2/two_directions.py`. The [comparison](../experiments/overnight-coupled-r2/two_directions.py) runs both programs at both decoder sizes and on both fields. The dimensions of N⁺, N⁻ and their intersection are (1,6,0) with J, (2,10,2) without. The weights fail on each individual space in both examples. The fixture checks 12 probes, 146 labelled contractions, eight finished fields, 32,560 column comparisons, 128 retained comparisons and eight strict columns. An earlier test script tried to consume the entire application spine at a field, and the first unused-argument test projected J I. The current paths contract the correct prefix and project the retained I. These are ordinary proofs and finite controls on one choice of paths.
+
+## 84. Typing a joint use of two inputs
+
+**Problem.** The two copies in the last example of §83 have different left readings. Treating them independently loses a real equation. In fact each possible pair word there uses the two body positions equally often. The example below also moves two units of work to a different position. One of the tests then fails for **every** nonnegative assignment if applied to a single position.
+
+**Result.** The operator can retain §83 and accept finite proofs of linear relations among the positions used **together** in (192). It still has exactly S and P among the fixed classes having any accepted kind of comparison. One need only compare widths on nonnegative combinations satisfying those relations. The relations apply to the whole of every continuation, including arbitrary choices in the lists. This removes a restriction on right reductions which affect active parts of the computation. We have no completeness theorem for the certificates.
+
+### A finite type test
+
+Take any signed integer vector θ on the nodes of the selected payload U. Use (97) and evaluate each word at the top only, with these weights. Write a small integer on each node for the evaluation. At a β-step the root of a copy receives the variable's number by addition. The root of the result receives the application's number. There is no addition of the binder number, which goes inside brackets.
+
+A certificate uses finitely many type names. Give each type a finite nonempty table of clauses
+
+    Δ → (T,b),                                                               (193)
+
+where Δ is a finite nonempty set of pairs (type,integer). A variable in the context also has such a set. Recursion between type names is allowed. There must be a type B with exactly the single clause {(B,0)} → (B,0). Here B denotes a type, distinct from the dimension bound of §82.
+
+Use **finite derivations** of judgments M : (T,c), with the following rules. The number a in each rule is the number written on the root of M.
+
+1. A variable can take any (T,b) in its context, giving (T,a+b).
+2. A lambda receives (T,a) if for **each** clause Δ → (R,b) of T its body receives (R,b) under Δ for its bound variable.
+3. In an application take any derivation giving the operator (T,k), choose a clause Δ → (R,b) of T and require the operand at **every** member of Δ. The result is (R,a+b). The number k is ignored.
+
+Require U : (B,0), with each external parameter given just {(B,0)}. Then for every display on U, if v counts the node letters at the top of **any** displayed pair word,
+
+    θ v = 0.                                                                 (194)
+
+This holds for words on any route and at any depth, with the continuation from a leaf. In particular it is not enough to check the first pair. For open U use coefficient zero on the additional column for the interiors of fillings in §82. A parameter position in U can itself have either sign.
+
+**Proof.** Adding an integer to a root adds it to its judgment's number by the three rules. For substitution supply the replacement with a derivation for each pair of its variable's context. At a variable add the occurrence number to the root. Under a binder weaken the replacements and retain the new assignment. At an application substitute separately for all the premises. At a β-step the chosen clause thus gives the substituted body at the required pair. Adding the application number gives exactly the old judgment. Rebuilding the other derivations proves preservation under arbitrary reductions. Every term with all nodes numbered zero receives (B,0) under the all-B context by structural induction. This and substitution prove the assertion about arbitrary fillings. The coefficient of an original free occurrence is added at the new root just as in §82.
+
+At the first binder of a displayed pair the number is now zero by the lambda rule. Under that binder s has just (B,0). The only clause at s requires the first field at (B,0) and returns type B. Hence the second field too is required at (B,0). At the binder of each field a also has just (B,0). Every occurrence of the wrapper a M has a derivation inside the derivation of the body. Indeed the domains and tables are nonempty, so no child is ever left out. The operand M must therefore have (B,0). Repeat on either chosen payload. At a leaf open the literal gate and continue the same argument through any requested finite depth. This proves (194). The argument precedes separation, with no promise on the values of the payloads.
+
+### How to use the equations
+
+On each edge allow any finite set of rows (194). Write K for the common kernel on the direct sum of columns, one group per edge. Use (187) unchanged. In the construction of N⁺ and N⁻ in §83 use only v in K supported on the retained columns. Keep (191). For the inequalities require
+
+    λ D v ≥ λ A v                    for every v ≥ 0 in K,                   (195)
+
+with strict inequality if v is supported on retained columns and uses a marked column. These checks are finite by rational linear elimination. For instance to refute strictness at one marked position fix its count at one and test feasibility with equality.
+
+Require the same positive exterior as in §82. For the existence of the extra splits either retain pointwise domination λ D ≥ λ A on all columns, or use weights strictly positive on all original nodes other than parameters. In the latter case no domination at the joins Q in (190) is necessary. Construct the open early splits there without the weight condition at Q. Each final exterior of a chosen field is parameter-free. Its nodes have positive inherited width from the initial open spelling, since a free occurrence can only stay free, be copied or be erased. The ordinary pair, application and bound occurrences have positive top labels. This also works for closed spellings with positive weights.
+
+In transferring a small display to the next vertex each comparison uses a word in the retained subdisplay starting from U. Thus (194) puts its count vector in K, even for a word very late in another branch of the display. Use (195) to continue with small displays. On the particular selected route (187) gives the support restriction as before. Differences of two such vectors stay in K. This gives (192) and the proof of (191) unchanged, using the restricted spaces. It completes the separation argument. The printer only needs to read the finite derivations, paths and linear certificates. Empty lists of rows retain §83.
+
+### Both copies active
+
+In the second example of §83 the new U is H H ⟨I,I⟩. Number the first I body +1 and the second −1, every other node zero. The following tables work both there and for a swap of the roles of the two projections inside Q. Only singleton domains are needed, so omit their braces.
+
+For e = +1 or −1 let Aₑ have the three clauses (B,j) → (B,j+e) for j = −1,0,1. The corresponding numbered identity has (Aₑ,0). Let Sₑ,ᵢ for i = 0,1 denote a curried selector type taking first (Aₑ,0), then (A₋ₑ,0), returning the chosen one. Intermediate functions have number zero. These are two successive single-clause types. The actual Kᵢ have those types by the variable rule. Give Tₑ the two clauses
+
+    (Sₑ,₀,0) → (Aₑ,0),              (Sₑ,₁,0) → (A₋ₑ,0).
+
+Here the final zero in each input is its number. The numbered pair has (T₊₁,0). For an argument of type Tₑ the two projections return the indicated identity types. At any such type λz.πᵢ(t) z works as well, by checking the three clauses. Thus the update Q has (Tₑ,0) when keeping the order, (T₋ₑ,0) when swapping.
+
+Let R have the single clause (R,0) → (L,0), and L the two clauses (Tₑ,0) → (B,0). Then H has (R,0). Indeed r r takes the updated pair and returns (B,0). The closed F with zero numbers takes this result at B and gives (B,0). The second projection applied to this result gives (B,−e) and the first brings it back to (B,0). Hence U has (B,0). This proves equality of the two counts. No equation between the actual subterms supplied for distinct parameters is needed by the type rule.
+
+For the failed example of §83 we can now replace the two columns at x by **their sum**. The other retained α columns are distinct singletons not involving x. The new columns of A are linearly independent, giving N⁺ = 0 on these combinations. The earlier weights give (195), with strictness on the combined column. Thus this same charged proof succeeds.
+
+### Moving work between positions
+
+Use the same H with
+
+    t = (λv.⟨λz.v z,v⟩) (λp.I p),      Q(t) = ⟨π₁(t), λz.π₀(t) z⟩.
+
+Again V = H H t. On the right reduce t to ⟨I,I⟩. On the left expose the pair and ordinary labels, then reduce both copies of Q(t) to that pair of identities by the actual applications, even inside the abstractions. Thus U is again H H ⟨I,I⟩. Charge every step. Both body positions are retained, since their right words occur at the top in the computation of the first pair.
+
+Write w for the three top letters resulting from I p under λp, and a,z for the outer application and variable in v z. The two right readings, in order, are
+
+    a w z,         w.
+
+The left readings without stars are w and a′ a w z z′, using the corresponding host application and variable in Q. The first w on the left carries a star from I p. Even assigning zero to the data cannot give strictness there. This rules out all separate nonnegative comparisons on these charged paths. With equal counts the new excess is the positive weight of a′ and z′. The other comparisons use the same weights as §83 and hold for the same reasons. In particular the two right binder words each have weight at most two, and the new pair and second identity binder come from the host. The other retained right columns are distinct singletons disjoint from the two body readings, so N⁺ is again zero after taking the sum. This checks the typed comparison. It proves no lower bound on the difficulty of a different proof or a different spelling.
+
+### Checks and limits
+
+Run `python3 -B experiments/overnight-coupled-r2/typed_width.py`. The [derivation check](../experiments/overnight-coupled-r2/typed_width.py) uses both sizes, the actual selector syntax, both updates, the standard and diagonal probes, and a deliberately damaged assignment. Counts include the repeated negative control from §83. They give 12 probes, 980 labelled contractions, 64 finished fields, 28 direct two-position observations and 12 type and damage checks. Four individual marked inequalities are impossible. All six restricted forward spaces vanish over 24,474 combined comparisons. The damaged case is a rejection by this derivation check, with no completeness assertion for type inference.
+
+The temporary Lean question was whether the integer rule preserves a typing under parallel β, including substitution under binders and copies. With the base syntax and the integer evaluation of (97), Lean 4.33.1 via `lake env lean -j1 --stdin` checked erasure to ordinary parallel reduction with `[propext, Quot.sound]`. Substitution, preservation and the reached binder number used `[propext]`. The recursive B typing of λx.x x with all zeros and the impossibility of number zero on a lambda labelled one at the root used no axioms. The initial test named two pattern indices eliminated by dependent matching. Using the inferred indices fixed it. Combined input SHA-256 `49a8121d5a2f5a4469faca04b03ef0478909968ceaa3240d630dc7b98e52e851`. This does not formalize the readout at all stages, the linear test or the fixed-point count.
+
+**Gap.** A fixedness join can move work inside an input without a known type certificate controlling the affected positions. We still need either a sufficient class of certificates for every third class, or an actual extra class beyond these tests.
