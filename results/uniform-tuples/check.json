@@ -1,0 +1,8 @@
+{
+  "contractions": 5184,
+  "intervals wider than one": 1782,
+  "joins": 432,
+  "menu orders": 58975,
+  "raw depth alone fails": 180,
+  "used all proposals": 3039
+}
