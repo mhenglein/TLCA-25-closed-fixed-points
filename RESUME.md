@@ -2,7 +2,18 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [ec08764](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/ec08764520f26f2ebe3978d8e4aa014e2db21a07) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [d1f0b81](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/d1f0b817800df9e3bebae737e8ed93fcae6b7c3b) with two released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 19:34 GMT
+
+**The proposed cutoff loses the upper bound.** The original two-list draft still has separate arguments for at most two classes and for distinctness on different operators. Neither of the tests below gives both bounds for one operator.
+
+* [Stopping the first list](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7781978973) at [76ce7c3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/76ce7c328df49a801301d39747f4d1bd414c6672) leaves infinitely many fixed classes under the stated printing convention. The intended two may still coincide. A separate [complexity result](notes/stopping-printers.md#5-how-much-can-a-positive-schedule-express) gives Π₂-completeness of deciding whether a closed operator has at most k fixed classes, for every fixed k ≥ 1. Its hardness argument uses only one or infinitely many classes. It does not realize a new finite count. [Review and controls](reviews/stopping-printers.md).
+* [Reversing the comparison](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7782727717) at [1a77c2e](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/1a77c2eed6858b2561cd71f8981d355f9ed74f82). The [counterexample](notes/reverse-printers.md) identifies the specified probe families while retaining an injection of other fixed points. Success on the probes alone cannot establish exhaustion. [Review and controls](reviews/reverse-printers.md).
+
+**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7782932659).** Check whether a single open term can detect loss of input dependence after some number of iterations. Verify the [proposed equivalence](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7783223036) under local binders and test it on divergent inputs. Separate eventual erasure from any claim of a uniform time bound.
+
+**Checks.** Both Python traces matched the recorded fixtures and all listed digests matched. Lean 4.33.1 checked escape and reverseProject through stdin with matching cached import sources. The complexity classification and the full counterexample are ordinary arguments, outside these two Lean checks.
 
 ## What changed at 18:27 GMT
 

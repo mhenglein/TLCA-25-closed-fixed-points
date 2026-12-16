@@ -1,0 +1,22 @@
+{
+  "change_rounds": 32,
+  "change_steps": 148,
+  "eta_rounds": 12,
+  "eta_steps": 28,
+  "first_rounds": 4,
+  "first_steps": 4,
+  "guard_cases": 4,
+  "new_cases": 4,
+  "open_cases": 4,
+  "open_plain_rounds": 8,
+  "open_plain_steps": 24,
+  "open_rounds": 32,
+  "open_steps": 148,
+  "plain_rounds": 8,
+  "plain_steps": 24,
+  "prefix_cases": 4,
+  "prefix_rounds": 48,
+  "prefix_steps": 51,
+  "restore_rounds": 32,
+  "restore_steps": 148
+}
