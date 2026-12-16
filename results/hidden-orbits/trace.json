@@ -1,0 +1,105 @@
+{
+  "binary": [
+    {
+      "depth": 6,
+      "states": 33,
+      "steps": 58
+    },
+    {
+      "depth": 5,
+      "states": 133,
+      "steps": 254
+    },
+    {
+      "depth": 5,
+      "states": 133,
+      "steps": 254
+    }
+  ],
+  "points": [
+    {
+      "projection_steps": 3,
+      "size": 1,
+      "unfoldings": [
+        14
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 2,
+      "unfoldings": [
+        15,
+        15
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 3,
+      "unfoldings": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 4,
+      "unfoldings": [
+        17,
+        17,
+        17,
+        17
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 5,
+      "unfoldings": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 6,
+      "unfoldings": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 7,
+      "unfoldings": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "projection_steps": 3,
+      "size": 8,
+      "unfoldings": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ]
+    }
+  ]
+}
