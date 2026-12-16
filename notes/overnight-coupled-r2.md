@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Gains that cannot reach an output.** [§91](#91-can-the-signal-ever-reach-a-pair) removes even genuine protected calls running inside unused data. A stream can exceed all three previous rate tests by arbitrarily much. Its host fails after the indicated positions are excluded.
+
 **Both signals on one binder.** [§90](#90-two-signals-at-the-same-binder) uses a minimum and gives a finite game on the comparison. One extra binder allows all the ordered transmissions in §89 with common endpoints, yet fails the joint test.
 
 **The order of transmissions.** [§89](#89-every-order-of-the-two-transmissions) shows that every periodic choice of two three-letter blocks must occur at sufficient speed in a finite graph made from a proof. One comparison passes every scalar test of §88 but fails the order test.
@@ -6311,3 +6313,55 @@ Run `python3 -B experiments/overnight-coupled-r2/same_binder.py`. The [test](../
 The temporary Lean question was whether (216), which does **not** preserve maxima, still gives the labelled parallel diamond and the two different local gains. Lean 4.33.1 on `lake env lean -j1 --stdin` with the base syntax checked erasure, the diamond, the joint and separate calculations and a copying control with [propext, Quot.sound]. The counterexample to preservation of maxima used no axioms. Combined input SHA-256 `d9bbe487ef00abf3066adb422ef00e411bb657ac1b7803c579755a659e7b6514`. No game, global separation or classification is inferred from those local checks alone.
 
 **Gap.** The backward test can still depend on the entire cycle supplied in advance. It does not show that one can answer changes of comparison chosen during the play. Nor does the local minimum require that x and y came from the same earlier step.
+
+## 91. Can the signal ever reach a pair?
+
+**Obstacle.** A genuine G I can run arbitrarily fast inside a register carried forever by a fixed call. It passes the transmission and order tests there. We exclude such sites by following the **pair binder**, independently of the depth of any display. This works before separation. It does not require a bound on the cost of any proof or on the depth at which a site could first matter.
+
+### A finite test for ignoring sites
+
+Use a spelling together with a phase of §86. Mark any subset of its syntax nodes. At β transmit marks by the OR rule of §35, without limiting the marked steps. A marked binder sends to argument and result, an application to the result and a variable to the replacement root. A recipient keeps its own mark too.
+
+At depth n ask for a reduction to n successive pairs with finished fields and **one** chosen whole payload at each pair in the directions given by the phase. Inside the last payload require just one further pair and read the mark on its binder. At n = 0 read the initial pair. There is no requirement of reaching a gate. Call a marking invisible if there is **no** such reading of a mark at any finite n. The chosen slots in this question are arbitrary, including at other stages of the lists.
+
+Here is a sufficient test. Give a finite collection of marked spellings and phases. Supply from each one a move as in §88 to another of them, proceeding at the correct phase. Every cycle of the supplied moves must use at least one split. Reductions can change the syntax on both sides. Check two things.
+
+1. At each split on the left, with inherited marks, the pair binder is clear. In the field followed, **every node outside the specified payload** is clear. This includes the wrapper. Continue with the markings inside that payload. The other field need not be clear.
+2. At the final common U, every position marked from the left is also marked from the right, using the supplied marking of the next spelling. The right arm takes no splits.
+
+**Lemma.** All the supplied markings are invisible. The proof does not assume P ≠ S. In particular the argument works even if every supplied auxiliary and every supplied main payload have the same β class.
+
+Indeed take a marked reading and transfer it through the first left reductions. A finite prefix ending at a pair binder persists, with its mark, by the slot argument of §48. There is no leaf needing an opening in this argument. At a split, a reading on the current pair would violate 1. Otherwise the reading must pass through the specified payload. To see this, finish the exterior blocks. Every old payload travels inside its intact variable wrapper. Marks in that payload cannot pass out through the wrapper. New prints come from the exterior, which is clear. Neither the other field nor the pair binder can supply anything to the selected field. Hence a different slot cannot yield the marked reading. Restricting to the specified slot leaves the reading one level earlier. Repeat to U. By 2 and monotonicity the very same reductions from U give a marked reading when preceded by the right arm. We have moved to the next spelling with n decreased by the number of splits. An infinite succession is impossible by the cycle condition.
+
+The proof only uses the exterior conditions and reductions. In particular it gives a certificate for use on a comparison **other** than the one that established invisibility. For a fixed finite graph with one move per state one can find the greatest admissible marking. Every output bit at the checked places is an OR of a set of original bits. Start with all positions marked. Delete sources reaching a forbidden place in 1. If any implication in 2 fails, delete all sources of that left bit. Iterate to stability. Every solution survives each deletion and the final set satisfies the checks.
+
+### Consequences for openings and ranks
+
+An invisible mark can never reach the operator binder of a displayed G I along the chosen route. Otherwise open it. Its result mark would be on the exposed pair binder. The same holds for any reduction followed by such a display, by prepending the reduction. In particular a step at a binder carrying an invisible mark cannot effect a Q in the display transfer of §87, even if the contracted redex is literally G I. The binder rank or the shape of that redex alone does not detect this exemption.
+
+Retain §§86–90 and allow, in any comparison of §88, certificates of invisibility at its spellings and phases. At the common Uᵢ discard **every position marked on either arm** when calculating cᵢ in (209). Use inherited marks and restrict to the designated slots as before. A move with no remaining positions is itself a contradiction. All three rank tests, §§88–90, still hold with the restricted maxima for every fixed class except S.
+
+For the proof use exactly the additional finite instructions of §88 and the depth margin there. As before transfer through the specified slots and take the resulting display on Uᵢ. No position contributing to its terminal operator rank can have been discarded. For a mark from the right, prepend the right path, then open that terminal. This contradicts invisibility. For a left mark, use the supplied left reductions **with the indicated choices of slots**, then this same display and opening. This too would be an exposed pair with a marked binder, now kᵢ levels farther down. The Boolean test includes every rank dependency, including either input of a minimum. Every terminal label uses at least one original node. This proves nonemptiness and (212) with the smaller maximum. Invisibility itself does not need the margin. The margin is still used in (212) to force the designated slots in the transfer of the initial display.
+
+### A protected call in an unused stream
+
+Use B(t) of §88, once again abstracting the placeholder if desired. Fix **any** e ≥ 1 and set
+
+    C(t) = Z Z t,       Z = λu t.⟨t,u u (B(t))⟩,       Q(z) = ⟨P,z⟩,
+    H = λr t.⟨L₀(r r Qᵉ(t)), L₁(r r Qᵉ(t))⟩,           T = H H C(P).           (218)
+
+Use the literal constructors with no work inside their data. This adapts the stream of §50 to the present shared gate. Here C(P) = Q(C(P)) since C(P) exposes ⟨P,C(B(P))⟩ and P reduces to B(P). Thus T is fixed. Use k = m successive left splits. The register on the left is Qᴺ(C(P)) for N = e k. On the right unfold C from the outside N times. In order its first N entries are
+
+    P, B(P), …, Bᴺ⁻¹(P),             with remainder C(Bᴺ(P)).
+
+Reach this same term on the left by opening copies of P. This is an actual join.
+
+Without the restriction even (216) passes this comparison for **every** initial rank assignment. Look in the final remainder, following the first branch of every B to the first identity of the innermost P = I D D I. On the right that identity binder is untouched from the original register P. Substituting into the B bodies can increase a root of P but cannot increase that binder underneath its applications. On the left its i coordinate has gained at least 3N from that very source. Indeed I sends both increases to D, the latter sends to the operator G and that operator sends to the next I. This repeats N times. It supplies all rotated block choices of §89 as well. The surplus over 3k can be arbitrarily large.
+
+Mark the whole initial C(P). No mark reaches any split exterior. Until the final reductions the marked term stays inside the last tail. At the common term every mark from the left is inside the register, which is **entirely marked** on the right. This proves invisibility. Only the surrounding application and the host H H can remain in (209). At zero initial ranks with costs (1,1), their ranks on the left are at most k. At each split both new H copies come from the second H by the argument transmission of the first step. Only their roots can increase, by at most one per split. The next binder puts its increases on the output pair and on the data, and exterior work cannot enter a selected slot. This proves k < 3k as the strict bound on the restricted gain, so T = S for every e.
+
+### Checks and limit
+
+Run `python3 -B experiments/overnight-coupled-r2/output_sites.py`. The [test](../experiments/overnight-coupled-r2/output_sites.py) uses two printer sizes and e = 1,2. With 12 probes it checks 268 labelled steps, another 248 with joint ranks, 40 register loops and all four restricted failures. It excludes 160,804 positions and retains 51,472 across the four comparisons. A control attempts to discard just the second D binder in P. That site is absent from the first exposed pair binder but becomes the first D binder at either recursive input and contributes at the next opening. Condition 2 rejects all four proposed exclusions.
+
+This removes a source of arbitrarily large spurious gains on a tested proof. A site feeding the exterior of a list can still pass the test without supplying any actual opening. It remains to control sites that could reach a pair at some arbitrarily late stage.
