@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "0": 3272,
+    "1": 10590,
+    "2": 1910,
+    "4": 18,
+    "infinite": 3516
+  },
+  "ground": 8,
+  "maps": 196,
+  "pairs": 19306,
+  "tests": {
+    "all_inputs": 5253,
+    "commuting": 1237,
+    "right_only": 610
+  }
+}
