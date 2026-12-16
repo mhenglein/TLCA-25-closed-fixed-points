@@ -1,6 +1,8 @@
 # Changing the parameter in two coupled equations
 
-15 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
+15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
+
+**Changing the whole operator.** [§71](#71-two-tests-and-all-the-fixed-points-of-a-changed-operator) finds two applications that determine all closed results G X A. Every passing G with finitely many fixed classes must have exactly the same fixed and periodic classes as F. A passing G can also have infinitely many extra answers or a disjoint infinite fixed set. All three mechanisms are explicit.
 
 **One application at each of two inputs.** [§70](#70-the-selector-equation-after-a-single-application) weakens both equations of the selector test. At a new §64 operator, compare the two results only after applying them to I. Even then only S is on a graph. The weakened row admits infinitely many values at the reference input, so those graphs cannot be excluded by uniqueness in the row.
 
@@ -4678,3 +4680,96 @@ In contrast replacing I in both tests of (143) by a receiver ignoring its argume
 ### Checks
 
 Run `python3 -B experiments/overnight-coupled-r2/applied_row.py`. The [small printer](../experiments/overnight-coupled-r2/applied_row.py) starts with six standard and diagonal probes. It checks eight proper stage prefixes, two tail prefixes, 150 pending stops, 30 applied row equations, 90 transfers of the unwrapped pair, two constant controls and 12 substitutions at a terminal pair. The first run incorrectly allowed only five steps at successor prints. The guard there takes four more steps than at zero. Using five at zero and nine at successors gives the literal reference. These are finite checks of the terms and paths. The new certificate rule, the exclusion and the count on weak rows are ordinary arguments.
+
+## 71. Two tests and all the fixed points of a changed operator
+
+16 December 2026 · ordinary argument for review
+
+**Question.** If only the results after a closed application matter, could changing the whole program give exactly two solutions? Here we can handle **arbitrary** replacements subject to two tests. We also give examples with entirely different sets of fixed points despite agreement on every closed application.
+
+Use F of §64 or §70. Set J = λu v s.s u v. Let G be **any** closed term. The two tests
+
+    G Ω Ω = F Ω Ω,                 G I J = F I J                              (147)
+
+are equivalent to
+
+    G X A = F X A                  for every closed X,A.                     (148)
+
+In particular G is injective on closed classes. Let C consist of the literal pairs ⟨u,v⟩ up to β in which both fields admit a binder. Thus neither field may use the pair receiver. Both fields may lack normal forms. At open inputs we allow extra free names just as in §68.
+
+**Theorem.** Under (147) the following alternatives exhaust the possibilities.
+
+1. G S ≠ S. G has countably infinitely many fixed classes. **No** periodic class of G is in C. In fact no second iterate is in C.
+2. G S = S. Then G X = F X for every closed X in C. In particular G inherits all periodic classes of F with their exact periods. Precisely one of the following holds.
+   * For some k ≥ 1, Gᵏ h belongs to C at a free h. F and G have **exactly the same** periodic classes and action there.
+   * G has a computable sequence of pairwise different fixed classes outside C.
+
+Thus a **finite** count for G requires exactly the same fixed classes as for F. Even one periodic class of G outside C gives infinitely many fixed classes. This is not a claim that F has finite count. F itself passes the tests and enters C at depth one. No ω-rule or η rule is used.
+
+### What the two applications tell us
+
+At Ω, G Ω must expose a binder. Otherwise G Ω Ω has a final operand Ω in every reduct, while the target has the form Ω L₀(Ω) L₁(Ω) with final operand admitting a binder. The two cannot join. Lift this exposure to G x with x fresh. In its body M(x,s) take s = Ω and x = Ω. Reduce to Ω followed by the two finished templates using confluence and §3. In each template one payload reduces to Ω and all others equal S by §16. Do these last two reductions to literal Ω.
+
+Lift back with x and s **separate**. As in §65 the two bottom Ω's each lift to x, s or Ω. All other payloads give S at every closed x,s by (127), keeping the stage names free. Each surviving copy outside the templates must be the head Ω, which therefore lifts to x, s or Ω as well. At x = I, s = J, a head Ω would not expose a binder. A head x would apply the first label to the second. This too cannot expose a binder, since the head computation of a stage is independent of all the payloads and of its receiver. But the target is a pair. Thus the head is s. At this same test the distinguished payloads must be I in both fields by the template count. Neither Ω nor J can supply I, so both lift to x.
+
+We have obtained an open reduction of G x to
+
+    λs.s U₀(x,s) U₁(x,s),                                                    (149)
+
+with one literal x in each finished template and all other payloads giving S at **closed** x,s, freely in their own stage names. By §16, for each closed x,s the fields equal Lᵢ(x). This proves (148) and its converse is immediate. Applying J recovers F X, proving injectivity. If G X belongs to C for a closed X, then G X = G X J = F X by β. This last inference would be invalid without a pair independent of s.
+
+If (148) is already known, the proof of (149) also works without (127), with a weaker conclusion. For each closed x at **s = J**, compare the resulting pair with F x. All the auxiliary payloads give S by §16. The same need not follow by that comparison at a receiver discarding fields. Only J is needed below. Thus the counting argument under (148) also works for singleton lists with the same stage and receiver properties without choosing the extra §64 rules.
+
+### If the reference pair is kept
+
+Take the view λs.s (λa.□) (λb.□) forbidding s in both holes. Its class is C. The test input of §68 is O = ⟨λa.Ω a, λb.Ω b⟩. By §69 applied in the context G with the two literal labels of S, G S belongs to C iff G O does. One can remove the initial gates on each input field before this application. Moreover G Y belongs to C at **any** Y in the image of F iff G O does, by replacing the two initial payloads in that comparison. These are statements about existence of the view with omissions, with no bound on times.
+
+If G S = S, §68 therefore gives preservation of C. On C this implies G X = F X by (148) at J. All periodic F classes lie in C, and the two alternatives of §68 give exactly case 2. In the first, taking a sufficiently large multiple of a period puts every periodic G class in C. If G S ≠ S then G S cannot belong to C. Even G² X cannot belong to C at any closed X. To see this, use (149) for the inner G X. The projection direction of §69 still maps its fields to λa.Ω a for the omitted-name test on the outer application. Each field starts at a finished stage with the same second generator. The proof following (142) puts no restriction on the other operands on the spine or the remaining tail. They may contain the inner pair name, since retaining only the recorded receiver can only remove free names. No reverse simulation is claimed with such open payloads. Thus a successful test would also put G O in C. This rules out even periodic classes in C in case 1. We still need **infinitely many** in this case.
+
+### A collision must give the reference pair
+
+Use (149). Take fresh r,t,q. In both fields translate every application U V to q U′ V′ recursively, keeping variables and binders. Then substitute q r r t q for every free x there. Use the new fields in
+
+    D = λr t q s.s U₀′ U₁′,                X(t) = I D D t I.
+
+D is closed normal. At a closed normal tag t the only reductions up to the first binder are
+
+    X(t) → D D t I → (λt q s.s …) t I → Bₜ I → λs.s … .
+
+Here Bₜ is normal and contains t in a fixed position because of the distinguished x. Bₜ differs from I and Bᵤ differs from Bₜ for distinct normal tags u,t. After the last step remove every newly introduced identity on applications, leaving each inserted X(t) intact. We get the literal (149) on X(t), denoted by Eₜ. Thus G X(t) = X(t).
+
+Suppose X(t) = X(u) for unequal closed normal tags. Use the directed comparison of §14 charging only for possible contractions of **Bₜ I**. Its free-step square allows any fixed closed normal target in this use. Choose least h with X(t) ≼ₕ X(u). Since X(u) reaches Eᵤ for free, X(t) ≼ₕ Eᵤ. Indeed the pending operators on the way to Bᵤ have extra binders or are I, Bᵤ differs at a visible tag, and every cleanup operator is I.
+
+A join with Eᵤ must expose the left binder. Opening Bₜ I therefore costs one round by itself. Advancing the new left side to Eₜ gives
+
+    Eₜ ≼_{h−1} Eᵤ
+
+by the rectangle of §14. Follow the distinguished x position on the left in field 0. The projection at (22) works at any position in a finished forest. Its single wrapper persists and the comparison inside the wrapper has at most the original left budget. The corresponding item on the right descends from X(u), from another payload in (149), or from a print. The first possibility contradicts minimality. The last two give X(t) = S by supplying J at s and closing any remaining names. In particular, it suffices to test those positions after supplying J, even if their values at a **free** s are unknown.
+
+If G S ≠ S, no X(t) can be S. Hence distinct Church numerals give pairwise different fixed classes outside C, proving case 1. This proof of the theorem uses (149) with the auxiliary payload condition just at J, (148) and the §69 receiver property. It does not require a proof of which alternative holds for a given G.
+
+### Three changes with the same applied results
+
+Use the literal single-gate **fields** Lᵢᑫ of (21), with the current printers. Define
+
+    D′ = λr t q.⟨L₀ᑫ(q r r t q),L₁ᑫ(q r r t q)⟩,      T(t) = I D′ D′ t I.
+
+For every **closed** t, T(t) = S. It reaches the literal pair F[T(t)] by free steps in the original §21 cost. The two binders of the pending pair program at the last step have a body with first field headed by q on six operands under its stage binder. The protected field of (39) has three arguments there. This mismatch is independent of t. Thus the literal pair F[T(t)] has a zero-cost cycle in (23), by making that same expansion inside its label. The existing printer forces it to S.
+
+For a free name z, say a term needs z if no reduct lacks it. If t needs z, so does T(t). Indeed before the first pair, internal reductions can only change t. Exposure puts a new T call on such a reduct in each field. A path losing z would give a shorter path losing z in one of these calls, by the single-use projection through its wrapper. Formally minimize the number of steps over all such t. Projection keeps only internal steps at the selected occurrence, with no cost for subsequently finishing a stage if needed. This retention also holds for any original item at any fixed position of a finished forest, by the same single-use argument. Thus the equality on closed arguments does not hold at a fresh letter.
+
+In list 0 write N(X,Z) for the label with finished stage H₀(Z,B₁(X) G₀) under its stage binder. It has front Z and a child carrying X. By §16 N(X,S) = L₀(X). In the next formula the occurrences of s in the displayed arguments of N are bound by the **outer** receiver, with no capture by the stage binder. Put
+
+    Cₜ = λu v w.w u t,            G_B X = λs.s N(X,T(B(X,s))) (L₁(X)).
+
+Use any expression B with only the indicated free names. Every G_B satisfies (148), since T(B(X,A)) = S at all closed X,A. Here are representatives of all three outcomes.
+
+* B(X,s) = s. The first field still needs s at every input. Thus G_B S ≠ S. The fixed sets are disjoint and the new one is infinite.
+* B(X,s) = X. This agrees with F at every closed input as whole terms, and maps a free input into C. It differs at a free h from F h, since the front T(h) needs h and the child h is already the designated nonreference slot.
+* B(X,s) = X Cₛ K₀. This keeps every periodic answer of F and has infinitely many **additional** fixed classes. At an ordinary pair the expression returns its first field independently of s, so G_B S = S. For any M needing z, with h fresh, (G_Bⁿ h) C_M K₀ needs z for every n ≥ 0. At zero the head h is free. At n+1 this application gives the first label N with front T((G_Bⁿ h) C_{C_M} K₀). Now C_M still needs z. Induction and retention in T and in that slot prove the assertion. Absence on any other path would persist at a common reduct. Taking M = s shows that the first field of G_Bⁿ⁺¹ h needs its own s at every n. No such power enters C. Apply case 2.
+
+The third example rules out deducing a uniform bound from agreement at the known pair or even from agreement on the entire image of F. All of its extra fixed points evade comparison as pairs independent of their receiver.
+
+### Checks and open issue
+
+Run `python3 -B experiments/overnight-coupled-r2/whole_inputs.py`. The [finite controls](../experiments/overnight-coupled-r2/whole_inputs.py) use the small printer of §32. The standard and diagonal checks ran six times on F and six times on each of the three changes. Four tag equations, twelve two-position readings, three changes of parameter and nine tests on independent pairs pass. These check the literal terms, including a free argument. That printer omits the rule collapsing T(t), so these checks do not establish (148) or separation. The displayed argument uses the actual self-referential rule. The count of all classes of F is still open.
