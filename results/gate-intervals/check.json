@@ -1,0 +1,9 @@
+{
+  "absorption": 16,
+  "closed_block": 16,
+  "duplicate_paths": 85506,
+  "duplicating": 1525,
+  "labelled_endpoints": 1312,
+  "steps": 5140,
+  "under_binder": 1499
+}

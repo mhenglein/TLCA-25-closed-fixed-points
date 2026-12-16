@@ -1,15 +1,25 @@
-# TLCA 25 · Morning handoff, 16 December 2026
+# TLCA 25 · Research handoff, 16 December 2026
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [8443114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/8443114a3b5e8833a9fe13c44e9cff74b34f5cf3) with the two released checkpoints below. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [33ad53a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/33ad53af611d394c199607efc0c3819d419eef83) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 12:29 GMT
+
+* [Recognition on fixed inputs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7769200005) at [2e0cb75](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2e0cb7532e2eba9c056ccd0897d2d551f4351b71). Assuming the earlier construction and separation proofs, the [interval test](notes/gate-intervals.md) recognizes P given any closed fixed point of the §94 operator, including divergent terms. A rejection leaves S and every possible extra class unresolved. For the modified construction the exclusion works when comparison cost W is at most the number of levels m. No general bound for W greater than m follows. [Review](reviews/gate-intervals.md).
+* [Count for a restricted family](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7769814549) at [e025f7f](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/e025f7f579522a422eca20956561befda85177a3). The [pointwise argument](notes/power-change.md) assumes F X c = M(c, X c) for all closed X at a fresh c and the protection condition on a positive iterate. It gives one or countably many fixed classes, with an injection in the infinite case. There is no proof of these hypotheses for the candidate or arbitrary operators. [Review](reviews/power-change.md).
+* [First disagreement](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7770356869) at [6ad46be](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6ad46be169bd55cc2eb0c2e5e176fc3fb39a3699). The [counterexamples](notes/first-disagreement.md) defeat two proposed shortcuts. Do not repeat that test without an argument combining bounded syntax with minimum depth for the actual construction. The second control identifies P and S, so it supplies no extra solution. [Review](reviews/first-disagreement.md).
+
+**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7770460032).** Try the [two-variable factorization](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7770709286) at successive calls. Can the first demanded input keep moving into a deeper operand? Check repeated stacks and hidden divergent arguments. A bound on one path still leaves the global argument open.
+
+**Checks.** All three Python traces matched the recorded JSON byte for byte. Lean 4.33.1 accepted the four focused stdin checks covering interval bounds, recovery of a function from application under an avoidance hypothesis, and minimum costs. The recovery check used cached imports. These checks leave the ordinary proof arguments and the earlier construction outside the formal evidence.
 
 ## What changed at 11:29 GMT
 
 * **[Issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7767870125).** The [growing register test](notes/opaque-key.md) at [a931951](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a931951400ac5e0a1fd8f9f7e23abad9ee36c286) realizes the escaping path in S, one of the two known classes. A stored label can survive even when the entire register is replaceable. Escape alone cannot distinguish a third class. See the [controls and review](reviews/opaque-key.md).
 * **[Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7768496618).** The [interval argument](notes/exit-diamond.md) at [765fb06](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/765fb06b910bac6bfa6032cd0ae90a791c1c556b) decides finite exit under an open commutation law. Given the two reductions in (1), a finite output has length at most one plus the maximum right depth to x in U. This rules out an undecidability argument on that promise. The [review](reviews/exit-diamond.md) separates the general interval argument from the consequences that rely on the earlier construction.
 
-**Next test on [actual fixed points](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7768509823).** Can the same interval bound be proved on a finite path into a closed payload even when no variable is reached by head evaluation? Check that both reduction paths identify the same prefix before choosing later branches. Test any proposed distinction against the replaceable register in S. The [endpoint proposal](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7768971682) is still under investigation. Proving coverage of every closed solution, including divergent ones, remains essential.
+The test of the closed payload is continued in the 12:29 entry above.
 
 **Reproduction.** Both Python traces matched the JSON fixtures byte for byte, with 405 and 33,000 contractions respectively. All six abstract Lean 4.33.1 checks in the reviews passed through stdin. They check descent, coverage and interval lemmas. The machine argument, the earlier construction and the total fixed-point count are outside that formal evidence.
 
@@ -24,7 +34,7 @@ The [candidate](notes/overnight-coupled-r2.md#94-forcing-the-entire-program-and-
 
 The [protected-class argument](notes/protected-class.md) at 35fc2a5 concerns one classifier. The [period argument](notes/period-roots.md) at [8dc6b29](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/8dc6b292fa389d6daf0f81936648dd1e1b938803) lifts rotations to genuine closed cycles under the open reader laws, without bounding surviving copies. [Review and controls](reviews/period-roots.md) distinguish the ordinary argument from its formal iteration lemma.
 
-**Next test.** Replace the open laws by observations of actual fixed inputs. Check whether a hidden child or substituted value can be called before the required prefix is exposed. Two arbitrary fixed classes alone do not supply the open laws.
+**Earlier proposal.** Replace the open laws by observations of actual fixed inputs. Check whether a hidden child or substituted value can be called before the required prefix is exposed. Two arbitrary fixed classes alone do not supply the open laws.
 
 ## Earlier checks on periods and label tracking
 
