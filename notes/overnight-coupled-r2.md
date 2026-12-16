@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Changing parameters.** [§82](#82-changing-the-input-without-returning-to-its-spelling) removes the literal return requirement for open systems with arbitrary updates. A closed fixed instance can only be S or P if the chosen outputs carry the next open input and the Ω instance passes a finite predecessor check. The check holds for systems reducing openly to an F unfolding. The general join problem remains open.
+
 **Exactly two with a literal cycle.** [§81](#81-two-answers-for-every-literal-input-cycle) gives a single operator passing §8. Among fixed classes that can return to a written input through a finite cycle of reductions in one chosen field at a time, exactly S and P occur. Costs are unrestricted. It also covers some proper right reductions by (183). Existence of such a cycle for every class remains open.
 
 **All visits before the last input.** [§80](#80-counting-every-visit-before-the-last-input) gives a word equality for finite answers in §33. Four letter counts exclude an infinite computation from the finite case even when the terminal test allows every length. A two-output example shows the limits of the new equations.
@@ -5601,3 +5603,89 @@ A failed attempt at growth used N′ = λr t.t (r r t) and t = (G I) (λa b.F). 
 Run `python3 -B experiments/overnight-coupled-r2/late_width.py`. The [fixture](../experiments/overnight-coupled-r2/late_width.py) uses two small padded decoders returning K, with the six ordinary and diagonal probes at each size. It checks 1,004 labelled contractions, 24 padded syntax nodes under binders and at the root, 16 finished fields, 5,884 weighted columns, four failures with unit weights, 40 protected projections and 28 each of the growing and constant controls. The actual universal interpreter, arbitrary cycles, the quotient argument and separation are ordinary proofs for review.
 
 **Remaining gap.** For a third class **every** cycle would have to fail (183), even at every change of spelling and every choice of direction. In particular no representative could reduce to its own literal unfolding. The test does not yet force any of these cycles to exist.
+
+## 82. Changing the input without returning to its spelling
+
+**Obstacle.** The right path in §81 can maintain a stream which grows during the comparison. Even a stream that never controls a single pair can make positive weights impossible. Allowing zero weights on the data raises two problems. A newly chosen slot could have zero weight. Also a short display might first occur at a different parameter value from the one where we checked the extra splits. Both can be dealt with.
+
+**Theorem.** One F retains §81, including the two selector tests, and has exactly S and P among closed fixed classes admitting the following form. Use a nonempty finite cycle of terms Vᵢ(z) with lists of external variables, possibly different at each vertex. Allow arbitrary simultaneous updates ρᵢ(z) for the next list. Require the following reductions **with the parameters free**.
+
+* Each Vᵢ(z) reaches a pair of finished fields. In a specified field there is a literal payload Vᵢ₊₁(ρᵢ(z)). All other payloads in this field are openly convertible to S.
+* For at least one starting vertex 0, V₀(Ω,…,Ω) has B+5 predecessors, in the sense of (48). Here B can be taken to be the total number of nodes in the open spellings plus the cycle length. This condition is automatic if **both** fields have the displayed form with the same next input and are the ordinary labels on it up to β.
+
+Only the initial instance V₀(θ) is required to be closed and fixed. Neither ρ nor its iterates need return to θ, syntactically or up to β. A class can be supplied at any representative. In particular this covers any closed fixed instance of a system reducing openly to F[Vᵢ₊₁(ρᵢ(z))]. For that case iterate at Ω to obtain all the predecessors. For no parameters the predecessor condition at the initial fixed spelling is immediate.
+
+We also give a more general test including **proper right paths**, even at closed spellings. It removes a failure of (183) for an actual growing stream. There is still no proof that all fixed classes have passing paths.
+
+### Dropping coordinates
+
+Use the program and estimates of §81 with the following changes. First consider only closed spellings. Permit nonnegative integral weights. Let R be the least set of letters containing the supports of all root vectors rᵢ and satisfying
+
+    supp(Aⱼ) ⊆ R    implies    supp(Dⱼ) ⊆ R                                 (187)
+
+for every column j. Retain the columns with supp(Aⱼ) ⊆ R. Compute N on the retained columns only. Require
+
+    λN = 0,     λD ≥ λA on all columns,     strict at retained marked columns. (188)
+
+Require strictly positive top width at every syntax node of the chosen finished field **outside** the distinguished payload on the left. At the B+1 extra splits require this same exterior positivity using weights **inherited from the start**, continuing inside the selected payload without refreshing the labels. Here and below positive integral width is at least one. Keep the no-star tests on the pair binder and selected payload at these extra splits.
+
+Here is how to apply (188) to open templates. Use a right reduction
+
+    Vᵢ₊₁(ρᵢ(z))  →*  Uᵢ(z)                                                  (189)
+
+to the selected payload, with left and right reductions open. Count one source letter per nonparameter node of Vᵢ, and one further letter gᵢ of weight zero **shared** by every node of every filling at this vertex. A parameter node is an occurrence of a free parameter, never a bound occurrence. In the right input all nodes of the installed expressions ρᵢ receive gᵢ₊₁. Work on the open syntax for all reductions. When testing the exterior positivity at the chosen field first reduce the auxiliary payloads to common reducts with S, so that no parameter occurs in this exterior. Equivalently require a given final exterior with no parameters there.
+
+At each free parameter occurrence in the open endpoint Uᵢ, keep the ordinary pair of columns. On filling, these are the top labels of the root of the inserted term. An original free occurrence in the source spelling stands for that whole filling and contributes exactly one g at its root. A free occurrence at the end comes from such an occurrence, with the accumulated prefixes. The same statement holds on the right starting from ρᵢ. For the interior of any filling add one column A = gᵢ₊₁, D = gᵢ with no star. These rules follow directly from substitution in (97), since an open reduction never steps inside a filling or consumes it as an abstraction. They also cover erasure and duplication. Thus the **same** matrices work at every iteration. Use B at least the number of source letters. Any free-step tests on the cycle itself must work for all fillings. It suffices to charge all contractions.
+
+In the literal open case give unit weight to every letter except the gᵢ. All columns of A are singletons. The root support omits all gᵢ. A column whose A is an ordinary host node has no gᵢ on the left. Indeed that node is outside the installed ρᵢ, so is a binder, application or bound variable. No prefix at such a node can come from a free parameter. The only way for a word on a free occurrence to enter another label would be by using this occurrence as a bound variable, application or abstraction. None is possible in the open path. In particular (187) never adds a gᵢ. The retained singletons are distinct, so N = 0. The positive-width and strict-star arguments from §81 apply on this exterior and at all retained columns. On the remaining columns the right weight is zero. This proves (188).
+
+### Why the test works before separation
+
+Supply the extra B+1 successive splits **openly from V₀(z)**, with the cyclic directions as in §81. Require a final exterior independent of the parameters, at least in the chosen field, using open auxiliary joins with S. No equality of intermediate spellings at every filling is needed by the width argument. The certificate will include the fixedness of the particular closed V₀(θ) to be printed. The steps that are called free in these extra splits must have sound evidence for every filling. Besides the previous tests we allow this one at a whole isolated redex A(z) C(z), with A an abstraction.
+
+* Give a conversion of its Ω instance to F⁵(Y) with Y closed, and a finite exemption there by §23.
+
+This is sound by (48) at height zero, used **before** separation. If any filling can reach G I then so can the masked one. This contradicts the exemption. The test is used at the root with other external names held free. In particular a residual before that root contraction has no exterior substitution apart from the parameters already allowed.
+
+Use the same printer as in §81, checking these finite certificates with the new syntax. Use W at least one and at least the greatest weight, and M bounding the right multipliers of the auxiliary joins in both the given paths and the extra splits. These joins end at reducts of closed S, independent of filling. Use p > MW on the closed output V₀(θ). The argument for the other outputs is unchanged.
+
+Assume again P = S. The minimum H on raw ends still uses unit weights. A small display at a filled vertex now means weighted L < H/M, **allowing zero**. At a chosen split the display cannot come from a new print. In fact all nodes of a new raw end at birth have positive top width from the exterior. Stage blocks use only nodes from this exterior to generate it. The old wrapper is carried intact as an operand. Neither it nor its contents can supply a node of the new print. Likewise all nodes of every auxiliary payload at the given split have positive top width. Thus a choice of such a slot still gives the unit bound forbidden by §81. This reasoning applies also to the extra splits using their inherited weights, even though the preceding input may have zero-weight parts.
+
+Formula (185) with (188) gives small displays at all subsequent vertices, now with the actual updated fillings. For every n the support of Eᵢ(n) lies in R. Induct on n simultaneously along this infinite sequence. The assertion starts with the given roots. Since counts are nonnegative, every column contributing to A v at the next vertex has support in R, so (187) applies. Therefore the retained quotient gives (186), even though the fillings need never repeat. More explicitly the formula modulo N depends only on vertex and depth, and periodicity at large depth is read from one finite display for each vertex. Every opening at positive depth on the chosen route still forces strictness. A top star has to be in a contributing column.
+
+As in §81, at some return to **vertex** 0 the route has leaf depth at most B. Use the extra splits at **that filling**, which need not be θ. They have positive exteriors and preserve the weights on the retained payload without refresh. No leaf can open. The B+1 strict decreases of the depth are impossible. This proves separation.
+
+### The extra splits exist for a third class
+
+This part is **after** separation. Suppose X = V₀(θ) is a third class. Denote by Tⱼ(z) the j-th template with the updates since the start installed, still open in the original variables. Write εⱼ for the corresponding direction. Use the fixed weights at its current vertex, so all nodes supplied by those updates have weight zero. Then
+
+    Tⱼ(θ) = X,        Tⱼ(Ω) ∈ im F^(B+5−j)       for 0 ≤ j ≤ B+1.           (190)
+
+For the first assertion induct using §16. At each step all other payloads in the chosen field are S, so the distinguished one has to be X. For the second, if Tⱼ(Ω) = F(U) then all its chosen-field payloads are equal to U or S with local names free, by the same comparison with the label. In particular the next masked input has at most one fewer predecessor available. This uses injectivity to cancel F. If the input equals S it has predecessors at every depth. The two inductions use only (189) and the given left paths.
+
+We construct the B+1 splits. Carry a current open spelling Z of Tⱼ with labels inherited from V₀. Carry an actual join
+
+    Z →* Q ←* Tⱼ
+
+in which the inherited top widths from Z dominate those from Tⱼ at **each node** of Q. Initially use identity. This comparison is preserved by running the same further reductions on both labellings. Top widths add at a variable replacement and in application prefixes, and a whole binder prefix in brackets adds zero.
+
+On the Tⱼ side join the reduction to Q with the given reduction to finished fields, **with labels from Tⱼ**. Complete the two fields by the stage calculation. Call the result J. Use labelled confluence of (97) without stars. Thus a path from Q to J reproduces precisely the Tⱼ labels on J coming through the given fields. On the inherited side from Z run that same path. It follows that the chosen exterior at J has positive inherited top widths. The distinguished slot is still present, reduced internally from the given U, by §48. At it the inherited widths dominate those coming from Tⱼ₊₁ by (189) and (188), including after the internal reductions. Every other payload in the chosen field is a reduct of an old auxiliary or of a new end. They have open conversions to S and contain none of the original parameters. This last assertion uses the choice of a parameter-free exterior in this field and the intact wrapper.
+
+Now apply the exact head factorization of §30 to this **particular** Z →* J. Leave the distinguished input early at Z′, with a reduction from Z′ to the distinguished payload of J. The outside reductions are disjoint from this saved input. Factor with the inherited labels by §48, so the final exterior retains its widths. We then have the required join from Z′ and Tⱼ₊₁ at the distinguished payload of J, with the same domination. This establishes the induction for the widths.
+
+It remains to check that the early steps can be free, since previously they carried no stars. At a naked head step of the whole Z, its Ω instance has at least five predecessors by (190). It cannot reach G I. Indeed Ω cannot supply a binder and no subterm of G I is unsolvable. Replaying such a path with any other fillings, skipping reductions inside the marks, would give G I there too. In particular Z(θ) would equal P. By (42) this gives the required exemption at Ω. The new test therefore works for every filling. Further operands, the unconsumable pair head, field abstractions, stages, tails and wrapper heads on the early path have the free certificates of §§22, 25 and 30. Their open head reductions to the indicated shapes suffice, with the pair and stage names fixed. All remaining steps are in disjoint parts and cannot put a star on the binder or in Z′. This proves the asserted early-split condition. The finite instruction must therefore link X to S, a contradiction.
+
+### A right step with no positive solution
+
+Write
+
+    Q(t) = λs.s I t,    b = λb s.s I (b b),    t = b b,
+    h = λr y.F (r r (Q(y))),                   V = h h t.
+
+The left path reaches the two labels with payload h h (Q(t)), while reducing t once gives that payload from V on the right. Thus V is fixed. Consider the binder of the **second b inside t** in this payload. On the left its top word contains just the old letter of the second b. On the right the occurrence of the variable b which supplied this copy contributes a further letter at the top, in addition to the same old one. The inequality in (183) fails for **every** positive assignment at this column. This is a statement about these paths only.
+
+Set all weights in the last operand t to zero, the others to one. The exteriors are positive. The right columns under Q(t) use only letters from t and are excluded by (187). Indeed the root uses none of them and every right column outside that operand is a distinct host singleton with left support in the host. At the excluded columns λA = 0. The other columns obey (188), giving the closed-spelling test. Alternatively work with the open update y ↦ Q(y). The Ω instance has predecessors to every depth. Its successive data Qⁿ(Ω) are pairwise inequivalent by projection and the absence of a binder at Ω. This last run tests the masked induction. It makes no assertion that h h Ω is fixed.
+
+Run `python3 -B experiments/overnight-coupled-r2/zero_register.py`. The [control](../experiments/overnight-coupled-r2/zero_register.py) uses the two padded sizes from §81. It checks 12 probes, 128 labelled contractions, 36 finished fields, 3,968 exterior nodes, 16,220 columns with 36 retained, four impossible positive columns and 32 projections with the masked parameter. The general proof, especially the simultaneous inheritance and exemption argument, is for review.
+
+**Remaining gap.** Even allowing arbitrary updates at zero weight does not yet turn a general join with F[X] into a test of this kind. In particular a right step can change syntax that is later needed at a pair head. The register argument does not place such a step outside (187).
