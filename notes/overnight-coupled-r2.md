@@ -2,6 +2,8 @@
 
 15–16 December 2026 · Codex · [Route B, round 2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7721750173) · [Q001](../research/questions/Q001.md) · base `0bce7ac0a34582fe79228dca6294636984e4a061` · draft, ordinary arguments
 
+**Transporting solutions.** [§72](#72-maps-between-the-changed-operators) classifies all maps between two of the changed recursions when they reach P and the target keeps P. Apart from the constant P they are powers of the source, with equal iteration counts on the two sides. A map fixing S and P cannot even repair a single extra answer from §71.
+
 **Changing the whole operator.** [§71](#71-two-tests-and-all-the-fixed-points-of-a-changed-operator) finds two applications that determine all closed results G X A. Every passing G with finitely many fixed classes must have exactly the same fixed and periodic classes as F. A passing G can also have infinitely many extra answers or a disjoint infinite fixed set. All three mechanisms are explicit.
 
 **One application at each of two inputs.** [§70](#70-the-selector-equation-after-a-single-application) weakens both equations of the selector test. At a new §64 operator, compare the two results only after applying them to I. Even then only S is on a graph. The weakened row admits infinitely many values at the reference input, so those graphs cannot be excluded by uniqueness in the row.
@@ -4773,3 +4775,65 @@ The third example rules out deducing a uniform bound from agreement at the known
 ### Checks and open issue
 
 Run `python3 -B experiments/overnight-coupled-r2/whole_inputs.py`. The [finite controls](../experiments/overnight-coupled-r2/whole_inputs.py) use the small printer of §32. The standard and diagonal checks ran six times on F and six times on each of the three changes. Four tag equations, twelve two-position readings, three changes of parameter and nine tests on independent pairs pass. These check the literal terms, including a free argument. That printer omits the rule collapsing T(t), so these checks do not establish (148) or separation. The displayed argument uses the actual self-referential rule. The count of all classes of F is still open.
+
+## 72. Maps between the changed operators
+
+16 December 2026 · ordinary argument for review
+
+**Obstacle.** The new fixed classes of §71 might still supply real answers if a program could carry the changed recursion back to F. We now classify such maps when they hit P. We also rule out repairing even one extra point while preserving the original pair of answers.
+
+Use the notation F,J,S,P,C of §71. Let H pass (147). Let G pass (147) and keep P. The proof only needs G P = P and G x J = F x for all closed x. Use any closed A and positive integers b,a. Suppose
+
+    A(Hᵇ x) = Gᵃ(A x)    for every closed x,        A(u) = P for some u.     (150)
+
+Then either A is constantly P on closed inputs, or **all** the following hold for some d ≥ 0.
+
+    b = a,      H P = P,      A x = Hᵈ x,       G(Hᵈ x) = Hᵈ⁺¹ x             (151)
+
+on all closed inputs. Conversely these conditions suffice. There is no choice of different speeds for a nonconstant map, even if A is not required to be injective. A hit at an H-periodic u already implies G keeps P when G passes (147), by §71.
+
+For G = F a nonconstant map exists **exactly when** a power of H enters C at an open input. If the first positive such power is k, the available maps are Hᵈ for exactly d ≥ k−1, as functions on closed terms. Indeed H y = F y iff H y belongs to C, by the test at J. Membership of Hᵈ⁺¹ x in C for every closed x is equivalent to the open test. Lift from x = Ω as in §68. If H enters C it keeps P by §71. The direction matters. From F to any G of §71 keeping P, every positive power of F works.
+
+### Seeing a supplied field
+
+We use a path in a display (§31) from a term of value P down to the normal parts of G* I in (39). Here G* is the protected gate, unrelated to the present G. In an evaluation A(H t), supply H t by (149) with input t. Regard the two **fields**, not the surrounding pair, as marked, and keep their dependence on the pair name. More precisely do the exterior calculation with
+
+    λs.s (z₀ s) (z₁ s)
+
+at the input. Restore zᵢ as the function of s given by the corresponding field with t installed. The marks start at zᵢ s, so a substitution for s supplies an operand to a mark. As in §4, a mark absorbs an application when it provides the binder. Consequently at each stage of the exterior calculation a surviving mark represents a reduct of the original field at the supplied argument, with any absorbed operands. The same exterior reduction is available at any other t, with the operands given by the same open syntax. This includes copies of one field inside the other's arguments.
+
+At each pair choose field 0, then a selected payload as in §31. Only two kinds of contact with a mark can interrupt the path. They are a whole field, or its body after one application. To check this, the marked fields themselves are finished templates with arbitrary extra items and one literal t. They are unsolvable with any operands. The normal generator, successor, stage and tail tests of §§4 and 31 still apply. A bare mark here might depend on the **outer** stage name through the supplied argument. So for a proper prefix reaching just one binder, apply a fresh name w. In the last stage prefix the forwarded generator uses the outer stage name, whereas the marked generator must use w. The two cannot agree at the fresh index. A last tail prefix produces a nonempty tail, also excluded as in §70. Prefixes reaching more binders already disagree after one application. This proves the assertion without assuming the fields closed under their pair binder.
+
+At a contact, if the new field is a label Lᵢ(Z), the new input t must be S or Z. For a whole field compare the finished templates directly. For a body supplied with Q use (51) at the open generator index. It forces the same side and Q r = a r at a fresh r, where a is the required stage name. The distinguished wrapper therefore gives a t. Other wrappers may have arbitrary payloads depending on Q and the supplied pair argument, but each still has head a after conversion. Thus §16 applies. In particular these other payloads can be read by **fixed expressions** in t. Use the original slots of the marked template with its pair argument and Q from the exterior syntax. No uniform choice of reduction proofs for Q is needed.
+
+### Reading backwards with J
+
+Define a partial operation on closed classes by p(U) = V when U J = F V. It is single valued by injectivity. We have
+
+    p(H x) = x = p(G x),                  p(S) = S,      p(P) = P.           (152)
+
+In particular H and G are injective. At any displayed pair representing U with p(U) defined, put J for the pair binder. The resulting fields must be Lᵢ(p(U)), even if they originally used that binder. In an exposed template every payload is therefore either p(U) or S. One can close its stage name by I before moving to the next pair. Once S is reached this same rule continues to give S.
+
+Choose the single display starting at A(Hᵇ u) = P. Suppose first that no contact occurs on the chosen path of length m. The path to G* I survives with arbitrary changes of t in A(H t), since marks outside it lie in unneeded positions. For every k with ak ≥ m put t = H^(bk−1) x, so the new value is G^(ak)(A x). Use (152) through the m fields. Since the terminal value P differs from S, G^(ak−m)(A x) = P. Injectivity and G P = P give A x = P everywhere.
+
+Otherwise let m ≥ 1 count fields including the contact. For every sufficiently large k we claim
+
+    G^(ak−m)(A x) = H^(bk−1) x            for all closed x.                  (153)
+
+Use the same substitution t = H^(bk−1) x. At x = Ω we have t ≠ S by (152). At the contact t must give the indicated predecessor, since S is impossible. Thus every previous selected position gives the appropriate predecessor too, all different from S. Every other slot in these fields, **including** the remaining slots at the contact, gives S. Here and in the rest of the proof use J at each pair and close stage names by I after comparing fields.
+
+All these other positions were fixed expressions of x. By (127) at S they still give S at every closed x. So at every step the selected position must give the next predecessor even when that predecessor is S. This includes the distinguished t at contact. The argument proves (153) also at the sole possible exceptional input. It does not assume any of the G powers literally omit their pair variable.
+
+Apply p on both sides of (153) until one exponent vanishes. If a > b, a positive power of G would have to return x on A x, impossible at Ω. Indeed G v J = F v forces G v to have a binder reduct, as a term with no binder reduct cannot acquire a leading binder by application. If a < b, then A x = H^((b−a)k+m−1) x at every sufficiently large k. Using k and k+1 and injectivity would make Ω periodic for H, again impossible. Thus a = b and A x = H^(m−1) x. Put d = m−1. The law (150) and b−1 further applications of p give G(Hᵈ x) = Hᵈ⁺¹ x. If d > 0, Hᵈ u = P and (152) imply H P = P. If d = 0 then G and H agree on closed inputs. Conversely iterate the last equality in (151) on the forward invariant image of Hᵈ, and use the input P. This proves the classification.
+
+**Even without (150).** Suppose M S = S and M P = P. If X is H-fixed and M X is F-fixed then X = M X. Indeed repeat just the contact argument on M(P) using the ordinary pair F P as source. A path avoiding the supplied fields would also give the terminal P on M(S), impossible. At contact replace the pair of fields by the templates in H X, whose distinguished inputs are X. The exterior calculation used the two names zᵢ, so the replacement may acquire a dependence on s. Apply (152) at every stage to the fixed output and read the distinguished X. We obtain X = M X or X = S, which suffices. Thus no such program repairs even **one** extra solution from case 2 of §71.
+
+### Check of the marked substitution
+
+**Question in Lean.** When the supplied field depends on a surrounding binder, can one retain a single exterior term through a reduction, including when a marked field is later applied? With two names g indexed by Bool and an interpretation e, relate an exterior m to the concrete n by ordinary matching of variables, applications and binders, or by
+
+    m = (g i) t₀ … tⱼ       and        Red (sub e m) n.
+
+There must be at least the first operand t₀. The interpretation lifts under binders. Starting with any such matching and Red n n′, the test obtains an exterior reduct m′ with the same matching to n′. At a surrounding redex the interpretation of a substituted operand need only **reduce** to its concrete counterpart. At a marked operator absorbing an argument the new site appends that argument to the exterior spine. This accounts for the uniform operands used above.
+
+With the [base calculus](../formal/FrontierResearch.lean), the temporary Lean 4.33.1 stdin test with one thread reported `[propext, Quot.sound]` for `TLCA25Replay.lift` and no axioms for a site consuming the locally bound argument through I and for exclusion of a naked name as a site. The first draft retained an unwanted hypothesis in two inductions and tried an extra reflexivity step. The corrected check concerns only exterior replay. The generator comparison, the specializations and (153) remain ordinary arguments.
