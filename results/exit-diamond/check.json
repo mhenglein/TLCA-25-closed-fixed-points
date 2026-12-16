@@ -1,0 +1,13 @@
+{
+  "checked_beta": 33000,
+  "edges": 11229,
+  "graphs": 78,
+  "lookups": 20934,
+  "maximum_width": 12,
+  "nodes": 4529,
+  "pairs": 5406,
+  "sharp": 24,
+  "squares": 18,
+  "under_binder": 4101,
+  "zeros": 3207
+}

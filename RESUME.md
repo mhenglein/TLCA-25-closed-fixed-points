@@ -2,7 +2,16 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [5e9286c](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/5e9286c0fd4cf6e4715e7c22deca195ad635d92b) with three released research checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [8443114](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/8443114a3b5e8833a9fe13c44e9cff74b34f5cf3) with the two released checkpoints below. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 11:29 GMT
+
+* **[Issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7767870125).** The [growing register test](notes/opaque-key.md) at [a931951](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a931951400ac5e0a1fd8f9f7e23abad9ee36c286) realizes the escaping path in S, one of the two known classes. A stored label can survive even when the entire register is replaceable. Escape alone cannot distinguish a third class. See the [controls and review](reviews/opaque-key.md).
+* **[Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7768496618).** The [interval argument](notes/exit-diamond.md) at [765fb06](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/765fb06b910bac6bfa6032cd0ae90a791c1c556b) decides finite exit under an open commutation law. Given the two reductions in (1), a finite output has length at most one plus the maximum right depth to x in U. This rules out an undecidability argument on that promise. The [review](reviews/exit-diamond.md) separates the general interval argument from the consequences that rely on the earlier construction.
+
+**Next test on [actual fixed points](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7768509823).** Can the same interval bound be proved on a finite path into a closed payload even when no variable is reached by head evaluation? Check that both reduction paths identify the same prefix before choosing later branches. Test any proposed distinction against the replaceable register in S. The [endpoint proposal](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7768971682) is still under investigation. Proving coverage of every closed solution, including divergent ones, remains essential.
+
+**Reproduction.** Both Python traces matched the JSON fixtures byte for byte, with 405 and 33,000 contractions respectively. All six abstract Lean 4.33.1 checks in the reviews passed through stdin. They check descent, coverage and interval lemmas. The machine argument, the earlier construction and the total fixed-point count are outside that formal evidence.
 
 ## [Issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150) · Can there be a third class?
 
@@ -11,19 +20,17 @@ The [candidate](notes/overnight-coupled-r2.md#94-forcing-the-entire-program-and-
 1. [Forward tracking](notes/labelled-cut.md) at [2ec44f8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2ec44f81fa3331d3efd6de0d020d4a7bd8f9f7e9) gives a labelled cut on a supplied route with sufficient margin. A common reduct alone is insufficient. [Controls](reviews/labelled-cut.md) cover duplication, buried marks and a finite test on reachable histories. The missing step is to force such a comparison from an arbitrary third solution.
 2. [Persistent labels](notes/masked-returns.md) at [40aaf03](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/40aaf0379784e929b05fa48fcde7496e03fa9035) give a necessary escape condition under the stated printer and display assumptions. Distinct open terms may still specialize to one closed class. See the [review](reviews/masked-returns.md).
 
-**Next test.** Try the [growing register control](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7767420435) on the known class S. If it supports that same escape, identify what distinguishes it from a third solution before strengthening the condition. This test is pending at the recorded revision.
-
 ## [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · Periodic returns
 
 The [protected-class argument](notes/protected-class.md) at 35fc2a5 concerns one classifier. The [period argument](notes/period-roots.md) at [8dc6b29](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/8dc6b292fa389d6daf0f81936648dd1e1b938803) lifts rotations to genuine closed cycles under the open reader laws, without bounding surviving copies. [Review and controls](reviews/period-roots.md) distinguish the ordinary argument from its formal iteration lemma.
 
 **Next test.** Replace the open laws by observations of actual fixed inputs. Check whether a hidden child or substituted value can be called before the required prefix is exposed. Two arbitrary fixed classes alone do not supply the open laws.
 
-## Checks on the three added checkpoints
+## Earlier checks on periods and label tracking
 
 All three Python traces matched their recorded JSON byte for byte. Lean 4.33.1 checked the four conditional statements in the reviews through stdin. They cover abstract iteration, two arithmetic implications and the quantifier step for persistent labels. The general lambda calculus argument, the printer hypotheses and the total count remain outside these checks.
 
-## Checks recorded at the preceding handoff
+## Earlier checks on the protected class and candidate
 
 * The combined draft passed 43 infrastructure tests. The protected-class trace matched the fixture byte for byte, including 410 contractions.
 * The Lean 4.33.1 stdin block in the protected-class review passed using the existing compiled imports. It checks three conditional lemmas, with only `propext`, `Classical.choice` and `Quot.sound` across the reports. It does not certify the general fixed-point count.
