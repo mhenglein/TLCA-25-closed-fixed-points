@@ -1,0 +1,14 @@
+{
+  "consistent": 36560,
+  "distinct_outer_scores": 514,
+  "finite_0": 140,
+  "finite_1": 88,
+  "finite_2": 12,
+  "infinite": 16,
+  "inner_readings": 392,
+  "outside_rows": 640,
+  "partitions": 231936,
+  "proper_cycles": 16,
+  "systems": 1536,
+  "table_hits": 144
+}
