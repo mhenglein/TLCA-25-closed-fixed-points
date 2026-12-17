@@ -1,0 +1,15 @@
+{
+  "calls": {
+    "L": 18,
+    "U": 18,
+    "T": 9,
+    "left_join": 27,
+    "right_join": 36
+  },
+  "packet_checks": 6,
+  "checked": {
+    "max_length": 5,
+    "starts": 1365,
+    "parallel_edges": 19608
+  }
+}
