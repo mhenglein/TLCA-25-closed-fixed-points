@@ -1,0 +1,1 @@
+{"acyclic": 1441, "dispatches": 32, "fresh": 56280, "head_steps": 1568, "input_pairs": 68461, "needs_extra": 15927, "old": 37168, "packet_steps": 64, "serial_steps": 280, "table_calls": 68461}
