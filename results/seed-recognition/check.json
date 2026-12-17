@@ -1,0 +1,50 @@
+[
+  {
+    "h": 1,
+    "depth": 1,
+    "ordinary": 88,
+    "delayed_feed": 88,
+    "width": 1,
+    "intervals": 3
+  },
+  {
+    "h": 1,
+    "depth": 2,
+    "ordinary": 176,
+    "delayed_feed": 176,
+    "width": 2,
+    "intervals": 6
+  },
+  {
+    "h": 1,
+    "depth": 3,
+    "ordinary": 264,
+    "delayed_feed": 264,
+    "width": 3,
+    "intervals": 9
+  },
+  {
+    "h": 4,
+    "depth": 1,
+    "ordinary": 91,
+    "delayed_feed": 91,
+    "width": 1,
+    "intervals": 3
+  },
+  {
+    "h": 4,
+    "depth": 2,
+    "ordinary": 182,
+    "delayed_feed": 182,
+    "width": 2,
+    "intervals": 6
+  },
+  {
+    "h": 4,
+    "depth": 3,
+    "ordinary": 273,
+    "delayed_feed": 273,
+    "width": 3,
+    "intervals": 9
+  }
+]
