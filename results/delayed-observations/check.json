@@ -1,0 +1,33 @@
+{
+  "tables": [
+    {
+      "arity": 0,
+      "permitted": 3,
+      "tested": 3,
+      "total": 2
+    },
+    {
+      "arity": 1,
+      "permitted": 8,
+      "tested": 9,
+      "total": 3
+    },
+    {
+      "arity": 2,
+      "permitted": 49,
+      "tested": 81,
+      "total": 4
+    },
+    {
+      "arity": 3,
+      "permitted": 1236,
+      "tested": 6561,
+      "total": 5
+    }
+  ],
+  "trace": {
+    "beta": 1740,
+    "hit": 12,
+    "miss": 12
+  }
+}
