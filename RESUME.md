@@ -2,13 +2,22 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [d6fa320](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/d6fa320f2accaa9878c59cfe63a97ef21cdf62a6) with one released checkpoint. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [eddbaa8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/eddbaa8d73082d291196060c3a4305677c99a3ed) with two released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 11:01 GMT
+
+* [Open acceleration](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7802848685) at [7f5c0642](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/7f5c0642c97ae1c9cf9fca0d12577823266025ce). For X =β f X with f free, [the lower bound](notes/open-acceleration.md) requires at least n parallel rounds on the X side of a join with fⁿ X if a representative eventually uses at most two head steps per unary layer. More complicated layers and substitution of a closed operator remain obstacles. [Review and checks](reviews/open-acceleration.md).
+* [First queries](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7803575017) at [cbe25ee3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/cbe25ee3971f4048819868b6ac0b7fd95faa8fd1). Suppose F has finitely many fixed classes. On every sufficiently deep path that first reaches the unknown input in C[Fⁿ z], a single supplied argument must be reused as a function exponentially many times. The [precise condition](notes/matched-calls.md) includes the argument shapes and ranks. A violation would give infinitely many fixed classes. The proof leaves open whether one F can meet all these tests. [Review and checks](reviews/matched-calls.md).
+
+**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7803618066).** Try a single operator that schedules the required uses in successive stream entries. Look for a context that bypasses those uses and still reaches the input at arbitrary depth. Meeting every requirement would leave the original counting question open.
+
+**Checks.** Both Python traces matched the recorded JSON byte for byte. Four auxiliary Lean results replayed using at most propext, Classical.choice and Quot.sound. They cover chain extraction, descent, counts and rank inequalities. The general arguments are ordinary proofs. No full formal build ran for this handoff.
 
 ## What changed at 10:01 GMT
 
 [Moving phases](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7801558055) at [ec4ae867](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/ec4ae867f6f30de8a313aca726a3d537a41c8969) compares [two operators](notes/moving-phase.md). The first has exactly one fixed class p. Each prescribed cycle either stays intact or collapses to p. To show that the square has exactly three fixed classes we still need to separate the two swapped points and exclude all other solutions, including divergent ones. The second operator protects the swap by limiting the forward cost of comparisons. It also admits infinitely many extra cycles of every period, so the cutoff approach is parked.
 
-**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7801683027).** For an open solution X = f X with f a free variable, can the path from X to a common reduct with fⁿ X take fewer than n parallel β rounds? Check both arms of the comparison. A return after n steps alone need not give a one-step fixed point.
+**Earlier test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7801683027).** For an open solution X = f X with f a free variable, can the path from X to a common reduct with fⁿ X take fewer than n parallel β rounds? Check both arms of the comparison. A return after n steps alone need not give a one-step fixed point.
 
 **Checks.** The [trace](experiments/moving-phase/trace.py) reproduced the [recorded JSON](results/moving-phase/check.json) byte for byte. All three auxiliary Lean deductions replayed using at most propext and Quot.sound. They cover arithmetic and descent. The β arguments are ordinary proofs. See the [review](reviews/moving-phase.md) for the scope of the finite tests. No full formal build ran for this handoff.
 

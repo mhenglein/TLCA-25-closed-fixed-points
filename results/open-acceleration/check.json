@@ -1,0 +1,72 @@
+{
+  "controls": {
+    "forwarded": [
+      0,
+      1
+    ],
+    "identity": [
+      [
+        0,
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "proper_periods": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "queues": [
+    {
+      "last_dense": 7,
+      "last_slow": 3,
+      "layers": 8,
+      "m": 2
+    },
+    {
+      "last_dense": 11,
+      "last_slow": 3,
+      "layers": 12,
+      "m": 3
+    },
+    {
+      "last_dense": 15,
+      "last_slow": 3,
+      "layers": 16,
+      "m": 4
+    },
+    {
+      "last_dense": 19,
+      "last_slow": 3,
+      "layers": 20,
+      "m": 5
+    },
+    {
+      "last_dense": 23,
+      "last_slow": 3,
+      "layers": 24,
+      "m": 6
+    },
+    {
+      "last_dense": 27,
+      "last_slow": 3,
+      "layers": 28,
+      "m": 7
+    },
+    {
+      "last_dense": 31,
+      "last_slow": 3,
+      "layers": 32,
+      "m": 8
+    }
+  ],
+  "rotor_projections": 93,
+  "rotors": 287
+}
