@@ -1,0 +1,49 @@
+{
+  "guarded": {
+    "addresses": [
+      "LLLLR",
+      "LLLLRLR",
+      "LLLR",
+      "LLLRLR",
+      "LLR",
+      "LLRLR",
+      "LR",
+      "LRLLR",
+      "LRLR",
+      "LRLRLR",
+      "LRRLR",
+      "RLLR",
+      "RLR",
+      "RLRLR",
+      "RRLR"
+    ],
+    "contractions": 86,
+    "head_steps": [
+      11,
+      11
+    ],
+    "maximum_size": 115,
+    "prefix_maximal": [
+      "LLLLRLR",
+      "LLLRLR",
+      "LLRLR",
+      "LRLLR",
+      "LRLRLR",
+      "LRRLR",
+      "RLLR",
+      "RLRLR",
+      "RRLR"
+    ],
+    "terms": 54
+  },
+  "right": {
+    "bound": 8,
+    "contractions": 50566,
+    "lengths": [
+      1,
+      2,
+      3
+    ],
+    "terms": 14959
+  }
+}
