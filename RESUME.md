@@ -2,7 +2,15 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [a36d954](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/a36d954c1d4ff313adf659a0a703b3860d51bf97) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [d6fa320](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/d6fa320f2accaa9878c59cfe63a97ef21cdf62a6) with one released checkpoint. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 10:01 GMT
+
+[Moving phases](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7801558055) at [ec4ae867](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/ec4ae867f6f30de8a313aca726a3d537a41c8969) compares [two operators](notes/moving-phase.md). The first has exactly one fixed class p. Each prescribed cycle either stays intact or collapses to p. To show that the square has exactly three fixed classes we still need to separate the two swapped points and exclude all other solutions, including divergent ones. The second operator protects the swap by limiting the forward cost of comparisons. It also admits infinitely many extra cycles of every period, so the cutoff approach is parked.
+
+**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7801683027).** For an open solution X = f X with f a free variable, can the path from X to a common reduct with fⁿ X take fewer than n parallel β rounds? Check both arms of the comparison. A return after n steps alone need not give a one-step fixed point.
+
+**Checks.** The [trace](experiments/moving-phase/trace.py) reproduced the [recorded JSON](results/moving-phase/check.json) byte for byte. All three auxiliary Lean deductions replayed using at most propext and Quot.sound. They cover arithmetic and descent. The β arguments are ordinary proofs. See the [review](reviews/moving-phase.md) for the scope of the finite tests. No full formal build ran for this handoff.
 
 ## What changed at 09:02 GMT
 
@@ -10,7 +18,7 @@ The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/com
 * [Nested lists](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7800311734) at [16c96db5](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/16c96db5dab83aaefc0496166c1f613cd81bee55). If the exceptional parameter gives two distinct fixed points, [the obstruction](notes/nested-lists.md) rules out forcing contraction at every other parameter, even by taking powers. Uniqueness away from the exceptional parameter is weaker. The draft pins one reference to its parked source on GitHub. [Review and controls](reviews/nested-lists.md).
 * [Fixed endpoint](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7800753320) at [0148e6bd](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0148e6bd4b16bd29818ce1d290f7182a297899fd). A [closed injection](notes/fixed-endpoint.md) has just one periodic class p, even counting divergent inputs. A single closed map fixes p and sends a whole two-sided orbit of distinct classes to its starting point. Recovering that point at every depth therefore cannot guarantee a second fixed class. [Review and controls](reviews/fixed-endpoint.md).
 
-**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7800753320).** Can a marked cycle of length greater than one force a change of phase in a comparison with a fixedness proof? A path returning to the same vertex can invalidate the strict decrease used for acyclic histories.
+**Earlier test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7800753320).** Can a marked cycle of length greater than one force a change of phase in a comparison with a fixedness proof? A path returning to the same vertex can invalidate the strict decrease used for acyclic histories.
 
 **Checks.** All three Python traces matched their recorded JSON byte for byte. Recorded hashes matched. The eight auxiliary Lean results replayed with matching sources and cached imports, using at most propext, Classical.choice and Quot.sound. The general arguments are ordinary proofs. No full formal build ran for this handoff.
 
