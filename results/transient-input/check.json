@@ -1,0 +1,30 @@
+{
+  "control": {
+    "through": 18,
+    "erasing_at_constant": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+    ]
+  },
+  "paths": {
+    "depth": 9,
+    "horizon": 10,
+    "tags": 3,
+    "operators": 28391,
+    "endpoints": 29577,
+    "outside_sites_present": 1186,
+    "generations": [
+      0,
+      1,
+      2
+    ]
+  }
+}
