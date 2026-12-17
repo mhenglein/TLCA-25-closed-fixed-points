@@ -8,7 +8,7 @@ Take one deep visit with a frame pending. Suppose the frame eventually pops at a
 
 One pair of allocations works throughout a list. A second list uses just x and ends in I = λv.v in place of z. It supplies one actual pop even when the original computation diverges. One closed substitution produces distinct normal forms, another gives distinct unsolvable terms. These are ordinary operands in the unrolling. Restoring x alone collapses each list. Thus even a long list of genuine open differences does not give a list of inequivalent closed fixed points by restoration.
 
-This strengthens the [return test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/8743c016b6c7dbbb9f01adf308d9d18506f9424b/notes/returning-supplies.md) in a different direction from duplicating copies of a prescribed start. We obtain extra suppliers of one specified type with large **open** diversity. We do not increase the bound on copies of the original start's exact type. Violation for one base gives a closed injection of all closed β-classes into the actual fixed set. The proofs about λ-calculus executions are ordinary proofs. [Problem 25](../research/problem.md) remains open.
+This strengthens the [return test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/8743c016b6c7dbbb9f01adf308d9d18506f9424b/notes/returning-supplies.md) in a different direction from duplicating copies of a prescribed start. We obtain extra suppliers of one specified type with large **open** diversity. We do not increase the bound on copies of the original start's exact type. Violation for one base gives a closed injection of all closed β-classes into the actual fixed set. [§7](#7-how-much-width-is-possible-in-one-closed-calculation) gives a matching tower scale for dynamic duplication as a function of graph rank in a single finite program. [§8](#8-a-different-cost-for-genuine-returns) bounds how much rank a genuine drop must cost. The proofs about λ-calculus executions are ordinary proofs. [Problem 25](../research/problem.md) remains open.
 
 ## 1. Statement in the undecorated calculation
 
@@ -144,7 +144,7 @@ Here is the argument. Ω has only itself as a reduct, so Ω M =β Ω N implies M
 
     P(Ω) =β Ωᵈ P(Ω)                       for some d > 0.
 
-Thus P(Ω) has arbitrarily long prefixes of single Ω applications on the right, up to β. This is impossible for any Q(x) with Q(I) weak head normalizing. Induct on the number of deterministic weak head steps of Q(I). First run Q(x) with x free. This must reach a display, since otherwise filling I would follow the same divergence. A lambda or another rigid head is incompatible with even one such prefix at Ω. At a head x with q operands, the rigid Ω spine at Ω forces q = 1. Indeed a reduct of Ω with q operands has just that number of operands after Ω, with no contraction across their boundary. If the operand is L(x), cancellation gives the same unbounded-prefix property for L(Ω), whereas Q(I) uses a further identity step to L(I). This contradicts induction. This proof uses no rule identifying observationally equal terms.
+Thus P(Ω) has arbitrarily long prefixes of single Ω applications on the right, up to β. This is impossible for any Q(x) with Q(I) weak head normalizing. Induct on the number of deterministic weak head steps of Q(I). First run Q(x) with x free. This must reach a display, since otherwise filling I would follow the same divergence. A lambda or another rigid head is incompatible with even one such prefix at Ω. At a head x with q operands, the rigid Ω spine at Ω forces q = 1. Indeed a reduct of Ω with q operands has just that number of operands after Ω, with no contraction across their boundary. For q=0 a contraction gives Ω itself. Inductively adding an operand cannot create a root contraction since the operator has no abstraction reduct. Distinct arities cannot meet because stripping the common trailing applications would leave Ω against Ω with at least one operand. The left child of the former is a lambda, that of the latter an application. If the operand is L(x), cancellation gives the same unbounded-prefix property for L(Ω), whereas Q(I) uses a further identity step to L(I). This contradicts induction. This proof uses no rule identifying observationally equal terms.
 
 In particular one common closed replacement separates the operands, including m−1 without a weak head form. It changes a local allocation. It does **not** show that any of the changed terms are fixed by F.
 
@@ -187,4 +187,92 @@ Until a certificate at stage s, each name at j returns J Z(i,j+1) after checking
 
 **What would bridge the gap?** One sufficient statement is interpolation on the fixed part alone. For any two fixed classes P,Q of a finite-count F with bounded demand, find a total computable operation on written closed terms, respecting β, returning F-fixed classes on every input and hitting P and Q. It need not be a closed λ-program or a retraction on all fixed points. Search for equality to representatives of the finite fixed set. This gives a total computable β-invariant label on all closed terms. If it had two values a term waiting on its own code could return a representative input with a different label, a contradiction. This is the [two-anchor decoder obstruction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2814db686a2ed6cbe7afd20aafdc1a5a0cd69277/notes/complete-orbits.md#exact-criterion-at-finitely-many-anchors). In §5 the changed arguments are not certified fixed, and the control here shows why complete histories alone cannot replace that requirement. Finite fixed count gives the label on the fixed promise. It supplies no known extension of the required kind.
 
-**Next question.** Can the family of lower-level computations, with a common pair of opened allocations inside each and with all the indicated lookups, occur at every cut of a genuinely deep return? The shallow control implements an arbitrarily long list at one cut. It supplies no recurrence across cuts.
+**First question.** Can the family of lower-level computations, with a common pair of opened allocations inside each and with all the indicated lookups, occur at every cut of a genuinely deep return? The shallow control implements an arbitrarily long list at one cut. It supplies no recurrence across cuts.
+
+## 7. How much width is possible in one closed calculation?
+
+[The proposed rank bound](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7813723953) fails by a large margin. Measured by the receiver's graph rank R, the optimal general scale for one fixed finite input is a **tower of exponentials with height proportional to R**. This holds even at bounded stack height, in a single segment with no varying context. We prove both bounds. Then §8 gives a different obstruction for genuine recursive returns.
+
+### What direct delivery already tells us
+
+For a direct insertion edge e → B in an actual finite-term run, the operand captured at e reduces to the inlined binder at B. At the supplying lookup that operand is entered with B's frame on top. Strip B's frame and everything below it. The run up to the first consumption of that frame is a weak head reduction to the binder. This works even when the original operand was captured on an earlier segment. Hence **all** direct insertion suppliers to one B capture the same β-class. The same proof applies to any sufficiently long finite realization of a finite history on an unrolling.
+
+For a result edge the corresponding equality is for the application of the sender's binder to its operand. If all those binders are β-equal to one function injective on the relevant inputs, the operands again agree. Without injectivity even the actual closed values can be different, as below.
+
+Opening gives more information than recording those closed values. For any finite collection of corresponding **retained** allocations one may open them simultaneously on both sides of a projection, each pair with its own fresh name. At every corresponding push the inlined operands still agree up to β with these names free. Indeed in the substitution proof of §2, when inlining reaches an opened allocation, stop on both sides with the same name. A deleted binding is never a stop. Its operand uses its earlier environment on both sides. Substitution for that binder therefore commutes with the stopped inlining, exactly as before. This compares records at the original visits and does not claim that the opened computation runs through those visits. The five-step row still prevents choosing a source backwards from a common recipient.
+
+### An upper bound for a fixed initial term
+
+Let T be any one finite initial term of size s, counting one per node. Set S₀=s, Sᵢ₊₁=2^(Sᵢ). The completed interval ending at a rank-R pop has length at most
+
+    2                                  if R = 0,
+    2 · 4^(2 S_{R−1})                  if R ≥ 1.                    (5)
+
+In particular this also bounds the number of distinct direct suppliers to this pop. Count result suppliers by their pop inside the interval and insertion suppliers by one of their lookups there. A visit used for one kind cannot be used for the other. The bound is independent of how late we are in the calculation, with no termination or height hypothesis.
+
+Here is the [complete development observation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2814db686a2ed6cbe7afd20aafdc1a5a0cd69277/notes/open-acceleration.md#2-comparing-adjacent-layers) in this machine. A pop has rank zero exactly when the push and pop are adjacent. Otherwise some intervening lookup with this frame on top, or the last pop of an inner frame above it, is a supplier. The adjacent pairs are precisely the visits to syntactic redexes in the static term. Reduce all original redexes inside out, each once, never a newly created one. Each selected application and its own operator lambda persist as that redex until selected. The projection of §2 deletes exactly their dynamic pairs and uses. In particular a newly adjacent pair which was not an original syntactic redex is not selected. All rank-zero pops disappear. The graph on the remaining pops has exactly the original edges between them. Every positive rank decreases by exactly one, by deleting the first vertex of a longest incoming path. No other vertex of that path can have rank zero.
+
+After R such developments the given pop survives at rank zero, with interval length two. One parallel round on a term of size u gives size ≤ 2ᵘ. For a contracted root the substituted size is at most the product of the two developed sizes. The abstraction and application estimates follow by addition. The inside-out realization uses at most u single contractions. The total number of single steps is therefore at most S₀+…+S_{R−1} ≤ 2 S_{R−1}. Each costs at most a factor four on a retained interval, proving (5). This argument does not assign one fixed size s to arbitrarily deep finite expansions of an unrolling.
+
+### Lower bound in a single fixed run
+
+Use a second pass through a numeral. The first pass stores the next numeral, the second makes the large family of calls above one and the same pending frame. Here all letters are fresh at their binders.
+
+    N = λf k.f k,                    D = λd f k.d f (d f k),
+    B = λp k.k p,                    H₀ = λg p k.g (D p) k,
+    Hₑ = λg p k.e (g (D p) k),       I = λq.q,
+    C = λc n.n H₀ B N (λs.(λe.n Hₑ B N (λu.I) (c c s)) I),
+    T = C C N.
+
+Take the closed operator λx.T. It has one fixed class. Run its value T with the empty stack. Round j starts with n representing mⱼ, where
+
+    m₀ = 1,                     mⱼ₊₁ = 2^(mⱼ).
+
+More precisely the state closure is N at first. Thereafter it is a chain of mⱼ₋₁ actual D applications ending in N, with the earlier p bindings between them. Each update stores D p as a whole argument under a new p binding. Both passes look up the same n allocation, and every Hₑ closure of the second pass refers to that round's single e assignment. A call to D makes two consecutive passes through its input, with the second supplied as the continuation of the first. A call to N produces one use of the supplied step. Thus n H B N K makes mⱼ step calls, each replacing p by D p, and ends at K (D^(mⱼ) N). This follows inductively from D P H B →* P H (P H B). No prior normalization of the numeral takes place. The extra identity in Hₑ is called once per step, before entering the continuation. The first pass uses H₀ and captures the enlarged numeral at s. The second uses Hₑ and discards the second copy, delivering I to the frame holding c c s. Call the pop taking that frame Zⱼ. Its lookup resumes the next round.
+
+The single e binding has rank zero. Each one of its mⱼ uses at height two immediately causes a distinct rank-one identity pop. Both that pop and its sole lookup have Zⱼ's frame next. They therefore all supply Zⱼ by **both** edges, with no other direct recipients, and are incomparable. Open that round's e binding in their operands. The last reduces to I and each earlier one reaches x applied to the next. The proof of §5 gives all mⱼ distinct normal forms and their common collapse on restoration.
+
+### Rank audit
+
+The height throughout the calculation is ≤ 6. Through Zⱼ the maximum rank is ≤ 5j+7. We give the details since bounding only the heights of these numerals would not prove the claim.
+
+Use M = 5j+1. The c pop has rank j via the c aliases alone, and n has rank j+1 by result. At the start of the round every stored state alias from the preceding round, including s and the earlier p bindings from both H₀ and B, has rank ≤ M. This is initially vacuous. The table gives bounds in both passes. Height here omits the extra bottom frame of the second pass.
+
+| Binder | Height | Possible incoming suppliers | Rank at most |
+| --- | ---: | --- | ---: |
+| d of D | 5 | none, literal D applied to its operand | 0 |
+| f of D,N | 4 | state lookups via n, old s, old p or current d, and the d pop if present | M+1 |
+| k of D,N | 3 | its f pop | M+2 |
+| g of H | 3 | lookups of f | M+2 |
+| p of H,B | 2 | pops or lookups of numeral k or g | M+3 |
+| k of H,B | 1 | its p pop | M+4 |
+| s or u | 1 | lookups of k of H,B | M+5 |
+
+For the table, keep the two pending parameters p,k below every numeral traversal. On encountering D p, the push for d is immediately consumed. The lookup of d in the next traversal can follow an old p back to another piece of that same stored numeral. It never looks up a newly built state of this pass. At D the right call d f k is suspended as the new continuation. At N the f lookup delivers H to that continuation frame. Following the g or numeral-k aliases to resume a suspended call takes place with the next p,k already pending. Hence those lookups supply a **p** pop, not a new g or numeral-k pop. This is why the rank does not accumulate per numerical iteration. The last such chain reaches B. The pending k in the step bodies is passed by alias. Only B enters that k, with the enlarged numeral pending. This accounts for every case in the table. The Hₑ identity calls add just one temporary frame each time. The final I consumes the bottom frame with rank ≤ M+6. Its lookup is on the empty stack. The new c lookup is under its own new push, and the stored state bindings for the next round are bounded by M+5.
+
+Consequently the number of directly supplied different open powers in one return grows faster than any fixed-height tower in its receiver rank. For a tower of fixed height h, taking h base-two logarithms of mⱼ gives mⱼ₋ₕ, still eventually greater than any polynomial in j. Together with (5) this gives the stated scale up to constants in tower height.
+
+### Different closed operands, with no change to the surrounding run
+
+Here is a variant at the same scale on **result** edges. Replace the value I of e and the step in the second pass respectively by
+
+    E = λq.q (λa t.(λv.t) (Ω a)),
+    Hₑ = λg p k.e (λb.b p (g (D p) k)).
+
+The value of p after i updates is Dⁱ N. These terms have distinct normal forms, the positive Church numerals 2ⁱ. Each q pop now captures a pair. Its first projection returns this very p. Thus the actual closed captured arguments are pairwise inequivalent. They share one e allocation and one literal E binder. Each q pop supplies Zⱼ directly by result. Its sole lookup supplies the pair binder b at the frame holding the displayed selector. The b pop supplies Zⱼ by result, and its lookup supplies a. That pop supplies t by result. The t pop and its lookup both supply Zⱼ. These forward cones agree in order, incidence and sharing, including the common Zⱼ. This does **not** claim identical operand records, which would contradict the separation just proved. Nor is q a direct insertion supplier to Zⱼ.
+
+There are also mⱼ ignored v pops with pairwise different **closed arguments without any abstraction reduct**, namely Ω (Dⁱ N). Equality would cancel the inert Ω and identify the distinct numerals. Each v pop supplies Zⱼ by result alone. Their lexical binder has different environments but always has class λv.I since the continuation reaches I. These examples distinguish equality of binder classes, identity of an allocation, agreement of outgoing graphs and equality of the entire record.
+
+The extra q,b,a,t pops have ranks 1,2,3,4 respectively and v has rank zero. They occur with at most three frames, do not increase the table entries, and end at the same next continuation. This gives the same height and rank bounds. In both variants all the internal syntax in the unrolling of the constant operator is still at level zero. No inference about an actual deep level difference follows from the large counts alone.
+
+## 8. A different cost for genuine returns
+
+Let a level-n pop e reach an actual level-l pop B by a specified path of length d ≥ 1, with n > l. Under finite fixed count, for every positive integer r there is a constant Cᵣ depending only on r and F such that
+
+    rank(B) ≥ d + r(n−l) − Cᵣ.                                      (6)
+
+Thus even the part of the longest incoming path **in excess of the specified path length** must grow faster than any fixed linear multiple of the level drop. This applies to insertion paths, result paths and mixtures across segments.
+
+Use the [tall gate](slot-arguments.md#height-and-a-prescribed-slot) with left depth r, no extra dummies, and cut p=l+1 at the visit of e itself. At relative level j=n−p sufficiently large, its P push matches an ordinary completed interval of relative height rj+O(1). The frame about to be consumed at e is pending immediately below that P frame in the source. Its matched pop e′ is ordinary by the retained lookup and pending-frame rule. The full path from e matches a path from e′ of the same length and edge kinds reaching the very same B, since B is exterior. Every frame simultaneously above e′ in the matched interval will be consumed before e′. Successive consumptions of the frames present at maximum height give successive result edges into e′. There are at least rj−O(1) such edges. Append the original path's image to B. This proves (6), increasing the constant to cover small j. We have not inferred that e′ is e or that any incoming source of an aligned event must align.
+
+In particular, if the exact rank slack rank(B)−d is at most a fixed linear function of n−l on a sequence of unbounded drops, finite count is impossible. The shallow tower shows why a counting bound based just on rank would lose this information. The remaining question is whether the same operator can meet (6) and the open-operand tests at every genuinely deep return.

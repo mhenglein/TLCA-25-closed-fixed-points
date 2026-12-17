@@ -38,7 +38,7 @@ python3.12 ../experiments/captured-arguments/lean_check.py | LEAN_NUM_THREADS=1 
 
 [Lean input generator](../experiments/captured-arguments/lean_check.py) imports the existing core `FrontierResearch`. Lean 4.33.1, revision `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. The inductive run uses the repository terms with binding, an explicit pending list and capture-avoiding substitution. `Capture.sound` depends on no axioms. `twoNames`, `oneName`, `separate`, `restore`, `closedSeparation` and `noBinder` use only propext and Quot.sound. PASS. The chain hypothesis already gives the stopped runs after environment expansion and suffix removal. The last term is required to reduce to the specified endpoint. Projection, the existence of the chains, the live terminal argument at an arbitrary P, and fixed-point counting are outside this Lean check.
 
-SHA-256 of the three files in that order:
+The following SHA-256 sums cover the three files.
 
 ```text
 8e0b3bdb8cba1cffc3297b2cb4740e1f2ede776cb104d1394492eb2de1571457  trace.py
@@ -47,3 +47,31 @@ b2ced6f95c4a22c6d529cd6406764eb2b5d767c89bb49f644ca8dc3c8fdfadf8  check.json
 ```
 
 Separately replayed the earlier traces for continuing-query, returning-supplies, fresh-guards and free-substitutions at [2814db68](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/2814db686a2ed6cbe7afd20aafdc1a5a0cd69277). All matched their recorded JSON. The returning-supplies test includes 27 sizes of the five-step row, 500 random trials and 28 permanent descents. Replayed the two query and return stdin checks. The positive construction's replacement budgets are not assumed here. No library change, full formal build or publication work.
+
+## Second audit, rank and actual closed arguments
+
+The update in [§7](../notes/captured-arguments.md#7-how-much-width-is-possible-in-one-closed-calculation) tests an upper bound as a function of receiver rank. A separate falsification calculation suggested iterating a doubling numeral with a continuation. A two-pass version was required to exhibit a common **actual** return and a forced I endpoint. The two passes use the same old numeral but fresh step applications. The new numeral is stored at s in the first pass. Replacing the second pass's identity consumer by the selector in §7 gives the closed-input control.
+
+* **Upper bound.** In a complete development contract each static redex once, children before parent. An operator which becomes a lambda through substitution does not count as an old literal lambda. Each positive rank loses exactly one and its paired interval survives. Using one fewer wave than in a bound that erases the recipient gives a final interval of length two. The argument fixes the entire finite term for this bound. No bounded size of arbitrary unrollings is inferred.
+* **Rank and order.** The crucial fact in the lower bound is the frame at each g lookup. The continuation has two parameters waiting. Incoming aliases reach the p pop and never raise the next numeral f by chaining across calls. Within an invocation, the d x redex of the numeral is literally D applied to an operand. The d aliases of the numeral are distinct from c of the outer program. A maximum over the first pass alone would not suffice.
+* **Closed control.** The pair argument at the new q has a first projection recovering the numeral, and the ignored operand at v has the inert Ω head. The latter is not alleged to be invisible under all descents. A direct insertion edge cannot exhibit the variation of the restored operands, since the operand reduces to the recipient binder. The differing inputs occur on direct result edges.
+* **True levels.** In [§8](../notes/captured-arguments.md#8-a-different-cost-for-genuine-returns) the chosen pop's own frame is still present at the tall interval. Its ordinary partner is determined from a retained lookup. The chain of pops to that partner uses the maximum number of simultaneously pending frames above it. It can be appended to the specified outgoing path because the partner's entire cone is matched. This bounds the difference between receiver rank and path length, not the rank difference between the two given events.
+
+From the root, after the core build in the first audit, run
+
+```sh
+set -e -o pipefail
+python3.12 -B experiments/captured-arguments/tower.py | diff -u results/captured-arguments/tower.json -
+cd formal
+python3.12 ../experiments/captured-arguments/tower_lean.py | LEAN_NUM_THREADS=1 lake env lean --stdin
+```
+
+[Streaming check](../experiments/captured-arguments/tower.py) and [output](../results/captured-arguments/tower.json). Python 3.12.5, no random inputs. The run stops at the fifth common pop or fails at 8,000,000 visits. Every edge contributes to the incremental rank and the source kind of every edge is checked against the table separately for result and insertion. Both deliveries of each selected call must reach the identical frame. PASS with 1, 2, 4, 16 and 65,536 calls, maximum ranks 7, 12, 17, 22 and 27. The last round used 5,636,107 visits. The separate full-trace machine with explicit substitution rechecks the first four rounds, including opening the actual e and comparing the next operand. For the two-pass variant carrying pairs, it also checks the literal first fields and Ω operands of the first four rounds. It does not attempt to traverse the next tower or infer the general result from this prefix.
+
+[Lean stdin](../experiments/captured-arguments/tower_lean.py) asks whether one parallel reduction can outrun the exponential size bound on the project's syntax, and checks the cost recurrence used in (5). PASS on `Tower.growth`, `cost`, `duration`, `next` with propext and Quot.sound. The proof of growth applies to arbitrary parallel reduction including capture-avoiding substitution under binders. The wave count assumes a bound by current size on the single steps of each round, and the duration theorem assumes the projection bound. The check of next is numeric. The edge table, trace projection and iteration of the numeral are ordinary proofs.
+
+```text
+e6d7dffbba737c2ef09c955b2580567e7d5c715837a4b198fa3d2e41c33199f3  tower.py
+bc8a00049fd79bdf8cad846fa7c8687deaaf66d8457d923b408407f9670604a3  tower.json
+edafe911280079504df6c0ce70f518e7294610e2e5cf835504b23ae5f6648378  tower_lean.py
+```
