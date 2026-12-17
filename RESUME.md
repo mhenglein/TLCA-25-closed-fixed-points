@@ -2,7 +2,15 @@
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [18fca2e](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/18fca2ef68923376770ddffd240ac50e63b67594) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [937a42a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/937a42a1f3d5bf6bd55e3a3f6674be4a0f892303) with one released checkpoint. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 15:00 GMT
+
+[Two opposite comparisons](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7809148368) at [de2f94bc](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/de2f94bcf67a07327c24832d8e7df90956bf6c7d). The [examples](notes/crossing-costs.md) show that two comparisons can share parallel β rounds, even when each requires many rounds on its own. Adding their costs can overestimate the work needed. One example has exactly one fixed class and the other has infinitely many. Both allow a merger. The [negative trials](notes/key-feedback.md#6-the-negative-trials-and-the-two-conclusions) may impose an additional ordering constraint, so their soundness and the original counting question remain open.
+
+**Next test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7809272475).** Check whether a fixed proof can supply fresh guard steps at unbounded depths. For the [proposed extension](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7809988051), verify the bound when each trial can have its own finite rank, then determine whether it survives when the ranks grow with depth. This work is still in progress.
+
+**Checks.** The [trace](experiments/crossing-costs/trace.py) reproduced the [recorded JSON](results/crossing-costs/check.json) byte for byte. Both published hashes matched. The twelve runs use stubs for unused later codes. Four auxiliary Lean statements replayed with matching imports and cached dependencies, using at most propext and Quot.sound. The parallel schedules and complete counts are ordinary proofs. See the [review](reviews/crossing-costs.md). No full formal build ran for this handoff.
 
 ## What changed at 14:00 GMT
 
@@ -10,7 +18,7 @@ The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/com
 * [Simultaneous keys](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7807526630) at [3b250f81](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/3b250f81503b60418ef987276173122f68ced204). Both [proposed constructions](notes/simultaneous-keys.md) have infinitely many fixed classes. In one, infinitely many distinct programs agree with the default on every closed argument. The general case remains open. [Review and checks](reviews/simultaneous-keys.md).
 * [Return paths](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7808295229) at [8743c016](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/8743c016b6c7dbbb9f01adf308d9d18506f9424b). If there are finitely many fixed classes, a [return from deep recursion](notes/returning-supplies.md) requires exponentially many incomparable sources reaching the same event. The [corrected stack calculation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7808148904) replaces the earlier strictness claim. [Review and checks](reviews/returning-supplies.md).
 
-**Next test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7808295229).** Before pursuing return paths further, check whether tracking where each captured argument came from bounds the number of these sources. The current proof gives no such bound. The count for arbitrary closed operators, including divergent inputs, remains open.
+**Earlier test on [issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7808295229).** Before pursuing return paths further, check whether tracking where each captured argument came from bounds the number of these sources. The current proof gives no such bound. The count for arbitrary closed operators, including divergent inputs, remains open.
 
 **Checks.** Three traces matched the recorded JSON byte for byte. Both published hashes for returning-supplies matched. Seven auxiliary Lean statements replayed with matching imports and cached dependencies, using at most propext, Classical.choice and Quot.sound. The general λβ arguments are ordinary proofs. No full formal build ran for this handoff.
 
