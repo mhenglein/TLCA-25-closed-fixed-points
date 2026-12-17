@@ -1,0 +1,37 @@
+{
+  "trials": [
+    {
+      "success": -1,
+      "opaque": false,
+      "width": [
+        1,
+        2
+      ],
+      "direct": null,
+      "transferred": null
+    },
+    {
+      "success": 1,
+      "opaque": false,
+      "width": [
+        1,
+        2,
+        3
+      ],
+      "direct": 0,
+      "transferred": 5
+    },
+    {
+      "success": 1,
+      "opaque": true,
+      "width": [
+        1,
+        2,
+        3
+      ],
+      "direct": 0,
+      "transferred": 5
+    }
+  ],
+  "steps": 2787
+}
