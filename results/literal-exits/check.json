@@ -1,0 +1,11 @@
+{
+  "assembled": 2268,
+  "beta": 99587,
+  "copied joins": 12,
+  "graphs": 24,
+  "interval pairs": 108,
+  "lookup": 23654,
+  "positive": 1278,
+  "sharp joins": 200,
+  "vertices": 2689
+}
