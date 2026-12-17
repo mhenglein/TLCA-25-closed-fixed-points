@@ -1,0 +1,26 @@
+[
+  {
+    "base": 2,
+    "explicit_intervals": 94,
+    "final_zero_uses": 128,
+    "intervals": 96,
+    "max_depth": 7,
+    "relays": 1464
+  },
+  {
+    "base": 3,
+    "explicit_intervals": 46,
+    "final_zero_uses": 243,
+    "intervals": 48,
+    "max_depth": 5,
+    "relays": 1416
+  },
+  {
+    "base": 5,
+    "explicit_intervals": 22,
+    "final_zero_uses": 625,
+    "intervals": 30,
+    "max_depth": 4,
+    "relays": 2310
+  }
+]
