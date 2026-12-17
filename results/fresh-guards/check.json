@@ -1,0 +1,16 @@
+{
+  "links": "one direct Q with constant back, J stub",
+  "controllers": 35,
+  "max_key_depth": 35,
+  "growth_checks": 3367,
+  "paired_walk": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ]
+}

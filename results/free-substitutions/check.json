@@ -1,0 +1,31 @@
+{
+  "levels": 3,
+  "seeds": 24,
+  "union_pairs": 576,
+  "projected_turns": 240,
+  "turns_per_seed": 5,
+  "last_maxima": [
+    [
+      2,
+      0,
+      6
+    ],
+    [
+      2,
+      5,
+      1
+    ]
+  ],
+  "order_examples": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ]
+}
