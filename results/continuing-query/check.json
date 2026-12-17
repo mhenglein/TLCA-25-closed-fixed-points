@@ -1,0 +1,13 @@
+{
+  "displays": 32,
+  "gates": 3663,
+  "peak_height": 2,
+  "pops": 1056,
+  "pops_with_gates": [
+    8446,
+    12109,
+    19435
+  ],
+  "supplies": 559,
+  "visits": 3696
+}
