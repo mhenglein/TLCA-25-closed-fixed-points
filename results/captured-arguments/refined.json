@@ -1,0 +1,40 @@
+{
+  "all_choices": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "decoding": {
+    "at_bound": 0,
+    "individual_steps": 684,
+    "max_answers": 1,
+    "max_inputs": 217,
+    "powers": [
+      1,
+      2,
+      3
+    ],
+    "seed": 170425,
+    "states": 54,
+    "trials": 342,
+    "with_duplicates": 273
+  },
+  "grammar": {
+    "edges_out": 25753,
+    "growing_edges": 2410,
+    "selected": 2895,
+    "starts_with_binder": 2410,
+    "through_seven": 2286
+  },
+  "products": {
+    "child_terms": 45,
+    "nonempty_subsets": 12191,
+    "openings": 5358,
+    "outer_terms": 5,
+    "products": 2205,
+    "tests": 21840
+  }
+}
