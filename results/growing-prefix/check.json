@@ -1,0 +1,20 @@
+{
+  "clocks": {
+    "depth": 8,
+    "operators": 528,
+    "max_age": 2,
+    "contexts": 5,
+    "edges": 24386,
+    "exterior": 1783
+  },
+  "periodic": {
+    "links": 15,
+    "outer": 2,
+    "normal": true
+  },
+  "levels": {
+    "maximum": 30,
+    "enabled": 465,
+    "blocked": 496
+  }
+}
