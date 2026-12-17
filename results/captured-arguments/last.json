@@ -1,0 +1,35 @@
+{
+  "alignment": {
+    "class_pair_mismatches": 0,
+    "common_end_comparisons": 3024,
+    "failing_literal_memberships": 2154,
+    "filled_reducts_by_trial": 12492,
+    "filled_trials": 324,
+    "open_reducts_by_start": 659,
+    "starts": 54
+  },
+  "changing": {
+    "advancing_calls": 60,
+    "blocks_per_stack": 12,
+    "erased_last_inputs": 60,
+    "finite_numeral_developments": 120,
+    "head_stops": 300,
+    "stacks": 5
+  },
+  "depth": {
+    "deepest_unique_input": 31,
+    "extra_immediate_targets": 31,
+    "head_stops": 62
+  },
+  "mixed": {
+    "cut_trials": 108,
+    "setup_steps": 7,
+    "tag_pairs": 36
+  },
+  "single_stack": {
+    "left": "Omega",
+    "right": "Omega Omega",
+    "status": "Failed local rule at the original stack only. See proof for the bits.",
+    "unchanged": "Omega Delta"
+  }
+}
