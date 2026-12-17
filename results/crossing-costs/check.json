@@ -1,0 +1,17 @@
+{
+  "late_programs": "stub",
+  "checked_delays": {
+    "sparse j=1 D=1": 1,
+    "sparse j=2 D=3": 6,
+    "sparse j=3 D=2": 6,
+    "sparse j=4 D=5": 20,
+    "sparse j=5 D=7": 35,
+    "sparse j=6 D=11": 66,
+    "dense j=1 D=1": 1,
+    "dense j=2 D=3": 6,
+    "dense j=3 D=2": 6,
+    "dense j=4 D=5": 20,
+    "dense j=5 D=7": 35,
+    "dense j=6 D=11": 66
+  }
+}
