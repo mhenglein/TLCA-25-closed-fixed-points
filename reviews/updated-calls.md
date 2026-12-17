@@ -11,13 +11,12 @@
 
 ## Replays
 
-From the checkout root with Python 3.12.4 and the pinned Lean 4.33.1, no random inputs or new formal files.
+From the checkout root with Python 3.12.4 and the pinned Lean 4.33.1 toolchain on PATH, no random inputs or new formal files.
 
 ```sh
 set -o pipefail
 python3.12 experiments/updated-calls/trace.py | diff - results/updated-calls/check.json
-export ELAN_HOME="/Users/marcushenglein/Documents/ChatGPT/Research/TLCA/.tools/elan"
-export PATH="$ELAN_HOME/bin:$PATH" LEAN_NUM_THREADS=1
+export LEAN_NUM_THREADS=1
 python3.12 experiments/updated-calls/trace.py --stdin | (cd formal && lake env lean --stdin)
 ```
 
