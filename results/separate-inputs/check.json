@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "old_survives": 32,
+      "renewal": 13,
+      "targets": [
+        [
+          0
+        ]
+      ],
+      "total": 64,
+      "unique": 19
+    },
+    {
+      "old_survives": 800,
+      "renewal": 137,
+      "targets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "total": 1024,
+      "unique": 87
+    },
+    {
+      "old_survives": 1024,
+      "renewal": 1125,
+      "targets": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "total": 4096,
+      "unique": 1947
+    },
+    {
+      "old_survives": 42240,
+      "renewal": 14857,
+      "targets": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "total": 65536,
+      "unique": 8439
+    }
+  ],
+  "total": 70720
+}
