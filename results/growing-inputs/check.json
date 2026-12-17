@@ -1,0 +1,7 @@
+{
+  "argument_steps": 200,
+  "head_steps": 160,
+  "price_tests": 80,
+  "splits": 80,
+  "states_before_goal": 5776
+}
