@@ -1,0 +1,33 @@
+# Review of selector feedback
+
+17 December 2026 · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7795759801) · [Argument](../notes/selector-feedback.md) · base `570fe657463eb916f12a569d58b02098b4ec1efa`
+
+## Checks and limits
+
+The question was whether [the selector](../notes/depth-observations.md#4-a-classifier-with-unprinted-inputs-at-both-layers) can run at its own values. We changed the syntax to pass its generators as arguments. A conclusion about every implementation of the original kernel would be stronger. The [older printed answers](../notes/printed-answers.md) already combine absorbing fixed-point choices with separation. The new features are actual arbitrary finite tables, simultaneous realizations of finite graphs with recovery of the parameter, the cycle test with unrestricted other arguments and the count test for systems.
+
+* Comparing A₀ to A₁ by the β-score assuming all mismatches avoid the initial labels would reason in a circle. Instead assign colors to **descriptions** and minimize the size of a conflicting row comparison. The two levels of smaller comparisons need only coherence at smaller row joins. No color decision procedure is used. Independent checks of the inner and outer scores agreed. In particular an inner label in a raw print is weighted zero in the first comparison. A finite mismatch has a negative test coordinate, separating it from every good label. In the second comparison all finite mismatches receive zero.
+* Using late prints only of mismatched K would not force a match on a recognized choice. The late **test** links are essential. S includes β-variants, so the undecoded coordinates qualify before interpreting the syntax. Actual gate abstractions remain literal after substitution. Each generator used as an atom is closed normal. The expressions involving the free generator tuple are normal before installation. These observations explain the division into states in §3. Simply computing a β-equal answer under an arbitrary printer would not justify the literal first-binder proof.
+* An independent graph check required one-binder tags. An arbitrary normal tag could swallow the head of a pending application in the compressed size measure. In a noninitial pending stop the next contraction substitutes a single atom, the head is uncompressed, and the unused penultimate binder excludes the generators. The initial stop can contain a mark for an installed operation only in the varying argument. Reinstating a free name would still permit an abstraction, contradicting the required binary open head.
+* A further check of the single-coordinate proof confirmed that the weight is chosen at the **current** position, on the sources of this comparison and the specified raw prints. It depends on no property of the other argument. An ordinary alias can be dropped or given the value of its representative. In §7 equality of two outside results must give equality of labels and children, and identical labels and children must force equality of results. Dropping either direction changes the possible partitions. The private auxiliary for an unspecified outside vertex avoids a collision of prescribed right sides.
+* For the first test using unrestricted extra equations we considered forcing membership in two gate images by using one after the other. Composition still has a variable path. Replacing an argument in a selected cycle by a program attempting a choice does not help if the other argument retains the path. Two separate equations on the same unknown can have exactly the finite solutions. This is also why the Boolean-combination result cannot be read as a single fixed-point count. It does not concern arbitrary applications, partial applications of the gates or arbitrary additional constants.
+
+## Reproduction
+
+From the repository root with Python 3.12.4 and Lean 4.33.1 on one thread use
+
+```sh
+python3.12 experiments/selector-feedback/trace.py | diff - results/selector-feedback/check.json
+cd formal
+python3.12 ../experiments/selector-feedback/trace.py --stdin | lake env lean --stdin
+```
+
+The [driver](../experiments/selector-feedback/trace.py) has a symbolic check of the scores for two anchors, including a separate productive name, two outside positions and two parameter values. Of 784 outer rows, 144 gave the prescribed finite answers. All other scores retained their entire triples. There were 514 different outer scores, including the two finite ones. The initial sorting of symbols of different Python types failed. The replay sorts by printed key and both equality checks use the actual structured keys.
+
+There are six patterns of two binary applications with each ordered choice of two Boolean tables. For these 1,536 systems, enumerate all equality partitions over the inputs, output positions and two anchors, then compare with generating the partial operations directly by extending the values at previously unseen pairs. The [result](../results/selector-feedback/check.json) records 231,936 trials, with agreement on all 36,560 accepted and all rejected cases. Of 256 ordered pairs of diagonal equations, the counts for the common solutions were zero in 140, one in 88, two in 12 and infinite in 16. All 16 single-table tests admitted proper two-cycles outside the anchors. The infinite verdict in these checks uses the graph implication. These are bounded symbolic controls. They do not evaluate the self-referential terms.
+
+`TableGraph.compare` and `TableGraph.inject` use the project's closed terms and actual β. `Signature` assumes the gate equations at anchors. `Pattern` gives the argument classes and the graph, and `Model` assumes a realization with the equations, separation at fixed parameter and parameter reflection at outside nodes. `Has` checks the assigned class of a finite expression using those rows. The first theorem gives **both** directions of the equality test for two such expressions. The second takes any outside expression and the live-child condition and finds an input variable at which equality of two readings forces equality of the parameters up to β. Both report no axioms. Building the model, the converse restriction on possible graphs, and the count theorems remain ordinary proofs.
+
+SHA-256 of the driver is `47aa62d55dffb92fb7b8e18548d2feaf928e6bc96605e54240ed8dcae42b56b8`. Output SHA-256 is `d21296006bb592596b1a85aa25480002dbfd0bd79cac13539bc8f573bc118ce7`.
+
+**Next test.** Can another representation destroy all of the selected paths and still preserve different answers? There is no general count result here for such a program, and [TLCA 25](../research/problem.md) remains open.
