@@ -1,0 +1,34 @@
+{
+  "tests_and_blocked_payload_cuts": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      0
+    ],
+    [
+      3,
+      7,
+      6
+    ],
+    [
+      5,
+      12,
+      23
+    ],
+    [
+      7,
+      22,
+      105
+    ]
+  ],
+  "prefix_stops": 22,
+  "blocked": 7926,
+  "unchanged_packets": 5328,
+  "wrong_packets": 0,
+  "wrong_without_checks": 32
+}
