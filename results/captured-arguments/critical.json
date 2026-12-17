@@ -1,0 +1,34 @@
+{
+  "failed_cut": {
+    "consumer_lookup": 4,
+    "later_push": 5,
+    "opened_later_operand": "earlier allocation"
+  },
+  "loops": {
+    "b_to_next_a": [
+      0,
+      179
+    ],
+    "equal_operands": 720,
+    "max_rank_difference": 1,
+    "rounds": 180,
+    "visits_each": 17550
+  },
+  "paths": {
+    "activated_paths": 4740,
+    "cases": 790,
+    "edges": 12750,
+    "max_defect": 0,
+    "max_duration": 9,
+    "raw_gate_head_checks": 790
+  },
+  "projection": {
+    "cross_segment": 56,
+    "exterior_recipient": 1212,
+    "lost_insertion": 741,
+    "lost_pops": 609,
+    "lost_result": 545,
+    "pairs": 160,
+    "recipient_is_witness": 60
+  }
+}
