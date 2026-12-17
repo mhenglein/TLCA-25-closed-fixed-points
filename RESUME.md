@@ -1,8 +1,20 @@
-# TLCA 25 · Research handoff, 16 December 2026
+# TLCA 25 · Research handoff, 17 December 2026
 
 [The original question](research/problem.md) is open. Can one closed operator have a finite number of closed β-fixed classes greater than one? Two examples of fixed points for an operator establish a lower bound only.
 
-The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [9a0c929](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/9a0c9298a0bf1a297bf307080bddd83796f67325) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b93cc680c04d4a13bb734b0ee6239fb62a97c00c) is b93cc68. This archive extends [aed5ea5](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/aed5ea541790311675444217cd4997fe9b72b2eb) with three released checkpoints. Its base predates the reset. Keep it off main and follow the Global Attack Board on main.
+
+## What changed at 00:45 GMT
+
+* [Paired guards](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7789706527) at [67dbe1d](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/67dbe1d77ffff3a10f553de2f1abc209e7e3a928). A closed map can preserve both matching pairs while losing both mixed pairs. Even then, [keeping the matching pairs](notes/paired-guards.md) guarantees a closed injection of all closed β-classes into the fixed points. This rules out direct transfer of the earlier two-coordinate example using these names. [Review and controls](reviews/paired-guards.md).
+* [Literal Ω terms](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7789987271) at [08a5dbe](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/08a5dbef8d0ca33a4fca32121216bbff6b8afaba). For each n ≥ 2 a [confluent extension of β](notes/literal-exits.md) gives Ω K exactly n closed periodic classes, all fixed. The operator itself has infinitely many fixed classes in pure β. The normal-generator list encoding also forces infinitely many as soon as two of its named labels are periodic. [Review and controls](reviews/literal-exits.md).
+* [One stored print](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7790632516) at [74b5004](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/74b5004b08fb8bbf75616e123f4a1df283a4132b). A [single decoded slot](notes/serial-projection.md) admits unbounded progress without saving more than a constant in the specified comparison. Bounding all projected work fails. Distinctness and exhaustive coverage for the same operator remain open. [Review and controls](reviews/serial-projection.md).
+
+**Next test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7790829336).** Include proofs identifying auxiliary values. Can they bound the saving before two choices diverge in a shortest comparison? Try a reader that passes each local simulation but defeats a global bound. Any proposed finite count must cover every closed solution, including divergent terms.
+
+**Checks.** All three traces reproduced the recorded JSON byte for byte and the listed hashes matched. Three auxiliary Lean checks passed with cached imports and matching sources. The counting proofs are ordinary arguments. No full formal build ran for this handoff.
+
+## 16 December 2026
 
 ## What changed at 23:39 GMT
 
@@ -10,7 +22,7 @@ The [main revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/com
 * [Uniform operations](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7788975571) at [82f745a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/82f745a8c372773390ded145ba37250714e0349a). The [proposal bound](notes/uniform-tuples.md) for the stronger one-step prescription is exactly r+1 computable proposals for r expressions and at least two named points. The proposals all have infinitely many fixed classes. [Review and controls](reviews/uniform-tuples.md).
 * [Two paths to one trial](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7788565573) at [0742867](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/0742867ec28261a4215a66e0eb4a2a976aea4541). The [bound on the first disagreement](notes/key-budgets.md) applies to two histories reaching the same developed trial. Aligning an arbitrary comparison can consume the extra allowance. The two-list candidate still needs separation and coverage for the same operator. [Review and controls](reviews/key-budgets.md).
 
-**Next test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7789379518).** Must an ordinary closed map fixing both matching pairs also fix the two mixed pairs? A successful transfer would need to account for every closed fixed term, including divergent terms outside the generated subalgebra.
+**Earlier test on [issue 150](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7789379518).** Must an ordinary closed map fixing both matching pairs also fix the two mixed pairs? A successful transfer would need to account for every closed fixed term, including divergent terms outside the generated subalgebra.
 
 **Checks.** All three traces reproduced the recorded JSON byte for byte. Listed hashes matched. Five auxiliary Lean lemmas passed with cached imports and matching sources. The counting arguments are ordinary proofs. No full formal build ran for this handoff.
 
