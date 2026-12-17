@@ -1,0 +1,8 @@
+{
+  "table": "cyclic X at each front, omega backs, J stubs",
+  "cycle_turns": 22,
+  "stride_cases": 30,
+  "common_powers": 7,
+  "bound_cases": 100914,
+  "equality_in_second_branch_only": 7133
+}
