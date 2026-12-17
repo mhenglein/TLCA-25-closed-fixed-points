@@ -1,0 +1,50 @@
+{
+  "syntax": {
+    "templates": 82,
+    "first": {
+      "1": 122,
+      "2": 223,
+      "None": 6379
+    },
+    "replayed": 345,
+    "unary": 18
+  },
+  "controls": [
+    {
+      "k": 1,
+      "normal": true,
+      "common": true,
+      "delayed": true
+    },
+    {
+      "k": 2,
+      "normal": true,
+      "common": true,
+      "delayed": true
+    },
+    {
+      "k": 7,
+      "normal": true,
+      "common": true,
+      "delayed": true
+    },
+    {
+      "k": 1,
+      "normal": true,
+      "common": true,
+      "delayed": true
+    },
+    {
+      "k": 1,
+      "normal": true,
+      "common": true,
+      "delayed": true
+    },
+    {
+      "k": 1,
+      "normal": true,
+      "common": true,
+      "delayed": true
+    }
+  ]
+}
