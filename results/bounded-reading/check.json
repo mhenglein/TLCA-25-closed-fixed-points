@@ -1,0 +1,30 @@
+{
+  "series": {
+    "0": {
+      "first_activation": 2,
+      "endpoints": 21,
+      "before_at_h": 1
+    },
+    "1": {
+      "first_activation": 3,
+      "endpoints": 21,
+      "before_at_h": 14
+    },
+    "2": {
+      "first_activation": 4,
+      "endpoints": 21,
+      "before_at_h": 21
+    },
+    "5": {
+      "first_activation": 7,
+      "endpoints": 21,
+      "before_at_h": 42
+    },
+    "12": {
+      "first_activation": 14,
+      "endpoints": 21,
+      "before_at_h": 91
+    }
+  },
+  "states": 64030
+}
