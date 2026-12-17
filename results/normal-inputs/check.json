@@ -1,0 +1,10 @@
+{
+  "normalize": 13,
+  "contractions": 36,
+  "circuit": {
+    "1": 7936,
+    "2": 252,
+    "3": 3,
+    "repeat": 1
+  }
+}
