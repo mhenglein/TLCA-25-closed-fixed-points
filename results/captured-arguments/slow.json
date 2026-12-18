@@ -1,0 +1,98 @@
+{
+  "list_control": {
+    "depth": 7,
+    "edges": 20905,
+    "first_binder_check": 6,
+    "old_cost": 2,
+    "period_3_tests": 3,
+    "prepared_fields": 3,
+    "simultaneous": [
+      {
+        "alternatives": 0,
+        "depth": 0,
+        "rounds_at_most": 0,
+        "sites": 1,
+        "skeleton_nodes": 197
+      },
+      {
+        "alternatives": 1,
+        "depth": 1,
+        "rounds_at_most": 10,
+        "sites": 2,
+        "skeleton_nodes": 593
+      },
+      {
+        "alternatives": 3,
+        "depth": 2,
+        "rounds_at_most": 20,
+        "sites": 4,
+        "skeleton_nodes": 1385
+      },
+      {
+        "alternatives": 7,
+        "depth": 3,
+        "rounds_at_most": 30,
+        "sites": 8,
+        "skeleton_nodes": 2969
+      },
+      {
+        "alternatives": 15,
+        "depth": 4,
+        "rounds_at_most": 40,
+        "sites": 16,
+        "skeleton_nodes": 6137
+      },
+      {
+        "alternatives": 31,
+        "depth": 5,
+        "rounds_at_most": 50,
+        "sites": 32,
+        "skeleton_nodes": 12473
+      },
+      {
+        "alternatives": 63,
+        "depth": 6,
+        "rounds_at_most": 60,
+        "sites": 64,
+        "skeleton_nodes": 25145
+      }
+    ],
+    "skeleton_states": 8172,
+    "waves_nodes": [
+      197,
+      593,
+      1781,
+      5345,
+      16037,
+      48113
+    ]
+  },
+  "replay": {
+    "crossing_steps": 1,
+    "erased": true,
+    "held": 2,
+    "replayed_on_dead": 2
+  },
+  "rotating": {
+    "checks": {
+      "equations": 40,
+      "length_0": 552,
+      "length_1": 737,
+      "length_2": 2437,
+      "length_3": 5828,
+      "length_4": 602,
+      "length_5": 1389,
+      "sampled": 1313,
+      "shielded": 9143,
+      "specializations": 2437,
+      "starts": 2700,
+      "under_r": 80
+    },
+    "seed": 181226
+  },
+  "words": {
+    "images": 1788,
+    "parallel_targets": 2740,
+    "templates": 447
+  }
+}
