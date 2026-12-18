@@ -1,0 +1,20 @@
+{
+  "alarms": {
+    "orders": 40,
+    "positive_maximal": 119920
+  },
+  "names": {
+    "reaches_cycle": 1422,
+    "tables": 1728,
+    "words": 34560
+  },
+  "operations": {
+    "associative": 122,
+    "branch_solutions": 49390,
+    "branch_systems": 37310,
+    "commutative": 70,
+    "constant_choices_with_fixed_translations": 65,
+    "counterexamples_without_fixed_translations": 23,
+    "inverse_rows": 160
+  }
+}
