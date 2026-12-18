@@ -1,4 +1,4 @@
-# Moving whole rows through bounded β reductions
+# Moving whole rows from shared β expansions
 
 18 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7840633060) · [Two combs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7840921033) · [Carrier count](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7840983935) · [Single steps](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7841503338) · [Review](../reviews/shifted-arguments.md)
 
@@ -9,9 +9,9 @@ Here is a λ example replacing the abstract array in the [carrier proof §7](for
 * at least 2^m distinct setup positions, with isomorphic forward cones reaching **the same actual pop** in one finite segment,
 * height 2m+n+2−i just before the corresponding ordinary activation,
 * exactly 2i + m(3n+7) + 6m(m−1) actual carriers in its ordinary prefix,
-* one comparison for each row using at most 99 single β steps per arm, after explicitly factoring the two programs at that row.
+* one comparison per row, each from its **own shared β expansions** of the same two raw programs, with at most 99 single β steps from an expansion to the common reduct.
 
-Thus m=n and i near n/2 give exponential multiplicity and quadratic carrier count. The shifts can also be repeated at any row. The calculation keeps every retained push and pop pair, lookup owner and ordered list of uses. There is no bound on the *number* of deleted visits, only their consecutive run length.
+Thus m=n and i near n/2 give exponential multiplicity and quadratic carrier count. The positions belong to one actual raw machine run. The shifts compose as partial maps of that run, with no single conversion path assumed to do all the shifts. They can be repeated at any row. The calculation keeps every retained push and pop pair, lookup owner and ordered list of uses. There is no bound on the *number* of deleted visits, only their consecutive run length.
 
 **Scope.** This is a test of what one can infer just from those projection and counting data. The comparisons use larger contexts that consume the two different terms, with literal copies on both sides of the selected occurrence. They allow a different initial factoring for each row. They do not arise from a single comparison between the closed solutions, localized at successively deeper unrollings. The operator here has infinitely many fixed classes. No conclusion of [the finite-count test](forwarded-arguments.md#2-the-quantitative-test) is contradicted.
 
@@ -124,7 +124,7 @@ To reach the centre of a row, P supplies the unmarked I. The left comb forwards 
 
     2m+n+2−i,             2i + Σ_{j=0}^{m−1} (1+3(n+2+4j)).
 
-Restoring the chosen X at the centre gives the same outer history and, at the i-th setup, the two extra setup frames. An ambient frame transferring the marked continuation can remain pending while a whole earlier cell runs. The many moving positions of §4 therefore do not each pay for a new transfer of the chosen activation.
+Restoring the chosen X at the centre gives the same outer history and, at the i-th setup, two extra pending frames. They are pending at the endpoint, so neither counts as a carrier of its operator. In the guarded trace we can also mark the actual operator half at that setup. The total then has **7i** in place of 2i. In each preceding level it travels in the argument for d (the right half, possibly through aliases), in the two ordinary arguments for z and the consumed I, and in exactly four gate payloads. Those are the outer application gate, the gate on the f abstraction, the gate on f z and the gate on z. The λz guard precedes substitution of the marked operand, and the f guard does not contain it. Tag operands do not contain the chosen copy. The final chain of d lookups adds no pushes. At i=0 the initial operator is the left half and needs none of those transfers. An ambient frame transferring the marked continuation can remain pending while a whole earlier cell runs. The many moving positions of §4 therefore do not each pay for a new transfer of the chosen activation.
 
 ## 6. What remains
 

@@ -264,6 +264,26 @@ def verify_view(a, steps, src):
     return a, mapping, longest
 
 
+def verify_direct(m, n, q, t, a, common, projected):
+    # Reduce the *raw* copies too. Only disjoint sites share a round here.
+    selected, rotate = pieces(m, n, q, t)
+    paths = [[p+x for x in path_to_base(key)] for key, addrs in selected.items()
+             for p in addrs]
+    rounds = [{v[j] for v in paths if j < len(v)} for j in range(max(map(len, paths)))]
+    rounds.append({rotate})
+    before, words = Run(a), names(a)
+    for redexes in rounds:
+        a, words, _ = step(a, words, redexes)
+    assert a == common
+    offset = 0
+    for kept, at in zip(projected, Run(common).addr, strict=True):
+        path = words[at]
+        assert tuple(before.addr[offset:kept+1]) == path
+        offset = kept+1
+    assert offset == len(before.addr)
+    return sum(map(len, rounds))
+
+
 def armtable(m, n, q):
     answers, shifts, stats, codes = [], [], Counter(), []
     for t in "au":
@@ -277,6 +297,8 @@ def armtable(m, n, q):
         back = {vv: v for v, vv in plain_map.items()}
         assert set(target_map.values()) <= back.keys()
         shifts.append([back[v] for v in target_map.values()])
+        raw_cost = verify_direct(m, n, q, t, raw_expr, common, shifts[-1])
+        stats["max_raw_steps"] = max(stats["max_raw_steps"], raw_cost)
         stats["augmented_visits"] += len(src.addr)
         stats["common_visits"] += len(target_map)
         stats["largest_deletion"] = max(stats["largest_deletion"], skip)
@@ -374,7 +396,18 @@ def carrier_test(m, n, i):
     expected = 2*i + sum(1 + 3*(n+2+4*j) for j in range(m))
     assert len(marked) == expected
     assert src.heights[v] == 2*m+n+2-i
+    # Follow the actual i-th half on the central leaf of the full program.
+    raw_run = Run(program(m, n, "a"))
+    chosen = d_call(raw_run, p, i)
+    real = backtrack(raw_run, chosen)
+    assert raw_run.heights[chosen] == src.heights[v]+2
+    assert len(real) == expected + 5*i
+    entering = raw_run.addr.index(p)
+    assert src.addr[entering] == p
+    assert {f: b for f, b in real.items() if f < entering} == {
+        f: b for f, b in marked.items() if f < entering}
     return dict(rows=m, identities=n, level=i, carriers=len(marked),
+                guarded_carriers=len(real),
                 height=src.heights[v], visits=v)
 
 
