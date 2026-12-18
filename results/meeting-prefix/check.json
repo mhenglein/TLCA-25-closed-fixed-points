@@ -1,0 +1,40 @@
+{
+  "call_nodes": 427,
+  "reductions": {
+    "successive": [
+      592,
+      1184,
+      1776
+    ],
+    "under_binders": [
+      592,
+      1184,
+      1776
+    ]
+  },
+  "arithmetic": {
+    "parameters": 4896,
+    "projections": 8544,
+    "strict": 154766
+  },
+  "late": [
+    {
+      "padding": 11,
+      "first_split": 24,
+      "depth": 45,
+      "threshold": 56
+    },
+    {
+      "padding": 53,
+      "first_split": 87,
+      "depth": 108,
+      "threshold": 161
+    },
+    {
+      "padding": 123,
+      "first_split": 4096,
+      "depth": 4117,
+      "threshold": 4240
+    }
+  ]
+}
