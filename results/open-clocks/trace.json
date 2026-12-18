@@ -1,0 +1,8 @@
+{
+  "contractions": 2088,
+  "delayed unfoldings": 72,
+  "literal stream joins": 21,
+  "plain joins": 4,
+  "plain unfoldings": 48,
+  "prints": 42
+}
