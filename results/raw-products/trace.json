@@ -1,0 +1,29 @@
+{
+  "monoids": {
+    "2": {
+      "monoids": 1,
+      "power_tests": 2,
+      "variable_idempotents": 0
+    },
+    "3": {
+      "monoids": 3,
+      "power_tests": 9,
+      "variable_idempotents": 1
+    },
+    "4": {
+      "monoids": 19,
+      "power_tests": 76,
+      "variable_idempotents": 16
+    },
+    "5": {
+      "monoids": 255,
+      "power_tests": 1275,
+      "variable_idempotents": 324
+    }
+  },
+  "presentations": {
+    "collapsed": 645,
+    "starts": 81900,
+    "tables": 5460
+  }
+}
