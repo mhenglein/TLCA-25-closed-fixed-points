@@ -1,0 +1,30 @@
+{
+  "diagnostic": {
+    "edges": 23342,
+    "full_rounds": 12,
+    "one_argument_endpoints": 13,
+    "states": 6811
+  },
+  "patterns": {
+    "edges": 412,
+    "starts": 48,
+    "states": 272
+  },
+  "saturation": {
+    "normal_tests": 18657,
+    "preserved_steps": 7093,
+    "terms": 3822
+  },
+  "transport_rounds_and_nodes": [
+    [
+      3,
+      3,
+      33
+    ],
+    [
+      3,
+      4,
+      75
+    ]
+  ]
+}
