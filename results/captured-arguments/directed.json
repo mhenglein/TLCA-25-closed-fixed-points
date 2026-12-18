@@ -1,0 +1,20 @@
+{
+  "activated": 39,
+  "activation_steps": 232494,
+  "boxed": 120,
+  "ignored": 1383,
+  "inputs": 24,
+  "late_visible_rejected": 1,
+  "live": 29250,
+  "max_exhaustion": 140,
+  "moving_pairs": 11,
+  "nonliteral": 28,
+  "outside_changed": 8,
+  "segments": 7770,
+  "tree_nodes": 6747,
+  "trees": 13,
+  "triangles": 240,
+  "unsafe_applications": 2,
+  "visits": 74446,
+  "witnesses": 240
+}
