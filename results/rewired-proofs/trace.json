@@ -1,0 +1,13 @@
+{
+  "arity 0 supplies and openings": 4,
+  "arity 1 supplies and openings": 24,
+  "arity 2 supplies and openings": 108,
+  "arity 3 supplies and openings": 432,
+  "arity 4 supplies and openings": 1620,
+  "arity 5 supplies and openings": 5832,
+  "contractions checked both ways": 8594,
+  "damaged Omega free heads": 170,
+  "outside unfoldings": 3,
+  "prefix steps without literal Omega": 81,
+  "register states": 35
+}
