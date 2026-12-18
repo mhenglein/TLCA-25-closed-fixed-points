@@ -1,0 +1,12 @@
+{
+  "raw_steps": 6366,
+  "unique_steps": 1648,
+  "raw_branches": 104,
+  "open_joins": 8,
+  "closed_joins": 40,
+  "literal_restores": 8,
+  "delayed_packets": 64,
+  "packet_supplies": 672,
+  "eta_labels": 54,
+  "constant_labels": 9
+}
