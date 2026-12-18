@@ -11,6 +11,8 @@
 * **Limits of the computability argument.** A change of halting time changes the syntax of the input program. The specification is a total computable bound on all texts, required to be correct only under the indicated promise. On halting the finite-count variant also needs an operator of the chosen count. We have no such operator above one. The unconditional injection example uses G z=Ω z. The separate complete collision problem uses the [certified systems proof](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/7eb71ed61b0afbcdc5c53d0781356755fc48c89d/notes/normal-programs.md) and its distinct family of solutions. Neither argument assumes a bound on how fast a printed term reaches a normal form.
 * **Common fixed value.** Even on halting, eventual independence of s need not make the open power constant in x. Only closed fillings identify the initial argument of J with the default under J. Nor can the absence of s be inferred by testing closed states. The every-reduct property of the specific forest is used with a free s.
 
+* **Further independent objections.** The application to arbitrary repeated x at *all* powers uses the symmetric common-k argument, not one-source recoloring. The raw-label transfer uses the inverse map on fixed points, not cancellation of a suffix. We made both implications explicit, and distinguished the closed coefficient of the supplied fixed value from the free-input coefficients of the open layout. No threshold or theorem changed.
+
 ## Reproduction
 
 From the repository root with Python 3.12.5 and Lean 4.33.1.
