@@ -1,0 +1,7 @@
+{
+  "contractions": 6203,
+  "displayedFields": 15,
+  "frontBackEntries": 6,
+  "rotations": 98,
+  "stackWords": 127
+}
