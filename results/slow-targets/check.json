@@ -1,0 +1,81 @@
+{
+  "restart": [
+    {
+      "n": 2,
+      "starting_phases": 5
+    },
+    {
+      "n": 3,
+      "starting_phases": 7
+    },
+    {
+      "n": 7,
+      "starting_phases": 15
+    },
+    {
+      "n": 12,
+      "starting_phases": 25
+    }
+  ],
+  "first_block_or_past_five": {
+    "0": 165,
+    "1": 489,
+    "2": 180,
+    "3": 9,
+    "6": 7
+  },
+  "path_histories": [
+    {
+      "steps": 5,
+      "identities": 5,
+      "dummies": 1
+    },
+    {
+      "steps": 9,
+      "identities": 9,
+      "dummies": 1
+    },
+    {
+      "steps": 25,
+      "identities": 25,
+      "dummies": 1
+    },
+    {
+      "steps": 101,
+      "identities": 101,
+      "dummies": 1
+    }
+  ],
+  "copies": {
+    "a_length": 14,
+    "d_length": 21,
+    "e": 1,
+    "j": 9,
+    "e_copies": [
+      6,
+      19,
+      22,
+      23
+    ],
+    "e_at_j": [
+      "R",
+      "R",
+      "A"
+    ],
+    "projections": [
+      [
+        "R6",
+        "R22",
+        "A22"
+      ],
+      [
+        "R23",
+        "R19",
+        "A19"
+      ]
+    ],
+    "same_binder_pairs": 2,
+    "same_labelled_endpoint": true
+  },
+  "price_cases": 105392
+}
