@@ -1,0 +1,66 @@
+{
+  "endless_prefix": [
+    1,
+    27,
+    94,
+    220,
+    423,
+    721
+  ],
+  "local_state": {
+    "normal_wrappers": 3,
+    "prefix_stages": 24
+  },
+  "positive_time": [
+    {
+      "cutoff": 28,
+      "finish_after_development": 33,
+      "fresh_suffix": 20,
+      "m": 1,
+      "operator_size": 281,
+      "prefix": [
+        1
+      ],
+      "reveal_rounds": 2
+    },
+    {
+      "cutoff": 128,
+      "finish_after_development": 66,
+      "fresh_suffix": 49,
+      "m": 2,
+      "operator_size": 285,
+      "prefix": [
+        1,
+        38
+      ],
+      "reveal_rounds": 2
+    },
+    {
+      "cutoff": 320,
+      "finish_after_development": 99,
+      "fresh_suffix": 78,
+      "m": 3,
+      "operator_size": 289,
+      "prefix": [
+        1,
+        38,
+        138
+      ],
+      "reveal_rounds": 2
+    },
+    {
+      "cutoff": 633,
+      "finish_after_development": 132,
+      "fresh_suffix": 107,
+      "m": 4,
+      "operator_size": 293,
+      "prefix": [
+        1,
+        38,
+        138,
+        330
+      ],
+      "reveal_rounds": 2
+    }
+  ]
+}
