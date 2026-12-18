@@ -1,0 +1,38 @@
+{
+  "cycles": [
+    {
+      "arity": 6,
+      "period": 1,
+      "readings": 9,
+      "right_rounds": 7,
+      "supplies": 9,
+      "word_length": 1
+    },
+    {
+      "arity": 9,
+      "period": 2,
+      "readings": 12,
+      "right_rounds": 10,
+      "supplies": 24,
+      "word_length": 2
+    },
+    {
+      "arity": 9,
+      "period": 3,
+      "readings": 12,
+      "right_rounds": 10,
+      "supplies": 12,
+      "word_length": 1
+    }
+  ],
+  "peak": [
+    1,
+    1,
+    1
+  ],
+  "plain_hits": 5,
+  "schedules": {
+    "avoiding_suffix_extra": 6464,
+    "cuts": 51456
+  }
+}
