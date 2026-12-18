@@ -1,5 +1,7 @@
 # Two maps squaring to the same constant
 
+**Update, 18 December 2026.** [A constant diagonal §4](switch-perturbation.md#4-all-cycles-of-the-switching-system) settles the raw case in §§3–4. The negative test holds for arbitrary controls, including all positive return times. Together with the positive test this gives a full dichotomy for the family of §2. The unrestricted reduction of §1 is separate.
+
 15 December 2026 · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7752149738) · [External switching](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7752184574) · [Graph criterion](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7752214070) · [Reduction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7752258081) · [Interpolation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7752293275) · [Review](../reviews/switching-rows.md)
 
 Work on all closed terms modulo β alone. Write ST for composition when discussing a product of maps, so (ST)(x) = S(T(x)). The following conditions on two closed maps U,V and a point k are compatible with **every** periodic action of a closed term on the product UV.
