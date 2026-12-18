@@ -1,0 +1,30 @@
+{
+  "forest": {
+    "trees": 3873,
+    "raw_classes": 174,
+    "padded_classes": 127
+  },
+  "axes": 153,
+  "graphs": [
+    {
+      "n": 1,
+      "graphs": 2,
+      "cyclic": 1
+    },
+    {
+      "n": 2,
+      "graphs": 16,
+      "cyclic": 13
+    },
+    {
+      "n": 3,
+      "graphs": 512,
+      "cyclic": 487
+    },
+    {
+      "n": 4,
+      "graphs": 65536,
+      "cyclic": 64993
+    }
+  ]
+}
