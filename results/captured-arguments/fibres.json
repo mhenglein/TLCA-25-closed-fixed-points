@@ -1,0 +1,60 @@
+{
+  "assembly": {
+    "after_release": 54,
+    "guarded": 18,
+    "longest_first_binder": 733,
+    "pending": 270,
+    "rotations": 9,
+    "visited": 117
+  },
+  "switch": {
+    "columns": [
+      "turn",
+      "rounds",
+      "depth",
+      "syntax_size"
+    ],
+    "samples": [
+      [
+        0,
+        33,
+        0,
+        224469
+      ],
+      [
+        1,
+        46,
+        46,
+        17671641
+      ],
+      [
+        2,
+        59,
+        105,
+        1086735200
+      ],
+      [
+        3,
+        72,
+        177,
+        80429037869
+      ],
+      [
+        4,
+        85,
+        262,
+        6997338795642
+      ],
+      [
+        5,
+        98,
+        360,
+        699733893933209
+      ]
+    ],
+    "steps": {
+      "increment": 13,
+      "initial": 33
+    }
+  }
+}
