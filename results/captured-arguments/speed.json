@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "address_length": 22,
+    "advanced": 425,
+    "direct": 710,
+    "graph_delay": 22,
+    "graph_edges": 7608,
+    "graph_prices": 15686,
+    "max_events": 22,
+    "max_jump": 9,
+    "non_direct": 6,
+    "pending": 2039,
+    "pops": 172464,
+    "returns": 716,
+    "shrinking": 706
+  },
+  "extra_parents": [
+    [],
+    [
+      0
+    ],
+    [],
+    [
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    []
+  ],
+  "rates": {
+    "checks": {
+      "exhaustive": 1114,
+      "layers": 19274,
+      "pops": 165596,
+      "price_checks": 8334,
+      "realizations": 294,
+      "traces": 1408
+    },
+    "width_sizes": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 6,
+      "5": 10,
+      "7": 18,
+      "12": 46,
+      "17": 96
+    }
+  }
+}
