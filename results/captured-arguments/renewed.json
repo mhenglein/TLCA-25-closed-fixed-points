@@ -1,0 +1,46 @@
+{
+  "projection": {
+    "cores": 107,
+    "dead_positions": 3,
+    "deleted": 185350,
+    "edges": 206546,
+    "parallel": 11337,
+    "passes": 17,
+    "removed_slots": 36,
+    "survivors": 257477
+  },
+  "queue": [
+    {
+      "period": 2,
+      "slot": 3,
+      "steps": 6
+    },
+    {
+      "period": 3,
+      "slot": 4,
+      "steps": 7
+    },
+    {
+      "period": 4,
+      "slot": 5,
+      "steps": 8
+    },
+    {
+      "period": 7,
+      "slot": 8,
+      "steps": 11
+    },
+    {
+      "period": 12,
+      "slot": 13,
+      "steps": 16
+    }
+  ],
+  "sharp": {
+    "cuts": 141,
+    "diagonal": 656,
+    "forbidden": 1623,
+    "fractions": 32,
+    "prices": 564
+  }
+}
