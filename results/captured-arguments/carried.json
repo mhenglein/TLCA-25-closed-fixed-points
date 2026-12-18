@@ -1,0 +1,55 @@
+{
+  "control": {
+    "edges": 86,
+    "eligible_roots": 756,
+    "first_charge": 3,
+    "half_delay": 2,
+    "label_tests": 4,
+    "layers_tested": [
+      0,
+      1,
+      2
+    ],
+    "masks": {
+      "all_fields": 158,
+      "contractions": 5,
+      "masks": 1424,
+      "max_leaves": 3,
+      "moves": 9320,
+      "shapes": 158,
+      "still_missing": 8046
+    },
+    "old_child_rounds": 2,
+    "shield_checks": 16,
+    "swap_terms": 54,
+    "transposition_steps": 11
+  },
+  "pending": {
+    "positions": {
+      "dead_crossing": 16,
+      "erased": 806,
+      "proper_checks": 4858,
+      "spine_0": 230,
+      "spine_1": 239,
+      "spine_2": 682,
+      "spine_3": 1812,
+      "spine_4": 990,
+      "spine_5": 709,
+      "spine_6": 378,
+      "starts": 964,
+      "two_live": 940
+    },
+    "scheduled_developments": 103,
+    "seed": 181225,
+    "trace_steps": 818
+  },
+  "substitution": {
+    "contractions": 936,
+    "images": 1788,
+    "max_nodes": 7,
+    "nonrigid_and_overlap_controls": true,
+    "parallel": 2740,
+    "repeated_state": 194,
+    "templates": 447
+  }
+}
