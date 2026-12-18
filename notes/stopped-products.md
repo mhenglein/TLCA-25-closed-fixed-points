@@ -2,6 +2,8 @@
 
 18 December 2026 · [Plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7844880565) · [Finite test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7845183694) · [One intervening term](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7845289225) · [Checks](../reviews/stopped-products.md)
 
+**Update, 18 December 2026.** [Tree presentation §4](tree-presentation.md#4-the-raw-product-and-the-stop) proves that the actual fair printer must stop. Its finite support therefore does contain a shortcut by the test below. The argument uses the full return rule in the hypothetical case of no stop. The original investigation follows.
+
 In the [raw word construction](raw-products.md#1-a-ground-presentation-with-a-closed-return) with only the monoid rules, stop adding links at the first proof that the empty word and the zero have equal labels. Can we exclude such a proof by evaluating the finite table?
 
 * One can compare two labels through **one arbitrary intervening program**, even a divergent one, at two different reducts. At price k the two lists still match using letter comparisons at strictly smaller prices. We synchronize expansions from a common source. Just forming a new common target loses the bound.

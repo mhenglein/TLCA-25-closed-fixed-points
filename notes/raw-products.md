@@ -2,6 +2,8 @@
 
 18 December 2026 · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7837087014) · [Unit test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7837373424) · [Classifiers](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-7837516491) · [Review](../reviews/raw-products.md)
 
+**Update, 18 December 2026.** [Tree presentation §4](tree-presentation.md#4-the-raw-product-and-the-stop) settles the question below for this implementation. Even the singleton instances of the return rule give two independent readings at every pin. All d(w) coincide. The conditional tests below are preserved as originally investigated.
+
 We can impose a retraction and a commutative monoid operation using all closed terms directly. Does zero stay different from the unit, and can they be the only idempotents? A positive answer to both questions for one presentation would [give the whole spectrum](finite-joins.md#2-from-finitely-many-idempotents-to-every-count).
 
 * There is an exact test by marking letters. Collapse has a finite witness. To exhaust the idempotents one must also show that each proved idempotent has a forced bit in all Boolean evaluations.
