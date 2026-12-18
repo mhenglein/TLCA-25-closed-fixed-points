@@ -12,6 +12,8 @@
 * **Flattening and periods.** An auxiliary layer does not take a fresh time step. Rotating the tag at every edge of the flat graph could give a proper divisor of the intended period after eliminating the auxiliaries. Only the original dependencies contribute, including eliminated assignment edges. An assignment cycle by itself admits arbitrary constant solutions and need not admit all periods. The separate limit on periods is necessary.
 * **Impact.** These results exclude an entire form of feedback for producing a finite count above one. Neither the all-systems count nor row injectivity assumes an effective test for β-inequality. The gap for arbitrary F remains the existence of a usable rank or an equivalent way to exclude all costly hits. A uniform width bound on ordinary reductions is not used.
 
+An independent read of §§3–5 found no graph counterexample. The proof now states the binder calculation for marked variables separately from arbitrary marked constants. It specifies the exact phase on an auxiliary and an assignment, with a nested example. These clarifications do not change the hypotheses of the checks.
+
 ## Tests
 
 From the repository root using Python 3.12.5 and Lean 4.33.1.
