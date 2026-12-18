@@ -1,0 +1,26 @@
+{
+  "bounds": "finite syntax checks only",
+  "binary operations -> partial restrictions": {
+    "4": 48,
+    "5": 50,
+    "6": 63,
+    "8": 73,
+    "16": 81
+  },
+  "checked": {
+    "different-default joins": 15,
+    "distinct stream defaults": 3,
+    "equal parameter joins": 3,
+    "extra edges": 1767,
+    "joins": 256,
+    "literal word actions": 180,
+    "nonidentity beta edges": 876,
+    "pending binder histories": 540,
+    "period queries": 186,
+    "polynomial evaluations": 156,
+    "positive joins": 109,
+    "seed prefix": 49,
+    "unequal parameter drifts": 360,
+    "words with suffix test": 1020
+  }
+}
