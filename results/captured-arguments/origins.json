@@ -1,0 +1,53 @@
+{
+  "codes": {
+    "edges": 1014,
+    "inputs": 715,
+    "residues": 1620,
+    "rounds": 1130,
+    "simulated_beta": 394
+  },
+  "controls": {
+    "copied": {
+      "copy": 9,
+      "edges": 28,
+      "erase": 0,
+      "exteriors": 14,
+      "targets": 5600,
+      "terms": 140
+    },
+    "erased": {
+      "copy": 15,
+      "edges": 38,
+      "erase": 3,
+      "exteriors": 18,
+      "targets": 13760,
+      "terms": 180
+    },
+    "plain": {
+      "copy": 0,
+      "edges": 8,
+      "erase": 0,
+      "exteriors": 6,
+      "targets": 1040,
+      "terms": 60
+    },
+    "under": {
+      "copy": 9,
+      "edges": 28,
+      "erase": 0,
+      "exteriors": 14,
+      "targets": 5600,
+      "terms": 140
+    }
+  },
+  "delayed": {
+    "change_and_advance": 435,
+    "parallel_targets": 1334,
+    "pending": 232
+  },
+  "replay": {
+    "max_size": 529,
+    "paths": 15,
+    "steps": 975
+  }
+}
