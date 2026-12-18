@@ -1,0 +1,19 @@
+{
+  "ground_closure": {
+    "forced_new_answer_equality": 354,
+    "prefixes": 5832,
+    "swap_comparisons": 104976
+  },
+  "monomial": {
+    "distinct_first_hits": 201,
+    "distinct_paired_hits": 513,
+    "formulas": 528
+  },
+  "stream": {
+    "contractions": 2245,
+    "depth": 6,
+    "pending_sources": 180,
+    "seed_edits": 213,
+    "states_including_last": 532
+  }
+}
