@@ -1,0 +1,133 @@
+{
+  "histories": {
+    "all_turns": 38730,
+    "root_turns": 7729,
+    "trees": [
+      3,
+      9,
+      54,
+      405,
+      3402
+    ]
+  },
+  "literal": {
+    "arity": {
+      "A": [
+        [
+          7,
+          "D"
+        ],
+        [
+          6,
+          "other"
+        ],
+        [
+          7,
+          "other"
+        ],
+        [
+          6,
+          "other"
+        ],
+        [
+          5,
+          "other"
+        ],
+        [
+          4,
+          "other"
+        ],
+        [
+          3,
+          "other"
+        ],
+        [
+          2,
+          "other"
+        ],
+        [
+          1,
+          "other"
+        ]
+      ],
+      "U": [
+        [
+          6,
+          "D"
+        ],
+        [
+          5,
+          "other"
+        ],
+        [
+          6,
+          "other"
+        ],
+        [
+          5,
+          "other"
+        ],
+        [
+          4,
+          "other"
+        ],
+        [
+          3,
+          "other"
+        ],
+        [
+          2,
+          "other"
+        ],
+        [
+          1,
+          "other"
+        ]
+      ],
+      "Z": [
+        [
+          8,
+          "other"
+        ],
+        [
+          7,
+          "other"
+        ],
+        [
+          6,
+          "other"
+        ],
+        [
+          5,
+          "other"
+        ],
+        [
+          4,
+          "other"
+        ],
+        [
+          3,
+          "other"
+        ],
+        [
+          2,
+          "other"
+        ],
+        [
+          1,
+          "other"
+        ]
+      ]
+    },
+    "live_x_one_input": [
+      2,
+      10,
+      68
+    ],
+    "payloads": 5
+  },
+  "timing": {
+    "first_branch_only_would_lose": 228,
+    "splits": 6561
+  }
+}
