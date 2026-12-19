@@ -1,0 +1,74 @@
+# Size-10 closed normal operators left undecided by
+#   python3 experiments/small-census/census.py --max-size 10 --fp-size 8 --proposed
+# See notes/small-census.md. Size: |x| = 1, |λM| = 1 + |M|, |M N| = 1 + |M| + |N|.
+#
+# 59 operators with no certificate:
+λx y z u v.y (x x)
+λx y z u.u (x (λv.y))
+λx y z u.z (x (λv.y))
+λx y z u.y (λv.x x)
+λx y z u.y (x (λv.v))
+λx y z u.y (x (λv.x))
+λx y z.z (λu.x (λv.y))
+λx y z.z (x (λu v.y))
+λx y z.z (x z x)
+λx y z.z (x x x)
+λx y z.y (λu v.x x)
+λx y z.y (λu.x (λv.v))
+λx y z.y (λu.x (λv.x))
+λx y z.y (y (x x))
+λx y z.y (x (λu v.u))
+λx y z.y (x (λu v.x))
+λx y z.y (x (y y))
+λx y z.y (x (y x))
+λx y z.y (x (x y))
+λx y z.y (x (x x))
+λx y z.y (x y x)
+λx y z.y y (x x)
+λx y z.y x (x x)
+λx y z.y (x x) y
+λx y z.y (x x) x
+λx y.y (λz u v.x x)
+λx y.y (λz u.x (λv.v))
+λx y.y (λz u.x (λv.x))
+λx y.y (λz.y (x x))
+λx y.y (λz.x (λu v.u))
+λx y.y (λz.x (λu v.x))
+λx y.y (λz.x (y y))
+λx y.y (λz.x (y x))
+λx y.y (λz.x (x y))
+λx y.y (λz.x y x)
+λx y.y (λz.x x y)
+λx y.y (y (λz.x x))
+λx y.y (y (x (λz.x)))
+λx y.y (x (λz u v.z))
+λx y.y (x (λz u v.x))
+λx y.y (x (λz.y x))
+λx y.y (x (λz.x y))
+λx y.y (x (y (λz.y)))
+λx y.y (x (y (λz.x)))
+λx y.y (x (x (λz.y)))
+λx y.y (x y (λz.y))
+λx y.y (x y (λz.x))
+λx y.y (x (λz.y) x)
+λx y.y (x (λz.x) y)
+λx y.y y (λz.x x)
+λx y.y x (λz.x x)
+λx y.y x (x (λz.y))
+λx y.y x (x (λz.x))
+λx y.y (λz.x) (x x)
+λx y.y (x x) (λz.x)
+λx y.y (λz.x x) x
+λx y.y (x (λz.y)) x
+λx y.y (x (λz.x)) y
+λx y.y (x (λz.x)) x
+#
+# 7 operators with a normal fixed point, hence one or infinitely many
+# classes by Intrigila and Biasone, but not yet which:
+λx y.y (λz.x (x x))    normal fixed point λx.x (λy z.z z)
+λx y.y (λz.x x x)    normal fixed point λx.x (λy z.z z)
+λx y.y (x x (λz.y))    normal fixed point λx.x (λy z.y)
+λx y.y (x x (λz.x))    normal fixed point λx.x (λy z.y)
+λx y.y (λz.y) (x x)    normal fixed point λx.x (λy.x) (λy.y)
+λx y.y (x x) (λz.y)    normal fixed point λx.x (λy.y) (λy.x)
+λx y.y (λz.x x) y    normal fixed point λx.x (λy z.z) x
