@@ -23,6 +23,12 @@ If both hold, no reduction from these iterates erases anything, so every iterate
 - Without the two erasing controls, which have one class, **33 are left** relative to this collection of tests.
 - For each of the 33, the last flow test the script tries fails because a vacuous binder reaches an operator.
 
+**Update (#163).**
+- [witness-flow](witness-flow.md) replaces the exclusion of erasure by a witness analysis. It settles 17 of these 33.
+- [five-erasing-calls](five-erasing-calls.md) settles four more by hand.
+- The 12 left are listed in [witness-flow §6](witness-flow.md#6-the-16-that-wit-leaves).
+- The count of 33 below is unchanged, as a statement about the tests of this note.
+
 Further results:
 - INJ settles 40 of the 57 abstraction-argument operators of #159.
 - It settles both size-11 operators that [small-census §4](small-census.md#4-the-two-operators-beyond-the-automated-certificates) settled by hand.
@@ -271,6 +277,8 @@ The 7 without a certificate in the first row are the two erasing controls and th
 At size 13, every operator still without a certificate erases somewhere. In each, the last flow test tried fails only because a vacuous abstraction reaches an operator position. In all five of §3 the erased argument is a copy of the input, and another copy survives.
 
 So the next step is an erasure analysis: it would allow an erasing step when the input still occurs in the rest of the term.
+
+*Answered in part by [witness-flow](witness-flow.md):* instead of tracking erased arguments, it shows that every term at the top or in an operand keeps a free variable.
 
 **Next question:** can the flow test track which erased arguments leave a copy of the input behind? For example, annotate the analysis with "contains a" and accept a vacuous operator when a copy survives at the redex. How many of the 33 would that settle?
 
