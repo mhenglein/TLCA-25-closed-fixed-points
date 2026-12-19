@@ -22,16 +22,16 @@ open: [unsettled-13.txt](../experiments/small-census/unsettled-13.txt). Earlier 
   replays agrees with direct normalization of the first iterates.
 - The cross-check gives two of the remaining 126 exactly one class. In λx y.y y (x (λz u.z z)) and
   λx y.y (λz u.z z) (x x), the terms F² p and F² I have a common reduct, so F² is constant. The
-  census tests erasure only for affine bodies.
-- So 124 operators of size 13 have no count yet. In 60 of them some iterate Fⁿ p with n ≤ 4 has no
-  normal form within the bounds, 57 apply x to an abstraction, and the iterates of the other 7
-  outgrow the bounds of the template. A closed normal operator of size 13 with a finite count above
-  one would be among these 124.
+  census tests erasure only when x occurs at most once and every inner binder is affine.
+- So 124 operators of size 13 remain without a certificate. In 60 of them some iterate Fⁿ p with
+  n ≤ 4 has no normal form within the bounds, 57 apply x to an abstraction, and the iterates of the
+  other 7 outgrow the bounds of the template. A closed normal operator of size 13 with a finite
+  count above one would be among these 124.
 
 ## 1. Counts
 
 The census ran unchanged with the settings of size 12, `--fp-size 8 --proposed`, in ten shards of
-36 to 42 minutes each. The template ran with its defaults in ten shards of 4 to 6 minutes. The new
+36 to 42 minutes each. The template ran with its defaults in ten shards of 3.5 to 6 minutes. The new
 option `--open` of `template.py --crosscheck` writes the operators that the census leaves unsettled
 and the template does not certify. With it the script also fails if a census verdict has no
 template line, and it now fails on a census conflict in any case. Through size 12 its output is
@@ -73,8 +73,9 @@ operator gets opposite verdicts.
 
 The two operators are λx y.y y (x (λz u.z z)) and λx y.y (λz u.z z) (x x). The audit test finds a
 common reduct of F² p and F² I by complete developments. Then F² X =β F² I for every X, so every
-fixed point equals F² I. The census misses this because its erasure test C024 needs an affine body,
-and y occurs twice here.
+fixed point equals F² I. The census misses both because its erasure test C024 requires that x occur
+at most once and that every inner binder be affine. In the first operator y and z occur twice, in
+the second x and z.
 
 ## 3. The 124 operators
 
@@ -93,33 +94,39 @@ and the reason the template stops. That gives four groups.
 *Without normal form* means here that normalization stops on these bounds, not a proof of
 divergence.
 
-**F² p without normal form (50).** In all of them every call of x has the same first argument, x
-in 43 and λz.x in 7, so T-SELF of the census transfers the count to G = λa.B[a] M[x := B[a]]. The
-census normalizes G and stops when that fails within its bounds. At size 12 the eight operators of this kind needed the
+**F² p without normal form (50).** In all of them every call of x has the same first argument M, x
+in 43 and λz.x in 7. So T-SELF of the census transfers the count to G = λa.B (M[x := B]), where the
+body of F is B with x M for a. The census normalizes G and stops when that fails within its
+bounds. At size 12 the eight operators of this kind needed the
 [review of §6](../reviews/passive-shapes-12.md#eight-divergent-cases): C002 applied to a head normal
 form of G for two of them, and the [one-zero theorem](one-zero-anchor.md#1-the-tests) for six. The
 same arguments look applicable to part of the 50. In λx y.y y (x x (λz u.y)), for instance,
 B = λy.y y (a (λz u.y)) and B B →β B B (a (λz u.B)), so every value of G is a zero. One reading
-a (λz u.B) has no abstraction reduct at a = Ω but has one at a = λu v w.w. Twelve of the 50 bind three
-variables, like λx y z.y (λu.y y) (x x). Every value of their G is an abstraction, so the one-zero
-theorem does not apply as stated.
+a (λz u.B) has no abstraction reduct at a = Ω but has one at a = λu v w.w. Twelve of the 50 bind
+three variables, like λx y z.y (λu.y y) (x x). Every value of their G is an abstraction, so the
+one-zero theorem does not apply as stated.
 
-**F³ p or F⁴ p without normal form (10).** Nine call x twice with different first arguments, like
-λx y.y (x x) (x (λz.y)) at size 12. There T-EVAL settled the count by unfolding only one of the two
-calls, while the census unfolds every call. The tenth is λx y z.z z (x x (λu.y)).
+**F³ p or F⁴ p without normal form (10).** Nine call x twice: four side by side, like
+λx y.y (x x) (x (λz.y)) at size 12, and five nested, like λx y z.y (λu.y) (x (x z)). For that
+size-12 operator T-EVAL settled the count by unfolding only the call x (λz.y), while the census
+unfolds every call. The tenth, λx y z.z z (x x (λu.y)), calls x once, as x x.
 
 **Abstraction arguments (57).** Each iterate through F⁴ p has a normal form, but x receives an
 abstraction. Each level of the template then needs a slot for a deeper argument, and the search
 stops on the number of slots for 36 of them, on the size of a key for 14, on the step size for 4
-and on a level-1 value for 3. Of the 57, 46 call x once. Several have the form λx y⃗.C[x (Φ y)] of [census §4](small-census.md#4-the-two-operators-beyond-the-automated-certificates),
-with a family Pₖ closed under Φ. In λx y z u.y (x (λv w.y v)), Pₖ = λv w₁…wₖ.a v as for the size-11
+and on a level-1 value for 3. Of the 57, 46 call x once. Several have the form λx y⃗.C[x (Φ y)] of
+[census §4](small-census.md#4-the-two-operators-beyond-the-automated-certificates), with a family
+Pₖ closed under Φ. In λx y z u.y (x (λv w.y v)), Pₖ = λv w₁…wₖ.a v as for the size-11
 operator λx y.y (x (λz u.y z)). In λx y.y (x (λz u v w.y z)), Pₖ = λz u₁…u₃ₖ.a z. Others use their
 own argument twice, as Φ b = λz u.b (b z) in λx y.y (x (λz u.y (y z))), so that the family grows
 quickly. Eleven call x twice, as in λx y.y (x (x (λz u.y z))).
 
 **Fast growth (7).** Six call x inside a call of x, like λx y z.y (x (x z)) (λu.z), and one is
 λx y z.y (z (λu.y)) (x x). Their iterates are normal through F⁴ p, but F⁴ p has 469 to 5,225 nodes,
-and the template stops on its bounds.
+and the template stops on its bounds. With larger bounds (80 slots, 60 rounds, fuel and caps of
+30,000, keys of up to 2,000 nodes) it still certifies none of the seven, and stops on a level-1
+value for four of them. At size 12 the iterates of nested calls also grew quickly, and inductions
+on the form of Fⁿ p in [passive-shapes §6](passive-shapes.md#6-census) settled them.
 
 ## 4. Limits
 
@@ -130,22 +137,22 @@ and the template stops on its bounds.
 - The verdicts rest on the Python implementations of the census and of the template. The template
   certificates rest on [Theorem T](template-iterates.md#3-the-step), which is not yet reviewed. The
   cross-check is independent only for the 136,373 operators that its simple tests decide.
-- This note covers only normal operators. Operators of size 13 with redexes are not covered.
-- By [C006](../research/claims/C006.md) every solution of a finite counterexample generates every
-  closed term, so certificates of this kind cannot by themselves exclude one.
+- Only normal operators of size 13 are covered. Operators with redexes, larger operators and the
+  general finite case of [C006](../research/claims/C006.md) are not.
 
 ## 5. Implications and next question
 
 Every closed β-normal operator through size 12 has one or infinitely many fixed classes. At size 13
 all but 124 of the 138,606 do. If the 124 do as well, a normal operator with a finite count above
-one has size at least 14. Most of the 124 resemble the hand cases of size 12. The first group
-resembles the eight cases settled with T-SELF and the one-zero theorem. The second resembles
-λx y.y (x x) (x (λz.y)), settled with T-EVAL. The third resembles the families of census §4. The
-twelve divergent operators with three binders and the seven of fast growth look new in kind.
+one has size at least 14. Most of the 124 resemble hand cases of sizes 11 and 12. The 38 with two
+binders and no normal F² p resemble the eight settled with T-SELF and the one-zero theorem. The four
+with two calls side by side resemble λx y.y (x x) (x (λz.y)), settled with T-EVAL. The abstraction
+arguments resemble the families of census §4, and the fast growth resembles the nested calls of
+passive-shapes §6. New in kind are the twelve with three binders and no normal F² p, where every
+value of G is an abstraction, and the five nested calls without a normal F³ p or F⁴ p.
 
-**Next question.** Can the hand arguments of size 12 for divergent iterates be checked
-mechanically, how many of the 50 operators of the first group do they settle, and what do the twelve
-with three binders need instead?
+**Next question.** How many of the 50 operators without a normal F² p does a mechanical version of
+the size-12 argument, T-SELF followed by C002 or the one-zero theorem, settle?
 
 ## Commands
 
@@ -164,9 +171,16 @@ python3 experiments/small-census/template.py --crosscheck "$out"/t13-*.tsv \
 diff "$out/open13.txt" experiments/small-census/unsettled-13.txt
 python3 experiments/small-census/xcheck.py "$out"/v13-*.tsv
 python3 experiments/small-census/template.py --describe experiments/small-census/unsettled-13.txt
+python3 experiments/small-census/template.py --describe experiments/small-census/unsettled-13.txt |
+  awk -F'\t' '$5 == "other" {print $1}' | while read -r t; do
+    python3 experiments/small-census/template.py --operator "$t" --max-slots 80 --max-rounds 60 \
+      --fuel 30000 --cap 30000 --key-cap 2000 --base-fuel 30000 --base-cap 30000 --levels 3
+  done
 ```
 
-The census shards take 36 to 42 minutes each and the template shards 4 to 6, on ten cores. Each
+The census shards take 36 to 42 minutes each and the template shards 3.5 to 6, on ten cores. Each
 census file ends with a JSON status `UNKNOWN`, which means no conflict and some operators
 unsettled. The crosscheck ends with `126 operators open after both` and `PASS`, and the diff is
-empty. The cross-check ends with `FAIL 2 disagreements` for the two operators of §2.
+empty. The cross-check ends with `FAIL 2 disagreements` for the two operators of §2. The last loop
+takes about 2.5 minutes, including the description, and prints `no certificate` seven times, with
+the reasons base, base, size, rounds, key size, base and base.
