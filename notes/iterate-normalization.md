@@ -277,6 +277,8 @@ The script only checks finitely many words. For all n, the proof rests on Lemmas
 
 **Next question:** can a script derive the letters of §1 from an operator and check the measure and invariants of §3–§4 for it? Then the census of size 14 could settle nested calls such as x (x z) without a hand proof.
 
+*(19 December 2026: [word-processes](word-processes.md), #167, answers this in part. A script derives the letters and rules for every operator in which x occurs only in nested calls, and for A and B it finds those of §1–§2. Conditions on the rules give Lemma 3 at every level. When no kind repeats along a word, closure at one level bound gives closure at every level. Through size 14 that gives a second route, by Lemma O, to 524 operators that already had one. In A and B the kinds repeat, so Lemma 4 is still the only argument for all levels. Not reviewed.)*
+
 ## Commands
 
 ```sh
