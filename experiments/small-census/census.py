@@ -3,10 +3,14 @@
 
 For every closed beta-normal F up to a size bound, try to certify
   ONE : exactly one closed fixed class, or
-  INF : countably infinitely many closed fixed classes,
-using only theorems already established in the repository:
+  INF : countably infinitely many closed fixed classes.
+
+Certificates from established or reviewed results:
 
   CONST  F = λx.M with x not free in M: every fixed point equals M.
+  GUARD  C023 Guard.Safe: x occurs in the body and every abstraction in
+         it uses its binder or has x free in its body              -> INF
+  ACTIVE active-argument test of reviews/operator-audit.md §2      -> INF
   C002   F =β λx y1..yk. x M1..Mn  (first argument at the head)      -> INF
   C017   F has a λI representative (for normal F: its normal form)   -> INF
   C024   affine body (x at most once, inner binders affine):
@@ -17,15 +21,19 @@ using only theorems already established in the repository:
          (witnesses: normal fixed points found by search, and Curry's Y F;
           a difference is certified by head normal forms, or by a head
           reduction that provably loops)
-
   IB     a normal fixed point exists: one or infinitely many classes
          (Intrigila and Biasone), reported as DICHOTOMY when nothing decides
 
 With --proposed the census also uses the results of notes/small-census.md:
 
-  NEW-P  the input occurs and is never applied                       -> INF
-  NEW-V  the input is applied only to variables other than itself    -> INF
-  T-VAC  F = λx y.M with y vacuous has the count of λw.M[x := λy.w]
+  T-SELF  every call of x has the same first argument M with only x free:
+          S(F) is in bijection with S(G) (same count)
+  T-EVAL  unfolding calls of x gives V with Fix(F) = Fix(λx.V) (same count)
+  VCALL   calls x (N b⃗) replaced by a value V b⃗: |S(F)| >= |S(G)| (INF only)
+  K-INCL  F (λa⃗.y) reduces to λa⃗.M: |S(F)| >= |S(λy.M)| (INF only)
+  T-VAC   F = λx y.M with y vacuous has the count of λw.M[x := λy.w]
+  NEW-P   the input occurs and is never applied                    -> INF
+  NEW-V   the input is applied only to variables other than itself -> INF
 
 Each operator gets every certificate that applies, so contradictory
 certificates (ONE and INF together) are reported as CONFLICT.
@@ -343,6 +351,334 @@ def c024(F, iters, fuel, cap):
 I = ('l', ('v', 0))
 
 
+# ------------------------------------------ further certificates
+
+def guard_safe(t, j):
+    """C023 Guard.Safe: every abstraction uses its binder or has variable j free in its body."""
+    if t[0] == 'v':
+        return True
+    if t[0] == 'l':
+        return (free_in(t[1], 0) or free_in(t[1], j + 1)) and guard_safe(t[1], j + 1)
+    return guard_safe(t[1], j) and guard_safe(t[2], j)
+
+
+def spine_of(t):
+    args = []
+    while t[0] == 'a':
+        args.append(t[2])
+        t = t[1]
+    return t, args[::-1]
+
+
+def rebuild(h, args):
+    for a in args:
+        h = ('a', h, a)
+    return h
+
+
+def unfold_inner(t, depth, body):
+    """Replace an innermost call X N1..Nk with some Ni not a variable other
+    than X by body, or return None if there is no such call."""
+    if t[0] == 'v':
+        return None
+    if t[0] == 'l':
+        r = unfold_inner(t[1], depth + 1, body)
+        return None if r is None else ('l', r)
+    h, args = spine_of(t)
+    if h[0] == 'l':
+        r = unfold_inner(h, depth, body)
+        if r is not None:
+            return rebuild(r, args)
+    for i, a in enumerate(args):
+        r = unfold_inner(a, depth, body)
+        if r is not None:
+            return rebuild(h, args[:i] + [r] + args[i + 1:])
+    if h == ('v', depth) and any(a[0] != 'v' or a == h for a in args):
+        return rebuild(shift(body, depth), args)
+    return None
+
+
+def evaluate(t, body, cfg, limit=6):
+    """Unfold calls of X with a non-variable argument, innermost first, until
+    X is applied only to variables other than itself."""
+    for _ in range(limit):
+        r = unfold_inner(t, 0, body)
+        if r is None:
+            return t
+        t = normalize(r, cfg.fuel, cfg.cap)
+        if t is None:
+            return None
+    return t if unfold_inner(t, 0, body) is None else None
+
+
+def evaluation_closure(F, cfg):
+    """Unfold calls of X in F X until X is applied only to variables, giving
+    V. If unfolding by V instead also returns V, Fix(F) = Fix(λx.V)."""
+    if F[0] != 'l' or not applied_occ(F[1], 0):
+        return None
+    U = F[1]
+    V = evaluate(U, U, cfg)
+    if V is None or V == U or evaluate(U, V, cfg) != V:
+        return None
+    return ('l', V)
+
+
+def active_test(G):
+    """Active-argument test of reviews/operator-audit.md §2 for a closed
+    normal G = λx y1..ym.T with T headed by some y_j and x free in T.
+    A starts with the positions i whose y_i has an operand in T. At every
+    maximal call x U1..Uk, each U_i with i <= k in A must have no leading
+    binder, and its head must be a variable bound inside T, a y_h (then h
+    joins A), or x supplied with at least m arguments. Passing implies
+    infinitely many fixed classes."""
+    if G[0] != 'l':
+        return False
+    T, m = G[1], 0
+    while T[0] == 'l':
+        T, m = T[1], m + 1
+    head = spine_of(T)[0]
+    if not free_in(T, m) or head[0] != 'v' or not (0 <= head[1] < m):
+        return False
+    A = {i for i in range(1, m + 1) if applied_occ(T, m - i)}
+    calls = []
+
+    def collect(t, d):
+        if t[0] == 'v':
+            return
+        if t[0] == 'l':
+            collect(t[1], d + 1)
+            return
+        h, args = spine_of(t)
+        if h == ('v', m + d):
+            calls.append((d, args))
+        elif h[0] == 'l':
+            collect(h, d)
+        for a in args:
+            collect(a, d)
+
+    collect(T, 0)
+    changed = True
+    while changed:
+        changed = False
+        for d, args in calls:
+            for i, U in enumerate(args[:m], start=1):
+                if i not in A:
+                    continue
+                if U[0] == 'l':
+                    return False
+                h, uargs = spine_of(U)
+                k = h[1]
+                if k < d:
+                    continue                      # bound inside T
+                if k == m + d:
+                    if len(uargs) < m:
+                        return False              # undersupplied call
+                    continue
+                pos = m - (k - d)                 # U is headed by y_pos
+                if pos not in A:
+                    A.add(pos)
+                    changed = True
+    return True
+
+
+def abstract_self_call(t, d, M):
+    """Replace every call head X M' (M' = M shifted to depth d) by A, where X
+    has index d and A index d + 1 at depth d."""
+    if t[0] == 'v':
+        return t
+    if t[0] == 'l':
+        return ('l', abstract_self_call(t[1], d + 1, M))
+    if t[1] == ('v', d) and t[2] == shift(M, d):
+        return ('v', d + 1)
+    return ('a', abstract_self_call(t[1], d, M), abstract_self_call(t[2], d, M))
+
+
+def relative_free(t, d, e=0, out=None):
+    """Free variables of t (sitting at depth d of U) as indices relative to
+    depth d: values below d are bound inside U, d is X."""
+    if out is None:
+        out = set()
+    if t[0] == 'v':
+        if t[1] >= e:
+            out.add(t[1] - e)
+    elif t[0] == 'l':
+        relative_free(t[1], d, e + 1, out)
+    else:
+        relative_free(t[1], d, e, out)
+        relative_free(t[2], d, e, out)
+    return out
+
+
+def self_call(F, cfg):
+    """T-SELF (notes/small-census.md §3). Suppose every occurrence of X in
+    U = F X lies in a call X M.. with one first argument M whose only free
+    variable is at most X. Write U = B[A := X M]. Then X -> X M[X] and
+    a -> B[a] are inverse between S(F) and S(G), G = λa.B[a] M[X := B[a]]."""
+    if F[0] != 'l' or not free_in(F[1], 0):
+        return None
+    U = F[1]
+    firsts = []
+
+    def collect(t, d):
+        if t[0] == 'v':
+            return
+        if t[0] == 'l':
+            collect(t[1], d + 1)
+            return
+        h, args = spine_of(t)
+        if h == ('v', d):
+            M = args[0]
+            if relative_free(M, d) <= {d}:
+                firsts.append(shift(M, -d))
+            else:
+                firsts.append(None)
+        elif h[0] == 'l':
+            collect(h, d)
+        for a in args:
+            collect(a, d)
+
+    collect(U, 0)
+    if not firsts or None in firsts:
+        return None
+    for M in dict.fromkeys(firsts):
+        Bp = abstract_self_call(U, 0, M)
+        if free_in(Bp, 0):
+            continue
+        Bp = shift(Bp, -1)                      # A = 0 at the top
+        body = ('a', Bp, subst(M, 0, Bp))
+        G = normalize(('l', body), cfg.fuel, cfg.cap)
+        if G is not None:
+            return G
+    return None
+
+
+def free_locals(t, d, e=0, out=None):
+    """Indices (relative to depth d) of variables bound inside U that occur
+    free in t, in order of first occurrence; t sits at depth d of U."""
+    if out is None:
+        out = []
+    if t[0] == 'v':
+        j = t[1] - e
+        if 0 <= j < d and j not in out:
+            out.append(j)
+    elif t[0] == 'l':
+        free_locals(t[1], d, e + 1, out)
+    else:
+        free_locals(t[1], d, e, out)
+        free_locals(t[2], d, e, out)
+    return out
+
+
+def abstract_locals(t, locs, e=0):
+    """Rename local variable locs[i] to the binder b_{i+1} of λb_1..b_k.t,
+    giving the body of a closed template."""
+    k = len(locs)
+    if t[0] == 'v':
+        j = t[1] - e
+        if j >= 0:
+            return ('v', e + k - 1 - locs.index(j))
+        return t
+    if t[0] == 'l':
+        return ('l', abstract_locals(t[1], locs, e + 1))
+    return ('a', abstract_locals(t[1], locs, e), abstract_locals(t[2], locs, e))
+
+
+def call_template(M, d):
+    """For the first argument M of a call at depth d, the closed template
+    N = λb⃗.M over its local variables b⃗, or None if X occurs in M."""
+    if free_in(M, d):
+        return None, None
+    locs = free_locals(M, d)
+    N = abstract_locals(M, locs)
+    for _ in locs:
+        N = ('l', N)
+    return N, locs
+
+
+def replace_calls(t, d, N, k):
+    """Replace every call X M.. whose first argument has template N with k
+    local variables b⃗ by V b⃗ .., where V has index k + 1 + d at depth d
+    (context λv λc1..ck λx around U)."""
+    if t[0] == 'v':
+        return t
+    if t[0] == 'l':
+        return ('l', replace_calls(t[1], d + 1, N, k))
+    h, args = spine_of(t)
+    if h == ('v', d):
+        tmpl, locs = call_template(args[0], d)
+        if tmpl == N and len(locs) == k:
+            head = ('v', k + 1 + d)
+            for b in locs:
+                head = ('a', head, ('v', b))
+            return rebuild(head, [replace_calls(a, d, N, k) for a in args[1:]])
+    if h[0] == 'l':
+        h = replace_calls(h, d, N, k)
+    return rebuild(h, [replace_calls(a, d, N, k) for a in args])
+
+
+def value_call(F, cfg):
+    """VCALL (notes/small-census.md §3). Choose the template N = λb⃗.M of a
+    call X M. Replace each call X (N b⃗) in U = F X by V b⃗ to get U', and let
+    R be the normal form of U' (N c⃗) with X, V, c⃗ free. If X is not free in
+    R, then for each fixed point V of G = λv c⃗.R every fixed point of
+    λx.U'[V] is fixed by F and gives back V = λc⃗.X (N c⃗). So |S(F)| >= |S(G)|.
+    Yields (N, G)."""
+    if F[0] != 'l':
+        return
+    U = F[1]
+    seen = []
+
+    def collect(t, d):
+        if t[0] == 'v':
+            return
+        if t[0] == 'l':
+            collect(t[1], d + 1)
+            return
+        h, args = spine_of(t)
+        if h == ('v', d):
+            N, locs = call_template(args[0], d)
+            if N is not None and (N, len(locs)) not in seen:
+                seen.append((N, len(locs)))
+        elif h[0] == 'l':
+            collect(h, d)
+        for a in args:
+            collect(a, d)
+
+    collect(U, 0)
+    for N, k in seen:
+        Up = replace_calls(U, 0, N, k)
+        Nc = N
+        for i in range(1, k + 1):
+            Nc = ('a', Nc, ('v', k - i + 1))
+        R0 = normalize(('a', Up, Nc), cfg.fuel, cfg.cap)
+        if R0 is None or free_in(R0, 0):
+            continue
+        G = shift(R0, -1)
+        for _ in range(k + 1):
+            G = ('l', G)
+        yield N, G
+
+
+def k_inclusion(F, j, cfg):
+    """K-INCL (notes/small-census.md §3). If F (λa1..aj.y) ->> λa1..aj.M with
+    no a_i free in M, then Y -> λa1..aj.Y maps the fixed classes of
+    H = λy.M injectively into those of F. Returns H or None."""
+    Ky = ('v', j)
+    for _ in range(j):
+        Ky = ('l', Ky)
+    H = normalize(('l', ('a', F, Ky)), cfg.fuel, cfg.cap)
+    if H is None or H[0] != 'l':
+        return None
+    M = H[1]
+    for _ in range(j):
+        if M[0] != 'l':
+            return None
+        M = M[1]
+    if any(free_in(M, i) for i in range(j)):
+        return None
+    return ('l', shift(M, -j))
+
+
 def vacuous_transfer(F, cfg):
     """F = λx y.M with y not free in M: S(F) is in bijection with S(G) for
     G = λw.M[x := λy.w], via X -> X I and W -> λy.W (notes/small-census.md)."""
@@ -353,7 +689,34 @@ def vacuous_transfer(F, cfg):
 
 def certify(F, fixed_candidates, cfg, level=0):
     certs = []
+    if F[0] == 'l' and free_in(F[1], 0) and guard_safe(F[1], 0):
+        certs.append(('INF', 'GUARD: C023 Guard.Safe'))
+    if active_test(F):
+        certs.append(('INF', 'ACTIVE: operator-audit §2 active-argument test'))
     if cfg.proposed and level < 3:
+        for name, make in (('T-SELF', self_call), ('T-EVAL', evaluation_closure)):
+            G = make(F, cfg)
+            if G is not None and G != F:
+                status, sub, _, _ = certify(G, fixed_candidates, cfg, level + 1)
+                if status in ('ONE', 'INF', 'DICHOTOMY'):
+                    certs.append((status, f'{name}: same count as {show(G)} '
+                                          f'[{sub[0][1].split(":")[0]}]'))
+        for N, G in value_call(F, cfg):
+            if G == F:
+                continue
+            status, sub, _, _ = certify(G, fixed_candidates, cfg, level + 1)
+            if status == 'INF':
+                certs.append(('INF', f'VCALL: calls X (N c⃗) with N = {show(N)} as V c⃗, V fixed by {show(G)} '
+                                     f'[{sub[0][1].split(":")[0]}]'))
+                break
+        for j in (1, 2):
+            H = k_inclusion(F, j, cfg)
+            if H is not None and H != F:
+                status, sub, _, _ = certify(H, fixed_candidates, cfg, level + 1)
+                if status == 'INF':
+                    certs.append(('INF', f'K-INCL: λa{j}.Y for Y fixed by {show(H)} '
+                                         f'[{sub[0][1].split(":")[0]}]'))
+                    break
         G = vacuous_transfer(F, cfg)
         if G is not None and G != F:
             status, sub, _, _ = certify(G, fixed_candidates, cfg, level + 1)
@@ -375,6 +738,7 @@ def certify(F, fixed_candidates, cfg, level=0):
             certs.append(('INF', 'NEW-P: input occurs and is never applied (proposed lemma)'))
         elif variable_arguments_only(F[1], 0):
             certs.append(('INF', 'NEW-V: input applied only to other variables (proposed lemma)'))
+
     # normal fixed points among the candidates
     fps = []
     for X in fixed_candidates:
@@ -413,6 +777,7 @@ def certify(F, fixed_candidates, cfg, level=0):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--min-size', type=int, default=1)
     ap.add_argument('--max-size', type=int, default=8)
     ap.add_argument('--fp-size', type=int, default=7,
                     help='search closed normal fixed points up to this size')
@@ -423,8 +788,10 @@ def main():
     ap.add_argument('--iters', type=int, default=6)
     ap.add_argument('--out', default=None)
     ap.add_argument('--proposed', action='store_true',
-                    help='also use Lemmas P and V of notes/small-census.md (not yet reviewed)')
+                    help='also use the transfers and lemmas proposed in notes/small-census.md')
     ap.add_argument('--list', type=int, default=60, help='unsettled operators to print')
+    ap.add_argument('--shard', default='0/1', help='i/n: certify operators whose index is i mod n')
+    ap.add_argument('--verdicts', default=None, help='write one line per operator: size, status, first certificate, term')
     cfg = ap.parse_args()
 
     t0 = time.time()
@@ -432,13 +799,20 @@ def main():
     table = []
     unsettled = []
     conflicts = []
-    for n in range(1, cfg.max_size + 1):
+    vfh = open(cfg.verdicts, 'w') if cfg.verdicts else None
+    for n in range(cfg.min_size, cfg.max_size + 1):
         row = {'size': n, 'operators': 0, 'ONE': 0, 'INF': 0, 'DICHOTOMY': 0, 'UNSETTLED': 0,
                'CONFLICT': 0,
                'by_certificate': {}}
-        for F in normals(n, 0):
+        shard, shards = map(int, cfg.shard.split('/'))
+        for idx, F in enumerate(normals(n, 0)):
+            if idx % shards != shard:
+                continue
             status, certs, fps, yinfo = certify(F, candidates, cfg)
             row['operators'] += 1
+            if vfh:
+                first = certs[0][1].split(':')[0] if certs else '-'
+                vfh.write(f'{n}\t{status}\t{first}\t{show(F)}\n')
             row[status] += 1
             for v, why in certs:
                 key = why.split(':')[0]
@@ -451,6 +825,8 @@ def main():
                 conflicts.append(rec)
         table.append(row)
         print(json.dumps(row), flush=True)
+    if vfh:
+        vfh.close()
     print(f'\n{len(unsettled)} unsettled, {len(conflicts)} conflicts, '
           f'{time.time() - t0:.1f}s', flush=True)
     for rec in conflicts:
