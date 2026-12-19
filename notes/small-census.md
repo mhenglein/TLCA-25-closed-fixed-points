@@ -208,7 +208,8 @@ classified the operators with redexes at size 11 and read §3 and §4.
 
 Follow-up: [passive-shapes.md](passive-shapes.md) adds the SHAPE certificate and runs the census at
 size 12. There 37 normal operators stay unsettled and 2 get only the dichotomy. Hand proofs settle
-all 39, so every closed normal operator of size at most 12 has one class or infinitely many.
+all 39, so every closed normal operator of size at most 12 has one class or infinitely many. The
+[audit of size 12](../reviews/operator-twelve.md) extends this to the operators with redexes.
 
 ## Commands
 
