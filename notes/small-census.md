@@ -207,8 +207,8 @@ smallest operators beyond it. The [review of size 11](../reviews/operator-eleven
 classified the operators with redexes at size 11 and read §3 and §4.
 
 Follow-up: [passive-shapes.md](passive-shapes.md) adds the SHAPE certificate and runs the census at
-size 12, where 37 normal operators stay unsettled. Hand inductions settle 13 of them, 8 by the
-induction of §4.
+size 12. There 37 normal operators stay unsettled and 2 get only the dichotomy. Hand proofs settle
+all 39, so every closed normal operator of size at most 12 has one class or infinitely many.
 
 ## Commands
 

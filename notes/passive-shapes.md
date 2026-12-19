@@ -1,16 +1,20 @@
 # Rigid shapes of iterates
 
-Exploratory note for [#154](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/154),
-19 December 2026. [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/154#issuecomment-7861909824).
-Base `b511f1b` on `codex/tlca-25-20261214`. Script: [census.py](../experiments/small-census/census.py),
-certificate SHAPE. Unsettled operators of size 12:
-[unsettled-12.txt](../experiments/small-census/unsettled-12.txt). Companion: the
-[small-operator census](small-census.md).
+Exploratory note for [#154](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/154) and
+[#156](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/156), 19 December 2026. Scopes:
+[#154](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/154#issuecomment-7861909824),
+[#156](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/156#issuecomment-7863299075).
+Base `809818d` on `codex/tlca-25-20261214`. Scripts: [census.py](../experiments/small-census/census.py),
+certificate SHAPE, and [forms12.py](../experiments/small-census/forms12.py) for the hand proofs of §6.
+Unsettled operators of size 12: [unsettled-12.txt](../experiments/small-census/unsettled-12.txt).
+Companion: the [small-operator census](small-census.md).
 
-**Status.** Two ordinary proofs (Theorems R and K), hand inductions for thirteen operators (§6), and a
-bounded census of every closed β-normal operator through size 12. The independent tests of the
-census cross-check agree with all 34,785 size-12 verdicts they decide. The theorems and §6 need an
-independent reading before any record cites them. [Q001](../research/questions/Q001.md) remains open.
+**Status.** Two ordinary proofs (Theorems R and K), a bounded census of every closed β-normal
+operator through size 12, and hand proofs for the 39 operators of size 12 that the census leaves
+open or undecided (§6). Eight of those proofs come from a review on #154. The independent tests of
+the census cross-check agree with all 34,785 size-12 verdicts they decide, and a script checks the
+first iterates of every hand induction. The theorems and §6 need an independent reading before any
+record cites them. [Q001](../research/questions/Q001.md) remains open.
 
 ## Result
 
@@ -26,9 +30,15 @@ independent reading before any record cites them. [Q001](../research/questions/Q
 - It settles 11 of the 48 size-12 operators that the census left unsettled before. Now 37 of the
   35,168 normal operators of size 12 are unsettled, and two more have a normal fixed point, so one
   class or infinitely many. No operator receives both verdicts.
-- Hand inductions show that 13 of the 37 have infinitely many classes (§6). For 8 others F² z has
-  no normal form, so the counting step of the census does not apply. The remaining 16 call x two
-  or three times, and their iterates grow quickly.
+- Hand proofs give all 39 remaining operators infinitely many classes (§6). The
+  [one-zero theorem](one-zero-anchor.md) settles the 8 whose iterates do not normalize, in a
+  [review on #154](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/154#issuecomment-7862790304).
+  Inductions on Fⁿ z, on its form or on its values at a family of arguments, settle 28 through the
+  counting step of the census. One more reduces to an operator of size 11 by T-EVAL. The 2 with a normal fixed point also have a fixed
+  point without head normal form.
+- So every closed β-normal operator of size at most 12 has one fixed class or infinitely many, and
+  the census together with §6 says which. At size 12, 9,747 have one class and 25,421 infinitely
+  many.
 
 ## 1. Rigid values and shapes
 
@@ -157,12 +167,12 @@ Theorem R never repeat.
 | 12 | 35,168 | 9,747 | 25,382 | 2 | 37 |
 
 The two unsettled operators of size 11 are those of census §4, which have infinitely many classes.
-The two operators of size 12 with only the dichotomy are λx y.y (x x (λz.y y)) and
-λx y.y (x x (λz.y) x). The census finds normal fixed points for them, so Intrigila and Biasone give
-one class or infinitely many. The shape test runs at most 12 exact steps and closes at most 60
-shapes with the vacuous constant. Each normalization stops after 2,000 steps or 600 nodes. The
-cross-check reproduces 34,785 of the size-12 verdicts with the audit's generator and simple tests,
-without disagreement.
+The two operators of size 12 with only the dichotomy are λx y.y (x x (λz.y y)) and λx y.y (x x
+(λz.y) x). The census finds normal fixed points for them, so Intrigila and Biasone give one class or
+infinitely many. Both have infinitely many, as the end of this section shows. The shape test runs at
+most 12 exact steps and closes at most 60 shapes with the vacuous constant. Each normalization stops
+after 2,000 steps or 600 nodes. The cross-check reproduces 34,785 of the size-12 verdicts with the
+audit's generator and simple tests, without disagreement.
 
 The 37 unsettled operators of size 12 fall into three groups. Below, p is the fresh variable, to
 keep z free for the operators' binders.
@@ -173,8 +183,13 @@ contains it, has no normal form. The same holds for λx y.y y (x x (λz.y)), λx
 λx y.y (λz.y y) (x x), λx y.y (λz.y) (y (x x)) and λx y.y (λz.y) y (x x). In λx y.y (x x) (λz.y y)
 and λx y.y (x x) (y (λz.y)) the term F p (F p) has a head normal form, but F p (F p) recurs inside
 it. In all eight, x occurs only in x x. So T-SELF of the census transfers the problem to G = λa.B B,
-where B is the body with a in place of x x, and no value of G has a normal form. Lemma O does not
-apply.
+where B is the body with a in place of x x. G applied to a fresh variable has no normal form, and
+Lemma O does not apply. A [review on #154](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/154#issuecomment-7862790304)
+proves that all eight have infinitely many classes, using the
+[one-zero theorem](one-zero-anchor.md#1-the-tests). G Ω has no abstraction reduct, while at a
+suitable closed argument the relevant part of G exposes a binder. The review also corrects an
+earlier version of this paragraph, which claimed that no value of G has a normal form. In the last
+two, G K(K(K(I))) reduces to I, where K(U) = λz.U and I = λv.v.
 
 **Abstraction arguments (8).** Each operator has the form λx y.C[x (Φ y)], where the context C is
 y [ ], λz.y [ ], y (λz.[ ]) or y y [ ], and Φ y has only y free. With P₀ = a, the table gives a
@@ -210,10 +225,18 @@ The [review of size 11](../reviews/operator-eleven.md) confirms those two by a s
 
 **Several calls (21).** The other 21 operators call x two or three times: in separate arguments, as
 in λx y.y (x (λz.y)) (x y), nested, as in λx y.y (x (x (λz.y y))), or with x as an argument, as in
-λx y.y (x x) (λz.y) x. The normalizer computes F p, F² p and F³ p for all of them, with up to 344
-nodes, and F⁴ p for all but λx y.y (x x) (x (λz.y)), with up to 4,756 nodes. Their shapes keep
-growing within the bounds. Five of them still yield to short inductions, which the normalizer
-confirms through F⁶ p.
+λx y.y (x x) (λz.y) x. Their iterates keep growing. Only λx y.y (x x) (x (λz.y)) has an F⁴ p
+without normal form. The other twenty yield to inductions on the form of Fⁿ p. They use three facts
+about a normal term M and a variable y.
+
+- (N) If N is normal and neutral, M[y := N] is normal, since a neutral term in head position
+  creates no redex.
+- (V) If N is normal and neutral and z is not free in N, then M[y := λz.N] has a normal form. Each
+  call y A₁ … Aₖ with k ≥ 1 becomes N A₂′ … Aₖ′, again neutral, where Aᵢ′ is the normal form of
+  Aᵢ[y := λz.N].
+- (P) If y never occurs applied in M, then M[y := V] is normal for every normal V.
+
+An earlier version of this note settled five of the twenty:
 
 - λx y.y (x (λz.y)) (x y). Here F A b →β b (A (λz.b)) (A b). For a variable a, the terms
   Fⁿ p a and Fⁿ p (λz.a) have normal forms containing p. At n = 0 they are normal, and
@@ -228,16 +251,88 @@ confirms through F⁶ p.
 - λx y.y (x (x (λz.y))) y. The same argument with Fⁿ p = λy.y Mₙ y. Now Fⁿ p (λz.y) →β y (λz.y),
   and Fⁿ p (y (λz.y)) →β y (λz.y) Mₙ[y := y (λz.y)] (y (λz.y)), again normal.
 
-In all five, Lemma O gives infinitely many classes.
+In the table below, G stands for Fⁿ⁻¹ p, with F⁰ p = p. Cₙ is the normal form of G G and has only p
+free. Each row gives the form of Fⁿ p for n ≥ 1, which holds at n = 1 with C₁ = p p. Given the
+forms up to n, unfold Fⁿ⁺¹ p →β λy.U[x := Fⁿ p], where U is the body of F, and reduce the calls of
+Fⁿ p innermost first. The last column gives the new part of Fⁿ⁺¹ p, and its slot G holds Fⁿ p. Each
+Fⁿ p contains p, in Mₙ in rows 1 to 4 and in G in the other rows. Each Cₙ is neutral with head p.
+
+| | Operator | Fⁿ p | Next part |
+|---|---|---|---|
+| 1 | λx y.y (x (x (x (λz.y)))) | λy.y Mₙ | Mₙ₊₁ = y Mₙ Mₙ[y := y Mₙ] |
+| 2 | λx y.y (x (x (λz.y) x)) | λy.y Mₙ | Mₙ₊₁ = y (Fⁿ p) Mₙ[y := y (Fⁿ p)] |
+| 3 | λx y.y (x (x (λz.y)) x) | λy.y Mₙ | Mₙ₊₁ = y Mₙ (Fⁿ p) |
+| 4 | λx y.y y (x (x (λz.y))) | λy.y y Mₙ | Mₙ₊₁ = T T Mₙ[y := T], T = y Mₙ[y := λz.y] |
+| 5 | λx y.y (x (x (λz.y))) x | λy.y Mₙ G | Mₙ₊₁ = y G Mₙ[y := y G] G |
+| 6 | λx y.y x (x (λz.y y)) | λy.y G Mₙ | Mₙ₊₁ = y y Mₙ[y := λz.y y] |
+| 7 | λx y.y x (x (x (λz.y))) | λy.y G Mₙ | Mₙ₊₁ = T G Mₙ[y := T], T = y Mₙ[y := λz.y] |
+| 8 | λx y.y (x x (λz.y)) x | λy.y Dₙ G | Dₙ₊₁ = D′ Dₙ[y := D′] G G (λz.y), D′ = Dₙ[y := Fⁿ p] |
+| 9 | λx y.y (x x) (λz.y) x | λy.y Cₙ (λz.y) G | Cₙ₊₁ = Cₙ Cₙ (λz.Cₙ) G (λz.Fⁿ p) G |
+| 10 | λx y.y (x x) x (λz.y) | λy.y Cₙ G (λz.y) | Cₙ₊₁ = Cₙ Cₙ G (λz.Cₙ) G (λz.Fⁿ p) |
+| 11 | λx y.y (λz.y) (x x) x | λy.y (λz.y) Cₙ G | Cₙ₊₁ = Cₙ (λz.Cₙ) Cₙ G G Cₙ G |
+| 12 | λx y.y (λz.y) x (x x) | λy.y (λz.y) G Cₙ | Cₙ₊₁ = Rₙ₋₁ G Cₙ Cₙ G Cₙ |
+| 13 | λx y.y x (x x (λz.y)) | λy.y G (Cₙ (λz.y)) | Cₙ₊₁ = Cₙ (Cₙ (λz.G)) (Cₙ (λz.Fⁿ p)) |
+| 14 | λx y.y x (x x) (λz.y) | λy.y G Cₙ (λz.y) | Cₙ₊₁ = Cₙ Cₙ (λz.G) Cₙ (λz.Fⁿ p) |
+| 15 | λx y.y x (λz.y) (x x) | λy.y G (λz.y) Cₙ | Cₙ₊₁ = Cₙ (λz.G) Cₙ (λz.Fⁿ p) Cₙ |
+
+Two rows show the computations. In row 1, Fⁿ p (λz.y) →β y because λz.y discards Mₙ. Then
+Fⁿ p y →β y Mₙ and Fⁿ p (y Mₙ) →β y Mₙ Mₙ[y := y Mₙ], which is normal by (N). In row 9,
+Fⁿ p V →β V Cₙ (λz.V) G for every V, so
+
+    Fⁿ p (Fⁿ p) →β Fⁿ p Cₙ (λz.Fⁿ p) G →β Cₙ Cₙ (λz.Cₙ) G (λz.Fⁿ p) G,
+
+which is normal and neutral with head p. Rows 4 and 7 also use (V) with N = y, and row 6 with
+N = y y. In row 8, Dₙ is neutral with head p, and y occurs in it only as the body of λz.y. So (P)
+applies to Dₙ[y := Fⁿ p] and to Dₙ[y := D′].
+
+In rows 12 to 15 the head becomes an earlier iterate, and the computation descends to p. In row 12,
+Fᵏ p (λz.Fᵏ p) →β Fᵏ p (Fᵏ⁻¹ p) Cₖ, which reduces to Fᵏ⁻¹ p (λz.Fᵏ⁻¹ p) (Fᵏ⁻¹ p) Cₖ Cₖ. So its normal
+form Rₖ satisfies R₀ = p (λz.p) and Rₖ = Rₖ₋₁ (Fᵏ⁻¹ p) Cₖ Cₖ. In rows 13 to 15, Fᵏ p (Fᵏ p) reduces
+to Fᵏ⁻¹ p (Fᵏ⁻¹ p) applied to two or four more arguments. In row 14, for instance,
+Fᵏ p V →β V (Fᵏ⁻¹ p) Cₖ (λz.V), so
+
+    Fᵏ p (Fᵏ p) →β Fᵏ p (Fᵏ⁻¹ p) Cₖ (λz.Fᵏ p) →β Fᵏ⁻¹ p (Fᵏ⁻¹ p) Cₖ (λz.Fᵏ⁻¹ p) Cₖ (λz.Fᵏ p).
+
+By induction on k, Cₖ₊₁ is Cₖ applied to these arguments.
+
+So in all twenty, every Fⁿ p has a normal form containing p, and Lemma O gives infinitely many
+classes. The script [forms12.py](../experiments/small-census/forms12.py) checks every form and
+every recurrence of the table against the actual normal forms of the iterates. It goes through
+F⁵ p, except in rows 1, 4 and 7, where it stops at F⁴ p because F⁵ p passes 60,000 nodes. Five
+deliberately wrong variants of the script fail.
+
+**λx y.y (x x) (x (λz.y)).** Here F³ p = λy.y C (y y), where C is the normal form of
+F² p (F² p). So F³ p (F³ p) →β C C (C C) (F³ p (F³ p)), and F⁴ p has no normal form. Fixed points
+are simpler. If X =β F X, then X V =β V (X X) (X (λz.V)) for every V. This gives X (λz u.y) =β y,
+then X (λz.y) =β y y, and so X =β λy.y (X X) (y y). Conversely, every fixed point X of
+λx y.y (x x) (y y) satisfies X (λz.y) =β y y and is therefore a fixed point of F. This is T-EVAL of
+the census, unfolding only the call x (λz.y). The census script also unfolds x x, so it misses
+this case. GUARD gives λx y.y (x x) (y y), of size 11, infinitely many classes, so F has infinitely
+many too.
+
+**The two operators with a normal fixed point.** λx y.y (x x (λz.y y)) has the normal fixed point
+N = λy.y (λa b.a), and λx y.y (x x (λz.y) x) has N = λy.y (λa b c.a). Let X = Θ F, with Turing's
+Θ = A A and A = λa b.b (a a b), so that X head-reduces to F X. In the first operator, X X
+head-reduces to X W with W = X X (λz.X X), and then to X X (λz.X X) (X X (λz.W W)). The second
+operator behaves the same way. So head reduction of X X never ends and X X has no head normal form.
+Then X head-reduces to λy.y (X X (λz.y y)), or to λy.y (X X (λz.y) X), and has the Böhm tree
+λy.y ⊥. Since N is normal, X ≠β N. A normal fixed point allows only one class or infinitely many,
+by Intrigila and Biasone, so both operators have infinitely many.
+
+With these proofs, every closed β-normal operator of size at most 12 has one class or infinitely
+many, and the census with this section says which. At size 12, 9,747 have one class and 25,421
+infinitely many.
 
 ## 7. Limits
 
 - Theorem R decides an operator only when its exact shapes lose the constant or repeat, and
   Theorem K only when a closed set of shapes is found. Neither tracks a variable bound by F inside
   the arguments of a constant, so growth around such variables defeats both. The inductions of §6
-  track iterates applied to families of arguments instead, and only by hand.
-- Lemma O needs every iterate to have a normal form, which fails for the first group already at
-  size 12.
+  follow the whole iterate, or the iterate applied to a family of arguments, by hand.
+  [forms12.py](../experiments/small-census/forms12.py) checks only their first iterates.
+- Lemma O needs every iterate to have a normal form. That fails for the first group and for
+  λx y.y (x x) (x (λz.y)), which need the one-zero theorem and T-EVAL instead. The proofs for the
+  first group are a review comment on #154 and are not yet written up in a note.
 - Every bound is finite and only finds certificates. An unsettled operator lacks a certificate,
   which says nothing about its count. By [C006](../research/claims/C006.md) every solution of a
   finite counterexample generates every closed term, so certificates of this kind cannot by
@@ -248,18 +343,24 @@ In all five, Lemma O gives infinitely many classes.
 
 ## 8. Implications and next question
 
-Every closed normal operator through size 11 has one or infinitely many classes, by the census and
-§4 there. Among normal operators of size 12, a finite count above one could only occur among the 8
-operators of the first group and the 16 unsettled operators of the third. The induction for the
-second group is the pattern that #154 asks to mechanize, and seven of its families lie in the class
-𝒫 of #154. The family of λx y.y y (x (λz.y y)) does not, since
-λz.a a drops its argument. There the iterate applies each member of the family to itself. The five inductions of the third
-group follow two or three argument patterns at once, which suggests a summary induction over such
-patterns.
+Every closed β-normal operator through size 12 has one or infinitely many fixed classes. Through
+size 10 the census settles them all, and at sizes 11 and 12 short hand proofs settle the rest. So a
+normal operator with a finite count above one would have size at least 13. Operators with redexes
+are settled only through size 11, by the [review of size 11](../reviews/operator-eleven.md).
 
-**Next question.** By T-SELF the fixed classes of λx y.y y (x x) (λz.y) correspond to those of
-G = λa.B B with B = λy.y y a (λz.y), and G a has no head normal form for any a. Are Y G and Θ G
-β-distinct, and do the later fixed-point combinators of Böhm's sequence give further classes?
+Beyond the census, the proofs at size 12 use four arguments:
+- the counting step, Lemma O, after an induction on the form of the iterates;
+- T-EVAL, with a choice of which calls to unfold;
+- the one-zero theorem after T-SELF;
+- a fixed point without head normal form beside a normal one.
+
+The forms in the table of §6 do not describe families of arguments, as in the class 𝒫 of #154.
+They describe the whole iterate, with slots for the previous iterate and for its self-application.
+Every step of those inductions uses only (N), (V) and (P), so a script could guess the forms from
+the first iterates and then check the step symbolically.
+
+**Next question.** Can a certificate guess forms like those of §6 from the first iterates, check the
+induction step with (N), (V) and (P), and so leave few of the size-13 normal operators unsettled?
 
 ## Commands
 
@@ -275,4 +376,9 @@ python3 experiments/small-census/xcheck.py "$out"/v12-*.tsv
 
 Each shard takes about eleven minutes. Every census run ends with a JSON status, `UNKNOWN` when some
 operators are unsettled, and the cross-check prints PASS. The commands of the
-[census note](small-census.md#commands) cover sizes up to 11, and their outputs do not change.
+[census note](small-census.md#commands) cover sizes up to 11, and their outputs do not change. The
+checks of §6 take about fifteen seconds and also end with PASS:
+
+```sh
+python3 experiments/small-census/forms12.py
+```
