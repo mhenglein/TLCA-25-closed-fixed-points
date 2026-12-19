@@ -248,7 +248,7 @@ The 7 without a certificate in the first row are the two erasing controls and th
 
 **Earlier lists.**
 - Of the 37 operators in [unsettled-12.txt](../experiments/small-census/unsettled-12.txt), INJ certifies 13, and #158 had already certified 8.
-- Each of the 16 left at size 12 contains λz.y or λz.y y, an abstraction with a vacuous binder.
+- Each of the 16 left at size 12 contains λz.y or λz.y y, an abstraction with a vacuous binder. "Left" means without an automated certificate: [hand proofs](passive-shapes.md#6-census) settle all 37 *(clarified 19 December 2026)*.
 
 ## 5. Validation
 

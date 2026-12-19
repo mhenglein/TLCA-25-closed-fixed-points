@@ -19,7 +19,7 @@ It asks nothing about vacuous binders or closed subterms of G.
 - All routes together now certify **116,352 of the 186,642 closed normal operators** of size at most 13, up from 85,723.
 - No operator with one class gets a certificate, and no earlier status changes.
 - Of the [126 listed operators of size 13](../experiments/small-census/unsettled-13.txt), WIT certifies 17. They are **17 of the 33** that #163 lists (§5). That leaves 18 listed operators: the 16 of §6 and the two erasing controls, which have one class.
-- Of the [37 listed operators of size 12](../experiments/small-census/unsettled-12.txt), WIT certifies 2: λx y.y x (x (λz.y y)) and λx y.y y (x (λz.y y)). The routes of `selfvac.py` and WIT together certify 23 of the 37, and 14 are left.
+- Of the [37 listed operators of size 12](../experiments/small-census/unsettled-12.txt), WIT certifies 2: λx y.y x (x (λz.y y)) and λx y.y y (x (λz.y y)). The routes of `selfvac.py` and WIT together certify 23 of the 37. The other 14 have no automated certificate, but they are not open: [hand proofs](passive-shapes.md#6-census) give all 37 infinitely many classes, and [an independent reading](../reviews/passive-shapes-12.md) agrees. Below they serve only as test cases. *(Corrected 19 December 2026: an earlier version said "14 are left", as if they were open.)*
 - [five-erasing-calls](five-erasing-calls.md) (0f616d8, #163) settles four of the 16 that WIT leaves, by hand. **12 of the 33 are left** relative to these certificates.
 
 ## 1. Labels and the flow Φ
@@ -228,7 +228,7 @@ The first five are in the abstraction-argument group of #159. The other seven ar
 
 The script records only the first failing check of the last target it tries. Of the 18 listed operators left (these 16 and the two controls), that check is the top for 17. For λx y.y (λz u.z y) (x x) it is an operand of its last T-VAC target.
 
-`--explain` lists every failing position. For each of the 12 and each of the 14 left at size 12, every target tried fails the top check, and so the operand check at p\* as well.
+`--explain` lists every failing position. For each of the 12 and each of the 14 size-12 test cases, every target tried fails the top check, and so the operand check at p\* as well.
 
 ## 7. Validation
 
@@ -239,7 +239,7 @@ The script records only the first failing check of the last target it tries. Of 
 | `witness.py --search`: the smallest one-class operator each mutation certifies, among the 50,776 | done |
 | Full run `--sizes 1-13`, 4 shards of 23 to 31 s | done |
 | `--crosscheck` against the census verdicts | PASS |
-| `--explain` on the 12 open operators, the 14 left at size 12 and the two controls: every target tried fails the top check and the operand check at p\* | done |
+| `--explain` on the 12 open operators, the 14 size-12 test cases and the two controls: every target tried fails the top check and the operand check at p\* | done |
 | Comparison with the run of `selfvac.py`: only "no certificate → WIT" changes | PASS |
 | `scripts/check.py`, `git diff --check`, `scripts/reproduce.py` and a replay from a clean export | see the issue thread |
 | Independent review | NOT RUN |
@@ -273,11 +273,11 @@ The script records only the first failing check of the last target it tries. Of 
 ## 9. Implications and next question
 
 - WIT handles erasing steps directly, so erasure as such no longer blocks the small operators that are left.
-- For all 12 open operators of the 33 and all 14 left at size 12, every target tried fails the top check. So every target fails the operand check at p\* as well.
+- For all 12 open operators of the 33 and all 14 size-12 test cases, every target tried fails the top check. So every target fails the operand check at p\* as well.
 - In the two cases examined, every failure goes back to label 1, the λy of F, through a bare y from a fired copy. The cause is the imprecision above, not a reduct that loses z or has a closed operand. In the first case label 1 is in fact never closed.
 - Several of the 12 are close relatives of operators that WIT settles. Compare λx y z.y x (x (x (λu.y))), which WIT leaves, with λx y z.y x (x (x (λu.z))), which it settles.
 
-**Next question:** suppose the flow also records, for each variable label, whether an instance may come from a copy whose binder has fired. The abstraction rule would then count only the other instances as bound. Does this binding-time-sensitive flow settle the 12 open operators of size 13 and the 14 left at size 12? In the two examples it would at least have to show that label 1 is never closed, which is true in the first.
+**Next question:** suppose the flow also records, for each variable label, whether an instance may come from a copy whose binder has fired. The abstraction rule would then count only the other instances as bound. Does this binding-time-sensitive flow settle the 12 open operators of size 13, and does it certify the 14 size-12 test cases, which hand proofs already settle? In the two examples it would at least have to show that label 1 is never closed, which is true in the first.
 
 ## Commands
 
