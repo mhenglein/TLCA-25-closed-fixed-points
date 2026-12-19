@@ -144,6 +144,10 @@ on the form of Fⁿ p in [passive-shapes §6](passive-shapes.md#6-census) settle
   cross-check is independent only for the 136,373 operators that its simple tests decide.
 - Only normal operators of size 13 are covered. Operators with redexes, larger operators and the
   general finite case of [C006](../research/claims/C006.md) are not.
+  *(19 December 2026: [redexes-13](redexes-13.md) (#168) settles the 441,860 operators of size 13
+  with redexes, not reviewed: 172,469 have one class and 269,391 infinitely many. If its arguments
+  and the routes of §5 hold, a finite count above one needs at least 14 nodes in every
+  representative.)*
 
 ## 5. Implications and next question
 
