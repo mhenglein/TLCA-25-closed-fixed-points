@@ -298,8 +298,7 @@ By induction on k, Cₖ₊₁ is Cₖ applied to these arguments.
 So in all twenty, every Fⁿ p has a normal form containing p, and Lemma O gives infinitely many
 classes. The script [forms12.py](../experiments/small-census/forms12.py) checks every form and
 every recurrence of the table against the actual normal forms of the iterates. It goes through
-F⁵ p, except in rows 1, 4 and 7, where it stops at F⁴ p because F⁵ p passes 60,000 nodes. Five
-deliberately wrong variants of the script fail.
+F⁵ p, except in rows 1, 4 and 7, where it stops at F⁴ p because F⁵ p passes 60,000 nodes.
 
 **λx y.y (x x) (x (λz.y)).** Here F³ p = λy.y C (y y), where C is the normal form of
 F² p (F² p). So F³ p (F³ p) →β C C (C C) (F³ p (F³ p)), and F⁴ p has no normal form. Fixed points
@@ -318,6 +317,10 @@ operator behaves the same way. So head reduction of X X never ends and X X has n
 Then X head-reduces to λy.y (X X (λz.y y)), or to λy.y (X X (λz.y) X), and has the Böhm tree
 λy.y ⊥. Since N is normal, X ≠β N. A normal fixed point allows only one class or infinitely many,
 by Intrigila and Biasone, so both operators have infinitely many.
+
+The script also replays the computations of the last two paragraphs. Six deliberately wrong
+variants of it fail. The first version missed one of them, which builds Θ from another operator, so
+the script now also checks that Θ F reduces to F (Θ F).
 
 With these proofs, every closed β-normal operator of size at most 12 has one class or infinitely
 many, and the census with this section says which. At size 12, 9,747 have one class and 25,421

@@ -325,6 +325,7 @@ def check_dichotomy(cap):
         F, N = parse(s), parse(ns)
         ok = check(nf(app(F, N), cap) == N and C.step_normal(N) is None, f'{s}: {ns} is a fixed point')
         X = app(A, A, F)
+        ok = check(C.head_step(C.head_step(X)) == app(F, X), f'{s}: Θ F does not reduce to F (Θ F)') and ok
         S = app(X, X)
         prefix = C.spine_of(S)[1]
         t, k = S, 0
