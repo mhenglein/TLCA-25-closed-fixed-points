@@ -45,6 +45,29 @@ def certificate(m, hits):
     return max_arity, holes
 
 
+def make_tag(proof, extra):
+    """Represent a tree with a single variable, bound by the nearest lambda."""
+    bound, holes = proof
+    x = ("v", 0)
+    parts = [T.S.parse("λx." + tree)[1] for tree in holes.values()]
+    body = x
+    for part in parts + [x] * (bound + 1 + extra):
+        body = ("a", body, part)
+    assert set(parts) <= set(T.subterms(body))
+    head, arity = body, 0
+    while head[0] == "a":
+        arity += 1
+        head = head[1]
+    assert head == x and arity > bound
+    assert all(t[0] == "a" or t == x for t in T.subterms(body))
+    return ("a", T.OMEGA, ("l", ("l", body)))
+
+
+def observed(m, tags):
+    return {t for r in T.bfs(m, limit=400, cap=220)
+            for t in T.subterms(r) if t in tags}
+
+
 def controls():
     # Both size-12 examples have actual Omega heads but only relevant binders.
     for term in ("λx y.y (λz.z z) (x x)", "λx y.y y (x (λz.z z))"):
@@ -57,7 +80,8 @@ def controls():
     m = T.ddp(f)
     hits = T.flow_check(m)[0]
     literal = T.S.parse("(λd.d d) (λd.d d) (λz u.u u)")
-    assert literal in T.subterms(m)
+    assert literal == make_tag((0, {}), 0)
+    assert observed(m, {literal}) == {literal}
     assert hits and certificate(m, hits)[0] >= 1
     # A self-loop accepts every tree. A missing child edge breaks that control.
     kids = [(), (0, 0)]
@@ -86,6 +110,8 @@ def run():
             proof = certificate(m, hits)
             if proof is None:
                 continue
+            family = {make_tag(proof, i) for i in range(3)}
+            assert len(family) == 3 and not observed(m, family)
             counts["trees"] += 1
             counts["non-I"] += int(not all(T.label(m)[2].values()))
             print(n, T.C.show(f), proof)
