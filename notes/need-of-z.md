@@ -20,7 +20,7 @@
   λx y.y (λz.x x) (x (λz.y))
   ```
 - **The seventh by hand (§5).** The iterates of λx y.y (x (λz u.y)) (x x) contain terms without head normal form, where no derivation can reach w. A direct proof by standardization shows need. BT passes on F itself under need.
-- So **31 of the 33 of #163 are settled.** The 2 left, λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z))), fail BT even under need, at operands. NEED proves need for both as well (§7). Only hypothesis (b) of the injection is left for them: no operand of a reduct is closed. A bounded search finds no closed operand in about 30,000 reducts of each.
+- So **31 of the 33 of #163 are settled.** The 2 left, λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z))), fail BT even under need, at operands. NEED proves need for both as well (§7). Only hypothesis (b) of the injection is left for them: no operand of a reduct is closed. A bounded search finds no closed operand in about 30,000 reducts of each. *(19 December 2026: [iterate-normalization](iterate-normalization.md), #166, settles both another way. Fⁿ w has a normal form containing w for every n, so Lemma O of [small-census §4](small-census.md#4-the-two-operators-beyond-the-automated-certificates) applies, and hypothesis (b) is not needed. Not reviewed.)*
 - **6 of the 10 remaining size-12 test cases are certified.** Hand proofs already settle all 14 ([passive-shapes §6](passive-shapes.md#6-census)).
 - **Run through size 13 (§6).** NEED certifies 161 operators that the earlier routes leave: 128 that the census finds to have infinitely many classes, and 33 UNSETTLED. It certifies none of the 50,776 operators with one class. BT passes under need on 38,031 of these. For every target where it does, the script finds a reduct of some Gⁿ w without w, as the theorem requires.
 - **Mutations (§4).** Of eight deliberate bugs, four each make the test certify an operator with one class. The other four certify none through size 13, and §4 says why the proof needs them all the same.
@@ -238,12 +238,14 @@ So hypothesis (a) holds for all 9 open operators of #163. For these two only hyp
 
 ## 10. Implications and next question
 
-- The 33 of #163 now stand at 31 settled and 2 open.
+- The 33 of #163 now stand at 31 settled and 2 open. *(19 December 2026: all 33 settled after [iterate-normalization](iterate-normalization.md), none reviewed.)*
 - Need, hypothesis (a), now holds for all 9 operators that were open, 8 by certificate and 1 by hand.
 - With a proof of need, the diagnostic `--assume-need` of BT is a certificate. Need is a statement about the single family Gⁿ z, so a stronger NEED extends BT directly. Claims with a place for an argument that has an inert head would cover the growing leaves of §7.
 - For the 2 left, only hypothesis (b) is missing: no closed operand in any reduct.
 
 **Next question:** can it be proved that no reduct of Gⁿ z has a closed operand, for λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z)))? A proof would settle both by the injection with H = I. A closed operand found instead would show that they need another route.
+
+*Followed up in [iterate-normalization](iterate-normalization.md) (#166), which settles both operators without this question: Fⁿ w has a normal form containing w for every n, and Lemma O applies. The question itself stays open.*
 
 ## Commands
 

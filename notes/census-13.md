@@ -111,6 +111,11 @@ one-zero theorem does not apply as stated.
 size-12 operator T-EVAL settled the count by unfolding only the call x (λz.y), while the census
 unfolds every call. The tenth, λx y z.z z (x x (λu.y)), calls x once, as x x.
 
+*Followed up in [iterate-normalization](iterate-normalization.md) (#166). For two of the five nested,
+λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z))), Fⁿ w has a normal form for every n. F⁴ w
+has 468,133 and 9,918 nodes. With Lemma O of [small-census §4](small-census.md#4-the-two-operators-beyond-the-automated-certificates)
+both have infinitely many classes. Not reviewed.*
+
 **Abstraction arguments (57).** Each iterate through F⁴ p has a normal form, but x receives an
 abstraction. Each level of the template then needs a slot for a deeper argument, and the search
 stops on the number of slots for 36 of them, on the size of a key for 14, on the step size for 4
@@ -150,6 +155,11 @@ with two calls side by side resemble λx y.y (x x) (x (λz.y)), settled with T-E
 arguments resemble the families of census §4, and the fast growth resembles the nested calls of
 passive-shapes §6. New in kind are the twelve with three binders and no normal F² p, where every
 value of G is an abstraction, and the five nested calls without a normal F³ p or F⁴ p.
+
+*(19 December 2026: all 124 are now settled, none of the routes reviewed. The certificates of later
+notes and two hand proofs settle 122, as [need-of-z §6](need-of-z.md#6-run-through-size-13) lists,
+and [iterate-normalization](iterate-normalization.md) (#166) the last two. If these routes hold, a
+normal operator with a finite count above one has size at least 14.)*
 
 **Next question.** How many of the 50 operators without a normal F² p does a mechanical version of
 the size-12 argument, T-SELF followed by C002 or the one-zero theorem, settle?
