@@ -1,0 +1,98 @@
+{
+  "all": {
+    "INF": 1682699,
+    "ONE": 941846
+  },
+  "all first loss": {
+    "1": 922247,
+    "2": 18073,
+    "3": 1394,
+    "4": 115,
+    "5": 17
+  },
+  "all power method": {
+    "development": 26,
+    "leftmost": 941820,
+    "limit": 463849,
+    "retained": 1218850
+  },
+  "direct": {
+    "INF": 3349,
+    "ONE": 1360
+  },
+  "direct first loss": {
+    "1": 1342,
+    "2": 17,
+    "3": 1
+  },
+  "direct power method": {
+    "development": 26,
+    "leftmost": 1334,
+    "limit": 2837,
+    "retained": 512
+  },
+  "distinct targets": {
+    "INF": 12258,
+    "ONE": 4844
+  },
+  "last normal proof": {
+    "arrows": 25,
+    "nested": 6,
+    "self-call": 16,
+    "single-call": 2,
+    "wrapped-call": 5
+  },
+  "last normal separation": {
+    "BT": 2,
+    "Lemma-O": 1,
+    "flow": 51
+  },
+  "normal": {
+    "INF": 415842,
+    "ONE": 148065
+  },
+  "normal first loss": {
+    "1": 138606,
+    "2": 8506,
+    "3": 821,
+    "4": 115,
+    "5": 17
+  },
+  "normal power method": {
+    "leftmost": 148065,
+    "limit": 186824,
+    "retained": 229018
+  },
+  "power rows sha256": "e5ab2b0e73aff4b34d299ce19cb67c8cf6da85ec96eadf95e19af0b8c4c98fd2",
+  "redex": {
+    "INF": 1266857,
+    "ONE": 793781
+  },
+  "redex first loss": {
+    "1": 783641,
+    "2": 9567,
+    "3": 573
+  },
+  "redex power method": {
+    "development": 26,
+    "leftmost": 793755,
+    "limit": 277025,
+    "retained": 989832
+  },
+  "rows sha256": "6883f555df23288bb1bec6f79dba7f29c23b6d1e0c9509b3909a10c93772da4c",
+  "scope": "Draft conditional on the counting lemmas and ordinary proofs. No formal replay.",
+  "transferred": {
+    "INF": 1263508,
+    "ONE": 792421
+  },
+  "transferred first loss": {
+    "1": 782299,
+    "2": 9550,
+    "3": 572
+  },
+  "transferred power method": {
+    "leftmost": 792421,
+    "limit": 274188,
+    "retained": 989320
+  }
+}
