@@ -281,7 +281,7 @@ The script records only the first failing check of the last target it tries. Of 
 
 **Next question:** suppose the flow also records, for each variable label, whether an instance may come from a copy whose binder has fired. The abstraction rule would then count only the other instances as bound. Does this binding-time-sensitive flow settle the 12 open operators of size 13, and does it certify the 14 size-12 test cases, which hand proofs already settle? In the two examples it would at least have to show that label 1 is never closed, which is true in the first.
 
-*Followed up in [binding-time-witness](binding-time-witness.md) (#164). BT settles 3 of the 12 and certifies 4 of the 14. For 7 of the others, it reduces the question to the need of z (its §7).*
+*Followed up in [binding-time-witness](binding-time-witness.md) (#164). BT settles 3 of the 12 and certifies 4 of the 14. For 7 of the others, it reduces the question to the need of z (its §7). [need-of-z](need-of-z.md) (#165) proves need for all 9 that were open, and settles those 7.*
 
 ## Commands
 

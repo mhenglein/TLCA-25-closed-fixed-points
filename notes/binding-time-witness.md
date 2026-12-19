@@ -327,6 +327,8 @@ It runs on every target of the known cases, the controls and the 26 operators of
 
 **Next question:** can the need of z be proved for the 7 open operators by a flow that distinguishes copies by the call site that fired their λy, as a 1-CFA does, or by a direct induction on the form of Gⁿ z? With need, BT settles all 7.
 
+*Followed up in [need-of-z](need-of-z.md) (#165), by a direct induction on the iterate. NEED proves need for 8 of the 9 open operators, and a hand proof covers λx y.y (x (λz u.y)) (x x). With Theorem BT under need this settles all 7. The other 2 lack only hypothesis (b).*
+
 ## Commands
 
 ```sh
