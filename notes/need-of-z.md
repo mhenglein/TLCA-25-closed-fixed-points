@@ -24,7 +24,7 @@
 - **6 of the 10 remaining size-12 test cases are certified.** Hand proofs already settle all 14 ([passive-shapes §6](passive-shapes.md#6-census)).
 - **Run through size 13 (§6).** NEED certifies 161 operators that the earlier routes leave: 128 that the census finds to have infinitely many classes, and 33 UNSETTLED. It certifies none of the 50,776 operators with one class. BT passes under need on 38,031 of these. For every target where it does, the script finds a reduct of some Gⁿ w without w, as the theorem requires.
 - **Mutations (§4).** Of eight deliberate bugs, four each make the test certify an operator with one class. The other four certify none through size 13, and §4 says why the proof needs them all the same.
-- **Replay (§8).** The run has 170 certificates on 161 operators. Checked on the actual iterates G_k for k ≤ 4, they give 1,724 checks of claims that pass, one skipped at its bounds, and none that fail.
+- **Replay (§8).** The replay finds 169 certificates for the 161 operators of the run: 161 on F itself and 8 on T-SELF targets. Checked on the actual iterates G_k for k ≤ 4, they give 1,724 checks of claims that pass, one skipped at its bounds, and none that fail.
 
 ## 1. Claims and certificates
 
@@ -212,7 +212,7 @@ So hypothesis (a) holds for all 9 open operators of #163. For these two only hyp
 | Cross-check against the census verdicts | PASS: every verdict has a line, and no operator with one class has a certificate |
 | The 126 listed operators of size 13 | 6 BT, 9 C002, 5 CYCLE, 51 INJ, 6 NEED, 17 WIT, 26 ZERO, 6 without a certificate |
 | The 37 listed operators of size 12 | 4 BT, 2 C002, 13 INJ, 6 NEED, 2 WIT, 6 ZERO, 4 without a certificate |
-| `--replay --crosscheck` on the run | PASS: 170 certificates on 161 operators; 1,724 checks of claims pass, 1 is skipped, none fails; no reduct without w found |
+| `--replay --crosscheck` on the run | PASS: 169 certificates on 161 operators, 161 on F itself and 8 on T-SELF targets; 1,724 checks of claims pass, 1 is skipped, none fails; no reduct without w found |
 | `--replay` on the known cases | PASS: 60 checks |
 | `--hand` | PASS: the five head reductions of §5 |
 | `--explain` on the 9 open operators, the 10 test cases and the two controls of WIT | done |
