@@ -26,7 +26,7 @@ If both hold, no reduction from these iterates erases anything, so every iterate
 **Update (#163).**
 - [witness-flow](witness-flow.md) replaces the exclusion of erasure by a witness analysis. It settles 17 of these 33.
 - [five-erasing-calls](five-erasing-calls.md) settles four more by hand.
-- The 12 left are listed in [witness-flow §6](witness-flow.md#6-the-16-that-wit-leaves).
+- The 12 left are listed in [witness-flow §6](witness-flow.md#6-the-16-that-wit-leaves). *(19 December 2026: [binding-time-witness](binding-time-witness.md), #164, settles 3 of them, so 9 are left.)*
 - The count of 33 below is unchanged, as a statement about the tests of this note.
 
 Further results:

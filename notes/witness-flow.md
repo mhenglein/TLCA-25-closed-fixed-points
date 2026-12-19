@@ -20,7 +20,7 @@ It asks nothing about vacuous binders or closed subterms of G.
 - No operator with one class gets a certificate, and no earlier status changes.
 - Of the [126 listed operators of size 13](../experiments/small-census/unsettled-13.txt), WIT certifies 17. They are **17 of the 33** that #163 lists (§5). That leaves 18 listed operators: the 16 of §6 and the two erasing controls, which have one class.
 - Of the [37 listed operators of size 12](../experiments/small-census/unsettled-12.txt), WIT certifies 2: λx y.y x (x (λz.y y)) and λx y.y y (x (λz.y y)). The routes of `selfvac.py` and WIT together certify 23 of the 37. The other 14 have no automated certificate, but they are not open: [hand proofs](passive-shapes.md#6-census) give all 37 infinitely many classes, and [an independent reading](../reviews/passive-shapes-12.md) agrees. Below they serve only as test cases. *(Corrected 19 December 2026: an earlier version said "14 are left", as if they were open.)*
-- [five-erasing-calls](five-erasing-calls.md) (0f616d8, #163) settles four of the 16 that WIT leaves, by hand. **12 of the 33 are left** relative to these certificates.
+- [five-erasing-calls](five-erasing-calls.md) (0f616d8, #163) settles four of the 16 that WIT leaves, by hand. **12 of the 33 are left** relative to these certificates. *(19 December 2026: the refinement BT of [binding-time-witness](binding-time-witness.md), #164, settles 3 of the 12, so 9 are left.)*
 
 ## 1. Labels and the flow Φ
 
@@ -224,6 +224,8 @@ Four of the five of #161 are settled by hand in [five-erasing-calls](five-erasin
 λx y z.y (x (x (z (λu.z))))
 ```
 
+*(19 December 2026: BT certifies the first, the fourth and the last of these, and three of the four above. See [binding-time-witness §6](binding-time-witness.md#6-the-12-and-the-14).)*
+
 The first five are in the abstraction-argument group of #159. The other seven are among the others of #163.
 
 The script records only the first failing check of the last target it tries. Of the 18 listed operators left (these 16 and the two controls), that check is the top for 17. For λx y.y (λz u.z y) (x x) it is an operand of its last T-VAC target.
@@ -278,6 +280,8 @@ The script records only the first failing check of the last target it tries. Of 
 - Several of the 12 are close relatives of operators that WIT settles. Compare λx y z.y x (x (x (λu.y))), which WIT leaves, with λx y z.y x (x (x (λu.z))), which it settles.
 
 **Next question:** suppose the flow also records, for each variable label, whether an instance may come from a copy whose binder has fired. The abstraction rule would then count only the other instances as bound. Does this binding-time-sensitive flow settle the 12 open operators of size 13, and does it certify the 14 size-12 test cases, which hand proofs already settle? In the two examples it would at least have to show that label 1 is never closed, which is true in the first.
+
+*Followed up in [binding-time-witness](binding-time-witness.md) (#164). BT settles 3 of the 12 and certifies 4 of the 14. For 7 of the others, it reduces the question to the need of z (its §7).*
 
 ## Commands
 
