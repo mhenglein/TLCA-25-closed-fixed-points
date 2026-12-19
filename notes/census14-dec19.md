@@ -118,4 +118,141 @@ uses L for abstraction, A for application and one lowercase hexadecimal digit
 for a de Bruijn index. The raw shards are consecutive intervals with endpoints
 floor(i × 2,624,545 / 32). Decode every term, check scope, size and rank in
 the raw grammar, and require every ordinal once. The large tables and
-development logs are local. Complementary checks are in progress.
+development logs are local.
+
+## Baseline after the complementary tests
+
+| Domain | ONE | INF | UNKNOWN | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Normal | 148,065 | 415,788 | 54 | 563,907 |
+| Redex, via small normal target | 792,421 | 1,263,508 | 0 | 2,055,929 |
+| Redex, direct including § below | 1,360 | 3,349 | 0 | 4,709 |
+| All with a redex | 793,781 | 1,266,857 | 0 | 2,060,638 |
+| **All** | **941,846** | **1,682,645** | **54** | **2,624,545** |
+
+[Detailed counts and SHA-256](../results/census14-dec19/baseline.json) ·
+[54 pending normal terms in prefix order](../results/census14-dec19/normal-baseline.tsv).
+These are syntax counts. Different operators can be β-equal. The digest hashes
+the concatenated UTF-8 rows in raw order. Each row gives the zero-based ordinal,
+source prefix, number of development rounds (0 for normal, −1 for no transfer),
+target prefix (a dash for no transfer) and verdict, tab-separated with a final LF.
+
+**Normal.** On the 1,684 UNKNOWN cases, [extra14.py](../experiments/census14-dec19/extra14.py)
+runs the [census](census-13.md) with proposed routes and normal fixed candidates
+through size eight, [template](template-iterates.md) with defaults,
+[selfcall](divergent-selfcalls.md), [selfvac](abstraction-valued-selfcalls.md),
+[WIT](witness-flow.md), [BT](binding-time-witness.md) and [NEED](need-of-z.md)
+in their original priority order for the latter five, then erasure through
+power eight. The three groups plus erasure are compared for opposite answers.
+The NEED stage uses the path search above. Results overlap. The census gives
+921 INF and 36 ONE. Its 33 dichotomies alone specify no exact count.
+The template gives 790 certificates. The auxiliary normalization replay
+reaches level four in 734, stops at levels one to three in 56, and reports
+no mismatch. The certificate, not the bounded replay, is the proposed
+justification. The last pipeline gives 1,317 INF. Erasure finds 17 joins
+at power five. Combined they add 1,594 INF and 36 ONE with no conflict.
+
+**Optional #172 check.** The [tree test at 1e8d684](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/1e8d68453c1d6b2848139bc633d77189f6fb1fc1/notes/closed-tags-dec19.md)
+is separate. For each of the 125 flow refusals with a need proof,
+[overlap14.py](../experiments/census14-dec19/overlap14.py) independently
+reruns the original NEED search and checks the hits. The tree test passes on
+all 38 previously INF and 51 of the 87 first-pass UNKNOWN. It misses 36.
+All 87 have other certificates in the complementary pass, so this adds
+**zero** verdicts. Controls passed. On each tree success three constructed
+tags were distinct and absent from a search of up to 400 reducts of at most
+220 nodes. Absence within these limits proves no exclusion. No #172 result
+is needed for the table.
+
+**Transfer.** [targets14.py](../experiments/census14-dec19/targets14.py)
+reruns the simple tests and TAG-N on all 17,102 targets and the complementary
+tests on those left open. All have certificates. This uses no assumption that
+all smaller terms are settled. All 932 distinct size-14 targets agree with the
+normal table, including the one requiring a complementary test. Congruence
+gives identical fixed classes for β-equal operators on every closed input.
+
+**Direct.** For the 4,709 others [direct14.py](../experiments/census14-dec19/direct14.py)
+tests erasure through power four against infinitude tests. It uses the
+[routes for terms with redexes](redexes-13.md), including relevance, a small
+normal form with first head, guard or protected path, a join with Ω, a first
+head or a weak head cycle (80 steps and 1,000 nodes), plus TAG-N. When needed
+it tries a leftmost normal form (400 steps and 1,000 nodes) and a protected
+route on the first eight head reducts. On a miss it tries the NEED pipeline
+on abstraction reducts of at most 32 nodes from developments or the first
+four head reducts. The first pass gives 3,330 INF and 1,360 ONE without a
+conflict. There are 19 misses. Only the next arguments supply their verdicts.
+
+## The 19 remaining terms with redexes
+
+This section is an ordinary argument, pending review. The
+[checker](../experiments/census14-dec19/redex_rest14.py) matches the
+[19 operators and witnesses](../results/census14-dec19/redex.tsv) exactly.
+
+**Fourteen prefix cycles.** Write d for one complete development. The iterates
+of d are cofinal among reducts. More generally the same holds for a sequence
+whose next term is a reduct of the complete development of its predecessor.
+Indeed for a path of m parallel rounds to an endpoint, finish the first
+round to the complete development by the
+[triangle property](../formal/FrontierResearch/FastestPoint/Development.lean)
+and continue to the next term. By the parallel diamond, project the remaining
+m−1 rounds across this continuation. This gives a common reduct reachable
+from the next term in at most m−1 parallel rounds. Repeat until no rounds
+remain. See also [unreadable-cycles §1](unreadable-cycles.md).
+
+In the table, (j,k,i,l) means that removing k trailing arguments from dʲ F
+exposes an application M, and dⁱ M is M with l arguments appended, i > 0.
+No intermediate dᵃ M for 0 ≤ a ≤ i can be an abstraction, since a leading
+binder persists. Developing a spine with such a prefix develops the prefix
+and each extra argument separately. Hence every dⁿ M is an application,
+by induction in blocks of i rounds. Cofinality then excludes **any**
+abstraction reduct of M. Application preserves that property. By confluence
+F too has no abstraction reduct. The zero-function result
+[Address.zeroFunction](../formal/FrontierResearch/Address.lean) gives INF.
+The checker repeats every witness with the original development. A loop
+under a binder or only in an argument is insufficient. Negative controls
+include λx.Ω and (λx y.y) Ω, both constant operators.
+
+**Three wrapped calls.** Put K t = λa.t with a fresh, δ = λx.x x and
+
+    B = λa b z₁ … zᵣ.a a (Kˢ b)       R = B B       F = δ B.
+
+The parameters are (r,s) = (2,0), (1,1), (0,2). For a free w define
+
+    P₀(k) = w
+    Pₙ₊₁(k) = K^(kr) (R (K^(ks) Pₙ(k))).
+
+One complete development of Fⁿ w gives Pₙ(0), since B is normal. In the
+development of Pₙ₊₁(k), R becomes λb.Kʳ (R (Kˢ b)). The application to
+K^(ks) Pₙ(k) was not a redex at the start of that round. Contract the
+newly exposed application and advance the inner stage by induction on n.
+The result is Pₙ₊₁(k+1). Every stage contains w. Cofinality and the fact
+that reduction cannot restore a lost free variable prove need for every n.
+The original TAG-N flow test passes on all three, so [Lemmas N and T with
+the flow lemma](tag-need.md) give INF. This extends the two one-binder
+patterns of [redexes-13 §5](redexes-13.md). The script checks the first
+six powers and seven stage transitions per power as sanity checks only.
+
+**Two contexts.** Let Q be either binary projection. The operator
+λx y.(λz.z (x z)) (y Q) reduces to G = λx y.y Q (x (y Q)).
+For n ≥ 1 set a₀ = y and aᵢ₊₁ = aᵢ Q. Unfolding G successively gives
+
+    Gⁿ w →* λy.a₁ (a₂ (… (aₙ (w aₙ)) …)).
+
+At the i-th application, G X aᵢ reduces to aᵢ₊₁ (X aᵢ₊₁).
+All heads in the result are variables and Q is normal. Thus the result is
+normal and contains w. [Lemma O](small-census.md) gives INF. The script
+compares both formulas with direct normalization through n = 12.
+
+## Baseline commands
+
+Continue after the first-pass commands. Use a separate output directory for
+compact reports. The last command alone needs the optional #172 file. Its
+SHA-256 is checked. The other worker's checkout is not required.
+
+```sh
+r=$(mktemp -d)
+python3.12 -B "$e/targets14.py" "$d"
+python3.12 -B "$e/redex_rest14.py" "$d" "$r/redex.tsv"
+python3.12 -B "$e/baseline14.py" "$d" "$r"
+git show 1e8d68453c1d6b2848139bc633d77189f6fb1fc1:experiments/closed-tags-dec19/trees.py > "$d/trees.py"
+python3.12 -B "$e/overlap14.py" "$d" "$d/trees.py" "$d/flow.tsv"
+```

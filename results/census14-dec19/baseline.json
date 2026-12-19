@@ -1,0 +1,117 @@
+{
+  "all": {
+    "INF": 1682645,
+    "ONE": 941846,
+    "UNKNOWN": 54
+  },
+  "audit": {
+    "-": 11522,
+    "arguments": 56498,
+    "constant": 138606,
+    "erase2": 8506,
+    "erase3": 802,
+    "erase4": 115,
+    "head": 212714,
+    "safe": 135144
+  },
+  "census": {
+    "DICHOTOMY": 33,
+    "INF": 921,
+    "ONE": 36,
+    "UNSETTLED": 694
+  },
+  "direct": {
+    "INF": 3349,
+    "ONE": 1360
+  },
+  "direct certificate": {
+    "-": 19,
+    "INJ": 1,
+    "TAG-N": 14,
+    "WIT": 9,
+    "cycle": 83,
+    "erase1": 1342,
+    "erase2": 17,
+    "erase3": 1,
+    "head": 41,
+    "lambdaI": 1177,
+    "nf-head": 1617,
+    "nf-path": 44,
+    "nf-safe": 293,
+    "omega": 33,
+    "route": 18
+  },
+  "direct first pass": {
+    "INF": 3330,
+    "ONE": 1360,
+    "UNKNOWN": 19
+  },
+  "direct follow-up": {
+    "context": 2,
+    "prefix": 14,
+    "wrapped": 3
+  },
+  "distinct targets": 17102,
+  "extra": {
+    "INF": 1594,
+    "ONE": 36,
+    "UNKNOWN": 54
+  },
+  "need pipeline": {
+    "-": 367,
+    "BT": 49,
+    "C002": 29,
+    "CYCLE": 25,
+    "INJ": 472,
+    "NEED": 29,
+    "WIT": 608,
+    "ZERO": 105
+  },
+  "normal": {
+    "INF": 415788,
+    "ONE": 148065,
+    "UNKNOWN": 54
+  },
+  "normal first pass": {
+    "INF": 414194,
+    "ONE": 148029,
+    "UNKNOWN": 1684
+  },
+  "power": {
+    "-": 1667,
+    "erase5": 17
+  },
+  "redex": {
+    "INF": 1266857,
+    "ONE": 793781
+  },
+  "rows sha256": "9f6b9536ea80d6900e7f01ebe7dea393baebbd056e85b51d06ab97189a95a10a",
+  "tag": {
+    "-": 164683,
+    "TAG-N": 399224
+  },
+  "template": {
+    "-": 894,
+    "INCOMPLETE-1": 1,
+    "INCOMPLETE-2": 21,
+    "INCOMPLETE-3": 34,
+    "PASS-4": 734
+  },
+  "transfer certificate": {
+    "INF/K-INCL/CERT/PASS-4/INJ/-": 70,
+    "INF/VCALL/CERT/PASS-4/INJ/-": 53,
+    "INF/VCALL/CERT/PASS-4/WIT/-": 53,
+    "TAG-N": 4401,
+    "UNSETTLED/-/NONE/-/INJ/-": 105,
+    "arguments": 39306,
+    "constant": 782299,
+    "erase2": 9550,
+    "erase3": 572,
+    "head": 906092,
+    "safe": 313428
+  },
+  "transferred": {
+    "INF": 1263508,
+    "ONE": 792421
+  }
+}
