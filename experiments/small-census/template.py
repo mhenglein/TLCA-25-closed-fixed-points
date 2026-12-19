@@ -31,6 +31,9 @@ Usage:
       λx y.y (x x (λz.y) x), replay their first iterates, and check that the
       ten operators of size 12 with a divergent iterate get no certificate;
       PASS or FAIL
+  python3 experiments/small-census/template.py --describe FILE
+      for each operator listed in FILE: uses of x, sizes of F p .. F⁴ p,
+      template result and a rough group
   python3 experiments/small-census/template.py --mutations
       run six deliberate bugs on all closed normal operators up to size 9 and
       the ten divergent ones; PASS if a certificate or replay catches each
@@ -40,7 +43,8 @@ Usage:
       run every closed normal operator of these sizes, with a replay of each
       certificate, and write one line per operator
   python3 experiments/small-census/template.py --crosscheck OUT... --verdicts V...
-      compare the lines with census verdicts (census.py --verdicts)
+      compare the lines with census verdicts (census.py --verdicts); add
+      --open FILE to write the operators that both leave open
 """
 import argparse
 import heapq
@@ -893,15 +897,74 @@ def mutation_tests(cfg):
     return 1 if missed else 0
 
 
+def x_uses(F):
+    """Uses of the input x in the body of F = λx.B: maximal calls, bare
+    occurrences, and calls with an abstraction among their arguments."""
+    uses = {'calls': 0, 'bare': 0, 'abstraction': 0}
+
+    def go(t, d):
+        tag = t[0]
+        if tag == 'v':
+            uses['bare'] += t[1] == d
+        elif tag == 'l':
+            go(t[1], d + 1)
+        elif tag == 'a':
+            h, args = spine(t)
+            if h == ('v', d):
+                uses['calls'] += 1
+                uses['abstraction'] += any(a[0] == 'l' for a in args)
+            else:
+                go(h, d)
+            for a in args:
+                go(a, d)
+
+    go(F[1], 0)
+    return uses
+
+
+def describe(cfg):
+    """One line per operator of a file: uses of x, the sizes of the normal
+    forms of F p .. F⁴ p within the replay bounds (- when not found), the
+    template result and a group."""
+    for line in open(cfg.describe):
+        term = line.strip()
+        if not term:
+            continue
+        F = parse(term)
+        u = x_uses(F)
+        sizes, Fn = [], ('v', 0)
+        for n in range(1, 5):
+            Fn = ('a', F, Fn)
+            d = C.normalize(Fn, cfg.replay_fuel, cfg.replay_cap)
+            sizes.append(str(C.size(d)) if d is not None else '-')
+            if d is None:
+                break
+        st, why, _ = run(F, cfg)
+        if '-' in sizes:
+            group = f'no normal F^{len(sizes)} p within the bounds'
+        elif u['abstraction']:
+            group = 'abstraction argument'
+        else:
+            group = 'other'
+        print(f'{term}\tcalls {u["calls"]}, bare {u["bare"]}, with abstraction {u["abstraction"]}'
+              f'\titerates {" ".join(sizes)}\ttemplate {st} {why}\t{group}')
+    return 0
+
+
 def config(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--operator', default=None)
     ap.add_argument('--mutations', action='store_true', help='check that deliberate bugs are caught')
+    ap.add_argument('--describe', default=None, help='FILE: describe each operator listed in FILE')
     ap.add_argument('--sizes', default=None, help='a-b: run every closed normal operator of these sizes')
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--out', default=None)
     ap.add_argument('--crosscheck', nargs='*', default=None)
     ap.add_argument('--verdicts', nargs='*', default=None)
+    ap.add_argument('--open', default=None,
+                    help='with --crosscheck: write the operators that the census leaves unsettled '
+                         'and the template does not certify, and require a template line for '
+                         'every census verdict')
     ap.add_argument('--max-slots', type=int, default=40)
     ap.add_argument('--max-rounds', type=int, default=30)
     ap.add_argument('--fuel', type=int, default=3000)
@@ -973,7 +1036,7 @@ def crosscheck(cfg):
         for line in open(path):
             n, status, cert, term = line.rstrip('\n').split('\t')
             verdict[term] = (int(n), status)
-    rows, bad = {}, []
+    rows, bad, still_open, seen = {}, [], [], set()
     for path in cfg.crosscheck:
         for line in open(path):
             n, st, why, rep, lev, term = line.rstrip('\n').split('\t')
@@ -981,14 +1044,29 @@ def crosscheck(cfg):
             if v is None:
                 bad.append(f'no census verdict for {term}')
                 continue
+            seen.add(term)
+            if v[1] == 'CONFLICT':
+                bad.append(f'census conflict for {term}')
             if st == 'CERT' and v[1] in ('ONE', 'CONFLICT'):
                 bad.append(f'certificate for {v[1]} operator {term}')
             if rep.startswith('FAIL'):
                 bad.append(f'replay {rep} for {term}')
+            if v[1] == 'UNSETTLED' and st != 'CERT':
+                still_open.append(term)
             k = (int(n), v[1], st, rep.split(' ')[0])
             rows[k] = rows.get(k, 0) + 1
     for k in sorted(rows):
         print(*k, rows[k])
+    if cfg.open is not None:
+        # Operators that neither the census nor the template settles, and
+        # census verdicts without a template line.
+        missing = sorted(t for t in verdict if t not in seen)
+        if missing:
+            bad.append(f'{len(missing)} census verdicts without a template line, e.g. {missing[0]}')
+        with open(cfg.open, 'w') as fh:
+            for t in sorted(still_open):
+                fh.write(t + '\n')
+        print(f'{len(still_open)} operators open after both, written to {cfg.open}')
     for b in bad[:50]:
         print('FAIL', b)
     print('PASS' if not bad else 'FAIL')
@@ -1012,6 +1090,8 @@ def main():
         return crosscheck(cfg)
     if cfg.mutations:
         return mutation_tests(cfg)
+    if cfg.describe:
+        return describe(cfg)
     return check_known(cfg)
 
 
