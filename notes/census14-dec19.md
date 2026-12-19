@@ -19,7 +19,15 @@ These include unreviewed work. No formal replay of the census is claimed.
 [Final counts and digests](../results/census14-dec19/final.json) ·
 [Baseline before the last 54 proofs](../results/census14-dec19/baseline.json) ·
 [Tests on those 54 operators](../results/census14-dec19/normal-last.tsv) ·
-[Local table digests](../results/census14-dec19/shards.sha256).
+[Local table digests](../results/census14-dec19/shards.sha256) ·
+[Source hashes](../results/census14-dec19/sources.sha256).
+
+The complete replay into a new directory matched all 227 local tables
+byte for byte. Both directories pass the SHA-256 manifest. The compact
+reports also match, including the row digest
+`6883f555df23288bb1bec6f79dba7f29c23b6d1e0c9509b3909a10c93772da4c`.
+The first complete count was [9860f70](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/9860f70b2aca9bb1b0590aa3f6525b4615ff9fe0).
+The additional checks here preserve its rows.
 
 ONE counts a single closed fixed class. INF counts infinitely many.
 Each verdict quantifies over arbitrary closed inputs, including unsolvable
@@ -114,7 +122,10 @@ passed and caught six mutations. Its no-flow mutation has no control.
 
 ## Running the first pass
 
-Use Python 3.12.5 and a fresh directory outside the checkout. Keep the same
+Use Python 3.12.5 and a fresh directory outside the checkout.
+Use the whole draft revision for all stages. The source manifest covers
+all Python files in the three experiment directories and returns.py. The
+optional external tree checker has its own pinned hash. Keep the same
 code and directory when resuming a run. Completed shards have a SHA-256 file.
 An interrupted shard has no valid pair and is regenerated. Never mix revisions.
 The full tables stay local.
@@ -123,8 +134,11 @@ The full tables stay local.
 export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
 d=$(mktemp -d)
 e=experiments/census14-dec19
-python3.12 -B experiments/small-census/tagneed.py
-python3.12 -B experiments/small-census/tagneed.py --mutations
+for name in tagneed need bindtime witness selfcall selfvac template
+do
+  python3.12 -B "experiments/small-census/$name.py"
+  python3.12 -B "experiments/small-census/$name.py" --mutations
+done
 python3.12 -B "$e/controls14.py"
 python3.12 -B "$e/tag14.py" "$d"
 python3.12 -B "$e/normal14.py" "$d" audit
@@ -186,6 +200,20 @@ All 87 have other certificates in the complementary pass, so this adds
 tags were distinct and absent from a search of up to 400 reducts of at most
 220 nodes. Absence within these limits proves no exclusion. No #172 result
 is needed for the table.
+
+There is a later, disjoint extension of this comparison. Of the remaining
+72 flow refusals, 31 have a positive erasure and are excluded. For 33
+[Guard.Safe](../formal/FrontierResearch/Guard.lean) gives need. Indeed,
+for F = λx.B form U₀ = w and Uₙ₊₁ = B[x := Uₙ]. Every Uₙ uses w and
+is safe for w by Safe.subst. Guard.retained gives N(Uₙ), hence N(Fⁿ w)
+by confluence. For five more the symbolic template gives normal forms
+containing w, including two where bounded replay stopped early.
+For three more use the proofs below on 18, 24 and 42. The tree test passes
+on 33, four and three respectively. Thus **40 of these 41** have a tree
+certificate conditional on the later proofs of need. Adding the first
+89 gives 129 of 166, with 37 misses. All 166 already have INF arguments
+without this check. The 36 earlier misses and one later miss remain
+UNKNOWN to this test.
 
 **Transfer.** [targets14.py](../experiments/census14-dec19/targets14.py)
 reruns the simple tests and TAG-N on all 17,102 targets and the complementary
@@ -306,12 +334,39 @@ To turn need into INF we use three existing results.
   separate proofs of need below discharge this assumption.
 - For 42 we show normal forms containing w and use [Lemma O](small-census.md).
 
-The first two routes use existing ordinary arguments that still need review.
+The first two routes use ordinary arguments that still need review.
 The [checker](../experiments/census14-dec19/last14.py) requires the relevant
 separation test for each matched row. It checks open β-reductions by congruence
 and weak head steps, comparing two capture-avoiding substitutions on each
 contracted redex. Its finite equations and base checks do not prove induction
 on all iterates or all reducts.
+
+**A direct alternative for 18, 24 and 42.** These three have a particularly
+simple version of the [closed tag test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/1e8d68453c1d6b2848139bc633d77189f6fb1fc1/notes/closed-tags-dec19.md).
+Every abstraction λa.B in D D p has at least one of these properties.
+
+1. B has an abstraction reduct.
+2. a is absent from B.
+3. B has head a with at most one argument and no leading binders.
+
+In F this follows by inspection of each binder. In D = λd q.F (d d q)
+the d-body begins with a binder and the q-body reduces to an abstraction,
+since F begins with two binders. The disjunction persists under any
+reduction. To see this, follow each surviving or copied binder. A step in
+its body preserves (1) by confluence and persistence of a leading binder.
+It preserves (2) because reduction cannot add free variables, and (3)
+because all redexes are in arguments. Substitution for an outer variable
+preserves (1) by substitution of the reduction, (2) by capture avoidance,
+and (3) because it cannot alter the head or argument count. Every new
+binder in a contractum is a copy of one already considered. This proves
+the invariant also for steps strictly above the binder.
+
+For m ≥ 2 put eₘ = λa.a a … a with m arguments to the head a. It violates
+all three properties. No reduct contains eₘ, hence none contains
+Ω (λz.eₘ). Once need is proved, [Lemmas N and T](tag-need.md) separate
+all the D D (Ω (λz.eₘ)). Thus the last 54 can all be counted by tags
+with no appeal to BT or Lemma O for these three rows. The original
+checks remain in the table.
 
 ### 1. Arguments that preserve need (25 rows)
 
@@ -566,6 +621,120 @@ this rule from the first application onwards. Finally z protects the
 result and the vacuous binders preserve N. This proves the assertion
 about Mᵢ. Together with the base M₁ it gives N(Rₙ z) and hence need.
 
+## A shorter review of the complementary cases
+
+This gives an alternative partition of the **1,594** normal INF additions
+in the baseline. It avoids dependence on the recursive census calls and
+on any template whose four-level check stopped early. The
+[script](../experiments/census14-dec19/supplement14.py) and the
+[57 exceptional rows](../results/census14-dec19/supplement.tsv) can be
+checked separately. The two elementary transfers used here are as follows.
+
+- **K.** Let K x = λa.x with a fresh. Check F (K x) =β K (G x) at
+  free x. Then K sends fixed points of G to fixed points of F and
+  is injective on classes, since applying to the identity recovers x.
+- **Rotation.** For closed P and B, check F x =β B (P x) and
+  G x =β P (B x) at free x. Then B sends fixed points of G to fixed
+  points of F. P recovers the original fixed point up to β. No global
+  inverse is assumed. Both transfers work by substitution for every
+  closed fixed point, including unsolvable terms.
+
+### Which tests are needed
+
+First take the 1,317 auxiliary certificates. Here is their disjoint split.
+Columns specify the steps from the source to the tested operator.
+
+| Counting test | Source | Rotation | Rotation then K | Rotation then K twice |
+| --- | ---: | ---: | ---: | ---: |
+| [INJ](abstraction-valued-selfcalls.md) | 472 | 0 | 0 | 0 |
+| [WIT](witness-flow.md) | 603 | 5 | 0 | 0 |
+| [BT](binding-time-witness.md) | 46 | 3 | 0 | 0 |
+| [NEED with BT](need-of-z.md) | 29 | 0 | 0 | 0 |
+| [First head](../research/claims/C002.md) | 0 | 29 | 0 | 0 |
+| [ZERO](divergent-selfcalls.md) | 0 | 100 | 5 | 0 |
+| [CYCLE](abstraction-valued-selfcalls.md) | 0 | 15 | 8 | 2 |
+| Total | 1,150 | 152 | 13 | 2 |
+
+For the 167 transferred results the script checks the open equations
+by positive reductions, using the self-call and vacuous-binder scripts
+to propose targets. Each rotation uses a closed P obtained by abstracting
+a call in the source body. The script checks the final counting test
+on a closed abstraction. All 29 uses of BT under need here are on the
+original normal F with an explicit NEED certificate. Separately, all ten
+direct redex cases marked INJ or WIT pass WIT on F itself.
+[Theorem WIT](witness-flow.md#theorem-wit) allows internal redexes.
+
+For C002 a second reducer reached a head normal form with the first
+binder at the head on all 29 targets. For the 25 CYCLE witnesses it
+repeated the development to the cycle and through a positive period.
+The repeated term must still use the free input and cannot begin with an
+abstraction. For the 105 ZERO witnesses it checked the exact looping
+prefix with all operands, including at least one weak head step in the
+loop. It looked for a reading again with at most four moves. Only
+variables opened earlier can act as local heads. The final reading must
+loop at Ω and reach an abstraction at K(K(I₀)), where I₀ is the identity.
+The checks use the [original bounds](../experiments/small-census/selfcall.py)
+and a spine reducer. A bare loop with no reading cannot pass.
+
+Next take 220 [template certificates](template-iterates.md) that also
+passed all four levels of the bounded check. The theorem about symbolic
+templates is needed. Four successful levels alone do not give INF.
+
+That leaves 57. For 48 the table gives short chains in prefix syntax.
+An entry rotate(P,B)=G names both maps and the target. K=G names just
+the target. These witnesses are checked by two reducers at 80 steps and
+500 nodes per side. There are 31 K steps ending at Guard.Safe, 15 rotations
+ending at the first-head test, one rotation ending at Guard.Safe and
+one K followed by a rotation ending at the first-head test. The two
+end tests are those of the operator audit. Both K and rotation preserve
+the lower bound of infinitely many classes. These checks supply their
+own evidence even where the baseline used VCALL with recursive targets.
+
+### The other nine
+
+Each of these nine has a template certificate with incomplete bounded
+replay and no auxiliary certificate. Here are proofs without templates.
+Use the notation of the 54 normal cases.
+
+**Eight rows labelled W.** Say g satisfies W if for every inert a,
+
+    g a is inert and has N,       g (K a) is inert.
+
+The variable w satisfies W. In each row F g y has head y with at least
+one argument. So F g (K a) is inert for inert a, since the first
+argument to K a is discarded and a stays inert on any further arguments.
+For y inert the body is checked to have I and N under the assumption W
+on g. This suffices for W on F g. Applying to a fresh variable then gives
+N(F g), and induction gives need. All eight pass the flow check.
+
+The checker marks a term as inert, inert with N, or a vacuous binder
+around an inert term, using only the implications below. Missing marks
+give no information.
+
+- The variable y is inert. A vacuous binder around an inert term is
+  recognized by checking absence of its variable and the body mark.
+- Applying such a binder gives an inert term. Applying g uses W.
+- Applying an inert term keeps it inert. If either it or its argument
+  has N, the application has N because the root cannot contract.
+
+In particular W gives no N for g (K a). The erasing control
+λx y.y (x (K y)) would be accepted if that rule were added. It is
+rejected, as are all 148,065 normal ONE controls.
+
+**Row labelled triple.** Here F = λx y.y (x (K y) (y (x x))).
+Put Dₙ = Gₙ Gₙ. We prove Dₙ inert with N and N(Gₙ). For n = 0 this
+is immediate. G₁ reduces to H₁ = λy.y (w (K y) (y (w w))), normal with w.
+Then H₁ H₁ reduces to H₁ M for M = w (K H₁) (H₁ (w w)), and H₁ M has
+a reduct headed by w. For n ≥ 2, Gₙ₋₁ (K y) reduces to y, hence
+
+    Gₙ →* H = λy.y (y (y Dₙ₋₁)).
+
+The inductive N(Dₙ₋₁) gives N(H). For every inert a, H a reduces to
+a (a (a Dₙ₋₁)), inert with N. Now H H reduces to H (H (H Dₙ₋₁)).
+Since Dₙ₋₁ is inert by induction, three applications of the preceding
+fact give inertness and N of Dₙ. The binder test of the 54 normal cases
+applies, giving INF. This finishes the disjoint partition.
+
 ## A separate check on every ONE
 
 Let w be fresh, and let I₀ be the identity operator. If Fᵏ w has a reduct U
@@ -608,6 +777,85 @@ the head of a term with a redex before reducing it. Checking the head
 normal form repaired this check. The source verdict and all counts stayed
 the same. I regenerated the power tables after the change.
 
+## Further checks
+
+[stress14.py](../experiments/census14-dec19/stress14.py) recomputed the
+least power on the 148,065 normal ONE rows, 4,844 distinct ONE targets
+and 1,360 direct ONE rows. For leftmost reduction it uses a spine walker,
+a different substitution and a set of free variables computed by positions.
+For the 26 direct development witnesses it uses the bounded developer.
+All powers agreed. The transfer equalities were checked separately.
+
+Replacing x by the second bound variable in each of the 54 last normal
+bodies produces 54 constant variants. They all lose the input at power one.
+The argument predicates reject all 54. On the 29 rows that need further
+equations, the original reduction targets also reject the variants.
+Controls cover capture, an incorrect loss record, switched inputs,
+a binary head and a constant that passes the binder test but lacks need.
+
+On those original 54, breadth-first search tested up to 400 reducts of
+D D p of size at most 220, including the starting term, and up to 120
+reducts of size at most 180 for each of Fⁿ w, n = 1,…,5. Among 21,600
+and 22,211 visited terms respectively there was no loss. The first
+search also found no Ω in operator position on the 51 flow successes,
+and no forbidden binder head on the other three. These are bounded
+attempts at falsification. Absence of a counterexample is UNKNOWN.
+
+### A second TAG-N verifier
+
+[verify_tags14.py](../experiments/census14-dec19/verify_tags14.py) accepts
+the proposed list of claims, ignoring the derivations and proposed leaves.
+It checks for a root and verifies every base and step anew using the
+operator audit syntax and substitution. It opens head binders with fresh
+inert variables and matches claims by a bijection of inert names. For an
+opaque head g, only an H claim may cover a proper prefix of its arguments.
+At the other inert heads only N can pass to an operand. At w both goals
+hold. An operand may be replaced by a normal form reached within 200 steps
+and 300 nodes. The head search uses at most 600 steps and 500 nodes,
+descending through at most six inert heads. Failure to find a derivation
+invalidates this check on the row.
+
+The program constructs D D p from the prefix term and uses the proposed
+flow sets. It reconstructs the syntax, bound occurrences and child indices,
+checks reflexivity and every result and substitution inclusion, then tests
+the possible δ and Ω positions from those sets. Any solution of the
+inclusions suffices by the flow invariant. This is a different implementation
+of the certificate checks with the same mathematical hypotheses.
+It does not independently establish soundness of the rules.
+
+All 399,224 normal TAG-N successes passed, including the 9,838 without a
+simple audit result. The checks also passed on 94 distinct transfer targets
+and 2,919 direct operators, 14 of which used TAG-N as first verdict.
+Additionally, the need side passed for the 125 first-pass flow refusals
+with NEED and the 29 auxiliary NEED cases. The flow side passed for the
+51 hand cases, three wrapped redexes and eight W cases. These counts
+overlap. Of 402,391 claim sets checked, 402,097 had two claims, 280 had
+three and 14 had four.
+
+The identity control initially failed because the new verifier shifted
+the free substitution by the index of g. I fixed the substitution and
+added checks at top level and under a binder. Negative controls reject
+a non-bijective renaming, illegal prefixes, missing base or root evidence,
+a dropped flow inclusion and the Ω examples. The original table was
+unchanged.
+
+### Source checks and deliberate faults
+
+[cross14.py](../experiments/census14-dec19/cross14.py) ran all six
+[CROSS tests](../experiments/small-census/redexes13.py) on the original
+792,421 transferred ONE terms. None returned INF. The direct search
+for the least power on each source also matched the target, with
+782,299 at one, 9,550 at two and 572 at three. The head, inertness and
+cycle mutations caused false positives on raw ordinals 244, 263 and
+2,520,996 respectively. These deliberate errors were confined to the
+test process.
+
+The default examples and mutation commands for the seven upstream
+scripts below returned PASS. They report 38 caught mutations and 12
+without a control. The latter are gaps in mutation coverage. They do
+not establish correctness. No check here changes the status of an
+upstream result.
+
 ## Final commands
 
 Continue after the baseline commands. Run from the repository root.
@@ -624,8 +872,16 @@ python3.12 -B "$e/arrows14.py" "$d"
 python3.12 -B "$e/last14.py" "$r" "$r/normal-last.tsv"
 python3.12 -B "$e/powers14.py" "$d" "$r"
 python3.12 -B "$e/final14.py" "$d" "$r"
+python3.12 -B "$e/stress14.py" "$d" "$r"
+python3.12 -B "$e/supplement14.py" "$d" "$r/supplement.tsv"
 cp "$d/flow.tsv" "$r/flow.tsv"
+python3.12 -B "$e/cross14.py" "$d"
+python3.12 -B "$e/verify_tags14.py" "$d" "$r"
+shasum -a 256 "$e"/*.py experiments/operator-audit/*.py experiments/small-census/*.py experiments/unreadable-cycles/returns.py | LC_ALL=C sort -k2 > "$r/sources.sha256"
+(cd "$d" && shasum -a 256 -c "$r/shards.sha256")
 diff -ru results/census14-dec19 "$r"
+# Optional, after extracting the pinned trees.py as above
+python3.12 -B "$e/overlap14.py" "$d" "$d/trees.py" "$d/flow.tsv" --last "$r/normal-last.tsv"
 ```
 
 **Next question.** Do the reduction-closed grammars in §2 and the
