@@ -2,6 +2,8 @@
 
 14 December 2026 · [A118](../research/approaches/A118.md) · [Plan](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/138#issuecomment-7699918092) · [Lean](../formal/FrontierResearch/FiniteInterpolation/Main.lean) · [Checks](../reviews/A118.md)
 
+> **Update, 19 December 2026.** The [range obstruction](return-obstruction.md#5-applications-to-label-classifiers) rules out item 1 below for every exact classifier. Some list of at most three inputs fails. Thus items 2 and 3 fail as well, and §3 gives the covering set. The proof below treats the original conditional implications.
+
 ## 1. Result
 
 Does the absence of a failed finite test in [A101](../research/approaches/A101.md) already give the two fixed classes of [C016](../research/claims/C016.md)? It does with a **varying parameter**, in the precise sense below. We do not know that a single closed term can replace it. Nor do we have an exact classifier passing all the finite tests.

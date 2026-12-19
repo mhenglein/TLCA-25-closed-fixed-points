@@ -2,6 +2,8 @@
 
 14 December 2026 · [issue 129](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/129) · base `3d7898d446c78be64770440ad319c3235be94b56`
 
+> **Update, 19 December 2026.** The [range obstruction](return-obstruction.md#5-applications-to-label-classifiers) rules out the correction of §2 for every exact classifier. This uses the two output programs obtained by the Ω test in that section. It leaves open the unrestricted count and does not exclude a reader alone.
+
 ## Plan before implementation
 
 Work on [C016](../research/claims/C016.md) at n = 1 in [pure closed λβ](../research/problem.md). Take arbitrary exact classifiers. Can we reduce the laws to returning data from the first label alone? If that is impossible, what must a closed return do on a grid whose entries are genuine labels but whose ordered pairs need not be data?
