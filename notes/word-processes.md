@@ -135,7 +135,7 @@ Lemma M is not used here. The closure check compares every child with its parent
 | TAG-N for the 365 of size 14 | PASS: `tagneed.py` gives need and (ii⁺) for all 365 | under 1 s |
 | `scripts/check.py` | PASS: 35 tests, infrastructure and gate PASS; research experiments and formal NOT RUN | 7 s |
 | `git diff --check` | PASS | |
-| `scripts/reproduce.py` from a clean clone | PENDING | |
+| `scripts/reproduce.py` from a clean clone | PASS at 31f6fd9. In the same clone `wordproc.py` gives 13 of 13 PASS, `--operator` gives the route for λx y z.y (x (x (λu.z))) z, and shard 2 of 4 through size 13 equals that of §4 line for line | 20 s, 3 s, 3 s |
 
 The 13 checks of the default run:
 
