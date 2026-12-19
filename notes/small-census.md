@@ -207,7 +207,8 @@ smallest operators beyond it. The [review of size 11](../reviews/operator-eleven
 classified the operators with redexes at size 11 and read §3 and §4.
 
 Follow-up: [passive-shapes.md](passive-shapes.md) adds the SHAPE certificate and runs the census at
-size 12, where 37 normal operators stay unsettled. The induction of §4 settles 8 of them.
+size 12, where 37 normal operators stay unsettled. Hand inductions settle 13 of them, 8 by the
+induction of §4.
 
 ## Commands
 

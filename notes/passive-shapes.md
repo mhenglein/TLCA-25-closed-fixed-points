@@ -7,7 +7,7 @@ certificate SHAPE. Unsettled operators of size 12:
 [unsettled-12.txt](../experiments/small-census/unsettled-12.txt). Companion: the
 [small-operator census](small-census.md).
 
-**Status.** Two ordinary proofs (Theorems R and K), a hand induction for eight operators (§6), and a
+**Status.** Two ordinary proofs (Theorems R and K), hand inductions for thirteen operators (§6), and a
 bounded census of every closed β-normal operator through size 12. The independent tests of the
 census cross-check agree with all 34,785 size-12 verdicts they decide. The theorems and §6 need an
 independent reading before any record cites them. [Q001](../research/questions/Q001.md) remains open.
@@ -26,9 +26,9 @@ independent reading before any record cites them. [Q001](../research/questions/Q
 - It settles 11 of the 48 size-12 operators that the census left unsettled before. Now 37 of the
   35,168 normal operators of size 12 are unsettled, and two more have a normal fixed point, so one
   class or infinitely many. No operator receives both verdicts.
-- A hand induction shows that 8 of the 37 have infinitely many classes (§6). For 8 others F² z has
-  no normal form, so the counting step of the census does not apply. The other 21 call x two or
-  three times, and their iterates grow quickly.
+- Hand inductions show that 13 of the 37 have infinitely many classes (§6). For 8 others F² z has
+  no normal form, so the counting step of the census does not apply. The remaining 16 call x two
+  or three times, and their iterates grow quickly.
 
 ## 1. Rigid values and shapes
 
@@ -212,14 +212,30 @@ The [review of size 11](../reviews/operator-eleven.md) confirms those two by a s
 in λx y.y (x (λz.y)) (x y), nested, as in λx y.y (x (x (λz.y y))), or with x as an argument, as in
 λx y.y (x x) (λz.y) x. The normalizer computes F p, F² p and F³ p for all of them, with up to 344
 nodes, and F⁴ p for all but λx y.y (x x) (x (λz.y)), with up to 4,756 nodes. Their shapes keep
-growing within the bounds.
+growing within the bounds. Five of them still yield to short inductions, which the normalizer
+confirms through F⁶ p.
+
+- λx y.y (x (λz.y)) (x y). Here F A b →β b (A (λz.b)) (A b). For a variable a, the terms
+  Fⁿ p a and Fⁿ p (λz.a) have normal forms containing p. At n = 0 they are normal, and
+
+      Fⁿ⁺¹ p a →β a (Fⁿ p (λz.a)) (Fⁿ p a),    Fⁿ⁺¹ p (λz.a) →β a (Fⁿ p (λz.a)).
+
+  So Fⁿ⁺¹ p →β λy.y (Fⁿ p (λz.y)) (Fⁿ p y) has a normal form containing p.
+- λx y.y (x (x (λz.y y))), λx y.y (x (x (λz.y) y)) and λx y.y (x (y (x (λz.y)))). For n ≥ 1,
+  Fⁿ p has a normal form λy.y Mₙ with p in Mₙ. This holds for F p. Given it for n, the term
+  Fⁿ p (λz.b) reduces to b, since λz.b discards Mₙ. So Fⁿ⁺¹ p reduces to λy.y (Fⁿ p (y y)), and
+  Fⁿ p (y y) →β y y Mₙ[y := y y], which is normal because y y is neutral.
+- λx y.y (x (x (λz.y))) y. The same argument with Fⁿ p = λy.y Mₙ y. Now Fⁿ p (λz.y) →β y (λz.y),
+  and Fⁿ p (y (λz.y)) →β y (λz.y) Mₙ[y := y (λz.y)] (y (λz.y)), again normal.
+
+In all five, Lemma O gives infinitely many classes.
 
 ## 7. Limits
 
 - Theorem R decides an operator only when its exact shapes lose the constant or repeat, and
   Theorem K only when a closed set of shapes is found. Neither tracks a variable bound by F inside
-  the arguments of a constant, so growth around such variables defeats both. The induction of §6
-  tracks iterates applied to a family of arguments instead, and only by hand.
+  the arguments of a constant, so growth around such variables defeats both. The inductions of §6
+  track iterates applied to families of arguments instead, and only by hand.
 - Lemma O needs every iterate to have a normal form, which fails for the first group already at
   size 12.
 - Every bound is finite and only finds certificates. An unsettled operator lacks a certificate,
@@ -233,10 +249,13 @@ growing within the bounds.
 ## 8. Implications and next question
 
 Every closed normal operator through size 11 has one or infinitely many classes, by the census and
-§4 there. Among normal operators of size 12, a finite count above one could only occur among the 29
-of the first and third groups. The induction of §6 is the pattern that #154 asks to mechanize. Seven
-of its families lie in the class 𝒫 of #154. The family of λx y.y y (x (λz.y y)) does not, since
-λz.a a drops its argument. There the iterate applies each member of the family to itself.
+§4 there. Among normal operators of size 12, a finite count above one could only occur among the 8
+operators of the first group and the 16 unsettled operators of the third. The induction for the
+second group is the pattern that #154 asks to mechanize, and seven of its families lie in the class
+𝒫 of #154. The family of λx y.y y (x (λz.y y)) does not, since
+λz.a a drops its argument. There the iterate applies each member of the family to itself. The five inductions of the third
+group follow two or three argument patterns at once, which suggests a summary induction over such
+patterns.
 
 **Next question.** By T-SELF the fixed classes of λx y.y y (x x) (λz.y) correspond to those of
 G = λa.B B with B = λy.y y a (λz.y), and G a has no head normal form for any a. Are Y G and Θ G
