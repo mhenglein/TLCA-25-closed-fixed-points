@@ -5,12 +5,14 @@ Exploratory note for [#153](https://github.com/mhenglein/TLCA-25-closed-fixed-po
 `1023b9d` on `codex/tlca-25-20261214`. Scripts: [census.py](../experiments/small-census/census.py) and
 [xcheck.py](../experiments/small-census/xcheck.py). Size-11 operators beyond the simple tests, with
 their certificates: [frontier-11.txt](../experiments/small-census/frontier-11.txt). Independent audit
-through size 10: [operator-audit.md](../reviews/operator-audit.md).
+through size 10: [operator-audit.md](../reviews/operator-audit.md). Size 12 and the SHAPE certificate:
+[passive-shapes.md](passive-shapes.md).
 
 **Status.** Exhaustive bounded computation, four transfers proposed here (§3) and two short proofs by
 hand (§4). An independent generator and independent tests agree on 9,182 of the 9,254 size-11
-verdicts. The transfers and §4 need an independent reading before any record cites them. Nothing
-here addresses the finite case in general (see [Limits](#6-limits)).
+verdicts. The [review of size 11](../reviews/operator-eleven.md) checked the transfers, asked for the
+explicit arity condition of VCALL, now stated, and confirmed §4 by a second route. Nothing here
+addresses the finite case in general (see [Limits](#6-limits)).
 
 ## Result
 
@@ -52,6 +54,7 @@ receives every certificate that applies.
 | IB | a normal fixed point exists | one or infinitely many (Intrigila and Biasone) |
 | T-SELF, T-EVAL, T-VAC | §3, only with `--proposed` | the count of another operator |
 | VCALL, K-INCL | §3, only with `--proposed` | infinitely many when another operator has infinitely many |
+| SHAPE | rigid shapes of Fⁿ z, [passive-shapes.md](passive-shapes.md), only with `--proposed` | one if the shapes lose their constants; infinitely many if they repeat or close |
 | P, V | first version, now cases of ACTIVE | infinitely many |
 
 A transfer hands a new operator to the same table, at most three levels deep. Bounded searches only
@@ -101,9 +104,11 @@ example λx y.y x (x (λz.y)) has the same fixed points as λx y.y x (y y).
 
 **VCALL (calls as values).** Choose a call x M P⃗ in U whose first argument M does not contain x. Let
 b₁…bₖ be the variables of M bound inside U, in order of first occurrence, and N = λb₁…bₖ.M, a
-closed term. Let U′ be U with every call x M′ P⃗′ whose first argument has the template N, so that
-N b⃗′ →β M′ for the bound variables b⃗′ of M′, replaced by v b⃗′ P⃗′ for a fresh variable v. Let R be
-the normal form of U′ (N c₁…cₖ) for fresh c⃗. If x does not occur in R, put G = λv c₁…cₖ.R. Then
+closed term. A term M′ has the template N when exactly k of its variables are bound inside U, say
+b′₁…b′ₖ in order of first occurrence, and N b′₁…b′ₖ →β M′. The arity k must match: the proof
+applies V to exactly k arguments. Let U′ be U with every call x M′ P⃗′ whose first argument has the
+template N replaced by v b′₁…b′ₖ P⃗′ for a fresh variable v. Let R be the normal form of
+U′ (N c₁…cₖ) for fresh c⃗. If x does not occur in R, put G = λv c₁…cₖ.R. Then
 |S(F)| ≥ |S(G)|.
 
 *Proof.* Let G V =β V with V closed. Since G V →β λc⃗.R[v := V], the term V is β-equal to an
@@ -184,8 +189,8 @@ question.
   solution of a finite counterexample generates every closed term, so these local arguments cannot by
   themselves exclude a finite counterexample. The universal family λx y.y (x P Qₑ) of C003 lies far
   beyond these sizes.
-- Operators of size 11 with redexes are not covered. Audit §4 handles redexes through size 10; at
-  size 11 its size argument would have to treat redexes of size 9 to 11.
+- Operators of size 11 with redexes are not covered here. The independent
+  [review of size 11](../reviews/operator-eleven.md) classifies all closed syntax of that size.
 - Searches are bounded: C024 stops at n = 6, C004 searches normal fixed points up to size 8 and views
   to depth 3, transfers nest three deep, and normalization stops after 400 steps or 400 nodes. Larger
   bounds can only add certificates.
@@ -198,8 +203,11 @@ Can the active-argument test track a finite family of argument shapes, such as �
 variable head, that is closed under the map Φ an operator applies to its own variable, and require
 that applying a shape again yields such a shape? That would mechanize §4 and extend the test to
 interacting arguments. A census of size 12, which has 35,168 normal operators, would then show the
-smallest operators beyond it. Operators with redexes at size 11 and an independent review of §3 and
-§4 remain open.
+smallest operators beyond it. The [review of size 11](../reviews/operator-eleven.md) has since
+classified the operators with redexes at size 11 and read §3 and §4.
+
+Follow-up: [passive-shapes.md](passive-shapes.md) adds the SHAPE certificate and runs the census at
+size 12, where 37 normal operators stay unsettled. The induction of §4 settles 8 of them.
 
 ## Commands
 

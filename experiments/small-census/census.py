@@ -34,6 +34,9 @@ With --proposed the census also uses the results of notes/small-census.md:
   T-VAC   F = λx y.M with y vacuous has the count of λw.M[x := λy.w]
   NEW-P   the input occurs and is never applied                    -> INF
   NEW-V   the input is applied only to variables other than itself -> INF
+  SHAPE   rigid shapes of F^n z (notes/passive-shapes.md): exact shapes
+          that lose the constant -> ONE, that repeat -> INF; shapes with
+          a vacuous constant closed under F -> INF
 
 Each operator gets every certificate that applies, so contradictory
 certificates (ONE and INF together) are reported as CONFLICT.
@@ -687,6 +690,109 @@ def vacuous_transfer(F, cfg):
     return None
 
 
+# ------------------------------------------------------- rigid shapes
+# notes/passive-shapes.md.  Shapes live in the context [c, k]: at depth d,
+# c = index d stands for a normal neutral term with head z and no other free
+# variable, and k = index d + 1 for a normal term λv₁…vⱼ.N (j ≥ 1, each vᵢ
+# vacuous, N as for c).
+
+def closed_ck(t, d, e=0):
+    tag = t[0]
+    if tag == 'v':
+        i = t[1]
+        return i < e or i - e in (d, d + 1)
+    if tag == 'l':
+        return closed_ck(t[1], d, e + 1)
+    return closed_ck(t[1], d, e) and closed_ck(t[2], d, e)
+
+
+def shape_alpha(t, d, use_k):
+    """Replace rigid subterms by c or k (see the note, Definition 2)."""
+    tag = t[0]
+    if tag == 'v':
+        return t
+    if tag == 'l':
+        b = shape_alpha(t[1], d + 1, use_k)
+        if use_k and b in (('v', d + 1), ('v', d + 2)):
+            return ('v', d + 1)
+        return ('l', b)
+    h, args = spine_of(t)
+    if h == ('v', d):
+        j = 0
+        while j < len(args) and closed_ck(args[j], d):
+            j += 1
+        return rebuild(h, [shape_alpha(a, d, use_k) for a in args[j:]])
+    if h == ('v', d + 1) and args:
+        raise ValueError('k applied after resolution')
+    return rebuild(shape_alpha(h, d, use_k), [shape_alpha(a, d, use_k) for a in args])
+
+
+def shape_resolve(t, d):
+    """Every way to resolve k applied to arguments, for each unknown j ≥ 1."""
+    tag = t[0]
+    if tag == 'v':
+        return [t]
+    if tag == 'l':
+        return [('l', b) for b in shape_resolve(t[1], d + 1)]
+    h, args = spine_of(t)
+    combos = [[]]
+    for a in args:
+        combos = [c + [b] for c in combos for b in shape_resolve(a, d)]
+        if len(combos) > 256:
+            raise OverflowError
+    if h == ('v', d + 1):
+        out = []
+        for c in combos:
+            out.append(('v', d + 1))
+            out.extend(rebuild(('v', d), c[j:]) for j in range(1, len(c) + 1))
+        return out
+    return [rebuild(hh, c) for hh in shape_resolve(h, d) for c in combos]
+
+
+def shape_next(F, S, use_k, cfg):
+    T = normalize(('a', F, S), getattr(cfg, 'shape_fuel', 2000), getattr(cfg, 'shape_cap', 600))
+    if T is None:
+        return None
+    out = set()
+    for B in (shape_resolve(T, 0) if use_k else [T]):
+        assert step_normal(B) is None
+        out.add(shape_alpha(B, 0, use_k))
+    return out
+
+
+def shape_test(F, cfg):
+    """Theorem R (exact iteration) and Theorem K (closure with k)."""
+    S, seen = ('v', 0), {('v', 0): 0}
+    for n in range(1, getattr(cfg, 'shape_steps', 12) + 1):
+        nxt = shape_next(F, S, False, cfg)
+        if nxt is None:
+            break
+        (S,) = nxt
+        if not free_in(S, 0):
+            return ('ONE', f'SHAPE: F^{n} z normalizes to a closed term')
+        if S in seen:
+            return ('INF', f'SHAPE: rigid shapes cycle from step {seen[S]} with period '
+                           f'{n - seen[S]}')
+        seen[S] = n
+    seen, work = {('v', 0)}, [('v', 0)]
+    try:
+        while work:
+            nxt = shape_next(F, work.pop(), True, cfg)
+            if nxt is None:
+                return None
+            for S2 in nxt:
+                if not (free_in(S2, 0) or free_in(S2, 1)):
+                    return None
+                if S2 not in seen:
+                    seen.add(S2)
+                    work.append(S2)
+                    if len(seen) > getattr(cfg, 'shape_states', 60):
+                        return None
+    except OverflowError:
+        return None
+    return ('INF', f'SHAPE: {len(seen)} shapes with vacuous constants, closed under F')
+
+
 def certify(F, fixed_candidates, cfg, level=0):
     certs = []
     if F[0] == 'l' and free_in(F[1], 0) and guard_safe(F[1], 0):
@@ -760,6 +866,10 @@ def certify(F, fixed_candidates, cfg, level=0):
     else:
         a, h, xs = spine(H)
         yinfo = f'Y F hnf: {a} lambdas, head #{h[1]}, {len(xs)} args'
+    if cfg.proposed:
+        r = shape_test(F, cfg)
+        if r:
+            certs.append(r)
     if fps and not any(v in ('ONE', 'INF') for v, _ in certs):
         certs.append(('DICHOTOMY', 'IB: a normal fixed point exists, so one or infinitely many '
                                    '(Intrigila and Biasone)'))
@@ -786,6 +896,10 @@ def main():
     ap.add_argument('--cap', type=int, default=400)
     ap.add_argument('--depth', type=int, default=3)
     ap.add_argument('--iters', type=int, default=6)
+    ap.add_argument('--shape-steps', type=int, default=12)
+    ap.add_argument('--shape-states', type=int, default=60)
+    ap.add_argument('--shape-fuel', type=int, default=2000)
+    ap.add_argument('--shape-cap', type=int, default=600)
     ap.add_argument('--out', default=None)
     ap.add_argument('--proposed', action='store_true',
                     help='also use the transfers and lemmas proposed in notes/small-census.md')
