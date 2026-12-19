@@ -130,6 +130,8 @@ Then the Xᵢ are pairwise β-distinct fixed points of F, so F has infinitely ma
 
 For a λI operator, C017 gets (i) because λI reduction keeps free variables. It marks the copies by the vacuous binder of λz.eᵢ, which no other abstraction of a λI reduct has. The two operators below are not λI, so Ω marks the copies instead, by (ii).
 
+*(19 December 2026: [tag-need](tag-need.md), #170, proves that (i) holds if and only if F has need, and that (ii) can be weakened to: no reduct of D D p has Ω as an operator. A flow analysis on D D p checks the weaker condition. With a NEED certificate for need, this route, TAG-N, certifies 131,819 of the 186,642 normal operators through size 13, and none with one class. For the two operators below, NEED gives no certificate, and the grammars remain the proof of (i). Not reviewed.)*
+
 **The two operators.** Let δ = λx.x x and F = δ B with
 
     B₃ = λx y z.x x y      (F → B₃ B₃ → λy z.B₃ B₃ y)

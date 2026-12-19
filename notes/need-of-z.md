@@ -242,6 +242,7 @@ So hypothesis (a) holds for all 9 open operators of #163. For these two only hyp
 - Need, hypothesis (a), now holds for all 9 operators that were open, 8 by certificate and 1 by hand.
 - With a proof of need, the diagnostic `--assume-need` of BT is a certificate. Need is a statement about the single family Gⁿ z, so a stronger NEED extends BT directly. Claims with a place for an argument that has an inert head would cover the growing leaves of §7.
 - For the 2 left, only hypothesis (b) is missing: no closed operand in any reduct.
+- *(19 December 2026: [tag-need](tag-need.md), #170, proves that need is equivalent to hypothesis (i) of the tag lemma of [redexes-13 §5](redexes-13.md#5-the-tag-lemma). A NEED certificate and a flow check on D D p, the route TAG-N, then give infinitely many classes without BT. It certifies both operators of #166 and 131,819 of the 186,642 normal operators through size 13. Not reviewed.)*
 
 **Next question:** can it be proved that no reduct of Gⁿ z has a closed operand, for λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z)))? A proof would settle both by the injection with H = I. A closed operand found instead would show that they need another route.
 
