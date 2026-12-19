@@ -26,7 +26,7 @@ If both hold, no reduction from these iterates erases anything, so every iterate
 **Update (#163).**
 - [witness-flow](witness-flow.md) replaces the exclusion of erasure by a witness analysis. It settles 17 of these 33.
 - [five-erasing-calls](five-erasing-calls.md) settles four more by hand.
-- The 12 left are listed in [witness-flow §6](witness-flow.md#6-the-16-that-wit-leaves). *(19 December 2026: [binding-time-witness](binding-time-witness.md), #164, settles 3 of them, so 9 are left.)*
+- The 12 left are listed in [witness-flow §6](witness-flow.md#6-the-16-that-wit-leaves). *(19 December 2026: [binding-time-witness](binding-time-witness.md), #164, settles 3 of them, so 9 are left. [need-of-z](need-of-z.md), #165, settles 7 more, so 2 are left: λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z))).)*
 - The count of 33 below is unchanged, as a statement about the tests of this note.
 
 Further results:

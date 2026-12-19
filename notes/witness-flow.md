@@ -20,7 +20,7 @@ It asks nothing about vacuous binders or closed subterms of G.
 - No operator with one class gets a certificate, and no earlier status changes.
 - Of the [126 listed operators of size 13](../experiments/small-census/unsettled-13.txt), WIT certifies 17. They are **17 of the 33** that #163 lists (§5). That leaves 18 listed operators: the 16 of §6 and the two erasing controls, which have one class.
 - Of the [37 listed operators of size 12](../experiments/small-census/unsettled-12.txt), WIT certifies 2: λx y.y x (x (λz.y y)) and λx y.y y (x (λz.y y)). The routes of `selfvac.py` and WIT together certify 23 of the 37. The other 14 have no automated certificate, but they are not open: [hand proofs](passive-shapes.md#6-census) give all 37 infinitely many classes, and [an independent reading](../reviews/passive-shapes-12.md) agrees. Below they serve only as test cases. *(Corrected 19 December 2026: an earlier version said "14 are left", as if they were open.)*
-- [five-erasing-calls](five-erasing-calls.md) (0f616d8, #163) settles four of the 16 that WIT leaves, by hand. **12 of the 33 are left** relative to these certificates. *(19 December 2026: the refinement BT of [binding-time-witness](binding-time-witness.md), #164, settles 3 of the 12, so 9 are left.)*
+- [five-erasing-calls](five-erasing-calls.md) (0f616d8, #163) settles four of the 16 that WIT leaves, by hand. **12 of the 33 are left** relative to these certificates. *(19 December 2026: the refinement BT of [binding-time-witness](binding-time-witness.md), #164, settles 3 of the 12, so 9 are left. [need-of-z](need-of-z.md), #165, settles 7 of the 9, so 2 are left.)*
 
 ## 1. Labels and the flow Φ
 

@@ -13,7 +13,7 @@ WIT labels all copies of a node of G alike, so it cannot tell a copy whose binde
   - λx y.y x (x (λz.x (λu.y)))
   - λx y z.y (x (x (z (λu.z))))
 
-  So 9 of the 33 of #163 remain open (§6).
+  So 9 of the 33 of #163 remain open (§6). *(19 December 2026: [need-of-z](need-of-z.md), #165, proves need for all 9, and with Theorem BT under need settles 7 of them, so 2 remain open.)*
 - **A second argument for three hand proofs.** BT also certifies 3 of the 4 operators that [five-erasing-calls](five-erasing-calls.md) settles by hand (§6).
 - **4 of the 14 size-12 test cases are certified**, all on F itself. Hand proofs already settle all 14 ([passive-shapes §6](passive-shapes.md#6-census)).
 - **Run through size 13 (§5).** BT certifies 350 operators that the routes of `selfvac.py` and WIT leave. It certifies none of the 50,776 operators that the census finds to have exactly one class. Of the 126 listed operators of size 13, 12 remain without a certificate: the 9 open ones, the fourth operator of five-erasing-calls, and the two controls of WIT with one class.
@@ -281,7 +281,7 @@ In fact no instance of (1, {0}) is ever closed. It is a reduct of some Gᵏ z, a
 - The two controls of WIT with one class still fail.
 - The 2 open operators that still fail have operands that BT cannot show to stay open even then: λx y z.y (λu.y) (x (x z)) and λx y z.y y (x (x (λu.z))).
 
-So for these 17 the only obstacle is need. Need is hypothesis (a) of the injection, and with it BT proves hypothesis (b).
+So for these 17 the only obstacle is need. Need is hypothesis (a) of the injection, and with it BT proves hypothesis (b). *(19 December 2026: [need-of-z](need-of-z.md) proves this as Theorem BT under need, and proves need for all 9 open operators, 8 by certificate and 1 by hand. So the 7 are settled, and 6 of the 10 test cases get a certificate. The 2 others have need as well, and only hypothesis (b) is missing for them.)*
 
 ## 8. Validation
 
@@ -313,14 +313,14 @@ It runs on every target of the known cases, the controls and the 26 operators of
 
 - BT is not reviewed, and neither is WIT. The proof of Lemma 2 is a case analysis over one β-step, and a review should recheck each case against §1.
 - Status distinguishes a fired copy from a live one, but not copies at different depths (§7). Every copy below the outermost has the same status.
-- The diagnostic `--assume-need` is not a certificate. It shows only what a separate proof of need would add.
+- The diagnostic `--assume-need` is not a certificate. It shows only what a separate proof of need would add. *(19 December 2026: together with a proof of need it is one, by [need-of-z §3](need-of-z.md#3-need-with-bt).)*
 - The run covers sizes 1 to 13. It certifies no operator with one class, which is evidence for the soundness of the script, not a proof.
 - BT gives up after 400 refined labels (§5). A miss is unknown, so the cap costs precision, not soundness.
 - The replay sees few reducts of the powers n ≤ 3 only. It can find a mistake in the flow, but it does not prove Lemmas 2 and 3.
 
 ## 10. Implications and next question
 
-- The 33 of #163 now stand at 24 settled and 9 open.
+- The 33 of #163 now stand at 24 settled and 9 open. *(19 December 2026: 31 settled and 2 open after [need-of-z](need-of-z.md).)*
 - For 7 of the 9, and for all 10 remaining test cases, BT reduces the question to the need of z. This is the first hypothesis of the injection, and the second then follows from BT. Need is a statement about one term family, Gⁿ z, and does not involve the literal calls.
 - The two others need a sharper treatment of operands, not just of need.
 - Three hand proofs of five-erasing-calls now have a second, automated argument, which a review of either can compare.
