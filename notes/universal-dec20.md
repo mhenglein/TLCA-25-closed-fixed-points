@@ -17,11 +17,12 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§16](#16-what-remains-of-the-test-after-a-change-of-names) tests changing the names of solutions. Even simulating unary operations at two points forces a restriction. If a finite row has both kinds of image, F acts as identity on all the codes and joint application fails at a specific triple.
 * [§17](#17-which-operations-can-act-on-a-family-of-histories) constructs complete histories on codes of arbitrary closed labels. The closed operations total on these labels give only constants and projections. The two-axis expressions determine their entire support even with repetitions, but miss every fixed class under finite exhaustion.
 * [§§18–19](#18-histories-given-by-one-closed-program-at-each-level) treat λ-terms on the actual inputs. Every program nonconstant on an exhaustive two-class table misses the fixed set on the histories. A separate absorption condition suffices to exclude the proposed classifier on P for high powers. At F itself one additional test remains.
-* [§§20–22](#20-two-histories-suffice-to-protect-the-whole-theory) reduce three theory tests to two at a tagged answer. For any distinct fixed pair, two independent paths admit a new four-arrow obstruction. Across separate columns, all fourteen mixed outputs in the symmetric test have disjoint forward components.
+* [§§20–22](#20-two-histories-suffice-to-protect-the-whole-theory) reduce three theory tests to two at a tagged answer. The four-arrow test already fails somewhere by [Symmetric pins](symmetric-pins.md). The proposed separation of fourteen outputs in §22 can therefore be vacuous.
 * [§§23–24](#23-the-two-mixed-tests-on-the-proposed-single-list) exclude the classifier at both proposed answers of Meeting prefix. If distinct they force both mixed returns to fail. A new operator realizes this obstruction with infinitely many fixed classes, even after all ordinary choices agree at each positive power.
-* [§§25–26](#25-exact-paths-on-the-two-answers-and-other-histories) determine the symmetric test on the list image and the exact cost through its histories. For arbitrary pairs a single failed probe suffices for every symmetric distance.
+* [§§25–26](#25-exact-paths-on-the-two-answers-and-other-histories) determine the symmetric test on the list image and the exact cost through its histories. Use the earlier [Symmetric pins §2](symmetric-pins.md#2-several-paths-at-once) for arbitrary pairs and every symmetric distance.
+* [§§27–28](#27-varying-a-fixed-pair-and-reading-an-intermediate-result) give a test on intermediate results at every factorization of a positive power. A width bound gives genuine fixed answers. One family with a unique periodic class per operator separates the closed and open versions.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twelve auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -1817,9 +1818,11 @@ There are u,v admitting **no common output** z with a Kᵥ z and b Kᵤ z. Use i
 
 There are also u,v admitting **no common input** z with z Kᵤ a and z Kᵥ b. If every pair admits such an input, taking the two probes equal to s gives cₛ Kₛ a,b, where this notation requires both comparisons. Thus K_{cₛ} lies in the converse of Kₛ. For any v,u use the alleged common input at cᵥ,cᵤ. It gives a Kᵥ z and b Kᵤ z. This contradicts the preceding paragraph.
 
-We can impose all the exclusions at once on two different probes, for either order and a finite menu of pairs a,b. Each failure to exclude has a finite positive witness. Use its own pair of missed terms on a hit. This extends to disjoint groups of columns by the replies of §20.3, without assuming a canonical presentation of either endpoint. The passage to histories requires that both anchors be fixed. With just one probe t there is always the common output t. We have not shown that the symmetric version of (71), with u = v, fails for every different pair a,b at some t.
+We can impose all the exclusions at once on two different probes, for either order and a finite menu of pairs a,b. Each failure to exclude has a finite positive witness. Use its own pair of missed terms on a hit. This extends to disjoint groups of columns by the replies of §20.3, without assuming a canonical presentation of either endpoint. The passage to histories requires that both anchors be fixed. With just one probe t there is always the common output t. For the symmetric version of (71), with u = v, [Symmetric pins §1](symmetric-pins.md#1-one-program-that-exchanges-its-inputs) proves failure at some t for every different pair a,b.
 
 ## 21. The symmetric test and actual return to the fixed set
+
+**Correction to §§20.4–22 and 26 at [b7f37bc](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b7f37bc0391a9776469b928b2667d547fd120e4a).** I missed [Symmetric pins §§1–3](symmetric-pins.md#1-one-program-that-exchanges-its-inputs), as identified in [the independent comparison](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7885737986). In (73) some p **always fails** for any distinct closed a,b. In particular the fully symmetric version of (71) and the equal-pin version of (75) were already settled. The proper-subset restrictions below remain valid. But the argument excluding witnesses altogether applies, so (77) need not control any actual mixed values. The branches assuming (73) everywhere in §§21.2–3 and 22.2–4 have impossible premises in pure β. They are kept here to identify the failed route. Neither those branches nor their decoding claim are used for §§23–28.
 
 The goal is to get **F-solutions**. Disjoint trajectories could miss all of them. This section tests the four inputs from [Product paths §2](product-paths.md#2-what-happens-to-paths), including the cases where one might try to return a mixed value to a fixed class. It removes the need to infer nonreturn by assuming all intermediate results already lie in a given table.
 
@@ -1875,7 +1878,7 @@ For any two distinct closed classes a,b there exist t,r with
 
     a  ↛  b   in   [a → t, t → b, b → r, r → a].                        (75)
 
-This is a statement about the relation itself. Its square already contains a → b. It does **not** prescribe t = r. The distinction allows us to give the two paths different instructions.
+This is a statement about the relation itself. Its square already contains a → b. The following independent proof does not prescribe t = r. By the correction in §21 the statement is already known even with t = r.
 
 Say T passes at (t,r) if
 
@@ -1935,7 +1938,7 @@ Indeed compare each endpoint row directly to the indicated row using the common 
 * For the same pattern in the first two rows, use (71) with the appropriate order of the two replies.
 * For the same pattern in the last two rows use (75), again in the appropriate order.
 
-In every case the generating edges after specialization belong to the failed relation. This works even if the two earlier entries were different powers of one common reply. The term at the meeting and a witness for (73) there need not be found before replying. Only the two original witnesses and the meeting are checked. The universal hypothesis is then used at the actual meeting in β. This proves (77) by the simultaneous first-event construction. All choices involve finitely many missed tests. We have no decision procedure for the universal hypothesis.
+In every case the generating edges after specialization belong to the failed relation. This works even if the two earlier entries were different powers of one common reply. The term at the meeting and a witness for (73) there need not be found before replying. Only the two original witnesses and the meeting are checked. The universal hypothesis is then used at the actual meeting in β. This proves (77) by the simultaneous first-event construction. All choices involve finitely many missed tests. By the correction in §21 the second branch is unnecessary.
 
 ### 22.3 Consequences for periods
 
@@ -2117,7 +2120,7 @@ The [opposite expansions](delayed-register.md#1-no-extra-stage-argument) at the 
 
     Y F = F(q(F)) = S.
 
-This uses the **successor** program's own link. In particular all raw prints equal S. The comparison in §23.2 now gives injectivity, without any assumption about P. It also shows that the only preimage of S under any power is S.
+Indeed at the address for the passing successor λf.q(f) itself, the same opposite expansions give B[q(F)] = B[Y₀ F] = S. This uses the **successor** program's own link. In particular all raw prints equal S. The comparison in §23.2 now gives injectivity, without any assumption about P. It also shows that the only preimage of S under any power is S.
 
 Besides their common class, raw prints have a syntactic property needed **before** separation. Each is literally a productive specialization, even at an unnormalized address. Indeed its left factor in (82) passes (81), and the right factor is the unreduced literal F. This property concerns the sources. To use it for a displayed reduction, first read the finite stage expansions by the completed-block argument in §23.2. Head steps at a completed block use the installed f,g with their actual p,q binders, producing the indicated raw expressions. A selected printed payload in a finished target is a **reduct** of one of these sources. Earlier work inside the head body can be put in the restricted suffix by exact factorization. All indices involved in this reading start closed and are the given iterated successors up to reduction. No individual step is inferred from bare equality of two prints.
 
@@ -2128,6 +2131,16 @@ For m ≥ 1 use the following normal half and application. The letters d,p,q,y a
     Aₘ = λd p q y.B(p,q)ᵐ[d d p q y],          Wₘ(y) = Aₘ Aₘ f g y.          (83)
 
 Superscript m inside means m nested literal fields. The half is normal by the free generator convention. The first four weak head steps give **exactly** Bᵐ[Wₘ(y)] without work on y. As in the opening of P, this path with full development also in y extends a full development of the initial call. At the next stop it has the same form with the advanced label. Waves first advancing old payloads and completing the old stages are cofinal, since each wave extends full development. Thus a join with Bʲ[Wₘ(y)] can be continued to a chain of depth j + km ending in Wₘ(y′), with y →* y′, for arbitrarily large k. Likewise starting at P use its canonical openings to reach a chain ending in P. The normal generators, the one old wrapper per level and the Church decoding proof of that opening are unchanged by (82).
+
+**Passing from conversion to a literal display.** Here is the detail requested in the [independent read](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7885744490). Write star for full development and begin at w₀ = Bⁱ[Wₙ(z)] in literal fields. Keep one distinguished old slot at each nested field. Construct forward stages wᵣ with
+
+    star(wᵣ) →* wᵣ₊₁,          depth(wᵣ) = i + rn,         end(wᵣ) = Wₙ(zᵣ),
+
+where zᵣ →* zᵣ₊₁ and z₀ is z. Here depth refers to the distinguished chain. At the terminal the only old redex outside zᵣ is Aₙ Aₙ. Starting from its development finish the other three contractions, leaving n literal fields with Wₙ(star(zᵣ)) inside. Outside that terminal, advance every old stage and terminal tail of each distinguished field, starting with its children. At a stage the old head redex is f f. At a terminal tail it is g f. Finish the other five or three head steps respectively and normalize the new indices. An old tail application stays split. Its operator is a stage, hence cannot supply a binder. An old wrapper has rigid head r. The completed front moves this very wrapper once, and the back keeps the old slots. Continue through the distinguished wrapper using the advance already made in its payload. Other old payloads need only their own full development. All other exterior pieces are normal, including the tag. Thus these choices really extend star. New payloads require no work that round.
+
+Consequently star iterated r times on w₀ reduces to wᵣ by monotonicity. If another term is convertible to w₀, any common reduct reached in r parallel rounds from w₀ reduces to that iterate by the [parallel triangle](finite-without-return.md#cofinal-finite-forests). The other term therefore **reduces** to wᵣ and every later stage. For P use its prescribed opening instead, increasing depth by one because the opening extends development of the sole D D. No chosen ancestry from the other term is assumed at this point. At the exact target the *other* reading has to classify the chosen slot as old or printed by its own completed-block proof.
+
+Changing the prints in (82) affects neither this completion nor the matching of old wrappers. The installed halves are normal and the prints are inserted **inside** wrappers. Before installation their head is the variable t, so no extra old redex is hidden in a half. During matching they can run arbitrarily inside those operands. The local name r remains the wrapper head. No test of a printed program's own normal form is involved. For §24.3 the additional facts used are that every printed value is S, the controller D and its two traversals are unchanged, and the actual new code Q is normal and still has the same forcing prefix. No earlier threshold computation or test of eligibility from the proposed finite example is used.
 
 **No productive specialization has any display ending in P or in any literal Wₘ(y).** This concerns forward reductions and is proved before assuming any difference of names. Suppose a display exists and minimize its depth over all productive specializations and either kind of terminal. At positive depth its first binder comes through B[q₁(F)] as in §23.6. An old slot gives a shorter display from the productive q₁(F). A new slot also does so by the literal property of (82). Even if P = S there is no other kind of slot.
 
@@ -2252,11 +2265,11 @@ It equals graph distance to or from 0. Thus one can obtain **any prescribed posi
 
 ## 26. Which part transfers to an arbitrary fixed pair?
 
-Here is a test independent of presentations. The [directed theorem of Selector comparisons §§2–5](selector-comparisons.md#2-combining-two-moves-at-waits) gives every distance for arbitrary distinct closed a,b. Requiring the **same relation in both directions** is more restrictive. A single failure at (73) suffices. This is also the exact hypothesis for the following alternative. No fixedness is needed in the first two subsections.
+Use the [correction in §21](#21-the-symmetric-test-and-actual-return-to-the-fixed-set). The exact symmetric distance theorem in [Symmetric pins §2](symmetric-pins.md#2-several-paths-at-once) is prior work. The argument below gives an alternative calculation with exchanges for one pair. Its application here is to graphs on arbitrary labels with a common default. No fixedness is needed in the first two subsections.
 
 ### 26.1 Either one step or every distance
 
-Exactly one of these alternatives holds for a ≠ b.
+Exactly one of these alternatives holds for a ≠ b. In pure β **it is always the second**. Indeed [Symmetric pins §1](symmetric-pins.md#1-one-program-that-exchanges-its-inputs) constructs p,q with a ↔ p ↔ q ↔ b in a tolerance T missing a T b. Given the first alternative at p, the value C(a,q,q,p) has an edge to both endpoints in T. Applying the first alternative at that value gives a T b, impossible.
 
 1. For every closed t there is C with C(a,t,b,t) = a and C(t,b,t,a) = b. In every reflexive symmetric compatible relation, if a,b are connected by any finite path, they are adjacent.
 2. For every n ≥ 1 some finitely generated reflexive symmetric compatible relation puts a and b at distance **exactly n**. One may take as generators the pairs in both directions along an n-edge path with distinct zero terms as internal vertices. As throughout, a zero has no abstraction reduct.
@@ -2283,7 +2296,7 @@ As in [the exact distance argument](selector-comparisons.md#exact-distances), fo
 
 ### 26.2 A test with any number of intermediate positions
 
-In case 2 there is a useful assignment for any prescribed symmetric graph. Fix an integer m ≥ 1. Take any set of labels. For the effective version below use actual closed β-classes as labels. Include b as a separate default symbol 0. To exclude a path of length k ≤ m where (90) would require more, orient its distinct end labels as u,v with
+Here is the resulting assignment for any prescribed symmetric graph. Fix an integer m ≥ 1. Take any set of labels. For the effective version below use actual closed β-classes as labels. Include b as a separate default symbol 0. To exclude a path of length k ≤ m where (90) would require more, orient its distinct end labels as u,v with
 
     d(u,v) > k,                      d(u,0) > k.                         (92)
 
@@ -2295,7 +2308,7 @@ This sends u to a and v,0 to b. It takes every graph edge to a step of Q since t
 
 ### 26.3 An exact test on histories up to any given bound
 
-Assume F fixes a,b in case 2. For any prescribed m there is one computable family of complete F-histories labelled by all closed β-classes as in §25.4, with b as the separate symbol 0. For **every** reflexive symmetric relation R on this label set allow as generators
+Assume F fixes different a,b. For any prescribed m there is one computable family of complete F-histories labelled by all closed β-classes as in §25.4, with b as the separate symbol 0. For **every** reflexive symmetric relation R on this label set allow as generators
 
     hᵢ(u) ↔ hᵢ(v)       when u R v,       with hᵢ(0) = b.                  (94)
 
@@ -2309,4 +2322,125 @@ Use the two paths d levels deeper in the proof of sufficiency of (89). For the d
 
 Separately any one of the finite exact paths **between a and b themselves** can have all its internal pins replaced by complete computable histories with a common update F. Hardcode the path from §26.1. Search for any shortcut between a,b using adjacent edges, in either direction and at any common levels per edge. On a hit use that path as the reply. Powers of F preserve the witnessing relation and fix both endpoints. Thus there is no shortcut, and every level supplies a shortest path. Every internal position remains on its level under each further F step, since these are already entries in the histories and because F cannot increase either of the two distances to the endpoints.
 
-Under **exact two-class exhaustion**, take b a tagged answer and a the other one. The axes supply (95). In case 2 the interior of each of these symmetric paths avoids all F-solutions and so does its entire forward orbit. In case 1 the separated columns of §22 are available instead, with all fourteen intermediates missing the fixed set. Neither case ensures a fixed point of F **inside** a level. The actual single list shows exactly why the missing direction is significant. It has case 2 even with all the closed choices agreeing as in §24. The argument does not force the alternative for an arbitrary hypothetical finite example.
+Under **exact two-class exhaustion**, take b a tagged answer and a the other one. The axes supply (95). Every interior point of each of these shortest paths avoids all F-solutions and so does its entire forward orbit. This is also the conclusion of [Symmetric pins §3](symmetric-pins.md#3-what-this-requires-of-a-finite-fixed-set) in this case. We still have no fixed point inside a level.
+
+The [coordinator's uniform extension](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7885737986) gives one family at **all** lengths with a weaker bound. For an alleged shortcut of k ≥ 1 steps with (90) greater than 2k use (93) with the cap 2k+1 and the explicit single row of [Symmetric pins §2](symmetric-pins.md#2-several-paths-at-once). That row is computable from k,a,b and has distance greater than k. At k = 0 take the two endpoints. This can be added to the sharp test through any one specified finite limit. The uniform argument never needs to compute a shortest path. It does not prove sharpness simultaneously at all lengths.
+
+## 27. Varying a fixed pair and reading an intermediate result
+
+**Question from [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152).** Can a classifier on *all valid pairs* give a different integer at a second solution of F? Section 23.1 ruled this out at the single list by finding a parameter which changes the operator to a constant. Here is a sufficient test at an arbitrary pair. It can work when the parameter is hidden in **both** heads. The finite-count assumption will apply to just one operator. The test does not require a way to recognize that operator, the other solutions or the intermediate results.
+
+Use the promise and normalized label ℓ of §19. Let G(p), X(p) be terms with just the indicated free variable, with
+
+    G(p) X(p) = X(p)                  at every closed p.                   (96)
+
+This need not be an equation at a free variable. Every value ℓ(G(p),X(p)) on closed parameters is the same by precompleteness. At a constant operator the only solution is a choice. The same holds for any operator with a constant positive power. Here and below a map can be constant just on closed inputs. A *head p* means a head normal form λu₁…uₕ.p V₁…Vₘ, with either count allowed to vanish. Write Kʰ z for h fresh, unused abstractions around z.
+
+### 27.1 Two direct tests
+
+If **either** G(p) y at fresh y **or** X(p) has head p, every such label is zero. This assertion needs no finite-count hypothesis. For the operator test set p to Kᵐ I, obtaining a constant. For the answer test put p = Kᵐ z. The resulting answer is Kʰ z. Use the following elementary observation.
+
+If B(z)(Kʰ z) = Kʰ z on all closed z, then B(z)y at fresh y has one of the following open forms, up to β.
+
+    Kʰ z,                 λu₁…uⱼ.y V₁…Vⱼ           (0 ≤ j ≤ h).           (97)
+
+Indeed run to a head with both names free. Divergence and an infinite string of abstractions persist under substitution, contradicting the test at z = I. A local head variable remains local. For head z the test at Ω forces exactly h binders and no argument, as Ω is rigid and cannot consume an argument. For head y with j binders and l arguments, substitute y = Kʰ Ω. If l > h there would be an operand on Ω. Otherwise there are j+h−l binders, so l = j. This proof uses only Ω and I. Additional parameters may stay free if the premise holds on every closed filling. A head at any additional parameter fails when it is Ω and z is I. This is a special case of the type of head comparison in [Pointed tests §7](pointed-tests.md#7-can-one-join-the-examples-by-varying-both-terms).
+
+Apply (97) to B(z) = G(Kᵐ z). The first case is constant on its argument. In the second fix any closed z. The operator itself has the displayed form under an initial λy, since it must expose an abstraction to reach that head on a fresh argument. Keep the solution Kʰ z unchanged and replace every Vᵢ by r Vᵢ uᵢ for one fresh r. This is a valid family for all closed r, since the j operands are discarded. Its two projections give B(z) and Eⱼ = λy u₁…uⱼ.y u₁…uⱼ. All pairs (Eⱼ,Eⱼ w) have one label as w varies. They include the chosen solution and the ordinary choice at Eⱼ, by idempotence and fixedness. This includes j = 0. Thus the original label vanishes in all cases. No unrestricted η rule was used.
+
+### 27.2 Any cut in a positive power
+
+Assume **one** pivot F = G(c) has finite fixed count. Let L(p),R(p) be closed in p and let d ≥ 1. Suppose
+
+    G(p)ᵈ w = L(p)(R(p) w)                for all closed p,w.            (98)
+
+The cut can occur anywhere, and the two terms can both depend on p. If **R(p) X(p) has head p**, all the labels in (96) are zero. More precisely for every closed z,
+
+    G(Kᵐ z)²ᵈ is constant on closed inputs.                                (99)
+
+Here the exponent is 2d. To prove this apply (97) to
+
+    B(z) y = R(Kᵐ z)(L(Kᵐ z) y).
+
+Indeed R(Kᵐ z) X(Kᵐ z) = Kʰ z and this is fixed by B(z). In the first case (98) twice gives (99). The second case would give the **same** head y with j binders and j arguments in R(p)(L(p)y) at a free p. A prior head p could only give head z on substituting Kᵐ z. Divergence persists and the other heads do not change. Hence at p = c the same head y works. Put A = L(c), D = R(c). For every closed t we would have
+
+    D(A(Kʲ t)) = Kʲ t,              Fᵈ(A(Kʲ t)) = A(Kʲ t).              (100)
+
+Take two distinct closed normal forms as t. Postprocessing by D reads two different normal forms at **periodic** points of F. This contradicts [Visible recursion §1](visible-recursion.md#1-two-tests-for-infinity). For d = 1 this already gives a closed injection into the genuine fixed set. For d > 1 it is the **observed difference**, not simply existence of many solutions at the power, that proves infinitude at F.
+
+The result holds for any finite tuple of parameters. If the open head is one of them, the other parameters in (97) may remain free. Thus (99) works for arbitrary values of the others, even if the only known finite count is at a single tuple. In particular, for a family at which some label differs from the choice value and one operator has finite count, **no** cut (98) ever reaches a parameter along the head computation, including when that computation continues under binders. A first such request would have been an open head.
+
+**Weaker hypotheses for the label.** It suffices that (98) hold at c on all closed w and at each p = Kᵐ z on just X(p) and Θ G(p). These are both actual solutions. The second case of (97) still gives (100). In the first case their R(p) values coincide since both are fixed by B(z), so applying L(p) identifies them. This gives the zero label without (99).
+
+**An example missed by the two direct head tests.** Use Church pairs, left projection D and I. Set A(p) y = ⟨p y,I⟩, G(p) x = A(p)(D x), X(p) = ⟨Θ p,I⟩. Both heads are the locally bound pair eliminator. But D X(p) can have head p by choosing the usual unfolding Θ p = p(Θ p) openly. At p = K I the operator is constant. The test at the cut works even if d is any positive integer, taking L(p) = G(p)ᵈ⁻¹ ∘ A(p) and R(p) = D. In contrast take p to index arbitrary data with G(p) x = ⟨D x,I⟩ and X(p) = ⟨p,I⟩. The same cut now has the second case of (97), and **no** pivot has finite count.
+
+### 27.3 Moving the operator on an actual proof
+
+There is a finite test for some families (96) through a given pair (F,X). In the [replay of §4](#4-a-replay-which-recovers-the-original-class) allow a weight on every node of F as well as X. Use independent columns for F and X, the **same** X columns on the two arms, and zero on the extra application F X. The same addition and stopped-binder rules are exact. Every nonnegative integer solution gives an open pair
+
+    G(p) = Fʷ(p),             X(p) = Xʷ(p),              c = I.            (101)
+
+Here the power notation w means the unary wrappers of §4. Consequently if a weight can be positive on a site **visited** in the head reading of F y or of X, every classifier on the entire promise gives the choice value at (F,X). Follow the usual unshared machine with y rigid, opening successive displayed binders. The first visit with positive weight now sees p before performing the old action. This includes a visit before a later divergence, and does not include an argument merely pushed but never entered. Conversely a nonzero label forces every such visited column of every join, at every spelling, to vanish in the whole nonnegative kernel. The possible support for a given join is decidable by rational linear feasibility, clearing denominators. Deciding never to visit a member of it is a separate question.
+
+For example take Ω as in §4, F = λx.Ω x, D = λd.Ω(d d), X = D D. The left arm unfolds once, the right contracts F X. Place one wrapper at the body of F, at the root of X and at d d in each copy of D. This gives G(p) = λx.p(Ω x) and X(p) = p(Dₚ Dₚ) with Dₚ = λd.Ω(p(d d)). The two arms still agree after one contraction apiece. In contrast the pair (λx.x I,I) has a positive integer in §15, so a head hit of this kind is impossible.
+
+This answers a necessary test at exact two. If (F,a) has a nonchoice label then every closed family through it, on the full parameter domain, must avoid the head test at all the indicated cuts. We have no proof that any family through an arbitrary second solution must fail this restriction. Section 23.1 does produce such a family for the list, independently of coverage.
+
+## 28. How many independent copies does a moving answer require?
+
+Here is a different test of (96). It addresses **actual return**, including at operators with no inverse program. Merely showing that a mixed output repeats under a positive power does not suffice. We ask whether a finite β-proof limits the number of copies that can carry a changed parameter. The result concerns arbitrary choices of operators in a word. An example below tests the boundary between an open proof and all its closed specializations.
+
+### 28.1 A bound from one iterate
+
+Use [individually persistent occurrences](linear-images.md#2-recovering-multiplicities-and-the-open-equation). Give every free occurrence of p in a term its own fresh name. Count the names which no reduction can erase. Width is the supremum of this count over its reducts. At a given stage all the dispensable names can be erased together by confluence. Identifying or separating free names does not affect the redex positions. Hence each persistent name has an individually persistent descendant in every reduct, and width is invariant under open conversion.
+
+Assume only (96). Put
+
+    Tₙ(p) = G(p)ⁿ X(p),            wₙ = width in p of Tₙ(p).
+
+For a word u of closed terms let [u] mean the corresponding product of G's, leftmost letter outermost, and let the empty word act identically.
+
+**Bound.** If wₙ ≤ n at even **one** n ≥ 0, put k = wₙ. Then
+
+    [u] G(t) X(v) = [u] X(v)       for all closed t,v and |u| ≥ k.      (102)
+
+In particular the result of any word on X(v) is already the result of its first k letters if it is that long. Every G(c)ᵏ X(v) is a genuine G(c)-fixed class. No cancellation was used.
+
+**Proof.** In the syntax of Tₙ keep distinct the n successive groups of p supplied by G and the final group in X. At most k of the first k+1 groups have an individually persistent site. Choose a remaining group. In a single reduct it has no descendants, including when it started empty. Replacing each group by its own variable preserves that reduction and makes its endpoint independent of the lost input. This conclusion applies under arbitrary substitutions of terms for those variables.
+
+* If group j ≤ n is lost, keep arbitrary letters in the preceding j−1 positions. Fill every later position including the last by v. Filling the lost position by t or v and using (96) gives (102) at length j−1, hence at every greater length by prefixing.
+* If it is the terminal group then k = n. For every word u of length at least n the value [u] X(v) is independent of v, by applying independence to the last n letters. Apply the same fact to the longer word u followed by t, changing v to t. Now G(t) X(t) = X(t). Use independence at u once more. This also treats n = 0.
+
+Repeated deletion starting at the **last** letter proves the prefix assertion. In fact the argument needs just one stage having fewer than k+1 persistent sites among those first k+1 groups, with histories from the displayed spelling. It does not infer an erasure from small size in an unrelated closed representative.
+
+**For finite count.** At any c with F = G(c) of finite fixed count, (102) gives
+
+    Fᵏ X(v) = X(c)                        for every closed v.              (103)
+
+Indeed this family consists of actual fixed points and is constant by [A073](../research/approaches/A073.md), with the indicated value at c. If the fibre of F above X(c) is a singleton, all X(v) equal X(c). Injectivity suffices. Without the fibre condition this last step would fail for G(p) = λx.p, X(p) = p, which has w₁ = 1.
+
+Consequently, if X varies on closed inputs and there is even one such finite pivot with the singleton fibre, then **every reduct** of Tₙ for every n carries an independently persistent site from each of its n+1 groups. Loss at any reduct would give the same contradiction. The groups can be distinguished after filling all the parameter positions by the same **free** name. There is no such claim about filling them by a closed name.
+
+If (96) holds openly, all the wₙ are equal. Thus in this case X has infinite width. More generally any open repetition Tᵢ = Tⱼ for i < j entails infinite width at every stage from i on, by repeating at arbitrarily large indices. No period for the action of F on a *closed* mixed answer was substituted for an open repetition.
+
+### 28.2 A pointwise control with the same operators and answers
+
+There are closed terms G,X with all the following properties.
+
+* The two-place map (p,y) ↦ G(p) y is jointly injective on all closed β-classes. Each G(p) has **exactly one periodic class**, its fixed point X(p). The map X is injective.
+* Equation (96) holds on all closed inputs. Each wₙ is **exactly n+1**, including w₀ = 1. Thus there is not even an eventual open repetition.
+* With the **same** G, let Y(p) = Θ G(p) using a fixed point combinator unfolding openly. Then Y(p) = X(p) for every closed p, but Y has infinite width. Neither presentation can have a head hit at any cut (98), since (99) would contradict injectivity. All classifiers on the promise give the choice value.
+
+Use disjoint Church tags A(p) = ⟨K,p⟩ and B(p,y) = ⟨K′,⟨p,y⟩⟩, where K,K′ are the two projections and ⟨u,v⟩ = λs.s u v. Choose the literal list J at index zero of [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together) with the prescriptions
+
+    A(p)  ∼  B(p,J(A(p)))                   for every closed p.           (104)
+
+This is a positive list on **syntax**, using the built-in self-reference for J of that construction. Enumerate closed p, print the two literal terms, and use its extra links for contractivity. The extra links are β-trivial by that proof. The exact input kernel is the least equivalence containing β and (104). It is not a congruence on the inputs. Put
+
+    X(p) = J(A(p)),              G(p) y = J(B(p,y)).
+
+Each nontrivial block comprises exactly the two displayed classes for one p. This follows by the projections, including at arbitrary unsolvable data. It proves (96), injectivity on A and joint injectivity on B. For fixed p every positive power of G(p) is guarded in the sense of [Congruence feedback §4](congruence-feedback.md#4-what-the-guard-excludes). In detail, for any x,y the theory generated by J(H x) = J(H y) for all closed H identifies G(p)x with G(p)y, hence identifies their equally many positive iterates. If x,y return under one common positive power, this identifies x,y. Contractivity then gives x =β y. Taking y = X(p) proves the complete periodic count, including inputs outside any intended grammar.
+
+For the upper bound on width, use [the literal normal generators and cofinal expansions](finite-without-return.md#2-normal-generators). In each finished expansion the old payload occurs once. The other payloads are printed by closed programs. This works unchanged under the outer λ and with free p in the old payload. In a Church tag the data positions are arguments of a bound head, with each data placeholder used once. Expand each nested J in its own old payload by the same prescription. After n+1 insertions there are cofinal stages with just n+1 free occurrences of p. More explicitly start with the unfolded literal abstractions J, abstracting the field letter freshly at each nesting. Each wave advances all the old forest nodes and develops the payloads, using the same recursive advance in the old nested tags. No old tag is applied. This extends a full development by the cited cofinality proof and adds no free p. A larger independently persistent set in any reduct would survive to such a stage. The matching lower bound follows from §28.1. The same lower bound applies to all iterates beginning with Y, which are now **openly** equal to Y.
+
+One can also read the complete word action. Cancel equal initial G letters by joint injectivity. If one word ends first at X(v), the other side can agree only if its next letter is v and its argument is X(v), by (104). Iterate. Thus the only ambiguity of words with a marked terminal parameter is deleting a last letter equal to that terminal, repeatedly. This control has one genuine fixed class per operator. It tests the closed-substitution inference, not the existence of a finite count above one.
