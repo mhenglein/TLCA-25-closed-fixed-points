@@ -123,8 +123,8 @@ Unlike Theorem W, Theorem W′ and Theorem W″, Corollary P needs no invariants
 | The 41 | With NEED | Without | Rule words on the rest |
 | --- | ---: | ---: | --- |
 | (a) | 16 | 13 | none |
-| (b) under R2 | 6 | 0 | Gv_k at step 0, so the tie order is Gv < Dv |
-| (b) under R1 | 0 | 6 | the bare rest, taken and dropped by the next letter |
+| (b) under R2 | 6 | 0 | Gv_k at step 0, and the rest, each behind up to two K's; the tie order is Gv < Dv |
+| (b) under R1 | 0 | 6 | the rest, bare or behind one K, which the next letter takes and drops |
 | All | 22 | 19 | |
 
 Three of them, with their rules as `--operator` prints them:
