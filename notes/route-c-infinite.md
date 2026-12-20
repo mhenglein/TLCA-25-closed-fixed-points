@@ -9,7 +9,11 @@ levels. In a finite fixed set we can isolate the tagged point from
 every other member. This strengthens [Independent inputs](route-c-arrays.md)
 on lengths and reuse, at the cost of the endpoint hypothesis.
 
-For two columns this reduces [Joint seeds §3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/7e7aa3f536dc89cdd675aa71f4b598682ece16d1/notes/joint-seeds.md#3-both-directions-and-three-tests)
+**Attribution update.** [Universal §20](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/21a3509302577dc1b384559b953d516376cfcd5f/notes/universal-dec20.md#20-two-histories-suffice-to-protect-the-whole-theory)
+already gives the two ordered tests and disjoint groups of histories
+for a pair. The minimal-theory step below keeps one source pair
+while varying the target over the finite list.
+For two columns the argument reduces [Joint seeds §3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/7e7aa3f536dc89cdd675aa71f4b598682ece16d1/notes/joint-seeds.md#3-both-directions-and-three-tests)
 from three tests to two. **Each test may itself use an arbitrary
 finite path.** The two paths need only agree on their endpoints.
 One test cannot suffice. This is an ordinary proof in pure λβ,

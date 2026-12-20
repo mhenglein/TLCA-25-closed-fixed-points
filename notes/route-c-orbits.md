@@ -182,6 +182,9 @@ one F, while the seeds alone already give infinitely many fixed points.
 
 ## All fixed classes as sources
 
+See [Signed separation with every finite menu present](route-c-payloads.md)
+for isolation even with arbitrary closed terms printed inside the operator.
+
 Keep the array. Let I avoid W and J be disjoint from I. Strengthen
 each step at t to allow a program on **any finite tuple of F-fixed
 inputs**, all changed to t. Use I forward and J backward.
