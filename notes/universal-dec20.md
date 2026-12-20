@@ -43,8 +43,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§86–90](#86-preserving-the-whole-count-while-making-the-history-implication-fail) preserve the full periodic action of an arbitrary operator. In the resulting injection, (62) fails at every fixed answer. The two tests in (65) can fail on **all** aperiodic inputs even with the open first axis and every successful periodic entry unchanged. The construction preserves any finite fixed count that occurs.
 * [§§91–93](#91-keeping-both-open-axes-by-counting-the-intervening-blanks) preserve **both** open axes, their exponent, the first projection and every periodic success at periodic pairs. Both mixed tests can still fail on all aperiodic inputs. All full-promise classifiers agree across these presentations at each corresponding lift, irrespective of the chosen second field.
 * [§§94–95](#94-a-single-classifier-unchanged-by-every-number-of-pair-lifts) give one nonconstant classifier unchanged by arbitrarily many pair lifts. A fixedness proof bounds both the search for a recursive call and the depth of the successful projection. Positive answers force infinitely many classes.
+* [§§96–98](#96-no-closed-pair-of-programs-can-undo-the-lift) rule out a uniform inverse by two closed programs even when both outputs may change away from the lifts. Three pairs suffice. Exact operator recovery at two divergent tests forces productivity at every lifted input.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -5956,3 +5957,159 @@ At the cut t = |a L(v)| the original m selector frames have all been popped, by 
 Enumerate just the finite list from [X]ₙ and add n to the maximum right side of (294). Testing all depths up to this number suffices. This works also for the empty script n = 0. The computed bound can change with the supplied spelling or join. The resulting function cannot, by its description in §94.1.
 
 **Remaining issue.** A nonconstant solution of Dℓ = ℓ need not detect anything beyond an observable recursive call. The test used the positive surplus k to force a change of order. It proves no separation at two solutions with the same finite observations. Nor does it yet give a preimage under D for an arbitrary classifier.
+
+## 96. No closed pair of programs can undo the lift
+
+A way to reverse (287) for many classifiers at once would be to send arbitrary genuine pairs to genuine pairs by two closed programs and recover the input pair at each lift. For operators with a binder it suffices to recover the action at a fresh variable. This strategy fails. **Both outputs may change away from the lifts. Three input pairs suffice to force failure.** This is a restriction on closed λ-programs. The algorithm in §§94–95 need not be such a program.
+
+Keep E, T and K from §§93–94. Write δ = λz.z z, Ω = δ δ and
+
+    d = λz.Ω(z z),       A = d d,             A → Ω A.
+    V = Ω Ω,             b = λz.V(z z),      B = b b.
+
+Use closed programs H and W with two inputs. Their outputs are respectively an operator and a proposed answer. Write
+
+    h(f,y,z) = H(T(f))(E y) z,       w(f,y) = W(T(f))(E y).              (295)
+
+All applications here are ordinary λ-terms. A repetition at (G,X) means that the forward orbit of W G X under H G X has two equal entries at different nonnegative indices. This includes a fixed output or any positive period.
+
+**Theorem for review.** Suppose for some s ≥ 1 that
+
+    h(Ω,A,z) =β Ωˢ z    at fresh z,   with repetition at (T(Ω),E A).     (296)
+
+1. Suppose h(δ,I,z) has a weak head form at fresh z, and w(δ,I) has an abstraction reduct. Then at (Ω,A) the entire orbit has **pairwise distinct** classes.
+2. Alternatively suppose h(V,B,z) =β Vᵗ z at fresh z for some t ≥ 1, with repetition at (T(V),E B). Then t = s. If there is a repetition at (Ω,A), **w(f,y) is productive with both letters free**. That is, for every n it reduces to fⁿ M for some M. In particular it can never return an answer outside all productive specializations, even if the two programs were chosen for that answer.
+
+All the test inputs are genuine. Part 1 excludes a closed inverse required only to work above operators with a binder and preserve the promise elsewhere. Use λu.Ω u in the base test. It has the same lift as Ω by β, and its action on z is Ω z. Thus an inverse must pass (296) at s = 1. At δ,I even the weak requirements in part 1 follow. It cannot supply a fixed pair on the unlifted (Ω,A).
+
+A simpler obstruction already applies if W G X is prescribed to be X K everywhere on P. In this case H, if correct on P, must return the identity everywhere or a constant operator everywhere. This argument will also be needed when W is allowed to change.
+
+### 96.1 An inert probe
+
+The reducts of A are exactly Ωʲ A for j ≥ 0. Inside d only a stationary Ω step is possible. Call a term wide here if it is an application of one of these reducts to at least one argument, or an application of Ω to at least two arguments. The head is a zero, meaning no abstraction reduct, and width in this sense persists. **No subterm of any reduct of A is wide.** Indeed in the chain one sees Ω with at most one operand, and the final A is never applied. Inside d the only use of Ω is with one operand. The corresponding exclusion through arbitrary reductions under binders was checked in temporary Lean.
+
+If a closed term reduces to a wide term, it too is a zero, and no reduct of it can occur in a reduct of A. Otherwise reduce inside that occurrence to a common reduct with the wide term. This would give the forbidden subterm. In particular the exclusion applies to A K.
+
+We use the elementary inert substitution argument of [Closed choices §2](closed-choices.md#2-why-the-tests-can-be-repeated). Substitute closed zeros for free variables and follow any finite reduction. A copy of a supplied zero cannot supply a binder to an exterior contraction. Skipping internal steps therefore gives an open reduction. The endpoint of the actual path fills the surviving sites by possibly different reducts of the zeros.
+
+For the simpler obstruction join H Ω A (A K) with A K. Mark the three supplied zeros Ω, A and A K separately, and lift to H g x z. At the endpoint A′ K, a surviving z cannot be inside A′ by the exclusion, nor inside the normal K. If it covers the whole, H g x z reduces to z. Otherwise H g x z reduces to an expression without z. An answer at the bare z, or one losing z, requires consuming the application to that fresh variable. Thus H g x itself has an abstraction reduct with body z or independent of z respectively. Substitution proves the assertion on all inputs. There is no inference of η-conversion.
+
+### 96.2 What the lifted tests force openly
+
+Under either set of hypotheses we first get
+
+    h(f,y,z) →* fˢ z                                                     (297)
+
+with all three variables free. Lift a join at (296). The only reduct of Ωˢ z is itself. No copy of A fits. Every surviving f must take an entire Ω position since proper parts of Ω are normal. Hence the open reduct is a unary word of length s, each letter f or literal Ω, ending at z. In part 1 a literal Ω anywhere would leave a zero after substitution of δ. Indeed δ applied to a zero gives another zero. In part 2 application at V gives a rigid spine of unary layers with letters V or Ω. Equality to Vᵗ z forces all letters V and t = s by inspecting the literal trees. This proves (297).
+
+For part 1 the output w(Ω,A) is periodic under Ω. Cancel the initial delay in (296) since a zero cancels its operand by confluence. Start with q = w at the free inputs. At each stage q(Ω,A) is periodic under Ω. Hence it reduces to Ω R by joining with a positive iterate. Lift the reduction. If the whole term comes from the y input, q reduces to y. Otherwise the operator Ω comes from f or is literal. In the latter case the original w(δ,I) would be a δ-iterate of a zero, impossible. In the former case q reduces to f q′ and q′(Ω,A) is again periodic by cancellation.
+
+In part 2 do the same with positive periods at **both** Ω and V. The literal Ω case is impossible since at V the head operator would have to agree with V. The periods pass to the next argument at both probes. This uses only the indicated fixed inputs, keeping y free during each lift.
+
+Thus either we reach
+
+    w(f,y) →* fʳ y          for some r ≥ 0,                              (298)
+
+or w is productive. In part 1 the latter is impossible. Follow its successive open unary heads by weak head factorization. At δ each head calls its argument with one more pending operand. This gives an infinite head computation with no display, contrary to the binder. To prove both statements it remains to show that (297) and (298) alone force an infinite orbit at (Ω,A).
+
+## 97. Counting calls in two readings of the same term
+
+The issue with just counting f's in (297)–(298) is that A itself can grow an arbitrary number of Ω layers. Count only the calls at which a specified raw argument differs from A. This is a mathematical invariant. Its definition uses β-inequality and does **not** assert that a program can compute it.
+
+### 97.1 The two readings
+
+Start with ordinary terms using two new constant letters g,x. Bound variables stay separate. In intermediate calculations also use an atom Y and a unary constructor J(N). They record the first fields in two kinds of pairs. Other variables and ordinary constructors are read unchanged. With f,y fresh define readings ρ and L by
+
+    symbol          g           x          Y         J(N)
+    ρ               Ω           A          A K       A K
+    L               T(f)        E y        y         f(L(N) K).           (299)
+
+In particular ρ forgets the **whole** argument of J. It is the raw substitution on starting terms. At intermediate steps the same closed placeholder A K suffices for either issued field. These readings commute with ordinary capture-avoiding substitution for variables.
+
+For a term with L-reading equal to fʳ y, follow the path of r unary calls to y. We also allow an extra free z and terminal z in place of y. The following machine records where each f came from. Take ordinary weak head steps, treating g,x,Y,J as inert until they appear at the head.
+
+* At g N with any remaining stack, replace g N by the literal λs.s J(N) I. At x replace it by λs.s Y I. Keep the stack. A bare g with no operand cannot give the requested form.
+* At J(N) with empty stack emit one letter and continue on N K with empty stack. Charge 0 if ρ(N) =β A and 1 otherwise.
+* At Y, or the indicated free terminal z, stop with empty stack. A terminal or J with further arguments cannot have the required arity. Any other final shape fails.
+
+Success is exactly the stated finite L-reading, by weak head factorization and the literal forms of T and E. In particular at J(N) the remaining request is made on the sole argument of the rigid f. This description also works when an issued field is copied, discarded or passed inside another call. The score is the sum of the charges.
+
+### 97.2 Transporting a successful reading through raw reduction
+
+Under ordinary β on terms with these symbols inert, the score is invariant. Indeed two convertible terms with a successful exposure at an inert head have the same head and arity with convertible arguments. For J the contents too are convertible. This follows by joining after the exposures, or by representing J(N) as a reserved variable applied to N. Continue by induction on the remaining number of operations at the special heads in the successful run. In the J case the charges agree by substitution under ρ. This reasoning also proves success on the other side, without assuming that its ordinary run takes the same time.
+
+Every raw β-step from the starting ρ-reading can be followed on the template by an ordinary β-step, by doing nothing inside Ω, or by
+
+    x → g x.                                                              (300)
+
+There are no other internal changes to a raw mark, and neither g nor x supplies a binder. The targets continue to match literally under ρ.
+
+Step (300) preserves a successful score. Couple the two machines, allowing independent replacements x by g x and Y by J(x) in the second machine. These replacements preserve ρ up to β. Ordinary pushes, binder steps and substitution respect this relation, as do the matching special steps. At x versus g x the machines produce pairs differing by Y versus J(x). If this difference is encountered at the head in a successful run, the stack is empty. On the right the extra call costs zero and x K returns Y. Both runs then stop. This proves the assertion, allowing any number of copies. It does not identify a general g N with x.
+
+### 97.3 Comparing unrelated marks at a common reduct
+
+Suppose two starting templates have **literally the same raw term** and both readings succeed. Their scores agree. To see why, abbreviate
+
+    dᵤ = λv.u(v v)           for u = g or literal Ω.
+
+Parse the common raw term from the root. Outside matching structure the only differences possible, in either direction, are
+
+    g versus literal Ω,           x versus dᵤ dᵥ.                          (301)
+
+Indeed at a marked Ω the other side can have no mark in its normal proper subterms. At a marked A, the only possible proper marks in d d are the two Ω's. Ordinary structure around these differences, with independent matching marks, gives the full comparison by induction.
+
+Run both machines together. Include the additional permitted difference
+
+    Y versus J(dᵥ dᵥ).
+
+Its two ρ-readings agree by (299). Close the comparison under ordinary structure and J. In particular corresponding reified arguments have equal ρ-readings even after substitution. This comparison is preserved by matched pushes, binder contractions and special steps. At a matched J event both charges therefore agree.
+
+An unmatched g versus Ω cannot be demanded since the literal Ω would loop. At x versus dᵤ dᵥ, a demand with u literal also loops on the right. With u = g, the right head takes a step to g (dᵥ dᵥ). Thus both sides produce a pair as required, with the additional difference above. This difference **cannot be demanded** on a successful comparison. Y would have to be bare. J(dᵥ dᵥ) would then pass to dᵥ dᵥ K. For v literal that loops. For v = g it emits another call and returns to the very same request forever. This checks the case of an unmarked recursive term whose interior carries one or two operator marks. It is legitimate to discard that field if it is never used.
+
+These checks exhaust the coupled run. More formally, keep related terms and equal-length lists of related operands, and induct on the sum of the two successful run lengths. Decompose a matched application by a push and a matched abstraction by substitution. A discrepancy occupying a whole application is handled before this decomposition by (301) or the field case. No conclusion of success from just one successful marking is needed.
+
+Now take **β-equal** raw starting terms, with successful readings. Transport the markings separately to a common reduct by §97.2. Section 97.3 gives equal scores there. We have proved
+
+    ρ(P) =β ρ(Q) and both readings succeed    ⇒    score(P) = score(Q).   (302)
+
+This statement is for starting templates, before introducing Y and J. In particular no raw reduction through an issued field has been postulated.
+
+## 98. Every new operator step adds its whole charge
+
+### 98.1 Separation on the raw input
+
+Use (297) and (298). For **any** starting template P(g,x) with L(P) =β fⁱ y, ρ(P) reduces to a wide zero. Run P with g,x rigid. Its head must reach g or x. An abstraction would remain one, and divergence would persist on replacing the letters. At g there must be at least two operands since T(f) and T(f) applied once have binder reducts. At x there must be at least one. The conclusion follows on replacing the letters by Ω,A respectively.
+
+Run H g x z with z free. Its L-reading is fˢ z by (297). It emits s calls and reaches the bare z. At each J(N) event,
+
+    L(N) K =β fʲ z                                                       (303)
+
+for the corresponding number j of remaining calls. Replace z by P in the original input. The calculation up to z is unchanged apart from substitution into the saved terms. Each of these s events now costs **one**.
+
+Indeed suppose ρ(N[z := P]) =β A. Abstract the **outermost** Y and J fields in N by a fresh variable, discarding any contents, and replace g,x by fresh variables too. This gives an ordinary template. In its raw reading for the proposed equality the fillings are A K for the fields, Ω and A for the letters, and ρ(P) for z. All are closed zeros. Lift a join with A by §96.1. Neither a z site nor a field can survive, by the wide-term exclusion. Replay the same outside reduction using the L-readings and leaving z free. Even a field referring to a local binder can be restored, since the lifted steps only substituted, copied or erased whole holes. Equivalently one can follow these holes as distinguished subterms and replay the steps with the original binding references. The endpoint is independent of z. Applying to K contradicts the complete normal form in (303). This proves the charge.
+
+At the terminal z the pending list is empty. Thus the rest of the calculation is exactly the one on P, giving
+
+    score(H g x P) = s + score(P).                                       (304)
+
+Take P₀ = W g x and Pᵢ₊₁ = H g x Pᵢ. By (297)–(298), L(Pᵢ) =β f^(s·i+r) y. The raw readings are precisely the orbit at (Ω,A). Their scores strictly increase by (304), so (302) forbids any repetition. This proves both parts of §96.
+
+### 98.2 What survives for finite counts
+
+Take closed H,W sending genuine pairs to genuine pairs and satisfying (296) and the V action of part 2. Then for any fixed F and **any** closed a, w(F,a) is a productive specialization. In fact substitute the literal closed a for y, leaving f free in the productivity assertion. When F a = a the output is fixed by Fˢ by (297) and the promise. At s = 1 this is an actual F-fixed point, with no finite-count assumption.
+
+Thus if S(F) consists of a choice b and an a outside all productive specializations, every such program with s = 1 returns **b at both lifted inputs**. At s > 1 the output may have a larger period. Even a subsequent finite number of F steps cannot reach the class outside the productive specializations, since an iteration of a productive template is still productive. The injective control in [§24](#24-an-infinite-control-on-the-same-field) has a specific missed P of this kind but infinitely many solutions. At the [proposed list](#23-the-two-mixed-tests-on-the-proposed-single-list), §23.1 already forces the choice label at both names independently of this obstruction. We make no inference here that a different answer at an arbitrary finite row must be nonproductive.
+
+**Controls.** The obvious two programs can recover all lifted answers while failing the genuine-pair requirement. Set
+
+    H G X z = G (E z) K,            W G X = X K.
+
+Openly h(f,y,z) = f z and w(f,y) = y. At the raw probe the initial score is zero. Every extra application of H adds one, since E gives a binder as the argument of the raw Ω. By contrast g x K emits one f at zero cost and has the very same raw value as x K. Counting all the f's would fail. With the same H and W G X = Θ(H G X) instead, every output is fixed and the lifted operator action is still exact. This second rule returns a productive choice, missing I at δ. Both rules work at the level of closed λ-terms.
+
+Productivity need not make the answer independent of the input point. For the same H take
+
+    D = λd t.(H G X)(d d (G t)),            W G X = D D X.
+
+This is a genuine output whenever G X = X, by one unfolding. At G = T(Ω), the output operator is λz.Ω z. For each Ω-fixed a the initial state E a is fixed by G. At two such states equality of the outputs forces equality of the states by [the orbit comparison](closed-choices.md#carrying-an-argument-around-the-recursion) with the zero Ω. Indeed the body above can first reduce under its binders to Ω(d d (G t)). Thus the answer depends injectively on **all** Ω-fixed classes. Hence the productivity conclusion is compatible with an injective action on an infinite row.
+
+The theorem rules out this route to a uniform inverse on pairs. A single requested distinction might still transfer without these operator tests. The result does not rule out an external algorithm on syntax total only on P. In particular §94 already carries one distinction by such an algorithm.
