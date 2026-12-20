@@ -36,7 +36,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§64–67](#64-exactly-what-can-witness-failure-of-erasure-transfer) reduce a failure of erasure transfer to one occurrence in a normal stack. For normal templates with zeros in operator positions, one transition gives a closed injection or a uniform reduction of all late inputs to a system on zeros. The special list of §67.2 excludes every finite count above one there. The second example has infinitely many fixed classes, all indistinguishable on every closed argument and by every full-promise classifier.
 * [§§68–71](#68-one-reduction-for-a-whole-family-of-erasure-tests) transfer all tests of a normal approximation at once, even at arbitrary diagonal choices. Both proposed answers of the original printer have that property. A proper injection has the choice label at every solution of every power, yet a single test excludes a whole injection from all those choices. At this test no infinite chain of normal returns can keep succeeding.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+* [§§72–74](#72-changing-both-recursive-inputs-at-a-common-value) combine whole blocks of changes around the two genuine answers. For the specified list, modulo mutual reachability only two classes occur between the endpoints. Either there are exactly two actual terms up to β there, or in each class infinitely many orbits never reach a fixed point.
+* [§§75–76](#75-a-single-infinite-control-with-the-same-interval-test) realize the second alternative with genuine extra fixed points as well. A closed injection encodes all operator and input pairs with the exact fixedness test. Even classifiers defined just on the whole receiving row cannot split the successes.
+
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -4836,3 +4839,297 @@ Here the exponent is dᵢ. The Dᵢ can be arbitrary tuples of terms in the slot
 In the reverse direction, for **any** F and test C, if C(Fᵈ y,z) loses z with y free for some d > 0, then a repeating normal template with open β return at power d always exists. Apply §64.2 to Fᵈ y itself, keeping y as one more slot name. We get a normal N(a) with C successful openly and Fᵈ y = N(V(y)) by restoring guards and filling all y sites by y. Substitute N(a) for y in that identity. This is a β return. The statement does not assert a directed path or an injection from a power into the fixed points of F.
 
 **Remaining question.** Can finite exhaustion with a second class force (223) for every normal N specializing to a fixed class, or at least transfer separately for each C? Sections 70–71 block extraction of (231) from ordinary fixedness, injectivity, agreement on every closed argument and the choice label at every power. They also show why excluding even all diagonal choices at an answer does not produce a classifier separating it. In the existing two-name example (221) already holds at both proposed classes. The case of two answers agreeing on all these tests remains open.
+
+## 72. Changing both recursive inputs at a common value
+
+Here is a repeatable version of (220) on **one** answer a. Use a single other answer b from a specified seed. We can then combine an arbitrarily long path of changes into **one** program and retain the entire response at each step, up to powers on the inputs. The construction does not presume a swap or that a comes from a second tagged family. Compare [Switch perturbation §5](switch-perturbation.md#5-what-survives-for-arbitrary-operators).
+
+### 72.1 Hypotheses
+
+Use the notation d for full development. All equalities below are in pure β, including those at free variables. Suppose the closed F fixes a and b.
+
+* There is a closed T representing a with a head redex already present, a term A(x) in at most x, and an integer h ≥ 1 such that
+
+      d(T) →* A(T),                       A(x) = Fʰ x.                    (232)
+
+  The first clause is directed and uses the **literal** T. Copies in A(T) can be repeated or absent.
+* Take one closed normal tag t and closed normal R,Q giving R x Q = F x openly. Put
+
+      V = λv p f.f(v v t R Q),         Z = V V,         b = Z t R Q.      (233)
+
+  Require that Z and T have no occurrence of one in the other, including equality. We will only need this at the specified spellings. The usual guard code of [Paired inputs §1](paired-inputs.md#1-keeping-the-input-free) supplies R,Q.
+
+At a finite count these conditions apply to any a with a presentation (232) as specified. Take a sufficiently large normal tag for (233). The proper subterms of Z are normal and we can make Z larger than T. Use the same b at all such tags for this R,Q by [A073](../research/approaches/A073.md). This does not ensure a ≠ b. The use below will have separate evidence for the two endpoints or will explicitly assume their difference.
+
+### 72.2 One joint program
+
+Let C,D have arbitrary positive arities l,k. Extra free names common to the two sides are allowed. Suppose
+
+    C(a,…,a) = D(b,…,b).
+
+For all sufficiently large n there is a program L, with only the same extra names free, satisfying
+
+    L(x,b,…,b) = C(Fⁿ x₁,…,Fⁿ xₗ),   L(a,…,a,y) = D(Fⁿ y₁,…,Fⁿ yₖ),     (234)
+
+with x and y denoting the **whole free tuples**. In each equation the other block is filled at the indicated endpoint. There is no claim on the opposite mixed corner.
+
+To prove this, put C₀(x) = C(x) and update by
+
+    Cᵢ₊₁(x) = d(Cᵢ)(A(x₁),…,A(xₗ))
+
+where the last notation means simultaneous substitution for the respective free names. The sequence Cᵢ(T,…,T) is cofinal from C(T,…,T). Full development sees no redex across the boundary of an inserted T since it is syntactically an application. Thus each step extends full development by (232), even at copied sites. Also Cᵢ(x) = C(F⁽ʰⁱ⁾ x₁,…,F⁽ʰⁱ⁾ xₗ) openly, where hi is the product of h and i.
+
+Follow a join of the two given sides to one of these Cᵢ endpoints, extending the D reduction as necessary. On D mark the specified Z of each input, naming its coordinate and its generation, initially zero. Its only own contraction gives λp f.f(Z t R Q), with the new Z one generation later. All other steps copy or erase marks by substitution or take place away from them. Even when the same tag serves every coordinate, distinct survivors from **this one history** are disjoint. In the common endpoint they are also disjoint from all the distinguished T sites supplied by Cᵢ, by the literal noncontainment hypothesis. An unmarked identical subterm need not be changed.
+
+Take n ≥ hi and strictly greater than every generation used, including those later erased. At a T site of coordinate j put Fⁿ⁻ʰⁱ xⱼ. At each terminal Z of generation g and coordinate j put λp f.f(Fⁿ⁻ᵍ⁻¹ yⱼ). This gives L. At y all b, every seed replacement restores its seed by unfolding and fixedness. The Cᵢ calculation then gives the first equation. At x all a, every T site is restored by fixedness. On the other path each seed step respects its replacement, since applying the successor replacement to t,R,Q gives Fⁿ⁻ᵍ⁻¹ yⱼ. Ordinary steps respect it by substitution. This proves the second equation. In particular we did not lift a proof of equality of closed functions to one on free inputs.
+
+### 72.3 A path with all its steps retained
+
+On all closed β-classes define
+
+    u ≤ v    iff    ∃ closed U,   U b = u and U a = v.                   (235)
+
+It is reflexive and compatible with application, and (234) makes it transitive by diagonal substitution at two successive steps. For a chain of r steps with programs U₁,…,Uᵣ there is a single r-ary program H with
+
+    H(a,…,a,z,b,…,b) = Uᵢ(Fⁿ z)                   at position i            (236)
+
+for one n and the **free** z. Start at one step and append the next by (234) with the whole preceding program on the left. Powers add on the previous free input and disappear at fixed anchors. If necessary, precompose each slot with its own extra power to make the final exponents equal. The same reasoning works for successive blocks of any finite positive widths. In a block use the entire free tuple as in (234). In particular a closed program on a cube can be placed between one incoming step at its all-b corner and one outgoing step at its all-a corner. The resulting program agrees with the given one on that **entire** cube at the specified intermediate settings, even when the old outputs were never solutions.
+
+There is a further consequence if two distinct tags in (233) give b with the same R,Q. Each finite set of successors of the same u has a common successor. For two programs with the same value at b apply the two-seed construction of [Switch perturbation §5](switch-perturbation.md#5-what-survives-for-arbitrary-operators) to get their two axes. The value at (a,a) is an upper bound, by varying the other coordinate on each axis. Iterate using transitivity. Therefore two closed classes are congruent modulo b = a **exactly when** they have a common successor in (235). Indeed this last relation is reflexive, symmetric and compatible. At two successive comparisons use directedness above the common middle term to obtain transitivity. It contains the generating pair and is contained in its congruence. This use of a common successor does not assert a common predecessor, or a return to a fixed class there.
+
+## 73. An interval test with arbitrary intermediate outputs
+
+Return to the **single list** of §23 with P ≠ S. Set b = S and a = P. The table argument below uses just the frame and display facts of §§23.2–23.3. To use transitivity or join up different programs we also assume that (233) gives S at **one** normal tag. Here (232) holds at T = D D Q of §23.1 with A(x) = B[x] and h = 1. Its only redex is D D with two-binder halves. A seed of (233) has three-binder halves and no other redex. Thus the noncontainment test holds. The code names Q in the two constructions can be different.
+
+### 73.1 A specific seed which cannot give P
+
+Use B(p,q)[x] from §24.1 with the installed generators removed. For the [original list](meeting-prefix.md#1-a-tag-with-a-known-origin) this notation means the very same expression with its own generators left free. Its closed tag D stays in place. In (233) take
+
+    R = λs h.h f g s,                  Q = λp q x.B(p,q)[x].
+
+These are normal since the literal field before installation is normal. R x Q reduces to B[x] openly. We do **not** infer that b is a productive specialization from its unfolding equation. Instead we check the exact weak head path to B[b]. Suppressing only parentheses it passes through
+
+    V V t R Q,    (λp f.f b) t R Q,    (λf.f b) R Q,     R b Q,
+    (λh.h f g b) Q,    Q f g b,    (λq x.B(f,q)[x]) g b,    F b,    B[b].
+
+The bound f in the first two abstractions here is fresh for the closed b. The two-argument stops cannot reduce by a restricted suffix to the terminal D D Q₀ of P, where Q₀ is the actual Church code of §23.1. At the first stop the first operand R differs from D, at the second the operator R differs from D, and at the last the first operand g differs from D. These comparisons are between normal terms. The other stops have a different argument count. By [exact head factorization](../research/claims/C019.md) this excludes a reduction to literal P.
+
+If b = P, take a display from b to literal P of least depth. It exists by the cofinal openings at P. It now has positive depth. Read the first finished field after the indicated opening. A printed choice would have value S with a chain to P, impossible. Choosing the old slot gives a shorter display from b itself. Thus b ≠ P for **every** such tag. This proof uses P ≠ S and the raw print value, with no coverage assumption.
+
+Consequently either this seed is a genuine third answer or b = S. In the exact two-class case all the tags here give S. We do not use the proposed proof of two-name coverage to get this alternative. Nor do we deduce b = S on the different infinite operator of §24 just because ordinary choices there give S. Section 75 provides a separate control with the tag equation.
+
+### 73.2 What the two endpoint tests give
+
+Use the relation (235). Write u ∼ v for u ≤ v and v ≤ u. This is mutual reachability with one program in each direction. It need not mean β-equality. Write
+
+    I = {w : S ≤ w ≤ P}.
+
+Here I denotes an interval, not the identity term. The two endpoints are inequivalent since P ≤ S would be a swap, excluded by §23.4.
+
+Let C be any closed program on k ≥ 1 inputs satisfying just
+
+    C(S,…,S) = S,                    C(P,…,P) = P.                       (237)
+
+There is one index i such that at **every** row v in {S,P}ᵏ
+
+    C(v) ∼ vᵢ.                                                             (238)
+
+Furthermore the expression for C(v) can be obtained from one for vᵢ by replacing finitely many side payloads, each mutually reachable with S. This works even if C(v) is outside the image of F. No total table of solutions is assumed.
+
+Apply the whole-body lift of §23.3 on the P row. The constant path to P is impossible by the S row. We get one open chain to J(uᵢ). After putting the actual frames in that chain its end is vᵢ. At the S row **every** payload in the chain is S. At the P row every selected payload leads to P and is P. Every other payload in each selected field must then be S, by persistence of old wrappers and uniqueness of a nondefault position in an image. These equalities hold with local field names free.
+
+For use at arbitrary rows one subtlety matters. The lift is in **body variables** uⱼ. Fill them by δ(xⱼ) as in §23.2, so that the resulting input is F xⱼ and hence is xⱼ at either anchor. This gives an actual program in the input terms, with extra free field names where appropriate. For each side payload at the row v we can realize S ≤ payload by changing the coordinates with vⱼ = P simultaneously from S to P. We can realize payload ≤ S by changing the remaining S coordinates to P. Use the **same** changing argument in all the side payloads, holding the selected end fixed at vᵢ. Place these open expressions back under their own field binders. This gives the two closed programs in (238), since restoring all side payloads to S recovers the constant row vᵢ. It makes no assumption that a function abstracting local names is itself β-equal to S.
+
+In fact each side payload at each row has a **closed representative**, a statement needed in §74. Arbitrary closing substitutions could collapse a difference. Instead consider its expression with field names free and the inputs written with δ as above. It equals S at the P row. Use the Cᵢ construction of §72.2 starting at this expression. A late stage filled by T = P has lost **all** the local free names by confluence with the closed S and cofinality. Before filling, that same stage has none of those names either, since replacing its fresh input variables by closed T cannot delete a different free name. Fill by any row of fixed inputs. This represents the original expression there by (232), as the powers disappear. Thus the payload was equal to a closed term even with all local names free. The two programs witnessing mutual reachability of that payload with S can now close those names by any fixed terms. This is an application of erasure transfer, separate from the equality at the two endpoints.
+
+### 73.3 Arbitrary values between the endpoints
+
+Now use (234). For w in I take U,V witnessing S ≤ w and w ≤ P. Formula (236) gives a binary C satisfying (237) and C(P,S) = w. Thus every w in I is mutually reachable with exactly one endpoint. As ≤ is transitive, ∼ is a congruence and I modulo ∼ has just the two ordered classes.
+
+More generally **every closed operation mapping Iᵏ into I induces a constant or a projection on these two classes**. By compatibility it suffices to check the S,P rows. If the two diagonal values are equivalent, every row lies between them, with the same class. The reversed strict order is impossible. Otherwise there is an incoming step from S to the all-S output and an outgoing step from the all-P output to P. Apply §72.3 to the three blocks, keeping the original k coordinates free in the middle block. The combined operation has (237). Its selected coordinate cannot lie in either extra block since on the middle face the two constant input rows have inequivalent outputs. This proves the assertion with no uniform choice of incoming or outgoing witnesses.
+
+The two endpoint tests suffice even for the hypothesis of interval preservation. By compatibility and transitivity, testing just the two constant rows for membership of I puts the whole of Iᵏ there. This is a statement about a compatible relation in the entire closed algebra. It supplies no algorithm deciding membership and no new β-fixed point.
+
+## 74. Exactly when the interval gives extra terms
+
+Under the hypotheses of §73 including one seed at S, let
+
+    D∞ = ⋂ₙ im(Fⁿ)
+
+over **all closed classes**. Each fixed or periodic point belongs to D∞. So does any entry in any complete history, without a computability hypothesis. For this injective F an eventually periodic value is periodic.
+
+### 74.1 A dichotomy inside the interval
+
+Either I consists of S and P or **each** of its two ∼-classes contains infinitely many disjoint infinite forward orbits whose starting points are outside im F. On every such orbit the point at time n belongs to im(Fⁿ) and misses im(Fⁿ⁺¹). In particular this proliferation would by itself supply **zero** new periodic solutions.
+
+Indeed take an extra w. The two-step construction of §73.3 and the side expressions in §73.2 imply
+
+    ∃ d ≠ S,      d ∼ S.                                                   (239)
+
+If every side expression at the mixed row were S, w would be exactly its selected endpoint. The closure of the local names was proved above. This step uses the actual β-classes, before taking any quotient.
+
+Use the literal M of §23.5. If x,y both differ from S then M(x,y) is outside im F by its two nondefault slots, even if x = y. At fixed such x it is injective in the second nondefault operand. In a common finished field the multiset of nondefault classes is preserved, including multiplicity. Cancel one copy of x. Put
+
+    v = M(d,d),       c₀ = v,       c₁ = P,       zᵢⱼ = M(cᵢ,Fʲ v)          (240)
+
+for i = 0,1 and j ≥ 0. Then v ∼ S and v is outside im F. No Fʲ v is S by injectivity. The two rows have classes ∼ S and ∼ P respectively by compatibility and M(x,S) = F x. Within a row the starting values are different by the second-operand comparison. All are outside im F. Cancelling common forward steps in any meeting forces equal times, then equal rows and indices. This proves the dichotomy and, in particular, that one nontrivial mutual class at either endpoint forces both.
+
+Every element of I passes exactly the same free-name loss tests as S. At both endpoints transfer follows from §68 for the two names of the original list, or directly for the seed in (233). For the latter, track the seeds through a successful erasure and replace them as in (234). No new tested name is introduced. At P use (232) and cofinality as in §73.2. Thus replacing S by P, or P by S, preserves each such test under any closed program. This proves the assertion already on a single step of (235). The values (240) need not be separated by any of these tests.
+
+### 74.2 A test on all deep returns
+
+For every w with P ≤ w, a chain from w to P exists. Indeed apply §23.3 to a unary witness at S, the row returning P. The resulting chain must end at the constant P. It survives at the other input. Hence
+
+    P ≤ w   and   w ∈ D∞      imply      w = P                            (241)
+
+by taking a preimage at the chain length and using the image comparison of §23.2. In particular the P side of the interval has exactly one deep value.
+
+The following are equivalent.
+
+1. I consists just of S,P.
+2. There is a positive arity k and a closed H with H(Iᵏ) contained in D∞ and taking both P and **any** value different from P on Iᵏ.
+
+The projection proves 2 in the first case. Conversely the all-P value in 2 is P by compatibility and (241). The all-S value cannot be P by the same argument applied to the other rows. Now §23.3 gives one selected input with an open chain ending in that frame. A constant chain to P would give P already at the all-S row by (241)'s chain argument. If I had an extra element, fill every coordinate by the frame v of (240). The output has a finite chain to v. At its length h a preimage forces H(v,…,v) = Fʰ v since v is nondefault. This misses im(Fʰ⁺¹), a contradiction. This argument works also with an unspecified power of F after each evaluation, even varying with the tuple. If Fʲ w belongs to D∞, taking preimages j levels deeper and cancelling puts w there already.
+
+In particular an operation on this interval always returning **actual fixed points** and attaining P and any other answer would certify that there are no intermediate classes. We did not require its outputs to be in the interval. Operations avoiding P are a different matter.
+
+### 74.3 What an external test can decide
+
+On the promise w ∈ I there is a partial computable β-invariant test distinguishing the two ∼-classes. Search for the two programs and proofs in the definition of mutual reachability with either endpoint. Existence and disjointness were proved in §73. This works even on nonperiodic inputs in the interval. It gives an external update returning S or P. In the second case of §74.1 no closed update with these two values exists there, by §74.2.
+
+Moreover no computable invariant on the promise of **all valid operator and solution pairs** can agree with this bit at the two fixed endpoints of the original list, by §23.1. In particular the test on the interval, even when it separates actual fixed classes, would not solve the extension problem in [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152). This is a restriction on this list. It does not settle the question at every possible finite F.
+
+## 75. A single infinite control with the same interval test
+
+We now **change the prints**. In particular none of the following identifications of printed inputs is asserted for [Meeting prefix](meeting-prefix.md). We give a closed injective F and two actual answers S ≠ P with the seed of §73.1 and the second case of §74.1. Every ordinary choice gives S at every positive power. Every classifier on the full promise gives the choice value at P. Yet within the interval at S we can encode **all operator and solution pairs** with an exact fixedness test and no spurious periods, even for unsolvable arguments. This is a control for the rule about deep returns, not a candidate finite count.
+
+### 75.1 A normal half carrying two arbitrary computations
+
+Keep the single list, D, the form of B(p,q), and the prescribed opening of P in §§23–24, using the new normal f,g below. Write I₀ for the identity. Set
+
+    κ = λg z r h.h g (g z) r,           σ u = u κ,
+    L = λl p q x y.B(p,q)[l l p q (x κ) (y κ)],
+    W(u,v) = L L f g u v.
+
+The half L is normal. The first five head steps give
+
+    W(u,v) →* B[W(σ u,σ v)]                                               (242)
+
+without calculations on u,v. Let Q,R be as in §73.1, take t = I₀ in (233), and for now **define S by that seed**, so S = V V I₀ R Q. It opens to B[S]. The ordinary choice spelling of S in §23 will be recovered below.
+
+Enumerate all closed terms uⱼ, and independently all closed Yⱼ passing (81) with finite certificates. One can test finite codes at each index, using defaults I₀ and an ordinary choice respectively. Use these raw prints at addresses tₖ, also allowing the unnormalized successor expressions as in §24.1.
+
+| Address | Front | Back |
+| --- | --- | --- |
+| 2j | W(uⱼ,uⱼ) | S |
+| 2j+1 | W(uⱼ,uⱼ) | Yⱼ F |
+
+Here are details of installation and the weak head paths needed below. Before substituting f,g, use p,q instead throughout R,V,W and the literal F(p,q). All the ingredients V,R,Q,L,F(p,q) so obtained are normal. V uses R in which the free p,q must be kept free by renaming its binders. There is no reference here to the Church code used to open P.
+
+As in §24.1 use normal expressions E(t),Y(t),J(t) on the free index t giving uⱼ,Yⱼ and the parity selector at k = 2j or 2j+1. Guard each application in the computing programs by t I₀, including an outer guard, so all three have head t before installation. At any actual index t I₀ reduces to I₀. Use the literal front
+
+    (t I₀) L L p q E(t) E(t).
+
+For the back start with J(t) applied to two thunks, followed by **six** I₀ operands. Each thunk has six dummy binders. Its body is respectively
+
+    (t I₀) V V I₀ R Q                 or                 Y(t) F(p,q).
+
+All prints are normal at free t,p,q. When the selector with two free alternatives reduces to the selected variable, its weak head path reaches precisely that variable, with no arguments. Substitute the two thunks into that path. Before the choice there are at least six extra pending operands. After the choice the dummy binders consume them, with no operand other than I₀ at the intermediate dummy stops. For a guard take the actual weak head path of (t I₀) h with h free. Since t I₀ = I₀, that path ends in h with no arguments. Substitution gives exactly the required path to the guarded application. This also covers work already done on a successor index. We use the whole raw source, with earlier interior work put in the suffix as in §24.1.
+
+### 75.2 The values of the raw prints
+
+At each even address opposite expansions give F W(uⱼ,uⱼ) = F S = S. This uses the same address on the two arms and the stages of the table before any new label reductions. Since every closed term occurs, (242) gives
+
+    W(u,u) = F W(σ u,σ u) = S                     for every closed u.      (243)
+
+At odd addresses we now have F(Yⱼ F) = S. Every closed Y passing (81) has Y f →* f q(f) at free f where λf.q(f) passes the same tests, by [Closed choices §2](closed-choices.md#2-why-the-tests-can-be-repeated). Use the link for that **successor** to obtain Y F = S. Thus every raw value is S, without using injectivity or assuming any separation. Section 23.2 now gives injectivity on all closed classes. The ordinary choice spelling A A I₀ in §23 gives S as well.
+
+If Y is any pointwise closed choice and m ≥ 1, the program λf.Y(λz.fᵐ z) passes (81) with the powers m at both tests. Hence Y(λz.Fᵐ z) = S. This argument also includes an arbitrary pointwise choice at F itself, since F has the specified binder. It does not assume the ω-rule.
+
+### 75.3 Terminal comparisons
+
+A display here follows finished wrappers to literal P or to some literal W(x,y) with **x ≠ y in β**. We call the latter a differing terminal. We need the following claims before invoking the interval theorem.
+
+* S has no such display. Neither does any diagonal W(u,u), any productive specialization or any raw print.
+* From W(u,v), a display to a differing W(x,y) at depth n implies σⁿ u = x and σⁿ v = y. There is no display to P.
+
+We check depth zero by exact weak head factorization. At a two-argument stop a reduction to P needs the normal operator D and the normal first operand D. For S this was excluded in §73.1 by syntax alone. For W the two-argument stop has an operator with at least **three** consecutive binders, the remaining two and the field binder. Those binders persist. The normal D has just two. At a five-argument stop a reduction to W(x,y) needs the literal normal L as operator. The S computation has no such stop since it starts with four arguments and the code application in §73.1 has at most three. On W the only such stop is the initial one, so both labels must agree with the target labels up to β. In particular a diagonal cannot reach a differing terminal.
+
+For a productive specialization the proof in §24.2 applies verbatim to P. At W(x,y), all proper application prefixes reach binders and L,f,g are normal. A supplied whole-body mark can survive only inside the last two arguments. Replacing the supplied F by Fᵥ of §23.6 therefore gives a reduction to some W(x′,y′) with possibly open labels. Its first field cannot meet the field with free head v. The H body there never exposes a head variable even with arbitrary open labels.
+
+The guarded front has six additional operands during the guard computation before it reaches L with five operands. In the guarded seed case there are five operands before the exposed V. If there are exactly five at a stop, the first operand is V, which is normal and different from L. During the selector there are at least six additional operands. At dummy stops the five-operand and two-operand tests both fail on the first I₀. In the remaining case Y(t) F is already a productive specialization since Y(t) passes (81). These checks concern full weak head paths, not the existence of some convenient normalization.
+
+At positive depth, take a shortest counterexample to the first claim. Read the first field after the weak head path. The old continuation is respectively S, another diagonal, or another productive specialization. In the guarded cases the same alternatives apply by the preceding path descriptions. A new slot gives a reduct of a raw source, by the finished-block reading of §24.1. All cases contradict minimality. This proves the first claim. For the second, a positive display must now follow the old choice. Apply (242) and continue by induction, including for P as target.
+
+For clarity, from W(u,v) one can continue any reduction to a display with the old choices to depth n for arbitrarily large n, ending at W(u′,v′) with u′ = σⁿ u and v′ = σⁿ v. Here the word display just describes the syntax when the two labels agree. Use the cofinal waves of §24.2, opening the designated W by (242) each round and developing the two old labels in that opening. This extends full development since all of L,f,g are normal, only L L fires on the original application spine in that development, and each label is used once. The arguments of the resulting κ applications can be developed further. The completed outer stages and their other payloads advance as before. At P use the unchanged prescribed opening and terminal of §23. A join of S with P could therefore be continued to a display from S to P. Hence **P ≠ S**.
+
+### 75.4 The exact quotient on labels
+
+All labels here are arbitrary closed terms. The comparison just proved gives
+
+    W(u,v) = S            iff    ∃n, σⁿ u = σⁿ v.                         (244)
+
+The reverse direction uses (242)–(243) and F S = S. For the forward direction, if the labels never meet, continue the W side of a join to a differing terminal. This would give a forbidden display from S.
+
+For two pairs with never-meeting labels, we have
+
+    W(u,v) = W(x,y)       iff    ∃n, σⁿ u = σⁿ x and σⁿ v = σⁿ y.         (245)
+
+Continue a join on the right to the designated depth n. Apply the second display claim to the left at **that same depth**. Conversely unfold both n times. A never-meeting W cannot be P by advancing a join to literal P on the P side. Nor can such a W meet any productive specialization, by advancing instead on the W side.
+
+Thus equality of the two iterated labels **within** one pair collapses that pair to S. In comparing two other pairs the test is ordered and uses the same time on both sides. There is no permutation of the two slots in (245). Their labels are the final operands of a five-argument terminal, not two sibling wrappers in a list.
+
+## 76. Encoding every fixedness question in the interval
+
+Use only the new F of §75. Write ⟨a,b,c⟩ = λk.k a b c and similarly for pairs and longer tuples. By projections these tuples reflect every argument without solvability assumptions. For an arbitrary closed operator g and state z put
+
+    E(g,z,u,v) = W(⟨g,z,u⟩,⟨g,z,v⟩),           K(g,z) = E(g,z,P,S).
+
+Here K is local notation for this map. Then σ takes ⟨g,z,u⟩ to ⟨g,g z,u⟩. In particular
+
+    F E(g,g z,u,v) = E(g,z,u,v),              E(g,z,u,u) = S.            (246)
+
+The diagonal is asserted on closed arguments. For K both labels survive separately. The two programs t ↦ E(g,z,t,S) and t ↦ E(g,z,P,t) witness
+
+    K(g,z) ∼ S
+
+on **every** input, since their other endpoints have equal labels. Thus these values lie in I. By (245),
+
+    K(g,z) = K(g′,z′)    iff    g = g′ and ∃n, gⁿ z = gⁿ z′.             (247)
+
+The equality g = g′ concerns the terms themselves. In particular equal actions on closed arguments need not suffice. At an injective g the map on z is injective. F acts backwards along these trajectories by (246). At a general g, equality after one step could already hide a rejected input.
+
+### 76.1 Removing every false positive
+
+We use the constant stream idea of [Marked answers §1](marked-answers.md#1-the-hidden-stream), retaining both G and x as separate fields. For arbitrary closed G,x,r put
+
+    C(y) = ⟨y,C(y)⟩,            z(G,x,r) = ⟨G,x,r,C(G x)⟩,
+    g₀ = λt.t (λG x r s.⟨G,x,r,⟨x,s⟩⟩),
+    J(G,x,r) = K(g₀,z(G,x,r)).
+
+Use a fixed closed fixed point combinator for the stream, with parameter y. In particular C(y) really has the indicated β-equation, without extensional equality of streams. The parameter r is arbitrary. All displayed maps are closed λ-terms. For every closed triple,
+
+    J(G,x,r) ∼ S,            J(G,x,r) ≠ S, P,
+    Fᵐ J(G,x,r) = J(G,x,r)      iff      G x = x                 (m ≥ 1). (248)
+
+Moreover J is injective even across different operators and invalid inputs. Different triples have disjoint forward F-orbits.
+
+Indeed g₀ is injective **on tuples of the indicated arity**, by their projections and cancellation of a common pair constructor. This subset is closed under g₀. Thus (247) reduces to equality of the initial tuples. For comparison after different numbers of forward F steps, take n at least both numbers and rewrite each Fⁱ K(g₀,z) as Fⁿ K(g₀,g₀ⁿ⁻ⁱ z) by (246). Cancel Fⁿ. The first three fields agree regardless of the two remaining exponents, proving the orbit assertion.
+
+For a period m the comparison is exactly g₀ᵐ z = z. The first entry of the final stream then gives x = G x. Conversely if x = G x the tuple is already fixed by the defining equation for C. Since F is injective, the negative case of (248) misses even eventual repetition. This also handles constant operators whose rejected input reaches a fixed point after a single step. Simply using K(G,x) instead of J would fail this test.
+
+For each **valid** pair the free choice of r now gives a closed injection of all closed β-classes into genuine F-solutions in I. Even without a valid pair in hand take G to be identity. None of these solutions is a productive specialization by §75.4. There are also nontrivial periods in this same interval. For each m ≥ 1 let g rotate a Church m-tuple cyclically, and use the tuple of m distinct normal numerals. On such tuples a rotation is invertible. By (246)–(247) K at this state has least F-period m. The m = 1 case uses the actual one-component tuple. Taking G constant and x different from its value in (248) also gives an aperiodic example in D∞, since (246) supplies a complete history.
+
+### 76.2 What survives on the full promise
+
+Fix **only** this F. Suppose an external partial computable β-invariant classifier is total on its closed fixed solutions, with no promise at any other operator. Every J(G,x,r) with G x = x has the same value as S. Indeed for such a triple every E(g₀,z(G,x,r),t,S) is fixed, even at divergent t. Precompleteness as in §23.1 forces a constant value on all t, and t = S gives S. The same holds on every fixed row of Fᵐ at these entries. This proves that a classifier cannot distinguish any of the encoded valid pairs on the whole receiving row, even though J distinguishes the literal β-classes of all three fields.
+
+For a classifier on the promise of all operator and solution pairs, P likewise has the choice label by §23.1, also at the powers there. A classifier restricted to the receiving row may distinguish P from S. In particular §74.3 already separates them inside the interval. There is no conflict with the classifier on all pairs from §15. The latter can see differences at the **original** pairs which are lost to every invariant test on the full receiving row.
+
+For example, no partial computable β-invariant decoder defined on every F-solution can return a valid pair there and recover both entries of every encoded valid pair. Composing it with the classifier of §15 would contradict the last paragraph's constancy on the encoded family. At the identity and its fixed I₀ that classifier gives zero. At G = λx.x I₀ and x = Y(λw.λt.w), with Y any ordinary choice, it gives one since x = λt.x. On the smaller promise of being in the J image one can recover the triple externally by enumeration and positive proof search, including for invalid triples. Even on just the **valid** part of that image no closed term can recover x. Otherwise fix G at the identity and compare x = λu v.u and x = λu v.v. The decoded expression applied to a fresh name and I₀ loses the name on only one input, contrary to §74.1. This uses ordinary observations of the decoded term. It is consistent with external recovery from a promised spelling.
+
+### 76.3 Scope of this control
+
+Even in the single interval, every encoded pair has the **exact** fixedness test, positive powers add no false positives there, and varying the last argument gives genuine infinitude. The disjoint orbit argument uses the original x explicitly. A proof about F alone does not produce multiple solutions for any one source operator G. In fact for G constant all the successful encodings at that G have the same x. This is also why using only a common fixed-point classifier label in the two-class case would be insufficient.
+
+For the original printer the remaining issue is whether a change at a reversible side payload ever gives a genuinely new fixed answer or a contradiction. Equations (243)–(245) were proved with a new schedule. The original can print other certified fixed inputs, so its depth-zero test would not justify the induction excluding a differing terminal from **every** raw print. Neither this control nor the interval dichotomy proves that the original P,S coincide or differ.
