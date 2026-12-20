@@ -108,7 +108,7 @@ Lemma M is not used here. The closure check compares every child with its parent
 
 *(20 December 2026: of the 286 in these two rows, [repeated-kinds](repeated-kinds.md) (#173) closes the 216 local ones at every level. Until #176 the first row read 1, 4, 8, 24, 69 and 180 for sizes 9 to 14 and included the 41 of the second. The closure with the signs of the steps skipped their words with a step 0, so for them it was not evidence (§6).)* *(20 December 2026, #177: [passing-processes](passing-processes.md) closes 18 of the 70 passing ones at every level.)*
 
-*(20 December 2026, #178: [derived-corpus](derived-corpus.md) closes 82 of the 85 in the row "Not closed" at every level by an order on letters, and 1 more by hand. Of the 704 derived processes with NEED, 692 are now closed at every level.)*
+*(20 December 2026, #178: [derived-corpus](derived-corpus.md) closes 82 of the 85 in the row "Not closed" at every level by an order on letters, and 1 more by hand. Of the 704 derived processes with NEED, 692 are now closed at every level.)* *(Later that day, #178: [word-families](word-families.md) closes one more with NEED, λx y z.y y (λu.x (x (λv.z))), and two without NEED, λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)), both of #171. So 693 of the 704 with NEED, and 1,016 of the 1,034, are closed at every level.)*
 
 | Refused because | Through 13 | Size 14 |
 | --- | ---: | ---: |

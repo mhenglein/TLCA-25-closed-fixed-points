@@ -16,7 +16,7 @@
 - **Refused: 52 (§5).**
   - 41 have a level step 0. *(20 December 2026: [weighted-letters](weighted-letters.md) closes all 41 at every level by a weight on the letters, Theorem P. 22 of them have NEED. 11 of the 70 remain: the 7 and the 4 below.)*
   - 7 have heads X, one argument per letter and argument words of K only. Their chains are runs of K. For 4 of them the runs of K grow with n. *(20 December 2026: all 7 meet case (ii) of Theorem M in [letter-multisets](letter-multisets.md), which closes them at every level by an order on letters.)*
-  - 4 have a letter that takes two arguments. Two of these are among the four of #171 that [word-processes §4](word-processes.md#4-corpus) names. *(20 December 2026: the other 2 meet case (ii) of Theorem M. The 2 of #171, λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)), remain, and neither has NEED ([letter-multisets §4](letter-multisets.md#4-the-last-two)).)*
+  - 4 have a letter that takes two arguments. Two of these are among the four of #171 that [word-processes §4](word-processes.md#4-corpus) names. *(20 December 2026: the other 2 meet case (ii) of Theorem M. The 2 of #171, λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)), remain, and neither has NEED ([letter-multisets §4](letter-multisets.md#4-the-last-two)).)* *(20 December 2026, #178: [word-families](word-families.md) closes both at every level.)*
 
 The check is sound and finite. It fails or refuses a process whenever it cannot certify a step, and every bound it keeps errs on the safe side. Against brute force on 347,701 chains of the four processes, it agrees. With exact bounds, the walk along each chain gives the verdict of the child itself. With the bounds of the check, it never passes a child that fails (§6).
 
@@ -256,7 +256,7 @@ The four checks of the default run:
 - The check is sound, not complete. Its caps, and its bounds on Λ, may refuse or fail a process whose invariants are closed. The brute force of §6 finds no chain that the bounds fail wrongly, but it covers levels ≤ 4 only, and mutations of A and B at levels ≤ 3.
 - The run over the 70 reads the output of `wordlevels.py --from`, which is not committed. The commands of [repeated-kinds](repeated-kinds.md#commands) and [word-processes](word-processes.md#commands) produce it.
 - NEED comes from `need.py`, which is not reviewed.
-- 52 of the 70 remain without an argument for every level. *(20 December 2026: 11, since [weighted-letters](weighted-letters.md) closes the 41 with a level step 0. Later that day: 2, since [letter-multisets](letter-multisets.md) closes 9 of the 11.)*
+- 52 of the 70 remain without an argument for every level. *(20 December 2026: 11, since [weighted-letters](weighted-letters.md) closes the 41 with a level step 0. Later that day: 2, since [letter-multisets](letter-multisets.md) closes 9 of the 11.)* *(20 December 2026, #178: none, since [word-families](word-families.md) closes the last 2.)*
 
 ## 9. Implications and next question
 

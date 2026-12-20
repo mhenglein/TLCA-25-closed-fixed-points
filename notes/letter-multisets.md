@@ -19,7 +19,7 @@
   - 9 of the 11 that Theorem P leaves, all by (ii): the 7 whose argument words are runs of K, and 2 of the 4 that have a letter of two arguments.
 
   30 of the 50 have NEED, 8 of them among the 9.
-- **The count.** With the 18 of [passing-processes](passing-processes.md), 68 of the 70 are closed at every level. Every passing process with NEED is among them: 34 of 34. The two left are λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)), and neither has NEED.
+- **The count.** With the 18 of [passing-processes](passing-processes.md), 68 of the 70 are closed at every level. Every passing process with NEED is among them: 34 of 34. The two left are λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)), and neither has NEED. *(20 December 2026, #178: [word-families](word-families.md) closes both at every level by families of words, so all 70 are closed at every level.)*
 - **The 286 (§3).** Over the 286 operators of [repeated-kinds §4](repeated-kinds.md#4-the-286-operators), the conditions accept 149. These are the 50, and 99 of the 216 local processes, namely all those whose heads are X. For those 99 this is a second route beside the context check of Lemma L, and the two agree.
 - **The last two (§4).**
   - In the first, a child reached for n = 3 arises from its parent by putting letters in: Dk1 Gk2 has the child Dk1 Dk0 Gk1 Gk2. So no order closes it in which taking letters out of a word makes the word smaller. That rules out every multiset order on letters, every sum of weights that are not negative, and every simplification order on words.
@@ -164,6 +164,8 @@ The level b where the run of Dk meets the run of Gk falls by one at each step. E
 
 Gk_j and Gv_j build Dv_(j−1) in front of the word K Y that Dv_k or Gv_k pushes on the rest, so R1 and R2 fail. The word keeps G_j itself. Every edge reached for n ≤ 12 falls in the order Gk < Gv < Dv < Dk. For 3 ≤ n ≤ 12 the tree has n + 11 words, and no reached child arises from its parent by putting letters in. But the word Dv1 Gk2 has its K's first, is not reached for n ≤ 12, and has the child Dv1 K Gk2. Its letters other than K are those of its parent, so the edge falls in no multiset order on letters, and its K is not first. So for every rank of the kinds, a theorem like Theorem M about all words whose K's come first fails on this edge.
 
+*(20 December 2026, #178: [word-families](word-families.md) lists the words reached in both, for every n. For n ≥ 3 they are the n + 8 and n + 11 words seen here. A rank falls along every edge, so both are closed at every level. In the first, the rank uses the level where the runs meet. In the second, every edge between the words listed falls in the order Gk < Gv < Dv < Dk, and Dv1 Gk2 is never reached.)*
+
 ## 5. Validation
 
 `python3 -B experiments/small-census/wordmultisets.py` prints `6 of 6 checks PASS`, in about two and a half minutes.
@@ -207,9 +209,9 @@ The run over files takes the 286 lines of the run of #173 in under a second (§3
 - **What #177 asked.** An argument at every level for the passing processes. All 34 with NEED now have one, and so do 34 of the 36 without NEED. Through Lemma O, the 34 with NEED have infinitely many closed fixed classes by a route that does not use Lemma 4 of #166. The routes are not reviewed.
 - **What it settles.** Nothing new through size 14, since #171 settles every operator. 8 operators gain a mechanical route to infinitely many classes, and 99 local processes gain a second route.
 - **Beyond the corpus.** The conditions read the rules and the root words only. So they apply at any size, to any operator that `wordproc.py` derives, at no cost.
-- **What it leaves.** Two passing processes, neither with NEED. So closing them would give normal forms, but no classes through Lemma O. *(20 December 2026, #178: over all 1,034 derived processes, [derived-corpus §5](derived-corpus.md#5-the-last-two) leaves two more, both with NEED. In each, a reached child puts letters in, as in the first here.)*
+- **What it leaves.** Two passing processes, neither with NEED. So closing them would give normal forms, but no classes through Lemma O. *(20 December 2026, #178: over all 1,034 derived processes, [derived-corpus §5](derived-corpus.md#5-the-last-two) leaves two more, both with NEED. In each, a reached child puts letters in, as in the first here.)* *(Later that day: [word-families](word-families.md) closes both here, and the first of those two.)*
 
-**Next question:** is there a set of words that holds the roots of λx y z u.y (λv.y) (x (x z)), is closed under children, and has every edge falling in the order Gk < Gv < Dv < Dk? Its trees have n + 11 words for 3 ≤ n ≤ 12, so the words reached have a short description with the levels as parameters. For λx y z u.y y (x (x (λv.z))), the order must use where the letters sit, not only which letters a word holds, for instance the level b where the run of Dk meets the run of Gk (§4).
+**Next question:** is there a set of words that holds the roots of λx y z u.y (λv.y) (x (x z)), is closed under children, and has every edge falling in the order Gk < Gv < Dv < Dk? Its trees have n + 11 words for 3 ≤ n ≤ 12, so the words reached have a short description with the levels as parameters. For λx y z u.y y (x (x (λv.z))), the order must use where the letters sit, not only which letters a word holds, for instance the level b where the run of Dk meets the run of Gk (§4). *(20 December 2026, #178: yes. [word-families §4](word-families.md#4-l2) gives such a set, the words reached for every n. For the first, [word-families §3](word-families.md#3-l1) gives a rank that uses the level where the runs meet.)*
 
 ## Commands
 
