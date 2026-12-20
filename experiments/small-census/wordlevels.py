@@ -12,7 +12,10 @@ wordproc.py unchanged and adds two checks.
             invariants are enumerated lazily, as wordproc.py does, and their
             number is capped. The answer is CLOSED, FAIL with a word and a
             child, or UNKNOWN when the cap is reached. A deep check also tests
-            every word reached for n <= R + 2 against the invariants.
+            every word reached for n <= R + 2 against the invariants. When the
+            invariants have a level step 0 the bounded check is NOT RUN: the
+            enumeration, like that of wordproc.py, builds no word with a step
+            0, although the invariants accept such words.
 
   contexts  An argument for every level, for local processes. A process is
             local when no rule puts letters in front of an argument: a word
@@ -64,6 +67,11 @@ Checks of the default run, each PASS or FAIL; exit 1 if one fails:
   growing     λx y.y (x (x y)): the invariants with exact level steps close
               at levels <= 5 and fail at level 6, and words reached for n <= 8
               lack them; with the signs of the steps every context passes
+  step0       λx y z u.y (x (x z)) (λv.u): with the signs of the steps its
+              invariants have a level step 0 and accept Dv1 repeated any
+              number of times; the enumeration builds no word with a step 0,
+              the bounded check is NOT RUN, and a word reached for n = 6
+              lacks the invariants
 
 Usage:
   python3 wordlevels.py                     the checks
@@ -132,7 +140,12 @@ def iter_words(inv, L):
 
 
 def bounded(proc, inv, L, cap):
-    """('CLOSED', words) or ('FAIL', words, reason) or ('UNKNOWN', words)."""
+    """('CLOSED', words) or ('FAIL', words, reason) or ('UNKNOWN', words), or
+    ('NOT RUN', reason) when the invariants have a level step 0: iter_words,
+    like Invariant.words, builds no word with a step 0, but holds accepts
+    such words, so the enumeration would miss part of the invariants."""
+    if 0 in inv.steps:
+        return ('NOT RUN', 'a level step 0, whose words the enumeration skips')
     n = 0
     for W in iter_words(inv, L):
         n += 1
@@ -155,6 +168,8 @@ def show_bounded(r):
         return f'CLOSED {r[1]} words'
     if r[0] == 'UNKNOWN':
         return f'UNKNOWN over {r[1]} words'
+    if r[0] == 'NOT RUN':
+        return f'NOT RUN: {r[1]}'
     return f'FAIL after {r[1]} words: {r[2]}'
 
 
@@ -714,6 +729,38 @@ def check_growing():
            f'words have the invariants' if ok else f'{s}: {r5} {r6} {bad} {f1} {f2} {bad2}')
 
 
+def step0(W):
+    """Whether two letters of W other than K, with only K's between them, have
+    the same level."""
+    lv = [k for kd, k in W if kd != 'K']
+    return any(a == b for a, b in zip(lv, lv[1:]))
+
+
+def check_step0():
+    """λx y z u.y (x (x z)) (λv.u): read off n <= 5 with the signs of the
+    steps, its invariants have the level step 0 of Dv_k Dv_k and accept Dv1
+    repeated any number of times. The enumeration builds no word with a step
+    0, so the bounded check is NOT RUN, and a word reached for n = 6 lacks the
+    invariants: the closure at a level bound, run on the words built, would
+    pass."""
+    s = 'λx y z u.y (x (x z)) (λv.u)'
+    proc = WP.derive(T.parse(s))
+    inv = WP.Invariant(WP.reached(proc, 5, 20000), 'sign')
+    r = bounded(proc, inv, 6, None)
+    plateau = all(inv.holds((('Dv', 1),) * m) for m in range(1, 40))
+    built = list(iter_words(inv, 6))
+    deep = WP.reached(proc, 6, None)
+    bad = [W for W in deep if not inv.holds(W)]
+    ok = (0 in inv.steps and r[0] == 'NOT RUN' and plateau
+          and not any(step0(W) for W in built) and len(bad) > 0)
+    report('step0', ok, f'{s}, signs of the steps: the invariants have a level step 0 and '
+           f'accept Dv1 repeated 1 to 39 times; the enumeration builds {len(built)} words at '
+           f'levels <= 6, none with a step 0; bounded at levels <= 6: {show_bounded(r)}; '
+           f'{len(bad)} of {len(deep)} words for n <= 6 lack the invariants, the longest a run '
+           f'of {max(len(W) for W in bad)} K' if ok else
+           f'{s}: steps {sorted(inv.steps)} {r} plateau {plateau} {len(bad)}')
+
+
 # --------------------------------------------------------------------- runs
 
 def rows(files):
@@ -765,6 +812,7 @@ def main():
     check_exact()
     check_contexts()
     check_growing()
+    check_step0()
     print(f'{sum(RESULTS)} of {len(RESULTS)} checks PASS, {time.time() - t0:.1f}s')
     return 0 if all(RESULTS) else 1
 
