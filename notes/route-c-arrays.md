@@ -70,7 +70,10 @@ The disjoint wait lift in the cited section gives L with
 
 Use [Joint seeds (3)](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/7e7aa3f536dc89cdd675aa71f4b598682ece16d1/notes/joint-seeds.md#1-two-kinds-of-marked-terms)
 for the two roles of each wait. Only opposite groups must be disjoint.
-Program constants remain unmarked.
+This is exactly the two-by-two statement there. At each join mark
+only the displayed pair of arguments to C and the displayed pair
+to P. All earlier programs, other waits and constants are unmarked.
+No simultaneous lift of the whole schedule is needed.
 Now C(uᵢ,vᵢ) moves by R to L(uᵢ′,vᵢ′,u,v) since all four arguments
 can move together. This new value has the required step to P(u,v)
 by changing uᵢ′,vᵢ′ to tᵢ,tᵢ. This supplies the change for the next
@@ -123,6 +126,9 @@ Given Θ let GΘ consist of pairs admitting a fixed finite word of steps
 working for every independent choice of the pins pᵢ. Only the inputs
 and signs are fixed. Programs and intermediate vertices may change.
 Reversal, concatenation and postcomposition show GΘ is a theory.
+For application first change the operator holding its operand fixed,
+then the operand holding the new operator fixed. Concatenate the two
+words on separate pins. Their lengths need not agree.
 Choosing each pᵢ = uᵢ gives GΘ ⊆ Θ. The [constant diagonal theory](route-c-diagonals.md)
 ΔΘ is contained in GΘ by one-step words and closure.
 
@@ -153,7 +159,8 @@ the slot j pin for the type at that position. Pad both legs with identities.
 
 Now give each position of an input word m consecutive array slots.
 A forward move uses its first slot. For a backward move of type h,
-prescribe as pin the common predecessor for aₕ,bₕ in that block.
+prescribe as pin the common predecessor for aₕ,bₕ obtained by
+the preceding sorted fork on that block's m slots.
 These choices precede obtaining the walk. The backward move goes
 from C(p,p) to C(aₕ,bₕ), so run the two legs in parallel inside C.
 Thus every input pair is joined in order in any array of m² slots.
@@ -186,6 +193,10 @@ bound and the tagged-end assumption in [Forks](route-c-forks.md).
 The missing implication for TLCA 25 is to force such an identification
 from a finite fixed cover above one. The scheduled result also does
 not supply one repeated pin blocking paths of every length.
+The obstruction concerns a fixed word working on **all** assignments.
+A path at specially chosen pins alone is insufficient. See
+[Two histories](route-c-infinite.md) for a result with reusable pins
+at a tagged endpoint.
 
 **Actual histories.** For each N ≥ 1 take N columns. Consider every
 word using a,b as inputs, either sign at each slot, and any selection

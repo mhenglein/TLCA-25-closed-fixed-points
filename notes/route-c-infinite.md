@@ -72,10 +72,13 @@ its two arguments. For this a put
 
 This is a theory. It is symmetric since reversing interchanges p,q.
 It lies in Θ(a,b) by taking p = q = a, and is proper by the two tests.
-Thus b is alone among S in its T-class. Otherwise the principal theory
-of b and another member would contradict minimality. For each s ≠ b
+Thus b is alone among S in its T-class. Otherwise Θ(s,b) = Θ(b,s)
+would lie in T, contradicting minimality at b. The direction matters.
+An exclusion from a to b at p,q excludes b to a at q,p.
+For each s ≠ b
 in S fix **one ordered pair** pₛ,qₛ with no b P(pₛ,qₛ) s. Only this
-finite table is needed. There is no claim that T is enumerable.
+finite table is needed. The K input pair is always a,b even when
+the path target is s. There is no claim that T is enumerable.
 
 Construct closed h(i,j) computably in the column i and level j, with
 
@@ -120,7 +123,8 @@ finite proof can assign a fresh passing column to each occurrence.
 
 For finite exhaustive S, even a walk as in (1) whose ends eventually
 reach b and another fixed answer is impossible. Postcompose by the
-larger hitting power. A positive period alone does not suffice.
+larger hitting power, changing the step outputs only. The same fixed
+inputs a,b remain in every step. A positive period alone does not suffice.
 To rule out finite exhaustion it would suffice to force such a walk
 for every permitted a and array. We have no such construction, and
 do not claim separation between two other members of S.
@@ -147,6 +151,8 @@ columns have disjoint forward orbits. For finite exhaustive S this
 gives infinitely many disjoint c.e. sets containing complete histories,
 each missing even eventual arrival at a fixed point. Producing an
 actual fixed point in any one of them would suffice.
+The [pure β control](route-c-orbits.md) shows why this needs an
+argument using more than the two chosen endpoints and separation.
 
 [Finite controls](../experiments/route-c/infinite.py) test the
 exchange implication on all 4,096 pairs of reflexive relations on
