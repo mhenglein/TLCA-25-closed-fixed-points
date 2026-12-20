@@ -18,6 +18,32 @@ def observations(t):
     return {mask(t)} | {mask(u) for _, u in steps(t)}
 
 
+def rename(t, depth=0):
+    """Merge the two outside names without touching local binders."""
+    if isinstance(t, int):
+        return min(t, depth)
+    return tuple(rename(u, depth + (len(t) == 1)) for u in t)
+
+
+def check_opening():
+    count = 0
+    for size in range(1, 7):
+        for body in terms(size, 2):
+            for t in (body, (OMEGA, body), (body, (OMEGA, 1)),
+                      (((0, 1), (OMEGA, body)),), ((body,), OMEGA)):
+                assert rename(mask(t)) == mask(rename(t))
+                count += 1
+    assert rename(0) == rename(1) and rename((1,)) != rename((0,))
+    print("forward renaming under masking", count)
+
+
+def through_three(t):
+    seen = {t}
+    for _ in range(3):
+        seen |= {u for v in seen for _, u in steps(v)}
+    return set(map(mask, seen))
+
+
 def check_mask():
     # Substitution may both build a fresh Omega and hide a beta redex.
     delta = parse("λx.x x")
@@ -30,6 +56,7 @@ def check_mask():
                 y = subst(body, (OMEGA, I))
                 assert mask(x) == mask(y)
                 assert observations(x) == observations(y)
+                assert through_three(x) == through_three(y)
                 count += 1
     for body in (((0, delta), 0), (0, (I, 0)), ((0, 0), (OMEGA, 0))):
         for arg in fills:
@@ -69,5 +96,6 @@ def check_stop():
 
 
 if __name__ == "__main__":
+    check_opening()
     check_mask()
     check_stop()

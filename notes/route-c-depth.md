@@ -70,17 +70,33 @@ pass the outer contractions. Use [stages](../formal/FrontierResearch/Stages.lean
 and [weights](../formal/FrontierResearch/Links.lean#L50) with weight
 1 on the ≈ class of s and 0 elsewhere.
 
-* A stopped stage is an application to its tail. Its operator is
-  visible v (a M) or a pending abstraction. In the visible case v
-  can reach a binder. Keep the remaining head path to a3 from the
-  first branch of the second cut in `block`. Internal reductions
-  preserve binder reachability by confluence. Thus v cannot be Ω.
+* Strengthen the visible case to v (a M) **with v reaching a binder**.
+  The exported View alone omits this fact. Factor a stage reduction
+  into a head trace and internal reductions. Induct on trace length.
+  Cut at the supply of the tail using reachRow. If consumed, fill
+  gives a new stage after a complete crossing and the remaining
+  trace is shorter. Otherwise cut the operator trace at the supply
+  of a M using the path e from fAt to the double abstraction a3.
+  If consumed, the remaining head trace is at a pending abstraction
+  and must stop. Otherwise [cut](../formal/FrontierResearch/Stages.lean#L33)
+  gives v₀ (a M) and a residual path v₀ →* a3, discarded at
+  [line 237](../formal/FrontierResearch/Stages.lean#L237).
+  Internal steps at the stage application reduce its operator and
+  tail separately without crossing that boundary. In the visible
+  case the operator reduces internally to v (a M′), with v₀ →* v
+  and M →* M′. Join v with a3 by confluence. Every reduct of a3
+  is a binder. Thus v cannot be Ω.
   Nor can v (a M) be Ω since a M is an application. Both boundaries
   and the guarded payload remain visible. Equal payload masks give
   equal weights.
-* Pending operators compare under the binder after renaming the
-  tail name to a. Variable renaming here commutes with masking since
-  it cannot create the bound pattern δ. A stage itself cannot be Ω.
+* For pending λq.B and λq.C use the same fresh q. Their equal masks
+  give equal body masks. Rename q to a in **both** bodies, forwarding
+  both reductions as in [stageCases](../formal/FrontierResearch/Stages.lean#L294).
+  This needs no inverse. Renaming free names commutes with masking by
+  structural induction. It preserves application and abstraction,
+  and it can neither create nor destroy δ or Ω because the bound
+  indices in δ are fixed and free names stay free. The renamed bodies
+  therefore have equal masks, of unchanged size. A stage cannot be Ω.
   Its visible operator is an application. A pending δ would give a a
   on opening the body, impossible since the body is again a stage
   reduct and its operator cannot be a variable.
@@ -135,8 +151,8 @@ Hence F z = Ω (Q z) openly. If F also fixes h y, then
 J x = Q(h x) ≈ Q(h y) = J y. Again (1) forces h x = h y. Thus
 two distinct fixed members force the first case.
 
-[Checks](../experiments/route-c/depth.py) test masking against a named
-reducer and the stopping logic with and without reflection. They do
+[Checks](../experiments/route-c/depth.py) test renaming, masking through
+three steps with a named reducer and stopping with and without reflection. They do
 not test the classifier. The missing step is to obtain surviving pairs
 from two arbitrary answers in the **full** fixed set, where one may
 leave the original family.
