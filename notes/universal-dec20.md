@@ -46,7 +46,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§96–98](#96-no-closed-pair-of-programs-can-undo-the-lift) rule out a uniform inverse by two closed programs even when both outputs may change away from the lifts. Three pairs suffice. Exact operator recovery at two divergent tests forces productivity at every lifted input.
 * [§§99–102](#99-when-one-proof-sends-periodic-inputs-to-actual-fixed-points) turn the signed differences in a symmetric proof into returns from powers. At exact two, a distinguishing component gives coherent closed retractions on specified powers. A stream with one added layer shows why bounded copying matters.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -6151,9 +6151,9 @@ Equivalently Δ = q l (mod M) on the fundamental walks. Set one offset to zero a
 
 If Fᴹ y = y, (308) gives the actual equation
 
-    Zᵤ(Fᵠ y) = F Zᵤ(y).                                                  (309)
+    Zᵤ(y) = F Zᵤ(Fᵠ y).                                                  (309)
 
-Indeed the two powers in a compared slot are r+uᵢ+q and s+uⱼ. For the integer test at q = 0 no periodicity premise is needed. At every F-fixed input Zᵤ agrees with Z. Two cases matter here.
+The path to **f Q** starts from Zᵤ(y). The path to R starts from the argument Zᵤ(Fᵠ y) under the displayed exterior F. Hence the two powers in the slot are s+uⱼ and r+uᵢ+q respectively. This corrects the orientation of (309) in [89233ce](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/89233ce17559843017143c760a5846df9f557fb9/notes/universal-dec20.md#991-equations-on-individual-occurrences). The zero-shift and period conclusions are unchanged. For the integer test at q = 0 no periodicity premise is needed. At every F-fixed input Zᵤ agrees with Z. Two cases matter here.
 
 * If D = 0, Zᵤ gives an F-solution on **all** closed y. At finite count Z is constant on S(F) by [precompleteness](marked-answers.md#2-what-a-classifier-can-see). Without finite count, every effective classifier total and invariant on S(F) is constant on this family.
 * If D > 0, take q = 0 and M = D. We get a closed map from S(Fᴰ) to S(F) with the given action on S(F). At any divisor of D the same term works. The input can have a proper period and the output has period one.
@@ -6191,7 +6191,7 @@ B is a unit modulo Jₙ, and the two moduli are coprime. We have qₙ₊₁ = q�
 
 Solve (308) using one fixed rooted tree. Use the same root zero at each level. The offsets agree modulo the smaller moduli as n increases. Write Cₙ = Zᵤ for these choices at Mₙ. Thus Cₙ₊₁(y) = Cₙ(y) when y ∈ Lₙ₊₁. Each acts by the same permutation on L₀.
 
-For n ≥ 1 iterate (309) Mₙ₋₁ times. Every intermediate input is still in Lₙ₊₁. Since Mₙ divides qₙ Mₙ₋₁, the result is
+For n ≥ 1 iterate (309) k = Mₙ₋₁ times to get Cₙ(y) = Fᵏ Cₙ(F^{k qₙ} y). Every intermediate input is still in Lₙ₊₁. Since Mₙ divides k qₙ, we have
 
     F^{Mₙ₋₁} Cₙ(y) = Cₙ(y).
 
@@ -6314,5 +6314,7 @@ Take literal projections. In (306) keep p on one side and expose the first step 
 Now take f = Ω. For any z put tᵢ = ⟨z,Ωⁱ z⟩. On literal pairs g is injective by cancellation of Ω and of both coordinates. For a zero outer operator, the orbit calculation gives V(t) = V(t′) precisely when gⁿ(t) = gⁿ(t′) at some common n. It also gives Ωᵏ V(t) = V(t) precisely when gⁿ⁺ᵏ(t) = gⁿ(t) at some n. In particular V is injective on these pairs and the periods are preserved.
 
 Choose z of exact period four, for instance Z Z with Z = λv.Ω⁴(v v). Its only reducts are Ω^{4n}(Z Z), since all interior Ω steps are stationary. Prefix lengths modulo four distinguish the phases. With q = 0 at modulus 4 the offsets 0,1 give V(t₁), a genuine fixed point since g(t₁) = t₁. If we had used (312) starting at modulus 4, q would have been 2. The offsets 0,3 give V(t₃). Here g(t₃) ≠ t₃ and g²(t₃) = t₃, so the result has **exact period two**. The extra level of §100.1 is necessary for that method.
+
+The period-four test alone does not detect the sign in (309), since 2 = −2 modulo 4. At modulus 8 take z of exact period eight by the same construction. Use q = 2 and offsets 0,7. Write c(y) = V(⟨y,Ω⁷ y⟩). The update g sends the pair for z to the pair for Ω² z. Thus c(z) = Ω c(Ω² z), as in (309). The opposite equation would imply Ω² c(z) = c(z). This is impossible since g² applies Ω⁴ in each field and z has period eight.
 
 This control has infinitely many actual fixed classes. For example V(t₁) is injective as z varies over the Ω-fixed classes, already infinite by keeping an arbitrary closed argument with identity update in the same orbit calculation. The descending calculation works here, but the action of p on all fixed inputs need not square to the identity, a hypothesis used for (313).

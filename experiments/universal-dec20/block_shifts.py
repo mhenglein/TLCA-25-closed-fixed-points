@@ -82,6 +82,26 @@ def examples():
 
     assert advance((0, 1)) == (0, 1)
     assert advance((0, 3)) != (0, 3) == advance(advance((0, 3)))
+    # The update belongs on the RHS *inside* the new outer f.
+    # Distinguish the two signs at period eight, since mod four they coincide.
+    for phase in range(8):
+        source = apps(u, u, pair(power(phase, X), power(7 + phase, X)))
+        after = step(head(source, 2), (1, 1))
+        for posn in [(1, 1, 0, 0, 1, 1, 1, 1), (1, 1, 0, 1, 1)]:
+            for tail in [(), (0,), ()]:
+                after = step(after, posn + tail)
+
+        def tag(t):
+            shape, slots = read(t)
+            return shape, [(i, n % 8) for i, n in slots]
+
+        def candidate(q):
+            return power(1, apps(u, u, pair(power(phase + q, X),
+                                             power(phase + q + 7, X))))
+
+        assert tag(after) == tag(candidate(2))
+        assert tag(after) != tag(candidate(6))
+    print("Oriented one-step comparison at all eight phases")
     # A reversal squared. Expose inner on the first arm and outer on the second.
     a = lam(lam(power(1, apps(1, 1, power(1, 0)))))
     neg = apps(a, a, apps(a, a, X))
