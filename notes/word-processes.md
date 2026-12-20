@@ -1,6 +1,6 @@
 # Word processes by script
 
-19 December 2026 · [Issue #167](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/167) · [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/167#issuecomment-7876401030) · base 4d725ef · [script](../experiments/small-census/wordproc.py)
+19 December 2026 · [Issue #167](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/167) · [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/167#issuecomment-7876401030) · base 4d725ef · [script](../experiments/small-census/wordproc.py) · repaired on 20 December for [#176](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/176)
 
 **Status: not reviewed.** Q001 stays open. The script imports `nbe.py` and `need.py`, and through them `census.py` and `template.py`, all unchanged. NEED is not reviewed either.
 
@@ -14,7 +14,7 @@
 - **Corpus (§4).** Through size 14 there are 19,160 closed normal operators with a nested call: 4,898 through size 13 and 14,262 of size 14. The script derives 1,034 of them (332 and 702) and refuses the rest, each with a reason. For 646 (195 and 451) the invariants close at every level by Lemma S. Of these, 524 (159 and 365) have NEED, so Theorem W and Lemma O give them infinitely many classes.
   - Through size 13 each of the 159 already had a route: 158 by TAG-N, and one by the certificates of [need-of-z §6](need-of-z.md#6-run-through-size-13). None of them has one class in the census.
   - At size 14 none of the 365 is among the 54 normal operators that [#171](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/171) left for its last proofs, or among its 197 flow refusals. All 365 have TAG-N as well, by `tagneed.py`, so they too get a second route.
-- **Open.** For 286 derived operators through size 14 (106 and 180), A and B among them, the invariants close only at levels ≤ 3, because the kinds repeat or the steps grow with n. A and B have Lemma 4 of #166 by hand. The others have no argument for all levels. They include four of the 54 that #171 left. *(20 December 2026: [repeated-kinds](repeated-kinds.md) (#173) closes the 216 local processes among them at every level, with the signs of their level steps, and 129 of these have NEED. For 199 of the 286 the exact steps read off n ≤ 5 fail at level 5, so the closure at levels ≤ 3 was weak evidence. For 41, all passing, the invariants have a level step 0, and this closure skipped the words with a step 0, so for them it is not evidence (#176). The 70 passing processes, A and B among them, remain open (#177).)*
+- **Open.** For 286 derived operators through size 14 (106 and 180), A and B among them, the kinds repeat or the steps grow with n. For 245 of them (91 and 154) the invariants close only at levels ≤ 3. For the other 41 (15 and 26) the invariants have a level step 0, and the script runs no closure (§3). A and B have Lemma 4 of #166 by hand. The others have no argument for all levels. They include four of the 54 that #171 left. *(20 December 2026: [repeated-kinds](repeated-kinds.md) (#173) closes the 216 local processes among them at every level, with the signs of their level steps, and 129 of these have NEED. For 199 of the 286 the exact steps read off n ≤ 5 fail at level 5, so the closure at levels ≤ 3 was weak evidence. For 41, all passing, the invariants have a level step 0, and this closure skipped the words with a step 0, so for them it is not evidence (#176). The 70 passing processes, A and B among them, remain open (#177).)* *(20 December 2026, #176: until this repair the size runs reported the 41 as closed at levels ≤ 3 with the signs of the steps, and this bullet counted them among the operators whose invariants close at levels ≤ 3. That closure skipped their words with a step 0 (§6).)*
 
 ## 1. Derivation
 
@@ -86,7 +86,7 @@ Let I be the set of words with these invariants. The script checks that I is clo
 
 Lemma M is not used here. The closure check compares every child with its parent, and Lemma S carries the comparison to all levels.
 
-**Kinds that repeat.** If the kinds repeat, nonzero steps and decreasing peaks bound the length, as steps of ±1 do in Lemma 5 of #166, and the closure is checked at levels ≤ 3. That is evidence, not a proof. For A and B, Lemma 4 of #166 gives the closure at every level by hand. Steps of one sign that grow with n are read again with their signs only, still at levels ≤ 3. An example is λx y z u.y u (x (x y)), whose words are Dv_j Gv_m with any j < m. A level step 0 on a cycle of kinds gives no length bound, and the script says so.
+**Kinds that repeat.** If the kinds repeat, nonzero steps and decreasing peaks bound the length, as steps of ±1 do in Lemma 5 of #166, and the closure is checked at levels ≤ 3. That is evidence, not a proof. For A and B, Lemma 4 of #166 gives the closure at every level by hand. Steps of one sign that grow with n are read again with their signs only, still at levels ≤ 3. An example is λx y z u.y u (x (x y)), whose words are Dv_j Gv_m with any j < m. A level step 0 on a cycle of kinds gives no length bound, and the script says so. It refuses a step 0 also when it reads the steps with their signs only. `Invariant.words` builds no word with two equal levels, which the invariants accept, so the closure would check only part of them. The result is then `closure not run` (#176, §6).
 
 ## 4. Corpus
 
@@ -100,12 +100,13 @@ Lemma M is not used here. The closure check compares every child with its parent
 | Tree finite for n ≤ 5 | 0 | 0 | 1 | 6 | 22 | 72 | 226 | 690 |
 | Closed at every level (Lemma S) | 0 | 0 | 0 | 2 | 12 | 42 | 139 | 451 |
 | … with NEED: Lemma O | 0 | 0 | 0 | 2 | 10 | 34 | 113 | 365 |
-| Closed at levels ≤ 3 only | 0 | 0 | 1 | 4 | 8 | 24 | 69 | 180 |
+| Closed at levels ≤ 3 only | 0 | 0 | 1 | 3 | 7 | 21 | 59 | 154 |
+| A level step 0: closure not run | 0 | 0 | 0 | 1 | 1 | 3 | 10 | 26 |
 | Not closed | 0 | 0 | 0 | 0 | 2 | 6 | 18 | 59 |
 | A word reaches itself | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 11 |
 | A word of over 1,000 letters | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
-*(20 December 2026: of the 286 closed at levels ≤ 3 only, [repeated-kinds](repeated-kinds.md) (#173) closes the 216 local ones at every level. For 41 of the 286, all passing, the invariants have a level step 0, and this closure skipped the words with a step 0, so for them the row is not evidence (#176).)*
+*(20 December 2026: of the 286 in these two rows, [repeated-kinds](repeated-kinds.md) (#173) closes the 216 local ones at every level. Until #176 the first row read 1, 4, 8, 24, 69 and 180 for sizes 9 to 14 and included the 41 of the second. The closure with the signs of the steps skipped their words with a step 0, so for them it was not evidence (§6).)*
 
 | Refused because | Through 13 | Size 14 |
 | --- | ---: | ---: |
@@ -130,16 +131,19 @@ Lemma M is not used here. The closure check compares every child with its parent
 
 | Check | Result | Time |
 | --- | --- | --- |
-| `wordproc.py` | PASS: 13 of 13 checks, listed below | 4 s |
+| `wordproc.py` | PASS: 14 of 14 checks, listed below. Before #176, 13 of 13, without `step0` | 17 s in a clean clone; 4 s for the 13 |
 | `wordproc.py --sizes …` | 4,898 lines through size 13 in four shards, 14,262 at size 14 in eight | 15 s on twelve processes |
 | `wordproc.py --recheck` | PASS: all 195 and 451 operators closed at every level are also closed four levels above the bound, and every word for n ≤ 9 has their invariants | under 1 s each |
+| The size runs again, at 360af08 and at 50cf9f5 (#176) | At 360af08 they equal those of §4 line for line. At 50cf9f5 exactly 41 lines differ, all in the column of the invariants: `closed at levels <= 3 with the signs of the steps only` becomes `closure not run: a level step 0 on a cycle of kinds`. They are the 41 of [repeated-kinds §1](repeated-kinds.md#1-closure-at-larger-bounds). `--recheck` on them: 646 operators, 0 failures | 138 s each, four processes at a time, on a busy machine |
+| `wordlevels.py` of #173 on the new size runs | It takes the same 286 lines, in the same order and with the same modes, as on the old. Without its change for #176 it would take 245. Its default run: PASS, 6 of 6 | 41 s |
 | Join with the census and #171 | PASS: §4. The census side is the output of `tagneed.py` of tag-need §6, and #171's lists are those of its branch at 9860f70 | local |
 | TAG-N for the 365 of size 14 | PASS: `tagneed.py` gives need and (ii⁺) for all 365 | under 1 s |
 | `scripts/check.py` | PASS: 35 tests, infrastructure and gate PASS; research experiments and formal NOT RUN | 7 s |
 | `git diff --check` | PASS | |
+| `scripts/reproduce.py` from a clean clone, after #176 | PASS at 50cf9f5: gate, infrastructure and research experiments E001–E004 PASS, formal NOT RUN. In the same clone `wordproc.py` gives 14 of 14 PASS and `wordlevels.py` 6 of 6, and shard 2 of 4 through size 13 equals the run in the checkout line for line | 112 s, 17 s, 43 s, 13 s |
 | `scripts/reproduce.py` from a clean clone | PASS at 31f6fd9. In the same clone `wordproc.py` gives 13 of 13 PASS, `--operator` gives the route for λx y z.y (x (x (λu.z))) z, and shard 2 of 4 through size 13 equals that of §4 line for line | 20 s, 3 s, 3 s |
 
-The 13 checks of the default run:
+The 14 checks of the default run:
 
 - **derive-A, derive-B.** The letters and rules are those of #166 §1–§2.
 - **agree-A, agree-B.** Children and own sizes equal those of `nbe.py` on all 976 and 1,305 words reached for n ≤ 6.
@@ -158,12 +162,22 @@ The 13 checks of the default run:
   - D_(k−1) on the argument becomes D_k: M3, for A and B;
   - the bare rest is passed: M1, for A and B;
   - G_k and D_(k−1) swap places: a step 0 on a cycle of kinds, for A and B.
+- **step0** (#176). λx y z u.y (x (x z)) (λv.u) is read with the signs of its steps, which are all 0.
+  - Its invariants accept Dv1 repeated 1 to 39 times.
+  - Their enumeration builds 8 words at levels ≤ 3, none with a step 0, and a closure on these passes.
+  - Yet a run of 32 K, reached for n = 6, lacks the invariants read off n ≤ 5.
+  - The size run reports `closure not run: a level step 0 on a cycle of kinds`. With `invariants()` as it was before #176, the check fails.
 
 ## 6. Failed and repaired attempts
 
 - **Steps of ±1 only.** The first run accepted only invariants with steps ±1 and decreasing peaks, as in #166, and rejected 96 of the 332 derived operators through size 13 for their steps. Most of those words never repeat a kind. Span mode, with any steps, replaced the rule, and the sign mode took the growing one-signed steps.
 - **The comparison with #166 §4.** The first `inv-A` asked for the same words as J0, J2–J5 at levels ≤ 3. It failed, because 419 words of §4 begin with K C or K U, and no word reached does. The invariants read off are stricter. The check now asks that they imply those of §4 and are closed. For B the words are the same.
 - **A third control for span mode.** λx y z u.y u (x (x y)) was meant as a control with steps. Its exact steps grow with n, the invariants read off are not closed, and its span is unbounded. Its control was dropped. The operator stays in the corpus with the sign mode.
+- **Closure with a step 0** (#176). The size runs reported 41 operators as closed at levels ≤ 3 with the signs of the steps. All their steps are 0.
+  - `Invariant.words` builds no word with a step 0, since `step_peaks` refuses two equal levels. `Invariant.holds` accepts such words, as a run of equal levels has no peak.
+  - With exact steps, `Invariant.problem` refused the step 0. The sign mode did not ask it, so for these 41 the closure checked only part of the invariants.
+  - [repeated-kinds §1](repeated-kinds.md#1-closure-at-larger-bounds) found the gap. The sign mode now asks `Invariant.problem` too. The result is `closure not run`, and the check `step0` tests it.
+  - Run again, the size runs change in exactly these 41 lines. No claim for every level changes: span mode builds the words with a step 0, and with exact steps the script refused them already.
 
 ## 7. Limits
 
@@ -172,6 +186,7 @@ The 13 checks of the default run:
 - The invariants are read off words reached for n ≤ 5. In span mode that does not matter, since the closure check makes them inductive, whatever their source.
 - The size-14 operators come from `census.normals`, run here independently of [#171](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/171).
 - NEED comes from `need.py`, which is not reviewed.
+- With a level step 0 the script runs no closure. For the 41 operators of §4 that have one, it shows nothing beyond the trees for n ≤ 5.
 
 ## 8. Implications and next question
 
@@ -195,7 +210,7 @@ python3 -B experiments/small-census/wordproc.py --sizes 1 2 3 4 5 6 7 8 9 10 11 
 python3 -B experiments/small-census/wordproc.py --sizes 14 --reach 5 --closure 3 --shard I --of 8 --out OUT14-I.tsv
 ```
 
-- The first runs the 13 checks in about 4 s and prints `13 of 13 checks PASS`.
+- The first runs the 14 checks and prints `14 of 14 checks PASS`. Before #176 it ran 13 checks in about 4 s.
 - The second prints the rules and the results for one operator.
 - The third and fourth write one line per operator. With four shards through size 13 and eight at size 14 they take 15 s in all, on twelve processes. §4 counts these lines.
 - `--recheck FILE --reach 5 --closure 3` rechecks the operators that a size run closes at every level, in under a second.
