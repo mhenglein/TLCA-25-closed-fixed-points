@@ -1,5 +1,9 @@
 # Two substitutions force an infinite sequence and a missed fixed point
 
+**Update.** [Two compatible changes](route-c-recovery.md) rules out
+(1) in pure λβ. The conditional deductions below record why counting
+the orbit did not work. They do not give an example of missed solutions.
+
 [Route C](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7888367136)
 · [Question](../research/problem.md) · [First test](route-c-diagonals.md)
 

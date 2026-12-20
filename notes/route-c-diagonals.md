@@ -1,5 +1,9 @@
 # Can constant diagonals recover a whole congruence?
 
+**Update.** [Two compatible changes](route-c-recovery.md) excludes
+single recovery at input distance two without a tag assumption.
+The full question allowing longer paths and mixed proofs remains open.
+
 [Route C](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7888042373) · 20 December 2026 · [Problem](../research/problem.md)
 
 Ordinary arguments in pure β. All points and programs are closed. A
