@@ -256,13 +256,17 @@ The first attempted sequence started at D rather than D₀ r. A two-cycle of tot
 
 The growth argument uses maximum width at the source to ensure a particular descendant reaches each side of the comparison. The bound holds at complete developments, not at every sequence of n contractions. For the stream, the proffered change of representative can insert erasing redexes. We use nonerasure only on the **displayed** original stream and use confluence and replay at the changed representative.
 
+**Two shifts and rotation, §§103–106.** I checked the signed convention against identity and reversal. They have shifts 1 and −1 respectively. Shift multiplication requires a nonnegative advance on **both** inputs and uses no equality between functions from their values on a,b. Distinct shifts at two unrelated programs give no difference law. With a constant F, identity gives the test where deleting the preprocessing would claim a false return. In the first implementation of the λI check the bound argument was filled under a tuple without lifting its index. The corrected code forms the tuple on a bound argument before adding the outer binder.
+
+The exact root formula uses Church tuples and positive return times. Reading just the first field would give only one direction. For (326) a separate coordinate can be chosen on each of the gcd cycles. For (328) the same offsets must work at **all** times. Instead of replaying the floor calculation, the bounded test enumerates residues for (329) and performs the actual single-position rotations, checking the entire tuple. At ν = 1 all offsets can be zero. With ν = 6 and n = 12 the required return bound becomes 72. With ν = 5 at the same n it stays 5. For the one-operator argument, no transformation on *arbitrary* operators has been assumed. In §104 only the supplied base supports the reverse classifier transfer.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. The joint marking samples use a fixed local seed of 607. The tests need no extra packages, stored census outputs or network access.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks slot_states guard_chain interval levels state_calls stalled flag_blocks spacing projected probe_score block_shifts
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks slot_states guard_chain interval levels state_calls stalled flag_blocks spacing projected probe_score block_shifts shift_actions
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -280,6 +284,7 @@ done
 | [one_history.py](../experiments/universal-dec20/one_history.py) | 801 diagrams with 17 empty lists, 68 coincident, 1,436 strictly internal and 592 unchanged sites. 801 exterior marks. 12,825 contractions also checked by [fresh named substitution](../experiments/fixed-descent/control.py). 203 listed triples. An initial guard rejected valid deeply bound variables and was replaced by a lexical scope check. |
 | [towers.py](../experiments/universal-dec20/towers.py) | 12 predecessor and 24 fixedness computations with three classifier bodies, including the literal stages at simple data. Three literal ties with a symbolic menu. For two small bodies, full reductions through depth four gave 2,306 cases of R, 63,624 cases of the first tagged call and 330 of the second. Four negative controls. All 155,856 contractions were also checked by fresh named substitution. |
 | [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
+| [shift_actions.py](../experiments/universal-dec20/shift_actions.py) | All maps on 1–3 elements, shifts from 0–3 steps on each side. 2,588 valid equations, 12,560 two-law tests, 88,214 compositions and 3,692 failures without preprocessing. Literal β checks for 35 rotations with 3,500 residue tests. Prime removal in 352,836 cases. 1,280 power counts and 27,089 period and offset cases. |
 | [block_shifts.py](../experiments/universal-dec20/block_shifts.py) | Signed edges with literal β-replay, both orientations at all eight phases. The stream reached 1,422 terms over 4,331 contractions through nine steps. 22,580 modular cases checked against exhaustive offsets, 1,680 cycle levels, 24 failures of the unadjusted base, 44,832 finite tail comparisons. |
 | [probe_score.py](../experiments/universal-dec20/probe_score.py) | 242 symbolic paths, 319 β changes, 394 unrollings, two field changes, 2,586 changes of markings and 1,499 ordinary normal forms checked. |
 | [projected.py](../experiments/universal-dec20/projected.py) | 15,908 labelled squares, 64 rectangles and 46 clock changes with 4,924 visits in the full right runs. 18 cases consume the indicated copy. Independent checks of the selector use times, shift and failure controls. |
@@ -434,6 +439,8 @@ Temporary files outside the repository used Std or the existing FrontierResearch
 
 36. Does (309) in its corrected direction lower the period without invertibility? Yes. `LowerShift.lower` in temporary Lean 4.33.1 with Std assumes arbitrary f,c, takes c(y) = f(c(fᵠ y)) at every m-returning y, and proves c(y) returns at k there if m divides qk. No axioms. File SHA-256 `d5d428dd6f4ab5ba70d068d9c8065a7f5b68afdcde41a10b023ba218aed93441`. This tests the implication on ordinary sets. The application to the β-quotient uses the paper argument.
 
+37. Does the preprocessing in (322) force k-return even when the operator merges inputs? Yes. Temporary Lean 4.33.1 with Std checked `TwoShifts.twin` for arbitrary maps f,c on a set. The two hypotheses are exactly c(fˢ x) = f(c(fᵗ x)) and c(fᵘ x) = f(c(fᵛ x)) at every x, with t+u = s+v+k. The result is fᵏ(c(f^{s+v} x)) = c(f^{s+v} x) using only propext. File SHA-256 `ba5770df1207514463362b3a4e72147cc898d05806f830b7c74a3e0c8540b25c`. No anchor or finite-set hypothesis is needed for this implication. Prime removal, the classifier argument and (328) are ordinary proofs.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -441,6 +448,7 @@ In particular none of these files verifies the general β arguments, the self-re
 SHA-256 values below refer to the tested scripts and the external named-substitution control.
 
 ```text
+aec8b78a10b06a144a0dbe45e5bd78620f2a046ed101b8111409e99fb1894d38  experiments/universal-dec20/shift_actions.py
 9c4b29634d0fbc2a31d956bef82a26f84a7031c00060972980c59ba8c3632ccb  experiments/universal-dec20/block_shifts.py
 77b892a3f036b7b4be616f48de038d3238cb24a762913d63da6fd89ee9b0c076  experiments/universal-dec20/probe_score.py
 d80e3a2fd5811db1cf7e949249a179c590cca2e1b91da93a61c8702d91bcde28  experiments/universal-dec20/projected.py

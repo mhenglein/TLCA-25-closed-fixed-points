@@ -45,8 +45,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§94–95](#94-a-single-classifier-unchanged-by-every-number-of-pair-lifts) give one nonconstant classifier unchanged by arbitrarily many pair lifts. A fixedness proof bounds both the search for a recursive call and the depth of the successful projection. Positive answers force infinitely many classes.
 * [§§96–98](#96-no-closed-pair-of-programs-can-undo-the-lift) rule out a uniform inverse by two closed programs even when both outputs may change away from the lifts. Three pairs suffice. Exact operator recovery at two divergent tests forces productivity at every lifted input.
 * [§§99–102](#99-when-one-proof-sends-periodic-inputs-to-actual-fixed-points) turn the signed differences in a symmetric proof into returns from powers. At exact two, a distinguishing component gives coherent closed retractions on specified powers. A stream with one added layer shows why bounded copying matters.
+* [§§103–106](#103-comparing-different-shifts-without-cancelling-an-operator) compare shifts for the same program, force a common prime if the count is finite and give an exact transfer between power promises. A rotation preserving the entire count excludes all bounded differences at once.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -6318,3 +6319,204 @@ Choose z of exact period four, for instance Z Z with Z = λv.Ω⁴(v v). Its onl
 The period-four test alone does not detect the sign in (309), since 2 = −2 modulo 4. At modulus 8 take z of exact period eight by the same construction. Use q = 2 and offsets 0,7. Write c(y) = V(⟨y,Ω⁷ y⟩). The update g sends the pair for z to the pair for Ω² z. Thus c(z) = Ω c(Ω² z), as in (309). The opposite equation would imply Ω² c(z) = c(z). This is impossible since g² applies Ω⁴ in each field and z has period eight.
 
 This control has infinitely many actual fixed classes. For example V(t₁) is injective as z varies over the Ω-fixed classes, already infinite by keeping an arbitrary closed argument with identity update in the same orbit calculation. The descending calculation works here, but the action of p on all fixed inputs need not square to the identity, a hypothesis used for (313).
+
+## 103. Comparing different shifts without cancelling an operator
+
+The one-site case of §101 allows a displacement of one, so a single comparison need not return any new periods. What if there is a **second comparison**, perhaps at another representative? We get a simultaneous test for arbitrary sets of programs. It produces an answer on the whole domain of closed inputs. It needs neither an inverse of F nor the previous width condition.
+
+Fix different a,b in S(F). For a closed binary program P write P_f(x) = P f x. In this section a witness consists of P and s,t ≥ 0 such that
+
+    P_f(fˢ y) = f(P_f(fᵗ y))   for all closed f,y,                        (321)
+    P_F permutes {a,b}.
+
+Here and below all equalities on terms are pure β. The shift is c = s−t, so **identity has shift 1** and the reversal P_f(y) = f(P_f(f y)) has shift −1. No open equality or uniform supply of proofs is required. An alternative version uses (321) at f = F only, with all conclusions about other operators then dropped.
+
+For connection with §99 take p whose action at F satisfies the second test. Suppose all persistent comparisons in (306) have the same difference e = s_slot − r_slot. This holds in particular with one persistent site on both arms. Then P = λf x.p(f,x) admits c = −e. Indeed compare the Q arm started at f^max(0,−e) y to the R arm started at f^max(0,e) y under the new f. All surviving slot powers match. Thus (321) holds even openly. This argument allows the two proofs to start at different β-representatives.
+
+### 103.1 Two shifts for one program
+
+Let (s,t) and (u,v) give two shifts for the same P. Interchange the witnesses so that
+
+    k = (u−v) − (s−t) > 0,         h = s+v.
+
+There is a closed program B_f(y) = P_f(fʰ y) with all three laws
+
+    B_f(fᵏ y) = B_f(y),      fᵏ B_f(y) = B_f(y),      B_f(fˢ y) = f B_f(fᵗ y).  (322)
+
+For the first, the exponents h and h+k are s+v and t+u. Applying (321) respectively with extra inputs advanced v and t times gives the identical answer f P_f(f^{t+v} y). This equates the two inputs' **outputs** directly. Cancelling a common f on closed terms would have been unjustified. The last law is by substitution. Iterating it n times gives
+
+    B_f(f^{ns} y) = fⁿ B_f(f^{nt} y).                                   (323)
+
+Indeed apply the law once after advancing (n−1)s steps and use induction on the input fᵗ y. At n = k the first law removes both input advances. This proves (322). It also works when the two witnesses use programs equal on all the tested closed inputs. The finite preprocessing h can matter on nonperiodic inputs.
+
+### 103.2 All shifts that can act on the two classes
+
+Use any collection of witnesses. It may be infinite. Form the following two integers when **some** program has different shifts.
+
+* Let g be the positive gcd of all nonzero differences of two shifts for the same program. Different differences can come from different programs.
+* From g delete every prime factor dividing **any** shift in the collection, to its full multiplicity in g. Call the resulting integer d. In particular a zero shift gives d = 1.
+
+There is a **single closed program K**, chosen before f,y and the positive integer m, with
+
+    fᵈ K_f(y) = K_f(y)                     on every input,
+    fᵐ y = y  ⇒  f^gcd(m,d) K_f(y) = K_f(y),
+    K_F(a) = a,    K_F(b) = b.                                         (324)
+
+To prove this first note that **any** witness with shift c satisfies
+
+    fᵐ y = y   ⇒   f^{m/gcd(m,c)} P_f(y) = P_f(y).                        (325)
+
+Use the iteration (323) for P itself, taking n = m/gcd(m,c). Pre-advance the input by any nonnegative j with j+ns divisible by m. Then j+nt is too, so both inputs to P are y. This proves the claim even for c = 0. In particular all powers are preserved.
+
+Finitely many differences already give g. Compose the programs B of (322) for them. Each preserves every input return time by (325) and supplies its own return time on all inputs. A point returning at i and j returns at gcd(i,j) by the Euclidean algorithm on the two positive powers. We have obtained g. For each prime to be deleted choose one offending witness. Repeat it enough times to delete that prime by (325), for example once per factor in g. Nothing already removed can reappear. Squaring the final composition fixes a,b individually. This proves (324). The finite choices require no oracle in the resulting λ-term. The proof does not compute g from an arbitrary enumeration.
+
+**Consequences.** If S(F) is finite then d > 1. Otherwise K_F gives a closed family of F-solutions on all closed inputs, containing a and b. [Precompleteness](marked-answers.md#2-what-a-classifier-can-see) gives infinitely many classes. The same exclusion of d = 1 follows if a,b are separated by any effective classifier on S(F).
+
+Therefore, if even one program admits unequal shifts, **a single prime** divides every such difference for every program but divides no shift. This includes programs with just one shift. For instance a commutation and a reversal of the same program require the prime 2. A shift of even magnitude for any other program then forces infinitely many genuine F-solutions.
+
+### 103.3 Composition
+
+Take all witnesses, identifying programs with the same action at all the tested inputs. Their actions form a monoid under composition at each f. For shifts c = s−t and c′ = u−v of P and Q, choose w ≥ max(s,t)v. By (323) for Q,
+
+    P_f(Q_f(f^{w+s c′} y)) = P_f(fˢ Q_f(fʷ y))
+                            = f P_f(fᵗ Q_f(fʷ y))
+                            = f P_f(Q_f(f^{w+t c′} y)).
+
+The exponents are nonnegative and their difference is c c′. The identity has witness (1,0). At finite count no shift is zero, since (321) with s = t gives an all-input family through the two answers by pre-advancing s steps. Thus if no action has two shifts this gives a well-defined multiplicative map to the nonzero integers. Otherwise it gives one to the units modulo d by §103.2. In particular, equality of words with different products can be used as the pair of witnesses. This requires equality on the indicated full domains. Equality of actions at a,b alone does not suffice.
+
+## 104. Which promises still separate the two answers?
+
+For m ≥ 1 distinguish three tests. In each, separation means different integers at the two designated inputs by a partial computable function on syntax, total and β-invariant on the stated promise.
+
+* **One row.** The domain is S(Fᵐ). We compare a,b.
+* **All operators with the base supplied.** The domain is Pₘ = {(f,x) : fᵐ x = x} on closed terms. We compare (F,a),(F,b). In particular P₁ is [the question on all genuine pairs](#19-the-same-histories-test-a-separator-on-all-fixed-pairs).
+* **Only the powered operator supplied.** On P₁ compare (λz.Fᵐ z,a) and (λz.Fᵐ z,b). For m = 1 one can use F itself. We do not identify F with its η-expansion.
+
+Use (324). For each of the first two tests the answer at m is **exactly the answer at gcd(m,d)**. One implication is restriction to a smaller domain. For the reverse, apply the smaller-domain classifier to K_F(x), or to (f,K_f(x)) in the all-operator case. Both named answers are recovered. The one-row statement uses only the one-operator version of §103. When using that version there is no transfer on Pₘ with varying f.
+
+If d divides m there is no separation in any of the three tests. The closed family K_F connects both answers within S(Fᵐ). In fact even a classifier on the whole periodic promise with **no** exponent supplied must agree. If b is a choice at F, every normalized Pₘ classifier gives the choice label there, since (f,Θ f) is a legitimate family and all choices agree in label. Likewise (λz.fᵐ z,Θ f) gives the full-promise choice label at the powered operator by specializing to a constant f. Here one can use the same arbitrary choice that supplied b in place of Θ.
+
+If m and d are coprime, the first two tests retain exactly their original strength. This gives the following precise conclusion when d is prime and S(F) consists of a and b.
+
+| Test | d divides m | d does not divide m |
+| --- | --- | --- |
+| One row | no | yes by the two positive searches after K_F |
+| Pₘ with the base | no | yes exactly if P₁ separates at F |
+| P₁ at the powered operator | no | separation implies the Pₘ test succeeds |
+
+For the last implication precompose with (f,x) ↦ (λz.fᵐ z,x) for m > 1. We have not constructed a function extracting a base from a powered operator. The table makes no assumption that a classifier of the first kind extends to either full promise.
+
+### 104.1 Returning the input of a history
+
+At exact two take the **same** nonconstant tables and histories as in [§18.5](#185-a-nonconstant-operation-at-exact-two). Every actual eventual period m of any
+
+    T(Hᵢ₁ u₁,…,Hᵢₖ uₖ)
+
+must have a common prime with d. Otherwise postcompose the witnessing forward advance by K_F and apply §18.5 to that nonconstant table. And K_F ∘ T itself gives proper periodic outputs on every such input, with periods dividing d. If d is prime, they therefore have exact period d. Using a single varying label in all positions gives a closed injection of all closed β-classes into pairwise disjoint exact d-cycles by that same section.
+
+Contrary to a possible shortcut, this implication need not by itself produce even one fixed point outside the two. It instead tests a single proposed hit under a stronger promise. In particular if a prime d is forced then there have to be infinitely many different cycles at precisely that length, with both anchors inseparable on the power promise.
+
+### 104.2 Even without two shifts
+
+A single nonzero shift c with |c| > 1 removes from a **given** m all powers of primes dividing c by (325) and repetition. Apply finitely many such programs and square at the end to recover a,b. The first two tests of §104 at m therefore agree with those at m after removing all prime factors hit by shifts, even in the absence of any two-shift witness.
+
+There is also an effective restriction. Suppose S(F) is finite, and the numbering of periodic classes of F by certificates is precomplete as in [Finite powers §2](finite-powers.md#2-just-the-periodic-part). Then in **any computably enumerable list of valid witnesses**, some prime divides no shift. If every prime were covered, given m we could wait for witnesses for its finitely many prime factors. This would uniformly produce a program mapping S(Fᵐ) into S(F) fixing a,b. A fixed finite cover by distinct representatives gives a computable index of a separator for every such promise, contrary to [the diagonal argument there](finite-powers.md#three-different-demands-on-the-lists). In brief, make a waiting periodic name for each binary computation on its own index. On a bit return the corresponding anchor. The promised name has a positive return m by proof search, and the chosen separator at m gives a computable bit avoiding that diagonal. This is impossible. The argument needs effective access to the list. Open proofs of (321) and the positive comparisons on a,b are enumerable. Pointwise agreement for all closed inputs has not been made into such a test.
+
+## 105. Independent tests of the two-shift argument
+
+### 105.1 No cancellation and both signs
+
+If a constant F has value a, take P_F to be the identity. The two witnesses (s,t) = (1,0),(1,1) both satisfy the equations of (321) at this operator. Yet P_F(y) need not be fixed. This tests the equations without the two distinct anchors. One step of preprocessing in the correct direction suffices for this example.
+
+For a λβ example with a nontrivial common modulus take any n ≥ 2 and 0 ≤ j < n. Use literal n-tuples ⟨v₀,…,vₙ₋₁⟩ = λs.s v₀ … vₙ₋₁. Write R for left rotation by j, implemented by applying the tuple to the program which consumes its n arguments and produces the rotated tuple. Put
+
+    C = λu y.u u (fⁿ y),                       B(y) = C C y,
+    T(y) = ⟨B(y), B(f y), …, B(fⁿ⁻¹ y)⟩,
+    U = λu t.f(u u (R t)),                      V(t) = U U t,
+    P_f(y) = V(T(y)).
+
+Then B(y) = B(fⁿ y) and R T(y) = T(fʲ y). Hence P satisfies the equations of (321) for every c ≡ −j mod n.
+
+There are no other shifts even on the single test at Ω with starting y = I. The classes B(Ωⁱ I) agree precisely at equal residues of i modulo n. At this specialization C has only stationary internal Ω steps. At a completed call two head steps add exactly n layers. As in §102.1 these turns are cofinal. A reduction between completed calls uses only whole turns, by taking the first two head steps first whenever C C is opened. Thus any equality forces the stated residues and the converse uses the turns themselves. The tuples reflect the same residues by projection. The [orbit comparison](closed-choices.md#carrying-an-argument-around-the-recursion) makes V injective on literal tuples since a common rotation cancels. Finally
+
+    Ω P_Ω(Ωᵗ I) = P_Ω(Ωⁱ I)                  when i+j ≡ t mod n.
+
+Consequently s−t must be −j modulo n. This also gives exact output period n/gcd(j,n) at the test. For n = 6, j = 2 it is three. Removing whole prime factors in §103 is allowed to take several applications when n and j share a prime to different multiplicities.
+
+The extra anchor condition can actually hold for these same programs. Take F = I. Every binder in P_I uses its variable, including the tuple selector in R. By [C017](../research/claims/C017.md) P_I has infinitely many fixed classes. Pick two of them. Both are I-fixed, and the uniform shift calculation still applies. The I row is infinite and all its classifiers are constant, so this is a test of the hypotheses, **not** of the finite conclusion.
+
+### 105.2 Exact two on names
+
+For the one-operator test on computable names, take the [two-anchor column construction](finite-powers.md#1-choosing-periods-by-connected-components) with **every** modulus equal to n ≥ 2, as in [Periodic retraction §4](periodic-retraction.md#4-what-the-retraction-does-not-decide) at n = 2. To specify this control, names outside the anchors are pairs (e,i) at residues i mod n. An instruction from partial computation e on e to an anchor identifies its whole column with that anchor. An instruction to (j,l) identifies every (e,i) with (j,i+l). Collapse every directed circuit with nonzero residue sum to the first anchor and take equivalence closure. The computable shift F fixes the anchors and adds one in each column.
+
+The numbering is precomplete by using a column computing the required partial answer at its zero residue. Different anchors never meet since instructions have outdegree at most one. On a component missing the anchors all signed circuit sums vanish, so transport of phases along paths is consistent. Each such component is one n-cycle. Thus exactly two classes are fixed. On the one row S(Fᵐ) a separator exists exactly when n does **not** divide m. Otherwise the domain is the whole precomplete space. This holds also for composite n.
+
+The identity action has every shift 1 modulo n. No admissible action can have a shift divisible by any prime dividing n. Otherwise (325) maps the whole space into the fixed set while permuting the anchors. No two shifts of one action can differ by a nonmultiple of n, by the same argument with (322). Thus the one-operator obstruction can be sharp even with all computable actions on names tested at once. This action is not a counterexample in λβ. Indeed, Fⁿ is the identity here. A closed realization would have the closed left inverse Fⁿ⁻¹ and hence infinitely many fixed classes by [C012](../research/claims/C012.md).
+
+### 105.3 Scope
+
+The two proofs can differ in representatives, derivations and preprocessing, but they must control the **same action**. A two-element table alone supplies no second shift. The unrestricted separation problem on P₁ and the fixed count remain open.
+
+## 106. A count-preserving rotation changes the period bounds exactly
+
+There is no reason in §103 for a given distinguishing program to have a second shift. We can force the opposite for **all** programs with a prescribed bounded difference, in a presentation with exactly the same fixed count. This also gives a limit on families of proposed universal returns. Use the single rotation of [Period roots §1](period-roots.md#1-the-precise-restriction) itself. We need both directions of the following comparisons, including at noncoprime powers.
+
+For n ≥ 1 write Δx for the literal n-tuple with every entry x, and πᵢ for its projections indexed from zero. A one-tuple is still a Church tuple. Use the closed program in f
+
+    G_f(z) = ⟨π₁ z, …, πₙ₋₁ z, f(π₀ z)⟩.
+
+At positive power m put g = gcd(m,n), k = m/g. We have
+
+    S(G_fᵐ) ≅ S(fᵏ)^g,            S(G_f) = {Δx : x ∈ S(f)}.              (326)
+
+Every returning z is a literal tuple up to β, since it is in the image of G_f. On a tuple, output position i after m steps is
+
+    fᵘ xⱼ,       i + m = j + n u,            0 ≤ j < n.                 (327)
+
+The permutation has g cycles, each of length n/g and total u equal to k by summation. Thus each field belongs to S(fᵏ). Conversely choose one such field in each cycle and compute the remaining ones by going backwards around (327). The last equation holds by the k-return. This is a bijection by projection, realized in both directions by closed terms for fixed n,m. No η-law, bound on the fields, or promise on the input before fixedness is required.
+
+### 106.1 Exact transfer at one power
+
+Fix a,b as in §103. At the G_F row, with Δa,Δb, each of the following statements at m is equivalent to the corresponding one at F with a,b at k.
+
+1. The two classes have a separator on that one power row.
+2. A closed program taking the power row into the actual fixed row fixes the two classes.
+3. A closed program on **all inputs**, fixing both classes, has image in the power row.
+
+Use π₀ from the upper row. For the other direction use the inverse tuple construction in (326), supplying y in each free position and using position 0 as the distinguished position of its cycle. Call this closed expression L(y). Then π₀ L(y) = y and L(x) = Δx at f-fixed x. The two maps send the designated anchors in both directions. Compose the classifier with the input map. For the second or third test also compose with the output map, using Δ at a fixed output. These are all actual closed constructions apart from the classifier on syntax.
+
+For varying f, the same transfer in item 1 works on the promises (f,z) with G_fᵐ z = z and (f,y) with fᵏ y = y. **The base f is supplied in both.** For example, any full P₁ separation at (G_F,Δa),(G_F,Δb) would give one at (F,a),(F,b). The reverse construction with an arbitrary supplied operator in place of the displayed G_f is not justified.
+
+### 106.2 A single lifting formula for all powers at once
+
+Call d ≥ 1 admissible at F,a,b if a closed C fixes a,b, maps all inputs into S(Fᵈ), and preserves every positive return time under F. This is the row version of (324). A multiple of an admissible d works, and composition gives gcd as in §103.2. Thus the set is empty or consists of exactly the multiples of its least member ν. A finite fixed count implies ν > 1 if defined. Use ∞ for an empty set.
+
+At G_F,Δa,Δb the least member is exactly
+
+    ν′ = ν · ∏_{p prime dividing ν} p^{vₚ(n)},              ∞ ↦ ∞.        (328)
+
+For necessity, if C′ works upstairs at m use C(x) = π₀(C′(Δx)). This lands in S(Fᵏ) by (326). It preserves any return time t since Δx then returns at n t, the upper program preserves n t, and projection gives a t-return. Hence ν divides m/gcd(m,n). This is equivalent, prime by prime, to the right side of (328) dividing m. In particular emptiness transfers upwards.
+
+The converse needs one program, **independent** of the tested return time t. Suppose C works downstairs at ν and put b₀ = ∏_{p | ν} p^{vₚ(n)}. For each i = 0,…,n−1 choose a nonnegative integer eᵢ by these simultaneous congruences over the prime powers pʰ exactly dividing ν. Write r = vₚ(n). Require
+
+    (n/pʳ) eᵢ = floor(i/pʳ)     mod pʰ.                                (329)
+
+Each coefficient is invertible for its prime. The Chinese remainder theorem applies. When ν = 1 take zero offsets. Define
+
+    L₀(y) = ⟨F^{e₀} y,…,F^{eₙ₋₁} y⟩,        C′(z) = L₀(C(π₀ z)).
+
+To see which periods L₀ preserves, take any t > 0 with
+
+    y ∈ S(F^q),              q = gcd(ν, t/gcd(t,n)).
+
+Then G_Fᵗ L₀(y) = L₀(y). Indeed use i+t = j+n u. For pʷ exactly dividing q with w > 0 we have p^{r+w} dividing t. Thus i,j have the same remainder modulo pʳ. Subtract the two floor expressions in (329) to get eᵢ = eⱼ + u modulo pʷ. This holds for every prime factor of q, so (327) gives the claim even if q is just a return time.
+
+First use t = ν b₀. Here q = ν, so every output returns. If the original z instead has any return t, then π₀ z returns at t/gcd(t,n). The given C preserves that and supplies the additional return ν, giving the required q. This proves preservation of every t. On both anchors all offsets disappear. This completes (328).
+
+### 106.3 An obstruction uniform over programs
+
+Suppose F has a finite fixed count greater than one. Fix B ≥ 1. Choose n divisible by 1,…,B and take G_F. The count is unchanged. **No program** permuting any two fixed classes there can have two shifts differing by 1 through B, even for laws required only at that operator. Indeed if the difference is k, (322) gives a closed family crossing them inside S(G_Fᵏ), but (326) makes that row finite of size |S(F)|ᵏ. This excludes infinitely many programs at once, even chosen after the operator is known. The same argument excludes any d in (324) dividing n.
+
+There is a related conclusion without assuming finiteness. Suppose the two witnesses work for all f and k divides n. In (322) evaluate B at G_f with any fixed closed argument y. Every projection gives an actual f-fixed **choice** by (326), uniformly in f. If at G_F the action recovers either diagonal answer from the two, that original answer downstairs is itself a choice. For that diagonal pair upstairs a full P₁ classifier also has the choice label, by varying f in the genuine pair consisting of G_f and the diagonal of the projected choice. At constant f that pair is unique.
+
+These results do not give such a bound B on all successful comparisons. Nor does one n remove all larger periods. The actual fixed point count, the order of a proper cycle and the existence of a classifier at the original pair are separate conditions.
