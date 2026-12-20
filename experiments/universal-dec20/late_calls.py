@@ -184,6 +184,53 @@ def asymmetric():
                 stats["asymmetric"] += 1
 
 
+def same_tree():
+    # Literal prefixes at two operators, divergent or exposing a binder.
+    # The extra labels below are closed and normal.
+    for show in (False, True):
+        def insert(term):
+            return abs_on([-7], app(-7, term)) if show else app(O, term)
+
+        def wrap(n, term):
+            for j in range(n):
+                term = insert(term)
+            return term
+
+        assert len({wrap(i, -1) for i in range(16)}) == 16
+        for d in range(1, 6):
+            driver = abs_on([-1, -2], wrap(d, app(-1, -1, -2)))
+            seen = {}
+            for value in (K, lam(1, 0)):
+                start = app(driver, driver, value)
+                for r in range(2*d+1):
+                    frontier = {wrap(r, start)}
+                    for n in range(6):
+                        nxt = set()
+                        for cur in frontier:
+                            owner = (r % d, value)
+                            assert seen.setdefault(cur, owner) == owner
+                            choices = [p for p in redexes(cur) if at(cur, p) != O]
+                            assert choices
+                            for pos in choices:
+                                nxt.add(beta(cur, pos))
+                                stats["phase steps"] += 1
+                            stats["branching phases"] += int(len(choices) > 1)
+                            # Finish pending label applications only.
+                            while True:
+                                pos = next((p for p in redexes(cur)
+                                            if at(cur, p) not in (O, (driver, driver))),
+                                           None)
+                                if pos is None:
+                                    break
+                                cur = beta(cur, pos)
+                            assert cur in {wrap(r+d*j, start) for j in range(n+1)}
+                        frontier = nxt
+                assert sum(1 for r in range(2*d+1)
+                           if seen[wrap(r, start)] == (0, value)) == 3
+            assert len(set(seen.values())) == 2*d
+            stats["trees with periods"] += 1
+
+
 def observer():
     # Literal unrolling in (337)-(338), with J left as an opaque free
     # program and the recursion supplied by actual self-application.
@@ -268,6 +315,7 @@ if __name__ == "__main__":
     asymmetric()
     truth_tables()
     rows()
+    same_tree()
     observer()
     profile()
     print(dict(sorted(stats.items())))
