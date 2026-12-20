@@ -47,8 +47,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§99–102](#99-when-one-proof-sends-periodic-inputs-to-actual-fixed-points) turn the signed differences in a symmetric proof into returns from powers. At exact two, a distinguishing component gives coherent closed retractions on specified powers. A stream with one added layer shows why bounded copying matters.
 * [§§103–106](#103-comparing-different-shifts-without-cancelling-an-operator) compare shifts for the same program, force a common prime if the count is finite and give an exact transfer between power promises. A rotation preserving the entire count excludes all bounded differences at once.
 * [§§107–112](#107-what-a-comparison-on-one-history-says-openly) recover an open equation from a single comparison across levels, give disjoint copies with the exact same time pattern, and distinguish a uniform period from individual entry times. A counterexample needs exactly two input occurrences at every power, even after changing closed presentations.
+* [§§113–116](#113-what-a-separator-forces-at-one-spelling) impose a simultaneous agreement test even for choices made on raw syntax. They handle the first meeting of two readings with zero surplus and give an exact period criterion for a family that no classifier separates at the identity.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-nine auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -6732,3 +6733,174 @@ Use either of the literal contexts W(x) = Ω x and W(x) = λk.k x with k fresh. 
     D = λu v.Wᵈ(u u v),                   A(v) = D D v.
 
 The least period is exactly d. The starts Wʳ(A(v)) and Wˢ(A(w)) agree precisely for equal labels and r ≡ s modulo d. Here is a direct check allowing internal steps. The completed displays W^(r+jd)(A(v)) are cofinal. One turn first contracts D D, then consumes the label, giving the next display. At each completed display the first step is a complete development up to stationary Ω steps. The parallel diamond pushes any competing finite path past these turns with the number of parallel rounds left on the new side decreasing, as in [the wait construction](binder-return.md#a-waiting-program-with-a-specified-failure-path). Equivalently, after opening the driver repeatedly, consume all pending label applications. Each opening has added d layers around a single new copy and the label is merely passed through. No driver inside an unopened D can move. At a join the two histories can thus be compared at completed displays. More explicitly, a further reduction between completed displays consists of openings and consumptions, with as many of each. Each such opening adds d layers and every consumption preserves the final label. This gives the claim. Distinct fixed answers at d = 1 have the same Böhm tree, either bottom throughout or the same infinite constructor tree. Thus finding many periodic points by a separate construction cannot justify a single repeated value **on the chosen history**.
+
+## 113. What a separator forces at one spelling
+
+Return to [the full promise](#15-a-nonconstant-classifier-on-the-entire-promise-of-fixed-pairs). A classifier ℓ is partial computable on texts, defined and invariant under β on P, with ℓ(G,Θ G) = 0 at all closed G. The normalization loses nothing by the parameter argument. To address [the question on two classes](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e8dcad5f4cc9988c06d03c2f561ce0a09d11f919/notes/overnight-exhaustion-r2.md#9-the-full-promise-continued), try to contradict separation using simultaneous choices. The first issue is whether changing the spellings used by an algorithm destroys the test. The second is whether evading such choices proves separation. The next sections give a negative control for this converse even with exactly the ordinary execution trace.
+
+Let D range over a fixed positive number of closed terms. A total algorithm on D may return **any finite list** of genuine pairs, possibly of length zero, with no invariance required of the algorithm. Suppose at one tuple D₀ all outputs at **every spelling** of D₀ have label zero. Then at each D there is a single spelling D′ of D at which all returned pairs have label zero.
+
+Use the [waiting terms](../research/approaches/A019.md#a-general-waiting-argument) for a simultaneous reply. Run the algorithm on the actual texts of this tuple of waits and run ℓ on the answers. Reply D₀ if any label is nonzero, otherwise D. The computations terminate since the algorithm takes all closed texts and has the stated promise on its outputs. The first reply contradicts its own test. Thus the tuple is the required D′. The construction is effective given the algorithms and D₀. It can avoid any finite set of texts by first padding the waits with enough identity redexes and using the padded texts throughout the test. One can concatenate finite lists from different algorithms. The list size may itself be computed from the resulting text.
+
+In particular let
+
+    S(F) = {a,b},          b = Θ F,         ℓ(F,a) ≠ 0.                       (339)
+
+A finite list of algorithms choosing solutions for **every** supplied operator must simultaneously give b at some spelling of F. For D₀ take a constant operator. This also covers printing every proof of fixedness up to a computable bound depending on the text. A β-invariant choice always gives b. In contrast one can hard-code a at any single given spelling of F, using Θ elsewhere. The quantifier on the spelling follows the one on the list. This argument only constrains *actual solutions*. A procedure giving arbitrary periods at general operators does not thereby give a list for (339).
+
+### 113.1 Solving a part of a presentation
+
+There is a version for simultaneous equations. For each D suppose a computable procedure supplies a system of finitely many equations, an operator G(D) and a computation sending each full solution to a G(D)-fixed answer. Assume these data respect β. Suppose G(D₀) has a unique answer. At the desired D let G(D) =β F as a term and suppose the fibre above b consists of a single tuple v. Impose (339).
+
+For a chosen block J let a total procedure take D together with any outside tuple x and give a solution of the J equations with x supplied. It can inspect both texts. Then at **some** spelling of D and **some** spelling of the outside entries of v it gives v on J. For any finite list one spelling of D works for all, allowing different outside spellings. With invariant procedures it holds without the spelling qualifications.
+
+Indeed for arbitrary D complete the block to a full answer by the numerical fixed point construction of [§38.2](#382-consequences-at-the-frozen-inputs). Use waits for x replying with the outside right sides evaluated at x and the reported block solution. Terms for the equations suffice, and the argument also works for computable right sides respecting β. Apply the preceding list result to the projected outputs. At the resulting D′ every completion lies over b and hence is v. This proof needs no classifier on a packed auxiliary operator, no minimality in the number of equations and no disjointness of the tested blocks.
+
+For example build the expression G(D) = λz.E(D,z) with finitely many gates. A gate applies its program to any earlier wires, possibly using a wire repeatedly. The root wire z is free and the output of the final gate feeds back to z. Allow all gate programs to vary. Constant programs of the right arities give a unique root at the base, and the root determines every other wire at each D. Thus every block qualifies when the chosen abstracted expression equals F. In particular
+
+    F =β λz.A (B z)   implies   Y (λx.B (A x)) =β B b                       (340)
+
+for every pointwise choice Y under (339). Eliminate the root by writing z = A x and solve for x by Y. Also, given F =β λz.H z … z, one can feed the output back through distinct wires all equal to z. Freeze any subset of those input wires at b and use ordinary choices on the remaining diagonal. The resulting root must be b. This uses the same choices for varying H and varying frozen entries, as required above.
+
+If the abstracted operator only agrees on closed inputs, a bit on P might still distinguish the operator terms. If the auxiliary equations only give a periodic point, there is no promised input for the bit. Even at exact two the test gives a way to **exclude a separator** from incompatible answers, without turning exclusion of the separator alone into a third solution.
+
+## 114. A bound including the identity case
+
+In the two readings of [§15.3](#153-two-readings-of-a-copy) allow **zero** pending arguments as well. We will need a necessary test even when an answer has no binder. The argument shortens the earlier computation for positive arity too. Keep (44) and write vᵢ for the first i visits on U. Define clocks
+
+    Bᵢ = |B(vᵢ)|,            Lᵢ = |a L(vᵢ)|,            gᵢ = Lᵢ − Bᵢ.
+
+Here a is the exterior word of §15, unrelated to the class in (339). Suppose a is nonempty. Take M and D as in §§15.3–4. If a first meeting or overtake occurs, say
+
+    Bᵢ < Lᵢ    (0 ≤ i ≤ n),                  Bₙ₊₁ ≥ Lₙ₊₁,                 (341)
+
+then for d the depth in U of visit n+1 we have
+
+    n ≤ M + … + Mᵈ,             |a| ≤ Lₙ < M + … + M^(d+1) ≤ b_D.          (342)
+
+The first sum is zero when d = 0 and b is the recurrence of §15.5. No promise of eventual display is needed.
+
+**Proof.** At the cut t = Lₙ the next visit projects to visit n+1 on both readings since Bₙ < Lₙ < Bₙ₊₁. This includes equality at the final display. Follow its parent path inside U. Number each path vertex by the prefix length just **before** visiting it, starting at 0 and ending at n. For an edge from p to q,
+
+    q − p ≤ g_q + 1.                                                       (343)
+
+Indeed a body or operator step has q = p+1. On an operand edge the saving push is visit p+1 and the lookup is visit q. The intervals [Bₚ₊₁,B_q] and [Lₚ₊₁,L_q] at this cut cannot cross by [§15.2](#152-intervals-on-different-reductions-at-the-same-cut). Both endpoints on the first reading precede their counterparts, so B_q ≤ Lₚ₊₁. Since each inverse word is nonempty, g_q ≥ L_q − Lₚ₊₁ ≥ q−p−1.
+
+A step adds at most M to B and at least one to L. Consequently
+
+    gₚ + 1 ≤ g_q + 1 + (M−1)(q−p) ≤ M(g_q+1).
+
+At the last vertex gₙ+1 ≤ M by (341). Going backwards, the consecutive edge lengths q−p are bounded by M, M², …, Mᵈ in that order. Sum them for the first bound. Now Lₙ = Bₙ+gₙ ≤ M n+M−1. This proves (342).
+
+The case a empty is an immediate tie of empty prefixes. In the other cases one can detect (341) by finite search using (342). If the run displays then it must meet or overtake. The isolated reading through its display reaches the end of X. The other reaches that same end at zero surplus, or stops short with a pop at positive surplus. With zero surplus a meeting does **not** imply display.
+
+### 114.1 A total test on proofs
+
+There is a computable yes/no test E of a **given join proof** for a pair (G,X) in P satisfying
+
+    G =β I and X has a binder    ⇒    E = yes    ⇒    G =β I.             (344)
+
+Use the marking in [§15.6](#156-the-algorithm-on-p). If a marked copy supplies a binder to an exterior redex, the open computation of G y terminates as explained there. Accept just at the bare free head y. If there are no remaining marks and none supplied a binder, reject. Otherwise compute b_D for each B path from X to a remaining U. Run the exterior T(y) for at most the maximum of these bounds plus one visit. Require bare y. This implies G =β I, since a closed G must expose an abstraction to reduce G y to y. At the copy identified by this run require an immediate tie or (341), now a bounded test. A first meeting forces the exterior visit bound by (342) since its unexpanded length is at most |a|. This proves (344), including the negative branch on a divergent exterior.
+
+Take X = Θ I, where Θ = H H and H = λd f.f (d d f). For the same input pair (I,X), reducing I X to X gives an immediate tie. Reducing X to I X instead leaves the right path empty. Then B is identity on visits and a is nonempty, so the second reading always leads. Thus E takes both answers even **before** changing the spelling of the pair.
+
+## 115. One spelling where every selected orbit repeats its long calls
+
+Define a set N of closed classes. X belongs to N if some proof at some spelling of the pair (I,X) gives E = no. This is β-invariant by the existential quantifier and computably enumerable by conversion proofs.
+
+**Simultaneous test.** A total algorithm on arbitrary operator texts G returns a finite list of terms Y. Suppose each Y has eventually repeating orbit under G, allowing arbitrary entry times and periods. Then for some single spelling of I **every** output belongs to N. This applies jointly to any finite list of the algorithms of §113. Every invariant such method lands there at I itself.
+
+For each reported Y find a conversion G^(m+r) Y = Gᵐ Y with m ≥ 0 and r > 0. Use an actual join for
+
+    (λx.Gʳ x, Gᵐ Y) ∈ P.                                                    (345)
+
+Run E on all these proofs. A term for G waiting on the entire computation replies K Ω if any E accepts and I otherwise. The first reply would make λx.Gʳ x a constant, impossible by (344). Thus G = I and (345) is the pair (I,Y) up to β. This argument uses no β-invariance of E. Varying the proofs by computing several per entry is harmless if the procedure is total.
+
+**Consequence for traces.** Every X in N is a zero with no permanent push. Moreover, in **any representative** of X, each sufficiently long completed push in the initial run has a later completed push at the same slot level with the same inlined operator, operand and older pending arguments, individually modulo β. The later length is at least a fixed positive fraction of the former length. With the same constants the match can be made strictly increasing in the starting visits.
+
+To prove this use a witnessing proof. In (344), bare y must actually be reached by confluence, and the mark it selects cannot have supplied a binder on the path. The exterior is nonempty and **Bᵢ < Lᵢ for every i** by (342) and the definition of E. The run cannot display. On either reading every permanent push of U gives the corresponding permanent push in X, and these are all of them. Inverse expansion only inserts completed peaks and lookups. The exterior word is balanced and leaves no pending arguments. Thus if there were a first permanent push the two readings would give the very same visit in X, impossible.
+
+For a long push use [survival of calls](long-arguments.md#1-a-configuration-preserved-by-conversion) on the path to the witnessing X and then the B path to U. In the other reading of U the same push has the same inlined data, since U is closed and entered with empty stack. Pull back by the other path and return to the given representative. The push in the witnessing X now starts strictly later since Bᵢ < Lᵢ at the actual push i. Both survive the return in order. For example, if the total number of single steps used including the two changes of representative is s, length above 2·4ˢ suffices and the ratio is at least 4^(−s). The same correspondence works simultaneously on all pushes passing that bound.
+
+There is an immediate application to the **whole** classifier problem. Given an effective β-respecting assignment on P to genuine pairs (H,W), suppose whenever H = I the assigned W is outside N. Then H = I is decidable on the original promise. Obtain any proof for (H,W) and use E. One may even use procedures varying with spelling if the truth of H = I is invariant and the exclusion holds for every reply. This suffices to separate (F,a) if its H is I and the H at one choice pair differs, or with the roles reversed. No such assignment is being assumed to exist.
+
+### 115.1 An exact class test for a family with an unused state
+
+For any closed R,p put
+
+    D = λd t.d d (R t),           Z_R(p) = D D p.                            (346)
+
+Then the following are equivalent.
+
+1. The R-orbit of p eventually repeats modulo β.
+2. Z_R(p) is the answer at I of a closed program giving an eventually repeating orbit at every closed operator.
+3. Z_R(p) is such an answer from a total computable β-invariant procedure.
+4. Z_R(p) belongs to N.
+
+Indeed the program in the first implication can be taken as
+
+    E_f = λd t.f (d d (R t)),                 P(f) = E_f E_f p.             (347)
+
+Each step gives one f with state advanced by R. At p′ = Rᵐ p with Rʳ p′ = p′ and r > 0 the corresponding answer is fixed by fʳ. At p the answer P(f) is fᵐ applied to that one, so it too is fixed by fʳ. Reducing under the binders at f = I gives P(I) = Z_R(p). Implication 2 to 3 is by syntax and 3 to 4 follows from (345).
+
+For the last implication run (346) without sharing. In round i beginning at 0 the level-zero push stores Rⁱ p after inlining. The next push saves the second copy of the driver at level one, then i lookups along d reach the two binders. The level-zero length is i+4. These are the only level-zero pushes and the state is never evaluated. The paired calls in §115 therefore force an actual repeat.
+
+In fact Z_R(p) = Z_R(q) exactly when some Rⁱ p and Rʲ q agree. Sufficiency follows by unfolding and necessity by transferring one sufficiently long level-zero push. No normalizability is used. For R = Ω and p = K t the orbits never repeat and they are disjoint at unequal closed t. Cancel common applications of Ω. An extra application is a zero whereas K t has a binder. Thus t ↦ Z_Ω(K t) is a closed injection, simultaneously missed in its entirety at some spelling of I by **every given finite list** in §115. Its execution has exactly the same visit types, positions and stack levels as Z_I(K t), a spelling of an ordinary choice value from (347). In (346) the only code difference is in an operand never entered.
+
+Nevertheless every invariant classifier on P gives the choice value on the entire identity row, by varying (I,x) with unrestricted x. Even missing this whole family by the strengthened simultaneous test does not prove separation. The row here has all closed classes, so the converse restricted to exact two is left open.
+
+## 116. Exact divisibility for closed programs
+
+The same family separates a genuine fixed-choice question from the periodic version. For any integer k > 0,
+
+    ∃ closed Y,    Y I = Z_R(p),    fᵏ(Y f) = Y f for every closed f
+       iff
+    ∃ m ≥ 0,       R^(m+k) p = Rᵐ p.                                     (348)
+
+One can even require the k-return openly in the forward display of requirements, by (347). Necessity uses only a **pointwise** k-return, and not even at every closed input. It suffices to have eventual return with difference k at each v I with v a zero. That weaker premise implies the full pointwise return. At such an operator cancel the initial prefix by rigidity. The resulting k-return is computably enumerable in v and invariant under β. A positive invariant test holding at every zero holds at all closed terms by [the waiting argument](zero-return.md#2-all-zero-arguments). Now take v = K f. In particular no assertion about open equations for arbitrary closed choices is needed.
+
+### 116.1 Two long pushes separated by exactly k uses of the input
+
+Let P(f) be the actual term Y f with f free. It is productive by [the two zero tests](closed-choices.md#2-why-the-tests-can-be-repeated). Thus its weak head run reaches f with exactly one argument, and that argument is productive. Repeat on the stored closure with empty stack. Inlining the environment recovers the claimed continuations without discarding the variable lookups in the actual runs.
+
+At P(I) mark the visits to this inserted I. Each consumes exactly one argument at stack height one and continues with it via the identity lookup. There are infinitely many marks and no other visits to the inserted term. Number a level-zero push by the number of marks **before** it. In this proof a pair of pushes is required to be distinct and in time order.
+
+Suppose level-zero lengths in P(I) are unbounded. For every L there are two level-zero pushes of lengths above L with numbers differing by **exactly k** whose inlined operands agree in β at I.
+
+To see this, hold the positions in the execution of P(I) fixed. Record the two operand expressions before filling f. One can do this by running with f rigid and continuing at each f just as at I. Keep the inserted I's formal in the saved closures. The test on v that there exists such a pair with operands equal **after filling f by v I** is positive and β-invariant. The length and mark tests use the fixed execution at I alone.
+
+Take v a zero, W = v I. In P(W) follow successive descents into the operand of the **first permanent push** of each segment, starting at segment zero. Before dispatch of f, the calculation agrees with that at I since the environment is still only stored. At the dispatch there is exactly one pending push and W immediately adds another permanent one. Descending into the first gives the next segment. This is exactly the continuation in P(I) after the extra identity pop and lookup. Hence every level-zero push numbered s at I has one of these two descriptions at segment s.
+
+* It completes before the first permanent push. Its length is unchanged.
+* It **is** the first permanent push. Its length at I equals the length from the first permanent push through the second inclusive at W. The inserted binder visit at I is replaced by that immediate second push at W.
+
+Compare P(W) to Wᵏ(P(W)) by a fixed finite conversion. At every corresponding segment before the stated descent both permanent pushes match in order. A sufficiently long completed push survives at the same level with a comparable length and β-equal inlined operand. In the second case the time between the permanent pushes also changes by at most a fixed factor. Both endpoints survive and [local replay](divergent-cost.md#1-the-machine-and-its-observations) groups at most three deletions with each retained visit per contraction. These bounds are **uniform in the segment** by replay through descent, without charging the expanded environments.
+
+Use the direction starting in the prefixed term, at segment s+k. There the prefix has been passed by k descents and we are at segment s of the unprefixed run. The corresponding push on the other side is at segment s+k. In either case its operand agrees up to β with the initial one by [the push comparison](long-arguments.md#1-a-configuration-preserved-by-conversion). Thus by choosing a long enough initial push, both lengths at I exceed L and the test at v succeeds. This proves it at every zero. Apply the waiting argument to this **one** test for L, then set v = K I. The witness pair may depend on L. A bound on the conversion at W uniform in v is unnecessary.
+
+### 116.2 Counting the marks in one round
+
+Given P(I) = Z_R(p), take a common reduct advanced to a form
+
+    D′ D′ p′,       D′ = λd t.d d V(t),       V(t) =β R t openly,
+    p′ =β Rʲ p for some j ≥ 0.                                             (349)
+
+Indeed reductions inside a driver can change only R t, since d stays bound and neutral. With two possibly altered drivers and a current state, taking the first binder leaves a pending state application. Until it is taken, the body there is a reduct of the same two-driver form with an open next state. Any finite partial opening can be finished. More explicitly use expressions generated from a base D₁ D₂ u by the additional form (λt.M) u, with M generated in the same way and every driver of the displayed kind. A driver is closed. In the base case record state u. In the added case take the state recorded inside M and substitute u for t. Steps within states or drivers preserve the recorded state up to β. Contracting an added application does so too by substitution. Opening the driver pair D₁ D₂ in a base changes its state to V₁(u) and advances one R-step, also under all enclosing substitutions. This checks closure of the grammar including pending openings under binders. Finish the added applications and join the two driver bodies from their common open class. This proves (349).
+
+Use the inverse visit words from the actual reduction of P(I) to (349). A marked visit contributes one to the count of the inverse word containing it. The last letter of each inverse word is the surviving visit, including at a surviving push. The run of (349) has only one level-zero push per round, of length i+4 at round i, just as in (346). They give unbounded lengths at P(I) too. Every sufficiently long level-zero push of P(I) survives to such a push, preserving its operand up to β. Thus their order agrees, allowing extra **bounded** pushes on the original side.
+
+From the surviving push of round i, exclusive, through the one of round i+1, inclusive, the number of marks in P(I) is
+
+    c + (i−2)e                      (i ≥ 2),                               (350)
+
+for two fixed nonnegative integers. Indeed the visits in (349) after the initial round are the second push, i lookups of d, the two binders and the next level-zero push. At i = 1 the sole lookup is the operator d in the first driver. For i ≥ 2 the first lookup is the operator d in the second driver. This is followed by i−2 visits to the operand d in that second driver and one visit to the operand d in the first driver. Each call saves the current operand d for the next one. The remaining positions are fixed for i ≥ 2. Count marks in the corresponding inverse words. The coefficients cannot both vanish by infinitely many dispatches.
+
+Apply §116.1 at arbitrarily large L. In (349) we obtain rounds i < j with i arbitrarily large, agreeing states and mark difference k. The difference is the sum of (350) for i through j−1. Thus e = 0, c > 0 and k = c(j−i). The state equality gives an eventual R-return with gap j−i and hence with gap k. This proves (348). It is an obstruction at the **actual fixed** promise k = 1, where passing the eventual-repetition test in §115 alone is insufficient.
+
+### 116.3 Tests of the quantifiers
+
+Take the two projections T and U, and R = λt.t U T. At p = T the hidden state has least period two. Formula (347) gives a program always returning after two applications, with value Z_R(T) at I. No closed program choosing a fixed point on each input gives this value at I by (348). A test allowing all periodic choices would lose this distinction. More generally using r projections and mapping them to their cyclic successors gives precisely the allowed positive k divisible by r. The level-zero lengths in all these examples are identical. For a transient start take R = K I and p = Ω. The initial state fails to return but the term at I is an ordinary choice value since the new state has period one.
+
+The proof by counting marks concerns closed programs. In §115, for an algorithm on raw texts, there is no single open calculation carrying marked dispatches through all substitutions. That argument gives eventual repetition of the state on this family. I do not infer the period divisibility for an invariant numerical procedure. Nor is the absence of an ordinary choice at Z_R(T) a classifier. Varying the second component at I remains a whole family of **genuine** answers.
+
+The two-class gap is now precise for this test. To contradict (339) it suffices to force a disagreement at the projected root of §113.1, or force any completion carrying a on **every spelling** of the chosen input. To actually obtain another fixed class from two, exclusion of this separating bit still needs a separate implication. Failure of an eventual return at a frozen block, an agreement only after projection to a proper period, and a procedure requiring a proof of its input's equality to F do not give such a completion.
