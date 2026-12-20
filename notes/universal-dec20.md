@@ -25,8 +25,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§31–32](#31-recovering-every-fixed-answer-from-a-product-of-parameters) give a return from a complete product of periodic answers without assuming a decoder. The operator permutes coordinates and arguments there. The induced action after reversal gives genuine fixed classes and a constant classifier on them.
 * [§§33–34](#33-a-test-which-allows-every-closed-term-inside-each-hole) allow every closed term to occur inside a diverging field. Two periodic terms differing at selected fields force the input to be the head, with no condition on their other branches.
 * [§§35–37](#35-a-single-occurrence-in-an-arbitrary-bottom-equation) use arbitrary fields of a finite weak-head tree. A second answer forces changes at one repeated coordinate, arbitrarily deep under diverging subterms. An injective singleton can require exponentially many copies to change together.
+* [§§38–40](#38-eliminating-a-block-while-keeping-both-answers) either reduce a two-answer system of at least two equations or force all conditional selections to agree on one answer. In an infinite control every such selection misses a whole family with the choice label, even allowing eventual periods and arbitrary diagonal presentations.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -2657,6 +2658,8 @@ If a closed G maps the image into itself, its action on A is a program. Start at
 
 ### 31.4 True return and the whole classifier row
 
+Compare the cycle argument for a product with closed decoding in [One η-class §4](one-eta-class.md#4-periods-and-simultaneous-equations). Here the paths with all their local binders supply §31.3, and the rule must also account for permutations of arguments.
+
 Suppose such an image is invariant under a closed G and Gʳ is the identity there for some r ≥ 1. Use §31.3 for G and G^{r−1}. By §31.1 its action is (114). In a nonempty product all tuples
 
     fᵢ = K^{dᵢ} t                 (same arbitrary closed t throughout)      (118)
@@ -2931,3 +2934,173 @@ For any n ≥ 1 the expression Tⁿ z has one occurrence of z before unfolding, 
 At least q child values must change to affect a node, since q unchanged children still give the old value. Induct up the tree. Conversely fix y ≠ X and choose q children at each selected node, starting at the root. At depth n replace exactly the selected leaves by y. At a selected node of height h the new value is Tʰ y by the majority rule. This differs from X by injectivity. Thus the bound is attained even with the **same** replacement throughout. We make no assertion about the minimum over arbitrary positions in the program text.
 
 In particular T itself has a periodic answer with one bottom, a nonconstant power at every depth, and the property in §36. Unlike §33, there is no governing condition forcing an important change to return at the root of a field. To turn the necessary test into an infinitude proof one must use more than a nonconstant self-return. A second actual answer gives the specified t = uᵢ. What still fails in general is that the new output of A should itself be uᵢ, or that solving this one row would solve all the original equations.
+
+## 38. Eliminating a block while keeping both answers
+
+**The obstacle.** Solving one row of (129) after freezing the other entries need not solve any of the other rows. Can we solve that row *as a function of* the others and then substitute? There is a necessary consistency condition even for different such functions on different blocks. It gives a dichotomy at exactly two answers. Sections 39–40 test the stronger conjecture that a missed answer must have a different classifier value.
+
+Take m ≥ 2 closed equations on closed β-classes
+
+    sᵢ = Gᵢ(s₁,…,sₘ).                                                      (132)
+
+Here each right side is given by a term. Write S for the full set of solution tuples. As usual a tuple system can be solved by applying Θ to the operator that projects the input and packs the right sides in a Church tuple. All its fixed answers are packed tuples, so this passage preserves the count exactly.
+
+For ∅ ≠ J ⊊ {1,…,m} call a list of closed programs T on the complementary coordinates a selection if, at **all** closed x,
+
+    T(x) = G_J[x,T(x)].                                                     (133)
+
+Brackets insert entries by index, x on the complement and T on J. Ordinary simultaneous fixed points with x as parameter give an example. We allow any terms satisfying (133), independently of the method of solution. Define
+
+    S(J,T) = { s ∈ S | s_J = T(s_out) },                                   (134)
+
+where out means the complement of J. For (129) take M = F, r = 1 and the hypotheses giving (107) with M = P = F. Then every solution gives an actual F-fixed answer, and **every** F-fixed answer occurs exactly once. Indeed all have the display C and the same bottom positions, and the coordinates with their initial binders are recoverable up to β by comparing that display. All G outputs automatically have the required binders. Thus (133) on all closed terms is available even when using these coordinates. If a selection is initially given only for inputs in L(dᵢ), one may first apply E_{dᵢ} separately to each outside entry and use this same normalization at the inputs of G throughout. It leaves the solution set unchanged.
+
+### 38.1 A common answer for disjoint blocks
+
+Any finite collection of selections on **pairwise disjoint** blocks has a common answer in (134). Replace the rows on each block by its selection, keeping every other row. No simultaneous solution is lost from the intersection. Conversely, each solution of the new system satisfies every original equation by (133) at that very tuple. The new system has a solution. This proof does not require finiteness, a test of membership in S, or any independence of the inputs to the different selections.
+
+For one block we can delete it. The solutions of
+
+    x = G_out[x,T(x)]                                                       (135)
+
+correspond bijectively to S(J,T) by inserting T(x). In particular every two different answers kept by the **same** selection yield two different answers on fewer coordinates. Each fixed point found by (135) lifts back. If S has exactly two elements this is exact preservation of the entire solution set. With a larger finite set it suffices for preservation of finite nontriviality.
+
+Thus one of the following holds whenever |S| > 1.
+
+* Some proper block has a selection keeping two different solutions.
+* There is one v ∈ S such that **every** selection on **every** nonempty proper block keeps exactly v.
+
+Indeed if the first fails, each set (134) is a singleton. The singleton-coordinate selections agree by disjointness, comparing two selections at the same index via another index. Compare any larger block with a singleton outside it. This also proves uniqueness of v.
+
+### 38.2 Consequences at the frozen inputs
+
+In the second case take u ≠ v in S. At outside input v_out every ordinary choice in the packed system on J gives exactly v_J. In particular its normalized classifier value on the valid pair is zero. At u_out no such choice gives u_J. This applies to **every** closed pointwise choice program, since varying the outside entries in its packed operator gives a selection. So the frozen system at u_out has at least two actual answers, one at u_J and one obtained by any ordinary choice. The corresponding assertion for v_out is agreement of the choices, without a claim of uniqueness among all solutions.
+
+There is a useful stronger statement at v_out. Allow an algorithm that, on each list of closed outside spellings x, computes spellings of any solution of the inside equations (133). It need not be invariant. It gives v_J on **at least one spelling** of v_out. To see this, fix a closed selection P on the complementary block and run the numerical fixed point construction on the total algorithm
+
+    x ↦ P(algorithm(x)).
+
+In detail, using the [waiting construction](../research/approaches/A019.md#a-general-waiting-argument), produce a tuple of closed waits on an index e whose replies are the entries of this list evaluated on the syntax of those very waits. The numerical recursion theorem gives the index and all replies terminate by totality. Thus x equals P(algorithm(x)) modulo β. Together with the computed values we get an original solution kept by P. It must be v. For a β-invariant algorithm all spellings of v_out therefore give v_J. Hard-coding the reply at a **particular spelling** of u_out would be a different assertion.
+
+In the finite weak-head tree case suppose a finite nontrivial example exists and choose the least m among systems (132) with finite nontrivial count, prescribed initial binders at every solution coordinate and no weak head form after those binders. The binder counts may vary by coordinate and can be zero. At m ≥ 2 the first alternative is impossible by (135), since every solution of (135) is a projection of a solution. Moreover **each noncanonical u has infinitely many conditional solutions at every proper nonempty block**, with the complement frozen at u_out. Otherwise that smaller system has finite nontrivial count by the preceding paragraph. Apply (107) to its packed operator itself, using identity reversal and the collision from finite count. All its fixed solutions have the same weak-head tree as its displayed u_J, so this system also belongs to the minimization. This contradicts minimality.
+
+For m = 1 there is no such test. Even at m ≥ 2 an infinity at a frozen input does not yet give an infinity for F. For that we would need the complementary equations too. For instance it would suffice to establish them on infinitely many of those conditional solutions. In particular, when the second alternative holds at **two** answers, every block has at least two frozen solutions at the missed answer, yet only the ones passing the complementary equations return.
+
+## 39. Uniform choices can miss an entire family with the choice label
+
+Here is a test against the proposed implication from **failure of selection** to **separation by a classifier**. It applies at every proper block, even if the selection need only enter a periodic orbit. It also works for ordinary choices on the full system. It extends the single rigid row of [Diagonal choices §1](diagonal-choices.md#1-every-arity-and-every-diagonal-presentation) in a direction where demanding all printed terms, full mixing of the equations and all visible tests still leaves the obstruction. We make no claim of finite exhaustion for the control.
+
+### 39.1 Equations and answers
+
+Take m ≥ 2, pairwise different closed normal tags e₁,…,eₘ and the literal list J(I) from §33.1. Write ⟨x⟩ for the Church tuple λk.k x₁ … xₘ and πᵢ for λx₁…xₘ.xᵢ, so the ith projection of z is z πᵢ. Put
+
+    Cᵢ = λk.k eᵢ J(I),       Zᵢ = Ω Cᵢ,       Bᵢ(x) = Zᵢ ⟨x⟩.              (136)
+
+Each row Bᵢ alone is injective in the whole closed tuple. Its head Ω cannot change, and equality at the tuple gives equality at every projection. The row images are disjoint by the tags. Every Bᵢ(x) is a closed zero. Use these as the m right sides of (132). Pack them as one closed operator F on arbitrary z by taking xᵢ = z πᵢ. In particular every periodic point of F is a tuple up to β.
+
+Make the following half β-normal. For a fresh q write Ẑᵢ(q) for Zᵢ with every application M N recursively replaced by q M′ N′. Thus Ẑᵢ(I) reduces to the literal Zᵢ, with no need to reduce anything further. With the indicated variables bound and fresh for the fixed data put
+
+    D = λd q i t.(i Ẑ₁(q) … Ẑₘ(q)) ⟨d d q π₁ t, …, d d q πₘ t⟩,
+    Xᵢ(t) = D D I πᵢ t,            Q(t) = ⟨X₁(t), …, Xₘ(t)⟩.               (137)
+
+For every closed t we have Xᵢ(t) →* Zᵢ Q(t). In particular Q(t) is an actual fixed point. For a fixed i the map t ↦ Xᵢ(t) is injective on **all** closed β-classes. Here are details about premature reductions.
+
+* Until the contraction taking t, a reduct is L t′ with L a reduct of D D I πᵢ and t′ a reduct of t. The former always reaches a binder by confluence. After that contraction every reduct is of the form Z′ ⟨U₁,…,Uₘ⟩ where Z′ equals Zᵢ up to β and each Uₖ is a reduct of Xₖ(t). Indeed factor the reduction of D D I πᵢ to a binder into its weak head prefix and reductions under the binder. The body after the prefix has operator πᵢ Ẑ₁(I) … Ẑₘ(I), a zero, applied to the tuple of the displayed pending calls with the bound name as last argument. All reductions in the body replay after substitution of t′. The zero never takes the tuple and its entries reduce separately.
+* At a common reduct the two possibilities cannot cross, by comparison of the operators at the last application. In the first case compare the final arguments. In the second case descend into the same tuple entry on the two sides. The endpoint is strictly smaller. This proves the assertion by induction. Different i were separated already by (136).
+
+Hence the count of all fixed classes of F is exactly countably infinite. No claim that these answers exhaust the fixed set is needed, since all closed terms form a countable set.
+
+### 39.2 Finishing a reduction
+
+Each reduct of Xᵢ(t) continues to a finite tree of the following form, for arbitrarily large depths n. Depth zero is the pending literal Xᵢ(t′), with t′ a reduct of t. A node of positive depth with index j consists of
+
+    Ω C′ⱼ ⟨U₁,…,Uₘ⟩,                                                       (138)
+
+where each child Uₖ has index k and depth one less. In C′ⱼ advance J to a finished forest as in §33.1. There are no restrictions on which closed terms can appear in its payloads.
+
+Indeed start at depth zero and at each step extend a complete development. At every old node the Ω step is a self-step and the only work in C′ⱼ is in the list. Continue the developed list to a finished forest. For a leaf, D, I and πⱼ are normal, so complete development there changes D D once and develops the last argument. Continue to the unfolding (137), restoring the literal Zⱼ by removing the q guards. No boundary redex with an old tuple is required. These stages are cofinal by complete development and confluence. In particular no assumption that a given join itself is finished is being used.
+
+We will mark a supplied closed zero, never entering it during the exterior replay. At a finished tree, proper positions of a closed zero **inside** C′ⱼ can occur only in the closed payloads, as in §33.2. One can therefore vary any finite collection of marks there to arbitrary closed replacements without changing the guard up to β. In the pending leaf, D, I and πⱼ are normal, and every proper operator prefix reaches a binder. The last argument t′ is the only place for a proper closed zero there. An entire pending leaf still has the class Xⱼ(t).
+
+The use of J also gives checks on the scope of the example. Take any two fixed answers of F, and any closed observation which gives different results. Each input can be displayed as a tuple of the rows (136) on its own projections. Change J(I) to J(z) in the **outer** guards of that display. At least one marked whole row survives in every reduct of the observation, since otherwise replacing all rows by the other tuple of zeros gives the same result. Each surviving guard retains z. By §33.1 arbitrary independent closed fillings in every reduct give the original observed class. Furthermore every literal closed term occurs in a reduct of each representative of that class, and no such representative is recurrent, by the large rigid zero test of §33.3. At the two aligned tuple displays all successful finite weak-head observations take the same minimum number of parallel rounds. Exterior rounds replay with row zeros treated as opaque. These facts use no bound on the observed solution or the other entries, and say nothing about reduction time at arbitrary different presentations.
+
+### 39.3 Varying an outside entry
+
+Let A be a nonempty proper block of active coordinates. For a fixed list x of outside entries write B_A[x,−] for the map in (136) on active lists. A closed list of programs T(x) need now give only an **eventually periodic** active list for every closed outside x. The entry time and positive period may depend on x. Each such list is already periodic by injectivity on lists. We claim that no active component j of T(x) can equal Xⱼ(t) for **any** x and t.
+
+Indeed the predecessor list on that cycle must have produced this row. By injectivity of the row all its entries and the outside entries are exactly the Xᵢ(t). This list is fixed, so the entire cycle has that one value. Choose k outside A and replace xₖ, now written Xₖ(t), by I. Mark that one supplied zero before making the change. Join the old j-output to Xⱼ(t) and continue to a tree of §39.2. Follow the child j at every node.
+
+* A mark cannot cover any node of this path, including its terminal, by disjointness of the j and k images. Nor can it cover Ω or Ω C′ⱼ, since Xₖ(t) has two persistent operands after Ω. A tuple or a spine headed by its bound name cannot be covered.
+* Any marks in C′ⱼ can be changed independently, as proved above. All other children can be ignored. At the terminal the only possible change is to give Xⱼ(t″) for some closed t″.
+
+Thus replay at the changed input still gives that path with such a terminal. But at **every** depth along this path the k-child of a periodic answer at the changed input has to equal I. To check a given depth, unfold a multiple of the period past it and cancel the Ω heads and Church tuples along the path. This applies at the terminal too, where the k-child equals Xₖ(t″), a zero. This is impossible.
+
+In particular every (133) misses every Q(t) on its active block. This does not say that all selections at other answers agree. Also, a program that always returns just the given frozen data at **one** input has no such obligation on changing that input.
+
+### 39.4 What classifiers say at these missed answers
+
+Fix ∅ ≠ A ⊆ {1,…,m}, now allowing the full set, and fix any closed t. Use the **packed** operator F_A on A, with the complementary entries frozen at Xₖ(t), Church projections for the active entries and output packed in the order of A. Write Q_A for the corresponding subtuple of Q(t). For every r ≥ 1 each computable classifier of §15 on the whole promise of valid pairs has the choice value at
+
+    (λx.F_Aʳ x, Q_A).                                                       (139)
+
+Indeed vary the rules to p Zᵢ ⟨x⟩, and vary the body of D in (137) to
+
+    p (i Ẑ₁(q) … Ẑₘ(q)) ⟨d d q π₁ t, …, d d q πₘ t⟩.
+
+Vary the outside entries too, using the new half. For every closed p these are actual fixed pairs by the same directed unfolding, hence also after taking the displayed power in the operator. The normalized classifier is constant by precompleteness on p. At λa b.a b one recovers (139) by β, including under the binders of D. At λa b.I the operator is constant. This proves the assertion. It uses **the specified spelling up to β** of the operator. Pointwise agreement on closed inputs alone is not an invariance hypothesis on a classifier.
+
+## 40. Arbitrary diagonal presentations, powers and eventual periods
+
+For the **same** pair (139) we can exclude a much broader class of choices. One must take care here. A closed consumer of an operator can use it off the diagonal and at open arguments. Equality of its actions just on closed diagonals does not license replacing it in that consumer.
+
+Write Δh x = h x … x with a ≥ 1 occurrences of x. Let T be **any** closed term with
+
+    ΔT x = F_Aʳ x                 for every closed x.                        (140)
+
+Let Y be **any** closed term with Y h eventually periodic under Δh for every closed h. There is no requirement on which period it reaches or how many steps it takes. Then
+
+    (ΔT)ⁿ (Y T) ≠ Q_A             for every n ≥ 0.                           (141)
+
+In particular even allowing these changes of presentation and weakening of the return law, none of the missed answers of §39.4 is reached. The classifier conclusion is at the original operator of (139), a special presentation also covered by (141).
+
+### 40.1 Changing one occurrence of Ω
+
+Choose j in A. When A is full choose any k ≠ j. Otherwise choose k outside A. There is a term T(b) with only b free and T(Ω) = T **as an operator modulo β**, such that for b = K² I the diagonal map is the following on all closed x.
+
+* For the full block, compute F_Aʳ x and replace its outer k-component by I.
+* For a proper block, compute F_Aʳ x and replace just the **k-child of the outer j-component** by I. This child is the kth entry of the m-tuple supplied to the outer Zⱼ, even when the active tuple has a single entry.
+
+Here as before K² I = λu v.I. To prove the assertion, use the special zero
+
+    W = R₀ I                     with R₀ from (123).
+
+Every reduct is Rₙ I with operator reaching a binder, and differs from Ω (its last argument is I). In particular none is an application with a zero as its immediate operator.
+
+Join T W … W to the displayed right side of (140), with projections still allowed in the children. In the proper case unfold the indicated k-child on the right to Ω Cₖ Q(t) **before** taking the join. All selected Ω heads persist on the right. They are still literal, as are the enclosing applications to two operands and tuple spines. The packet and tuple **operands** can of course have changed.
+
+Lift the finite reduction on the left to independent free names z₁,…,zₐ in place of the supplied W. This is possible since no marked copy ever supplies a binder. The selected Ω on the right cannot be covered by a mark. At its two enclosing applications after Ω the immediate operator is a zero, and all further enclosing terms are tuple binders, neutral spines, or another such rigid row. Nor can a mark occur strictly inside Ω, whose proper subterms are normal. Hence the same literal occurrence with the same enclosing applications exists after lifting.
+
+Since T W … W reaches a binder, T can be exposed to a successive prefix of a binders on its own. For each successive supplied argument a binder must have been reached beforehand. The corresponding prefix computations with free names also reach these binders since a W cannot provide one. Consequently abstracting the lifted endpoint over z₁,…,zₐ gives T up to β. This is reabstraction after genuine binder contractions, without η. Replace the one indicated Ω there by b. This defines T(b).
+
+At b = K² I the two enclosing applications contract to I. On each closed diagonal substitution for the z's, **before** this replacement, (140) and confluence at tuples and at Ω identify every unaffected entry up to β. These comparisons apply under the tuple binders, so the unaffected entries cannot have essential dependence on their fresh local names. The replacement removes exactly the specified subtree. We used no open version of (140), and no restriction on how a supplied name can be repeated or nested in an unexamined operand.
+
+### 40.2 What repetition forces
+
+Write N_b = Δ(T(b)). At both tested b these maps take *all* closed terms to tuples and are injective **on tuples**. In the full case the unchanged j-row recovers the preceding tuple by equality at all its children. In the proper case the same row recovers all preceding **active** entries since the altered child was outside A. In either case these recovered values are the projections of F_A^{r−1} x. Repeated injectivity recovers a tuple input, including when r = 1. No such claim is needed on non-tuples.
+
+Thus U(b) = N_b(Y(T(b))) is periodic at both tested b. Indeed one step lands in the tuples and then injectivity cancels any remaining preperiod. If (141) fails, U(Ω) = Q_A, since the latter is fixed and lies on the eventual cycle. Take P(b) to be the j-projection of U(b).
+
+At the changed b every node on the repeated j path of P(b) must have the form Zⱼ ⟨…⟩. Moreover its k-child must equal I at the following unbounded sets of depths, counting the root at depth zero.
+
+* For a proper block the depths are 0, r, 2r, …
+* For a full block the depths are r−1, 2r−1, 3r−1, …
+
+Indeed unfold any sufficiently large multiple of the actual period. Each application of N_b supplies r successive j nodes, since the active j entry at the preceding stage is used after those r edges. In the first case the changed child occurs immediately. In the second case the last node in each group takes the preceding k-component as child, and that component is I. Use one further group if necessary. The entire argument uses equality of closed classes by cancellation, not a chosen schedule of reductions. In particular changing only the outer k-component does **not** generally force the k-child at every depth for r > 1.
+
+### 40.3 Replaying at the changed input
+
+Suppose P(Ω) = Xⱼ(t), and take the join to a finished tree of §39.2. This time mark the supplied **Ω**, including all uses of T(b) inside Y. An Ω mark can now occur as the head of a node on the repeated j path. At b = K² I its first such occurrence would give I at that node. All earlier unchanged heads permit comparison at that path by cancellation. This contradicts the required zero there. The other possible marks before the terminal are harmless. In particular those inside closed list payloads preserve the whole guard, and none can straddle a tuple spine or equal a larger row since an Ω mark stays literal.
+
+At the terminal we therefore get Xⱼ(t″) for some closed t″, by normality of D and the prefix test in §39.2. At every further depth along that path its k-child is a zero. Take any required depth from §40.2 beyond the terminal. This contradicts the required I and proves (141).
+
+**Limit.** Even the simultaneous failures at all proper blocks, positive powers and diagonal presentations do not justify separating the missed answers (139) by a computable invariant on all valid pairs. There are infinitely many solutions here. In §38 the stronger second alternative requires *agreement* of all selections on one answer in addition to a missed answer. Neither that agreement nor an example of finite nontrivial count follows from (141).
