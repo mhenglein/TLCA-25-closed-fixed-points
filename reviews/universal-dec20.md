@@ -52,13 +52,24 @@ For the negative control the first run of the script waited for the divergent ta
 
 The attempt to get a new erasure test by passing an argument to arbitrary branching calls inside continuation functions was covered already by [Erasing arguments §3](../notes/erasing-arguments.md#3-simultaneous-equations-with-arguments). The separate result on reverse rates in [Closed transport](../notes/closed-transport.md) and its example of unbounded disagreement in the other direction are prior. The new calculation concerns actual prices. No conclusion here settles whether boundedness transfers in general.
 
+**The cut, §15.** The first approach bounded variable visits under a restriction on the lengths of inverse words. It did not cover arbitrary copying. Keeping the order of **all** visits led to the change of inequality (46). A purely local test on the word of one visited letter gave a false positive in §15.8. Even before asking for termination, taking intervals at different cuts can give a crossing in the same run. Take (λx y.y x) I I. The first use of y enters the last I through the earlier push. The later use of x enters the other I through the later push. These intervals belong to paths picked at different times. They must never be compared as in (47).
+
+The important proof checks are as follows.
+
+* Move the same **cut** through both paths. In (46) one next visit is hidden in the other's expansion. An argument requiring the final visit to survive on both arms would fail. At a deleted variable the current path ends at that variable, just **before** the right edge into its saved operand would be used. Substitution places the new root there.
+* The time labels are labels of visits, not positions alone. Verify the interchange at the selected head step when internal contractions take place in the body, the operand or a further argument. In the operand case all retained copies have to replay the same contraction. On a finite prefix not yet containing a lookup there are no right intervals.
+* At the comparison cut d can have completed excursions and a balanced tail. It cannot pop any frame pending at its beginning. For the reverse bound, ending a suffix immediately after each unmatched push charges the **whole** balanced final tail first. This works for k = 1 and h = 0 as well.
+* Tests of a given operator alone miss the possibility that G y diverges at a negative input. That is why (49) bounds the exterior in X before any further calculation on the unknown head. If the common reduct has unequal fillings, use one B for each. The implementation uses a supplied proof, while searching for a proof and the subsequent normal-pair test are ordinary arguments.
+
+Prior inputs include [the application graph](../notes/pointed-decision.md#1-a-graph-of-application-positions), [inverse words on several copies](../notes/double-trace.md#1-two-readings-of-the-same-term), the segment comparisons of [Delayed openings](../notes/delayed-openings.md) and the surviving terminal lemma of [Exit diamond](../notes/exit-diamond.md). In particular (46) is used with the actual order of the readings. The numerical inequalities do not implement a closed Boolean on terms.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -79,6 +90,9 @@ done
 | [signed_exit.py](../experiments/universal-dec20/signed_exit.py) | 413 endpoints through four contractions on powers one to three. 1,077 binder supplies in subsequent cleaning. 820 expansions in open calculations. 90 joins with different readings, 102 corresponding intervals of different lengths, 136 disjoint high pairs. 20,914 β steps cross-checked by named substitution. |
 | [call_tables.py](../experiments/universal-dec20/call_tables.py) | All incomplete tables without isolated vertices of sizes 2×2, 2×3, 3×2, 3×3 (6, 24, 24, 264). With three further controls, 321 joins, 1,658 marked calls, 51,849 sites forced zero. 12 translated joins and 27 projections in four selected tables. 22,977 contractions checked by both substitutions. |
 | [blocks.py](../experiments/universal-dec20/blocks.py) | 1,512 template checks through size five and budgets 0–3. 102 prefix comparisons through length three, 2,112 sites restored and 5,069 complete developments. 48 identity returns and the first 17 positive prices in §14.5. Two failed immediate fillings. All 15,295 contractions checked against named substitution. 262,144 numerical pairs with n,k from 1 to 512. |
+| [cuts.py](../experiments/universal-dec20/cuts.py) | 10,898 starts, 50,197 paths including empty ones, 314,176 cuts and 52,985 interval comparisons. 88,408 changes of next visit under a step, 11,368 remaining intervals there and 30,703 new pieces in all. Compared 41,501 contractions with named substitution. 153 classifier examples gave 5 zeros and 148 positives, including 144 cases attaining (48) for j from 1 to 12 and k from 1 to 6 in two presentations. One further spurious overlap. |
+
+The cut sweep takes all closed applications through size 12, paths through three contractions, and five specified starts through four. The two visit caps are 160 and 130. No path exceeded the source-size guard of 110 at expansion. The **46** truncated source runs give bounded prefix checks only, with later behaviour UNKNOWN by that computation. The separate classifier checks enforce the proved bound within a test cap of 350, with early rejection also on absence of any overlap. No tested classifier input hit an unresolved cap. The two ambiguous graph results use the separate graph function in [Pointed decision](../experiments/pointed-decision/trace.py) at the pinned base. In this check the interval references come from direct machine environments. They are compared after chronological deletion against the separately reconstructed inverse words.
 
 An initial exposure test allowed only two **total** steps after factoring a four-step path. That bound failed. The corrected check finds actual paths with at most eight head steps per branch, allowing separate reductions in siblings. In 46 cases the constructed paths used more than two steps in total, with maximum eight. These are witnesses, not minimum costs. The endpoint-size proof does not use a bound on steps.
 
@@ -94,6 +108,7 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 4. Does a nonzero closed walk imply membership in im c under just the two injections and c f² = f? Yes. `Weight.propagate` and `Weight.hit` used propext, Classical.choice and Quot.sound. After making the inductive types' local variables explicit, the test treats arbitrary sets and both directions of each letter. Source SHA-256 `91263c7dddbbb8034565fabd73eed8f86d9823d474437aa53407693408e6df53`.
 5. Do the interval hypotheses in §11.4 force the bound without assuming a bound on word length? Yes. `Signed.step` and `Signed.bound` used propext and Quot.sound. For a nondecreasing prefix peak function H, each rise must be at most one or come from two intervals with peak offset d at both ends and without a strict crossing in the indicated direction. Starting at d and taking at most r pieces gives at most d(1+r). Source SHA-256 `4c94e2a08860a7f7f568350e741bed6824612cf40d49c1e77cfb3f488c644611`.
 6. Does recurrence (41) imply (36) for every positive block length including a final short block? Yes. `Blocks.bound` takes n ≤ k m and gives the bound at m blocks. `Blocks.grid` takes n ≤ k² with forward cost at most a k. `Blocks.long` uses a single block. Each uses propext and Quot.sound. The first run used an unavailable name for strong induction. The final run used Nat.strongRecOn. Source SHA-256 `7f9efcb7ca5664e7beb6e599999c288f9e83b0214e2dc0cfb3fd4226d1c7d71f`.
+7. Given noncrossing, the two clock inequalities, the shifted count on each operand edge and the suffix recurrence, do (48)–(49) follow at arbitrary depth and positive arity? Yes. `Cuts.clock` used propext, Classical.choice and Quot.sound. Its `Edge` predicate includes the time shift and noncrossing hypotheses. The induction on suffix length uses coverage by k times the remaining depth. This test does not check the cut lemma, machine semantics or the construction of the classifier. Source SHA-256 `6cdf1974be84fbfb70fb8518c6900ae9de5c2b73d1caf8a87c17822ede74998d`.
 
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
@@ -106,6 +121,7 @@ SHA-256 values below refer to the tested scripts and the external named-substitu
 2aabb99bbd54dda984102b9e2656c0ddc8194503f34b4a8e9564ed5133066866  experiments/universal-dec20/call_tables.py
 c1ca3fbfb8ad88c038d6dbc46d46e4393e16a7be11fe07a33199104ba01363c8  experiments/universal-dec20/charges.py
 fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/universal-dec20/check.py
+b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/universal-dec20/cuts.py
 10d070beed1f9dd5bdc9d2a03d2049ed0dcd73c08820b875ed57a3293905d4ca  experiments/universal-dec20/delays.py
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py

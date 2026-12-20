@@ -13,8 +13,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§11](#11-a-tuple-of-supplied-solutions-even-with-the-return-equation) gives a decision from one closed period proof. Even allowing any number of distinct fixed inputs and both operators on this pair, uniform programs preserving solutions give only projections and one default.
 * [§§12–13](#12-keeping-the-pair-actually-used-at-each-contraction) keep the two sites of a contraction separate. They constrain calls visible to a context and let us program the untested pairs independently. A single operator realizes an arbitrary finite table, even when the marked sites are never observed.
 * [§14](#14-changing-the-operator-on-open-inputs) gives a square-root bound on the reverse price of a word under a change of the closed presentation, if one presentation has bounded reverse prices. An additional condition on a single history gives a constant bound.
+* [§15](#15-a-nonconstant-classifier-on-the-entire-promise-of-fixed-pairs) gives a nonconstant computable test on all closed operator and solution pairs. It recognizes a particular normal pair and its strict head condition. It is zero at every operator of finite count.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -1187,3 +1188,149 @@ while the source is Cₚ(U(v) X, X, U(v) X). At the first list use induction at 
 Equation (35) only gives unrelated joins to complete developments of whole blocks. It does not immediately provide the intermediate states or the independent stopping points of (42). No passage from (35) to (42) is assumed.
 
 Two controls make the direction precise. Let H(z) = Ω z, D₀ = λd.Ω(d d), A = D₀ D₀ and X = I A. In (42) take Xᵢ = A for i ≥ 1. The prices d(Hⁿ X,X) are exactly one at every n > 0. Reduce the inner I A once, and unfold A on the other arm. A reduct of X is Hʲ A or I(Hʲ A) since Ω only stutters and the displayed D₀ reduces only to itself. Neither can equal Hⁿ(I A) literally. This is a positive price at one spelling, with zero at A itself. Conversely take H(z) = I z and X = I. The reverse prices are again one for all n > 0, by contracting all existing redexes in one parallel round. The first step of (42) is already impossible because I cannot reduce to an application. Changing the presentation to H(z) = z removes this obstruction. The question about arbitrary bounded reverse prices after changes of presentation remains open here.
+
+## 15. A nonconstant classifier on the entire promise of fixed pairs
+
+This section is independent of §§1–14. It answers a test from [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7722363821) within the investigation of finite counts. Use the [distinction between domains](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e8dcad5f4cc9988c06d03c2f561ce0a09d11f919/notes/overnight-exhaustion-r2.md#9-the-full-promise-continued). A classifier here is **partial computable on names**, halting and invariant under β in both entries on
+
+    P = { (G,X) closed | G X =β X }.
+
+No answer outside P is required. Asking for a total computable test on all syntax even with invariance only on P would force constancy.
+
+**Theorem for review.** There is such a classifier with the following exact value. Use y fresh.
+
+* If G y has a head y with k ≥ 1 arguments and X has an abstraction reduct, return k.
+* In all other cases return zero.
+
+One can also recognize any specified pair (λy.T(y), I) up to β on P, for T a binary application tree of at least two leaves all y and I = λv.v. In particular the class of (λy.y y, I) admits a separating bit. These are answers on **all of P**, including unsolvable terms. No proof is part of the input. The algorithms need no bound on copying. They use no oracle for negative β tests.
+
+This refutes a proposed universal constancy principle. Every choice pair has value zero, but so does each pair at an operator with finite fixed count. This does **not** yet separate two fixed classes at such an operator.
+
+**Route.** Compare a computation with itself at the first entry into a copy of its input. A necessary change in the order of two clocks occurs inside a single inverse visit word. Bound the pending stack at that change by a lexical path. Then propagate a length bound **backwards**, including over the calculation before the copy was reached. This last part matters because even the operator may diverge. The new point in the path argument is to place one cut **between visits**, projecting it even where reductions delete the next visit. Use times of actual pushes and actual binding lookups. The surviving terminal of [Exit diamond](exit-diamond.md#2-recording-one-lexical-path) is unavailable here.
+
+### 15.1 The machine and a cut
+
+Use the unshared [closure machine](pointed-tests.md#1-the-cost-of-an-observation). Start at a closed term with empty stack. Visit an application to push the unevaluated operand with its environment and enter the operator. Visit a binder with an argument to pop, extend the environment and enter the body. Visit a variable to enter its binding, even if that just leads to another lookup. Stop on displaying the first binder with empty stack, counting this last visit. By weak head factorization the run is finite exactly when there is an abstraction reduct. We also run open terms, stopping at a free head with its whole pending list. The cut argument below uses closed starts only.
+
+Each visit records its position in the starting term, including on repeated visits. Number the visits by times 1,2,… . Under one β-step delete the visits to the contracted application together with their immediate pops, and delete the lookups of the variable bound by these pops. This gives exactly the later run, identifying the copies of the operand by the lookups that enter them. Keep all surviving times. The deleted visits cannot diverge alone. Each retained visit has a nonempty **inverse word** ending at its old visit, including all deletions immediately before it since the previous retained visit or start. For one step prepend the old lookup at each substituted root. At the contractum root prepend the application and its binder before everything else. Compose these substitutions in path order, as in [Diagonal choices §4](diagonal-choices.md#4-from-a-fixedness-proof-to-linear-equations). In particular these words are computed **per position** in the reduct and work for any number of dynamic visits.
+
+Charge +1 for an application, −1 for a binder including a final display, and 0 for a variable. A word has **balance** the sum of its charges. The charge of the display is just bookkeeping. Each inverse word has the charge of its last visit. Everything before that last visit is balanced with nonnegative prefix balances. This follows by composition since the added pairs and lookups have that property, with the pair in push then pop order.
+
+Choose any finite time t before completion of the run, including zero. Project this cut to every reduction by taking precisely the surviving visits of time ≤ t. In each projected run select the **next** visit. There is one, since no display disappears and infinite runs stay infinite. Its time may be different on different paths.
+
+In that run the parent of a visit to an operator or binder body is the preceding visit. The parent on entering a saved operand is the actual push that saved it. Keep this reference through the environment. Going back from the selected next visit gives a path in the syntax, one parent per edge. Label each **right application edge** on that path by the interval
+
+    [i,j] = [time of saving push, time of lookup entering that operand].    (43)
+
+These are times of the two surviving visits themselves in the original run. Both are at most t. In particular j records the lookup, even if the operand is another variable. Using the time of the next surviving visit in place of j would need a different argument.
+
+### 15.2 Intervals on different reductions at the same cut
+
+**Cut lemma.** Two intervals (43) from any two reductions of the same closed term, at the same original t, cannot cross strictly. That is, their time order cannot be i < i′ < j < j′ or the reverse.
+
+**One step.** For a surviving next visit its ancestors compare as in [lexical refinement](exit-diamond.md#2-recording-one-lexical-path). If the selected path goes through an operand being substituted, the push to lookup interval for this operand is replaced by the path through the body to that variable occurrence. Every new right interval is inside the old one. Its push comes after the old push and its lookup precedes the old lookup. The remaining intervals are unchanged, since all other bindings keep both their saving pushes and their uses. Going through the body without entering a copy loses just the application and binder edges at that redex.
+
+If the next visit itself disappears, check the projection separately.
+
+* At a deleted application or its pop the new next visit is at the root of the contractum. Even if the whole body is the bound variable, the inserted root is in that same place. The path to this root has the old right intervals.
+* At a deleted lookup the new next visit is at the root replacing that variable. Up to the removed application and binder, this has exactly the path to the old occurrence. The operand edge associated with this lookup was **not yet** on the old path.
+
+These cases include cuts inside a group of consecutive deletions. Thus every interval still present keeps its times, and newly inserted intervals only subdivide a removed interval. The intervals on each one path are ordered and disjoint.
+
+**Common comparison.** Every interval on every reduction occurs on the sequence taking successive actual weak head steps up to the cut. Use induction on the number of visits through the cut in the starting run, allowing inherited time labels. If no lookup has yet occurred, no right interval is possible, even after further deletions. Otherwise the first head redex on the operator spine has already been pushed and popped. Write the term as
+
+    (λz.M) N V₁ … Vₛ.
+
+Taking this step first shortens the prefix. Until this step fires, all other steps are inside M, N or the Vᵢ. A sequence taking it later can take it first with the same term and surviving time labels at the comparison point. Indeed commute one prior internal step past it. In M the internal redex persists under substitution, in N replay the step in all inserted copies, and in a Vᵢ it is unchanged. Both orders delete the same visits. The head step deletes its initial push and pop and the lookups through that binding. The internal step deletes its own visits in the original calculation, distributed over the individual copies for N. With fresh binders these sets are disjoint. A discarded N has no visits to replay. A lookup of z inside M is still a lookup of that binding after any internal copying until the head step fires. This checks the time labels as well as the terms. Iterate the interchange.
+
+If the given reduction stopped before the head step, append it. All its intervals survive except possibly one beginning at that head push. Such an interval was present already at the start. No preliminary internal step could have added it, since any new interval would start after the push of a contracted internal redex, and those pushes all come after the head push. Apply induction after taking the head step first. This proves the common comparison. On the resulting single sequence, successive interval families refine as above, proving the cut lemma.
+
+### 15.3 Two readings of a copy
+
+Consider paths
+
+    B : X →* U,                  A : X →* R,                              (44)
+
+and a specified occurrence of the closed U in R. Suppose the run of R first enters it after a finite exterior calculation with k ≥ 1 pending arguments. No property of these arguments is required. B also denotes its inverse word map. Write L for the inverse word map of A restricted to the specified copy of U. Let a be the word in X expanding the exterior calculation by A, **excluding** the first visit to U. Thus a has nonnegative prefixes and balance k. Let p be the isolated run on U, finite through its first display, or infinite.
+
+For every prefix v of p both
+
+    B(v),                    a L(v)                                      (45)
+
+are prefixes of the run of X. Indeed at the copy the isolated calculation is unchanged until the first display, which pops instead. U is closed, and the extra stack is untouched until that pop. Subterm positions on both readings are literal positions of U. The two lengths in (45) cannot agree, since the balances differ by k. At the empty prefix the first word is shorter. **Once the first is longer it stays longer.** Otherwise the first word at the prior prefix would end inside the next inverse word of L, at a height below the start of that word. This is impossible by the prefix property in §15.1.
+
+If p is finite, B(p) ends at the first display of X while a L(p) has not reached one, so the order changes. If p is infinite it never changes. Indeed after a proposed change choose a prefix v where the stack height of U is least over the remaining suffix, including that prefix. Every later position of X after a L(v) has height at least k plus that minimum by the same prefix property. This precludes B(v) ending later at that minimum.
+
+Thus X has a binder exactly when the order changes. In that case take the first changing visit u, preceded in p by v. For some nonempty words d and e in X we have literally
+
+    B(v) d = a L(v),        B(u) = d L(u) e,        balance(d) = k.         (46)
+
+In particular d has nonnegative prefixes. Put h equal to the stack height at v. Put M equal to the largest length of a B image of a position of U. Then k ≤ |d| < M. The finite overlap in (46) alone is insufficient. We will bound **when** it can occur.
+
+### 15.4 Bounding the pending stack
+
+Take the cut t = |a L(v)| in X. Its projected next visit on both paths is exactly u in the indicated readings, by (46). In B the cut is strictly inside the inverse word of u. In A it is just before that word. The lexical path inside the copy on A is the same as in B. Indeed prior to u only arguments created within U have been used since entry. Every push and lookup in this part has its corresponding visit in v with the same parent references inside U.
+
+For a right edge on this common path, let i,j now be the visit numbers in v of the saving push and the actual lookup. Write vₘ for the prefix through visit m. Applying (43) to B and A gives the intervals
+
+    [ |B(vᵢ)|, |B(vⱼ)| ],        [ |a L(vᵢ)|, |a L(vⱼ)| ].
+
+Both endpoints of the second are strictly later than their counterparts since the order has not yet changed. Therefore
+
+    |B(vⱼ)| ≤ |a L(vᵢ)|                                                   (47)
+
+by the cut lemma.
+
+Count the h pushes still pending after v. Write n(m) for the number of those made through visit m. In X through the cut, there are h+k pending pushes. Inverse expansion inserts only completed excursions and lookups, so in the reading by A exactly k+n(i) of these pushes occur by |a L(vᵢ)|. In the reading by B exactly n(j) occur by |B(vⱼ)|. Indeed all h still pending at |B(v)| stay pending through d, which never goes below its starting height. From (47) it follows that n(j)−n(i) ≤ k.
+
+Now traverse the lexical path to u from the root of U, measuring n just **before** each visit on the path. A binder body edge contributes zero. An operator edge contributes at most one. An operand edge contributes n(j)−n(i), since its saving push was popped before that lookup and is not one of the final h. These increments account for all h. Thus if the path has l left application edges and r right application edges, and U has maximum path length D in edges,
+
+    h ≤ l + k r ≤ k D.                                                     (48)
+
+The two projections need not keep the same terminal visit of X. Projecting the cut, including through a deleted lookup, is what allows (47).
+
+### 15.5 Bounding the exterior calculation too
+
+Define b₀ = M and bₛ₊₁ = M(bₛ+1). In the finite case,
+
+    |v| ≤ b_D,          |a L(v)| ≤ b_{D+1}.                               (49)
+
+A push is called unmatched in a prefix if it is still pending at its end. Write v as h blocks each ending at the next unmatched push, followed by a balanced tail. Each block starts at the previous boundary and consists of a balanced excursion, possibly empty or several excursions and lookups, followed by that push. Denote the suffix consisting of the last n blocks and the tail by Rₙ, for 0 ≤ n ≤ h. Inverse words preserve the unmatched pushes in order, each at the end of its own inverse word.
+
+In B(v) d = a L(v) the last k unmatched pushes are in d. Therefore L(R₀) is entirely in d and |R₀| ≤ M. For 1 ≤ n ≤ h, L(Rₙ) begins after at least h+k−n unmatched pushes. When n ≤ k this puts it after the h unmatched pushes of B(v), so its length is at most |B(R₀)|+|d|. This also holds if it begins after the last unmatched push of a but a itself has a balanced tail. When n > k it begins after the unmatched push numbered h−(n−k) in B(v), numbering from one. Thus in all cases
+
+    |Rₙ| ≤ |L(Rₙ)| ≤ M |R_max(0,n−k)| + M.
+
+Iterate from h, using (48). The first estimate in (49) follows since Rₕ is v. The second follows from (46). In particular the calculation **before** entering this copy, counted even in the expanded reading in X, is bounded solely from B and U. No assumption about the size or normalizability of the exterior calculation was used.
+
+### 15.6 The algorithm on P
+
+Take any finite join X →* R ←* G X by searching for a proof. Mark just the supplied X on the right. Track the residuals of this whole closed argument through every step, allowing internal steps and external copying or erasure.
+
+* If a mark supplies a binder to an exterior redex, X has an abstraction reduct. Run G y at fresh y. It must reach a binder or y with some arguments, since divergence persists on substitution whereas G X has a binder. Thus the answer is known.
+* Otherwise replace the marks by y, skipping internal steps. This gives G y →* T(y), where R is T with the remaining marked occurrences filled independently by closed reducts Uᵢ of X. The complete path Bᵢ from X to each Uᵢ is given by its history. An erased mark needs no path. If none remain, return zero.
+
+In the second case run T(y) with y rigid. If the answer is positive, it must reach a y with k ≥ 1 arguments by confluence and weak head factorization. All preceding visits occur before first entering the corresponding copy in R. Thus their number is at most the maximum of b_{D+1} from (49) over the remaining copies, using the left path to R for A. Allow one more visit to see y. A failure to get such a y by this **proved bound** gives zero.
+
+At such an exposure choose that occurrence i, compute a and L by A, and use its Bᵢ. Run Uᵢ through at most b_D+1 visits or through its first display if earlier. Return k if a prefix has the first reading in (45) longer, zero otherwise. This is exact by §§15.3–5. In particular a divergent input with a long temporary stack is covered. If desired, inspect only until reaching the display, a change, or a prefix with the second reading already longer than b_{D+1} in absolute length and no change so far.
+
+Each reported property is invariant under β by confluence and head factorization. The proof can be completely different after changing either representative. The procedure is uniform on P. No prior promise of a strict operator has been used.
+
+### 15.7 Normal pairs and the finite-count question
+
+If k > 0 is returned, write X →* λv.N. Run N with v rigid. It must reach a binder or v with some arguments. Otherwise substituting the first supplied argument and supplying the rest cannot give the binder of G X. Thus X =β I exactly at the bare v. This also gives the decision on **all** X with X X =β X, by taking G = λy.y y.
+
+To recognize a particular (λy.T(y), I) first require a positive answer and X =β I. Now G I =β I. Check G y against the prescribed finite tree one head and argument list at a time, visiting the children left to right in preorder. Reject at a mismatch. Each requested head is reached. Up to that test, replacing each preceding head y by I takes its first pending argument and leaves the rest pending. This is the actual traversal of G I, with the subcomputations at the requested nodes carried out before using any additional stack. A divergent next request would persist there. A preceding y with no pending argument could only be the last node, since all previous arities matched. Success proves G y =β T(y) at free y. The closed G must expose a binder before reaching y, so G itself reduces to λy.T(y) up to renaming, by confluence under this binder. This is not an η inference.
+
+For every total computable β-invariant choice on closed names, composing the classifier with g ↦ (g,choice(g)) gives a constant by the [waiting argument](marked-answers.md#2-what-a-classifier-can-see). Its value at the identity operator is zero. This includes every closed term giving a pointwise choice. In contrast (λy.y y,I) has value one. Every strict operator tested here already forces infinitely many classes by the open-head exclusion of §5, so the classifier is identically zero on **every** finite row. In particular the requested separator at a hypothetical two-class F does not follow from the existence of this bit on P. A sufficient further step is a computable β-invariant assignment on P to new valid pairs with this test positive on (F,B) and zero on a choice pair. Here B denotes the extra fixed class. Its existence is not assumed.
+
+### 15.8 Two controls on the timing test
+
+**Every right edge can contribute k.** For k ≥ 1 write W for k copies of I supplied in order, P = λx.x W and Pʲ V for iteration. For j ≥ 1 put U = Pʲ I and X = P U. Take A empty, comparing the occurrence U in X against B reducing just the innermost P I to I. These give a fixed pair (P,X) since P I =β I and X =β I. On the right of the join just use B on the supplied X. The exterior opens one P, leaving k pending operands. Each successive P in U reaches its input through the operand edge with k more pending. The crossing is at the terminal I binder of U. Indeed up to that binder B leaves the visits unchanged while the A calculation has the extra block of one P. At that binder B expands the entire innermost P I calculation through its display, strictly passing the other reading. Here l = 0, r = j, h = jk. Contracting the outer P too on both arms gives the same stack height. The bound (48) cannot just omit the factor k or the right edges.
+
+**Even a visited overlap is insufficient.** Put
+
+    Q = λw.I w,      H = λd p q.p ((d d q q) (d d q q)),
+    X = (λx.H H (λw.(x I) w) x) Q,       U = H H Q Q.
+
+On B take the outer step, then reduce Q I to I inside the binder by two steps. On A continue from U by the three setup steps and the two identity steps to U U. Thus X is an idempotent and a zero by repeated head unfolding of U. At the I binder u in the **first** Q argument of U the L word is just the old I binder of the Q supplied to X. It occurs in B(u) after four visits of net balance one, with nonempty remainder of balance minus one. Indeed the contraction of Q I in B uses that very binder to consume I. In the calculation on U this site u is visited, since H calls p. Yet its overlap is not synchronized as in the first equation of (46). This rules out deciding by just a position match, a height shift and evidence that the position is executed.
