@@ -58,18 +58,30 @@ both histories. A seed cannot contain a wait or another seed since its proper
 subterms are normal. A wait cannot coincide with a seed, which reaches a binder.
 Hence only two seed marks may overlap, and then exactly.
 
-At a left generation g use λp f.f (F^(m−1−g) U), starting at g = 0.
-At a right generation h use the analogous replacement with r,h,V.
-Take depths greater than all generations used. Each own step replays since
-R z Q = F z openly. Exterior steps replay by substitution. At a position
-marked on just one side, the other side uses λp f.f b = Z. At a shared
+Here is the replay induction. Let H(z) = λp f.f z and take depths greater
+than all generations used. Along the left path replace each marked wait
+reduct by X and each marked literal Z of generation g by H(F^(m−1−g) U),
+starting at g = 0. At every stage the result equals P(X,Fᵐ U) by β.
+Initially use H(z) I R Q = F z openly. A step inside a wait disappears.
+The only step within Z replaces it by H(Z I R Q) with the inner Z at g+1,
+so the same open equation proves the induction step. After this contraction
+only that inner Z carries the mark, even in a partially applied frame.
+Every other contraction is exterior since no marked term is a binder.
+Replacement commutes with its capture-free substitution, copying the same
+generation to each copy or deleting it. Indeed each mark is closed and
+binders are renamed away from the fresh variables before replacement.
+The right path has the same induction with r,V and no wait substitution.
+
+Cut out the union of residual positions in the common term. At a seed
+position marked on just one side, the other side uses H(b) = Z. At a shared
 position use one slot z under λp f.f z. Its left input is F^(m−1−g) U
 and its right input F^(r−1−h) V. These may differ. Even b = F b allows
 generations 1 and 0 to meet. This is why we use a step between two evaluations.
-Abstract the operands under these wrappers and the surviving wait positions.
-For waits use X on the left and w on the right, restoring the latter by
-reduction. This gives exactly the claimed step, even with unmarked occurrences
-in either program.
+Insert H(z) at each seed hole and a variable at each wait hole, using fresh
+variables per position. Abstract them all to get one closed program. For
+waits use X on the left and w on the right, restoring each right residual
+by reduction. Both evaluations now give the induction results, even with
+unmarked occurrences elsewhere in either program.
 
 ## Blocking the two boundary segments
 
