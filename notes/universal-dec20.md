@@ -17,8 +17,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§16](#16-what-remains-of-the-test-after-a-change-of-names) tests changing the names of solutions. Even simulating unary operations at two points forces a restriction. If a finite row has both kinds of image, F acts as identity on all the codes and joint application fails at a specific triple.
 * [§17](#17-which-operations-can-act-on-a-family-of-histories) constructs complete histories on codes of arbitrary closed labels. The closed operations total on these labels give only constants and projections. The two-axis expressions determine their entire support even with repetitions, but miss every fixed class under finite exhaustion.
 * [§§18–19](#18-histories-given-by-one-closed-program-at-each-level) treat λ-terms on the actual inputs. Every program nonconstant on an exhaustive two-class table misses the fixed set on the histories. A separate absorption condition suffices to exclude the proposed classifier on P for high powers. At F itself one additional test remains.
+* [§§20–22](#20-two-histories-suffice-to-protect-the-whole-theory) reduce three theory tests to two at a tagged answer. For any distinct fixed pair, two independent paths admit a new four-arrow obstruction. Across separate columns, all fourteen mixed outputs in the symmetric test have disjoint forward components.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, ten auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -1732,3 +1733,224 @@ Here is why one extra equality can carry no information. Consider the attempted 
 where M has the open power axes at b and d ≥ 1. The intention was to force a useful q by assigning the first history and the second terminal in different ways. In fact there are a computable F-history pᵢ and a computable family Hⱼ = λu.F(Hⱼ₊₁ u) for which (67) fails simultaneously at **every** Q,q,d,M,i,j of this kind. This holds as soon as F has a different answer a, even with infinitely many fixed classes.
 
 Use independent columns and check certificates for (67) and the axes at stages beyond both indices. Give the ordinary instructions until a first hit. At that hit assign the p terminal a and the H terminal K b. Earlier slots now give a and Hⱼ u = b respectively. The two sides of (67) are a and b, impossible. Thus all instructions continue. For a concrete control use the infinite-count injection of [Closed replacements](closed-replacements.md), with the tagged family and the distinct protected answer there. Its b is the common tagged answer of that construction. The argument for failure is independent of any classifier. This is why (65) uses a **single** history entry in both tests.
+
+## 20. Two histories suffice to protect the whole theory
+
+This section concerns one-step changes and their finite paths, including arbitrary programs between them. There are two distinct claims.
+
+* For a tagged fixed answer b and **any** different fixed a, two probes suffice in the [three-test theorem](joint-seeds.md#3-both-directions-and-three-tests). In fact there are two computable histories with every entry of one below a and b, every entry of the other above both, and **no** path from a to b even using the whole compatible preorder so generated. The two histories can be chosen simultaneously for a finite list. The preorder is considered separately for each pair.
+* For **arbitrary distinct closed a,b**, two independent probes can block even single moves from one common input to a,b, or from a,b to one common output. A tag is not needed at that length. We do not prove the unbounded path assertion here for an arbitrary pair.
+
+### 20.1 The two replies
+
+Call a relation compatible if it is reflexive and preserved by application. Write [D] for the least such relation containing a list of directed pairs D. Its elements are the results of applying a common closed program, of arbitrary finite arity, to the sources and the targets of finitely many entries in D. Allow constants. Indeed the resulting relation is closed under pointwise application and every such evaluation preserves any compatible relation containing D. A star denotes reflexive transitive closure. It stays compatible, by padding paths with constant steps. Write
+
+    Kₜ = [a → t, b → t],      x Kₜ y   iff   E(a,b) = x, E(t,t) = y      (68)
+
+for some closed binary E, with equality throughout in β. In particular if a,b precede t in a compatible relation, it contains Kₜ. If t precedes a,b, the relation contains the converse of Kₜ.
+
+**Input.** Suppose some w gives an order ≤ = K_w* with a ≰ b. Here and below an order may be a preorder. This is the conclusion of [Joint seeds §2](joint-seeds.md#2-a-pin-excluding-every-directed-path) for the tagged b of that note and any other a fixed by the same F. There is no need for finite count in that input.
+
+**Claim.** There are closed u₀,v₀ such that no closed z satisfies
+
+    z K_{u₀}* a,                z K_{v₀}* b.                              (69)
+
+If a,b have no common lower bound in ≤, use u₀ = v₀ = w. Otherwise choose one common lower bound c. Use u₀ = c and v₀ = w. Then every step of K_c runs **backwards** in ≤. So (69) would give a ≤ z ≤ b, a contradiction. This choice need not be effective. Only the two chosen finite texts are needed.
+
+### 20.2 Exchanging steps
+
+Use two different clean waits u,v searching for a finite certificate of (69) at their own texts, with the two replies just chosen. Include the test for equality of their texts in β, replying with distinct numerals if it fires. The searches use the [usual common first event](diagonal-chains.md#2-extending-two-equations-at-once). A certificate would survive the replies and is impossible. Hence both are permanent zeros. In particular there is no (69) at u,v.
+
+Consider a path whose permitted steps are **forward** Kᵥ or **backward** Kᵤ. An adjacent forward then backward pair
+
+    x = P(a,b),            P(v,v) = Q(u,u),          Q(a,b) = z
+
+can be exchanged for a backward then forward pair. Use the disjoint marks at the middle equation to get
+
+    M(X,Y,u,u) = P(X,Y),              M(v,v,U,V) = Q(U,V)
+
+with the indicated variables free. This is the [disjoint-wait exchange](joint-seeds.md#3-both-directions-and-three-tests). At a clean join opposite marked operators can neither coincide nor nest. Each path replays by replacing its marks and restoring the other marks. The two steps through M(a,b,a,b) have the desired order, with Kᵤ first and Kᵥ last. Only the **supplied** occurrences need marking. Extra occurrences of any wait in the programs may remain unmarked.
+
+Each exchange lowers the number of forward-before-backward pairs. After finitely many exchanges a path from a to b would have an initial backward segment and a final forward segment. Their meeting point z satisfies (69), including when one segment is empty. This proves
+
+    a does not precede b in [u → a, u → b, a → v, b → v]*.               (70)
+
+Indeed each single use of the union splits into the two kinds of moves by changing the corresponding arguments in succession. The star allows any finite number of such steps.
+
+For every x Kᵤ y with x Kᵥ y we have both directions in (70). The mutual part of a compatible preorder is a theory, an equivalence respecting application. Thus **the theory generated by all equations passing both tests** still separates a,b. Even allowing unrelated intermediate values, arbitrary postprocessing and both directions of equations is safe. A single probe never suffices for this assertion. Its theory always contains a = t = b by the two projections. The two-probe conclusion replaces the third probe used in Joint seeds §3 by the choice in §20.1. The proof still relies on the one-sided result of §2 of that note.
+
+The [author checks](../reviews/universal-dec20.md#targeted-lean-questions) include a Lean test of the two replies and the exchange induction as abstract relation arguments. The marked λβ steps are paper arguments.
+
+### 20.3 Whole histories and independent columns
+
+One can have countably many columns such that **any two disjoint sets of columns in either order** work in (70). To start, prescribe two replies from §20.1 for every pair of anchors on a fixed finite list meeting its input. At countably many jointly distinct waits search for any violation of (69) using a finite set of indices for the first argument and a disjoint finite set for the second. Here take the respective K relations generated by **all** the indicated arrows on each side. At a hit for one pair of anchors reply identically within each set, with the respective texts of §20.1. As before, also test for equality of two different wait classes. The first event is impossible. At permanent waiting the exchange proof applies to any two disjoint sets of columns. An exchange merely uses a list of separate marks on each side. A path can involve only finitely many indices. This gives closed terms with computably available names. No list of all fixed answers needs to be computed.
+
+For the history version suppose F fixes the listed anchors. Give column j the levels t(j,i), i ≥ 0, with
+
+    t(j,i) = F(t(j,i+1)).
+
+Schedule every proposed finite violation of (70), using arbitrary entries in the two disjoint groups for u and v, at a stage n at least as large as its levels. In an ordinary stage use the history instructions. At a first valid violation prescribe at n the corresponding terms from the preceding paragraph. At every earlier used level i the entry is now F^(n−i) of the reply. Every resulting edge respects the order from the two replies, because F fixes both anchors. This contradicts validity of the violation. So every column is an actual complete computable history with the asserted property. These entries need not be zeros.
+
+The same proof allows closed unary operators H(j,i) = λx.F(H(j,i+1) x) with **all** closed applications H(j,i) r in the indicated column. On a hit at n reply with a constant operator in each affected column. The certificates mention only finitely many applications. This variant can include the single-column tests of §18, replying to their hits only in the affected column. Other slots follow the usual instruction up to the first event. The argument also allows different computable maps at each step and column provided each fixes the designated anchors. The order at a given split of columns contains **all** finite paths through terms in the ambient closed algebra, with no restriction on which programs are used.
+
+For instance take an arbitrary set of pairs of columns forming a bipartite graph. For each equation require tests at the ends of **some** edge, using arbitrary levels and arguments. Use the same split of the graph throughout, with an arbitrary choice of edge for each equation. Then all these equations together still generate a theory separating a,b. Only one split is needed, with no computability assumption on that split. This proof does not handle arbitrary nonbipartite graphs. The same argument allows a family of larger sets with a common two-colouring meeting every set in both colours.
+
+The [independent split check](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7884446919) gives two useful necessary conditions for a finite proof of a = b from such equations. Pair supports must contain an odd cycle. On 2r−1 columns, if every support has size at least r, **every** r-set must occur. Indeed colour any chosen r-set red and its complement blue. Only the chosen set can be monochromatic among allowed supports. These are limits on a proof, with no converse.
+
+### 20.4 Single changes without tags
+
+Now take arbitrary different closed a,b. For two **independent** probes u,v the four arrows
+
+    a → v,   b → v,   u → a,    u → b                                      (71)
+
+need not give a → b in one step of the generated compatible relation. Here no stars are allowed.
+
+Indeed suppose they did for all u,v. At u = v = t choose a witness C with
+
+    C(a,b,t,t) = a,             C(t,t,a,b) = b.
+
+Let c = C(a,b,a,b). Then c Kₜ a and c Kₜ b. Use the hypothesis again with u = c and v = t. Now all four generators are in Kₜ itself, giving a Kₜ b. This cannot hold for all t by [the first step of the pin proof](joint-seeds.md#first-exclude-length-one), which uses just the adjacent tests. To check the implication directly, take E with E(a,b) = a and E(s,s) = b at any s. Take D satisfying these tests at E(s,b). Then D(E(x,b),E(s,y)) returns a at (a,s) and b at (s,b), impossible for some s. This proves the claim.
+
+There are u,v admitting **no common output** z with a Kᵥ z and b Kᵤ z. Use independent clean waits for u,v excluding a single step using (71), with the failed pair just obtained as reply. A common output would give the disjoint marked join of §20.2. That same M takes (a,b,u,u) to a and (v,v,a,b) to b, the forbidden step.
+
+There are also u,v admitting **no common input** z with z Kᵤ a and z Kᵥ b. If every pair admits such an input, taking the two probes equal to s gives cₛ Kₛ a,b, where this notation requires both comparisons. Thus K_{cₛ} lies in the converse of Kₛ. For any v,u use the alleged common input at cᵥ,cᵤ. It gives a Kᵥ z and b Kᵤ z. This contradicts the preceding paragraph.
+
+We can impose all the exclusions at once on two different probes, for either order and a finite menu of pairs a,b. Each failure to exclude has a finite positive witness. Use its own pair of missed terms on a hit. This extends to disjoint groups of columns by the replies of §20.3, without assuming a canonical presentation of either endpoint. The passage to histories requires that both anchors be fixed. With just one probe t there is always the common output t. We have not shown that the symmetric version of (71), with u = v, fails for every different pair a,b at some t.
+
+## 21. The symmetric test and actual return to the fixed set
+
+The goal is to get **F-solutions**. Disjoint trajectories could miss all of them. This section tests the four inputs from [Product paths §2](product-paths.md#2-what-happens-to-paths), including the cases where one might try to return a mixed value to a fixed class. It removes the need to infer nonreturn by assuming all intermediate results already lie in a given table.
+
+### 21.1 All proper intermediate values
+
+Let S be any finite set of different closed fixed classes of F with at least two elements. Fix a,b in S forming a minimal ordered pair as in §18.5. With a single new family of histories as in §18 write p for **any entry** at any level and label. We can require the following.
+
+For every proper subset of the four arrows
+
+    a → p,       p → b,       b → p,       p → a                           (72)
+
+the generated compatible relation is diagonal on S. This even holds if every individual arrow can use an independent entry from the entire family. There is **no transitive closure** in this assertion.
+
+To see this, first consider a single t in place of p. Fix one omitted arrow and any distinct c,d in S. Suppose the remaining arrows gave c → d at every t. If a → t or t → b is missing, choose t equal to a or b to leave just b → a apart from identities. Explicitly use b for the first omission and a for the second. If b → t or t → a is missing, use a or b respectively to leave a → b. Thus a unary program maps the indicated oriented pair to c,d. Minimality also holds with both coordinates reversed. Postcompose at **every** t with one reverse program. This contradicts [the single omission results](product-paths.md#2-what-happens-to-paths) at a,b or b,a, since the list of four arrows is symmetric under exchanging the endpoints. Hence each of the finitely many tests has a missed t. On a first certified hit in a history, use that t as the single terminal value. Every earlier entry used by the certificate is then a power of F on t. The surviving arrow types at t produce the same arrows at those entries since F fixes the anchors. This gives the forbidden hit. The family can also satisfy the tests in §§18 and 20 on their respective hypotheses.
+
+In particular suppose a closed C has
+
+    C(a,p,b,p) = a,           C(p,b,p,a) = b.                             (73)
+
+Form all sixteen inputs by independently choosing in each place between these two rows. **Every one of the fourteen proper intermediate values misses S at every nonnegative forward time.** Otherwise postcompose C with the corresponding power of F. The step from the first row to the intermediate uses at most three arrows of (72). So does the step from there to the second row. The first forces the returned value to be a, the second b. The proof works also for a list of steps using only the four types with repetitions, provided the two portions of the list each omit some type. It does not apply to paths on which every portion may use all four types.
+
+If S exhausts the fixed set this excludes every fixed hit. No such exclusion of unlisted solutions is claimed for a mere finite subset. With S of size two the minimality requirement is automatic. Neither (73) nor a method of choosing its witness by a closed term is assumed.
+
+### 21.2 Two kinds of values across columns
+
+With different columns as in §20 take arbitrary witnesses C of (73) at their own entries p, even allowing different witnesses at one p. The two values
+
+    d = C(p,p,p,p),                c = C(a,b,b,a)                          (74)
+
+satisfy a Kₚ d, b Kₚ d and c Kₚ a, c Kₚ b. In different columns the sets of possible d values cannot meet each other under any forward F iterates, and neither can the sets of possible c values. For d use the common-output exclusion of §20.4, for c its common-input exclusion. Each of the images can even be taken by an arbitrary program fixing both endpoints.
+
+Here is the precise stronger statement with four sets. Form the values x with a Kₚ x, those with b Kₚ x, those with x Kₚ a and those with x Kₚ b. In each comparison different p in the **same column** can be covered by taking K generated by all incoming arrows in that column. For two different columns the first set from one misses the second from the other, and the third misses the fourth. This permits one-sided observers, fixing just the respective indicated endpoint. There is no assertion that all four sets are pairwise disjoint. For example d belongs to the first two and c to the last two.
+
+We can also keep the two kinds of values in (74) apart within a **single** column, indeed over all columns together. If some t admits no witness in (73), exclude every (73) by replying with t. A witness using an earlier power of t would give one at t by applying that power to the four inputs. Otherwise choose t with a Kₜ b false as in §20.4. At a first certified meeting x of the two kinds, replying with t gives
+
+    a Kₜ x,    b Kₜ x,    x Kₜ a,    x Kₜ b.
+
+This also works with the stated postprocessing, since every earlier entry is a power of t. Now a witness of (73) at **x** combines these four edges to give a Kₜ b. This is impossible. The argument uses just one step of Kₜ. In particular it requires no tag or decision of which alternative holds.
+
+### 21.3 What (62) excludes
+
+For **any** different fixed a,b, not necessarily minimal, condition (62) makes (73) fail at some p. Use the history which excludes a → b upon omission of b → p, by the same first-hit proof using just the three-arrow test. A proposed witness in (73) satisfies C(a,p,b,p) = a. Apply (62) to the third slot, using the very history beginning at p. This gives C(a,p,p,p) = a. The comparison with the second row now uses only a → p, p → b and p → a, impossible. Thus even a nonuniform witness for every p would refute (62). This excludes the symmetric test in particular at the two classes of [Closed replacements](closed-replacements.md) satisfying that hypothesis.
+
+Conversely, if for **every** t there is a witness in (73), choose the entries in §21.1 with S = {a,b}. At each such entry the third-slot program sends b to a but sends that entry outside both chosen classes at **every** forward time. The analogous fourth-slot change in the second row, replacing the last a there by p, gives a failure with the anchors reversed. These conclusions require no ability to recognize missing witnesses on arbitrary inputs. They are consistent with (62) failing without providing any further solution.
+
+## 22. Independent instructions for the two paths
+
+The previous argument restricted the *returned* values to a finite fixed set with a minimal pair. The obstruction here works for **any** pair, even when the objects one tries to return to are entire forward components containing no fixed class. This matters when testing a period instead of fixedness. No bound on the syntax of the witnesses is imposed.
+
+### 22.1 A split four-arrow test
+
+For any two distinct closed classes a,b there exist t,r with
+
+    a  ↛  b   in   [a → t, t → b, b → r, r → a].                        (75)
+
+This is a statement about the relation itself. Its square already contains a → b. It does **not** prescribe t = r. The distinction allows us to give the two paths different instructions.
+
+Say T passes at (t,r) if
+
+    T(a,t,b,r) = a,             T(t,b,r,a) = b.
+
+Assume every pair passes. Following [the four waits argument](selector-blocks.md#1-four-waiting-programs), let four joint waits t,r,v,w search for T,U,V,W passing respectively at
+
+    (t,r),   (r,t),   (v,w),   (w,v).
+
+They require just the eight closed conversion proofs. Use Church pairs with projections z₁,z₂. With one fixed point combinator Θ set
+
+    H(z) = V(z₁,b,z₂,a),       K(z) = W(a,z₂,b,z₁),
+    P(i,j) = Θ(λz.⟨T(i,H(z),j,K(z)), U(K(z),j,H(z),i)⟩),
+    X = P(a,b),                Z = P(t,r).
+
+Use the original wait texts in these expressions. On success prescribe
+
+    t = H(X),    r = K(X),     v = Z₁,     w = Z₂.                        (76)
+
+Success is guaranteed by the assumption on all pairs. The numerical self-reference is only to print the finite syntax for these replies. No call has to evaluate its own answer before replying.
+
+1. Unfold X. Its first coordinate is T(a,t,b,r) = a. The second is U(r,b,t,a) = b.
+2. Independently H(Z) = V(v,b,w,a) = b and K(Z) = W(a,w,b,v) = a. Unfolding Z now gives T(t,b,r,a) = b and U(a,r,b,t) = a. Thus v = b and w = a.
+3. Therefore t = V(a,b,b,a) = V(a,v,b,w) = a. Likewise r = W(a,b,b,a) = W(w,b,v,a) = b.
+4. The two parameter pairs of P are equal. Hence X = Z by congruence, contradicting their first coordinates.
+
+There is no uniqueness assertion for solutions of the two simultaneous equations. The **same closed P** at both inputs is essential. The [tenth temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) checks these algebraic steps, taking the four successful tests, the two unfoldings and (76) as hypotheses. It makes no assertion about the search. In this proof identifying the two pins in each test would require t = r after step 3 as well. One cannot issue the four replies under that restriction.
+
+As in §20, any one failed pair gives two clean zeros failing the test by a fresh search for success on their own texts. Equally, we can forbid a → b when the four types in (75) use arbitrary entries of two disjoint groups of history columns, one group for t, one for r. On a first hit reply with the failed pair, repeated within groups. This time a **single** step can use many indices even in the same role. Earlier slots are powers of the respective reply. Applying those powers to the generating arrows is legitimate since F fixes a,b.
+
+### 22.2 The sets of possible outputs
+
+Here F is any closed operator fixing different classes a,b. Define D(p) using a single closed p. For every C satisfying (73), take any proper intermediate of its two rows and allow any closed postprocessing J with J a = a, J b = b. D(p) consists of all the resulting classes. Arbitrary nonnegative forward powers are included. By a proper intermediate we mean changing some nonempty proper subset of the four positions **by index**. We do not require the intermediate row to be different at the chosen p. In particular the definition still makes sense at p = a,b.
+
+**Theorem.** There are countably many complete computable F-history columns such that, writing p,q for entries,
+
+    a,b ∉ D(p),              D(p) ∩ D(q) = ∅  for different columns.      (77)
+
+All levels and arbitrary labels in the version with H operators are allowed. This includes any witnesses at p and q, even with different choices of the intermediate positions and different postprocessing. No hypothesis about a tagged class or the number of solutions is used.
+
+For the first conclusion apply §21.1 with S = {a,b}, absorbing J into C. If (73) fails somewhere we may arrange D empty throughout, as in §21.2. Otherwise assume (73) at every pin.
+
+Number the changes from the first row of (73) to the second by 1,2,3,4 in order. When p = a only positions 2,3 can change the value. When p = b only 1,4 can do so. Thus **ten** proper intermediates specialize to an endpoint at one of those two choices. At a proposed meeting across columns choose that endpoint specialization for one such intermediate. Give the other column a missed pin for the test forcing its intermediate to miss this endpoint. More explicitly the latter test uses the arrows from the other intermediate to the second row if the endpoint is a, and from the first row to that intermediate if it is b. These are proper subsets of (72) and the observer J preserves the endpoints. The reply forces a forbidden step on that side. Earlier slots in the specialized column still give the same endpoint.
+
+Four patterns remain. Write R(p) = [a → p, p → b]. For each of them, **both** a and b have an edge to the returned x in the indicated relation L(p).
+
+| Changed positions | Intermediate row | L(p) |
+| --- | --- | --- |
+| 1,3 | p,p,p,p | Kₚ |
+| 2,4 | a,b,b,a | converse of Kₚ |
+| 1,2 | p,b,b,p | R(p) |
+| 3,4 | a,p,p,a | converse of R(p) |
+
+Indeed compare each endpoint row directly to the indicated row using the common program J after C. Let the other column have relation N(q). A meeting at x puts all four arrows a ↔ x ↔ b in the compatible relation generated by L(p) and the **converse** of N(q). Apply (73) at x. We get a → b in that relation, with no use of transitivity.
+
+* If the patterns differ, reply with a common t. The union of the two lists of generators then omits at least one of (72), because each list chooses one direction at a and one at b and the second list is reversed. Choose t excluding that proper subset.
+* For the same pattern in the first two rows, use (71) with the appropriate order of the two replies.
+* For the same pattern in the last two rows use (75), again in the appropriate order.
+
+In every case the generating edges after specialization belong to the failed relation. This works even if the two earlier entries were different powers of one common reply. The term at the meeting and a witness for (73) there need not be found before replying. Only the two original witnesses and the meeting are checked. The universal hypothesis is then used at the actual meeting in β. This proves (77) by the simultaneous first-event construction. All choices involve finitely many missed tests. We have no decision procedure for the universal hypothesis.
+
+### 22.3 Consequences for periods
+
+The sets in (77) are closed under F. If x,y come from different columns, no forward iterates of x,y can agree, even at different times. More generally no images under programs each fixing a,b can agree. Here are consequences with distinct quantifiers.
+
+* Given **any finite list of forward components**, we can avoid the whole list in every column. At most one column can meet each component. Omit the finitely many affected indices. This choice need not be uniform in the list. In particular under finite exhaustion all fourteen intermediates miss every fixed class, **for any two different fixed anchors**. If Fᵏ has finite fixed count we can exclude every eventual period dividing k.
+* If every closed p admits even one witness with one proper intermediate reaching an F-fixed point, then F has countably infinitely many fixed classes. It suffices to require this for the starts of all computable histories. The witnesses need not be uniform. Given the columns, finite positive proofs can be enumerated to extract the solutions successively.
+* If only eventual repetition is guaranteed, the same reasoning gives infinitely many **different periodic orbits**. With a common bound k on the periods, F raised to the factorial of k has infinitely many fixed classes. Neither conclusion here implies that our extracted points are fixed by F. A finite list of its fixed classes can be omitted before making the extraction.
+
+The question left by this test is why a witness and an actual fixed return should exist. A uniform procedure that merely finds one point of **some** positive period would not answer it.
+
+### 22.4 Decoding the column of a return
+
+Suppose (73) does hold for every p. One can make the following stronger test on arbitrary β-classes as labels, with the syntax implementation of §17.2. This adds a **necessary condition on any periodic returns**, including nonuniform ones. In each of the four relations of the table in §22.2 use all entries of the column of the given label at once. For example, R now has the edges a → hᵢ(u) and hᵢ(u) → b at all i. Call an output admitted for u if it is in any D(hᵢ(u)) or if both a and b have arrows to it in any **one** of those four relations. In particular hᵢ(u) itself is admitted, by K.
+
+No admitted value can be either endpoint. For the four enlarged relations forbid both directions between the endpoints by choosing a missed term for each proper subset, as in §21.1. Any two different columns still give disjoint sets. For a potential meeting involving a value given by two incoming arrows, use these two arrows directly in the table argument. If the other value is from one of the ten endpoint specializations, exclude the resulting endpoint by the same missed term. All these proofs use only finitely many indices. Test proposed meetings of different current label groups in §17.2, returning the required terms by group. Unequal β-classes remain in different groups. Equal labels eventually merge, giving equal entries at every level.
+
+Thus there is a partial computable map on names, total on the union of the admitted sets, returning the **input label up to β**, invariant up to β. Simply enumerate the positive certificates. It works with arbitrary unmarked constants and arbitrary closed labels, including unsolvables. The admitted sets are also preserved by any program permuting a,b. In the D case allow such a final program already in the definition. For an endpoint specialization its permutation of the two endpoints is known by two supplied conversion proofs. In a comparison excluding an endpoint, undo this permutation by another application of that same program before using the missed pin. In the two-arrow case the permutation leaves both arrows available.
+
+In particular if some admitted value for every label eventually repeats, this map on names already sends the **periodic** admitted values onto the whole closed β quotient. Advance each value to a periodic one by applying F. The same conclusion with fixed values requires actual eventual fixedness. Neither a closed decoding program nor a β-invariant choice of a particular periodic output for a label follows from this search.
