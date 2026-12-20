@@ -93,13 +93,21 @@ In the overlay use the surviving operators with their immediate arguments. The o
 * For (77), at a proposed meeting both witnesses must refer to the **same** result only after the allowed postprocessing. The proof uses no cancellation of observers. For two balanced patterns one must reverse the second set of arrows. Equal patterns then give **all** arrows at a common pin. This is why the split test needs different replies. In this case the proof uses the hypothesis that (73) holds at every point, even the result of the meeting after replying. When it fails somewhere, a separate construction excludes all witnesses.
 * Omitting finitely many indices requires no membership test. A class in a forward component of an entry need never be an actual entry. Only a common future is needed. A computable list of even infinitely many pairwise disjoint orbits can consist entirely of proper cycles. The label search in §22.4 uses syntax and positive proofs and is not an elimination rule inside a closed term.
 
+**Frames and the two mixed tests, §§23–24.** I checked the generators and the traversal order against [Meeting prefix §1](../notes/meeting-prefix.md#1-a-tag-with-a-known-origin), including the extra D argument and the second recursive r. The moving pair uses q as actual data. It does not enumerate valid operators by syntax or assume that the other outputs of A(q) have finite count.
+
+* A wrapper alone is insufficient to recover r. The negative control substitutes λu.r I into a stage without the explicit name arguments. The wrapper taken at Ω then reduces to r I, but the substituted function is different from r. In the actual list it would still have to reduce to r in operand three. Lifting only through a prefix λr.r D is sufficient when testing the shape of the auxiliary solution. Assuming every auxiliary solution is already a frame would have left a gap.
+* For (80a) one must also check the terminal Ω r. At a one-argument stop the tail operand is a zero, so cannot normalize to the right half of Ω. An unrestricted argument inside a different zero would require its own check. At a four-argument stop compare the second operand with g, not the operator binder count alone. At a six-argument stop use the unchanged index t₀ and third operand. The split has to occur before either free list end. Every positive power d allows actual programs already landing in the preceding image.
+* Linking only the enumerated Y and the reference in (82) gives an equality **after one F**. To remove it without assuming injectivity, use the separate certificate of the peeled program and its own link. At a raw source the installed F must be syntactically present before interpreting any data. Replacing it by a β-equal decoder would invalidate the stated minimum-display argument.
+* For Wₘ(y) confluence alone would allow an arbitrarily late reduct in the old operand. Use the cofinal waves from the other side, then factor to the exact displayed target. The variable y can carry copies of any generator or the whole controller. They do not affect the literal four-argument stop. The proof permits a new reduct of y in the terminal. The four-step test includes y with a self-loop, free names and a binder with an ambient name.
+* The periodic bit uses the [s shift](../notes/seed-recognition.md#reading-the-bound) and the [early payloads](../notes/nested-cuts.md#4-all-earlier-operands-at-once). A late β-equal predecessor need not retain any particular short forward display. An s obtained by proof search need not be least. There is no upper bound on the cost of the computation in the tests below. They do not implement the periodic decision or the self-referential schedule of the original candidate.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -125,6 +133,7 @@ done
 | [histories.py](../experiments/universal-dec20/histories.py) | 1,048,576 cut checks on 4,096 graphs giving 355 preorders. 216,480 slot tests over 216 three-step merge schedules. Six admissible gates on a,b,p. The ternary programs of §18.4 passed all 13,720 comparisons, the unit all 196. Nine accepted bit patterns on the two assignment comparisons and three independent-reply tests. |
 | [overlap.py](../experiments/universal-dec20/overlap.py) | All 65,812 two-symbol tables of arities one through four, and all 19,683 three-symbol binary tables. The open range construction passed 64 two-source tests and 64 wrong-source controls. All 2,198 contractions agreed with the named check. |
 | [split.py](../experiments/universal-dec20/split.py) | Congruence on the 16 ground equations forced equality. Deleting any one, using independent selectors or crossing the last replies no longer did so. Checked all 15 proper arrow sets and 196 ordered pairs of mixed patterns. Of these 180 use endpoint substitution, 12 a common reply, two (71) and two (75). |
+| [frames.py](../experiments/universal-dec20/frames.py) | 1,592 individual contractions replayed with two independent substitutions. 7 moving pairs and 3 small Church codes. 45 each of six-, four- and one-argument stops, 15 front/back pairs, 12 open or closed axes on guarded constant prints. 100 four-step returns for m from 1 to 5, including 25 constant specializations. 9 guards and 9 broken controls. The 16 logical rows leave one false hit for each of four single-premise omissions. |
 
 For the 65,804 nonconstant Boolean tables the two choices of baseline gave 65,804 direct reverses and 65,804 exchanges. There were 65,796 baseline tests with equal diagonal values. On three symbols we used the preorder generated by the one-variable sections, including the diagonal. Of 19,680 nonconstant tables, 534 were constant on each minimal pair, 192 lacked any reverse in this test and 96 of those had constant diagonal. An initial check wrongly expected the missing reverse alone to force a constant diagonal. The table returning 1 for first input 2 and 0 otherwise already fails that expectation. The proof uses constant assignments at a **fixed hit** for this step. The longest strict chain had length two. For the example of §18.5, closure of constants and identity under the table gives just six unary maps.
 
@@ -155,6 +164,8 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 9. Do the two replies work under the order hypothesis in §20.1, and does exchange sort arbitrary finite paths? Yes. `TwoPins.fallback` used propext, Classical.choice and Quot.sound. `TwoPins.sort` and `TwoPins.finalTest` used no axioms. The first test had extra arguments on the induction hypotheses. The corrected test assumes the reversal property for a common lower bound and one square of exchange for every pair of adjacent steps. It does not verify the marked join or the existence of w. Source SHA-256 `37ce1581f2ff9ed16e6763164789b11f06f4386c12189e97543f9a9f0c818782`.
 10. Do the four tests, the replies in (76) and the two unfolds force a = b using a single P? Yes. `Circuit.collide` used no axioms. This used a pair type for the two projections of P and actual equality as the interpretation of equality of classes. No fixed point existence or numerical recursion theorem was tested. Source SHA-256 `8b028d67d87c9cb25e4a66e3a244dd21f5fbf90f390d9ec5eef9f192276936d7`.
 
+11. Do the stated image and frame tests exclude both mixed hits for every auxiliary solution, even without an initial frame assumption on it? Yes. `Mixed.both` assumes the image is inside the frame predicate, movement of that predicate from L(P,y) to L(X,y) for frame X, preservation of nondefault at L(X,S) and the split on two nondefault frames. `Mixed.allImages` uses injectivity and one eventual repetition to infer membership in every positive image. Both used no axioms. These checks do not verify the open lifts or the depth bound at the probe. Source SHA-256 `470e30bb3de1d8e210da7db6c628b13bbfcde47a5d267ad3879fddba42896065`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -168,6 +179,7 @@ c1ca3fbfb8ad88c038d6dbc46d46e4393e16a7be11fe07a33199104ba01363c8  experiments/un
 fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/universal-dec20/check.py
 b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/universal-dec20/cuts.py
 10d070beed1f9dd5bdc9d2a03d2049ed0dcd73c08820b875ed57a3293905d4ca  experiments/universal-dec20/delays.py
+2bcf205186f4c470f441fe884231b5bfdcee1f1f3ff17a235e5e9f28dcb03c08  experiments/universal-dec20/frames.py
 19ae771e19ee8d3c47f09a875eb4f5398606faa6892a41387e354d7439a9a0c4  experiments/universal-dec20/histories.py
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py
