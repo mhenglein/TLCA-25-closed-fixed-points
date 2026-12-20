@@ -40,7 +40,10 @@ closed programs by postcomposition. No commutation with F is needed.
 **Cₖ* Rᵏ = Rᵏ**, with the left path taken first and the star
 allowing arbitrary finite length. In particular Cₖ* ⊆ Rᵏ.
 
-It suffices to absorb one change. Take (1) and a padded walk
+Fix an arbitrary endpoint z. Suppose D(u,v) Cₖ c by (1) and
+c Rᵏ z. We must reach z directly in k steps from D(u,v).
+Compatibility alone takes us only to c. Write the **given suffix**
+from c to z as a padded walk
 
     c = P₁ B,    Pⱼ A = Pⱼ₊₁ B  (j < k),    Pₖ A = z.
 
@@ -75,8 +78,15 @@ nonwaiting value was assumed.
 Run the two paths to w in parallel, writing their vertices as uⱼ,vⱼ.
 At slot j change (uⱼ₋₁,vⱼ₋₁,B) to (uⱼ,vⱼ,A) in Lⱼ. Compatibility
 gives one R step from Dⱼ₋₁(uⱼ₋₁,vⱼ₋₁) to Dⱼ(uⱼ,vⱼ).
-The last value is Pₖ A = z. This proves absorption by induction on
-the number of changes, using identities to pad short walks.
+The first value is D(u,v) and the last is Pₖ A = z. This proves
+Cₖ Rᵏ ⊆ Rᵏ.
+
+Now take x₀ Cₖ x₁ Cₖ … Cₖ xₘ Rᵏ z. Begin with the given walk
+from xₘ to z. If xᵢ Rᵏ z for i > 0, use that entire walk as the
+suffix above with c = xᵢ. The change from xᵢ₋₁ to xᵢ has its own
+D,u,v,w. The result is a new walk xᵢ₋₁ Rᵏ z at the same budget.
+Backward induction reaches x₀. Taking zero changes gives the reverse
+inclusion, and setting z = xₘ gives the assertion without a suffix.
 
 **History inputs.** The prefix may also contain H(y) → H(b)
 for any closed H if for arbitrarily large n some y′ satisfies
@@ -89,10 +99,15 @@ survivors on the Pⱼ side by slot, changing them **together** as in
 the tuple lift. Set Hⱼ(X) = Lⱼ(X,A). Earlier L programs stay unchanged.
 If the successive depths are d₁,…,dₖ, choose a preimage at their sum,
 enlarging the last depth by precomposing its X slot with a power
-of F if needed. On a path y′ = y₀ R … R yₖ = b,
-use X = F^(dⱼ₊₁+…+dₖ) yⱼ at the end of step j and the same power
-on yⱼ₋₁ at its start. Compatibility and the displayed identities
-give the desired path from H(y) to z.
+of F if needed. Take y′ = y₀ R … R yₖ = b. Write sⱼ for the sum
+of depths strictly after j, so s₀ is the total and sₖ = 0.
+In Lⱼ change (F^sⱼ yⱼ₋₁,B) to (F^sⱼ yⱼ,A). Both slots move by R.
+Since sⱼ₋₁ = dⱼ + sⱼ, the resulting edge is
+
+    Hⱼ₋₁(F^sⱼ₋₁ yⱼ₋₁) R Hⱼ(F^sⱼ yⱼ).
+
+These edges concatenate from H(y) to Hₖ(b) = z. The same backward
+induction therefore allows both kinds of change in any order.
 
 ## A test on the full fixed set
 
