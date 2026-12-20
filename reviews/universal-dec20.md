@@ -101,13 +101,19 @@ In the overlay use the surviving operators with their immediate arguments. The o
 * For Wₘ(y) confluence alone would allow an arbitrarily late reduct in the old operand. Use the cofinal waves from the other side, then factor to the exact displayed target. The variable y can carry copies of any generator or the whole controller. They do not affect the literal four-argument stop. The proof permits a new reduct of y in the terminal. The four-step test includes y with a self-loop, free names and a binder with an ambient name.
 * The periodic bit uses the [s shift](../notes/seed-recognition.md#reading-the-bound) and the [early payloads](../notes/nested-cuts.md#4-all-earlier-operands-at-once). A late β-equal predecessor need not retain any particular short forward display. An s obtained by proof search need not be least. There is no upper bound on the cost of the computation in the tests below. They do not implement the periodic decision or the self-referential schedule of the original candidate.
 
+**Following the two orientations, §§25–26.** In (87) the source argument has to be an image, but its predecessor need not be fixed. In the probe variant retain the normal label. A subterm of that label cannot contain a new zero mask. The inert mask keeps both its operands and cannot be a stage. At a fixed terminal an arbitrary divergent argument would remove the needed guarantee, so §25 uses only normal arguments of (83).
+
+* I initially tested ordinary path distance on every pair of labels. It misses the single-step move M(x,S) to M(S,y) at two different fixed terminals. The corrected cost uses the maximum of the two distances through the default. To follow a label both ways in (89), include 0 in the set at **every** intermediate point. Its identity edge allows either walk to finish after losing the label. The forward and backward losses can occur in any order. Both directions are necessary for the converse inference about the starting and ending labels.
+* The fully asynchronous history comparison in §25 is specific to the list. For (94) both entries on a generating edge must have the same level, since the assigned paths are respected under a common power of F. The finite distance choices in §26 are made before starting the common search. The one-step cost n = 1 needs no inner pin.
+* When moving the two boundaries across one another under symmetry, two opposite steps can have the same inner vertex even at the first exchange. Their composite is an identity, which is sufficient. They need not have disjoint marks. With N = 3k rather than 3k+1 the middle relation would permit a jump directly across the two assigned boundary blocks. The control records that failure for every tested k. It gives no shortcut theorem for that smaller N.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -134,6 +140,7 @@ done
 | [overlap.py](../experiments/universal-dec20/overlap.py) | All 65,812 two-symbol tables of arities one through four, and all 19,683 three-symbol binary tables. The open range construction passed 64 two-source tests and 64 wrong-source controls. All 2,198 contractions agreed with the named check. |
 | [split.py](../experiments/universal-dec20/split.py) | Congruence on the 16 ground equations forced equality. Deleting any one, using independent selectors or crossing the last replies no longer did so. Checked all 15 proper arrow sets and 196 ordered pairs of mixed patterns. Of these 180 use endpoint substitution, 12 a common reply, two (71) and two (75). |
 | [frames.py](../experiments/universal-dec20/frames.py) | 1,592 individual contractions replayed with two independent substitutions. 7 moving pairs and 3 small Church codes. 45 each of six-, four- and one-argument stops, 15 front/back pairs, 12 open or closed axes on guarded constant prints. 100 four-step returns for m from 1 to 5, including 25 constant specializations. 9 guards and 9 broken controls. The 16 logical rows leave one false hit for each of four single-premise omissions. |
+| [paths.py](../experiments/universal-dec20/paths.py) | 102,400 endpoint tests on ordered pairs of reflexive relations, all directed on three vertices and all symmetric on four. 2,368 use just the parallel route. All 49,152 directed distances on four vertices, with 3,840 shortened and 12,288 infinite. 1,500 truncated maps. 91 exchanges, 28 boundary cases, 144,019 rescalings. 89 contractions with both substitutions, including 12 probe routes and a positive test at the identity. |
 
 For the 65,804 nonconstant Boolean tables the two choices of baseline gave 65,804 direct reverses and 65,804 exchanges. There were 65,796 baseline tests with equal diagonal values. On three symbols we used the preorder generated by the one-variable sections, including the diagonal. Of 19,680 nonconstant tables, 534 were constant on each minimal pair, 192 lacked any reverse in this test and 96 of those had constant diagonal. An initial check wrongly expected the missing reverse alone to force a constant diagonal. The table returning 1 for first input 2 and 0 otherwise already fails that expectation. The proof uses constant assignments at a **fixed hit** for this step. The longest strict chain had length two. For the example of §18.5, closure of constants and identity under the table gives just six unary maps.
 
@@ -166,6 +173,8 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 
 11. Do the stated image and frame tests exclude both mixed hits for every auxiliary solution, even without an initial frame assumption on it? Yes. `Mixed.both` assumes the image is inside the frame predicate, movement of that predicate from L(P,y) to L(X,y) for frame X, preservation of nondefault at L(X,S) and the split on two nondefault frames. `Mixed.allImages` uses injectivity and one eventual repetition to infer membership in every positive image. Both used no axioms. These checks do not verify the open lifts or the depth bound at the probe. Source SHA-256 `470e30bb3de1d8e210da7db6c628b13bbfcde47a5d267ad3879fddba42896065`.
 
+12. Does tracking each step both ways suffice for (89) even with a different relation at every step, and does a shared inner vertex invalidate (91)? `Labels.outcome` proved the alternative on arbitrary finite lists from the two tracking implications and endpoint conditions with no axioms. `Labels.backtrack` and `Labels.noJump` used propext and Quot.sound. `Labels.join` additionally used Classical.choice. They test the common vertex, separation of the two outer blocks and addition of distance bounds. They do not establish tracking from β or the clean-wait exchange rule. Source SHA-256 `51fb02fde52ffab594a24e0859f00b3f79c61d6468ebafd78e1f3761877f6c2b`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -184,6 +193,7 @@ b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/un
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py
 e5f09dc437d3a0cdad502c8947f4bef86015ee14a4bab6aef72607e5d4648e8f  experiments/universal-dec20/overlap.py
+4cb6b2460207673a58b384b43a811da3e3d5d64b123fa160765f10c48a31e592  experiments/universal-dec20/paths.py
 4148584e5327746ffa552ec7e73cf70b8929155b13b36cfdd874aaae95030623  experiments/universal-dec20/readers.py
 0bb2a9ab454cba29e6d74f58fff1a2e0975f6b2fdb8d862c4ae34735a454c1b3  experiments/universal-dec20/recodings.py
 6c05db6332da5c5f8f1c26477ea2774ac10bedc5fead247f86716ba9c5e8fad4  experiments/universal-dec20/replay.py

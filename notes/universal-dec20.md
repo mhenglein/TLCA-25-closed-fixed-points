@@ -19,8 +19,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§18–19](#18-histories-given-by-one-closed-program-at-each-level) treat λ-terms on the actual inputs. Every program nonconstant on an exhaustive two-class table misses the fixed set on the histories. A separate absorption condition suffices to exclude the proposed classifier on P for high powers. At F itself one additional test remains.
 * [§§20–22](#20-two-histories-suffice-to-protect-the-whole-theory) reduce three theory tests to two at a tagged answer. For any distinct fixed pair, two independent paths admit a new four-arrow obstruction. Across separate columns, all fourteen mixed outputs in the symmetric test have disjoint forward components.
 * [§§23–24](#23-the-two-mixed-tests-on-the-proposed-single-list) exclude the classifier at both proposed answers of Meeting prefix. If distinct they force both mixed returns to fail. A new operator realizes this obstruction with infinitely many fixed classes, even after all ordinary choices agree at each positive power.
+* [§§25–26](#25-exact-paths-on-the-two-answers-and-other-histories) determine the symmetric test on the list image and the exact cost through its histories. For arbitrary pairs a single failed probe suffices for every symmetric distance.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, eleven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twelve auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -2185,3 +2186,127 @@ In (58) protect every difference between periodic classes with opposite bits by 
 The open lift gives a stronger version without any restriction on repetition. Take any closed T with T(S,…,S) = S and **one** row on S,P returning P. Every tuple of these entries gives a nonperiodic output, even if all levels and all labels coincide. Indeed §23.3 supplies a chain to an active input. A periodic output would be an iterate of that nondefault input by §23.4, impossible by injectivity. In all these statements eventual repetition is excluded as well.
 
 This leaves an explicit obstruction to using tests (65)–(66) to prove that the second answer forces a return. Even a decidable bit on the entire periodic promise, trivial action of every ordinary choice at every positive power, injectivity, the two open axes and the absence of an exchange are compatible with **uniform failure** of those returns. The construction gives genuine infinitude by (83), using the literal open generators. For an arbitrary F there may be no such generators. For the original schedule the printed programs can include other fixed inputs. The descent excluding a display from every raw source in §24.2 would then need a new argument. No finite example or universal dichotomy follows.
+
+## 25. Exact paths on the two answers and other histories
+
+For the [symmetric test](#211-all-proper-intermediate-values) the key issue is whether both directions through the **same** argument can be used together. We give an exact answer on the single list. We then separate out a consequence for arbitrary pairs in §26.
+
+Continue with P ≠ S in §23, in particular the unconditional example of §24. The relations below are generated in the **whole closed algebra**, with constants from anywhere. Neither intermediate terms nor their observers must be fixed, periodic or even frames.
+
+### 25.1 On every actual input in the image
+
+For any operation T consider a tuple X of elements of im F and a tuple Y of arbitrary frames of the same length. Then
+
+    T(X) = P,    T(Y) = S    imply    Xᵢ = P and Yᵢ = S for some i.        (87)
+
+In §23.3 spell Xᵢ as B[Zᵢ]. No equation on Zᵢ is needed. At a mask covering a selected level, the actual value there is B[Zᵢ] by the same test on the third operand. At every selected level the value is P. Indeed P is fixed, and a nondefault choice out of P must again be P. Thus Xᵢ = P. If the chain survived to P independently of the inputs, filling the Y row would give a chain from S to P. Otherwise the open chain reaches J(uᵢ), so that same filling gives a chain from S to Yᵢ. Necessarily Yᵢ = S. This proves (87).
+
+In particular on im F the closure [D] of **any** list of arrows D under reflexivity and application contains P → S only if D contains that arrow. At (73) use a = P, b = S. The test holds on im F **exactly** at p = P,S by projection and (87). In particular it fails at every other history entry, without any protection conditions on the history. Failure at F p alone would not justify the same conclusion at an arbitrary p. For example at p = I the second slot distinguishes the rows. Applied to K it gives K at I and D at S. Apply the result to P and λj c k i.K S. At K this gives P and at D it gives S, since the first traversal immediately returns K S. Yet F I differs from both by injectivity and the outer frame.
+
+### 25.2 Labels carried by a path
+
+Use a default symbol 0 for S, a symbol * for P and any countable number of further symbols j with distinct closed normal labels Nⱼ. Define
+
+    W(j) = λr.r D (Ω r Nⱼ).
+
+Use the same explicit D throughout. For * take W(*) = P. For each nonzero symbol i take as representatives **all** Fᵐ W(i) with m ≥ 0. Only S represents 0. In §24 one may also add any of the fixed terminals (83) with m = 1 and distinct closed normal arguments as further W(i). Here Fᵐ W(i) always means iteration of the installed operator.
+
+For an arbitrary closed T write i ∈ A(T) for a **nonzero** symbol when T has a finite chain as in §23.2 ending in W(i). This includes the chain of length zero. Under binders work with their names free. Equivalently one can demand a forward display. Continue a join on the chain side, keeping all selected old slots. The only step of a probe W(j) repeats itself. At P and at the additional fixed terminals use their cofinal openings from §§23–24. This is why an arbitrary spelling of an arbitrary solution cannot simply be declared a terminal.
+
+* A(S) is empty. A representative of a nonzero symbol has exactly that one symbol in A. For a fixed terminal use the image comparison of §23.2 and separation of the fixed terminals. A probe W(j) cannot be a periodic point since it cannot reach a finished field. A chain starting at an iterate of W(j) has to follow its old slots until it stops. Distinct probes disagree by their distinct normal labels. No positive iterate of a probe is another probe or a periodic point, by its field and injectivity respectively.
+* Let U = T(X) and V = T(Y) for any two tuples of representatives, using labels xᵢ and yᵢ. For **each** c ∈ A(U), one of the following holds.
+
+      c ∈ A(V),   or   ∃i,  xᵢ = c   and   (yᵢ = 0 or yᵢ ∈ A(V)).         (88)
+
+To prove the second claim use a display to W(c), including arbitrary off-route payloads. For input images mark the body as in (87). For a bare probe mark Ω r Nⱼ with reading uᵢ r. Its copies Ω R Nⱼ always have the same inert head. A mask covering a selected level of the chain delivers an input Xᵢ from which the remaining display reaches W(c). Thus xᵢ = c, and the open reading ends at J(uᵢ).
+
+Here are the remaining cases at the terminal. A bare probe mask can match no exterior of a stage or tail. Its head and argument count are fixed. The only place for it at a probe terminal is the entire Ω r Nₖ, since a normal label contains no such subterm. Then j = k and the open argument reduces to r as in (80a). For an input image, the only additional possible fit beyond the checks at (80a) would be the whole Ω r Nₖ. Its immediate operator has no binder reduct, excluding that fit. At a fixed terminal all components outside the application prefixes are normal and the prefixes have binder reducts. Thus any obstruction gives the indicated open end at J(uᵢ). Filling Y there proves the second alternative of (88). In the absence of an obstruction the same terminal survives. The argument also works in reverse with both tuples interchanged.
+
+### 25.3 The cost of going through S
+
+Let R₁,…,Rₖ be **any** finite sequence of reflexive directed relations on the symbols. A path of type R means taking these steps in this order, including the option to stand still. Denote by [Rⱼ] the compatible relation generated by **all** pairs of representatives of related symbols. A path in these enlarged relations is called an ambient path.
+
+Suppose an ambient path goes from a representative of u to a representative of v. Then
+
+    u reaches v by R,   or   u reaches 0 by R and 0 reaches v by R.        (89)
+
+For u ≠ 0 follow its symbol along the ambient path by (88), retaining or changing it one step at a time. If a change to 0 occurs, finish the symbol path at 0 by identities. Otherwise the last representative has the final nonzero symbol, forcing v to be that symbol. In the first case follow v backwards on the reversed path with the converse relations. Either we recover a path from u to v or 0 reaches v. For endpoints 0 use just the other traversal. Both 0 gives an identity path. The proof does **not** require that the times of loss on the two traversals allow concatenation.
+
+On fixed terminals, including 0, (89) is exact if all symbols in the two paths have fixed representatives. Use the literal fixed terms in those paths. In the second alternative operate on the two paths **in parallel** by M of §23.5. It starts at M(u,S) = u and ends at M(S,v) = v in this notation. This simultaneously pays for a deletion at the default and an insertion there. For example arrows i → 0 and 0 → j suffice at a single step to give i → j on two different nondefault fixed terminals, even without the latter arrow in R₁. Omitting this possibility would give a false distance formula.
+
+### 25.4 Arbitrarily many complete histories
+
+There is a family of computable complete F-histories, one for each closed β-class used as a label, such that (89) is **necessary and sufficient** on the resulting symbols, keeping also 0 and * as actual fixed anchors. Allow all levels independently on either side of every generating arrow, even within a symbol. Use any initial and final representatives at the indicated levels. For zero steps use actual equality. For k ≥ 1 no compatibility, symmetry, transitivity or computability of the relations on labels is required beyond reflexivity. The family need only give computable names on texts respecting β, as in §17. It is not a closed program extracting syntax from its argument.
+
+For necessity use the merging schedule of §17.2. At a finite stage check any proposed finite certificate of a violation of (89). Include the finite label graphs for each step, the indicated endpoints and the β-proofs giving the ambient steps by arbitrary programs. Include the two anchors as separate nodes. Work modulo the label merges found so far and add all identity edges. Both alternatives on this finite graph are decidable. On a first certified violation use distinct normal numerals for the current groups of labels. Reply with the corresponding W(j) to the affected groups at this stage, which is at least as late as every level in the proof. Earlier entries now represent the same symbols by their actual F powers. No assumption about inequalities of the original names is needed. By §§25.2–3 the finite graph has one of the two symbol paths, a contradiction.
+
+Thus there is no hit, so all columns are histories, with the required agreement at equal labels. An actual violation would give finite graphs using just the generators in the proof. All actual equalities within this finite set of names are eventually recorded, and no new graph path after such identifications can contradict failure in the whole graph. Hence it would have been detected. In particular entries of different columns are distinct, and different from both anchors, by taking only identity edges. The schedule permits the assignments of (58) at the two anchors as additional tests. They exclude every actual hit of a finite exhaustive set at a nonanchor label. In §24 use (85) as well to exclude every periodic hit there.
+
+The direct alternative of (89) is sufficient by following the given labels. For the second alternative take simultaneous representatives one level deeper at the initial u and final v, so applying F restores the specified endpoints. Use the two paths with these adjusted endpoints and combine pointwise by M as in §25.3. Intermediate levels are unconstrained. The default entry is constant. This proves sufficiency for every positive length.
+
+In particular for repetitions of one relation R let d denote ordinary directed graph distance on the symbols, with infinity allowed. Between **different** symbols the ambient distance is exactly
+
+    min{ d(u,v), max{d(u,0), d(0,v)} }.                                  (90)
+
+It equals graph distance to or from 0. Thus one can obtain **any prescribed positive symmetric distance** between P and S, even with the intermediate symbols represented by complete histories. Use a bidirectional path with the desired number of edges. Intervening terms in the ambient algebra can be arbitrary unsolvable terms, terms from other components or genuine solutions. No choice of them shortens that path.
+
+## 26. Which part transfers to an arbitrary fixed pair?
+
+Here is a test independent of presentations. The [directed theorem of Selector comparisons §§2–5](selector-comparisons.md#2-combining-two-moves-at-waits) gives every distance for arbitrary distinct closed a,b. Requiring the **same relation in both directions** is more restrictive. A single failure at (73) suffices. This is also the exact hypothesis for the following alternative. No fixedness is needed in the first two subsections.
+
+### 26.1 Either one step or every distance
+
+Exactly one of these alternatives holds for a ≠ b.
+
+1. For every closed t there is C with C(a,t,b,t) = a and C(t,b,t,a) = b. In every reflexive symmetric compatible relation, if a,b are connected by any finite path, they are adjacent.
+2. For every n ≥ 1 some finitely generated reflexive symmetric compatible relation puts a and b at distance **exactly n**. One may take as generators the pairs in both directions along an n-edge path with distinct zero terms as internal vertices. As throughout, a zero has no abstraction reduct.
+
+Indeed in case 1 take a midpoint on a path of length l ≥ 2. The power of the relation with exponent ⌈l/2⌉ is still reflexive, symmetric and compatible. Apply the given C at the midpoint in that power. This reduces the length to at most ⌈l/2⌉. Iterate. Conversely apply adjacency to the relation generated by the two bidirectional edges through t. This is exactly (73).
+
+Suppose now that the test fails at t. For k ≥ 1 put N = 3k+1 and take the undirected path with endpoints a,b and inner vertices u₁,…,u_{N−1}. They will be different clean waits as in §20.2. We use the following sets of arrows at 1 ≤ r ≤ k.
+
+* Pᵣ starts at either endpoint and ends at an inner vertex within r edges of that endpoint in the path.
+* Sᵣ reverses Pᵣ.
+* Mᵣ moves between inner vertices in **either** direction through at most r edges of the path.
+
+Let R be the compatible reflexive closure of those three sets at r = 1. Under permanent waiting,
+
+    Rʳ ⊆ [Sᵣ]ʳ ; [Mᵣ] ; [Pᵣ]ʳ,                                         (91)
+
+where the semicolon denotes path order. Here are details of the change to the directed proof. Split one step in the indicated order by changing each group of arguments separately. Use [rule (4)](selector-comparisons.md#2-combining-two-moves-at-waits) to combine two adjacent moves whenever all targets of the earlier generating set and all sources of the later one are clean waits. The new generators are their union and their literal two-edge composites at common waits. Split that union again as desired.
+
+For the induction append [S₁] then [M₁] then [P₁]. In passing [S₁] to the left through each [Pᵣ], a common pin is now possible. Its two-edge composite is an **identity**. Reaching the opposite endpoint would require N ≤ r+1. Thus the swap still works. Passing [S₁] through [Mᵣ] gives only extra Sᵣ₊₁ moves. Likewise passing [M₁] to the left through the [Pᵣ] moves adds only Pᵣ₊₁. The two middle moves combine into [Mᵣ₊₁], by the triangle inequality on indices. This proves (91), including the possibility of backtracking. No step at an arbitrary unmarked endpoint is fused using clean-wait disjointness.
+
+At these waits search for a path of the **right-hand** form of (91) at k from a to b. Include the pairwise inequality safeguard of §20.2. On a path certificate prescribe a for the first k pins, b for the last k and t in between. The boundary moves become identities. The nearest pins in the two outer blocks are k+1 edges apart. Thus the one middle move uses only identities and a ↔ t ↔ b, excluded by hypothesis. This rules out a first certificate. The waits are therefore clean, (91) applies, and the distance L is greater than k and at most N.
+
+As in [the exact distance argument](selector-comparisons.md#exact-distances), for n ≥ 2 take k = n(n−1) and use R to the power j = ⌈L/n⌉. Then (n−1)j < L ≤ nj, so the distance is n. Take a shortest path and generate the relation from that path alone in both directions. It stays inside this power and still has distance n. The case n = 1 uses just the endpoints. For the zero assertion take fresh waits testing any shortcut on their own path, replying with the known shortest path. At permanent waiting the internal terms are zeros. No two vertices coincide since the distance is n. The argument has made a finite choice of L, without a uniform algorithm for finding the exact L at every n.
+
+### 26.2 A test with any number of intermediate positions
+
+In case 2 there is a useful assignment for any prescribed symmetric graph. Fix an integer m ≥ 1. Take any set of labels. For the effective version below use actual closed β-classes as labels. Include b as a separate default symbol 0. To exclude a path of length k ≤ m where (90) would require more, orient its distinct end labels as u,v with
+
+    d(u,v) > k,                      d(u,0) > k.                         (92)
+
+Symmetry allows this whenever the right side of (90) exceeds k. Use the known shortest path z₀ = a,…,zₖ₊₁ = b of §26.1 in a reflexive symmetric compatible relation Q. Send each label w to
+
+    zⱼ,             j = min{d(u,w), k+1}.                               (93)
+
+This sends u to a and v,0 to b. It takes every graph edge to a step of Q since truncated distance from one end changes by at most one along an edge, even in disconnected graphs. Thus no k-step ambient path with those assigned inputs can exist. This argument needs only the graph in a finite proposed proof. For k = 0 use Q from n = 1.
+
+### 26.3 An exact test on histories up to any given bound
+
+Assume F fixes a,b in case 2. For any prescribed m there is one computable family of complete F-histories labelled by all closed β-classes as in §25.4, with b as the separate symbol 0. For **every** reflexive symmetric relation R on this label set allow as generators
+
+    hᵢ(u) ↔ hᵢ(v)       when u R v,       with hᵢ(0) = b.                  (94)
+
+Use all levels at once, with the **same** level at the two ends of each generator. For an ambient path of length at most m the distance between its end labels must satisfy (90) as a **lower bound on the cost**, even at different end levels. This follows by the very same merging schedule as in §25.4 using (93) at a first violation. The choices for k between zero and m form a fixed finite list. Each generator between earlier entries is a step of Q since a common power of F acts on both replies, also for b. The alleged endpoints, even at different levels, are a,b after the reply. Hence there is no hit. The history equations and (58) may again be required together.
+
+At the **same** end level the bound is sharp whenever the default has a program M with
+
+    M(z,b) = Fᵈ z = M(b,z)          on all closed z, for some d ≥ 1.      (95)
+
+Use the two paths d levels deeper in the proof of sufficiency of (89). For the direct route use the given level. Thus the smaller of m+1 and the ambient distance equals the smaller of m+1 and (90). This also proves the statement at k = 0. Neither proof shifts just one end of a generator. Section 25 did allow that, using additional properties of that particular list.
+
+Separately any one of the finite exact paths **between a and b themselves** can have all its internal pins replaced by complete computable histories with a common update F. Hardcode the path from §26.1. Search for any shortcut between a,b using adjacent edges, in either direction and at any common levels per edge. On a hit use that path as the reply. Powers of F preserve the witnessing relation and fix both endpoints. Thus there is no shortcut, and every level supplies a shortest path. Every internal position remains on its level under each further F step, since these are already entries in the histories and because F cannot increase either of the two distances to the endpoints.
+
+Under **exact two-class exhaustion**, take b a tagged answer and a the other one. The axes supply (95). In case 2 the interior of each of these symmetric paths avoids all F-solutions and so does its entire forward orbit. In case 1 the separated columns of §22 are available instead, with all fourteen intermediates missing the fixed set. Neither case ensures a fixed point of F **inside** a level. The actual single list shows exactly why the missing direction is significant. It has case 2 even with all the closed choices agreeing as in §24. The argument does not force the alternative for an arbitrary hypothetical finite example.
