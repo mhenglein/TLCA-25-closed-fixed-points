@@ -2,7 +2,7 @@
 
 20 December 2026 · [Draft](../notes/universal-dec20.md) · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7877115124) · base `2bc131d9373a716dadbb27160c5318b5f3fa0674`.
 
-**Status.** Ordinary arguments for review. The author performed these checks. Independent mathematical review is pending. No proof of [Q001](../research/problem.md), finite count above one, new formal module, paper or publication is claimed.
+**Status.** Ordinary arguments for review. The author performed these checks. There is a separate review of part of §11. The remaining mathematical arguments await independent review. No proof of [Q001](../research/problem.md), finite count above one, new formal module, paper or publication is claimed.
 
 ## Scope of the checks
 
@@ -42,13 +42,19 @@ The untagged self-application at Ω gives only the zero vector for this replay, 
 3. Only high pieces have to give whole intervals in both pure reducts. One application expanded to c f f subdivides a selected path edge, or expands emissions inside an earlier edge. Local peak greater than one excludes a unit subdivision. Prefix peaks at both ends determine the strict order used for noncrossing. Unequal lengths really occur in the runs below.
 4. Merely waiting for a large peak would hang on Θ (U(c)). One can instead examine the two lifted paths for a larger period. A constant first-probe solution T in the script is a control for the need for a second test in the productivity claim. It exposes a literal Ω operator and cannot pass the second test by §10.1. Peak is preserved by expanding f, whereas the minimum prefix weight can fall without bound. The proof needs a positive G-period at the first probe. An unspecified nonzero walk there does not by itself supply that hypothesis.
 
+A [separate review at 3293105](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/3293105b772f9286a9be3a81fb4cb7ed399f41e9/reviews/exit-comparison-dec20.md) of §§11.2–11.4 at 9945f7c reports no failure at the supplied binder. It obtains the sharper bound max(d−1,d(r(N)−2)) and a word constraint. The original estimate here does not rely on that improvement.
+
+**Calls, §§12–13.** I checked three distinct uses of substitution. In a residual that is itself a redex, a new prefix may be placed on the application. It cannot be placed on the operator binder without first consuming the application. Both children undergo one common substitution for surrounding names. At a call under a newly supplied binder the occurrence prefix is on the root of each inserted copy, even if it is itself the entire result. In contrast the table construction works by equality of actual λ translations at a join. It does not assume that each replay label can be represented by an ordinary term.
+
+For the negative control the first run of the script waited for the divergent target Ω I to finish head reduction. The bound was exceeded, giving UNKNOWN. The corrected check stops on reaching the exact target. The strictly increasing rigid orbit after this point and the comparison of all joins are ordinary arguments. The graph sweep uses the stated head order, tests the literal endpoint with its marks, and eliminates every nonnegative column by sign. Separately the projection checks use free variables for the distinct entries and the translated fixedness checks include an instance with all entries Ω. No other tables or arbitrary head observations were enumerated.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -67,6 +73,7 @@ done
 | [towers.py](../experiments/universal-dec20/towers.py) | 12 predecessor and 24 fixedness computations with three classifier bodies, including the literal stages at simple data. Three literal ties with a symbolic menu. For two small bodies, full reductions through depth four gave 2,306 cases of R, 63,624 cases of the first tagged call and 330 of the second. Four negative controls. All 155,856 contractions were also checked by fresh named substitution. |
 | [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
 | [signed_exit.py](../experiments/universal-dec20/signed_exit.py) | 413 endpoints through four contractions on powers one to three. 1,077 binder supplies in subsequent cleaning. 820 expansions in open calculations. 90 joins with different readings, 102 corresponding intervals of different lengths, 136 disjoint high pairs. 20,914 β steps cross-checked by named substitution. |
+| [call_tables.py](../experiments/universal-dec20/call_tables.py) | All incomplete tables without isolated vertices of sizes 2×2, 2×3, 3×2, 3×3 (6, 24, 24, 264). With three further controls, 321 joins, 1,658 marked calls, 51,849 sites forced zero. 12 translated joins and 27 projections in four selected tables. 22,977 contractions checked by both substitutions. |
 
 An initial exposure test allowed only two **total** steps after factoring a four-step path. That bound failed. The corrected check finds actual paths with at most eight head steps per branch, allowing separate reductions in siblings. In 46 cases the constructed paths used more than two steps in total, with maximum eight. These are witnesses, not minimum costs. The endpoint-size proof does not use a bound on steps.
 
@@ -89,6 +96,7 @@ In particular none of these files verifies the general β arguments, the self-re
 SHA-256 values below refer to the tested scripts and the external named-substitution control.
 
 ```text
+2aabb99bbd54dda984102b9e2656c0ddc8194503f34b4a8e9564ed5133066866  experiments/universal-dec20/call_tables.py
 c1ca3fbfb8ad88c038d6dbc46d46e4393e16a7be11fe07a33199104ba01363c8  experiments/universal-dec20/charges.py
 fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/universal-dec20/check.py
 10d070beed1f9dd5bdc9d2a03d2049ed0dcd73c08820b875ed57a3293905d4ca  experiments/universal-dec20/delays.py

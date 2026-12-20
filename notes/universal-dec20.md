@@ -11,6 +11,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§5–7](#5-two-stronger-observations-of-a-second-solution) test hidden states, even in some divergent computations. Failure can imply a closed injection into the canonical fixed classes alone. Hence C022 has to pass these tests despite its extra fixed classes.
 * [§§9–10](#9-the-same-bound-at-every-input-depth-even-after-all-word-choices-agree) show the precise limit of the return bound. Two injective operators can undo every step after the first, have one canonical answer even across all mixed words, and share infinitely many other fixed classes. Two closed tests cover a larger class of choices.
 * [§11](#11-a-tuple-of-supplied-solutions-even-with-the-return-equation) gives a decision from one closed period proof. Even allowing any number of distinct fixed inputs and both operators on this pair, uniform programs preserving solutions give only projections and one default.
+* [§§12–13](#12-keeping-the-pair-actually-used-at-each-contraction) keep the two sites of a contraction separate. They constrain calls visible to a context and let us program the untested pairs independently. A single operator realizes an arbitrary finite table, even when no program using the table is observed.
 
 See the [author checks](../reviews/universal-dec20.md) for bounded experiments, five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
@@ -924,3 +925,160 @@ The operand of a unary letter inherits the second test by adjacency. It inherits
 Add every productive passing p of this section, with arbitrary written closed fillings t, as z(f,c) = p(f,c,t). These fillings need have no relation to the probe inputs. Allow β conversion and finite prefixes in the listing. The certificate checker may require Tⱼ = H uⱼ and use the two finite proofs above. Invalid certificates use the earlier default. Every listed expression is productive on the two free letters since a finite exposure there survives substitution for the input names. Its first operand is listed up to conversion, by the inherited tests on the open operand and the very same fillings. Prefixing has the same property. The weak head path to this operand follows by factorization at a free head.
 
 This is exactly the step used for Γ in §9.3. All the comparison arguments of §§9–10 still apply. This proves the claimed consequence at a **single pair**, with the injections into additional solutions from §9. The default and each projection occur, so on a fixed tuple containing A this entire class of operations cannot produce a new member. As in §10.4 even an unlisted productive specialization cannot reach the components of the extra solutions. The two tests lower the requirement for forcing agreement at A. They place no requirement on a program guaranteed to succeed only under finite exhaustion.
+
+## 12. Keeping the pair actually used at each contraction
+
+**Question.** At a proof of the other fixed solution, can one use the application and the binder **together** rather than identifying their colours? The [component test](proof-components.md#1-what-can-be-changed) uses connected components. Retain just the actual edges, also keeping the two terms at each call. First project a run across a proof without losing these data. Use a collision to supply the visible part of the input entirely from the operator. Finally test what can still be done with calls *outside* that visible part. The argument on observations in this section works even at period greater than one. The simultaneous changes in §13 use an actual fixed point.
+
+### 12.1 A necessary condition on every observed call
+
+Fix any closed F. Use the one closed family S of [Open stacks §1](open-stacks.md#1-the-terms), whose values are all fixed by F. Suppose it has a collision at two inequivalent closed arguments. This holds in particular at finite count. Let d ≥ 1 and take any ordinary finite proof by a join
+
+    X →* R ←* Fᵈ X,                                                        (31)
+
+allowing free variables in X. Name applications and binders in X by their positions. Use the same names in the second copy. All exterior constructors have name 0, called ground. Copies keep their names. Identify names on corresponding endpoint sites, **without** identifying an application with a binder merely because they contract. One can take any further identifications respecting ground assignments. In particular the older components may be used.
+
+Record at each contracted redex the names of the application and the binder, in order, and the actual two children
+
+    i, j,       λx.M, N.
+
+In the two children regard surrounding bound variables as free names, shared across the two terms. Use fresh names for this. For the test, an instance uses a **single substitution** for all free names in both recorded terms, then arbitrary β conversion on each. Terms are allowed to be open. The relation of being such an instance need not be decidable.
+
+Put X into any entirely ground λ-context, even using it several times and instantiating its free names by ground terms. Follow the ordinary weak head computation by substitution. On display one can enter the body of a binder at a fresh variable, or select any operand at a free variable head. In an infinite segment one can also select the operand of an application that stays pending forever. Use any finite number of such descents. No step is made inside a saved operand until its use or selection.
+
+* Every displayed binder, every application on a displayed variable spine, and every permanently pending application is ground.
+* At every contraction having **at least one nonground name**, the ordered pair must occur in (31). The two children at this call must be an instance of the two children at **one and the same** occurrence with this pair in (31).
+
+Thus when the listed child pairs for an edge are closed, a fixed finite list has to suffice across **all** such contexts and descents. This includes the operands of erasing calls. Failure of either condition gives the same closed injection S of all closed β-classes into actual fixed points of F. The test concerns a proof and its induced naming. An offending proof for any representative suffices. It does not require matching names across different β spellings.
+
+### 12.2 An optional calculation with histories
+
+Use in addition a monoid M with identity 1. Give each node, **including each variable**, a label in M. Keep the names above separately. Choose any two functions A,B on M fixing 1. Prefixing means multiplying on the left. At a contraction with application label u and binder label v,
+
+1. prefix A(v) to the root of the operand,
+2. substitute it, prefixing the label of each replaced occurrence to its particular copy,
+3. prefix u B(v) to the result root.
+
+Use the same initial labels in both copies of X. Use 1 throughout the exterior. Require the final labels to agree position by position in (31). The rule includes the ordered histories in [Labelled cut §1](labelled-cut.md#1-setup) after a suitable interpretation of brackets, and also the simpler union of bits. It allows repeated contributions to have the same value as a single one. This is **bookkeeping on ordinary β**, not the literal insertion of functions in §4.
+
+In §12.1 every displayed constructor, displayed variable and permanent application must now also have label 1. For the call test use this more precise prescription.
+
+* A call with names 0,0 and binder label 1 is always admitted.
+* Otherwise require one recorded entry matching both names, its binder label exactly, its two unlabelled children by the same instance test and its application label up to an extra left factor. That is, if the recorded label is u, the actual one must be v u for some v in M.
+
+These tests can be weakened by dropping child comparisons. This gives a finite check for each particular finite computation using a given finite monoid. A permanently pending argument is a mathematical premise, not a bounded observation that the pop has taken a long time.
+
+### 12.3 Why the test survives a change of calculation
+
+Call the indicated contractions admitted. Use ordinary reduction **even through a failure** when measuring a computation. In comparing two terms permit only admitted contractions for the conversion between them.
+
+Prefixing a label at a root before a substitution prefixes it at the same root afterwards. Substitutions compose with the ordinary freshness provisos. In the only extra case, replacing a variable by a labelled variable and replacing that again multiplies the three root labels in order, associatively. An admitted redex is still admitted after substitution for free names, after prefixing its whole root, or after steps inside its binder body or operand. Indeed its binder label and both names stay unchanged. The child test remains true by composition of substitutions and β congruence. Internal steps in the children also reflect that test.
+
+Across **one** admitted contraction compare weak head computations. Start with its one pending residual on the old side. At each common stage the new side already contracts the outstanding disjoint residuals. If the next head contraction is one of them, just delete that event. It is admitted. Otherwise each residual is in a child, possibly inside a body, or in a later operand. The head application and its binder have the same names and labels, and the two children on the two sides agree modulo ordinary β. The event therefore has the same verdict. Perform the head contraction on both sides. Project a pending step inside the body by substitution and one in the operand to **each** surviving copy. These steps are disjoint. A step at the root of a copy or the result receives just an extra left factor on its application. The resulting labels agree by the substitution law above. This argument also covers an erased operand, and an immediate result consisting of a single substituted occurrence.
+
+No infinite sequence of deletions alone is possible, since without a surviving head step there is just a finite disjoint set. At a display the outside constructors and labels match. At a permanent frame the application itself survives, since a deleted call consumes its operand. More explicitly, follow each spine slot from the bottom. A frame present on only the old side because its root is a pending redex has to pop as soon as it is at the head. For a permanent frame choose a corresponding stage after its push. The same outside application and label persist, with at most internal residuals in its operand. Reapply the argument there or on a chosen displayed child. This proves invariance of the tests across a finite admitted conversion. It is the [head comparison](proof-components.md#2-tracking-the-whole-computation) with the actual pending redexes kept.
+
+### 12.4 Using the collision
+
+Here are the two inputs from [Proof components §3](proof-components.md#3-a-collision-only-needs-ground-answers) with U one side of the collision.
+
+1. Every finite part of the ordinary Böhm tree of U consisting of solvable nodes with their ancestors is supplied by Fᵏ Ω for all sufficiently large k.
+2. For some n > 0, in any ground context H, every request to the designated input U in H[Fⁿ U] is answered by such a node. A request means exposing the head of an open subtree before using the exterior bindings. Each requested binder is consumed and each supplied operand is popped within the segment. There is no request to a divergent open subtree. The assertions hold also after the descents above.
+
+One may increase n to a multiple of d by moving the extra powers into H. For any positive multiple k of d, (31) supplies an admitted conversion of X to Fᵏ X with ground exterior. Indeed each recorded step is admitted, and insertion in the ground powers preserves its data.
+
+Take any finite set of the nodes in item 1. At a sufficiently large multiple k the open computation of Fᵏ Ω to these nodes never enters Ω, since entry there would preclude a head normal form. Thus in Fᵏ X the same computations use only ground nodes labelled 1. By §12.3 the corresponding **open** computations in X use only admitted steps and give the very same heads with ground names and labels 1. One can open all leading binders successively and read the final variable spine. This use of solvable nodes does not ask for a decision at any bottom node.
+
+Now run H[Fⁿ X] in place of H[Fⁿ U]. At any finite stage item 2 needs only finitely many of the preceding answers. The internal open head steps giving an answer are still admitted after the current bindings. In detail, up to exposure of the next binder or head variable the open steps are head steps after substitution. At an exposed binder use its ground name and unit label to pop a ground frame. At the exposed variable its unit label passes to the binding without changing it. The spine supplying any new operands is ground with unit labels. This maintains the same exterior computation with the corresponding subtrees suspended. Each request finishes. No internal display or permanent push can be added, and item 2 controls the frames furnished at the interfaces. This reasoning uses arbitrary finite prefixes even in an infinite segment. A selected permanent operand is an exterior closure with the same correspondence for suspended subtrees. Apply the reasoning again after descent.
+
+All tests hold in this run. The single admitted conversion of H[X] to H[Fⁿ X] transfers them back. This proves §§12.1–2. The same proof works for any chosen naming and labels in which each F power used above is reached by an admitted conversion with ground exterior. In particular it does not infer equality of terms from equal observed behaviour.
+
+### 12.5 Two small distinctions
+
+Take F = λx.x x and X = I. In the proof F I → I I → I every application and binder is in the old ground component. Every nonnegative weight in §4 vanishes. Give just the variable of X label 1 in the **additive** monoid of bits with addition OR and identity 0. Propagate no binder contributions. The right variable at the join has label 1 OR 1 = 1. The exposed variable in I is not labelled by the identity, contradicting §12.2 under the collision assumption. Of course here infinitely many solutions were already known. The point is that the bit calculation differs from an integer replay.
+
+Next take
+
+    F = λx z.(x I) (x z),                 X = λz.I z.
+
+Use the empty left arm and the right arm
+
+    F X → λz.(X I)(X z) → λz.(I I)(X z) → λz.I(X z) → λz.X z → X.
+
+Use unit labels. Only the application I z and the binder of that I in X need nonground names. Their only recorded call together is I I, with both children closed. Opening X at a fresh z calls I z. The children fail the instance test since z is not convertible to I. This uses neither an arity mismatch nor a long computation. In **every** ordinary ground context these two nonground constructors occur as an immediate redex together, or are deleted together. In particular the older component condition holds. In this proof the five initial sites are all required by §3 and all five weights vanish in §4. In fact on the first copy applied to I the four inner node weights either block the call of I or reach the next I binder when it fires. The outer binder itself must fire. The certificate concerns this particular spelling. The same class represented by I could give a different test.
+
+## 13. Which changes of an unobserved call are independent?
+
+Take the endpoint identification of §12.1. Use the finite graph of recorded pairs. Keep the entire connected component of 0 unchanged. Outside it, retain two lists of names, applications i and binders j. Let E be **only** the recorded incidences among these names. With a fixed point proof (31) at d = 1 we get a fixed point of the very same F from any closed programs Dᵢ,Lⱼ satisfying
+
+    Dᵢ (Lⱼ h) u = h u          openly at h,u, for (i,j) in E.             (32)
+
+Translate an application M N at i to Dᵢ M′ N′, and a binder λx.M at j to Lⱼ (λx.M′). The primes denote the recursive translation. Keep variables unchanged. Substitution commutes with this translation. Each contracted pair either remains ordinary or satisfies (32). Endpoints have identical translations. This proves the assertion even under binders. Unlike the [one implementation per component](proof-components.md#1-what-can-be-changed), the two lists need not be constant along graph paths.
+
+For every **absent pair** one may prescribe Dᵢ (Lⱼ h) u = Rᵢⱼ h u for a separate arbitrary closed binary program. Indeed if there are m application names, let πᵢ be the m-place selector. Use
+
+    Dᵢ v u = v πᵢ u,
+    Lⱼ h = λs.s (W₁ⱼ h) … (Wₘⱼ h),
+
+where Wᵢⱼ = I on the required edges and Wᵢⱼ = Rᵢⱼ elsewhere. There is no need for a run-time equality test. These are actual programs, simultaneous for all pairs. At finite count all such choices of R in this construction give just one closed class by A073, even changing every entry independently. This reasoning alone does not identify the resulting class with the original X.
+
+### 13.1 A single operator realizing every table of missing calls
+
+Here is a sharpness test for (32). Use any finite bipartite graph E with nonempty sides, no isolated vertices and at least one absent pair. Put q equal to the number of absent pairs. For the **same** operator
+
+    F = λx.x Ω
+
+we construct a closed fixed point and a proof with these active pairs. For **arbitrary** implementations satisfying (32) on these pairs, changing only the stated sites,
+
+    equality of the resulting fixed classes
+       iff equal β-classes of Dᵢ (Lⱼ I) I at every absent pair (i,j).      (33)
+
+In particular for a connected graph changing the one indicated component by the older common implementation rule always gives the original class. The more general rule gives an injection of all q-tuples of closed classes into genuine fixed points, with independent slots. No computation of the fixed term in a ground context using the observations of §12.1 ever uses one of the marked sites. On the proof given below **all** the weights of §4 must be zero.
+
+This is a control on a way of changing a proof. Infinitude for F is already elementary. Every fixed point of F is unsolvable. A head normal form of a closed term starts with at least one binder. Applying it to Ω either loses a binder at the variable head or enters Ω, incompatible with having the same head normal form up to further reduction of arguments.
+
+### 13.2 The term and its proof
+
+Write I = λz.z. For each row and column take a separate copy
+
+    Aᵢ = λw z.z (w I),                Bⱼ = λr s.r I s.
+
+Mark just the application w I in Aᵢ by i and the binder of the I in Bⱼ by j. In Bⱼ Aᵢ k the call at that application uses exactly that binder. After translation we have
+
+    B′ⱼ A′ᵢ k = k (Dᵢ (Lⱼ I) I).
+
+Use variables aᵢ,bⱼ for the respective copies and write Tᵢⱼ(k) = bⱼ aᵢ k. Order the absent pairs e₁,…,e_q. Starting with k apply T for e₁, then for e₂, and so on to e_q, obtaining V. For every present pair prepend an application (Tᵢⱼ(I)) to the current V, in any one fixed order. Thus each such Tᵢⱼ(I) is used as the operator on the entire expression built so far. Call the result U. Put
+
+    P = (λa₁ … aₘ b₁ … bₙ k.U) A₁ … Aₘ B₁ … Bₙ,
+    K_q = λz₁ … z_q.I,            θ(p) = (p K_q) p,
+    D = λd p.d d (θ(p)) Ω,        Z(p) = D D p,              X = Z(P).
+
+With all implementations original, P reduces to λk.k I … I with q fields. In general the translated P is equal to the Church tuple of the q entries of (33), in that order. At every required pair the extra application of I consumes the next expression unchanged. The last q calls give k its arguments without reversing their order. No normalization of an entry is required. In particular θ(P) = P for each version.
+
+The fixedness proof used to derive E is the following literal join.
+
+    Z(P) →² Z(θ(P)) Ω →* Z(P) Ω ← F (Z(P)).                              (34)
+
+In θ(P) take the head steps of the first P at K_q and supply the last P without reducing in that operand. Keep every hidden argument to K_q unevaluated. Each of the earlier Tᵢⱼ(I) instead returns I by actually performing the call at w I. Thus **exactly** the stipulated pairs are recorded at the marked sites. No other application consumes a marked binder and no other binder is used by a marked application. At the endpoint the unchanged P occurs on both sides. Hence neither an extra pairing nor an endpoint identification can merge two rows, merge two columns or connect one of these components to any external site. Although (34) inspects the carried state, the ordinary weak head run of Z(P) just emits Ω operands forever. One may enter those Ω's but never the state. In a ground observer entering Z(P) with any stack has the same property.
+
+### 13.3 Exact equality and a negative control
+
+The following comparison uses the ordinary syntax of Z for any given K_q, or replacing K_q in θ by another closed term. Write γ for the resulting update. Suppose the iterates of p and r under γ never equal Ω, including at time zero. Then
+
+    Z(p) = Z(r)    iff    γʰ(p) = γʰ(r) for some h ≥ 0.
+
+Indeed Z(p) is a zero. A reduct either still has its operand, reduced from p, or has outer operand Ω and operator reduced from Z(γ(p)). To see this, before supplying p all changes to the exposed binder are interior steps. After supplying p, substitution makes those changes available in the body applied to p. The last Ω is never consumed because the next call also has infinite weak head computation. At a common reduct the alternatives cannot mix. In the first case the inputs agree, and in the second descend to the strictly smaller common operator. Iterating proves necessity. The reverse follows by h turns. Also, Z(p) is fixed by F iff γʰ(p) = γʰ⁺¹(p) for some h. Cancel Ω as common operand of the zero operators Z(p) and Z(γ(p)).
+
+Each translated P in (34) is a binder up to conversion and fixed by θ. Thus the comparison proves (33) by the tuple projections. The table construction following (32) with Rᵢⱼ = λh u.tᵢⱼ realizes arbitrary entries, including nonnormal ones. The whole finite construction is uniform in the tᵢⱼ.
+
+For a negative control take the connected two by two table missing just the last pair. Replace K₁ by I. In the original proof the fourth pair must now fire at the last step of evaluating P I to I by head reduction. If one nevertheless changes its value to λz.Ω I, the new update γ(p) = p I p sends the new P to Ω I. From there each further step sends a rigid zero v to v I v. These are rigid terms of strictly increasing size, all different from Ω. The initial P reaches a binder while every later term is a zero. There is no eventual equality of neighbours, so the altered Z(P) is **not fixed** by F.
+
+### 13.4 Why ordinary weights cannot make this change
+
+Use the nonnegative weights of §4 on (34). A contribution reaching a contracted binder must vanish. On the right the application to Ω and that Ω are unweighted, so their left sources are zero. This includes the two initial application roots in X, carried to the result, and the outer application of the first D body. The two binders of that D are used. Comparing the returned X with the right X forces the other two spine applications of the D body to weight zero. At the two d leaves, the second D replaces both. Its root and the two occurrence weights must vanish by comparison with the first D root of weight zero and then the second root. All interior weights on the two D copies agree.
+
+In θ(P) the last copy of P is retained whole. Any extra contribution to its root must vanish by cancellation against its identical weight on the right. This includes the outer application of θ and the last p occurrence. The application p K_q has to deliver a binder for that last use. The first p supplies a binder itself. Every binder of K_q and its final I is used, and the final variable passes its weight to the retained P.
+
+Consider the first P. Its leading binders are used. Each application in supplying the row and column functions has to produce the next binder. At a required pair the sequence reducing (Bⱼ Aᵢ I) V to V uses every binder of Bⱼ, Aᵢ and their two identities. The r and w occurrences supply binders. The s and z occurrences pass their weights to the identity in the third slot, also used. Each application either produces a binder that fires or passes its contribution to the continuation. The same is true for the occurrences of aᵢ,bⱼ. Every row and column has at least one such required use, so this covers all the original sites **inside** their functions. For each remaining Tᵢⱼ only its own application nodes and its occurrences of the two supplied names still need checking. Both names reach binders, its inner application produces a binder and the outer one passes its weight to the result. The innermost k supplies the eraser. All remaining contributions reach either a used binder or the final copy of P. This proves the assertion.
+
+The example is about fixedness proofs, not shortest representatives. In particular reducing P in advance would destroy the given pattern. The criterion at finite count is that every choice on the missing pairs in the table construction has the same value. Showing that one of the fixed classes of an arbitrary finite candidate must admit a nonconstant such table remains open.
