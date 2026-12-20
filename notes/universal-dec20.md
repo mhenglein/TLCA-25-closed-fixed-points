@@ -22,8 +22,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§25–26](#25-exact-paths-on-the-two-answers-and-other-histories) determine the symmetric test on the list image and the exact cost through its histories. Use the earlier [Symmetric pins §2](symmetric-pins.md#2-several-paths-at-once) for arbitrary pairs and every symmetric distance.
 * [§§27–28](#27-varying-a-fixed-pair-and-reading-an-intermediate-result) give a test on intermediate results at every factorization of a positive power. A width bound gives genuine fixed answers. One family with a unique periodic class per operator separates the closed and open versions.
 * [§§29–30](#29-varying-the-operator-at-a-zero) test a periodic answer at just one tuple of zeros. For a finite normal skeleton over clean zeros, either a sharp bounded power is constant at free parameters or every specialization has infinitely many genuine fixed classes.
+* [§§31–32](#31-recovering-every-fixed-answer-from-a-product-of-parameters) give a return from a complete product of periodic answers without assuming a decoder. The operator permutes coordinates and arguments there. The induced action after reversal gives genuine fixed classes and a constant classifier on them.
+* [§§33–34](#33-a-test-which-allows-every-closed-term-inside-each-hole) allow every closed term to occur inside a diverging field. Two periodic terms differing at selected fields force the input to be the head, with no condition on their other branches.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fourteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -2585,3 +2587,228 @@ For a = 0 use H(p) y = p when s = 1, and otherwise
 For s ≥ 2 the same c calculation ends the recursion after s layers. One step earlier the last y applied to c^{s−1} t still occurs under a variable head. For s = 1 the previous power is the identity. K I and K K distinguish the results at Ω in either case. In all examples the constant value solves the original equation and is the only periodic class.
 
 **Limit.** At exact two, no instance of (105) can admit even the single (108). The new obligation is to produce such a zero specialization, or to treat non-clean bottom fields. A finite count together with two fixed classes has not been ruled out for unrestricted F.
+
+## 31. Recovering every fixed answer from a product of parameters
+
+**Obstacle.** A family of periodic answers can be very large while supplying no specified fixed answers. Even if its parameters can be read from common reducts, there need be no closed program reading them back. Here is a test which does give genuine fixed answers and deals with **every** classifier of §15. It requires a whole product at a positive power. Sections 32–33 test how such a product can arise. We keep the unrestricted count separate.
+
+For each integer d ≥ 0 let L(d) consist of all closed β-classes with at least d leading binders available by reduction. Write
+
+    E_d(f) = λx₁…x_d.f x₁ … x_d.
+
+This operation fixes exactly L(d) on closed inputs, by contraction at a representative with the binders. We do not identify arbitrary terms with their expansions. Take products A = ∏ᵢ L(dᵢ), B = ∏ⱼ L(eⱼ) over finite sets. A program between products is a tuple of λ-expressions in the input names taking values in the indicated target on the whole source. There is no restriction on a coordinate beyond its leading binders.
+
+### 31.1 Two tests for inverse programs
+
+Choose pairwise distinct closed β-normal tags tᵢ, one per input. Use Ω as in §29 and put
+
+    pᵢ = λx₁…x_d.Ω tᵢ x₁ … x_d,       uᵢ = Kᵈ I,        d = dᵢ.           (112)
+
+Use p′,u′ similarly in B. Take programs T from A to B and S in the reverse direction. Suppose just
+
+    S T p = p,      S T u = u,         T S p′ = p′,      T S u′ = u′.      (113)
+
+Then there is a bijection τ from the output indices to the input indices, with d_{τj} = eⱼ, and for each j a permutation σⱼ of its argument places. With f and the local y's **free**,
+
+    Tⱼ(f) y₁ … y_e = f_{τj} y_{σⱼ(1)} … y_{σⱼ(e)},        e = eⱼ.         (114)
+
+S has the inverse description. On the specified products these equations determine the programs' values, since they have the required binders. The assertion on arbitrary open inputs is only after the indicated applications.
+
+To prove this, run Tⱼ(f) y₁ … y_e to head normal form. Divergence would persist on substituting S u′, contrary to the result I. A leading binder or a local head is impossible on substituting S p′, since the result has no weak head normal form. Thus we see some fᵢ applied to at least dᵢ terms, again since S p′ belongs to A. Write i = τj. The same argument on Sᵢ gives an index ρi. This also deals with empty products, since a required head cannot be found in an empty input.
+
+In Sᵢ(T p) x₁ … x_d the head now yields Ω with tag t_{τρi}, then the d_{τρi} arguments of the selected p-coordinate, then any surplus arguments from the two runs. Confluence at the rigid Ω spine gives τρi = i, and there are **no** surplus arguments in either run. Reversing the calculation gives ρτj = j. At this stage the two matched arities might still differ.
+
+Take j = ρi. Let Aₕ(f,y) be operand h in the Tⱼ run, and Bₗ(g,x) operand l in the Sᵢ run. The same comparison gives
+
+    Aₕ(p,B(T p,x)) = xₕ,                Bₗ(p′,A(S p′,y)) = yₗ.           (115)
+
+Run each operand on free names. It has a head by (115) and no leading binder. Its head cannot be a product input. The p or p′ substituted for such an input would give either a binder or a diverging head, for every number of operands. Thus each head is a local name. In either composite a local head is replaced by another local head with its operands. Equality to a bare name forces both operand lists empty and the two index functions inverse. This proves (114), including equality of arities. No upper bound on reductions inside the arguments was used.
+
+### 31.2 One return and the exact constant coordinates
+
+Here is a separate proof of the strength of the two tests. If a program W from A to A fixes **just** p, each coordinate is either constantly pᵢ or the identity on its own input. More precisely,
+
+    Wᵢ(E_{d₁} f₁,…,E_{dₘ} fₘ) = pᵢ  or  E_{dᵢ} fᵢ                      (116)
+
+at free names. To see this, reduce Wᵢ(p) to pᵢ. This is possible since every reduct of pᵢ is pᵢ. Mark each Ω tⱼ in the supplied tuple as one unit. Its internal contractions do nothing and it cannot supply an exterior binder. A survivor has to be the entire prefix Ω tᵢ at the unique Ω, with j = i. Replace all initial units by their respective fⱼ and replay. This gives exactly (116). A second fixed tuple v with vᵢ ≠ pᵢ rules out the constant alternative at i. In particular either u in (113) can be replaced by **any** such tuple differing everywhere. Even another tuple (112) with fresh tags works. Apply (116) to each composite, then use §31.1.
+
+The restrictions matter. A constant program passes its own single test. Without distinct coordinate tags, duplicating the first of two equal-arity coordinates passes both tests with repeated tags. Omitting the last argument in (112) permits a program which first replaces that argument by I in every input call. It passes both shortened tests. It changes the second projection at arity two.
+
+### 31.3 Extracting a program without a decoder
+
+Use a finite head view as in [Paired feedback §1](paired-feedback.md#1-the-test). At a specified place reached through lambdas and bound variable heads, the enclosing names are x₁,…,xₙ in order. Suppose a closed presentation N(f) of a family indexed by A has, for each i, a specified such place with n ≤ dᵢ at which the body is
+
+    fᵢ x₁ … xₙ.                                                          (117)
+
+This is required for every f in A, up to β, with the same path, heads and names. A place can be the root. Comparing at these places and abstracting the local names proves injectivity by the binder condition. The presentation itself is a λ-expression, and no outside projection from its image is assumed.
+
+If a closed G maps the image into itself, its action on A is a program. Start at G(N(E_{d₁} z₁,…,E_{dₘ} zₘ)) with the z free. Each specified path can be exposed. Indeed it can be exposed when all z are Ω. Those Ω cannot supply a binder or a successful head request on a path. Equivalently replay that finite display with the marked Ω replaced by the names. Stop **before** requesting anything in (117). The exposed paths persist on substitution. At each place abstract the n local names over its body, in order. These are the program expressions. Confluence at the displayed heads, (117) for the actual output, and the n available binders prove correctness on every f in A. The recipe extracts from one finite reduction in the proof. Its program takes the original parameters as input.
+
+### 31.4 True return and the whole classifier row
+
+Suppose such an image is invariant under a closed G and Gʳ is the identity there for some r ≥ 1. Use §31.3 for G and G^{r−1}. By §31.1 its action is (114). In a nonempty product all tuples
+
+    fᵢ = K^{dᵢ} t                 (same arbitrary closed t throughout)      (118)
+
+give genuine G-fixed answers, injectively in t. Moreover for **any** G-fixed tuple f the tuples
+
+    gᵢ(q) = λx₁…x_d.q (fᵢ x₁ … x_d),             d = dᵢ,                 (119)
+
+are fixed for every closed q. Indeed the position and argument permutations commute with the displayed operation. At I we get f and at K t we get (118). Thus the pair classifier at G has the same value on all fixed classes in this family by [precompleteness](marked-answers.md#2-what-a-classifier-can-see). If the image contains a choice answer this value is zero. In the empty product the invariant singleton is fixed.
+
+In particular if the image is **exactly** S(Gʳ), either G has just one fixed class or (118) gives a closed injection of all classes into S(G). In both cases **every** normalized classifier of §19 vanishes on the entire fixed row of G. There is no assumption that solutions to a β-equation in the permutation-invariant parameters can be enumerated without repetitions.
+
+This also handles reversal. Suppose only the two equations (105), dropping the finite-count hypothesis. Put P = H(c). If the image in (117) is exactly S(Pʳ), use the following inverse maps on the two indicated sets.
+
+    R : S(F^{dr}) → S(Pʳ),         Ψ = L P^{r−1} : S(Pʳ) → S(F^{dr}).    (120)
+
+Indeed R Fᵈ = P R and Fᵈ L = L P on closed inputs. The composites are F^{dr} and Pʳ there. Apply the preceding argument to G = R F Ψ **on this image**, with exponent dr. It has order dividing dr there. Map (118) and (119) back by Ψ. They are now actual F-solutions and include a path from each fixed answer of F to the same diagonal, since R takes every F-solution into the image. Consequently the same dichotomy and the zero label on every fixed pair hold for F. This argument does not replace F by a power when counting solutions.
+
+For example G y = λs t.y t s has S(G²) = L(2). The first projection has exact period two. Formula (118) supplies infinitely many actual fixed answers. In contrast an arbitrary injection into S(G²) need not make its image invariant, let alone have all the independent parameters of (117).
+
+## 32. A finite visible part and one repeated answer
+
+**Question.** Can we obtain the product required by §31 from one periodic term, even when invisible parts of it can print arbitrary closed syntax? We first isolate the exact reduction test. Section 33 gives an instance beyond clean zeros. This is a sufficient condition. We have no general way of imposing the test on an arbitrary pair of solutions.
+
+Let C be a finite view made of holes, lambdas and bound heads with their operands. Index the holes separately by i = 1,…,m, and write xᵢ for the ordered list of dᵢ enclosing names there. Write
+
+    C(f) = C[…, fᵢ xᵢ, …],                        f ∈ A = ∏ᵢ L(dᵢ),       (121)
+
+where the list after fᵢ indicates successive application. This gives precisely all closed terms displaying C, up to β. Indeed abstract each actual body in order over the enclosing names. The coordinates are unique as in (117). No closed selectors are required.
+
+Fix any finite parameter family H(p) as in §29, here **without** (105). Put M = H(Ω,…,Ω), with the empty tuple allowed. Let Q = C(v) with every body vᵢ xᵢ having no weak head normal form. Assume Mʳ Q = Q for some r ≥ 1. Suppose that for every word W of length r in the operators H(t), independently chosen closed tuples t, we have
+
+    W C(f) = C(T f)              for every f ∈ A,                          (122)
+    (T f)ᵢ = vᵢ  or  fⱼ    (a fixed choice per row, with dᵢ = dⱼ
+                             and vᵢ = vⱼ at each copy).
+
+A word applies its rightmost factor first. Only one T is allowed, even across different words. Test (122) first at a **single** return to the tagged tuple p of (112) with no varying parameters, for example. The path to C replays as in §31.3, since the holes cannot supply a successful request. Thus Mʳ preserves C, giving a program on A. Equation (116) gives (122). For Ω as a changing operator parameter, a source mark might itself land at the Ω in (112). Section 33 avoids this.
+
+### 32.1 Exactly which condition gives fixed answers?
+
+Draw i → j for each copy and no edge at a constant. For each cycle choose one free coordinate of the common arity on it. The whole solution set of T f = f is the full product of those L(d)'s. Copy the root value all the way around each cycle and along all paths to it. Paths ending at a constant are forced. This is an instance of (117), using the chosen cycle positions. Likewise Tᵐ has lost all dependence on the starts exactly when there is no cycle. In that case Tᵐ is constantly v since T v = v. For m = 0 the identity on the singleton suffices.
+
+Assume first only that **M Q displays C**. Each H(t) preserves C. To see this expose C in M Q, changing the parameter zeros and the supplied bodies to arbitrary fillings. At the first request of any such input the original computation could not succeed. Replaying substitutions into the arguments of a body uses [Paired feedback §2](paired-feedback.md#2-projecting-the-equations). This works also for a path ending immediately after a binder.
+
+Inside C the solutions of H(t)ʳ are now exactly the preceding product, for every t. This set is invariant under each H(t). In fact all H(t) agree on the **whole image** of T in (121). For y displaying C and another tuple u, compare
+
+    H(t) H(u)ʳ y = H(u)ʳ H(u) y
+
+by applying (122) to the first r factors on the left. The rightmost H(u) y displays C. By §31.4 each cycle thus gives a free parameter in the power, and a nonempty cycle set gives a common closed injection into the **actual** fixed classes of every H(t). All fixed answers displaying C are common to every H(t), and at each operator every classifier is constant on them. This constant need not be the choice label without coverage. With no cycle the common product is a singleton and every H(t) fixes Q.
+
+### 32.2 Counting outside the displayed part
+
+A stronger sufficient test is that **Mᵇ Ω displays C** for some b ≥ 0. Then every word of length b, applied to any closed term, displays C by the open replay of that display. In particular M Q displays C by periodicity, and all periodic answers of each H(t) display C. The preceding results cover **all** fixed classes. In the cycle case all their classifier labels are zero. In the acyclic case every word of length b+rm sends every closed term to Q by (122).
+
+When (122) follows from a test applying at **any** returning exponent for Q, the latter bound improves to b+m. Indeed M Q = Q in this case. Apply the test again at r = 1. The resulting coordinate map U has Uʳ = T by injectivity of (121). A cycle of U would keep dependence on an arbitrary closed coordinate through every power, impossible for Tᵐ. So Uᵐ is constant. These are closed-input conclusions.
+
+For P = H(c) in (105), again without the finiteness assumption, (120) gives the count and the zero classifier on the original row of F as well when the stronger test holds. In the acyclic case a constant Pᵏ on closed inputs gives F^{d(k+1)} = L Pᵏ R constant there. In the cycle case it is the program for **R F Ψ**, rather than the much easier program for P itself, which is needed to return to F.
+
+### 32.3 What a failed display gives
+
+For finite F in (105), §29.2 gives the stronger test. We can take b the number of binder and variable-head nodes of C, counting both individually as in §29.3. The whole weak-head tree of Q is exactly C. The cycle case is now impossible.
+
+There is a useful strengthening for arbitrary F satisfying the two equations in (105). Let U_F(t) be the [specific seven-binder family](depth-observations.md#1-one-open-test) with H there taken to be F. If it collides at **any** two inequivalent closed tags, §29.2 and the same bound still hold. Thus failure of this bounded display proves that **this particular** closed family injects all closed classes into S(F), independently of (122).
+
+Here are details checking the weaker hypothesis. Finite weak-head views pass the two open tests in [Depth observations §1](depth-observations.md#1-one-open-test). Perpendicularity is the first-request argument of (106). For the finite cut use the [finite computation argument](paired-feedback.md#5-an-injection-from-a-failed-observation-or-time-test) with five unused binders in place of one. Mark each seed N(s,t) and increment its generation on unfolding. For k beyond all generations g on a finite successful display path, read each such seed as P(F^{k−g} z), using P of Depth observations. A head unfolding respects this reading by the five discarded arguments and the decoder. A marked seed cannot itself be a displayed binder or local head. The initial reading therefore has the requested display up to β. This applies under arbitrary closed observation. Hence (3) there supplies the eventual view at Fⁿ z used for compatibility in §29.2. In particular take its point to be X, which lies in every required image by fixedness.
+
+Moreover the proof of (3) supplies axes through one fixed A with the same **observations** as Fᵖ z at one common p for all tests. Postcompose with F^{n−p} for every n ≥ p. All fixed points have the same tree as A by (3), since a successful cut can be filled by any of them. The [tree calculation of A125](uniform-views.md#5-the-tree-calculation) needs only those equalities of trees. Explicitly if the trees of V and X are compatible, the tree of the two-input term on (V,A) is compatible as an input calculation with that on (A,V). By the finite query rule their common output views hold on any input pair extending the componentwise common parts, in particular on (A,A). Both original outputs have the same tree as Fⁿ V, and the latter output has the tree of X. This proves the upper inclusion used in §29.2, including after an observer. No β-equality on the two axes at free parameters was inferred.
+
+This also upgrades the alternative to (109) under its presentation hypothesis. Given the two equations in (105), either the open bound (109) holds or U_F is injective. Indeed §30 uses finiteness only through (107) and its consequences.
+
+## 33. A test which allows every closed term inside each hole
+
+We now verify (122) when the supplied answers themselves pass two strong necessary tests for a finite example. The difficulty for the marking argument is that **every** closed mark can occur properly inside a field. Our proof allows such occurrences. It uses the local variables of the enclosing binders as well as the independence of closed payloads.
+
+### 33.1 The terms
+
+Take the [normal generators and cofinal forests](finite-without-return.md#2-normal-generators) with D(k̄) = I there and with E(k̄) printing every closed term arbitrarily late. Use a directed decoder as in [Closed replacements §3](closed-replacements.md#3-a-closed-program-that-prints-one-of-its-own-fields), so each chosen print has a path to the literal syntax. Write J(a) for the resulting list on payload a. We use three elementary consequences.
+
+1. From any level, all closed payloads give equal B terms, by the links to I arbitrarily far along the list. Also Hₖ(M,U) = Hₖ(N,U) for arbitrary closed M,N and any common tail U. Expand both roots once and use the B equality at the next level. Thus finitely many **whole** closed payloads at any finished stage can be changed independently.
+2. In the literal J(z) at a free z every reduct retains z, and filling separate occurrences in any reduct with arbitrary closed terms always gives J(I) up to β. In fact each such reduct continues to a cofinal forest advance with the old z in a single payload. The advance proof works with z free. Erasure before reaching that stage is impossible. The continuation replays after independent fillings, copying or dropping them with the old sites, leaving just one closed value in that old payload.
+3. From each reduct of J(I) one can print any prescribed literal closed term. Continue to a finished forest and follow any old node through successively higher levels, then choose the corresponding new front payload. One may reduce just that print to the desired syntax.
+
+With a closed normal tag e and a list x of d names put
+
+    D = λh y.h h y,          R₀ = D D,        R_{n+1} = λy.Rₙ y,
+    V_e(x) = R₀ (λk.k e x₁ … x_d J(I)),      v_e = λx₁…x_d.V_e(x).        (123)
+
+Here D is unrelated to the back program of the list. Take one such vᵢ = v_{eᵢ} of arity dᵢ at each hole in (121). Tags can repeat. No computation of the field head ever reaches its data. For arbitrary arguments W in place of x every reduct of V_e(W) has the form
+
+    Rₙ (λk.k e W′₁ … W′_d J′)                                               (124)
+
+with separate reducts W′ᵢ and J(I) →* J′. Indeed R₀ unfolds to R₁. A contraction at a later level or at its outer application removes one added level or changes one inside. It never consumes the data. Conversely Rₙ reduces to R₀ **when applied to the data**, with the data unchanged. This last assertion need not use a contraction of a final η. Comparing (124) on both sides of a join forces equality of tags, number of arguments and corresponding arguments up to β. Each body has no weak head normal form after any substitution.
+
+### 33.2 The replay with all local names
+
+**Claim.** If Mʳ C(v) = C(v), then (122) holds. For a copying row i the source j satisfies eᵢ = eⱼ and dᵢ = dⱼ. Hence all conclusions of §32 apply, including the improved bound in the acyclic case.
+
+Take a common reduct with the right side. Continue each right-hand field to R₀ applied to its data and complete J to a finished forest with normal indices, retaining the literal normal generators. This is possible by (124) and cofinality. The target has bare, distinct variables in their original order as all the data arguments. The list payloads are closed, although expressions inside a payload can use binders internal to it.
+
+On the left mark the initial V bodies and each operator parameter Ω, separately at every factor. Carry a second reading. It replaces the parameter marks by the chosen closed programs and each V_{eⱼ}(W) by fⱼ W₁ … W_{dⱼ}, using the second reading in every W. Initially use the surrounding variables as W. In the first reading retain (124) with the current arguments. This description covers nested marks created by substitution.
+
+* Outside marks perform the same step in both readings. At a substitution substitute in every argument of a marked body too. Neither Ω nor (124) can supply the operator binder of a redex.
+* Inside an argument of (124) use the same rules recursively. Ignore contractions of Ω, changes in Rₙ and contractions in J′ in the second reading. These last two pieces are closed and receive no arguments by substitution.
+* Thus a free local name in the second reading of any whole marked object also occurs in its first reading. The reason is that the **entire** argument list remains in (124), and fⱼ and the alternative parameter terms are closed. This inclusion holds also for any surrounding ordinary syntax by induction.
+
+Check the positions of surviving marks in the finished target. Outside closed payloads only an entire target body can match a marked (124), and no Ω mark matches there. In detail, in C the binders and variable spines cannot match a term without a weak head normal form. In (123) the operator R₀ alone reaches a binder. The data head is bound, the tags are normal and the arguments are bare names. Inside the finished list the generators and numerals are normal. A proper initial part of the H or G spine reaches a binder. The full heads are f₀ or g₀ with five or three operands, and a forest applied to a tail has a further operand. None is Ω or a term (124), whose head in the application spine is D with two operands or Rₙ for n > 0 with one. Payload wrappers have variable head. These checks include prefixes in operator positions.
+
+A whole surviving mark at target i must match eᵢ, the arity and the literal arguments xᵢ. It has no nested marks left in the arguments. Its second reading therefore gives exactly fⱼ xᵢ. If there is no whole mark, all changes are inside closed payloads. Each such **payload as a whole** remains closed by the free-name inclusion. By §33.1 it can be restored up to β. This gives vᵢ xᵢ. The choice per row was made on one fixed reduction, before varying any of the parameters or f. This proves (122) on all closed inputs. It does not prove the corresponding equation with free programs in place of closed ones.
+
+In particular take two terms on the same C, with Q as above, both returned by one positive power of M. In every position where the second differs, the row cannot be constant. With distinct tags at equal arities such a row is the identity. If they differ everywhere, **every** filling of C is returned by every word of length r. For r = 1 this already gives genuine solutions. For r > 1 use §32.1 when M Q displays C. With repeated tags, any differing row must lead to a cycle since equality to v propagates backwards from constant rows.
+
+### 33.3 Why the earlier tests alone miss these terms
+
+Take two different assignments of tags to the same C. The two terms differ by (124). Both have identical visible trees. For the literal representatives all finite weak-head views in any common observer have the same minimum parallel time. Indeed a successful finite parallel display lifts over the marked bodies. Inside (124) the changes of Rₙ, the tag and J do not supply a head. One may perform the same argument reductions and exterior contractions in each round, omitting the interior changes in Rₙ and J. Each omitted contraction preserves the role of all argument positions. Reverse the comparison. For other β-equal representatives this comparison only asserts an additive bound from the finite conversions, by parallel diamond.
+
+Let H be any closed observer distinguishing the two. At either assignment put the **same free z** into the old payloads in (123), giving Q(z). Every reduct of H Q(z) retains a body mark. Otherwise the exterior replay would identify the two H outputs. Every surviving body retains z in its own list by §33.1. Moreover in any reduct, independent closed fillings at all free occurrences of z give the original class H Q. Finish each marked list separately as in §33.1. Marks nested in arguments cause no conflict with these completions. This supplies the independent fillings required by [A137](finite-sections.md#1-what-would-a-closed-representative-require) for the two outcomes. The open Q(z) was chosen before H.
+
+For any representative W of either observed class, join to the corresponding H Q and retain at least one body by the same argument. From there §33.1 gives every closed term literally in a reduct. W also fails recurrence. For any n fill z by the zero Ω applied to n copies of I. Join this reading to W. All further reducts contain a reduct of this zero. Otherwise lifting the reductions over the zero would erase z. Since its n arguments persist, taking n larger than the size of W precludes a return to W. Thus neither [C008](../research/claims/C008.md) test works at these observations. This does not claim that every other potential solution of the operator would pass them too.
+
+**Control for the local names.** Drop the requirement to store x under one binder. Put Q = λx.V_e( ) with an empty list and let H y = λx.V_e( ) with its J(I) replaced by J(y x). Then H Q = Q since Q x reduces to a closed term. Yet H I differs from Q. Its list J(x) can never lose the enclosing x as a free name of that list, while J(I) cannot acquire it. This violates the constant row. It also violates the identity row at I since H I has divergent body. The single omitted name breaks (122).
+
+The hard part left by this test is a return which stores or erases arguments in a less restricted way. Even a proof of the same display and timing properties for two arbitrary solutions would not supply (122).
+
+## 34. A second answer forces the input to be the head
+
+The full product is unnecessary to exclude a finite count for some pairs. Here we allow **arbitrary other branches**, even at the operator where the two answers are given. We first give a general depth test independent of the lists.
+
+### 34.1 Right edges in a display
+
+In a finite visible path count one edge on descending into an operand of a variable head, and none for binders. This is just the number of right-child steps in the ordinary binary syntax on that path. At a finite set of disjoint such places insert
+
+    zᵢ x₁ … x_d,                                                        (125)
+
+where the zᵢ are new and distinct and the x list includes the enclosing variables, in order. Call the resulting expression A(z) and the corresponding depths hᵢ. All other branches are arbitrary, free of z. Suppose G is closed and G(A(z)) displays at depth h a call of zⱼ whose first d arguments are bare local names. Then
+
+    h ≤ hⱼ    implies    G y = λu₁…u_l.y B₁ … B_k     at fresh y.         (126)
+
+Here d belongs to the **source** j. The same proof works when (125) records only the distinct heads used at the operand steps on its source path. Extra arguments after the recorded ones are harmless.
+
+Indeed G y must have a head normal form, since its instance does. Suppose the head is local. First reduce to that form and then substitute A(z). In every inserted occurrence of zⱼ there are hⱼ old operand edges and at least one more at the outer local head. The latter persists. For each old edge into the argument of an application L N remember which recorded x was the head of L. As long as the edge survives, L is β-equal to the corresponding recorded argument of zⱼ applied to a possibly empty list. This is the [two-copy guard argument](commuting-equations.md#1-a-condition-on-the-readings-of-a-parameter) applied simultaneously to all the ancestors.
+
+In detail, the zⱼ prefix keeps its recorded arguments since its head is free. Reductions on the two sides of the comparison preserve β-equality. Exterior substitution acts on both sides, renaming local binders freshly. The list on the L side need not lie within the call. A step above the edge either copies or erases the whole application, or substitutes into it. Track each copy separately, including copies entering arguments of other calls. A contraction losing the edge while retaining a descendant must contract L N itself. Then L reaches an abstraction, hence the corresponding recorded argument does too. This latter fact persists through substitutions and all further reductions. Equivalently a survivor whose recorded arguments still have no abstraction reduct retains **all** the old edges. The comparison of L with the recorded argument is in the scope of the occurrence, with the outer term weakened under any intervening binders.
+
+Join this head-first reduct with the claimed display. The displayed zⱼ and bare names persist. At their occurrence none of the old edges can have been lost, so h ≥ 1+hⱼ. This contradiction proves (126). It is essential to compare actual arguments, since a substituted old head can consume its operand.
+
+### 34.2 Arbitrary other branches
+
+Take a closed A with (123) at a nonempty finite set of disjoint visible places as in (125). Replace precisely those bodies by arbitrary terms in their local scopes, giving B, with every replacement changing the body up to β. Nothing is assumed about the other branches except that they stay the same in the two inputs. Suppose both answers are periodic for a closed F, possibly at different periods.
+
+**Conclusion.** F y has head y as in (126). Hence [C002](../research/claims/C002.md) gives infinitely many **actual F-fixed classes**. This does not require a finite tree, a reversal or a display at Fᵇ Ω.
+
+Choose a common positive returning power G. Reduce G A to a common reduct with A. Choose a changed place i of least depth. On the target side finish its one field as in §33.2. Mark just the selected source bodies. If no mark covers the whole target field at i, then all marks affecting it are in its closed payloads. The other exterior marks cannot cover the path to i, since the path shows binders and variable heads. The replay for B would therefore still display the **original** body at i, by §33.2. This contradicts G B = B by confluence there. So a marked source j returns to i with all its arguments bare local variables.
+
+Now replay the same reduction with (125) instead of each marked body. There is no need to restore equality in any payload, as only the path to the returning mark matters. This gives the displayed call of §34.1 with h = hᵢ ≤ hⱼ. Consequently G y has head y. F y must have a head, since its substitution instance G y does, and a local head there would persist. Thus F y itself has head y. A closed F must expose its initial binder to produce that open head, as required by C002.
+
+In particular within §32 any row of (122) copying an input j at no smaller source depth forces Mʳ y to have head y. Apply (126) to the **open** copied call if available. Even if (122) is only closed, use the tagged tuple (112) as source with the one indexed field changed at j. Mark the prefix Ω tⱼ in the supplied field, or mark the whole saturated body. In the latter reading it keeps the arguments as in (125). Its only possible whole match at the target row is the indicated body, and it has no proper match there. A change at j changes that target, so a whole mark must return. This argument also works at each H(t)ʳ, and one such row exists on every cycle. The permutation calculation of §31 gives additional information on exactly which fixed classes are covered.
+
+### 34.3 What the head conclusion does not say
+
+Let l,k be the binder and operand counts for F in (126). We have k ≥ l. Otherwise each application would increase the number of available leading binders by at least l−k. The input A has a finite leading count since the path ends at a finite head or a body with no weak head form. Equality of counts **fails**, even for two fixed classes with identical finite observations and times as in §33.3. Set
+
+    F y = y (λs.y),             Aₑ = λx.x (V_e(x)).                       (127)
+
+Every Aₑ is fixed, since the supplied argument ignores its operand. Here l = 0 and k = 1. Section 15 gives the same **positive** value on all these pairs, separating them from every choice pair. Thus connecting solutions by varying data need not connect them to a choice, even for this quite restrictive test. The hypotheses giving full coverage in §32.2 cannot be dropped from its zero-label conclusion.
+
+An opposite control is F y = λx.x (y I). This is idempotent on closed inputs, fixes λx.x W for every closed W and has a local head. The source operand can really be lost because the enclosing name is supplied with I. Neither keeping a silent body alone nor just counting its depth gives (126).
