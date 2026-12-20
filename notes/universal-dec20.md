@@ -41,8 +41,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§77–79](#77-fixed-answers-with-no-joint-replacement-even-after-changing-representatives) disprove the same joint replacement with a directed opening that skips full development. A single infinite operator has an exact calculus for paths between a sequence of its true answers. Any prescribed finite list of seed types must occur inside the late terminal calls themselves.
 * [§§80–85](#80-a-printer-carrying-an-arbitrary-injective-state-update) give a recognizable copy of all operator and solution pairs on one fixed row. A second example has a single solution recognized among all periodic answers and isolated from every varying computable family of solutions. One program satisfies both axes on all periodic inputs, but a single computable history prevents any such program there. The restriction on cofinally missing subterms still holds.
 * [§§86–90](#86-preserving-the-whole-count-while-making-the-history-implication-fail) preserve the full periodic action of an arbitrary operator. In the resulting injection, (62) fails at every fixed answer. The two tests in (65) can fail on **all** aperiodic inputs even with the open first axis and every successful periodic entry unchanged. The construction preserves any finite fixed count that occurs.
+* [§§91–93](#91-keeping-both-open-axes-by-counting-the-intervening-blanks) preserve **both** open axes, their exponent, the first projection and every periodic success at periodic pairs. Both mixed tests can still fail on all aperiodic inputs. All full-promise classifiers agree across these presentations at each corresponding lift, irrespective of the chosen second field.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-two auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -5706,3 +5707,140 @@ We can require precisely such inputs for (65). Include the constant reference hi
 One cannot justify (65) for **every supplied program** by finite exhaustion and these baseline identities, even allowing all the periodic successes to be checked first, unless one has already excluded the count. Finding **one** program which works for a suitable history is a different question. Nothing here rules out such a witness, proves existence of the exact d = 1 baseline for arbitrary f, or proves that a global classifier separates a second answer.
 
 The [temporary tests](../reviews/universal-dec20.md#targeted-lean-questions) cover the uniqueness in §89.1 on arbitrary sets and the inference in (280) from the guard. The closed realizations and the first permanent wait argument are ordinary proofs.
+
+## 91. Keeping both open axes by counting the intervening blanks
+
+The first limit of §90 was loss of the other open axis. A code for the operator and exponent had to disappear in either specialization, even with the surviving argument **free**. We can achieve that. We will use the exact two-letter result below in place of the one-sided flags. Compare the [closed two-axis construction](axes.md#statement-and-elementary-coherence) and the [ordered test](axes.md#a-direct-test-on-the-canonical-example). The new information is the **distance** between two letters, even if they are equal. Deleting every default letter would lose it.
+
+### 91.1 A uniform code
+
+Use the actual list of [C021](../research/claims/C021.md) with the [stage notation](../formal/FrontierResearch/Stages.lean#L134). For each b let the enumerator be K b with K = λx y.x, and use I for the other three data fields. Thus every entry and every partner equals b. Use the following expressions, suppressing the common free letter of the list body and writing it as w under the outer binder. Here S₀(x,T) means stage at level zero with payload x and tail T, Bᵢ(x) means item at level i, and g₀ the level zero empty tail.
+
+    B_b(x) = λw.S₀(x,g₀),
+    D_b(n,x,y) = λw.S₀(x, B₁(b) (… (B₁(b) (B₁(y) g₀)) …)).              (281)
+
+There are n applications of B₁(b) as operator in this tail, n ≥ 0. All macros use the displayed data, including b as an **actual argument**, without compiling the syntax of b. These are closed programs in their arguments. We can use each n separately or iterate with a Church numeral.
+
+For all n,
+
+    D_b(n,b,z) = B_b(z) = D_b(n,z,b)           with z free.             (282)
+
+Indeed one full front expansion of S₀(m,T) gives S₀(b,B₁(m) T) up to β, and g₀ expands to B₁(b) g₀. The front statement is the [row computation](../formal/FrontierResearch/Stages.lean#L202) on an arbitrary tail. Start with B_b(z) and perform n+1 front steps or n+1 expansions at the end of the tail respectively. The old payload is not evaluated by either rule.
+
+On closed arguments B_b is injective by C021. A code D_b(n,x,y) with both x,y different from b agrees with no B_b value. For x,y,z,v all different from b we have
+
+    D_b(m,x,y) = D_b(n,z,v)    iff    m = n, x = z and y = v.           (283)
+
+The inequality against B_b follows from the counting rule of [Links](../formal/FrontierResearch/Links.lean#L15). Give a payload weight zero at b and one elsewhere. The offset at every entry is zero. The two masses are two and at most one. Equivalently use §51.2 with the extra blank children contributing zero.
+
+### 91.2 Reading the positions before finishing an expansion
+
+Here is the argument for (283), including why a blank **between** the two other entries cannot slide away. In fact let c be *arbitrary* list data, B its C021 classifier, and write the colour of x for the β-class of B x. Use entry zero for b and its colour for the blank. The slots in (281) are ordinary item terms at level one.
+
+At a join, strip the common binder. On each side use [stageCases](../formal/FrontierResearch/Stages.lean#L282). A finite number i of complete front steps has been taken at level zero, followed by a possible incomplete one. The endpoint has an operator view and a reduct of the remaining tail. Before that last comparison, counting the root followed by the initial children, the colours begin
+
+    i blanks, colour(x), m blanks, colour(y).
+
+Indeed each complete front adds just one initial blank, keeping the previous root as the first child with its old colour. A partial front must still be read as having its previous root. Here are the precise matching rules.
+
+* For the two operator views of the **same** endpoint, [readOp](../formal/FrontierResearch/Links.lean#L54) gives equality of the two root colours. To see this use as weight 1 for membership in one of the two colours and 0 otherwise. Linked entries have equal weights by realization. Take the size bound larger than the given endpoint. This check covers two pending bodies as well as visible payloads.
+* Compare the two initial tail lists up to the end of the shorter one. An item applied to a tail remains split under reduction since an item has no binder reduct. Thus the compared first items have a common reduct. The same weight argument, now [compare](../formal/FrontierResearch/Links.lean#L132) on two items with their standard empty tails, gives equal colours. Continue with the two shorter tails. Nothing is required of the remainders after one prefix runs out.
+
+Hence the two prefixes agree in all their common positions. Since both display two nonblank colours, the first occupied positions agree, and so do the second occupied positions. This gives m = n and matching respective colours. For the constant list those colours recover the actual inputs. The reverse implication in (283) is congruence. The [temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) treats arbitrary c and arbitrary finite reducts at this step.
+
+## 92. The same misses with no change to either open axis
+
+For **any** closed f and **any** fixed answer β of f there is an injective H preserving its periodic action as in §86, with b = A(β) the unique lift of β. For every positive d and every closed N with
+
+    N(b,z) = f(π₁(Hᵈ⁻¹ z)) = N(z,b)               at free z,             (284)
+
+there is a closed L with the two axes
+
+    L b = λz.Hᵈ z,                 λz.L z b = λz.Hᵈ z,
+    π₁(L t z) = N(t,z)                            at free t,z.            (285)
+
+Choose any c.e. β-saturated predicate on closed pairs. Off both axes, require t,z periodic under H, N(t,z) periodic under f and the predicate true. At every success L t z is exactly the lift of N(t,z). Every other off-axis value lies **outside im H**. On these failures the pair t,z can be recovered uniquely up to β from equality of two outputs. One may even choose countably many different L with the same prescriptions and with mutually disjoint sets of failure values. Recoverability here is a statement about equality. It does not assert a closed decoder. All the operations L are available on **one and the same** H.
+
+### 92.1 Construction before assuming cancellation
+
+Add an arbitrary closed parameter r to the construction in §86. The resulting H = H(f,r) will preserve the periodic action for **every** r. Use ⟨f,r⟩ in place of the argument f at Wᵢ, with the corresponding projection in (273). Denote the new X by Xᵢ(f,r,a,k,u,v). In the parameter record q use the five fields
+
+    f, r, h, w, b.
+
+In the actual call use h = H(f,r), w = W and b = X₀(f,r,r,0,I,I). These are finite expressions. In particular the last one can be written using W before running its first instruction. With every comparison in §86.3 include r, the same on both sides. Supply the independent data to the classifier as follows.
+
+For a general q, use ordinary inputs ⟨q,B_b(x)⟩. Mark exactly the old x's from §86.2, changing the argument of w there to ⟨f,r⟩. Ordinary marked terms are in the block at q,π₁ x. The new C in (271) is the box of J on this ordinary input, whether marked or unmarked.
+
+For the extra inputs use a fixed effective code n of a tuple (e,N,U,V,j) of a nonnegative integer e, three closed term texts and a nonnegative integer j. Give different tuples different codes. The spare j permits repetition. Let x = hᵉ t and y = hᵉ z. Require
+
+    h b = b,             t,z periodic under h,
+    π₁ x, π₁ y periodic under f,           c = N(t,z) periodic under f,
+    N(b,z) = f(π₁ y),          N(t,b) = f(π₁ x),           U(t,z) = V(t,z).
+
+Add ⟨q,D_b(n,x,y)⟩ to the block at q and the periodic f-predecessor of c. These are again positive conditions, with U,V available for the chosen test as in §89. Crucially the program producing D for a particular N may use **one fixed code of its syntax**. It never needs to recognize that program from its β-class, or quote t,z.
+
+Check overlap on all possible q.
+
+1. If x = b then t = b by cancellation of hᵉ on periodic inputs. Now (282) gives the ordinary code of y, which is periodic under h. Its block index π₁ y is precisely the prescribed predecessor by the test on N(b,z). The case y = b is identical with the inputs exchanged, using N(t,b). The two rules agree also at x = y = b.
+2. Otherwise (283) and the two-letter mass forbid overlap with an ordinary code. Another description must have the same n,x,y, so the same e and program texts. The required periodic t,z are unique by cancellation on the periodic part of h. Thus it has the same block index.
+
+In particular no ordinary inputs have been added or merged across blocks. Use the same C021 realization and stage search as before. Comparing ordinary records still recovers x whenever their terms agree, by injectivity of B_b. The marked predecessor proof uses just the ordinary membership and the box, neither of which changed. Therefore §§86–87 apply. The projection is a bijection on periodic classes and H is injective on **all** closed classes. The construction does not require r fixed at any of these steps. If r = β is fixed, b is exactly A(β) by the diagonal assertion.
+
+### 92.2 The two axes and the entire complement
+
+Now take r = β, e = d−1 and any code n as specified. With q the actual record put
+
+    L t z = ⟨N(t,z), [J⟨q,D_b(n,Hᵉ t,Hᵉ z)⟩]⟩,                          (286)
+
+using the one-field box of §86.2. Because Hᵉ b = b, either specialization (282) gives the required **open** equation in (285). Outside both axes neither Hᵉ t nor Hᵉ z equals b, by injectivity. At a successful pair the prescribed record is in the block of the lift of the periodic predecessor of c. Applying H to that lift gives exactly (286).
+
+On a miss, any other membership description must have the same code and the same Hᵉ t,Hᵉ z. Now use full injectivity to recover t,z even if one is aperiodic. All the other conditions in the instruction follow from (284) and the projection on periodic inputs as soon as t,z,c are periodic and the chosen test holds. So no such description could succeed. The classifier is injective there and cannot match any ordinary record. This proves the outside-image assertion and the stated recovery. Changing j gives disjoint failures by (283). Injection of H excludes every future period of these values.
+
+### 92.3 The mixed tests
+
+Given **any** M satisfying both open axes at H,b,d, use N(t,z) = π₁(M t z) and the predicate “M t z is H-periodic”. All the periodic successes of M at periodic input pairs are reproduced exactly. In fact the periodic table on those inputs is unchanged, including which results have any period at all. Both axes are unchanged at open arguments, and so is the entire first projection. For a different fixed answer a and **any** aperiodic closed p, (280) still holds for **every** R with L p R = R.
+
+Indeed L p a is an off-axis failure. The single possible exception to the range argument in §90 is now L p b = Hᵈ p. This is in the image but differs from b by injectivity. So R cannot be b. Hence R = L p R is an off-axis failure too. Finally L a R is an off-axis failure since R is aperiodic. At a common p, all these failures hold including for R = Θ(L p). The assignments from the end of §90 are still available.
+
+Starting instead from two open power axes for M at f,β, take N(t,z) = M(π₁ t,π₁ z). This gives (284) and lifts every periodic success at the very same exponent. The closed lift therefore works even if there is initially only one desired pair of open equations at f.
+
+### 92.4 At a genuine tagged centre
+
+If f has finite count, one can arrange that b is itself a common answer of a tagged family **for H**, with colliding normal seeds giving the two open axes. There is no circular choice of the tag code. Apply [Selector centres §6](selector-centres.md#6-simultaneous-choices-without-the-row-hypotheses) to the operators H(f,r) with r free to vary, observed by π₁. The observed fixed answers all lie in the single finite set S(f). Therefore for every r the indicated tagged choices give one common first projection β, independent of r. Concretely one can vary a code p with p J₀ = r for J₀ = λu v.u v. Use the compiled template with p an external leaf. It gives a fixed point even at arbitrary p. Finiteness makes the projected answer constant in p and tag by A073. At a normal guarded code of the desired r the halves are normal and the ordinary open cut applies.
+
+Choose r to represent that common β. At this r, b = A(β) and every such tagged answer equals b by uniqueness. Thus for **each finite count greater than one that occurs**, there is a presentation of that same count and a genuine tagged centre with both open axes for all sufficiently large d, and the failures of §92.3 can be imposed at every such d. The original count includes any unsolvable and off-image candidates. No finite example is assumed to be known.
+
+**Scope.** The result is about replacing a supplied program. It gives no failure theorem for all choices of program, nor for every pair of reduction paths generating a particular program. To get a genuine further solution from (65) one would still need a reason why some program has the two successful tests and a separate implication from the classifier comparison to new fixedness.
+
+## 93. What the whole-promise classifier actually sees after the lift
+
+The lifts in §§86–92 have very different operations at the same count. Could changing the second field alone make one of their other answers distinguishable by a classifier on P? **No.** There is one test on a simpler pair giving exactly the value for each such lift. It works even when the lift was chosen using a particular fixed answer, or required the syntax of a program in an instruction.
+
+Write E x = ⟨x,I⟩ and T(f) = λz.E(f(π₁ z)). For each classifier ℓ of §19, set
+
+    (Dℓ)(f,x) = ℓ(T(f),E x).                                            (287)
+
+This is a classifier on the same full promise. If ℓ is normalized to zero on choices then so is Dℓ. Indeed, at a constant f the operator T(f) has only one fixed class, and §19 applies to the classifier in (287).
+
+**Claim.** Suppose f x = x and the closed H has the form
+
+    H = λz.⟨f(π₁ z), C z⟩,                                               (288)
+
+as a β-equation of terms. Suppose there is just one H-fixed class A with π₁ A = x. Then
+
+    ℓ(H,A) = (Dℓ)(f,x).                                                  (289)
+
+To see this, with f and x fixed, use arbitrary closed p. Put
+
+    Jₚ = λz.⟨f(π₁ z),p z⟩,         rₚ = Θ(λu.p ⟨x,u⟩).
+
+For every p, the pair (Jₚ,⟨x,rₚ⟩) is genuine. Thus its label is constant by precompleteness. At p = C the designated fixed answer must be A by uniqueness at **this endpoint**. At p = K I the pair is exactly that in (287). No assumption was used on other solutions at the intermediate operators. Without uniqueness the proof still applies to this particular lifted answer.
+
+For every lift in §§86–92 and [C010](../research/claims/C010.md), the same assertion holds for a prescribed positive power d and any x with fᵈ x = x. Use λy.fᵈ y as base operator in (287). The upper operator λz.Hᵈ z has form (288) with this base and second field λz.C(Hᵈ⁻¹ z). Uniqueness follows from the bijection of periodic classes. At d = 1 the lift H itself has a binder, so we use its literal form. In particular over a two-class row, **every** such lift gives exactly the same answer to the question whether some full-promise classifier separates the lifted pair from all choices. This includes different choices of the parameter r in §92.
+
+**Two controls.**
+
+* The same ℓ at the original pair can give a different integer. Take the §15 test at f = λy.y y, x = I. It gives 1, whereas at T(f) and at all these lifts it gives 0. This is a test of one classifier only.
+* A projection identity does not entail uniqueness. Set f = K I and H = λz.⟨I,π₂ z⟩. Every ⟨I,u⟩ is fixed, including at arbitrary unsolvable u. Thus one must justify the identification of A at the selected endpoint. The example itself has constant label on that family.
+
+Consequently a separator after the lift would give a separator before it, even with no effective way of selecting the auxiliary field. The converse would require control of the range of D on classifiers. An assertion about an arbitrary single-row classifier, such as the positive searches in the exact two case, still supplies no classifier on P. For the mixed-return argument the next question is whether a successful connection to a choice can be built at T(f) itself, where there is no longer a second-field obstruction.
