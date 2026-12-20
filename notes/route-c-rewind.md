@@ -180,14 +180,25 @@ can expose a binder. For the rest of the forest there are three tests.
 3. A whole stage needs six operands. At every such stop the fourth
    operand is t₀ and the third is the saved actual receiver. Thus this
    is a level-zero stage and B[J[X]/u] →* r at the local receiver.
-   In fact B →* r. Mark each substituted J[X] in this last reduction.
-   Its exterior is a binder until applied, after which the whole call
-   can never expose a binder or a variable head. Absorb the first
-   application into the mark, skipping its contraction in the open
-   reading and retaining the corresponding application there. Further
-   interior steps can be skipped. Exterior steps copy or erase marks
-   by substitution as before. None survives at r, so the path to r
-   replays openly.
+   The following argument gives B →* r without replaying arbitrary
+   interior reductions.
+
+**Receiver lemma.** Let σ simultaneously replace any distinct free
+names uᵢ other than r by closed J[Xᵢ]. For every open B, if Bσ →* r
+then B →* r. Indeed by exact head factorization the deterministic
+weak head path of Bσ reaches r itself. A restricted suffix starting
+at an application or abstraction cannot give a bare variable.
+Run the open path in parallel. Every open head contraction commutes
+with σ, by capture-free substitution after renaming the contracted
+binder fresh. Thus the two paths agree under σ until the open path
+stops, which must happen within the length of the filled path.
+An abstraction stays an abstraction. A head uᵢ with zero arguments
+gives an abstraction, and with any positive number gives an infinite
+head path after consuming its first argument, by the six-step blocks
+at every receiver. No such stop can lead to r. Any other variable
+head retains its name and stack length. The sole possibility is r
+with empty stack. This covers arbitrary copies and saved arguments
+under local binders, with those binders treated as fresh names.
 
 In case 3 stop at the first such field, at depth j. Its open reading
 reduces to λr.u r. Refill u with J[X′] from another test. The field now
