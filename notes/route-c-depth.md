@@ -56,11 +56,15 @@ join the two reducts of the middle term by confluence and match both
 continuations. Hence ≈ is a computably enumerable congruence containing
 β. It identifies all Ω U and distinguishes different normal forms.
 
-Take the literal J with J s =β J t iff s ≈ t. We also need
+Take exactly [Stages.classifier](../formal/FrontierResearch/Stages.lean#L163)
+with the enumeration above. Thus J s =β J t iff s ≈ t.
+For this specific syntax we also need
 
     J s ≈ J t   implies   s ≈ t.                                     (1)
 
-This requires a separate argument. Compare reducts of the supplied
+This cannot follow from the kernel alone. In fact λx.Ω (J x) has
+the same β kernel and fails (1). The literal body at input s is
+λa.item(0,s) with a fresh guard a. Compare reducts of the supplied
 classifier bodies with equal masks, using confluence and matching to
 pass the outer contractions. Use [stages](../formal/FrontierResearch/Stages.lean#L231)
 and [weights](../formal/FrontierResearch/Links.lean#L50) with weight
@@ -104,12 +108,17 @@ against Ω V since every reduct retains that application with the
 operand reduced. We never cancel Ω in ≈. Thus normal numerals give
 distinct images, while all members of A agree in ≈.
 
-Suppose D(t,t) = h x on closed inputs. Take t = Ω I I. In a join
-against Ω (J x) mark both copies of t. Their only internal step loops.
-Exterior contractions transport, copy or discard whole marks since
-they cannot supply a binder. No survivor can occupy the root or lie
-in the operator Ω since the mark keeps two arguments. Replay exterior
-steps replacing the two groups independently by variables. This gives
+Fix x and suppose D(t,t) = h x on all closed inputs t. Take t = Ω I I.
+In a join against Ω (J x) mark only the two supplied arguments on the
+D side. The right side is used only to give the endpoint shape Ω V.
+Replace the two groups independently by fresh variables throughout the
+left reduction. Induct on its steps. The only internal step loops, so
+skip it. A disjoint step is unchanged. An enclosing redex retains its
+binder since a mark cannot supply one. Capture-free substitution then
+copies or drops whole marks exactly as it copies or drops the fresh
+variables, also under binders. No survivor can occupy the root or lie
+in the operator Ω since the mark keeps two arguments. Thus the replay
+ends at Ω applied to an open operand. Abstract that operand to get
 D(r,s) = Ω (P(r,s)) openly for a closed P.
 
 If u ≈ v and D(u,v) = h y then J y = P(u,v) ≈ P(u,u) = J x
