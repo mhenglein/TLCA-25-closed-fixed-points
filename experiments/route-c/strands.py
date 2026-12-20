@@ -64,7 +64,29 @@ def binary_rows():
     return count
 
 
+def exclusive():
+    # Pin is None. Compose through a free name, never through two waits.
+    def pairs(f):
+        return ({(i, f[i]) for i in range(3)}
+                | {(None, j) for j in range(3) if j not in f}
+                | {(None, None)})
+
+    choices = [f for f in product([None, 0, 1, 2], repeat=3)
+               if len(set(f)-{None}) == sum(x is not None for x in f)]
+    for f, g in product(choices, repeat=2):
+        h = tuple(g[j] if j is not None else None for j in f)
+        combined = {(i, k) for i, j in pairs(f) for b, k in pairs(g)
+                    if j is not None and j == b}
+        combined |= {(i, None) for i, j in pairs(f) if j is None}
+        combined |= {(None, k) for b, k in pairs(g) if b is None}
+        assert combined == pairs(h)
+    # A matched variable also linked to the pin invalidates specialization.
+    assert (0, None) not in pairs((0, 1, 2))
+    print(len(choices)**2, "exclusive compositions on three variables")
+
+
 def main():
+    exclusive()
     accepted = asymmetric = 0
     for k in range(2, 6):
         good = mismatch = 0

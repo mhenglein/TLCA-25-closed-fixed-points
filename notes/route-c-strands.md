@@ -20,6 +20,12 @@ all but one occurrence pinned at E t. The split, positions and
 grouping work simultaneously for all t,u. The entire encoding
 need not have width one. Its dependence on t matters for recovery.
 
+**Review repair to [8355722](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/83557229e4f8ab4935ab27cc296c561a3aa335a7).**
+An upper bound on variable-variable pairs alone was too weak.
+A matched name also paired with a pin would invalidate specialization.
+We require exclusive pairing below, and check it at construction,
+composition and expansion.
+
 ## Comparisons with all closed parameters
 
 A site of z is persistent if renaming just that occurrence to a fresh
@@ -46,10 +52,15 @@ and [Closed associativity §§1–2](https://github.com/mhenglein/TLCA-25-closed
   openly, reading the right entries gives the second openly. An
   entry is a variable on its respective side or the closed t.
   A partial bijection of leaf lists is an arrow if for every
-  closed t some comparison uses variable-variable pairs **only**
-  along that bijection. Pairs may repeat or be absent. Giving
-  matched variables equal values and all unmatched ones t therefore
-  makes the trees agree.
+  closed t some comparison uses only these four types of pairs
+
+      (Xᵢ,Yⱼ) for i ↦ j,     (Xᵢ,t) for i outside the domain,
+      (t,Yⱼ) for j outside the range,      (t,t).
+
+  **Every** occurrence of a matched name in the list must use its
+  specified partner. Pairs may repeat. Giving matched variables
+  equal values and all unmatched ones t therefore makes the trees
+  agree, even at free values for the matched variables.
 
 There is an arrow between any two positive depths. The diagonals
 agree on closed inputs. Fill both by one permanent clean wait,
@@ -61,7 +72,10 @@ sites simultaneously. A persistent position belonging to a history
 is persistent in its projection to that tree's variables. Indeed
 restore the other positions as closed zeros, which cannot enable
 an exterior erasure. Hence each leaf has at most one persistent
-original position. Further copies retain that position's pairing.
+original position. Every leaf has at least one such position because
+the projected leaf is needed. Further copies retain that position's
+pairing. In particular a shared position for a leaf precludes a
+separate unshared position for that leaf after the erasure.
 Abstract the surviving groups and restore unmatched opposite
 positions by the wait. This gives a **partial** bijection at the
 wait, with unpaired sites allowed on either side.
@@ -78,9 +92,14 @@ permanent clean waits as pins. Join the open middle readings. Every
 free middle variable is marked from both sides. The wait marks from
 opposite sides cannot meet or nest after cleaning. Thus variable
 pairs in the outer comparison only follow the composite, by the
-composition table in Closed associativity §1. Finite choice for
-this one condition on two pins now lets both be t. Starting with
-a repeated pin could create extra edges.
+composition table in Closed associativity §1. For clarity, along
+i ↦ j ↦ k, a left i can enter the new list only through a free
+middle j. Every such occurrence comes with right k, and conversely.
+At a first-only wait the argument pair is (left entry, first wait)
+and at a second-only wait it is (second wait, right entry). A variable
+there was unmatched already. Thus even the exclusive rule holds.
+Finite choice for this one condition on two pins now lets both be t.
+Starting with a repeated pin could create extra edges.
 
 We can construct arrows acting on any contiguous block of letters.
 For a prefix above the block place the comparisons in parallel
@@ -88,7 +107,8 @@ under D. For a suffix of length r use the original comparison at
 pin Dᵣ(t,…,t). Expand each pair of entries by a depth r tree on
 each side, replacing a variable by its block of variables and a
 pin by a block of t's. Feed the results through the original
-program. Only identical suffixes are linked. This constructs
+program. Only identical suffixes are linked. The four allowed pair
+types expand to pairs of the same respective types. This constructs
 particular arrows. Other arrows may cross the block boundaries.
 
 ## What stays in the middle
@@ -106,17 +126,17 @@ the reverse argument too. By acting on the two blocks separately,
 Write S = K₁. For closed u,t put P_t(u) = D(u on S, t elsewhere).
 For each periodic u the **only fixed point of y ↦ P_y(u) is u**.
 Indeed P_u(u) = u. If v ≠ u were fixed too, use the partial identity
-on S at any pin w. Put u on S in both readings. All remaining
-pairs have at least one pin. Give left-only variables x and
-right-only variables y, using a separate program argument at each
-entry of the comparison list. This gives a binary M with
+on S at any pin w. Construct M(x,y) from its comparison by feeding
+u for each matched pair, x for each (left variable,w), y for each
+(w,right variable) and the constant w for (w,w). By exclusive pairing
+exactly the variables outside S occur in the two one-sided types.
+Thus
 
-    M(x,w) = P_x(u),     M(w,y) = P_y(u).
+    M(v,w) = P_v(u) = v,       M(w,u) = P_u(u) = u.
 
-In particular M(v,w) = v and M(w,u) = u. This contradicts the
-failing pin of Selector blocks §1 (ignore its third argument).
-Here M could depend on w. So S is nonempty, since otherwise the
-row fixes every periodic term. Also P_t(u) ≠ t for every t ≠ u.
+This contradicts the failing pin in Selector blocks §1 (ignore the
+third argument), with M allowed to depend on w. So S is nonempty,
+since otherwise the row fixes every periodic term. Also P_t(u) ≠ t for every t ≠ u.
 
 Fix an arrow from depth 1 to 2. Restrict it to S by the partial
 identities at both ends, obtaining an arrow
@@ -158,7 +178,7 @@ other inputs of D to s preserves width by projection.
 
 For each a ∈ A define
 
-    Bₐ(u,t) = D(u at the b with (a,b) ∈ K₂, t elsewhere)
+    Bₐ(u,t) = D(u at ALL b with (a,b) ∈ K₂, t elsewhere)
     Φ(u) t  = tuple over a ∈ A of g_{R a}^{E t}(Bₐ(u,t)).
 
 Use Church tuples with a fixed order. Define J(t,q) by putting
@@ -170,8 +190,11 @@ elsewhere. Then
 Indeed compose f with expansion of the first letter, restricting
 again to K₃. Use this comparison at t. The selected paths in D₃
 are exactly (L a, R a, b) for (a,b) ∈ K₂. At the bottom each
-unused subtree returns E t. At the top L permutes A, so there
-is just one active middle position per occupied first letter.
+unused depth-one subtree returns E t. A whole unused depth-two
+subtree returns E(E t) = E t. Raw t goes at the leaves, including
+the unselected leaves of Bₐ. At the top L permutes A. For fixed a
+all selected b's share a single middle position R a, with no bound
+of one on their number. Thus D receives exactly the stated fields.
 This proves the formula. At periodic t, Φ(t) t has every field t.
 For periodic u ≠ t at least one field must change by P_t(u) ≠ t.
 
