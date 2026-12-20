@@ -10,8 +10,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§3–4](#3-what-a-particular-proof-of-the-other-solution-can-discard) give finite tests on any actual fixedness proof, including changes preserving the original class at one parameter value.
 * [§§5–7](#5-two-stronger-observations-of-a-second-solution) test hidden states, even in some divergent computations. Failure can imply a closed injection into the canonical fixed classes alone. Hence C022 has to pass these tests despite its extra fixed classes.
 * [§§9–10](#9-the-same-bound-at-every-input-depth-even-after-all-word-choices-agree) show the precise limit of the return bound. Two injective operators can undo every step after the first, have one canonical answer even across all mixed words, and share infinitely many other fixed classes. Two closed tests cover a larger class of choices.
+* [§11](#11-a-tuple-of-supplied-solutions-even-with-the-return-equation) gives a decision from one closed period proof. Even allowing any number of distinct fixed inputs and both operators on this pair, uniform programs preserving solutions give only projections and one default.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -818,3 +819,108 @@ The empty suffix is allowed. For sufficiency, track the initial N plus the weigh
 Now read w from right to left, starting with fᴺ. Below the displayed threshold there is a first c step with fewer than two initial f letters. Otherwise every nonempty suffix would leave a positive number. This is impossible even when N = 0 and the minimum is zero, since w itself is balanced. That c cannot be removed later. Prefixing a new f only adds a letter, and prefixing a c either places it permanently or deletes itself and one f before the first remaining c. The reduced word contains a c, unlike fᴺ. This proves necessity. Both the constructed pair and the two tests have proper second image, missing respectively Ω and I.
 
 In §10.1 both injections matter. On the natural numbers with a further point a fixed by both maps take c as successor on numbers and f constantly a. Or take f as successor, put c(n+2)=n+1 and send 0,1 to a by c. The law holds in each case. In each, 0 is outside im c and can visit a, use a loop there and return. These are controls on the graph argument alone.
+
+## 11. A tuple of supplied solutions even with the return equation
+
+I now allow a program to use both operators **and its input points**. The [two tests for a tuple](uniform-tuples.md#1-detecting-finite-exits-on-closed-tests) handle a single operator without (25). Taking both letters equal to its first probe would violate (25). Also, the first operator in §10.2 can supply a binder. Here is a decision result on those actual probes.
+
+Write H = Ω, G = U(H) = L(H) L(H) as in §10.2. A word in f,c acts on its right argument. Its weight adds 1 at f and subtracts 1 at c. Write peak for the **largest prefix weight**, including zero. An exit of p(f,c,a₁,…,aₛ) means an ordinary open β reduction to a word on one of the aⱼ, possibly the empty word. The only free names allowed are the ones displayed. All may occur arbitrarily.
+
+**One test.** Substitute G,H and arbitrary closed zeros Tⱼ inequivalent to Ω. Put q = p(G,H,T). Suppose
+
+    q = Gᵈ q                     for some d ≥ 1.                         (27)
+
+Then it is decidable, on this promise, whether p has an exit. In the positive case we obtain the exact word and index. There is no effectiveness assumption on a class of zeros. The procedure uses the given finite terms and (27) alone. A positive image proof Tⱼ = H uⱼ suffices to check the input condition.
+
+**Two tests.** Also suppose that at f₁,c₁ of §10.2 with any closed second tuple, the answer has a nonzero closed walk as in that section. Then p either exits or is productive in f,c with the aⱼ still free. Thus we can enumerate all the productive cases on these two tests with first tuple in the image of H. In particular both tuples may be arbitrary lists of fixed points of their first operators.
+
+**Consequence for §9.** We may keep all the properties of §§9–10 and require the following at once, for all arities. For every such passing p (first tuple in im H) and **any** closed inputs tⱼ,
+
+    p(F,C,t) = V(F,C) tⱼ         in the exit case V aⱼ,
+    p(F,C,t) = A                 otherwise.
+
+On F-fixed inputs these are just one projection or the same default. In particular the assertion covers each λ-expression guaranteed to return an F-fixed point at every injective pair satisfying (25) on every **distinct** tuple of F-fixed inputs. It even covers a positive period depending on the test. Both probe pairs have infinitely many suitable inputs. Indeed each fᵢ is a λI-term (every binder is used) and is injective. Apply [One power §1](one-power.md#1-what-every-late-iterate-at-a-zero-would-have-to-contain) to fᵢ Ω. Each such fixed input belongs to im cᵢ by (25). Neither probe tests an assumption of finite exhaustion.
+
+### 11.1 What a finite proof bounds
+
+A single expansion of a word replaces f by c f f. Its weight and peak are unchanged, also inside any word. A sequence of expansions of a single f has weight and peak 1. Put r(N) equal to the largest number of right application edges on a path in N.
+
+Given (27), find by ordinary reduction
+
+    q →* B(G,H) N,           q →* N,            B an expansion of fᵈ.    (28)
+
+The existence proof follows below. For **every** such witness and every exit V aⱼ of p,
+
+    peak(V) ≤ d (1 + r(N)).                                           (29)
+
+Length cannot replace peak here. For d = 1, let T = X X with X = λx.G(x x), and expand f arbitrarily in p = f a₁. At T the value is fixed by G. In (28) one can take N = T, with B the entire expanded word. The length tends to infinity even for this fixed N.
+
+### 11.2 Exposing an application of G
+
+A reduct of G is G itself or a binder λx.U. In the latter case U is a reduct of H(G(G x)). Indeed the only internal contractions before the head step are H self-steps. For m ≥ 1 a reduct of Gᵐ y, for an arbitrary y, has one of two forms.
+
+* A reduct of G applied to a reduct of Gᵐ⁻¹ y.
+* H applied to a reduct of Gᵐ⁺¹ y.
+
+Before supplying the argument the first case holds. After supplying it the second holds by substitution into the displayed binder body. H has only itself as reduct and can never supply a binder. By descent on the size of the endpoint this gives a chain on a reduct of y, with word an expansion of fᵐ, each c written H and each f written as **some reduct** of G. The induction stops at exponent zero. In the second case first expand the leading f to c f f. In particular every binder reduct of G has form λx.D x with just such a chain D expanding f, starting with c. The variable x occurs just once at the end. These are descriptions of literal finite syntax.
+
+Every such chain can be continued to one with each f written as literal G. Supply each binder in it. The new operators inside the supplied binder are proper subterms of the old binder, and the operand has only one use at the end. This terminates by recursion on the binder trees and only expands letters. Apply this to the Gᵈ q arm of a join in (27), keeping the final reduct of q. This proves (28).
+
+Read a reduction of q with the substituted inputs marked. We obtain an ordinary β reduct of p followed by zero or more steps
+
+    f u ↦ c (f (f u))                                                 (30)
+
+with its surviving letters filled individually by reducts of their inputs. To see this first allow the steps interleaved. Copy or erase marks with the ordinary exterior steps and skip steps inside them. The only additional possibility is supplying a marked binder from G. By its chain description this replaces the application by a finite expansion as in (30), with the operand intact at the end, and with the indicated new marks. Finally postpone all (30) steps. A string of free heads cannot create an ordinary β redex. A later step inside the unchanged operand can run first. An enclosing contraction can run first and expand in every retained copy, also when the expansion is in the body. Equivalently maintain the invariant of a pure reduct with finite expansions attached, updating this pure reduct at each β step. There is no claim that the free heads can be substituted by arbitrary operators during this postponement.
+
+
+### 11.3 Comparing two readings of the same syntax
+
+Suppose p has exit V aⱼ. Every pure reduct normalizes to that same exit. A term obtained by (30) after such a reduct also has an exit. Run the same head computations. Each replaced application, if reached, has no pending argument on entry to the application, since its operator is a free letter and has exactly one operand. It now emits the expanded block instead, then enters the very same saved operand. Unvisited applications need no assumption. This also shows that (30) reflects existence of an exit. The replacement is an application of a free letter with an operand, and after its first emission the two more emissions are compulsory.
+
+Use the [lexical paths of Exit diamond §§2–3](exit-diamond.md#2-recording-one-lexical-path). In the run on the open term, an application saves an operand and its environment then enters the operator. A binder pops and binds, a lookup restores a saved operand, a free letter emits and takes its sole operand, and a bare input ends the run. The parent on entering a saved operand is the **visit that saved it**, even after many lookups. The path back from the terminal input therefore follows syntax edges. For each right edge mark the interval from the output count at the parent to the count on entering the operand. These pieces partition the output in order, possibly including empty pieces.
+
+Two facts will be used.
+
+1. On any two pure reducts before (30), intervals cannot cross strictly. Identify f and c with one fresh free letter. No redex or arity changes, and the noncrossing lemma applies to reducts of the same term with one finite exit.
+2. On adding (30) the path is the same except that a selected edge from the expanded application to its operand is subdivided into unit edges. The preceding run comparison proves this using the same saving visits at every other edge. Within any other interval a visited block is either included in full or absent. In particular any resulting piece of local peak greater than 1 comes from a whole old interval. The prefix peaks at **both its boundaries** are exactly the old prefix peaks there. Here local peak starts from zero at the beginning of a piece. A unit edge created by an expansion cannot have local peak greater than 1.
+
+Lift both paths in (28). Write P,Q for the pure reducts of p and P′,Q′ for their expansions, filling respectively to B(G,H) N and N. In the first path the literal prefix is read as its letters up to a possible terminal input mark. More precisely, the following alternatives hold even before assuming a finite exit.
+
+* A whole mark on a remaining nonempty suffix can only be a supplied input. Its raw spelling is a zero and is not literally H. For a leading G this uses G u = H (G (G u)). Neither possible literal operator has the syntax of a half of H.
+* A literal H in operator position is read as c or is unmarked. There is no proper mark in H. An unmarked H rules out an exit.
+* A literal G in operator position is read as f or as L(h) L(k) with h,k independently c or H. In fact a half L(H) has two leading binders and cannot be a reduct of G, whose binder reduct has a zero body. Its only closed zero subterm is H. Neither half of H can be a reduct of G, since its body is headed by its own bound variable. The other applications in L(H) outside H involve the local variables. In the unmarked case, applying to u gives h ((L(k) L(k)) ((L(k) L(k)) u)). This cannot reach an exit. Each step at the front either meets a literal H or emits c and leaves at least one such call.
+
+So in the finite case we have already finished within the prefix, giving peak at most d, or P′ = B M. In the latter case M and Q′ give two readings of N. Run both with empty stacks on N, treating each mark as its indicated free name. Compare until the first input mark on either run.
+
+The pushes, pops, lookups and their parent references match outside marked operators. A c mark must meet a c mark since an unmarked H prevents termination. At an f mark there is one pending operand. A literal G on the other side must be marked too by the preceding test. A binder reduct of G there, if not itself marked, reads as a finite expansion of the same action. Indeed in λx.D x no input mark can stop on a suffix containing the local x, and no operator of the chain is an input. The zero H cannot be an input spelling by hypothesis. Check each operator in D recursively, using the smaller binder subtrees. Any unmarked literal G or H on this route would prevent an exit. The binder consumes the saved operand and the unique lookup of x enters it with empty stack, with the **same parent** as the direct output at f. The internal pushes in the binder do not belong to the path to this saved operand. On the two runs this block has the same weight and peak, even if it has different lengths.
+
+At the first input mark the shared part of the path is over. The other run also has empty stack there. The subtree is closed, and pruning closed subterms to free letters or input names introduces no reference to any exterior binder. Consequently the other terminal path extends the common path. In particular a later access through an exterior binding cannot change any of its parent visits. This is the closed-subtree argument of [Uniform tuples §1](uniform-tuples.md#the-common-lexical-path).
+
+Thus the pieces on the common path have, pair by pair, equal weight and local peak. In fact each comparison of an f with a binder uses one whole block. No common boundary falls inside such a block, since neither the internal pushes nor their operands occur on the shared path.
+
+### 11.4 Summing the rises
+
+At every common boundary the prefix peak on the P′ run is **d greater** than on Q′. Indeed B has weight and peak d and the matched pieces have identical weights and peaks. Hence the first terminal mark ends the P′ run. If Q′ ended there, its peak would already be peak(V), exceeded by a prefix on the other run.
+
+Consider one common piece. If its local peak is at most 1 then the P′ prefix peak rises by at most 1. Otherwise the piece corresponds to whole intervals on P and Q by fact 2 above. In the one word V the P interval starts strictly later than the Q interval, since its prefix peak there is strictly greater. For the same reason it ends strictly later. By fact 1 the Q interval ends no later than the start of the P interval. Thus
+
+    peak at P end = d + peak at Q end ≤ d + peak at P start.
+
+The rise is at most d in both cases. The starting peak was d, and the common path has at most r(N) right edges. This proves (29).
+
+### 11.5 Why the search actually stops
+
+A bound on peak would not alone justify a stopping rule. For example, with c still free the term Θ (U(c)) emits c forever and never reaches positive weight. It satisfies (27) at **both** probes. It uses no f. Here Θ is an ordinary fixed-point combinator.
+
+Instead, first obtain (28), then repeat the construction with a multiple e of d strictly greater than the bound (29). Read the second proof by §11.2, now with prefix expanding fᵉ. The finite certificates can also be found by enumerating the indicated β paths, expansions, fillings and paths justifying each mark. A terminal input mark inside the prefix certifies an exit, by reflection through (30). An unmarked operator as in §11.3 rules one out. Otherwise the whole prefix has been read in free letters and has peak e. An exit would contradict (29), since expansions preserve its peak. This proves the decision with one test. In the positive case normal order on the original p gives the actual exit, before any expansions.
+
+For the second test repeat the head argument of §10.2 allowing input names. At the first substitution, lift the exposure of H applied to one operand, first substituting U(c) for f and then marking c and the input names. A whole input mark gives an immediate exit at this stage. Otherwise the operator is the free c or literal H. A literal H is impossible on the second test, since the answer there belongs to im c₁. Passing back through U(c), the original open head computation therefore reaches a bare input or one unary letter, by exactly the arity check of §10.2. A bare input found after replacing f by U(c) also had to be bare in the original run, since no head use of U(c) can give an input head.
+
+The operand of a unary letter inherits the second test by adjacency. It inherits (27) too. At a Gᵈ-fixed point q, its G predecessor is Gᵈ⁻¹ q and its H predecessor is G q, by (25) and injectivity. Both have the same period d as a valid period. Thus a nonexiting passing program is productive. The two conclusions together give a positive finite certificate for the productive branch. They do not decide productivity on arbitrary terms.
+
+
+### 11.6 Adding these programs to the menu
+
+Add every productive passing p of this section, with arbitrary written closed fillings t, as z(f,c) = p(f,c,t). These fillings need have no relation to the probe inputs. Allow β conversion and finite prefixes in the listing. The certificate checker may require Tⱼ = H uⱼ and use the two finite proofs above. Invalid certificates use the earlier default. Every listed expression is productive on the two free letters since a finite exposure there survives substitution for the input names. Its first operand is listed up to conversion, by the inherited tests on the open operand and the very same fillings. Prefixing has the same property. The weak head path to this operand follows by factorization at a free head.
+
+This is exactly the step used for Γ in §9.3. All the comparison arguments of §§9–10 still apply. This proves the claimed consequence at a **single pair**, with the injections into additional solutions from §9. The default and each projection occur, so on a fixed tuple containing A this entire class of operations cannot produce a new member. As in §10.4 even an unlisted productive specialization cannot reach the components of the extra solutions. The two tests lower the requirement for forcing agreement at A. They place no requirement on a program guaranteed to succeed only under finite exhaustion.

@@ -35,13 +35,20 @@ The untagged self-application at Ω gives only the zero vector for this replay, 
 5. In the two tests the auxiliary operator fᵢ itself can reach a binder. Inert substitution works at the single variable c **after** replacing f by U(c). A head f with two operands still produces a c with two operands. The graph proof uses c f² = f and both injections. The negative models in §10.5 only test this graph argument.
 6. The two tests need answers on the two special pairs. An algorithm defined only on operators of finite fixed count need not supply them. No claim follows from actual exhaustion without this missing argument. The solutions in §9 are supplied by direct injections, including all divergent labels. In particular the operator F here has infinite count.
 
+**One proof of a period, §11.** The single-operator result in [Uniform tuples](../notes/uniform-tuples.md) is prior. The changes here use an actual second operator satisfying (25), read through reducts of a supplied binder and compare interval peaks instead of lengths.
+
+1. At (28) one must allow different reducts of G in different positions. A path into the body of a binder before it is supplied changes the number of future outputs. Supplying the binder once leaves only smaller operator subtrees and exactly one copy of the last argument.
+2. At a bare G reached with one pending argument the other reading may be an actual binder, with a very different internal computation. It must enter the argument saved by that same old push. At a terminal input instead, the empty stack and closed subterm ensure the longer path extends the shorter path. An input equal to H would invalidate the unmarked test inside the halves.
+3. Only high pieces have to give whole intervals in both pure reducts. One application expanded to c f f subdivides a selected path edge, or expands emissions inside an earlier edge. Local peak greater than one excludes a unit subdivision. Prefix peaks at both ends determine the strict order used for noncrossing. Unequal lengths really occur in the runs below.
+4. Merely waiting for a large peak would hang on Θ (U(c)). One can instead examine the two lifted paths for a larger period. A constant first-probe solution T in the script is a control for the need for a second test in the productivity claim. It exposes a literal Ω operator and cannot pass the second test by §10.1. Peak is preserved by expanding f, whereas the minimum prefix weight can fall without bound. The proof needs a positive G-period at the first probe. An unspecified nonzero walk there does not by itself supply that hypothesis.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -59,6 +66,7 @@ done
 | [one_history.py](../experiments/universal-dec20/one_history.py) | 801 diagrams with 17 empty lists, 68 coincident, 1,436 strictly internal and 592 unchanged sites. 801 exterior marks. 12,825 contractions also checked by [fresh named substitution](../experiments/fixed-descent/control.py). 203 listed triples. An initial guard rejected valid deeply bound variables and was replaced by a lexical scope check. |
 | [towers.py](../experiments/universal-dec20/towers.py) | 12 predecessor and 24 fixedness computations with three classifier bodies, including the literal stages at simple data. Three literal ties with a symbolic menu. For two small bodies, full reductions through depth four gave 2,306 cases of R, 63,624 cases of the first tagged call and 330 of the second. Four negative controls. All 155,856 contractions were also checked by fresh named substitution. |
 | [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
+| [signed_exit.py](../experiments/universal-dec20/signed_exit.py) | 413 endpoints through four contractions on powers one to three. 1,077 binder supplies in subsequent cleaning. 820 expansions in open calculations. 90 joins with different readings, 102 corresponding intervals of different lengths, 136 disjoint high pairs. 20,914 β steps cross-checked by named substitution. |
 
 An initial exposure test allowed only two **total** steps after factoring a four-step path. That bound failed. The corrected check finds actual paths with at most eight head steps per branch, allowing separate reductions in siblings. In 46 cases the constructed paths used more than two steps in total, with maximum eight. These are witnesses, not minimum costs. The endpoint-size proof does not use a bound on steps.
 
@@ -72,6 +80,7 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 2. Given the exact two readings, fiber condition on the hit, clean alternative and absence of a decoder, do the two arms give the forbidden pair even when no sites survive? Yes. For arbitrary types, `OneHistory.fill` and `OneHistory.both` used propext. `OneHistory.prevent` used no axioms. Source SHA-256 `71b69b58f909eddc59e02af255434b8bf0850285ec74019b12342a1c9ce1ceb3`.
 3. Can an arbitrarily long path in the classifier comparison invalidate the induction on the size of individual joins? No, given the exposure cases. `Tower.barrier` used no axioms. `Tower.exclude` used propext and Quot.sound. The first test used right height two on exposure of a listed call. The final test includes both zero and two for the larger menu. Source SHA-256 `ccf1b1c7286fcb980cefe059cd3c703264a305010e4c4f725a253dff659cfd1c`.
 4. Does a nonzero closed walk imply membership in im c under just the two injections and c f² = f? Yes. `Weight.propagate` and `Weight.hit` used propext, Classical.choice and Quot.sound. After making the inductive types' local variables explicit, the test treats arbitrary sets and both directions of each letter. Source SHA-256 `91263c7dddbbb8034565fabd73eed8f86d9823d474437aa53407693408e6df53`.
+5. Do the interval hypotheses in §11.4 force the bound without assuming a bound on word length? Yes. `Signed.step` and `Signed.bound` used propext and Quot.sound. For a nondecreasing prefix peak function H, each rise must be at most one or come from two intervals with peak offset d at both ends and without a strict crossing in the indicated direction. Starting at d and taking at most r pieces gives at most d(1+r). Source SHA-256 `4c94e2a08860a7f7f568350e741bed6824612cf40d49c1e77cfb3f488c644611`.
 
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
@@ -87,6 +96,7 @@ fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/un
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py
 4148584e5327746ffa552ec7e73cf70b8929155b13b36cfdd874aaae95030623  experiments/universal-dec20/readers.py
 6c05db6332da5c5f8f1c26477ea2774ac10bedc5fead247f86716ba9c5e8fad4  experiments/universal-dec20/replay.py
+e0ee411e8030556f71057e8840da1fba1cf4449662b9e90b22dc42f95979406c  experiments/universal-dec20/signed_exit.py
 19590197c5081b01f2dc704584ba3d83da3d6e456c44fd748e5598e17c28e07a  experiments/universal-dec20/towers.py
 ecdfcd15a4e2199b26874d815a103b8bfffb00bdd4fc770975f04992d27a7bf2  experiments/universal-dec20/words.py
 8fa0e48e93bf9414034dc283587a0b82c7b75472fde7a6a66a67d0671be96bfc  experiments/universal-dec20/words_pair.py
