@@ -48,13 +48,17 @@ A [separate review at 3293105](https://github.com/mhenglein/TLCA-25-closed-fixed
 
 For the negative control the first run of the script waited for the divergent target Ω I to finish head reduction. The bound was exceeded, giving UNKNOWN. The corrected check stops on reaching the exact target. The strictly increasing rigid orbit after this point and the comparison of all joins are ordinary arguments. The graph sweep uses the stated head order, tests the literal endpoint with its marks, and eliminates every nonnegative column by sign. Separately the projection checks use free variables for the distinct entries and the translated fixedness checks include an instance with all entries Ω. No other tables or arbitrary head observations were enumerated.
 
+**Changing the operator, §14.** Confirmed that (37) uses a prescribed tuple of literal terms, even for multiple outputs. The proof pays h on the H side only when comparing in the forward direction. In (40) the right word is a reduct of the H word. An initial attempt developed everything at once and added b at every level, which only gives a linear bound. Instead the first slots are fresh variables over the whole comparison. Their actual suffixes are compared by substitution after development. With the immediate filling I in the context z I the development creates a mismatch with the developed open template. With I I at the bare variable the initial spelling cannot be restored from its development. These are two different reasons for the delay. The erasure test in §14.3 keeps the first slots free. Seeing loss at a particular filling would not justify it.
+
+The attempt to get a new erasure test by passing an argument to arbitrary branching calls inside continuation functions was covered already by [Erasing arguments §3](../notes/erasing-arguments.md#3-simultaneous-equations-with-arguments). The separate result on reverse rates in [Closed transport](../notes/closed-transport.md) and its example of unbounded disagreement in the other direction are prior. The new calculation concerns actual prices. No conclusion here settles whether boundedness transfers in general.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -74,6 +78,7 @@ done
 | [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
 | [signed_exit.py](../experiments/universal-dec20/signed_exit.py) | 413 endpoints through four contractions on powers one to three. 1,077 binder supplies in subsequent cleaning. 820 expansions in open calculations. 90 joins with different readings, 102 corresponding intervals of different lengths, 136 disjoint high pairs. 20,914 β steps cross-checked by named substitution. |
 | [call_tables.py](../experiments/universal-dec20/call_tables.py) | All incomplete tables without isolated vertices of sizes 2×2, 2×3, 3×2, 3×3 (6, 24, 24, 264). With three further controls, 321 joins, 1,658 marked calls, 51,849 sites forced zero. 12 translated joins and 27 projections in four selected tables. 22,977 contractions checked by both substitutions. |
+| [blocks.py](../experiments/universal-dec20/blocks.py) | 1,512 template checks through size five and budgets 0–3. 102 prefix comparisons through length three, 2,112 sites restored and 5,069 complete developments. 48 identity returns and the first 17 positive prices in §14.5. Two failed immediate fillings. All 15,295 contractions checked against named substitution. 262,144 numerical pairs with n,k from 1 to 512. |
 
 An initial exposure test allowed only two **total** steps after factoring a four-step path. That bound failed. The corrected check finds actual paths with at most eight head steps per branch, allowing separate reductions in siblings. In 46 cases the constructed paths used more than two steps in total, with maximum eight. These are witnesses, not minimum costs. The endpoint-size proof does not use a bound on steps.
 
@@ -88,6 +93,7 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 3. Can an arbitrarily long path in the classifier comparison invalidate the induction on the size of individual joins? No, given the exposure cases. `Tower.barrier` used no axioms. `Tower.exclude` used propext and Quot.sound. The first test used right height two on exposure of a listed call. The final test includes both zero and two for the larger menu. Source SHA-256 `ccf1b1c7286fcb980cefe059cd3c703264a305010e4c4f725a253dff659cfd1c`.
 4. Does a nonzero closed walk imply membership in im c under just the two injections and c f² = f? Yes. `Weight.propagate` and `Weight.hit` used propext, Classical.choice and Quot.sound. After making the inductive types' local variables explicit, the test treats arbitrary sets and both directions of each letter. Source SHA-256 `91263c7dddbbb8034565fabd73eed8f86d9823d474437aa53407693408e6df53`.
 5. Do the interval hypotheses in §11.4 force the bound without assuming a bound on word length? Yes. `Signed.step` and `Signed.bound` used propext and Quot.sound. For a nondecreasing prefix peak function H, each rise must be at most one or come from two intervals with peak offset d at both ends and without a strict crossing in the indicated direction. Starting at d and taking at most r pieces gives at most d(1+r). Source SHA-256 `4c94e2a08860a7f7f568350e741bed6824612cf40d49c1e77cfb3f488c644611`.
+6. Does recurrence (41) imply (36) for every positive block length including a final short block? Yes. `Blocks.bound` takes n ≤ k m and gives the bound at m blocks. `Blocks.grid` takes n ≤ k² with forward cost at most a k. `Blocks.long` uses a single block. Each uses propext and Quot.sound. The first run used an unavailable name for strong induction. The final run used Nat.strongRecOn. Source SHA-256 `7f9efcb7ca5664e7beb6e599999c288f9e83b0214e2dc0cfb3fd4226d1c7d71f`.
 
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
@@ -96,6 +102,7 @@ In particular none of these files verifies the general β arguments, the self-re
 SHA-256 values below refer to the tested scripts and the external named-substitution control.
 
 ```text
+735f1b9355bdc4e07c7a4403d0469c685fc548daeeb8a2edb8f11e5103a93cf9  experiments/universal-dec20/blocks.py
 2aabb99bbd54dda984102b9e2656c0ddc8194503f34b4a8e9564ed5133066866  experiments/universal-dec20/call_tables.py
 c1ca3fbfb8ad88c038d6dbc46d46e4393e16a7be11fe07a33199104ba01363c8  experiments/universal-dec20/charges.py
 fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/universal-dec20/check.py

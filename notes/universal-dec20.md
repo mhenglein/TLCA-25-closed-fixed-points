@@ -11,9 +11,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§5–7](#5-two-stronger-observations-of-a-second-solution) test hidden states, even in some divergent computations. Failure can imply a closed injection into the canonical fixed classes alone. Hence C022 has to pass these tests despite its extra fixed classes.
 * [§§9–10](#9-the-same-bound-at-every-input-depth-even-after-all-word-choices-agree) show the precise limit of the return bound. Two injective operators can undo every step after the first, have one canonical answer even across all mixed words, and share infinitely many other fixed classes. Two closed tests cover a larger class of choices.
 * [§11](#11-a-tuple-of-supplied-solutions-even-with-the-return-equation) gives a decision from one closed period proof. Even allowing any number of distinct fixed inputs and both operators on this pair, uniform programs preserving solutions give only projections and one default.
-* [§§12–13](#12-keeping-the-pair-actually-used-at-each-contraction) keep the two sites of a contraction separate. They constrain calls visible to a context and let us program the untested pairs independently. A single operator realizes an arbitrary finite table, even when no program using the table is observed.
+* [§§12–13](#12-keeping-the-pair-actually-used-at-each-contraction) keep the two sites of a contraction separate. They constrain calls visible to a context and let us program the untested pairs independently. A single operator realizes an arbitrary finite table, even when the marked sites are never observed.
+* [§14](#14-changing-the-operator-on-open-inputs) gives a square-root bound on the reverse price of a word under a change of the closed presentation, if one presentation has bounded reverse prices. An additional condition on a single history gives a constant bound.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -1082,3 +1083,107 @@ In θ(P) the last copy of P is retained whole. Any extra contribution to its roo
 Consider the first P. Its leading binders are used. Each application in supplying the row and column functions has to produce the next binder. At a required pair the sequence reducing (Bⱼ Aᵢ I) V to V uses every binder of Bⱼ, Aᵢ and their two identities. The r and w occurrences supply binders. The s and z occurrences pass their weights to the identity in the third slot, also used. Each application either produces a binder that fires or passes its contribution to the continuation. The same is true for the occurrences of aᵢ,bⱼ. Every row and column has at least one such required use, so this covers all the original sites **inside** their functions. For each remaining Tᵢⱼ only its own application nodes and its occurrences of the two supplied names still need checking. Both names reach binders, its inner application produces a binder and the outer one passes its weight to the result. The innermost k supplies the eraser. All remaining contributions reach either a used binder or the final copy of P. This proves the assertion.
 
 The example is about fixedness proofs, not shortest representatives. In particular reducing P in advance would destroy the given pattern. The criterion at finite count is that every choice on the missing pairs in the table construction has the same value. Showing that one of the fixed classes of an arbitrary finite candidate must admit a nonconstant such table remains open.
+
+## 14. Changing the operator on open inputs
+
+**Question.** The [comparison on closed inputs](closed-transport.md#5-limits-of-the-comparison) gives the same limiting reverse rate under arbitrary changes of presentation. Its last question asks about positive bounded prices, where an infimum need not be attained. Can we control the actual prices at a possible second point? The first attempt below pays for the same comparison at every level. To avoid this, align a whole group of levels. Keep the sites at which only the charged side continues free until **after** comparing the common part. A delayed copy of a representative is essential for this order.
+
+### 14.1 A uniform bound
+
+Use the [price convention](closed-transport.md#2-rate-and-the-price-of-a-finite-word). Work with a positive finite number of coordinates. Operators are tuples of templates with the input names free. Powers and words denote literal compositions by simultaneous substitution. Let d(S,T) charge the S arm of a join in parallel β rounds, with the T arm unrestricted. Take the maximum for tuples. Thus d(S,T) ≤ b iff T →* Dᵇ S, with D complete development. Advancing the charged source is free, prices add in a chain, and comparison of templates with simultaneously compared fillings costs at most the **maximum** of all their prices.
+
+Take one closed tuple X and a system H fixing X, with
+
+    d(Hⁱ X, X) ≤ b                      for every i ≥ 1.                 (35)
+
+Let ℙ be **any nonempty finite family** of systems acting like H on all closed inputs. They need not agree at free variables. For k ≥ 1 put
+
+    f(k) = max { d(X, Hⁱ X) : 0 ≤ i < k }.
+
+There is one constant c such that, for every word w of n ≥ 1 letters from ℙ and every k ≥ 1,
+
+    d(w X, X) ≤ c + f(k) + b ⌈n/k⌉.                                      (36)
+
+In particular the left side is O(√n) uniformly, by subadditivity and k = ⌈√n⌉. A logarithmic upper bound on the forward prices of H gives a logarithmic bound here, taking k = n. Bounded forward prices of H give bounded reverse prices for **all** the words. Under finite fixed count above one, [replication](replication-rate.md) excludes bounded forward prices, so this last shortcut is unavailable for the target case. Equation (36) requires no finiteness assumption on the fixed set. For an actual period e, group e letters and apply it to Hᵉ and those blocks on the return times.
+
+### 14.2 Keeping one of the positions free
+
+Choose once a closed tuple Y with
+
+    Dᵇ Y →* X,                Dⁱ Y syntactically applications for 0 ≤ i < b.
+
+For each component take a closed normal code Q with Q I →* Xⱼ literally. Replace every application M N in Xⱼ recursively by h M′ N′ and abstract the fresh h. Applying Q to I and removing just those guards suffices. Prefix Q in Q I by a left-associated chain of b+1 copies of I as operator. Each of the first b developments consumes one of those copies. This works for a redex or a divergent term in X just as for a normal form.
+
+For each letter P use [the three lists](closed-transport.md#1-a-literal-consequence-of-agreement-on-closed-arguments) at the prescribed **Y**. Obtain C = Cₚ with
+
+    P(x) →* Uₚ(x) = C(x,Y,x),              H(x) →* Vₚ(x) = C(Y,x,x).     (37)
+
+Here the rightmost expressions define the two literal reducts. All readings of x,Y in the three lists are coordinatewise. Let a bound the parallel lengths on the P arms, and h those on the H arms, independently of the letter. Write U(w), V(w) for words of these reducts. Simultaneous substitution gives the same bounds a,h at every word length. For a prefix v of length j in any word,
+
+    X →* Dᵇ(V(v) X),                  d(Y, V(v) X) ≤ d(Y,X) + f(j+1) + h. (38)
+
+The first follows by (35) and monotonicity of development applied to Hʲ X →* V(v) X. The second uses the path from Hʲ X of cost h.
+
+Let r(n) be the maximum d(U(w) X, X) over words of length n, including r(0) = 0. Fix 1 ≤ l ≤ n, and a word w with prefix v of length l. In U(w) X and V(v) X follow the **third** list at each C, through l levels. At each level provisionally leave an independent tuple of variables in place of the **first** list. Repeat the same choice in the two expressions. Keep all second lists as given. This makes two templates A,B over the new variables.
+
+* At a first list after j levels, 1 ≤ j ≤ l, A is finally to be filled by U applied along the suffix of w of length n−j, at X. B is to be filled by Y. Write T for this whole list of A fillings.
+* At that second list, A has Y and B has the V suffix of length l−j applied to X.
+* At the end of a third-list path of length l, A has the remaining U suffix at X and B has X.
+
+Thus A(T) = U(w) X and B(Y,…) = V(v) X literally. All these are substitutions into the written tree before any reductions, even when C places its inputs under binders, repeats them, or omits them. In particular
+
+    d(A,B) ≤ max(d(Y,X) + h + f(l), r(n−l)).                             (39)
+
+This uses (38) for each second list and the same free variables in both first lists.
+
+Development commutes with substituting applications for free names when the fillings are also developed once. No new redex across a substitution boundary is present at the start of that round. Consequently (38) gives
+
+    X →* Dᵇ(B(Y,…)) = (Dᵇ B)(Dᵇ Y,…) →* (Dᵇ B)(X,…).                   (40)
+
+An arbitrary representative in place of Y might create new redexes or might advance the X inside each first slot beyond the very term needed to restart the comparison.
+
+Pay b **on the templates**, getting d(A,Dᵇ B) ≤ d(A,B) + b. Only now fill the compared first lists by T and the corresponding copies of X. Each pair of fillings costs at most max_{j<n} r(j). By maximum under substitution and (40),
+
+    r(n) ≤ max( max_{j<n} r(j), b + d(Y,X) + h + f(l), b + r(n−l) ).      (41)
+
+Charging b again on a first-list continuation would put b outside the whole maximum and give only a linear estimate. For fixed k take l = min(k,n). Induction on n gives r(n) ≤ d(Y,X) + h + f(k) + b ⌈n/k⌉. Indeed the first alternative uses a strictly smaller n without charge and the last removes one whole block or ends at zero. Paying a once from the original word proves (36).
+
+### 14.3 What an unbounded set of prices forces
+
+There are two useful cases where a uniform bound follows **without** bounded forward prices.
+
+1. In (37) suppose the second list is absent from every C. Then the second-list cost in (39) disappears. Under (35), take l = n. The result is r(n) ≤ b for all n. For example, the comparison allows P to continue an input at additional places where the developed reference H can supply delayed copies of X. This is a directed condition.
+2. Drop (35). Fix any length m ≥ 1, take b = d(Hᵐ X,X), and choose Y as before. Make (37) with this Y. For each word v of length m make A,B down to depth m as in §14.2, but at the very end of the third-list paths put the same free tuple u in both instead of the two terminal tuples. Keep the first lists free as before. The second lists are still Y and the specified suffixes starting at X. These open expressions depend only on v. Suppose for each v **at least one** of the two expressions admits a reduct losing u entirely, with all first lists still free. Then d(w X,X) is bounded over all words of every length.
+
+For the latter claim repeat (38) only at length m for the first assertion. The second assertion uses just the finite costs through m. For the templates in (39) compare the two open versions first, with u the same in both. Their price is bounded because only the second lists differ. In case the first version loses u, the price between any two of its fillings is at most the cost of reaching the u-free reduct, by the same reduction in both. Change the U suffix to X there, then compare. If the second version loses u, compare first at the U suffix, then change the second version to its filling X. Thus (39) has a constant bound independent of n and of the unexamined suffix. Use (40) and substitution as before. For n ≥ m this gives r(n) ≤ max(max_{j<n} r(j), constant). Include the finitely many shorter prices and add a once.
+
+In particular, draw an edge i → j when row i of **some** C uses coordinate j of the third list. An acyclic graph with m vertices excludes unbounded prices by taking the test at length m. For unbounded prices, at **every** fixed length and for every choice of the reductions (37) with the corresponding delay there must be a word where both versions retain some terminal dependence. This is stronger than merely seeing a literal third-list occurrence in one C. Without a bounded price hypothesis the delays and the comparisons may change with m.
+
+Under (35) one can instead keep Y and (37) fixed. If the prices are unbounded there is one infinite word all of whose nonempty prefixes pass this necessary test. Indeed r(n) is unbounded by the comparison from the original words. Take arbitrarily high strict records and words attaining them. Any one prefix failing the test is impossible at all sufficiently high records by the proof just given applied only to that prefix. Select successive letters retaining infinitely many of the record words at each step by finite branching.
+
+### 14.4 Checks against stronger conclusions
+
+The bound O(√n) cannot be improved to boundedness using (41) **alone**. Take the numerical sequence r(n) = ⌈√n⌉, b = 1, h + d(Y,X) = 0 and f(l) = l−1. Only n = j²+1 needs checking. If l ≥ j+1 use the middle term. Otherwise n−l > (j−1)² and the last term suffices. This is a numerical test. No realization of this sequence by λ-terms has been shown.
+
+A necessary long path is not sufficient for unbounded prices. With H = P the identity template, C selecting just the third list, every length keeps the terminal while all prices at every X are zero. For a nontrivial difference in the two directions see [Closed transport §5](closed-transport.md#5-limits-of-the-comparison). It already gives unbounded disagreement on the forward side with a unique solution and bounded prices on the reverse side.
+
+The comparison here does not assume that every fixed class has bounded reverse prices. A class with a representative V reducing to H(V) has zero reverse prices at that spelling. This includes ordinary self-application for H. The [earlier zero-price test](closed-transport.md#2-rate-and-the-price-of-a-finite-word) already transfers boundedness in this case, even if a literal return occurs only at a power in some closed presentation. In particular this controls the unique fixed class of the singleton injection in [C010](../research/claims/C010.md). For a proposed finite nontrivial S(H), a second class may have no such representative. Neither unbounded reverse prices there nor loss of the shared terminal in all the necessary comparisons follows here.
+
+### 14.5 One history instead of unrelated joins
+
+Here is a stronger sufficient hypothesis for a **constant** bound. It can be given separately at each finite length. Suppose for one open presentation H and one closed tuple X there is a constant b such that for arbitrarily large n one has literal tuples
+
+    X = X₀ →* H(X₁),     X₁ →* H(X₂),     …,    Xₙ₋₁ →* H(Xₙ),
+    d(X,Xᵢ) ≤ b           for 0 ≤ i ≤ n.                                 (42)
+
+Then for **every** finite ℙ acting like H on closed tuples, d(w X,X) is uniformly bounded. These assumptions themselves imply H X =β X. Each Xᵢ reduces to Dᵇ X. They need not be literally equal or selected effectively. They do not need to be synchronized across different n. In fact it suffices that on a branching expansion each separate successor have its own such history to the remaining depth.
+
+Take (37) at Y = X itself. For a suffix u of length l it suffices to bound d(U(u) X,Xᵢ) for i+l ≤ n by b. At l = 0 use (42). For u = P v the target tuple reduces to
+
+    Cₚ(X, Xᵢ₊₁, Xᵢ₊₁),
+
+while the source is Cₚ(U(v) X, X, U(v) X). At the first list use induction at 0. At the second use (42) at i+1. At the third use induction at i+1. Substitution takes the maximum. In the branching variant, give each original occurrence of an input in H an independent name. Its reduction to the right template in (37) lifts since renaming free occurrences never creates or removes a redex. Every surviving copy comes with its own child. Its coordinate still has the same target by the induction at the next depth. At a first list restart at a root with enough depth. Pay a once from the original word.
+
+Equation (35) only gives unrelated joins to complete developments of whole blocks. It does not immediately provide the intermediate states or the independent stopping points of (42). No passage from (35) to (42) is assumed.
+
+Two controls make the direction precise. Let H(z) = Ω z, D₀ = λd.Ω(d d), A = D₀ D₀ and X = I A. In (42) take Xᵢ = A for i ≥ 1. The prices d(Hⁿ X,X) are exactly one at every n > 0. Reduce the inner I A once, and unfold A on the other arm. A reduct of X is Hʲ A or I(Hʲ A) since Ω only stutters and the displayed D₀ reduces only to itself. Neither can equal Hⁿ(I A) literally. This is a positive price at one spelling, with zero at A itself. Conversely take H(z) = I z and X = I. The reverse prices are again one for all n > 0, by contracting all existing redexes in one parallel round. The first step of (42) is already impossible because I cannot reduce to an application. Changing the presentation to H(z) = z removes this obstruction. The question about arbitrary bounded reverse prices after changes of presentation remains open here.
