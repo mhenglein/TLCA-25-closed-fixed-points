@@ -163,7 +163,8 @@ Opening gives F Xₜ. Pass the normal J, rebuilding each V afresh.
 Passing V directly fails the literal recurrence if it reduces before
 substitution. For separation choose the following cofinal displays
 from Xₜ. Open each old Xₜ or literal V once. Fully develop each old
-decoration. In old P nodes advance once and complete the rotation. The resulting trees have internal nodes
+decoration. In old P nodes advance once and complete the rotation. The resulting trees have internal
+nodes
 P([u;…]) with u a reduct of U and exactly one distinguished leaf
 Xₜ, with possible V leaves elsewhere. At each new node finish
 Q I to U. These rounds extend full development: the halves and
@@ -213,7 +214,7 @@ The stopped subterm is unchanged.
 [Checks](../experiments/route-c/readers.py) compare finite prefix
 packing to the inequality and replay the displayed openings and
 rotations with two reducers. No finite search proves the bound.
-This example does not give a finite count or collapse every tagged
-family. The remaining question is whether genuine exhaustion forces
+In fact [no finite-count operator can fix two of these seeds](route-c-rotation.md).
+The remaining question is whether genuine exhaustion forces
 an overweight family when there are several incompatible readers,
 or how to exclude an operator with no such readers.
