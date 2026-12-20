@@ -27,8 +27,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§35–37](#35-a-single-occurrence-in-an-arbitrary-bottom-equation) use arbitrary fields of a finite weak-head tree. A second answer forces changes at one repeated coordinate, arbitrarily deep under diverging subterms. An injective singleton can require exponentially many copies to change together.
 * [§§38–40](#38-eliminating-a-block-while-keeping-both-answers) either reduce a two-answer system of at least two equations or force all conditional selections to agree on one answer. In an infinite control every such selection misses a whole family with the choice label, even allowing eventual periods and arbitrary diagonal presentations.
 * [§§41–44](#41-simultaneous-agreement-on-every-proper-block) realize that agreement for every proper block at once. The choice value itself belongs to a closed injection into genuine solutions. Every other fixed tuple leaves infinitely many solutions at every proper frozen block, only one of which returns to that tuple.
+* [§§45–47](#45-every-answer-against-an-effective-list-of-tests) give one sequence of proper injections. Every proposed full-promise classifier gives the choice label on **all** solutions of every power at every sufficiently late index. The fixed sets and all other exact periods are infinite. Even a joint return by closed observers to two specified fixed answers is eventually impossible.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventeen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, eighteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -3379,3 +3380,148 @@ Its diagonal is G. In a block put the same unknown z at all active entries. A so
 A selector in the sense of [Selector blocks §6](selector-blocks.md#6-what-the-smallest-finite-count-would-require) yields the boundary test of §44.2. Indeed on the outside argument zᵢ₊₁ start with the fixed tuple at which we are testing the selector. Vary its **one** projected field as [d,h] under the same tuple head. Leave the remaining outside arguments unchanged. At the appropriate d,Hₚ this recovers the original input up to β. The same propagation applies to the projected active answer. At diagonal inputs from the fixed set of G the selector therefore keeps exactly a. It can have no other fixed point on its diagonal since every such point solves G. At all other G-fixed diagonal inputs the frozen row has the injections of genuine fixed points from §44.3.
 
 **Limit for Q001.** This realizes agreement even for the common-output problem. It refutes use of this agreement as a reason to separate a missed answer by a computable classifier. It also shows why asking for more and more conditional solutions on a frozen row need not return *those* solutions to the original problem. In the construction every outside coordinate already determines the complete fixed tuple. All other frozen solutions necessarily fail the remaining equations. We do have genuine infinitude for G by the separate simultaneous construction (156). The unresolved step for arbitrary F is to get a family like (156) from a second solution **without** assuming the special literal implementation of (145).
+
+## 45. Every answer against an effective list of tests
+
+**Question.** In §44 a classifier could still distinguish answers outside the injection. Can one cover **all** solutions, given the classifiers before building the operator? Yes. One can even leave their correctness undecided until after the construction. This is a negative control for [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152). It also tests any proposed return from auxiliary periodic points to two specified answers.
+
+Here is the order of quantifiers. Fix a programming system for computations on syntax with a universal simulator. There is **one effective sequence** of closed proper injections Cᵢ, i ≥ 0, with the following properties in pure β.
+
+1. Each has countably infinitely many cycles at every positive least period, including infinitely many fixed classes. Write aᵢ = Θ Cᵢ. Every closed choice promising eventual repetition at all closed operators gives aᵢ at Cᵢ and at every literal positive power of Cᵢ.
+2. Take any partial algorithm on (i,r,X) returning integer labels and any total computable bound b. For **every sufficiently large i** and every 1 ≤ r ≤ b(i), if the labels respect β on the solutions of Cᵢʳ X = X where defined, **all** defined labels there are the same. In particular the algorithm need be correct on just the one row in question. Here a row fixes i,r. There is no requirement at another row and no bound on X.
+3. For a partial algorithm on (i,X) the same conclusion holds on the whole periodic part, assuming invariance there. If an algorithm on (i,r,X) is invariant separately on **every** power row at i, the conclusion at i holds for all r without a bound. For a classifier on all valid operator and solution pairs, this gives the choice value on **every solution of every positive power** at every sufficiently late index. One can first apply arbitrary closed observers to the solutions, requiring validity only at the two resulting pairs. See §47 for the precise stronger statement.
+4. For any fixed finite set of distinct protected answers in another problem, all sufficiently late operators have the following property. In one λ-theory preserving those differences, *all* their periodic points collapse to the corresponding defaults. In this same theory they still cancel on all closed inputs. Even systems of simultaneous recursions through the late operators lose all multiplicity. We can keep any prescribed computably enumerable (c.e.) list of true finitary Boolean conditions on equations. If given a finite exhaustive list at F, we can preserve the exact count at F.
+
+There is an important quantifier in 2. The threshold can depend on the program and the bound. It does **not** follow that at one Cᵢ all classifiers on the one fixed row are constant. No decision of the full β equality relation is made. Nor are assertions about the auxiliary theory automatically assertions about β. Section 47 derives specific obstructions to transport in β.
+
+The inputs to the proof are [two tests](closed-choices.md#1-which-programs-agree), [the first-abstraction bound](inner-delay.md#7-disjoint-cycles-of-a-prescribed-period), [joint contractivity](contractive-tails.md#1-contracting-all-the-lists-together) and the finite consistency search of §17. The earlier [free-counter construction](open-clocks.md#6-the-exact-cost-of-choosing-two) already gives the exact oracle cost of choosing two solutions. Here we need protection against **whole infinite tests on arbitrary actual solutions**, while keeping each list sufficiently sparse to give genuine infinitude.
+
+### 45.1 The stronger requirement
+
+A test program e gets n and enumerates finitary Boolean formulas on closed equations. It can use the syntax of the family, as made precise in §46. It can also be partial, including producing nothing. Call its list true at n if **every** emitted formula is true in β. For each n let Dₙ be the maximum of
+
+* n,
+* all halting times of machines with codes ≤ n on empty input,
+* all natural outputs of machines with codes ≤ n on input n.
+
+Fix the coding and step convention in advance. Use finite lower approximations, with all simulations dovetailed. This bound is finite at each n. It eventually dominates every total computable function, by including the program computing the function plus one. There is no search for the final value.
+
+For **every n**, there is a nontrivial λ-theory Rₙ on closed terms extending β which satisfies simultaneously
+
+* all true lists at n with e ≤ Dₙ,
+* cancellation of every Cᵢ on closed classes,
+* the following condition for the whole tail i ≥ n.
+
+Write R = Rₙ. For all equal-length finite tuples x,y of closed terms, form the least applicative congruence containing R and all equations
+
+    Cᵢ(h x) = Cᵢ(h y)       for i ≥ n and all closed h.                    (158)
+
+Here h takes the entries separately. If every corresponding pair of entries agrees in this congruence, then the tuples already agree coordinatewise in R. This is the simultaneous version of [A149](congruence-feedback.md#1-the-condition), imposed **in the extension**. In β it fails even at a single i, by two distinct fixed points.
+
+For the immediate consequence take a system with each right side formed by application from constants and expressions Cᵢ(h x) as in (158). Open β equalities to these forms suffice. Two solutions modulo R agree in the enlarged congruence since the right sides do. Apply the condition. This argument also works if a positive iterate has that form, by taking a multiple of that iterate and of any two return times. In particular **every** closed periodic point modulo R of each late Cᵢ equals aᵢ there, even when the period equation only becomes true in R. The theory need not be c.e.
+
+### 45.2 Finite instructions
+
+An equation list below is finite. For a fixed tail take
+
+* P, a list of premises,
+* T, a list of conclusions,
+* finitely many requests (i,u,v) with i ≥ n, meaning Cᵢ u = Cᵢ v.
+
+Use a record only with both of the following finite derivations in the calculus of closed equations containing β and closed under equivalence and application.
+
+    P and all requests    prove every equation of T,
+    P and T               prove u = v for every request.                   (159)
+
+Each record asks for the Boolean condition P ⇒ T, with conjunction on each side. This is a c.e. supply. These conditions imply (158). Given the derivations there, keep the finite R equations used as P and the desired coordinate equalities as T. The used instances of (158) give the requests. The second line of (159) is ordinary congruence. Conversely finite records are all we will need. A record with no requests is harmless.
+
+A selected record triggers links in the literal lists of §46 **only upon finite proofs that P holds in β**. Insert u,v as one pair in list i for every request in that record. Then the first line of (159) gives T in β, by the forward direction of the list theorem. The second line gives u =β v for every inserted pair. This argument does not assume injectivity, and the proofs witnessing P may use the final list programs. Consequently every selected condition is true in β, including the cases with false premise.
+
+### 45.3 Which records to select
+
+Fix n. For **each finite subset** S of program indices ≤ Dₙ search for one finite propositional inconsistency among
+
+1. the λ-theory laws including β, the inequality of the two projections and cancellation of all Cᵢ,
+2. all formulas printed at n by members of S,
+3. all conditions (159) for this tail.
+
+Treat ground equations as Boolean variables, including the congruence laws as clauses. Use finite truth tables. Enumerate each eligible S only once as the lower approximation to Dₙ increases. In each search fix the **first** inconsistency in a deterministic ordering by finite discovery stage and then by code. If found, select just the finitely many records of type 3 used in it. No other record from this search is selected. Do this over all n.
+
+For each i only finitely many extra pairs go to its list. Indeed only n ≤ i can affect it. For each such n there are finitely many S, one finite conflict per S and finitely many requests per conflict. This bound does not require any test program to be correct. The construction will print each of those pairs at just one pair of addresses per request occurrence. Infinitely repeated prints of the same class would not suffice for the cost argument.
+
+Once the operators are constructed, (159) proves that **all** these extra links have β-equal ends. Section 46 proves cancellation in β independently of the outcome of the searches. Thus if S consists of true lists, the purported first conflict cannot occur. Its type 1 and 2 formulas are true in β and so are its selected type 3 formulas. This argument does not need all the *unselected* type 3 formulas to hold in β.
+
+Now take S to be exactly the true lists in the finite initial segment, without trying to recognize them. Propositional compactness gives Rₙ. Explicitly, a finitely branching tree of Boolean assignments to initial segments of the equations, respecting the constraints so far on those segments, has arbitrarily long levels and hence an infinite path. Compatibility with application on closed terms gives the corresponding λ-theory by abstraction of free variables as in [Boolean extensions §2](boolean-extensions.md#2-selectors-and-products). The two projections stay different. The argument proves existence, with no effective selection of a path.
+
+## 46. Infinite injections surviving all the finite instructions
+
+Use [C021](../research/claims/C021.md) separately at each i. Use a Scott index starting at zero and let the partner program exchange adjacent indices 2j and 2j+1. The two addresses of each pair must retain the same interpretation when reached via the partner program. A head computation on the literal number expression obtains the same number in both cases. Write Cᵢ = λx.Lᵢ(x), with Lᵢ the literal output abstraction. Do not confuse these lists with (149).
+
+### 46.1 Ordinary and exceptional addresses
+
+Use one infinite supply of address pairs for the plain tests (142). For every passing z(f) link z(Cᵢ) to Θ Cᵢ. A failed certificate gives Θ Cᵢ on both sides. As in [§42.1](#421-a-finite-list-program), on the z side let the head computation reach the actual expression (Y t) Cᵢ where (Y t) f itself passes at free f. On the default side use literal Θ Cᵢ. These are still head prefixes when the index t is reached by the partner program.
+
+For the other address pairs use a one-to-one code of a proposed (n,S), first discovery stage of its conflict, record and request position, and first discovery stage of the proof of P. Use a fixed bounded simulation at a stage, with deterministic tie breaks. Check all earlier stages to verify first discoveries and check the requested output index i. Check the eligibility of S by a unique first stage too, or start the simulation at that stage and include it in the address. Reject noncanonical codes. On success print the actual terms u,v of the request up to β, using ordinary evaluation of syntax codes. On failure return literal Θ Cᵢ by head steps on both sides.
+
+Each selected occurrence with true P now has its link. Every other address in this second supply except finitely many returns the default. In particular the set of exceptional **literal ends**, including Eᵢ applied to unevaluated partner indices, is finite at each i. An extra record may appear separately for several searches but only finitely many of those searches concern i.
+
+The code construction is as in [A149 §3](congruence-feedback.md#3-self-reference-and-exactness) with the literal unrolling of [§9.3](#93-which-calls-agree). More explicitly take a common template M. Write Eᵢ as Θ (M ⌜M⌝ ī), where ī is the literal index numeral. From the first numeral the algorithm can build the syntax of Eⱼ and Cⱼ at any j by finite text operations, including writing that first numeral again. It supplies a code for this index-to-syntax algorithm along with n to the test programs. This is just an additional finite input. All stage simulations are bounded even if a test program uses that algorithm in a simulation of another program. With e the recursive parameter, M at that numeral and ī takes e and the address and uses the literal classifier template at e in the ordinary and fallback branches. Select branches by head reduction on free branch variables before entering them. Thus the unrolling at Eᵢ gives exactly the needed Cᵢ with Eᵢ installed. No head-prefix requirement is made on the finitely many successful extra ends.
+
+### 46.2 Why the count survives
+
+For passing z(f) its next tail q(f) passes too, and z(Cᵢ) reaches Lᵢ(q(Cᵢ)) by weak head steps. By the link at q the result equals Cᵢ aᵢ = aᵢ. This is the [two-probe argument](closed-choices.md#2-why-the-tests-can-be-repeated). Consequently every ordinary link has β-equal ends. If Y gives eventual repetition on every operator, then Y f and Y(λx.fʳ x) both pass for every r ≥ 1. Indeed an eventual period under the power gives one under the original map and both probes cancel any initial delay.
+
+The forward link rule now proves (159) for all the selected records with true premises, regardless of which programs proposed false tests. Thus the exceptional links too have β-equal ends. The least-equivalence direction of C021 gives **injectivity on all closed β-classes**. The image consists of terms convertible to binders and misses Ω. This completes the cancellation check required in §45.3.
+
+For clarity apply [Inner delay §7](inner-delay.md#7-disjoint-cycles-of-a-prescribed-period) at an arbitrary positive period r. A step from a term W with a binder reduct compares the first weak head abstraction of W to Lᵢ(V), charging only the number of parallel rounds from that abstraction to the join. A common upper bound on the averages over all nonempty prefixes of paths starting at **returning literal ends** suffices for infinitely many disjoint cycles of least period r.
+
+* Each ordinary or fallback end starts an infinite path of price zero. Take successive passing tails as above, also at Θ. The later terms need not be literal ends.
+* If an exceptional end W returns at r, follow its finite orbit backwards. From W go to Cᵢʳ⁻¹ W, then down the powers to W, cycling. At r = 1 this is the self step. Every term visited is convertible to a binder and to Lᵢ of the next term. Hence each step has some finite price by factorization and confluence. There are only finitely many such ends at this i and only r steps per end.
+
+A finite maximum therefore exists for this i,r. It need not be computable or uniform in i,r. The cited theorem applies, including at r = 1. These are counts in **β**. The singleton conclusion in §45.1 is instead a feature of Rₙ.
+
+The stronger [arbitrary-label comparison](binary-spellings.md#4-a-family-with-a-prescribed-period-and-rate) also applies separately at each r. In the minimum of that comparison include only returning ends at r. An encounter with an end, even at a changed phase or label, already forces it to return at r. The paths above are infinite and stay returning when started there. Choose the cost parameter p > 4 with p/r greater than this maximum. The exclusion and [phase comparison](binary-spellings.md#5-distinct-phases-and-labels) give a closed injection of arbitrary labels into pairwise disjoint cycles of least period r. This is nonuniform in i. The count does not require the strengthening.
+
+## 47. What this blocks in pure β
+
+### 47.1 Even a partial distinction
+
+Take any partial algorithm on (i,X). At input n = i let a test program consider all pairs X,Y with certificates of some positive return under Cᵢ, allowing different periods. When both computations halt with different answers, print X ≠ Y. This program has fixed index e. At any i ≥ e at which the partial answers respect β on the periodic promise this list is true. It must hold in Rᵢ. Yet there all those terms equal aᵢ. Hence the list must be empty. This proof needs no termination on other members of the promise.
+
+For a single power use certificates at r and the input (i,r,X). At fixed i one program can range over all r and compare at each r separately, if all rows at i are sound. Alternatively compile a program with r fixed. The largest index needed over 1 ≤ r ≤ b(i) is bounded by a total computable function of i. Eventually it is covered by Dᵢ. This proves 2 and 3 of §45.
+
+**Why the distinction matters.** If soundness is assumed on only one arbitrary power row, an unbounded exponent can itself encode two chosen distinct fixed terms. A partial program can decode the two spellings and give different labels upon seeing proofs of conversion to them. At a row with truly distinct names it respects β where defined. Such an r can be chosen separately at every i. This example does not give a total classifier.
+
+Here is the stronger use on [the full promise](#19-the-same-histories-test-a-separator-on-all-fixed-pairs). Take any c.e. family of actual valid pairs of pairs (G,X),(H,Y) certified to have different labels by one or more partial algorithms sound there. Include the clauses
+
+    G ≠ H or X ≠ Y.                                                       (160)
+
+To avoid a possible ambiguity, for each entry we require the two computations to use the same classifier, invariant on its defined domain in the promise. The family may include all successful comparisons made by every member of a uniformly c.e. list of such classifiers. It can range over arbitrary closed terms, including true pairs outside all our examples. The list of clauses is true in β. For all large n it holds in Rₙ. Thus on two **actual** inputs that become equal as pairs in Rₙ there is no such distinction. For example take two periodic points of Cᵢ for i ≥ n and apply the same two closed programs for the operator and solution to each point. Only the two resulting pairs need be valid in β. The programs may depend on both points. More generally, use arbitrary finite tuples, varying each coordinate among the periodic points of a single late Cᵢ, with possibly different indices across coordinates.
+
+One can also use a single classifier on all valid pairs directly at (λz.Cᵢʳ z,X). Every choice pair has the same label by §19. At this operator the ordinary choice gives aᵢ by §46.2, and every solution equals it in Rₙ. So every such label is the choice label. The argument includes powers with exponents chosen after seeing the whole construction.
+
+### 47.2 The test at a finite F
+
+Take distinct answers a,b at F. Use just their inequality, a fixed test, in §45.1. If all answers are given by a finite list, include the pairwise differences and the ground clauses
+
+    F X = X    ⇒    X = a₁ or … or X = aₖ               for every closed X.
+
+For all sufficiently large n this keeps the exact count at F in Rₙ. In β take **any** two solutions, or two periodic tuples, of one simultaneous update made from the guarded expressions of §45.1. Use only Cᵢ with i ≥ n as the guarding calls. The inputs on which the guards act and the exterior programs may already contain F,a,b. The same rule applies if just a positive iterate has the required form. All these tuples become equal in Rₙ.
+
+Consequently no closed program T on those tuples can send one eventually to a and the other eventually to b under F. Advance both outputs to the larger of the two depths. They agree in Rₙ, which preserves a ≠ b. Under finite exhaustion **all** successful returns to the fixed set have the same value, even without any return guarantee on the other inputs. The earlier argument with (160) also applies to these tuples.
+
+A uniform partial computation on syntax can also be excluded on the periodic parts. Given fixed a,b, let it use i and a certified periodic input, allowing any written representative or certificate. Label a successful computation by 0 or 1 upon finding that its output eventually reaches a or b respectively. These are disjoint c.e. outcomes, by fixedness and a ≠ b. If equal periodic inputs never get different labels, §47.1 forbids both outcomes at a sufficiently large i. The same argument works with any fixed finite list of targets. The program may explicitly know all their spellings.
+
+This is a direct obstruction to returning arbitrary forced solutions by a common closed map. The family here is chosen independently of F. The threshold n can depend on the two answers. The obstruction says nothing against a specially adapted encoding chosen for F. Nor does it supply fixedness of either auxiliary output in (65). A program given the two *names* as syntax instead of the actual terms is a separate case unless its action respects the required equivalence.
+
+### 47.3 Finding two answers on the sequence
+
+For any partial computable procedure on i returning a finite list of guesses, at all sufficiently large i **every periodic guess is aᵢ** whenever the procedure returns. To see this, for each reported U compile the program at input i printing just U ≠ aᵢ. One fixed machine on i computes the maximum code of the compiled programs, using zero on the empty list. If the procedure returns, that machine halts, so its output is ≤ Dᵢ as soon as i covers the machine's code. Each individual inequation, if true, must then hold in Rᵢ. This is impossible for a periodic U. The same argument includes programs for classifiers produced by an arbitrary finite computation on i. It uses a bound on **halting outputs**, not just domination of total computable functions.
+
+This also strengthens the [oracle lower bound](open-clocks.md#6-the-exact-cost-of-choosing-two) on this particular sequence. Suppose an oracle can, on input n, choose **any** i ≥ n and a finite list including a periodic Cᵢ-term U different from aᵢ. It need not identify U. The maximum compiled code just described must exceed Dᵢ. Simulate the machine of code n on empty input up to that maximum to decide halting. Conversely the halting set suffices to enumerate certified fixed answers even at i = n until one differs from aᵢ. Similarly an oracle uniformly computing nonconstant invariant labels on the fixed sets can find two answers by running on certified inputs. The halting set can label by equality with aᵢ. These oracle statements do not give an ordinary computable separator at a particular i.
+
+A useful anti-circularity check is to supply a certified first answer aᵢ. Its syntax and a fixedness proof are computable from i. The same impossibility still holds. But two promised **distinct** answers would already solve the lower-bound task. There is no conclusion here against a procedure on such an input.
+
+### 47.4 Boundary
+
+For each fixed classifier there are infinitely many operators, even proper injections with all ordinary choices agreeing, where it misses **the whole distinction on every solution**. This goes beyond testing a named family of answers. The statements concern a single effective sequence and do not exchange the classifier and operator quantifiers. A finite exhaustive list would supply a classifier on one fixed row by direct positive search. A general extension of such a classifier to the full promise and a third solution from two given names remain unproved. These remain separate steps in [Q001](../research/problem.md).
