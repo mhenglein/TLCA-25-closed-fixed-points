@@ -59,7 +59,11 @@ x occurs only in nested calls x (x S) with x not free in S.
               bound the length (Lemma 5), and the closure is only checked at
               levels <= L: for A and B the closure for all levels is Lemma 4
               of #166, by hand. Steps of one sign that grow with n are tried
-              again with their signs only, again at levels <= L.
+              again with their signs only, again at levels <= L. Outside span
+              mode a level step 0 is refused, with the signs of the steps as
+              with exact steps: the enumeration builds no word with two equal
+              levels, which the invariants accept, so the closure would check
+              only part of them (#176). The result is then 'closure not run'.
   route       Lemma O of small-census §4 when the invariants are closed at all
               levels, NEED holds, and the rebuilt terms do not differ from NbE.
 
@@ -76,6 +80,11 @@ Checks of the default run, each PASS or FAIL; exit 1 if one fails:
                withdraws the claim
   refusals     operators that the derivation must refuse, with their reasons
   mutations    mutated rules of A and B, each caught by a check
+  step0        an operator whose invariants, with the signs of the steps,
+               have a level step 0: they accept Dv1 repeated any number of
+               times, their enumeration builds no word with a step 0 and a
+               closure on it passes, yet a word reached for n = R + 1 lacks
+               them; the size run reports 'closure not run'
 
 Usage:
   python3 wordproc.py                          the known cases and controls
@@ -841,8 +850,14 @@ def reached(proc, R, cap):
 
 
 def invariants(proc, words, L):
-    """(result, closed at all levels) for the invariants read off the words."""
+    """(result, closed at all levels) for the invariants read off the words.
+    Outside span mode a level step 0 is refused, with the signs of the steps
+    as with exact steps: Invariant.words builds no word with two equal levels,
+    since step_peaks refuses them, but Invariant.holds accepts such words, so
+    the closure would check only part of the invariants (#176). When no
+    closure ran and none failed, the result is 'closure not run'."""
     inv = Invariant(words)
+    refused = fail = fail2 = None
     if inv.mode == 'span':
         L0 = max(L, inv.span + max([1] + list(inv.minlev.values())))
         nw, fail = closure(proc, inv, L0)
@@ -850,17 +865,23 @@ def invariants(proc, words, L):
             return (f'closed at all levels: no kind repeats along a word, levels span at most '
                     f'{inv.span}; closed at levels <= {L0}, {nw} words, then shifts'), True
     else:
-        fail = inv.problem()
-        if not fail:
+        refused = inv.problem()
+        if not refused:
             nw, fail = closure(proc, inv, L)
             if not fail:
                 return f'closed at levels <= {L}, {nw} words', False
     if len({sign(d) for d in inv.steps}) == 1:
         inv = Invariant(words, 'sign')
-        nw, fail2 = closure(proc, inv, L)
-        if not fail2:
-            return f'closed at levels <= {L} with the signs of the steps only, {nw} words', False
-    return f'not closed: {fail}', False
+        p = inv.problem()
+        if p:
+            refused = refused or p
+        else:
+            nw, fail2 = closure(proc, inv, L)
+            if not fail2:
+                return f'closed at levels <= {L} with the signs of the steps only, {nw} words', False
+    if fail or fail2:
+        return f'not closed: {fail or fail2}', False
+    return f'closure not run: {refused}', False
 
 
 def run_operator(F, R=5, L=3, NW=3, cap=20000, budget=10 ** 6):
@@ -1114,6 +1135,46 @@ def check_mutations(R, L):
     report('mutations', caught == len(detail), f'{caught} of {len(detail)} caught: ' + '; '.join(detail))
 
 
+# A level step 0 (#176). Read with the signs of the steps, the invariants of
+# this operator have a step 0. Invariant.holds accepts Dv1 repeated any number
+# of times, but Invariant.words builds no word with a step 0, so a closure on
+# its words checks only part of the invariants. It passes, although a word
+# reached for n = R + 1 lacks them. The size run must not report it as closed.
+STEP0 = 'λx y z u.y (x (x z)) (λv.u)'
+
+
+def has_step0(W):
+    return any(d == 0 for _, _, d, _ in shape_of_word(W)[0])
+
+
+def check_step0(R, L):
+    proc = derive(T.parse(STEP0))
+    words = reached(proc, R, None)
+    verdict, _ = invariants(proc, words, L)
+    inv = Invariant(words, 'sign')
+    rep = [m for m in range(1, 40) if inv.holds((('Dv', 1),) * m, L)]
+    built = inv.words(L)
+    _, fail = closure(proc, inv, L)
+    deep = reached(proc, R + 1, None)
+    lack = [W for W in deep if not inv.holds(W)]
+    ok = (0 in inv.steps and rep == list(range(1, 40)) and not any(map(has_step0, built))
+          and not fail and bool(lack) and verdict.startswith('closure not run'))
+    worst = max(lack, key=len) if lack else ()
+    if all(kd == 'K' for kd, _ in worst):
+        worst = f'a run of {len(worst)} K'
+    else:
+        worst = f'{len(worst)} letters, {fmt(worst[:3])} …'
+    report('step0', ok,
+           f'{STEP0}, signs of the steps: the invariants have a level step 0 and accept Dv1 '
+           f'repeated 1 to {len(rep)} times; their enumeration builds {len(built)} words at levels '
+           f'<= {L}, none with a step 0, and a closure on them '
+           + (f'fails: {fail}' if fail else 'passes')
+           + f'; {len(lack)} of the {len(deep)} words reached for n <= {R + 1} '
+           + ('lacks' if len(lack) == 1 else 'lack') + ' them'
+           + (f', the longest {worst}' if lack else '')
+           + f'; size run: {verdict}')
+
+
 # ------------------------------------------------------------------- runs
 
 def sizes_run(cfg):
@@ -1204,6 +1265,7 @@ def main():
     check_all_levels(cfg.reach, cfg.closure)
     check_refusals()
     check_mutations(min(cfg.reach, 5), cfg.closure)
+    check_step0(min(cfg.reach, 5), cfg.closure)
     print(f'{sum(RESULTS)} of {len(RESULTS)} checks PASS, {time.time() - t0:.1f}s')
     return 0 if all(RESULTS) else 1
 

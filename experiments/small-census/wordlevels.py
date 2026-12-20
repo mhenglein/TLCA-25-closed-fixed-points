@@ -80,7 +80,10 @@ Usage:
   python3 wordlevels.py --from FILE... --out FILE [--levels 4 5] [--cap N]
                         [--reach R] [--shard I --of K]
 The run over files reads the lines that wordproc.py --sizes writes and takes
-those whose invariants close only at levels <= 3. The invariants are read off
+those whose invariants close only at levels <= 3. It also takes those that
+wordproc.py refuses for a level step 0 (#176), which size runs before that
+repair reported as closed with the signs of the steps; their exact steps are
+skipped, as before. The invariants are read off
 the words reached for n <= R, R = 5 by default as in the size runs of
 notes/word-processes.md (--reach); the deep check goes to n <= R + 2. The
 checks of the default run read them off n <= 6. It writes the size, the
@@ -764,11 +767,18 @@ def check_step0():
 # --------------------------------------------------------------------- runs
 
 def rows(files):
+    """(size, operator, mode) for the lines of the size runs that close only at
+    levels <= 3, and for those refused for a level step 0 (#176), which earlier
+    size runs reported as closed with the signs of the steps."""
     for f in files:
         for line in open(f):
             r = line.rstrip('\n').split('\t')
-            if len(r) >= 8 and r[7].startswith('closed at levels <='):
+            if len(r) < 8:
+                continue
+            if r[7].startswith('closed at levels <='):
                 yield r[0], r[1], ('sign' if 'signs of the steps' in r[7] else None)
+            elif r[7].startswith('closure not run: a level step 0'):
+                yield r[0], r[1], 'sign'
 
 
 def file_run(cfg):
