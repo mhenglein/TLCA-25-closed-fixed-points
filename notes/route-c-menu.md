@@ -23,9 +23,10 @@ distinct H-fixed a,b. Allow any closed binary M and d ≥ 1 with
 
 At a finite count such M exist at a collision centre b by the
 [open collision argument](route-c.md#a-necessary-condition-for-any-finite-count).
-Choose a different a. For both groups the chain in Cross readings §3
-is active with one variable and depth d. Each H step is literally the
-required pair with its right field J applied to the previous term.
+Choose a different a. In §1 of that proof H x = ⟨F(π₁ x),J x⟩.
+Start with the bare z and repeat U ↦ λp.p (F(π₁ U)) (J U) d times.
+By induction this gives Hᵈ z up to open β and is the required chain
+for each one-variable group in §3. Also M(b,b) = Hᵈ b = b.
 Thus, for all closed u,v,
 
     M(u,v) in the image of Hᵈ   implies   u = b or v = b.             (1)
@@ -144,8 +145,12 @@ step for **every** z when F a = a. So that version fails the test
 for eventual entry.
 
 Instead apply the same Cross readings lift to W and call the result
-H. Every H-fixed class has form [[a;U];w] with F a = a, and each
-such a has exactly one lift a′. Use
+H. For any d ≥ 1 the outer step of Hᵈ z is
+[[F(Q(π₁(Hᵈ⁻¹ z)));U]; J₀(Hᵈ⁻¹ z)] with J₀ the lift's list.
+Thus every H-fixed class has form [[a;U];w] with F a = a.
+Each such a has exactly one lift a′ by Cross readings §1. It lifts
+each periodic point of W and identifies any two periodic points of H
+with equal first projections. Use
 
     C_S(z) = [[a;J(D z)];w].
 
