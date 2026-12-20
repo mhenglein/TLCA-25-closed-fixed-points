@@ -23,8 +23,10 @@ For every closed y,
     L(a,y) ∈ im Hᵈ   iff   y = b.                                    (2)
 
 Thus the second hit of (65) fails at **every** protected entry, for
-every such L. We can arrange that both hits fail simultaneously at
-all entries. The conclusion concerns the presentation H and the
+every such L. At G = H [both fail for every history with the
+simultaneous assignment](#at-the-operator-itself). For larger powers
+we can arrange failure of both hits at all entries.
+The conclusion concerns the presentation H and the
 specified b. An arbitrary fixed point need not admit the replacement
 used below.
 
@@ -53,7 +55,8 @@ No claim about z in the left fields is needed.
 
 Follow only the designated seed on the left through this entire path.
 It is a closed application B with exactly one redex, its root.
-It contracts to W B with W = H in β. At that step mark the new B.
+It contracts to W B with W = H as operators in β, by decoding the
+normal program without using B. At that step mark the new B.
 Other steps transport the marks by substitution, including copying
 and erasure. A marked application cannot supply a lambda to an
 exterior contraction. Replacing each current mark by a therefore
@@ -115,6 +118,31 @@ choice of a failing history for each L. Already the constant a
 history refutes (62) for z ↦ L(a,z). None of this turns an
 Lₚ-fixed point into an H-fixed one.
 
+## At the operator itself
+
+At d = 1 suppose only that a single theory Γ extending β admits
+pⱼ = a simultaneously for all j and keeps a ≠ b. Then
+
+    L(pᵢ,y) = H w in β   implies   Γ proves y = b and w = a.
+
+Use the history replacement in the **same** display as the constant
+a replacement. Write S(p) for the sum of the other payload symbols
+with the appropriate pᵢ₊ₖ fillings, S(a) for the constant version,
+and R for the sum of subtracted prints. Read the two actual β-joins
+for L(pᵢ,y) and L(a,b) once, obtaining
+
+    [w] = [y] + S(p) − R,              [a] = [b] + S(a) − R.
+
+Now send each basis element to its Γ-class in the free abelian group
+on those classes. The two S sums agree term by term by congruence.
+Hence [w] + [b] = [y] + [a] in this group. Since a and b are still
+different, the asserted equalities follow. In particular L(pᵢ,a)
+is outside im H and can never become periodic. This uses neither the
+assignment to b nor extra protected inequalities. It does need the
+assignment on the tail used by the marks. It never applies D to a
+Γ-class. For d > 1 a further reading of a sibling need not commute
+with taking Γ-classes, so this proof stops after one level.
+
 ## Limit and checks
 
 The centre matters. Lift F = I and take b,a projecting to true and
@@ -124,7 +152,8 @@ d = 1, yet L(a,y) = a for every y. This example has infinite count.
 Run `python3.12 -B experiments/route-c/transmission.py`. Two reducers
 check replacement through an unfolding, duplication and erasure, and
 the two generator moves with sample prints. A separate scan checks
-the exterior through four levels. Controls catch a closed exterior
+the exterior through four levels. A partition test checks the last
+cancellation with two siblings. Controls catch a closed exterior
 redex and a selector discarding its input. The first test draft read
 the opposite duplicate and omitted a shift under the forest receiver.
 The checks now keep z free. They do not establish the lift theorem or

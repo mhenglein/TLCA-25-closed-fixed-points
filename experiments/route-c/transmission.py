@@ -1,4 +1,6 @@
 """Falsify the marked replacement and the two forest moves independently."""
+from collections import Counter
+
 from beta import app, lam, lift, parse, steps
 from collision import TAGS, advance, decode, half, prefix, program
 from inert import apply, contract
@@ -147,7 +149,37 @@ def boundary():
     print("boundary control discards the free input after changing a selector")
 
 
+def partitions(prefix, length):
+    """Use order of first occurrence to name the classes."""
+    if len(prefix) == length:
+        yield prefix
+    else:
+        for j in range(max(prefix) + 2):
+            yield from partitions(prefix + (j,), length)
+
+
+def assignment():
+    # In the quotient a != b. r,s are the two shared sibling classes,
+    # c,d the two print classes. Permit every additional identification.
+    tested = hits = 0
+    for a, b, w, y, r, s, c, d in partitions((0, 1), 8):
+        tested += 1
+        if Counter([a, c, d]) != Counter([b, r, s]):
+            continue
+        if Counter([w, c, d]) == Counter([y, r, s]):
+            hits += 1
+            assert y == b and w == a
+    assert (tested, hits) == (3263, 8)
+    # Without a common assignment, changing one sibling permits y = a.
+    # This is a count example only, with no lambda realizability claim.
+    a, b, w, y, r, s, t, c, d = 0, 1, 0, 0, 0, 0, 1, 0, 1
+    assert Counter([a, c, d]) == Counter([b, r, s])
+    assert Counter([w, c, d]) == Counter([y, r, t]) and y != b
+    print(tested, "partitions,", hits, "consistent, plus a changed-sibling control")
+
+
 if __name__ == "__main__":
     track()
     forest()
     boundary()
+    assignment()
