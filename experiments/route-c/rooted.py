@@ -88,7 +88,55 @@ def test_bounds():
           'of these have deep p')
 
 
+def fixed_paths():
+    # Compare all possible successor tables for the two print policies.
+    # For a fixed source the old child is the same source. Under injectivity
+    # this holds for every spelling, including an alternative predecessor.
+    from itertools import permutations
+    domain = range(5)
+    seen = leaked = 0
+    for table in permutations(domain):
+        fixed = {i for i in domain if table[i] == i}
+        if len(fixed) < 2:
+            continue
+        for a in fixed:
+            for prints in (fixed, set(domain)):
+                ends = {a}
+                for _ in range(5):
+                    ends = prints | {i for i in domain if table[i] in ends}
+                    if prints == fixed:
+                        assert ends == fixed
+                        seen += 1
+                    elif ends - fixed:
+                        leaked += 1
+    assert leaked
+    print(seen, 'fixed-source paths,', leaked, 'proper cycle leaks with periodic prints')
+
+
+def assignments():
+    # A (binary) column assignment sends a successful answer to that
+    # column's anchor. Allow both outcomes on every unrelated column.
+    # Test shadows of equalities in all extensions, not actual beta-values.
+    cases = 0
+    for k in range(2, 9):
+        rows = list(product(range(2), repeat=k))
+        shadows = list(zip(*rows))
+        for i, j in product(range(k), repeat=2):
+            assert (shadows[i] == shadows[j]) == (i == j)
+            if i != j:
+                assert (0, 1) in set(zip(shadows[i], shadows[j]))
+            for c in range(4):
+                assert shadows[i] != (c,)*len(rows)
+            cases += 1
+        # Keeping only the two simultaneous constant assignments loses
+        # all inter-column distinctions, even with the same two anchors.
+        assert len({(s[0], s[-1]) for s in shadows}) == 1
+    print(cases, 'column comparisons, common assignment control rejected')
+
+
 if __name__ == '__main__':
     replay()
     print('erasure, copying, and forbidden diagonal controls passed')
     test_bounds()
+    fixed_paths()
+    assignments()
