@@ -9,8 +9,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§1–2](#1-a-finite-test-for-carrying-a-count-through-a-recursive-call) give an arithmetic contradiction condition and exhibit a specific failed premise for every proposed finite example on a presentation with the same fixed count.
 * [§§3–4](#3-what-a-particular-proof-of-the-other-solution-can-discard) give finite tests on any actual fixedness proof, including changes preserving the original class at one parameter value.
 * [§§5–7](#5-two-stronger-observations-of-a-second-solution) test hidden states, even in some divergent computations. Failure can imply a closed injection into the canonical fixed classes alone. Hence C022 has to pass these tests despite its extra fixed classes.
+* [§§9–10](#9-the-same-bound-at-every-input-depth-even-after-all-word-choices-agree) show the precise limit of the return bound. Two injective operators can undo every step after the first, have one canonical answer even across all mixed words, and share infinitely many other fixed classes. Two closed tests cover a larger class of choices.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, two auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -603,3 +604,217 @@ If Q w = Fᵏ r, join to the right side, which retains its k copies of Ω. Follo
 The infinite count here also follows directly. The calls D D t with D = λd u.Ω(d d u) are fixed. Before the two initial head contractions the last operand remains a reduct of t, and the operator at this last application can reach a binder. After the two contractions the term has head Ω, with no binder reduct of the operator. Two joins with both sides past these contractions lose a common outer Ω and give a strictly smaller common reduct of the original calls. A smallest join thus identifies the original last operands. This injects all closed classes, including the unsolvable ones.
 
 Two other controls locate the assumptions. Taking w in im(F) makes Q = L = I work at m = k = 1 whenever we keep a fixed input unchanged. Dropping the fiber condition in §8.3 also fails. Take G = P = λx.x I. This is onto via constant abstractions and lacks a left inverse, since G I = G(K I) and I ≠ K I for K = λu v.u. Two different closed fixed classes are available, for example D₀ D₀ t with D₀ = λd t.d d t I at t = I,K. These are fixed and different by §6.1 with one stationary field and one emitted argument. Take the first triple pattern with these two points and Q = L = I. Then (22) holds at every p,w.
+
+## 9. The same bound at every input depth, even after all word choices agree
+
+[First report](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7880210129). A possible strengthening of §8 would bound the depth of Q(w) by k−m at Fᵐ p ↦ Fᵏ p. Even just ruling out k−1 when m ≥ 2 would be useful. Here is a control where exactly k−1 is achieved at **every** such depth. It has the following properties simultaneously.
+
+* The two closed terms F,C are injective on all closed β-classes. Neither has a closed left inverse. At a free x,
+
+      C(F(F x)) = F x.                                                  (25)
+
+* There is one class A for **all** Y G, with Y any fixed point combinator and G any nonempty composition of F,C in any order. This includes F and C individually and all powers. A is fixed by both.
+* A single closed program X injects all closed β-classes into the common fixed points other than A. A second program B injects all closed classes into the C-fixed points outside the image of F. In fact there is no C-fixed point in the image of F except an F-fixed point.
+
+Consequently Fix(F) is infinite and properly contained in Fix(C), even though every canonical choice for every word agrees. The test covers **all** closed inputs, including divergent ones. Only an injection into each indicated part is claimed. No exhaustion by these particular solutions is needed.
+
+Indeed every F-fixed point is C-fixed by (25). For z = F x we have C(F z) = z, so C z = z implies F z = z by injectivity of C. If w is outside im F so is C w. Otherwise C w = F x = C(F² x) forces w = F² x. Take
+
+    Q = Fᵏ⁻¹ ∘ Cᵐ⁻¹,               L = I.
+
+Then Q preserves each F-fixed point, Q(Fᵐ p) = Fᵏ p for **every p**, and Q(w) has depth exactly k−1 for every w outside im F. This applies to the same p,w chosen in §8. It rules out the stronger depth bound from the existence of two solutions, even adding injectivity and collapse of every indicated choice. **Finite exhaustion** is not a property of this control.
+
+### 9.1 The literal classifier and the step used in the proof
+
+Use [C021](../research/claims/C021.md) with the [actual four parameters](../formal/FrontierResearch/Stages.lean#L134) E,S,D,t₀. Write tₖ₊₁ = S tₖ. The two listed terms at k are E tₖ and E(D tₖ). Write J°(u) for the **literal abstraction** obtained by inserting u in the [classifier body](../formal/FrontierResearch/Stages.lean#L160), without a redex around that substitution. Its binder a is fresh for u. The map J = λu.J°(u) identifies the listed pairs. We use the following part of [the extraction theorem](../formal/FrontierResearch/Links.lean#L188).
+
+> Given reductions J°(u) →* V ←* J°(v), there is a finite path from the literal u to the literal v with vertices only u,v and the literal listed terms. Steps are listed pairs or joins strictly smaller than V in number of nodes, in either direction.
+
+Here u,v can use free names different from a. This extension of the closed statement is an ordinary argument. To make the use of the open case precise, take the free names as rigid parameters throughout the proof in [Stages](../formal/FrontierResearch/Stages.lean#L282) and [Links](../formal/FrontierResearch/Links.lean#L41). In the stage at k the payload appears as a u. It cannot move to operator position outside that wrapper. At a crossing the old wrapped payload goes into a child at level k+1 and the new one is a(E tₖ). The final tail can expose a child carrying the partner. These head steps substitute for the stage's own variables only. They use no assumption on a payload. In particular a reduct of a u has form a u′ with u →* u′ and u′ still independent of a. The disjointness check for an early tail uses that its operator can reach a binder whereas a stage cannot. Both statements concern the stage machinery alone.
+
+For detail on the size bound, give each source payload weight 1 if reachable from u by the indicated path with this bound and 0 otherwise. The two listed weights agree at every level. Count the current weight and in the tail add, per child, its weight minus that of E tₖ. A crossing preserves the sum. The final tail has zero contribution also when it exposes a partner. At a common stage compare operators and tails separately on strictly smaller subterms. Two visible payloads agree in weight by the smaller join under a. In the pending binder case compare the two bodies after naming the bound tail, counting the two old payloads in their child slots. The renaming which identifies this new tail name with the stage name leaves the rigid parameters untouched. It preserves size and does not change either source payload. The visible and pending cases have different root constructors. Two nonempty tails compare their first children at the next level and their remainders separately. An empty tail is either still distinguishable or has exposed the zero-contribution child. These are the same inductions on endpoint size as [the weight calculation](../formal/FrontierResearch/Links.lean#L65). At the initial stage they give weight 1 to v. No argument closes the open names by substituting terms of a larger size. In particular the strict bound is on **individual** joins, and there is no bound on the length of the path.
+
+### 9.2 The two operators
+
+Write W(u) = λs.s u with s fresh for u. In formulas where the argument uses s we write the binder explicitly. In the following definitions J° is always syntax insertion. Use independent fresh names under inner binders.
+
+    H     = λd x r s.s (J°(d d (d d x s) s))
+    R     = H H
+    C     = λx.W(J°(x))
+    F     = λx s.s (J°(R (R x s) s)).
+
+Write F[x] for its literal body after substitution for x. For arbitrary t,r, the weak head steps of R t r pass through the abstraction λr.F[t] as operator, then expose F[t]. Neither the r argument nor t has to be evaluated. In F[x] reduce the inner R x s and then the outer call. This gives W(J°(F[F[x]])) using the actual bodies. It also follows by reducing C(F(F x)), proving (25) openly.
+
+We use the following fact several times. If weak head steps reach an abstraction L, every abstraction reduct comes from L by further reduction. This is [weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284), or [the direct proof](../formal/FrontierResearch/Canonical.lean#L25). It works under a fresh name too. In particular for the reducts of R t q with q a free variable we have the following exhaustive cases.
+
+1. An application whose right child is q and whose operator is still an application with right child a reduct of t.
+2. An application whose right child is q and whose operator is a reduct of λr.F[t].
+3. An abstraction reduct of F[t].
+
+Indeed before supplying q the operator is a reduct of R t. It either keeps the operand t up to reduction or has exposed its indicated binder. Supplying q then gives an abstraction immediately, since F[t] starts with a binder. The unused final argument q is thus still **free in both earlier cases**. Replacing it by an arbitrary closed term would forfeit this conclusion.
+
+There is no closed left inverse of either operator. The body of any J°(u) makes an infinite weak head computation even after substituting for its binder a and supplying further arguments. At the stage, [the first auxiliary](../formal/FrontierResearch/Stages.lean#L66) with its two last arguments available steps back to the same head with two last arguments again. It never enters the payload. Thus a surrounding weak head computation at W(J°(u)) that succeeds in reaching a binder cannot have entered that body. Changing u cannot change this success. This argument allows copying and all later applications of the abstraction, by following the deterministic head computation. A left inverse on I and Ω would give success on one and failure on the other. Use (25) for F, so this conclusion also holds before choosing the list.
+
+### 9.3 Which calls agree
+
+Use two free names f,c. A word acts by iterated application of its letters to a term, the outer letter first in the written word. Enumerate all terms z in these names with certificates
+
+    z = u(v),                 v = w(v),                                (26)
+
+where u is a possibly empty word, w is nonempty, and v also uses at most f,c freely. These equations hold **openly**. They are witnessed by finite proofs. By convention variables in words here are the names f,c, not additional parameters. This includes ordinary fixed point combinators applied to any nonempty word made into an operator. For a single letter use it directly if desired. It also includes any finite prefix of a certified term.
+
+Every such z weak head reduces to f z′ or c z′ for a z′ again satisfying (26). Indeed when the prefix is empty, use one turn of w. In either case there is an open conversion to the first variable applied to the remaining expression. In a join with the variable application the head and its sole argument position persist. Factor the other reduction through weak head steps, giving that head with one operand convertible to the remaining expression. The operand therefore has a certificate too. This proof requires no decidable test for infinite productive behavior.
+
+Choose S,t₀ for a numerical enumeration starting at zero and D constantly t₀. Choose a closed P so P tₖ runs through abstractions λf c.z up to conversion, with (26) in every case. For example decode certificates from numbers, returning a fixed combinator applied to f on invalid codes. Use the [interpreter](../formal/FrontierResearch/Interpret.lean) as in the [canonical enumeration](../research/claims/C022.md#why-the-enumeration-is-exhaustive). In particular P tₖ f c, at the **free** names, has a certificate whether or not evaluation on the numeral has yet been performed.
+
+Tie the enumeration to the classifier by writing F(e),C(e) for the literal expressions of §9.2 with e in place of the enumeration parameter E in the classifier. In this paragraph parentheses on e denote a macro. Put
+
+    E = Θ (λe t.P t F(e) C(e))
+
+using the [literal weak head unrolling](../formal/FrontierResearch/Stages.lean#L117) Θ M →* M(Θ M). This is a finite definition. Take F,C with E inserted. Thus E t weak head reduces to P t F C with exactly these operators inserted, as in [the one-operator construction](../formal/FrontierResearch/Canonical.lean#L137).
+
+Call a closed Z **listed or generated** when it has a weak head prefix to z[F/f,C/c] for a certified z. Write Γ for this set of spellings. It contains the literal ends of every list link, including the partners since D tₖ = t₀. Each Z in Γ has weak head steps to F Z′ or C Z′ for some Z′ in Γ, by specializing the open path above. No Z in Γ is syntactically a binder. For this last assertion include the path up to the application of the literal operator, before supplying its argument. In particular we have not closed Γ under arbitrary conversion. If Z is in Γ, **F Z is convertible to** a member of Γ by prefixing f to the certified term. The same is true for any finite word.
+
+The links to entry zero imply J Z has one value on all of Γ, since every certified z occurs up to conversion. Consequently every Z in Γ has the same class A. Indeed C Z′ = W(J Z′) and F Z′ = W(J(F² Z′)) both give that same result by prefix closure up to conversion. In particular F A = C A = A. Every literal list link now has **β-equal ends**. Hence J and C are injective by C021. Injectivity of F still needs proof, since peeling C at F x = F y would only give F² x = F² y.
+
+### 9.4 Comparing any number of unfinished calls
+
+For a closed x form T₀(x) = x and
+
+    Tₘ₊₁(x) = R (Tₘ(x)) q,
+
+using an arbitrary free name q at each layer. Names may repeat. Every such spelling is β-equal to Fᵐ x. For m > 0 a comparison after exposing the binder of Tₘ(x), or the body after its penultimate binder in case 2 of §9.2, gives precisely the following expression up to further reduction.
+
+    λs.s (J°(Tₘ₊₁(x)))                                                  (27)
+
+The new outer two calls in Tₘ₊₁ use s as final argument. The former outermost call of Tₘ has been removed. The older inner calls are unchanged. We always open the enclosing binder at a fresh name before comparing payloads.
+
+For extra solutions take the single half
+
+    P₁ = λd s i.J°(R (R (λv.v (d d v i)) s) s),
+    X(t) = λs.s (P₁ P₁ s t).
+
+Write X for the evident closed abstraction over t. Weak head reduction of P₁ P₁ s t gives J°(R (R X(t) s) s), so X(t) reduces to F[X(t)] and is fixed. Before this internal call becomes an abstraction, its final argument is a reduct of t. This follows just as in §9.2, since the body after receiving i starts with the classifier binder. A join of X(t),X(u) with t ≠ u must therefore expose **both** internal binders. A join with a term of Γ must also expose the internal binder, since the Γ side reaches its outer binder with the literal classifier abstraction in that position. These assertions concern the actual endpoint, not a larger continuation.
+
+Here are the exclusions used in one induction. Fix x which is either a closed term outside the class A, or a literal X(t) **without** assuming it lies outside A.
+
+* No Tₘ(x) joins Tₙ(Z) for Z in Γ and m ≥ n.
+* No Tₘ(x) joins Tₘ(y) if x ≠ y in β, or if x = X(t), y = X(u) literally for t ≠ u.
+
+In the second row y is closed. Include all names at once. These exclusions imply X(t) is never A, and that X is injective. They also imply F is injective. For different closed classes x,y at least one is outside A. Put it first and use m = 1, recalling that R x q = F x. A conversion on closed terms would give a join of the open spellings by confluence.
+
+**Proof.** If an exclusion fails choose a join with smallest endpoint in nodes in the two rows together. If both heights are zero a β-inequality already precludes the join, except where we have only the literal tag hypothesis. In those cases use the exposure for X just proved. If just the right height is zero, the right side is in Γ. The left must have reached its binder, since its free final name could not occur in any reduct on that closed side. The right must then have reached its binder as well.
+
+When both heights are positive, applications cannot meet binders. Two pending applications in §9.2 must have the same case, since their operators are respectively applications or abstractions. In case 1 the old inputs have a join strictly inside this one. Both heights decrease by one, preserving the required comparison, a contradiction. In case 2 compare under the binder of the two operators, naming r afresh. The body here does not use r. This gives the same comparison (27) as in the fully exposed case.
+
+We are left with a common reduct of two W-shaped abstractions whose operands have exposed literal classifiers. At a fresh name the endpoint contains a smaller common reduct of J°(U),J°(V). The heights at the payloads U,V obey these rules.
+
+| Starting side | New side |
+| --- | --- |
+| Positive height j | Height j+1 at the same base |
+| X(t) at zero | Height 2 at X(t) |
+| Z in Γ at zero | Height 2 at Z′ if the next step uses F, height 0 at Z′ if it uses C |
+
+Thus the left height is positive, the order in the first row of the induction is preserved, and equal heights remain equal in the second row. Apply §9.1 to the payloads. U is an application with a free last name. Every literal list end is closed. Also U,V are syntactically distinct. With unequal heights strip common calls up to the shorter height, leaving a term with a free last name opposite a closed base. With equal heights, identical syntax would identify the bases. This is impossible by β-inequality, distinct written tags, or the binder of X(t) opposite a spelling in Γ.
+
+A path from U to V must therefore first leave U by a **smaller join**. Its other end is either V or a literal list end in Γ. In the first case the table gives precisely one of the two forbidden comparisons. In the second we have the first row with right height zero. Both contradict minimality. This uses no estimate on the number of intermediate links. It proves the exclusions.
+
+### 9.5 Extra solutions of C outside the image of F
+
+Use a second half
+
+    P₀ = λd i.J°(W(d d i)),          B(t) = W(P₀ P₀ t).
+
+Then B(t) reduces to C[B(t)] and is C-fixed. Here C[ ] denotes insertion in its body as for F. The literal input delivered inside J° is now B(t) itself. It has no pending call. We claim that B(t) cannot join
+
+1. any Z in Γ,
+2. any Tₘ(y) for **any** closed y and m > 0,
+3. B(u) for u ≠ t.
+
+Choose a smallest endpoint among these comparisons. The right side in each case must have reached a binder since B(t) is a binder. In the last case the two inner calls cannot meet before exposing their binders since they retain their last operands until then. In the other cases the right already supplies a classifier abstraction. Thus we can apply §9.1 with left input the literal B(t). The right input is respectively Z′ or T₂(Z′), Tₘ₊₁(y), or B(u). All are syntactically distinct from B(t) by their application roots or tags. No list link has the literal binder B(t) as an end. The first change is therefore a smaller join of one of the three indicated kinds, impossible. Part 2 with m = 1 excludes the entire image of F. This completes the construction.
+
+The last step highlights the limit for the original count. An added map can undo every step except the first, even with agreement of all the word choices. A proof using exhaustion still has to turn fixedness at the actual operator into information beyond these choice equations. In particular the enumerated open equations (26) do not enumerate every fixed point after the two operators are inserted. Section 10 enlarges this menu, keeping all conclusions above.
+
+## 10. Two closed tests for the same pair of operators
+
+We can impose a stronger condition on **the same construction**. This section uses the union of §9.3's menu with the second menu below. In particular the single pair F,C obtained with this union has *all* properties of §9.
+
+Count a forward F step as +1 and a forward C step as −1. Reverse steps have the opposite weights. A word is **balanced** if its two letter counts agree. A component permits arbitrary finite steps, forwards or backwards, of either operator on closed classes.
+
+* Any closed program P taking two operators and choosing a fixed point of some **unbalanced** word at every injective pair satisfying (25) gives P F C = A. The word may depend on the pair. It even suffices for the answer to be in the same component as such a point at each of **two** specified pairs. Neither operator of either test pair has a closed left inverse.
+* For any balanced word w, already at **every** pair satisfying (25), w fixes Fᴺ x for every x once N is sufficiently large. Hence at the constructed pair even a single fixed balanced word allows closed choices carrying all closed classes injectively. This is consistent with §9's single class of choices by ordinary fixed point combinators applied to the word.
+* Call z(f,c) productive if for every n it can expose n nested unary heads f or c by finite β reduction. No repetition is required. Even among all such terms, the specializations z(F,C) miss the **entire components** of every X(t) and B(t) in §9.
+
+These claims concern programs specializing uniformly on the indicated domain. They impose no computability requirement on a program's users or on how the successful words or walks are found. They do not count the other solutions of an arbitrary pair. We prove the assertions using a version of [the two divergent tests](closed-choices.md#2-why-the-tests-can-be-repeated).
+
+### 10.1 A graph fact at arbitrary such injections
+
+Write f,c for two injections on a set, with c f² = f under composition. Every f value is a c value. Define a partial predecessor p(y) by taking the f-predecessor if possible, and otherwise the c-predecessor if possible. Every edge of either operation joins a vertex to its p-predecessor in one direction or the other.
+
+In fact p(f x) = x. If c x is not in im f, then p(c x) = x. Otherwise c x = f y = c(f² y), so x = f² y and p(x) = c x. In the last case the step from x to c x is a reversed f-step. The assigned weights agree.
+
+If a component has any vertex outside im c, the predecessor chain there stops. Stopping after finitely many steps propagates across every edge by the preceding description. Give stopping vertices height zero. Give a vertex with predecessor the height of that predecessor plus one if we used f, minus one if we used c. These integers are well defined in that component and rise by the assigned weight on **every** step, in either direction. Thus in a component with a closed walk of nonzero total weight, every vertex is in im c. No inverse program is asserted here.
+
+For the claim on a balanced word of length j, take N ≥ j+1. Evaluate from the right at fᴺ x. Each time a c is applied, at least two f layers are present. Remove one by c f² = f. Each f adds one. The initial number is restored. This works at open arguments if the law is open. It needs no injectivity.
+
+### 10.2 The two tests
+
+For a variable c and any closed substitute define
+
+    L(c) = λd x.c (d d (d d x)),            U(c) = L(c) L(c).
+    c₀ = Ω,          c₁ = Ω Ω,              fᵢ = U(cᵢ).
+
+We have cᵢ fᵢ² = fᵢ openly. Here and below a power or string of operators in a map identity means composition. Both cᵢ are rigid zeros. They cancel applications by confluence.
+
+Each fᵢ is injective too. Otherwise minimize the size of a common reduct of fᵢᵐ x, fᵢᵐ y over m ≥ 0 and x ≠ y. Necessarily m > 0. Before supplying the argument at the first call the final operand is a reduct of the corresponding (m−1)-fold iterate and the operator can reach a binder. After supplying it the operator is the zero cᵢ and the operand is a reduct of the (m+1)-fold iterate. To see the latter, the head path exposes cᵢ(fᵢ(fᵢ t)) at an arbitrary t. It has a rigid zero operator. Any earlier head stop retains t and a binder-capable operator. Weak head factorization gives exactly the stated alternatives. A common reduct cannot mix them, so its operand gives a smaller join at m−1 or m+1. This contradicts minimality. Neither injection has a closed left inverse. Its output at every argument has a permanently inactive head, so changing that argument cannot change whether an observer reaches an abstraction. As in §9.2, use I and Ω.
+
+A term z(f,c) passes the tests if **at both i** there is a finite walk from z(fᵢ,cᵢ) to itself of nonzero total weight. This is a positive, computably enumerable condition on syntax, using ordinary β proofs of the edges. A walk to a nonzero loop and back suffices, so a point in the component of a fixed point of an unbalanced word passes that individual test. Passing is invariant under β and under prefixing by either letter. Conversely, when a prefixed term passes, its operand passes too.
+
+**Head step.** If z passes both tests it weak head reduces to f y or c y for a y again passing both. To prove this, put M(c) = z(U(c),c). By §10.1, M(cᵢ) belongs to im cᵢ at each i. Hence M(Ω) reduces to Ω u for some u. Follow the substituted occurrences of Ω through that very reduction. They cannot supply a binder. Lifting to the open term by skipping their internal steps gives an application. A lone c would have supplied just Ω. The operator of that application gives Ω on substitution, so is either c or literal Ω since Ω does not occur in a proper subterm of itself. In the latter case substitution at c₁ gives Ω v. This cannot be in im(Ω Ω), by factorization at rigid zeros. Thus M(c) exposes c applied to one operand. Weak head factorization gives this by head steps alone, allowing the operand to differ.
+
+Now follow the weak head computation of z with f and c free. Its steps specialize to head steps of M(c). It cannot diverge or return a binder before reaching either free head. A c-head retains its arity. A bare f becomes an abstraction after one step. An f-head with positive arity becomes a c-head of **that same arity**, since U(c) consumes one argument and supplies one to c. Thus z exposes exactly one operand at f or c. Each instance of this operand is adjacent to the corresponding instance of z in the graph, proving both tests again.
+
+### 10.3 Using the tests in the construction
+
+Use all terms certified by (26) **or** by §10.2, with the same fallback on invalid certificates. Both sets are closed under adding prefixes up to β. Both yield a weak head step to one letter with a certified operand. Those were exactly the requirements in §9.3. The rest of §9 uses only that step, the absence of literal binders from Γ and the common class of all its members. Thus the construction for this enlarged menu still has the properties of §9. Any P satisfying the first bullet passes at z(f,c) = P f c, whence P F C = A. A closed test at just one of the specified pairs would not suffice for this last inference. For instance the constant term Θ c₀ is fixed by c₀ but a zero, whereas A reaches a binder. Exchange the indices for the other case.
+
+### 10.4 Excluding even unlisted productive terms
+
+Let Δ include all closed spellings with a weak head prefix to a productive specialization. It contains Γ. A productive open term weak head reduces to one of f,c applied to a productive operand. Indeed the first head and operand up to β are independent of the finite depth used, by confluence at the free variable head. Thus every Z in Δ steps to F Z′ or C Z′ with Z′ in Δ. Again no Z in Δ is a literal binder.
+
+Suppose a join exists between the left and right sets defined next. Choose a smallest endpoint.
+
+* On the left start with any X(t) or B(t). Allow any finite number of the operations u ↦ W(J°(u)) and u ↦ R u q, where q is a free name.
+* On the right take any Tₙ(Z) for n ≥ 0 and Z in Δ.
+
+No left spelling is a literal listed term. It is a binder or an application with free last argument. No left spelling is literally a right spelling either. Strip matching R calls with variable last arguments until a binder stands opposite an application or such a call stands opposite a closed Z. A Z has no free name. This argument still works when a left binder contains other free names in its body.
+
+If there is a pending outer call on both sides, the argument in §9.4 either gives a smaller comparison of the indicated kinds or exposes both bodies under their binders. A pending call on just the left cannot meet a closed right base. Every other comparison must expose two outer binders. A left X(t) or B(t) must also expose its inner classifier, since the right has a literal classifier there up to further reduction. The left payload of that classifier comparison is again in the left set. For X(t) it takes two new R calls, for B(t) it stays B(t), for a W construction it loses that layer, and a supplied R adds two calls on the old operand. The right payload remains in the right set by the step for Δ. The first change on the path of §9.1 now gives a smaller join with the right set, as every literal list end belongs to Δ. This proves disjointness.
+
+Every point of the component of X(t) or B(t) is obtained by a forward word from that base. Indeed each base is fixed by the partial predecessor of §10.1, using F for X(t) and C for B(t) which lies outside im F. The property of reaching this base by finitely many predecessor steps propagates across every edge. Reverse such a chain to obtain a forward word. Every such word has a left spelling up to β by §9.2. In the R case its free last argument disappears upon supply, so comparison with a closed spelling would still give an open join. This proves the last bullet.
+
+A term reaching either of these components must fail at least one of the two tests. A classification defined only when the actual fixed set is finite need not be defined on the two tests.
+
+### 10.5 Which words have exactly the same fixed classes?
+
+This part works for **any** two injections f,c with c f² = f. For a vertex y let h(y) denote its f-image depth, with ∞ allowed. Then
+
+    h(f y) = h(y)+1,            h(c y) = max(0,h(y)−1).
+
+The second formula follows from c y ∈ im f iff y ∈ im f² and c(f² v) = f v. Both operations preserve infinite depth.
+
+If a word w has weight d > 0, every finite depth rises by at least d. A fixed point must have infinite depth. On such a point the action is just fᵈ, by peeling from an arbitrarily high f power. Conversely every fᵈ-fixed point has infinite depth. Thus
+
+    Fix(w) = Fix(fᵈ)                whenever d > 0.
+
+In particular **every word of weight one preserves the full fixed set**. No finiteness hypothesis is used. The absolute value of a negative weight would give a false rule, by B(t) at the single letter C.
+
+For a nonempty balanced word the **least** N ≥ 0 making w(fᴺ x) = fᴺ x uniformly in x, assuming im c proper, is
+
+    1 − min {weight(v) : v a suffix of w}.
+
+The empty suffix is allowed. For sufficiency, track the initial N plus the weight of each suffix already applied. The result stays positive, so each c step started with at least two f layers and cancels one. For necessity choose any x outside im c. In words at x delete c f f in favor of f as often as possible. An irreducible word has f-depth exactly the number of its initial f letters. This follows by induction by the depth formulas, since the operand at any irreducible leading c has at most one initial f. Therefore one can read the whole irreducible word uniquely. At x stop. Otherwise positive depth gives the first f, and zero depth the first c. The predecessor in §10.1 reads the rest. No nonempty word takes any input to x. Thus two words at that x agree precisely if their reduced words agree, independently of reduction order.
+
+Now read w from right to left, starting with fᴺ. Below the displayed threshold there is a first c step with fewer than two initial f letters. Otherwise every nonempty suffix would leave a positive number. This is impossible even when N = 0 and the minimum is zero, since w itself is balanced. That c cannot be removed later. Prefixing a new f only adds a letter, and prefixing a c either places it permanently or deletes itself and one f before the first remaining c. The reduced word contains a c, unlike fᴺ. This proves necessity. Both the constructed pair and the two tests have proper second image, missing respectively Ω and I.
+
+In §10.1 both injections matter. On the natural numbers with a further point a fixed by both maps take c as successor on numbers and f constantly a. Or take f as successor, put c(n+2)=n+1 and send 0,1 to a by c. The law holds in each case. In each, 0 is outside im c and can visit a, use a loop there and return. These are controls on the graph argument alone.

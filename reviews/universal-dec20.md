@@ -2,7 +2,7 @@
 
 20 December 2026 · [Draft](../notes/universal-dec20.md) · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7877115124) · base `2bc131d9373a716dadbb27160c5318b5f3fa0674`.
 
-**Status.** Ordinary arguments for review. The author performed these checks. Independent mathematical review is pending. No proof of [Q001](../research/problem.md), count above one, new formal module, paper or publication is claimed.
+**Status.** Ordinary arguments for review. The author performed these checks. Independent mathematical review is pending. No proof of [Q001](../research/problem.md), finite count above one, new formal module, paper or publication is claimed.
 
 ## Scope of the checks
 
@@ -26,13 +26,22 @@ The untagged self-application at Ω gives only the zero vector for this replay, 
 
 **Canonical choices, §7.** Check that each stage really costs one round, including under binders and after insertion into an exterior expression. The argument counts only the L successive applications of one designated call. Arbitrarily many other redexes may be contracted in the same round. The last contraction creates the next use. A proper overlap of the two tracked calls occurs in data, never at a shorter control prefix. An equality used for the budget must be fixed independently of m. The cost from Fᵖ(Tₘ(K X) F) to the required point grows no faster than 2 + q(p+m)/d in the charged direction. This is why the strict inequality q < Ld occurs. An initial attempt using K X directly would have required it to agree with a deep unfolding at a **free operator**. The assumption is only at the one closed F. The length test uses the relaxed grammar during the change of data and restores a literal display by finishing the frames and taking one further turn. The protected label argument is needed only for the exact W test. In particular this is no general recognition of equality. For C022 the result concerns all the indicated observations. It does not assert that a family using a literal code for F is canonical.
 
+**Reversal on the image, §§9–10.** Several tempting simplifications would invalidate the argument.
+
+1. The rule C(F² x) = F x alone does not prove injectivity. Two equal F outputs would give two equal F² outputs. With a constant classifier the same displayed rule holds and the proposed extra solutions coincide. The actual argument needs the literal list endpoints and their individual smaller joins.
+2. Use the final fresh argument of R at the **written** payload. It can be reduced away, but its loss already gives the exposed binder. When both sides are stopped earlier, distinguish supplying the previous input from keeping it as the penultimate operand. Two equal final variables say nothing by themselves. If the argument is closed, pending calls are no longer excluded against closed list entries.
+3. The path from one classifier input to the other can have arbitrary length. The comparison uses just its first change. Until then syntax is unchanged, and the left vertex is not literally listed. After the first change the new comparison is smaller, even if its two inputs are both much larger than the old ones. Check the direction of the height inequality when comparing to Γ at height zero, and the option that C exposes a new height of zero. The later comparison to all productive expressions uses different sets of allowed inputs and no inequality between their heights.
+4. Specialization of the menu keeps the step to a **literal** operator with a successor in Γ. Merely knowing that a literal list end is β-equivalent to a generated class would not suffice at a prescribed join. Substituting a normal code for the two operator expressions before rather than after the prefix would require a different proof. The open payload extension of [C021](../research/claims/C021.md) uses fresh names disjoint from the stage and tail binders. I checked the stage cases and weight argument against the source. The existing Lean statement uses closed payloads.
+5. In the two tests the auxiliary operator fᵢ itself can reach a binder. Inert substitution works at the single variable c **after** replacing f by U(c). A head f with two operands still produces a c with two operands. The graph proof uses c f² = f and both injections. The negative models in §10.5 only test this graph argument.
+6. The two tests need answers on the two special pairs. An algorithm defined only on operators of finite fixed count need not supply them. No claim follows from actual exhaustion without this missing argument. The solutions in §9 are supplied by direct injections, including all divergent labels. In particular the operator F here has infinite count.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay
+for test in check charges words readers loops delays one_history replay towers words_pair
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -48,6 +57,10 @@ done
 | [loops.py](../experiments/universal-dec20/loops.py) | Nine cases through depth six, 3,501 terms counted within cases, 1,218 central steps and 8,672 others. 28,988 masks on the small controls, 28,258 free heads and 730 displays. |
 | [delays.py](../experiments/universal-dec20/delays.py) | L from 2 through 6 for the pending calls. 2,160 calls and 17,765 parallel successors. Separate head, nesting and truncation checks through 450 stages in total. |
 | [one_history.py](../experiments/universal-dec20/one_history.py) | 801 diagrams with 17 empty lists, 68 coincident, 1,436 strictly internal and 592 unchanged sites. 801 exterior marks. 12,825 contractions also checked by [fresh named substitution](../experiments/fixed-descent/control.py). 203 listed triples. An initial guard rejected valid deeply bound variables and was replaced by a lexical scope check. |
+| [towers.py](../experiments/universal-dec20/towers.py) | 12 predecessor and 24 fixedness computations with three classifier bodies, including the literal stages at simple data. Three literal ties with a symbolic menu. For two small bodies, full reductions through depth four gave 2,306 cases of R, 63,624 cases of the first tagged call and 330 of the second. Four negative controls. All 155,856 contractions were also checked by fresh named substitution. |
+| [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
+
+An initial exposure test allowed only two **total** steps after factoring a four-step path. That bound failed. The corrected check finds actual paths with at most eight head steps per branch, allowing separate reductions in siblings. In 46 cases the constructed paths used more than two steps in total, with maximum eight. These are witnesses, not minimum costs. The endpoint-size proof does not use a bound on steps.
 
 These are bounded positive checks, comparisons and controls. The programs do not decide β-conversion. A failed bounded search would be UNKNOWN.
 
@@ -57,8 +70,10 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 
 1. Does the abstract integer test at the three cells imply the claimed formula for arbitrary m? Yes. `CensusReturn.localTest` used propext and Quot.sound. `CensusReturn.obstruction` additionally used Classical.choice. I first needed to distribute the products over subtraction for linear arithmetic. Source SHA-256 `b22c167488c86b736867ccf2b8bada3b8c33af7e609c6224e4fcdc321826d04d`.
 2. Given the exact two readings, fiber condition on the hit, clean alternative and absence of a decoder, do the two arms give the forbidden pair even when no sites survive? Yes. For arbitrary types, `OneHistory.fill` and `OneHistory.both` used propext. `OneHistory.prevent` used no axioms. Source SHA-256 `71b69b58f909eddc59e02af255434b8bf0850285ec74019b12342a1c9ce1ceb3`.
+3. Can an arbitrarily long path in the classifier comparison invalidate the induction on the size of individual joins? No, given the exposure cases. `Tower.barrier` used no axioms. `Tower.exclude` used propext and Quot.sound. The first test used right height two on exposure of a listed call. The final test includes both zero and two for the larger menu. Source SHA-256 `ccf1b1c7286fcb980cefe059cd3c703264a305010e4c4f725a253dff659cfd1c`.
+4. Does a nonzero closed walk imply membership in im c under just the two injections and c f² = f? Yes. `Weight.propagate` and `Weight.hit` used propext, Classical.choice and Quot.sound. After making the inductive types' local variables explicit, the test treats arbitrary sets and both directions of each letter. Source SHA-256 `91263c7dddbbb8034565fabd73eed8f86d9823d474437aa53407693408e6df53`.
 
-In particular neither file verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
+In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
 
@@ -72,6 +87,8 @@ fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/un
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py
 4148584e5327746ffa552ec7e73cf70b8929155b13b36cfdd874aaae95030623  experiments/universal-dec20/readers.py
 6c05db6332da5c5f8f1c26477ea2774ac10bedc5fead247f86716ba9c5e8fad4  experiments/universal-dec20/replay.py
+19590197c5081b01f2dc704584ba3d83da3d6e456c44fd748e5598e17c28e07a  experiments/universal-dec20/towers.py
 ecdfcd15a4e2199b26874d815a103b8bfffb00bdd4fc770975f04992d27a7bf2  experiments/universal-dec20/words.py
+8fa0e48e93bf9414034dc283587a0b82c7b75472fde7a6a66a67d0671be96bfc  experiments/universal-dec20/words_pair.py
 1c03f70510886297db14587b6895ff2f92c82421b957fd85aa470a9b2366ec0f  experiments/fixed-descent/control.py
 ```
