@@ -49,9 +49,10 @@ be certified fails. So if the check passes, every child of every word with
 the invariants has them and lies below its parent, at every level.
 
 Checks of the default run, each PASS or FAIL; exit 1 if one fails:
-  lemma-c   the children of every word with the invariants at low levels,
+  lemma-c   the children of every word with the invariants at levels <= 4,
             and of every word reached for n <= 7, are those of Lemma C, in
-            order, for the four processes of the chain check
+            order, for the four processes of the chain check, and those of
+            Lemma L' for the 14 whose heads move
   exact     at every chain child of every word with the invariants at levels
             <= 4, read off n <= 6, 4 and 3 (where children fail), for the
             four: the walk along that chain with exact levels and gaps and no
@@ -532,6 +533,21 @@ def lemma_c(proc, W):
     return []
 
 
+def lemma_l_prime(proc, W):
+    """The children of W by Lemma L', when every head moves: the rest after
+    a first letter that is a stop, or the words that the rule of the first
+    letter other than K builds, on the rest or on an empty argument."""
+    for j, (kd, k) in enumerate(W):
+        if kd == 'K':
+            continue
+        Y = W[j + 1:]
+        if k == 0:
+            return [Y]
+        return [tuple((x, None if st is None else k + st) for x, st in letters) + (Y if base == 'X' else ())
+                for letters, base in proc.tpl[kd][2]]
+    return []
+
+
 def take(C, st, label):
     for lab, nxt_st, fail in C.steps(st):
         if lab == label:
@@ -606,6 +622,15 @@ def check_lemma_c(L=4, R=7):
         bad = sum(proc.children(W)[1] != [c for c, _, _ in lemma_c(proc, W)] for W in words)
         ok = ok and bad == 0
         detail.append(f'{s}: {len(words)} words' + (f', {bad} differ' if bad else ''))
+    nm = badm = 0
+    for s in MOVES:
+        proc, inv = WL.setup(T.parse(s), mode='sign')
+        words = list(WL.iter_words(inv, L)) + sorted(WP.reached(proc, R, 400000), key=str)
+        nm += len(words)
+        badm += sum(proc.children(W)[1] != lemma_l_prime(proc, W) for W in words)
+    ok = ok and badm == 0
+    detail.append(f"the {len(MOVES)} whose heads move, by Lemma L': {nm} words"
+                  + (f', {badm} differ' if badm else ''))
     report('lemma-c', ok, f'levels <= {L} and reached for n <= {R}: ' + '; '.join(detail))
 
 
