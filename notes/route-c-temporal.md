@@ -51,11 +51,14 @@ Here each set includes b. The witnessing program is closed and the two
 evaluation equations hold openly in X,U,V.
 
 Indeed join the readings, marking w and both designated seeds. In the notation
-of the reference, b = Z I R Q and the only own step of Z gives λp f.f b,
-with one successor Z. Copy or erase marks in exterior substitutions. Advance
-the outer surviving waits to clean stages on the common term, continuing
-both histories. A seed cannot contain a wait or another seed since its proper
-subterms are normal. A wait cannot coincide with a seed, which reaches a binder.
+of the reference, b = Z I R Q and Z = V₀ V₀ with V₀ = λv p f.f (v v I R Q)
+normal. Mark only the literal Z. Its only own step gives λp f.f b.
+**Retire the old mark** and mark just the successor Z inside b. Thus the
+unfolded frame contains a descendant but is never itself a marked position.
+Copy or erase marks in exterior substitutions. Advance the outer surviving
+waits to clean stages on the common term, continuing both histories.
+A literal Z cannot contain a wait or another Z since its proper subterms
+are normal. A wait cannot coincide with Z, which reaches a binder.
 Hence only two seed marks may overlap, and then exactly.
 
 Here is the replay induction. Let H(z) = λp f.f z and take depths greater
@@ -118,9 +121,16 @@ Give p,t fresh joint waits. Pair off consecutive moves on each boundary, reading
 the right boundary backwards. At each join E(b) = V(t) ask for the ordinary
 lift L(X,b) = V(X), L(t,Y) = E(Fⁿ Y), with a common n for all pairs.
 Larger depths work by precomposition. Search for (2), A(a) = a and these
-certificates. Reply p = Fⁿ p′ and t = Fⁿ s′. The single program z ↦ L(z,z)
-goes from E(t) to V(b) on s′ → b. Precompose an unpaired move and the
-middle program by Fⁿ. Scaling **both** replies is essential for the latter.
+certificates. Reply p = Fⁿ p′ and t = Fⁿ s′. On s′ → b use the program
+z ↦ L(Fⁿ z,z). Its two values are
+
+    L(Fⁿ s′,s′) = L(t,s′) = E(Fⁿ s′) = E(t),
+    L(Fⁿ b,b) = L(b,b) = V(b).
+
+The diagonal L(z,z) in the first draft missed the power on the first input.
+An unpaired move W uses W ∘ Fⁿ on s′ → b, giving W(t) → W(b).
+The middle program D uses D ∘ Fⁿ on p′ → s′, giving D(p) → D(t).
+Scaling **both** replies is essential for the latter.
 Now A ∘ Fⁿ still fixes a, contradicting the previous bound. This proves
 the induction without having to decide that any earlier wait is permanent.
 
@@ -148,7 +158,8 @@ remain untouched. There is now an ambient path on waits and b.
 Add a fresh nonzero symbol q with its own wait. Prepend the single arrow
 q → u and append v → 0 (identity if v = 0), with identities everywhere.
 Use the endpoint powers as programs on these steps. The new path goes
-from A(w_q) to b with A(a) = a. In this extended word of length k, q cannot
+from A(w_q) to b with A(a) = a. Reset k to the original length plus two.
+In this extended word of length k, q cannot
 reach 0 and has no incoming nonidentity edge. Just reusing u could let 0
 reach it, even in a single directed step.
 
