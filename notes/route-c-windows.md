@@ -72,15 +72,24 @@ bit. For each i ≥ 1 substitute for a single bit a the block
 Require a two-sided background track at level n to be a concatenation
 of μ₁…μₙ(a) blocks, μₙ applied first, with arbitrary origin.
 Let H be the intersection of the level conditions, allowing any
-consistent sequence of choices. At stage n take the union over prefixes
-of length n respecting the first n simulation steps. These compact
-sets decrease and are nonempty. Their finite words are decidable by
-finite concatenation and offsets. Compactness gives exactly the
-stated condition, and enumerates the nonoccurring words by finite
-failures. From any right ray, discard incomplete initial runs, then
-read b₁ from a full zero run and decode a letter from each following
-one run. Repeat on the resulting ray at level two and onwards. A
-computable ray would compute the forbidden diagonal sequence.
+consistent sequence of choices. Call the stage-n approximation Hₙ.
+Take the union over length-n directive strings respecting n steps of
+each of the first n simulations. Each piece is compact by choosing
+a two-sided source and one of finitely many offsets inside its central
+block. These nonempty unions decrease since another substitution
+just concatenates previous blocks. For a point in all Hₙ, the viable
+prefixes form an infinite finitely branching tree, giving one compatible
+directive. Membership of a length-l word in the **stage** language is
+decidable by enumerating l+2 consecutive blocks and offsets.
+Compactness thus enumerates nonoccurrence in H by finite failures.
+No decision of membership in the limit is used.
+
+At each level the bounded alternating runs give infinitely many
+1-to-0 boundaries on every right ray. Start at the first such boundary.
+The zero length determines the directive bit and each following
+one length determines the corresponding source letter. This recovers
+a suffix of the next source ray at each level, so a computable ray
+would compute the forbidden diagonal sequence.
 
 Let B interleave a track from H with arbitrary bits, either phase.
 Take an n-state deterministic automaton with absorbing acceptance.
@@ -91,7 +100,10 @@ If every sufficiently long B-word is accepted, some B-word of length
 is accepted. Feed each H letter paired in time with a following
 free-track zero. Each of the two level-(n−1) blocks now acts by a
 map on n states. The n!-th and (2n!)-th powers of any such map agree,
-by the tail and cycle bounds. So both nth blocks act identically.
+by the tail and cycle bounds. For the fixed directive take maps U,V for
+paired level-(n−1) blocks 0,1 (at level zero use single paired letters).
+Every nth block runs U to power n!(1+bₙ) then V to power n! or 2n!.
+Thus a **single** boundary map applies regardless of the source.
 Start an H sequence at such a boundary and take n blocks. If still
 unaccepted, the boundary orbit has repeated and can never accept.
 This contradicts the hypothesis. Extend the accepted prefix to L(n).
@@ -109,9 +121,12 @@ finite window failure enumerates the full complement of the language.
 A nonempty forward-invariant subset determined by finitely many
 coordinates is all of K. Its closure contains a point with blank
 markers by shifting to the right along a sequence. On the blank slice
-use the [free-track argument](route-c-colours.md#a-language-with-a-free-track)
-to get the entire slice. Any other point looks blank in the given
-window sufficiently far in its past. Shift forward. Thus the
+[vary the free track](route-c-colours.md#a-language-with-a-free-track)
+outside the window, then shift an even distance past it. This gives
+one H track with every opposite track. Choose that opposite track in
+H, vary the first and shift again. Since the shift maps H onto H
+this covers that whole phase, and one further shift covers the other.
+Any other point looks blank in the given window sufficiently far in its past. Shift forward. Thus the
 [finite recursion proof](route-c-colours.md#restrict-the-fixed-count-and-solve-all-finite-recursions)
 applies verbatim with four edges. Coincidence of sections and entry
 in a successor-closed set still have this window property. Redirect
@@ -175,8 +190,9 @@ and persists. Use an absorbing accepting state. Let n count states.
   Put the next one at sᵢ + gₘ, strictly later than sₘ, in both
   words. The distances are gₘ and g_{m−j+i}. Both words are live
   and have a common infinite continuation with blank markers.
-  They give opposite exits. Along either word w through that second
-  one, projection from nil gives X_{q·w} s_w = Vₖ s_w for its exit k.
+  They give opposite exits, including if the common state was
+  already absorbing. We need no section or fixedness assumption on r.
+  Along either word w through that second one, projection from nil gives X_{q·w} s_w = Vₖ s_w for its exit k.
   By (1) the common state must eventually become [k] along the chosen
   continuation. It cannot become two different absorbing states.
 
