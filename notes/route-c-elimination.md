@@ -103,7 +103,11 @@ No behavior on a malformed tail is assumed. With Church pairs put
 
 Along any word i₁…iᵣ compose the corresponding sections, first
 letter outermost. All frozen siblings can be arbitrary closed terms.
-In the expansion under λs, the final call is guarded on the list
+Here a section has **one** unknown child. By induction on the
+length, expanding the state binders leaves a single occurrence of
+the free input. The sibling is closed and the selected child is
+written once, as an argument to a guard. Before reducing the guards,
+the final call is guarded on the list
 iᵣ:…:i₁:s. If the chronological word contains a factor enumerated by
 stage r, that guard rejects before reaching s, or an earlier rejection
 already discarded this call. Indeed we may reduce inside the guarded
@@ -112,17 +116,26 @@ loses its free input. An early rejection in the final scan itself is
 also sufficient.
 
 **No infinite legal word.** At some finite level every word is
-illegal by finite branching. Enlarge the level N to cover the
-enumeration times of witnesses for that finite level. In Fᴺ z
-every path to z is now cut even under the outer binder. Thus Fᴺ z
+illegal by finite branching of the static tree of legal words.
+For each of the finitely many words at that level choose a factor
+and its enumeration time. Take N at least the level and all these
+times. In the full diagonal Fᴺ z both children can contain z.
+Expand the state binders first. Every one of the 2ᴺ final calls
+now has its own rejecting guard, since every extension retains
+its prefix factor. Reduce all of these disjoint guarded calls
+to I even under the outer binder. Thus Fᴺ z
 equals a closed term and there is exactly one closed fixed class,
 including any candidates outside the intended list representation.
 
 **An infinite legal word.** For each d use any legal prefix of
 length d. Apply Fᵈ z to nil, then project along those d bits. This
 observer C gives C(Fᵈ z) = z w openly, where w is the final list.
-Every guard along the chosen path passes. The proof needs no
-effective selection of an infinite word.
+Indeed at the j-th step project the actual Church pair by selector
+iⱼ. This discards the entire sibling. The selected guard passes
+since the list now contains only the first j legal bits in reverse.
+The result is F^(d−j) z applied to this new list. For each finite
+d, C contains only nil and d ordinary projections besides its input.
+No single program for the infinite sequence is claimed or required.
 
 Use the [bare calls](route-c-readers.md#what-a-finite-count-would-force)
 with a common normal code for F. These are fixed. If two different
@@ -137,7 +150,10 @@ would persist too, whereas each axis gives z w. If the head is x,
 the axis leaving x free forces exactly one operand, by confluence.
 On the other axis V applied to that operand reaches a binder,
 since V = F V and F V applied to **anything** gives a pair. This
-contradicts the free head y. Exchange the axes for head y. Thus
+contradicts the free head y. The one-argument binder property is
+essential here. For instance V = I would allow x(y I) to give
+z I on both axes, but I applied to an arbitrary term need not
+reach a binder. Exchange the axes for head y. Thus
 all distinct normal tags give different solutions. The count is ℵ₀.
 
 ## Defeating computable choices

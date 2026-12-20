@@ -3,6 +3,7 @@ from fractions import Fraction
 from itertools import product
 from beta import lift, parse, steps
 from orbits import apply, reduce_at
+from readers import head
 
 
 def at(rows, xy):
@@ -135,6 +136,31 @@ def guards():
             assert normalize((apply(guard, state(nil), 0),)) == (want,)
             tested += 1
     print(tested, "Scott guard words, including open tails on rejection")
+    # Unroll the selected observation using weak head steps. Leave the
+    # other branch unevaluated. Include z at BOTH children of the diagonal.
+    pair = parse("λx y k.k x y")
+    proj = [parse("λx y.x"), parse("λx y.y")]
+    def layer(x, y):
+        def field(i, v):
+            st = (bits[i], 0)
+            return ((guard, st), (lift(v, 1), st))
+        return (apply(pair, field(0, x), field(1, y)),)
+    read = 0
+    for n in range(1, 4):
+        for path in product(range(2), repeat=n):
+            if any(a == b for a,b in zip(path, path[1:])):
+                continue
+            u, w = 0, nil
+            for i in path:
+                u, w = layer(u, u), (bits[i], w)
+            u = apply(u, nil, *(proj[i] for i in path))
+            for _ in range(140):
+                if isinstance(u, tuple) and len(u) == 2 and u[0] == 0:
+                    break
+                u = head((u,), (0,))[0]
+            assert u[0] == 0 and normalize((u,)) == normalize(((0, w),))
+            read += 1
+    print(read, "legal open observations with two reducers")
 
 
 def avoid():
