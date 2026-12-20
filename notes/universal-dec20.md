@@ -30,8 +30,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§45–47](#45-every-answer-against-an-effective-list-of-tests) give one sequence of proper injections. Every proposed full-promise classifier gives the choice label on **all** solutions of every power at every sufficiently late index. The fixed sets and all other exact periods are infinite. Even a joint return by closed observers to two specified fixed answers is eventually impossible.
 * [§§48–49](#48-keeping-two-supplied-answers-distinct-in-a-test-on-histories) test actual lifts of new fixed classes, allowing both operator and answer to vary. With the original operator, unbounded successful rows force equality on the relevant answers to decide halting.
 * [§§50–51](#50-which-observations-of-these-histories-can-even-repeat) exclude periods at a single active leaf. Two open axes, both baseline identities and a period bound on the same mixed inputs still allow every prescribed proper period at the first test in (65).
+* [§§52–54](#52-the-same-failure-at-a-common-tagged-answer) hide the fixed classes from every finite view and give one answer to all uniform choices at every power. Both mixed tests have exactly the same prescribed proper period at each free history entry, even with a closed injection through the two original answers.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, nineteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -3738,3 +3739,191 @@ This gives M(a,t) = a and both Fʳ claims on **all closed t**. For r > 1 include
 For r = 1 the very same construction makes **every** M(t,t) fixed. Thus the single changing leaf in §50.2 cannot simply be duplicated. Also every class fixed by F in any Tₙ has an actual lift at F. If X is such a class put A = S(P X) using its literal representative. Then S A =β A, since S = E. The genuine fixed Z(A) agrees with X in Tₙ by the uniqueness there. This supplies an actual positive control for (164), independent of the membership problem for the free slots.
 
 **Limits.** For all r the two answers even lie in one actual family of solutions Z(λx₀ … x_{q−1}.t x₀ x₁), varying the closed parameter t between the two binary projections. Therefore no full-promise classifier separates them, by precompleteness. Take Θ here to be Turing's fixed point combinator. At Θ F the first projection cannot be u. Unfolding the ordinary head recursion to inspect that projection on q variables keeps calling the next instance on permuted variables, never exposing the first variable. More generally the finite observation distinguishing u,v already puts these examples outside the finite case. The counterexample rules out an inference from open axes, both baseline identities, cancellation and periodicity alone. It leaves the use of finite exhaustion or the particular collapse at a tagged centre to be proved.
+
+## 52. The same failure at a common tagged answer
+
+Section 51 left two objections. The first projection of b was visible, and an ordinary fixed point program need not return b. We can remove **both** objections and make **both** mixed outputs have exact period r on the same histories. There remains an essential difference from [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152). The total fixed count here is infinite.
+
+**Theorem for review.** For every r ≥ 2 there is a proper injection F on all closed β-classes, a binary M and different fixed a,b with the following properties.
+
+1. Every closed program Y giving an eventually repeating orbit at **every** closed operator takes value b at F and each positive power. In particular all ordinary choices agree. In particular the [standard family](tag-need.md#1-setting) with arbitrary closed tags collapses. All periodic points of F agree on every finite [C004 view](../research/claims/C004.md), also after arbitrary closed observations.
+2. M(b,z) = F z = M(z,b) with **z free**. Write Lₜ = M t. The two functions
+
+       A(t) = M(t,a),              B(t) = M(a,Θ Lₜ)                         (170)
+
+   have A(b) = B(b) = a. For **every closed t**, both values are fixed by Fʳ. This includes arbitrary unsolvable t. So is M(t,t).
+3. At **every periodic t other than b**, A(t), B(t) and M(t,t) have **least period r**. This also holds at every free entry of §48 at every row, with or without §50.2. No forward advance there makes either mixed output an actual fixed point. Section 54.3 gives the exact criterion on all closed t.
+4. Every partial computable classifier total and invariant on the full promise P gives the choice label at (F,a). There is a closed injection into genuine fixed points through a. We give one version whose injection misses b, and a second one through **both** b and a. In the latter even a computable invariant on just the fixed row cannot distinguish them.
+5. Every periodic class is obtained from a single program on arbitrary closed inputs. Every least period divides r. All solutions are included in this description, and the fixed count is ℵ₀.
+
+The proof combines the recurrence of [Periodic codes §1](periodic-codes.md#1-the-code-and-the-two-comparisons-used), the literal [C021 list](../research/claims/C021.md) and the lifting method of §51. The order of composition is important. Put the list **outside** the recursion. This forces a productive input to expose a literal list binder at a comparison with a binder. Merely using equality of the two periodic sets after reversal would not control the endpoint size.
+
+### 52.1 Two orders of application
+
+Write J(t) for the [literal list abstraction](#91-the-literal-classifier-and-the-step-used-in-the-proof) after inserting its input. Use the stages, index and tail of C021, not the normal-generator list used in §51.2. For a variable d put K_d(x) = J(d d x). Iterate by syntactic insertion. Define
+
+    D = λd y.d d (K_dʳ(y)),        H = D D,
+    S x = J(H x),                  R x = H J(x).                        (171)
+
+The right sides S x, R x in comparisons mean the displayed expressions with **no leading application redex** at S or R. When using S as an operator take λx.J(H x). The same convention applies to R. The operator S is the first field for the final lift. Its first abstraction is important.
+
+The two head steps H y →² H(Sʳ y) give Sʳ⁺¹ x = S x and Rʳ⁺¹ x = R x openly. In particular D₀ = im S consists exactly of the periodic classes of S. Every such class returns in r steps, and S cancels on D₀. The analogous statements hold for R. Each reduct of H y has an application at the root with operator equal to H up to β and last operand a reduct of Sʳⁿ y for some n ≥ 0. Indeed factor the reduction by [exact weak head factorization](../research/claims/C019.md). The stops of this infinite head calculation are just before or just after the first of the two steps, with the same operand. The remaining reductions act separately in the two children. In particular every H y is a zero. These statements require nothing yet of the list.
+
+Use one more template from the same list. With the outer letter w and [the actual stage and item](../formal/FrontierResearch/Stages.lean#L150) denote by
+
+    C(x,y) = λw.stage₀(x, item₁(y) G₀)                                   (172)
+
+the initial stage carrying x and a one-item tail carrying y, with G₀ the original tail. Thus J(x) is the abstraction of stage₀(x,G₀). If the two prints at level zero are both equal to c, then
+
+    C(c,z) = J(z) = C(z,c)                                                (173)
+
+openly. One complete front expansion and one complete tail expansion suffice respectively. These identities use the head expansions with no condition on z.
+
+**Score test.** Under the same assumption, if J(x) and J(y) both differ from J(c), then C(x,y) is not β-equal to **any** J(z). Give an input weight 0 if its image equals J(c), and 1 otherwise. Weights agree at a β join and on every link by realization. In the [stage comparison](../formal/FrontierResearch/Links.lean#L132) the tail in (172) has weight w(y) − w(c). Thus the complete score is 2 versus at most 1 for J(z). Use a limit exceeding the size of the proposed join. Equivalently count 1 for the default and 0 otherwise, giving −1 versus 0 or 1. This is the version checked in [Lean question 20](../reviews/universal-dec20.md#targeted-lean-questions). No word-order assertion about this list is needed.
+
+### 52.2 The printed links
+
+Use Θ for Turing's ordinary fixed point combinator. Write u = Θ S, T(t) = λs.s t with s fresh, V(t) = J(T(t)). Thus T(t) is a binder and determines the class of t. Use K, K′ for the two Church projections. There is one external parameter q. The finite templates J,H,S,R,u,V depend on it. The following is the table **up to β**, with the exact spellings described below.
+
+    H u                  ∼ H u                              at 0
+    H u                  ∼ H u or H(V(I))                   at 1
+    H u                  ∼ H(Y S)                           choice rows
+    T(t)                 ∼ H(V(t))                          label rows.     (174)
+
+At 1 the first option is for q = K and the second for q = K′. For arbitrary q there is no promised value of the right-hand print there. The other rows work for **every** closed q.
+
+The label rows range over all closed terms t given by syntax. The choice rows enumerate all Y with the two positive certificates (81), with Θ as fallback. Neither enumeration depends on S. This includes every closed choice in assertion 1, since the two test operators are injections. By [the two-test argument](closed-choices.md#2-why-the-tests-can-be-repeated) the open term Y f is productive. In particular Y S belongs to D₀, by giving the first head f its actual input S.
+
+Realization of the label rows gives S V(t) = V(t). In the choice rows S(Y S) = S u, so Y S = u by cancellation on D₀. This uses no cancellation on other inputs. Also V(I) = u at q = K′. We still have to prove that other claimed distinctions survive.
+
+### 52.3 The exact printer
+
+Here are details needed to prevent a hidden use of the input kernel to infer its own separation. Use Church numerals, initial address zero, double successor for the index update and single successor for the partner. Thus the two literal arguments at level k reduce to numerals 2k and 2k+1. Use the [guarded head implementation](periodic-codes.md#4-a-finite-printer-with-controlled-head-steps)
+
+    E = W W,              W = λd n.n I I I (Build(d,n) K′).
+
+Use the list templates everywhere in Build with d d as the printer, so substitution of W for d gives exactly the original printer. For example form the literal D by inserting the expression for J using this d d, with distinct local binders. There is no step invoking an interpreter on the code of S. The formulas using H as operator begin literally at D D after the substitution.
+
+At each valid numeral Build exposes by weak head steps a pair λs.s c Z, without entering Z. It selects between the finitely many following branch templates by terminating computations on the numeral, using selectors applied to the branches. At the second address of level 1 use q applied to **two such pairs**. This is the only extra branch and is considered in the comparison proof at q = K or K′ only.
+
+* A choice result has tag c = I and Z = H(y(S)), where y(f) = Θ f or y(f) = Yₙ f with the enumerated Y supplied by the term interpreter on that address. The computation of Yₙ need not have run yet. Its result up to β has (81), so the open y(f) is productive.
+* The label t uses tag c = T(t) and Z = T(t) or Z = H(J(T(t))). The interpreter giving t can remain unevaluated inside T throughout. Use these same tags and bodies in the alternative for V(I), taking t = I there.
+
+The tags identify the classes of the specified labels even if raw spellings vary. The term I is distinct from every T(t) by the arity of the exposed variable. For q neither projection we need only that the other addresses still work, since the selector at level 1 remains in the unselected branches. The compilation at variable q gives a single finite expression whose substitution produces the desired literal programs.
+
+For the comparison, include the literal prints E n and the stages Build(W,n) K′ at the actual addresses. Before n is supplied, the operator applied to a fresh letter has that letter as head with **four** arguments. Until the guard K′ is supplied the operator is convertible to λs.s c Z, with arity **two** at a fresh head. The remaining pending operators n I I I, K′ c and I all convert to I, with arity **zero**. At these last stops the right child is Build(W,n) K′ or Z respectively. The fact that n I I I = I holds also at zero. This list of stops follows by factoring the head path first. It is not a restriction on the reductions taken in the original joining proof.
+
+## 53. Separating the labels and reading the period
+
+### 53.1 A closed comparison before lifting
+
+Fix q equal to K or K′. Give the choice rows color 0. A label t has color its β-class in a disjoint copy of the classes, except that at q = K′ the class of I also takes color 0. The two ends at each address pair have the same color. These are mathematical labels on **presentations**, with no algorithm for recognizing the colors.
+
+Use the following sources. Permit all actual unevaluated arguments in §52.3.
+
+* For label t use Rⁱ T(t), i ≥ 0, with literal insertions as in (171).
+* For color 0 also use H(Sⁱ y(S)), i ≥ 0, for **any** productive y(f) with at most f free. There is no bound on the time to expose a head f. The second family includes H u.
+* Use the literal print and guarded sources of §52.3 with their output colors.
+
+**Claim.** Different colors have no common reduct.
+
+Suppose otherwise, minimizing the number of nodes in the common endpoint. Factor each reduction at a weak head stop. If a binder has been reached, both sides must be at T labels, since every running H is divergent. The label terms then agree by confluence on their arguments. If a path stops before reaching its binder, the application cases below apply to that path.
+
+At an application endpoint compare the left children first. The printer arities 4,2,0 are mutually exclusive, and none can meet H, since H on a fresh input diverges. At arity 4 the common right child identifies the address by confluence. At arity 2 the first of the two operands at the fresh head identifies the tag, hence the color. At arity 0 the two right children give a strictly smaller join of sources with the original colors by §52.3.
+
+It remains to compare two H stops. The two right children are reducts of literal J abstractions on sources of the respective colors, with one apparent exception.
+
+* From Rⁱ T(t), i ≥ 1, the operand comes from J(Rⁱ⁻¹⁺ʳⁿ T(t)) for some n ≥ 0.
+* From H(Sⁱ y(S)) it comes from Sⁱ⁺ʳⁿ y(S). With positive exponent this is J(H(Sⁱ⁺ʳⁿ⁻¹ y(S))). At exponent zero it is the actual expression y(S).
+
+In that last case, if neither side has a literal J, both are already color 0. Otherwise the common operand reduct is a binder. Run y(f) openly to f y′(f) by weak head steps, with y′ productive by confluence at the rigid head for every required finite depth. Substituting S and contracting gives **the first abstraction** J(H(y′(S))). Every reduction of y(S) to a binder factors through this literal term. Thus even in this case the two J sources reach the same actual endpoint. An arbitrary β-equivalent replacement of y(S) would not have given this conclusion.
+
+Now use the [ordered certificate](../research/approaches/A027.md#1-the-ordered-certificate) on the two J abstractions. Its leaves are joins at strictly smaller endpoints between the indicated inputs and literal print sources. Their colors agree by minimality. Each intervening link has equal colors by construction, so the original colors agree too. This proof keeps the join even for identical literal syntax with two presentations. It never assumes in advance that a color is determined by the β-class.
+
+Applying the certificate once more shows that the J images of any two differently colored sources differ. In particular V(t) is a closed injection of the β-classes. At q = K its image misses u, and at q = K′ only the label I gives u.
+
+### 53.2 A word with two nondefault inputs
+
+Let c = H u. For closed x,y write W = C(x,y), with J(x),J(y) both different from J(c). By §52.1, W is a binder that differs from every J value. Then
+
+    Sʳ W has least S-period r.                                           (175)
+
+Here is the descent, including comparisons that could leave the proposed family. To the previous sources add H(Sⁱ W) for i ≥ 0, with r new colors given by i modulo r. Keep all previous colors unchanged. We claim the extended collection still separates. If not, repeat the smallest-endpoint comparison. At an H stop for a new source the operand comes from Sⁱ⁺ʳⁿ W. A positive exponent again gives a literal J with the predecessor source as input. At exponent zero the operand comes from W. It cannot join a literal J. If opposite y(S) it still cannot join, by factoring the latter reduction to a binder exactly as before. If opposite W both residues are zero.
+
+In the remaining J comparisons both old colors are preserved, while each new color is decreased by one modulo r. This is a permutation on the **disjoint union** of the color sets, since no old color changes. Thus a difference of colors survives on the inputs. The ordered certificate gives the same contradiction, with all printed links still old. In particular H W and H(Sⁱ W) differ for 0 < i < r. As H(Sʳ W) = H W, applying H to a shorter return of Sʳ W is impossible. This proves (175).
+
+Define the first-field program
+
+    N(x,y) = Sʳ C(H x,H y).                                              (176)
+
+It always belongs to D₀. Its open axes are N(u,z) = N(z,u) = S z by (173) and Sʳ⁺¹ z = S z. Also
+
+    S x ≠ u and S y ≠ u     ⇒     N(x,y) has least S-period r.            (177)
+
+This uses J(c) = u. In particular **every** double change at two members of D₀ different from u has proper period. We do not infer that every disagreement with u before applying S suffices, since S need not cancel on raw inputs.
+
+### 53.3 The exact single field cases
+
+The converse calculation works even on raw inputs. By (171), H(Sʳ x) = H x. Hence S x = u implies H x = H u, since Sʳ x = u. We may therefore use **the actual open axis** of (176) in that slot. This reason for replacing H x by H u inside a two-input cell is essential. The list kernel alone would give only J(H x) = J(H u). Thus N(x,y) = N(Sʳ x,Sʳ y) even on raw inputs.
+
+For reference the fixed set of S itself has the following explicit parametrization. It consists of Sʳ t with S(Sʳ t) = Sʳ t. A more direct criterion, without testing that displayed equation, uses the list relation. Since Sʳ⁺¹ t = S t and S cancels on D₀,
+
+    Sʳ t is fixed   iff   S t = S² t
+                    iff   H t and H(S t) are joined by β and the links (174).
+
+The last equivalence is the input kernel of J with all the literal links. It is a c.e. relation on representatives. No decidable test of inequality or claim that all solutions are printed is used.
+
+## 54. Returning to an injection with the common choice
+
+### 54.1 Lifting the first field
+
+Apply the **outer** construction of §§51.2–51.4 with (S,N) in place of the earlier (S,D) and with v = V(K). Thus u = Θ S and v ≠ u are S-fixed. Use fresh names for the new list, forest and outer map. To avoid confusion call the outer contractive list J*, the associated constant-print forest C*, and its one-entry map B*. Here are the equations
+
+    b       = ⟨u,J* I⟩,
+    F x     = ⟨S(P x), J*(B*(x))⟩,
+    Z(A)    = ⟨A,J*(B*(Z(Sʳ⁻¹ A)))⟩,
+    a       = Z(v),
+    M(x,y)  = ⟨N(P x,P y), J*(C*(x,y))⟩.                                (178)
+
+Use (169) for the outer list, with these substitutions. To check the transfer note precisely what the word proof needs.
+
+* Sʳ is the identity on D₀, S has this set as its whole image, and S fixes u,v. N takes all inputs into D₀ and has the required two open axes. The set D₀ can be enumerated up to β using S on closed syntax.
+* The second-field proof of Z(u) = b and periodic uniqueness in **every** theory uses contractivity, without injectivity of S. For a theory in which A is periodic for S, Sʳ A = A follows by taking a common multiple of r and a return time, using Sʳ⁺¹ = S.
+* If an extra instructed pair has one argument b, the other t satisfies Z(P t) = t. The two axis forms of (176) give B*(t) as the target. The ordered word therefore protects the entire marked input set as before.
+
+It follows that F is a proper injection, every periodic solution is a unique Z(A) with A in D₀, and the action there is conjugate to S. All positive powers are covered by this description, including on unsolvables and terms not initially presented as pairs. Explicitly the fixed set is given by Z(Sʳ t) for the closed t passing the last condition of §53.3. The injection t ↦ Z(V(t)) proves the full count is ℵ₀. For any instructed pair M(x,y) = Z(N(P x,P y)). The open axes follow directly from (178), including for a free variable where no list instruction on that variable was enumerated.
+
+### 54.2 Choices and classifiers
+
+Let Y be any closed program giving eventual repetition at every closed operator. Keep the literal J*,B* fixed and define
+
+    F_g x = ⟨g(P x), J*(B*(x))⟩.
+
+Then g ↦ P(Y F_g) gives eventual repetition under g at every closed g by projection. In particular this closed program passes the two tests of §52.2. It takes the value u at S. Since F is injective, Y F itself is periodic, and the unique lift of u is b. Apply the same argument to g ↦ Y(λz.gᵈ z) for any fixed d ≥ 1. Repetition under a power gives repetition under g. This proves assertion 1 for all the stated programs, even though Y need not decide how soon its answer repeats. For example take Y g = (λd p.g (d d p))(λd p.g (d d p)) t for any closed t. The [different normal seeds](paired-inputs.md#1-keeping-the-input-free) instead use a normal code of the syntax of g. This argument alone gives no common value for that family.
+
+Every S-periodic value is an actual J output up to β. The first binder of each such output has a body with infinite weak head calculation by the [stage analysis](../research/approaches/A027.md#2-a-record-of-the-positions). The same is true of the J* second fields by [the normal expansions](finite-without-return.md#cofinal-finite-forests). Thus all the pairs in (178) representing periodic points have the same finite views. These are preserved by arbitrary common closed observations, by [A060](../research/approaches/A060.md). This does not identify their β-classes.
+
+At q = K′ the single family Z(V(t)) connects b to a. At q = K it misses b, so we need a separate argument for classifiers on P. Fix the outer programs of this latter construction and put
+
+    L(A) = ⟨A, Θ(λw.J*(B*(⟨A,w⟩)))⟩.
+
+For every closed g fixing A, F_g fixes L(A). At g = S and A fixed by S we have L(A) = Z(A) by periodic uniqueness. For the **inner** templates only, now vary q over every closed term, with S_q,u_q,V_q as in §§52.1–2. Both
+
+    (F_{S_q},L(u_q)),                 (F_{S_q},L(V_q(I)))
+
+are actual pairs at all q. They coincide at q = K′. Every computable invariant on P is constant on each family by the parameter test of §19. At q = K this equates the labels of (F,b) and (F,Z(V(I))). The latter has the same label as (F,a) by varying t. This proof does not parametrize the *compiler* of J*. All changes take place inside F_g with the literal outer field held fixed. It also works with the first entry of every pair replaced by any one positive power. At q = K no assertion is made here about an invariant defined just on the fixed row S(F).
+
+### 54.3 Both mixed expressions
+
+Take any closed t. Put W = Θ Lₜ. The actual first field of M, even outside every instruction in (169), gives
+
+    P W = N(P t,P W) ∈ D₀.                                                (179)
+
+The three pairs (t,a), (a,W) and (t,t) are always instructed. Their M values therefore equal Z of the respective first fields.
+
+* If S(P t) ≠ u, then P W ≠ u, since (179) at u would give u = N(P t,u) = S(P t). Hence S(P W) ≠ u by cancellation on D₀. Apply (177) to (P t,v), (v,P W) and (P t,P t). The three lifted outputs all have least period r. No periodicity of W was assumed.
+* If S(P t) = u, §53.3 gives N(P t,z) = S z openly. Thus Lₜ agrees as a term with λy.⟨S(P y),J*(C*(t,y))⟩. Replace just this displayed S by a variable g and apply Θ, then P. This gives a closed pointwise choice as a function of g, since projecting its fixed equation gives the equation for g. At g = S it yields u by §52.2. Therefore P W = u. By the axes the outputs A(t), B(t), M(t,t) are respectively a,a,b. The calculation works with any closed pointwise choice in place of Θ.
+
+At periodic t, the second case is equivalent to t = b by the periodic bijection and cancellation on D₀. In particular it gives both b-specializations. At any free history entry p, assigning its slot the value a in §48.1 excludes S(P p) = u already in β. Indeed that equality would imply S v = u, hence v = u and then a = b in the assignment theory. This uses the protected pair only. The same slot and time work at all three outputs.
+
+**Boundary.** Thus the two baseline hits, genuine injectivity, a common tagged choice at every power, agreement of all finite views and even exact control of the intermediate periods do not give the return (65) on these histories. Finiteness still has to contribute something else. For example here (62) fails already at a constant history by taking the observer t ↦ M(t,a), since M(a,a) has a proper period. This does not show that such a failure is possible when the fixed count is exactly two.

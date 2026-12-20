@@ -176,13 +176,17 @@ The [independent check on §47.1](https://github.com/mhenglein/TLCA-25-closed-fi
 
 **Period check, §§50–51.** The optional reference histories must be total. Their assignments are used separately from (162), since a proper periodic reference would otherwise have to collapse to period one. The counterexample initially used swaps of two closed arguments at a list, which supplied only closed axes. The two expansions with the constant print in §51.2 now give the **open** axes directly. An unordered reading would require checking that opposite orders give the same instruction. Equality to I is ruled out inside the binder. Contractivity of the outer J uses the forward packet links even after adding (169), without first assuming cancellation. The check at a marked vertex uses Z(u) = b, which follows from fixedness and contractivity before injection. The right side in (169) needs the inverse cyclic shift on the first field. The lower bound on the least period uses the separate reference cycle in §51.5. The example has infinitely many visibly different answers and no full-promise separation at the indicated pair.
 
+**Two proper periods at the common choice, §§52–54.** Keep track of which composition is used. At H y the only two kinds of head stop have the same final operand before its internal reductions. At y(S) a binder join must reach a *literal* list first. Using R instead of S loses this last fact. The guard at the extra address must branch between whole pairs, so the pending operator arity at that address is still two. In the descent the new residue colors all shift together and no print has a new color. A two-entry list with just one nondefault input can equal a single-item list. Applying the score without both inequalities would fail.
+
+A closed program tested at all operators includes the usual fixed-point combinators with arbitrary closed tags. A syntax transformation which first constructs a normal representation of the supplied operator need not be such a program. The choice result uses the former quantifier. At the second mixed term use (179) before attempting to cancel. W need not be periodic. When the first projection is default it matters that Θ is uniform in a replacement of S. An arbitrary solution of (179) could be v. The first and second components of the lift use separate lists. Only the second has the theory contractivity assumed in §51. The example gives no finite fixed count.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -211,6 +215,7 @@ done
 | [frames.py](../experiments/universal-dec20/frames.py) | 1,592 individual contractions replayed with two independent substitutions. 7 moving pairs and 3 small Church codes. 45 each of six-, four- and one-argument stops, 15 front/back pairs, 12 open or closed axes on guarded constant prints. 100 four-step returns for m from 1 to 5, including 25 constant specializations. 9 guards and 9 broken controls. The 16 logical rows leave one false hit for each of four single-premise omissions. |
 | [paths.py](../experiments/universal-dec20/paths.py) | 102,400 endpoint tests on ordered pairs of reflexive relations, all directed on three vertices and all symmetric on four. 2,368 use just the parallel route. All 49,152 directed distances on four vertices, with 3,840 shortened and 12,288 infinite. 1,500 truncated maps. 91 exchanges, 28 boundary cases, 144,019 rescalings. 89 contractions with both substitutions, including 12 probe routes and a positive test at the identity. |
 | [moving.py](../experiments/universal-dec20/moving.py) | 72,533 joint placements at 14 pairs, 254 valid, 62 with both terms changed and 142 with a head hit. One extra four-site example. Eight source traces truncated at 110 visits are UNKNOWN past the cap. 3,472 head shapes with data, 70 accepted and 14 passing just at Ω. 3,584 contractions checked by named substitution. 81 systems, 1,215 possible losses including 42 terminal and 162 operator losses. 102,780 suffix comparisons. |
+| [hidden_periods.py](../experiments/universal-dec20/hidden_periods.py) | 3,300 β steps. 297 head stops, 12 binder checks and 20 printer addresses. In finite projection tables, 12 default and 67,364 proper cases, including 33,688 with extra inputs. |
 | [mixed_periods.py](../experiments/universal-dec20/mixed_periods.py) | 4,374 finite schedules, 6,561 partial tables, 5,501 proof supports. Checked period parameters 1 to 7 including both free-variable axes in the first field, 280 projection pairs, 10,181 β-steps against named substitution and 35,534 instruction incidences in 913 word graphs. |
 | [finite_alarms.py](../experiments/universal-dec20/finite_alarms.py) | 256 assignments, 81 satisfying both implications and realization. Dropping one gives 40, 19 and 44 failures respectively. 262,144 Boolean consistency checks, 154,144 compatible with the selected batches. 2,332 false-first controls. 216 first-discovery schedules with 125 linked pairs. |
 | [field_cycle.py](../experiments/universal-dec20/field_cycle.py) | 14 two-update prefixes, 14 projection checks, 21 rotations and 24 internal calls, with 1,237 β-steps checked against named substitution. Both step bounds on 228 active block and exterior cases. |
@@ -249,6 +254,8 @@ In the finite test of §45 a program's list is represented by its set of models 
 
 In the finite §48 test, reusing a slot despite a conflicting earlier assignment would give 3,764 stale proposals. Of the partial label tables, 4,050 exclude a common lift. Changing the two occurrences independently would falsely exclude 2,000 more. Taking only the first column in (165) misses the bound in 2,261 abstract examples. In the period test the first field calculations use literal λ-terms with an open argument. No normalization check ran out of the 300-step budget. The second field uses formal words over three to eight values, with every assignment of the extra values to visible projections. Extending the Z-target instruction to **all** inputs would collapse different marks in all 907 graphs with extra values. No part of the program implements the self-referential enumerator, the second-field β kernel or the unbounded searches.
 
+The §52 example uses r from 2 to 7 and a rigid letter instead of the list body. With the other order the 24 checked stops remained applications. A finite guard using even and odd addresses checks arities through 1,260 steps. The finite mixed table permits independent outputs in the cycle on double changes, even where the arguments coincide. This checks a superset of the possibilities at those calls. Extra input names duplicate projection values. Twelve alternative solutions of (179) were excluded using the choice condition. These calculations do not prove the initial assumptions on the list, the lift, the choice or the mixed table.
+
 These are bounded positive checks, comparisons and controls. The programs do not decide β-conversion. A failed bounded search would be UNKNOWN.
 
 ## Targeted Lean questions
@@ -284,6 +291,8 @@ Temporary files outside the repository imported only Std for questions 1–16 an
 
 19. Can a chain of overlapping instructions in (169) identify different marked vertices? No under the stated premises. `Axis.injective` assumes word preservation, separation of I, and the two required target equalities on **instructed** axes. It proves cancellation for any reflexive, symmetric, transitive path generated by the two lines. Decidable equality of the abstract vertex type is an explicit parameter for forming words. No such decision on λ-terms is claimed. With that parameter the temporary theorem used only propext. This tests the graph argument, without proving the premises or modeling list construction or β-reduction. Temporary source SHA-256 `71478b811dd59c01395390928fc42442854a2e8520435d6a177da33747936c30`.
 
+20. Can the actual two-entry stage in (172) equal any one-entry output when neither entry has the default class after J? No. `ScoreTwo.two` uses the existing `FrontierResearch.Links` import with arbitrary `Data` and arbitrary closed payloads, counting 1 for the class of entry zero. It assumes only the two inequalities after the classifier. The printed axioms were propext, Classical.choice and Quot.sound. This tests the score step on the repository syntax. It does not check the printer or the color descent. Temporary source SHA-256 `78a7de7c340b127ffea13938d8492390e5515bb02b3b7fe2bb90b92295e74243`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -298,6 +307,7 @@ fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/un
 b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/universal-dec20/cuts.py
 10d070beed1f9dd5bdc9d2a03d2049ed0dcd73c08820b875ed57a3293905d4ca  experiments/universal-dec20/delays.py
 2bcf205186f4c470f441fe884231b5bfdcee1f1f3ff17a235e5e9f28dcb03c08  experiments/universal-dec20/frames.py
+6840c39562ad148cb3408f472f683ae7f4355367c04891be84561677d0ce9d27  experiments/universal-dec20/hidden_periods.py
 19ae771e19ee8d3c47f09a875eb4f5398606faa6892a41387e354d7439a9a0c4  experiments/universal-dec20/histories.py
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 6a62c0658ac7c56b517a3c675a65aa4b10d9a4b3b3b144c9180ee7af8144bf70  experiments/universal-dec20/mixed_periods.py
