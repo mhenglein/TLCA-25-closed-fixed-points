@@ -180,13 +180,17 @@ The [independent check on §47.1](https://github.com/mhenglein/TLCA-25-closed-fi
 
 A closed program tested at all operators includes the usual fixed-point combinators with arbitrary closed tags. A syntax transformation which first constructs a normal representation of the supplied operator need not be such a program. The choice result uses the former quantifier. At the second mixed term use (179) before attempting to cancel. W need not be periodic. When the first projection is default it matters that Θ is uniform in a replacement of S. An arbitrary solution of (179) could be v. The first and second components of the lift use separate lists. Only the second has the theory contractivity assumed in §51. The example gives no finite fixed count.
 
+**Reversed calls, §§55–58.** The minimal join must range over rank comparisons as well as body comparisons. When facing an exposed H, the left child of a pending call has only reduced forward from its rank-one prefix. The proof includes every η exponent so it does not have to increase the endpoint to return to an unexpanded copy. At rank two of (185), a controller initially bound to P may call another such controller before a free one reaches the head. No state term may be used as a controller operand at that stage. This is why arbitrary updates are allowed but a general transformation of the controller tuple is outside (185). A state must be kept even when there is only one, and for m = 0 the pending last operand is the last controller. Closed inputs, including zeros, need no normal forms.
+
+For the period calculation use the least eventual period and allow unequal times in (181). The conditions on the updates concern the open argument, even when every closed input tested gives the same answer. If the update erases, the last-argument comparison alone cannot guard a label in all its successors. A single exceptional literal end could meet many colored classes for unrestricted data. The proof of §57 needs the actual controlled head stops of the printer. It is not a theorem for arbitrary exceptions.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -215,6 +219,7 @@ done
 | [frames.py](../experiments/universal-dec20/frames.py) | 1,592 individual contractions replayed with two independent substitutions. 7 moving pairs and 3 small Church codes. 45 each of six-, four- and one-argument stops, 15 front/back pairs, 12 open or closed axes on guarded constant prints. 100 four-step returns for m from 1 to 5, including 25 constant specializations. 9 guards and 9 broken controls. The 16 logical rows leave one false hit for each of four single-premise omissions. |
 | [paths.py](../experiments/universal-dec20/paths.py) | 102,400 endpoint tests on ordered pairs of reflexive relations, all directed on three vertices and all symmetric on four. 2,368 use just the parallel route. All 49,152 directed distances on four vertices, with 3,840 shortened and 12,288 infinite. 1,500 truncated maps. 91 exchanges, 28 boundary cases, 144,019 rescalings. 89 contractions with both substitutions, including 12 probe routes and a positive test at the identity. |
 | [moving.py](../experiments/universal-dec20/moving.py) | 72,533 joint placements at 14 pairs, 254 valid, 62 with both terms changed and 142 with a head hit. One extra four-site example. Eight source traces truncated at 110 visits are UNKNOWN past the cap. 3,472 head shapes with data, 70 accepted and 14 passing just at Ω. 3,584 contractions checked by named substitution. 81 systems, 1,215 possible losses including 42 terminal and 162 operator losses. 102,780 suffix comparisons. |
+| [reverse_orders.py](../experiments/universal-dec20/reverse_orders.py) | 5,232 β steps. 270 direct calls including 90 with m = 0, 54 guarded returns and 144 padded returns. 26,136 residue comparisons and 23,394 power checks. |
 | [hidden_periods.py](../experiments/universal-dec20/hidden_periods.py) | 3,300 β steps. 297 head stops, 12 binder checks and 20 printer addresses. In finite projection tables, 12 default and 67,364 proper cases, including 33,688 with extra inputs. |
 | [mixed_periods.py](../experiments/universal-dec20/mixed_periods.py) | 4,374 finite schedules, 6,561 partial tables, 5,501 proof supports. Checked period parameters 1 to 7 including both free-variable axes in the first field, 280 projection pairs, 10,181 β-steps against named substitution and 35,534 instruction incidences in 913 word graphs. |
 | [finite_alarms.py](../experiments/universal-dec20/finite_alarms.py) | 256 assignments, 81 satisfying both implications and realization. Dropping one gives 40, 19 and 44 failures respectively. 262,144 Boolean consistency checks, 154,144 compatible with the selected batches. 2,332 false-first controls. 216 first-discovery schedules with 125 linked pairs. |
@@ -256,6 +261,8 @@ In the finite §48 test, reusing a slot despite a conflicting earlier assignment
 
 The §52 example uses r from 2 to 7 and a rigid letter instead of the list body. With the other order the 24 checked stops remained applications. A finite guard using even and odd addresses checks arities through 1,260 steps. The finite mixed table permits independent outputs in the cycle on double changes, even where the arguments coincide. This checks a superset of the possibilities at those calls. Extra input names duplicate projection values. Twelve alternative solutions of (179) were excluded using the choice condition. These calculations do not prove the initial assumptions on the list, the lift, the choice or the mixed table.
 
+For §57 the program uses a rigid free R. It tests all controller selections for k = 1 to 3 and m = 0 to 2 at one choice of state updates. The guarded samples use k ≤ 2 with the finite loops unrolled at those lengths. They check two successive returns, keeping the compiled half as a single marked term before normalizing the state projections. For the pad calculation the erasing update is also run. At the free variable the expansion is different, while on the actual half all 24 tests reduce back to it. The finite map test uses all endomaps of up to four points and r = 1 through 6. It compares orbits with time residues to graph components of the r-th iterate. The 126 cases of period three at r = 2 all give fixed classes on the quotient. No actual list equalities are inferred from the finite maps.
+
 These are bounded positive checks, comparisons and controls. The programs do not decide β-conversion. A failed bounded search would be UNKNOWN.
 
 ## Targeted Lean questions
@@ -293,6 +300,8 @@ Temporary files outside the repository imported only Std for questions 1–16 an
 
 20. Can the actual two-entry stage in (172) equal any one-entry output when neither entry has the default class after J? No. `ScoreTwo.two` uses the existing `FrontierResearch.Links` import with arbitrary `Data` and arbitrary closed payloads, counting 1 for the class of entry zero. It assumes only the two inequalities after the classifier. The printed axioms were propext, Classical.choice and Quot.sound. This tests the score step on the repository syntax. It does not check the printer or the color descent. Temporary source SHA-256 `78a7de7c340b127ffea13938d8492390e5515bb02b3b7fe2bb90b92295e74243`.
 
+21. Can internal reductions on a call padded by arbitrarily many η abstractions lose both descriptions of its final operand? No. `EtaStop.stop` on `FrontierResearch.WeakHead` gives a split for every actual reduct of a doubly abstracted half with i outer expansions applied to any two terms. Either the function and the last operand reduced separately to the two children, or the exact body after both substitutions reduces to the endpoint. It uses no η rule. The printed axioms were propext and Quot.sound. This checks the split in §57.2. It does not prove the exclusions of other orders. Temporary source SHA-256 `d3aa27b8cd5f315d7ae75df852619cf9f4845b313e3b82cc4a328ec0eba2f623`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -323,6 +332,7 @@ ad3a15dadf54a7deaa152e5908e74a607f497491a29740965e5b16d506b95256  experiments/un
 eeca41fa6c87160271026b3f9591c79692f4cd3de64c4c79dd37deb92e30212e  experiments/universal-dec20/field_cycle.py
 c242ab1acd28f64c3a06ce65a8f871579e6a3e1375af5110f64aa55a25053476  experiments/universal-dec20/finite_alarms.py
 6c05db6332da5c5f8f1c26477ea2774ac10bedc5fead247f86716ba9c5e8fad4  experiments/universal-dec20/replay.py
+43dea29a57fdb5bf92e77dfe3ccd4c1627a2849c128caf07fdba66e842c63712  experiments/universal-dec20/reverse_orders.py
 e0ee411e8030556f71057e8840da1fba1cf4449662b9e90b22dc42f95979406c  experiments/universal-dec20/signed_exit.py
 7692ad234ec0d3a16c470d9b0b1243ea1f2d42da14c84fdd0fbb168056486261  experiments/universal-dec20/split.py
 19590197c5081b01f2dc704584ba3d83da3d6e456c44fd748e5598e17c28e07a  experiments/universal-dec20/towers.py

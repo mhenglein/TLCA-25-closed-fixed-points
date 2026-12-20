@@ -31,8 +31,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§48–49](#48-keeping-two-supplied-answers-distinct-in-a-test-on-histories) test actual lifts of new fixed classes, allowing both operator and answer to vary. With the original operator, unbounded successful rows force equality on the relevant answers to decide halting.
 * [§§50–51](#50-which-observations-of-these-histories-can-even-repeat) exclude periods at a single active leaf. Two open axes, both baseline identities and a period bound on the same mixed inputs still allow every prescribed proper period at the first test in (65).
 * [§§52–54](#52-the-same-failure-at-a-common-tagged-answer) hide the fixed classes from every finite view and give one answer to all uniform choices at every power. Both mixed tests have exactly the same prescribed proper period at each free history entry, even with a closed injection through the two original answers.
+* [§§55–58](#55-where-the-reverse-order-gives-new-fixed-points) remove every explicit label creating a second answer. Listing all orders with arbitrarily many state variables in (185) still misses a closed injection. Passing one expanded controller in (186) defeats that list. The classifier test in §58.1 works independently of the list.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -3927,3 +3928,223 @@ The three pairs (t,a), (a,W) and (t,t) are always instructed. Their M values the
 At periodic t, the second case is equivalent to t = b by the periodic bijection and cancellation on D₀. In particular it gives both b-specializations. At any free history entry p, assigning its slot the value a in §48.1 excludes S(P p) = u already in β. Indeed that equality would imply S v = u, hence v = u and then a = b in the assignment theory. This uses the protected pair only. The same slot and time work at all three outputs.
 
 **Boundary.** Thus the two baseline hits, genuine injectivity, a common tagged choice at every power, agreement of all finite views and even exact control of the intermediate periods do not give the return (65) on these histories. Finiteness still has to contribute something else. For example here (62) fails already at a constant history by taking the observer t ↦ M(t,a), since M(a,a) has a proper period. This does not show that such a failure is possible when the fixed count is exactly two.
+
+## 55. Where the reverse order gives new fixed points
+
+Do the other solutions disappear if we drop the label rows of §52? **No.** In fact the reverse order gives a closed injection even if **every** link in the list is between inputs whose images are the default. This is a distinct source of solutions. We will not first designate a second answer in a list entry.
+
+Here is the comparison for arbitrary list data before putting restrictions on the printer. It extends the [three kinds of calls](periodic-codes.md#2-partial-applications). The order inside a call may now be any word of the specified type, with repetitions. Its last argument runs through a possibly nonperiodic sequence. All conclusions refer to β on the actual terms.
+
+### 55.1 Calls and their last arguments
+
+Take (171) with any r ≥ 1, and for now any literal C021 list J. Thus
+
+    S x = J(H x),     R y = H J(y),     H x →² H(Sʳ x) = Rʳ(H x).
+
+S and R have inverse bijections on their periodic sets given by H and J followed if necessary by the inverse cyclic shift. More explicitly H carries S-periodic classes to R-periodic ones, J carries them back, and the composites are S and R respectively. On fixed points the two restrictions are inverse already.
+
+For k ≥ 1 take any word i₁…iₖ over 1,…,k. Take also an arbitrary update T(x) with at most x free. A row α is this word together with the update, identified up to **open** β-equality in x. The notation T t below means insertion T(t). Put
+
+    Cα = λd₁…dₖ x.R(dₖ dᵢ₁ … dᵢₖ (T x)),
+    Uα = Cα Cα … Cα                         (k+1 copies).                  (180)
+
+Use literal R in the half. In particular its first occurrence of H is the actual D D. Every call Uα t reaches R(Uα(T t)) after k+1 weak head steps. Every preceding stop has a left child reached from Uα, with t as last argument. At that last step we have a new literal call inside R. For fixed α write
+
+    t ≈ u    iff    Tⁱ t =β Tʲ u for some i,j ≥ 0 with i ≡ j (mod r).         (181)
+
+This is an equivalence by advancing the two middle terms to the later time. T induces a permutation τ with τʳ = id. On this quotient a term can be periodic even when no representative was initially given as recurring syntax.
+
+If t ≈ u then Uα t = Uα u. Indeed every call is in im R, and
+
+    Uα t = Rⁱ(Uα(Tⁱ t)).
+
+Only the residue of i matters on im R. We next prove a condition under which this is exact.
+
+### 55.2 Distinct orders before the last argument
+
+Say that T has [need](tag-need.md#1-setting) when every reduct of Tⁿ x retains x for n ≥ 1. For **every** J, H differs from each Uα. If the update in α has need, Uα also differs from Uβ for any different row β, even without need in β. Here are the details needed for arbitrarily long words.
+
+Call a prefix with j missing arguments a prefix of rank j. Thus Cα has rank k+1 and Uα rank one. Its first abstraction starts j literal binders. After opening those with fresh names, the body is one R around
+
+* Uα(T x) for rank one,
+* dₖ bᵢ₁ … bᵢₖ (T x) for rank j ≥ 2.
+
+In the second case bᵢ is the corresponding fresh variable dᵢ if that position has not been supplied, and otherwise the literal Cα. The head dₖ is always still free at these ranks. Use the same fresh names in order when comparing two prefixes of the same rank.
+
+Here are two details about the open comparisons. The terms H x, and for a row with need also Uα(Tⁿ x) and the second displayed kind of body argument, all retain x in every reduct, as do all their R iterates. Otherwise take a smallest endpoint missing x. At pending calls or neutral heads the last operand is a reduct of Tⁿ x for some n ≥ 0, which still contains x. At H x the operand is x or J(Rʳⁱ⁻¹(H x)) for i ≥ 1, up to reduction. At any exposed R layer the argument is a reduct of J of another expression in these families. By the [old position of the list](#91-the-literal-classifier-and-the-step-used-in-the-proof) that gives a smaller endpoint missing x. Also, in a join of two J abstractions with even one such input the ordered certificate gives a smaller join of the inputs themselves. A first join to a closed print would lose x.
+
+First compare H and Uα. An application endpoint has a common left child from D and the rank-two prefix. After two binders the former has a variable head while the latter diverges, impossible. A binder endpoint opens to a smaller join comparing Rʳ(H x) with R(Uα(T x)). Allow nonnegative numbers of surrounding R layers and further T advances. At a pending call the common left child gives a smaller join of H and Uα since both prefixes have only reduced forward. Otherwise the operand x at H x cannot match a binder. With two J operands use the preceding open comparison to peel to a smaller join. Minimizing among the indicated operator and body comparisons proves the exclusion. Only the H x side needs to retain x.
+
+Now compare distinct rows at equal rank, with need on the first side. Minimize among all such prefix comparisons and their body comparisons with any numbers of surrounding R layers. At rank one allow further advances by each side's own update. For a prefix, two application endpoints give a smaller comparison at the next rank. If one prefix is already a binder this case is impossible. A binder endpoint opens the common j binders and gives a smaller comparison of bodies. In the bodies peel two exposed R layers as before. One pending call facing H is impossible by the first exclusion. Two pending calls compare rank-one prefixes at a smaller endpoint. A bare neutral can meet only another bare neutral. Both then have the same arity, hence the same k. Their last arguments give equality of the updates in the fresh x. Thus there must be a differing word position. It either has two distinct fresh variables, a fresh variable and a closed half, or two closed halves. Only the last case could join. It gives a smaller prefix comparison at rank k+1. This proves the claim. The argument minimizes across ranks and uses actual joins even for open subterms.
+
+### 55.3 The exact contribution of the printer
+
+Restrict here to rows with need. Give Rʲ(Uα t) the color (α,τ⁻ʲ[t]) for j ≥ 0. These are colors on presentations. No computability on classes is intended. At a pending call two equal left children up to β force the same row by §55.2, and the last children then give equal input classes. At H, the operand of Rʲ(Uα t) with j > 0 is a reduct of
+
+    J(Rʲ⁻¹⁺ʳⁿ(Uα t))   for some n ≥ 0.                                    (182)
+
+The color of the inner expression advances by τ. Starting from j = 0, first expose R(Uα(T t)). This does not change the original color and (182) applies again. Pending and exposed operators are disjoint by §55.2.
+
+There is a test even for completely arbitrary list data. Discard **the whole τ-orbit** of any color represented by any of the above expressions β-equal to a literal list end. On the remaining colors, equality of two expressions implies equality of colors. Take a smallest join between two remaining different colors. At two H stops the inputs of the J terms have different remaining colors. A smaller direct join is impossible, and a smaller join to a print is impossible by the exclusions. This proves the test. In particular if only finitely many answers exist, then for each α admitting a closed family of stationary labels in at least two different classes, the common answer to that family must be represented by a literal end. Indeed by [A073](../research/approaches/A073.md) the family of answers is constant under finite exhaustion, yet the original colors differ and each is fixed by τ. Take for example T x = x, or the labels in §56.1 below at T x = x I. This last sentence concerns R answers. For S take their J images.
+
+The test on arbitrary data allows **one end to represent many colors**. It supplies no lower bound on the number of ends required for a finite count. The next result instead controls the actual stops of the printer.
+
+
+## 56. A printer covering any chosen list of orders and updates
+
+Let A be any computably enumerable set of rows (180). Membership of a pair (word,T) means that **some** listing uses the same word and an open β-equal update. Thus a change from T x to (λu.u)(T x) does not move the row off the list. No negative test or decision of need is required by the printer.
+
+**Theorem for review.** There are literal data for (171) for which all the following hold simultaneously, with u = Θ S.
+
+* Every literal list end e has J(e) = u. Every program passing (81) takes value u at S.
+* If α is listed, Uα t = H u for **all** closed t.
+* On unlisted rows with need, Uα t never equals H u and
+
+      Uα t = Uβ s    iff    α = β and t ≈ s.                              (183)
+
+  Here both rows on the left are unlisted with need. Their orbits are disjoint from the H images of **all productive specializations** at S, even allowing different numbers of advances on each side. These same classifications hold for J of the displayed answers, with S in place of R.
+* For every row, listed or not, if T lacks need then Uα t is independent of t. Indeed some Tⁿ x is equal to a closed term, so unfold n times in (180). No comparison with other rows is claimed in this case.
+
+In particular the theorem with A empty already applies if the only nontrivial links join the two-test choices to the default. With A nonempty the construction can hide the effects of unboundedly many different words and updates at the same default.
+
+### 56.1 Reading fixed points and exact periods
+
+On an unlisted row with need the least period of Uα t under R is the order of [t] under τ in (181), since R acts as τ⁻¹ there. It is r if the T-orbit of t has no repetition. Otherwise it is the greatest common divisor of r and the least eventual period h of t. Indeed differences of two meeting times are all multiples of h and include every such multiple by starting sufficiently late. Their residues in the cyclic group of order r are exactly the multiples of this greatest common divisor. A residue fixes [t] precisely when it occurs as such a difference, by (181). For instance an input of period three gives a **fixed** point when r = 2. Testing T t = t alone would miss it. These statements count the actual β-classes of given terms and are not decisions of eventual repetition.
+
+The choice T x = x gives a closed injection of all β-classes into the fixed set. The single update T x = x I works for every divisor d of r. For arbitrary closed p, take the simultaneous solutions
+
+    zᵢ(p) = λs.s (λv.zᵢ₊₁(p)) ⟨p,i⟩,      i modulo d.                      (184)
+
+Use Church numerals for i. Applying to I advances one place. Applying to K′ exposes the label and position, so all d positions are different and two different p have disjoint orbits. This gives closed injections into exact d-cycles, including genuine solutions for d = 1. Distinct unlisted words give disjoint cycles. No uniform test on the list of rows is used to choose such a word.
+
+### 56.2 Realizing the listed calls
+
+Retain the printer shape and the actual construction of the choice rows of §52.3. Omit **all** label rows and the external parameter q. Keep the default link at zero. At new pairs put H u opposite a call from (180), enumerating the syntax in A and arbitrary closed initial inputs by positive finite certificates. On failed checks use H u. Every guard tag is I. We spell out the compilation since it would be insufficient to produce any β-equal call by an interpreter.
+
+As in [Periodic codes §4](periodic-codes.md#4-a-finite-printer-with-controlled-head-steps), let a guarded output of Z be λs.s I Z. Take π = K′. The following are finite program instructions at a given successful address. All choices of a branch use the finite data there. The actual W W of §52.3 is still inserted when making D and J.
+
+1. The compiled half starts with λd₁ and pushes d₁ on a stack. For each remaining index return a guarded abstraction λdᵢ which pushes its argument and proceeds. At the end return a guarded λx with body **literal** R applied by insertion to a guarded computation of the next call with state T x. In other words this body is H J(Next(stack,x) π), not an interpreter on the syntax of R. Each guarded return is taken with π.
+2. Next starts with the expression for the last stack entry as accumulator and appends the k selected entries, then the unevaluated application of the decoded update to x. Pass the growing application as an argument of the recursion, never inside a projection on the partial spine. The final result is the guarded pair containing this spine. The initial branch of Build does the same with k+1 copies of the compiled half and the decoded initial argument. Use any ordinary term interpreter for the closed abstraction of T and for the initial term. No tests run on the terms being appended.
+3. This is a finite λ-program. For example implement the first loop on the number of remaining binders. At a positive count m and stack L return the guard of λd.Bind(m−1,push(L,d)) π. At zero return the guard of λx.H J(Next(L,x) π). Each append in the second loop calls the loop at the next numeral with the old accumulator applied to that operand. Use ordinary recursion with the address and stack as parameters. In particular the stack expressions are passed unevaluated, and computing the next index does not force a stack entry.
+
+Under the finite binders, the stack and operand operations give the required variables by β even on open arguments. Hence the compiled half is β-equal to Cα. On the actual head path, until the last argument is taken, the full call's left child is β-equal to Uα. This includes any intermediate steps of the binder loop and of the projection at the head of a constructed spine. Each stack entry at a complete call equals the compiled half. After consuming the last argument, there is exactly the guarded end of the binder loop followed by the literal R layer on the new guarded computation. This gives precisely the same kinds of stops at every return. In particular no estimate on the running time inside this loop is needed.
+
+Every listed call thus has J-image u. So R(Uα t) = H u, and cancellation on im R gives Uα t = H u. For choice rows the proof of §52.2 gives Y S = u. It follows also that all the literal ends have J-image u.
+
+### 56.3 No accidental collapse
+
+Use color 0 for the choice family H(Sⁱ y(S)) from §53.1, all actual print and guard sources, and all the new compiled calls from listed rows. Allow the indicated guarded results, including Next with π, with the same color. Close these sources under literal R layers. Give the unlisted, needed rows their colors from §55.3, disjoint from 0. The permutation τ on all the colors fixes 0 and acts on each remaining row separately.
+
+Minimize an actual join between different colors. At an unlisted call still pending, the opposite left child cannot be H or a listed prefix by §55.2. That prefix need only be β-equal to its specified Uβ, since no smaller join is invoked in this exclusion. The arities 4,2,0 in the printer are also impossible since a prefix with one last input diverges on application to a fresh variable. Two unlisted pending calls give agreement by the last argument and the word and update comparison. At an exposed H on the unlisted side, a pending call or a printing stop on the other side is again impossible.
+
+At two H stops the unlisted side supplies a literal J argument up to reduction. The other side has a J too, using the first-binder calculation at y(S) in §53.1 if necessary. The J inputs have the original colors advanced by τ. This follows from (182) on unlisted rows and from the literal returns of §56.2 on listed ones. Apply the ordered certificate. Each join in it is smaller, and every printed pair has color 0 on both sides. This contradicts the unequal advanced colors. In particular the comparison never needs a classifier recognizing codes of unlisted rows.
+
+Conversely equal words and open β-equal updates give equal halves. Section 55.1 supplies equality at related states. This proves (183). All the compared R values are in im R. Equality of their J images implies equality of their R successors by applying H, so cancellation on im R gives the claims at S. For the orbit assertion, H and J commute with the corresponding subsequent steps in the two actions.
+
+### 56.4 A challenge for any proposed coverage
+
+The printed side of this construction can include every state of every row of every length **except one specified length**. Or take all words but restrict their updates to those in a given c.e. set. Missing even one word with the identity update suffices for infinitely many different fixed classes. This applies for example to finite lists, even with arbitrary unbounded computations in the allowed updates.
+
+One may also take a computable sequence of pairwise different words with identity updates, listing exactly those whose indices halt. For each such word, the proposition that **all** of its calls equal H u is then equivalent to halting. Even the single comparison Uα I = H u suffices. In particular the visible spelling of a proposed recursion does not decide which side of the conclusion applies. This does not preclude a classifier on the promise of all fixed pairs which **agrees** on the two sides.
+
+The restriction on extra links is essential to this proof. An arbitrary exceptional print may have joins with many row presentations. Neither the comparison in §55.3 nor the compiler in §56.2 rules that out.
+
+## 57. Listing every order with any finite number of state variables
+
+There is a stronger negative test for this method of assigning two classes. [Periodic codes](periodic-codes.md#6-controls-and-limits) asks what happens after including other orders and repetitions of the recursive arguments. We can include **all of them in the following grammar**, without checking whether the resulting call is fixed. The construction still leaves an injection into actual fixed points. The reaction to an extra abstraction matters even in pure β.
+
+### 57.1 Which presentations are covered
+
+Keep (171). For k ≥ 1, m ≥ 0 and any i₀,…,iₖ in 1,…,k take
+
+    P = λd₁…dₖ x₁…xₘ.R(dᵢ₀ dᵢ₁ … dᵢₖ L₁ … Lₘ),
+    B = P P … P a₁ … aₘ                       (k+1 copies of P).          (185)
+
+Allow **arbitrary** terms Lⱼ on the displayed variables and any closed aⱼ. In contrast to (180) even the first position may use any controller, and updates can depend on them all. There is no bound on any of the lengths or on the state programs. This includes the three families in Periodic codes with R there understood as the present *operator*. The comparisons are with that note's presentations, not with its particular list of links.
+
+**Theorem for review.** One printer makes every B in (185) equal H u and every Y S with (81) equal u. Every end e still has J(e) = u. Yet replace just the repeated d in one row by its expansion ηd = λz.d z. More precisely, take
+
+    Eₜ = λd x.R(d (ηd) (T x)),       Vₜ = Eₜ Eₜ,                            (186)
+
+where the subscript denotes the update T, with at most x free. For every T with need and every closed s, Vₜ s is outside the class of H u. On these rows
+
+    Vₜ s = Vₜ′ s′   iff   T x =β T′ x openly and s ≈ s′ as in (181).       (187)
+
+No orbit from such a row meets the H image of a productive specialization at S. Their J images have the same equality test. Thus T x = x gives new fixed answers immediately, and T x = x I gives (184) at every divisor of r. The statement is about these particular λ-presentations. It does not assert that all uniform choices at **R** take value H u. In fact (186) with the identity update gives uniform choices there that miss H u.
+
+The following proof also explains why, in (185), it would be unsound to allow the controller operands to be arbitrary expressions just because they give back P on the supplied arguments.
+
+### 57.2 The missing abstraction at a variable
+
+Use η only as notation for a term. Since Eₜ is an abstraction, ηEₜ reduces to Eₜ under its binder. Consequently Vₜ s = R(Vₜ(T s)). However **ηd and d have no join** at a variable. We use both facts, at different places.
+
+Here are precise conventions for pending calls. In (185) allow controller letters to have values P or free variables. Initially use P in the first position. If a variable comes to the front we have a neutral application, meaning an application headed by a variable. Otherwise the next call still uses just these controllers, since no state is read in choosing them. Allow arbitrary, possibly open state arguments. In (186) permit a call
+
+    (ηⁱ Eₜ) (ηʲ Eₜ) s,      i,j ≥ 0.
+
+Weak head steps up to consumption of s retain the last operand. The function child is β-equal to Vₜ. After consuming s the body is literal R on the same kind of call with exponents j,j+1 and argument T s. This follows by applying each leading η abstraction to the second controller, retaining that second controller as operand. See [Lean question 21](../reviews/universal-dec20.md#targeted-lean-questions) for the split at an arbitrary reduction endpoint. No expansion is contracted at a **free** d.
+
+First, H differs from every rank-one prefix of these two kinds of calls including those with variable controllers after P. For (185) use the proof of §55.2 with arbitrary supplied controllers of the stated kinds. At rank two the body's initial R is still divergent, whereas D has a variable head there. At rank one, after opening, the body starts with R of another call or a neutral. Allow every subsequent controller selection and every state in comparing with R layers over H x. When a left child of a pending call is used for a smaller comparison, it is a reduct of the actual rank-one prefix. The fresh x on the H side suffices for peeling. A neutral at any stage cannot meet the divergent side.
+
+For (186) we must justify the same use of a smaller comparison, since an arbitrary β-equivalent operator would not suffice. Minimize against **all** prefixes (ηⁱ Eₜ)(ηʲ Eₜ) at rank one. At an application endpoint the left child would identify D with ηⁱ Eₜ, impossible by the same two-binder test after using ηⁱ Eₜ = Eₜ. At a binder endpoint the first abstraction after taking the second controller gives the stated new call under R. At a pending call its actual left child is a reduct of one of the included prefixes. The same descent proves the exclusion.
+
+Next compare Eₜ itself with a rank-two prefix from (185). Open the two binders at d and x. On the first side the body is
+
+    R(d (ηd) (T x)).
+
+On the other it is R of a call or a neutral, using controllers P and possibly the fresh names. Peel R layers using retention of d in the first side. A pending call cannot meet an H stop by the preceding exclusion. At two neutral heads with the same arity the **first operand** from (185) is either P or a fresh variable, since k ≥ 1. P is closed and every reduct of ηd contains d. A variable cannot meet the binder ηd. This excludes equality. With two different updates in (186) the same peeling instead forces equality of the updates at the fresh x by the last operands of the neutrals.
+
+Finally compare Vₜ with rank-one prefixes in (185), and with Vₜ′ for different updates. In the application case a comparison of the left children is excluded by the rank-two result, also for any ηⁱ Eₜ in place of Eₜ. In the binder case keep **all** the padded prefixes as above. At the body comparison use retention of x on the (186) side. It holds by §55.2 since the pending call retains Tⁿ x and the current update has need. An H stop against a pending call is excluded. Two pending calls have a smaller join of the actual prefixes. A bare neutral from (185) cannot meet the divergent (186) side. This completes the comparison, covering also m = 0 where the last operand before the call is a controller.
+
+### 57.3 Putting the comparisons into one printer
+
+Use the choice and default links of §56.2. In place of the rows listed by A enumerate every finite syntax (185). Print each call opposite H u. The same two loops implement this larger enumeration.
+
+* Use k+m binders in total. Start with one controller as in §56.2 and keep all the arguments on the stack. The last binder can now be a controller. After it is taken return the guarded literal R of Next with π on the inside.
+* For Next start with the selected controller i₀. Append the k selected controllers. Then append the m applications of the decoded updates, each supplied with all k+m stack entries. Build starts with k+1 compiled halves and m decoded arguments. The initial and all subsequent spines keep the final argument pending while the head controller is found, even when this final argument is itself a controller obtained by projection.
+
+This gives the open β-equality of half programs by the finite stack calculation under the binders. On actual complete calls all controller entries equal the compiled half, so any pending left child is β-equal to a rank-one prefix in (185), taking the state operands as they stand. At the end of the binder loop there is the guarded result and then a literal R layer. This is all the printer information used in §56.3.
+
+Give those calls and their guards color 0 together with the productive sources. Give the (186) calls with the permitted η exponents color (T,[s]) and act by τ⁻¹ for every R layer. All comparisons in §56.3 now apply verbatim with the operator exclusions of §57.2. In particular pending calls within (186) must agree on the open update and have equal final arguments. Those reaching H still advance their colors by τ on removing J. This proves (187). The reverse inference uses the β-equivalence of the padded halves and §55.1. Every B belongs to im R, so its J-image u gives B = H u as before.
+
+The separation of (186) survives restricting the enumeration in (185) in any computably enumerable way. Then only the listed calls are asserted to equal H u. In particular one may restrict to calls with finite certificates of fixedness using the [syntax parameter of Periodic codes §4](periodic-codes.md#4-a-finite-printer-with-controlled-head-steps). No such search is needed for the all-call result.
+
+## 58. What the reverse answers imply for a classifier
+
+### 58.1 A test independent of the printer
+
+There is a general condition that prevents separation at an individual answer, including in the two-class case. In (171) keep r fixed and let J now be **any** closed program. Use ordinary insertion with an application J t in D when the literal body is unavailable. If J is an abstraction, contracting these finite redexes under the binders gives the literal version up to β. This agrees with the versions used above. Write Hⱼ, Rⱼ, Sⱼ for this construction. The identities Sⱼʳ⁺¹ = Sⱼ, Rⱼʳ⁺¹ = Rⱼ are uniform, including at constant J.
+
+Take any closed program of two arguments g,s giving values V(g,s). Suppose there is a closed T with
+
+    V(g,s) = g(V(g,T s))      for all closed g,s.                          (188)
+
+More generally it suffices to have this for g = Rⱼ for **every** closed J. It then holds for arbitrary closed s at those g. For example V can be a row of (180) or (186) with arbitrary update. Use the same spelling of the update independent of changing g. No need assumption enters this test. For d ≥ 1 suppose
+
+    Tⁱ s = Tʲ s   for some i,j ≥ 0 with i − j ≡ d (mod r).                (189)
+
+Then any classifier on the full promise gives the choice label at
+
+    (Rⱼᵈ, V(Rⱼ,s)),           (Sⱼᵈ, J(V(Rⱼ,s))).                           (190)
+
+Indeed (188) puts both answers in the respective periodic sets, and (189) makes them fixed under the indicated powers. To see the power assertion, advance from the equal future states by i and by j applications of Rⱼ. Both results equal the initial answer. Since the state being advanced is in im Rⱼ, changing the exponent by r makes no difference. Apply J for the other assertion. Thus these are actual fixed pairs at **every** J. Vary J as one closed parameter. When J is constant both operators are constant on closed inputs. The parameter argument of §19 gives the conclusion. In particular the test for d = 1 works with any eventual period coprime to r.
+
+For the lifted F of §54, keep J* and B* fixed and use F_g from §54.2. For each g and A fixed by gᵈ take
+
+    L_d(g,A) = ⟨A, Θ(λw.Q(F_gᵈ ⟨A,w⟩))⟩,                              (191)
+
+where Q is second projection. This pair is fixed by F_gᵈ by its two projections, since the last application of F_g actually returns a pair. With g = Sⱼ and A from (190) the classifier therefore also gives the choice label at (F_gᵈ,L_d(g,A)). At the constant J end the first field of every periodic answer is the same, so the periodic uniqueness argument of §54.1 gives the choice there. That argument uses only the unchanged contractivity of J*. At the intended g we have L_d(g,A) = Z(A). This avoids applying (191) to a mere periodic point without checking the exponent.
+
+The test does not assert that all fixed classes arise from (188)–(189). At finite count a separating solution must escape every such presentation under the displayed factorization. In particular a syntax-dependent algorithm finding the order, state and proof separately at each input would not help it escape the test. Once fixed for that pair, the parameters in (188) must work at all the indicated replacements of J.
+
+### 58.2 Returning to the two mixed tests
+
+In §57 take r ≥ 2 and write V for (186) with identity update. Use v = J(V K). Then S v = v ≠ u and every J(V t) is S-fixed. All list ends have J-image u, including every listed call. None was assigned to the class v. The conclusions of §§52–54 with this new printer still hold, with v in place of V(K) there and injection
+
+    t ↦ Z(J(V t)).                                                        (192)
+
+For clarity, §53.2 needed the zero-color sources of the printer, and the comparison with a binder W which cannot meet any J. Here every print has color 0. In the extra comparison with H(Sⁱ W) a compiled pending call cannot meet H by §57.2. All other printing stops and the first binder of y(S) are as before. Thus (175)–(177) hold, giving exactly the two mixed period tests of §54.3. The answer a in (192) at K has the choice label by §58.1.
+
+There is also a version of this example with an injection through **both** b and a. Add one pair H u opposite the literal V I. Print the latter inside a whole guarded pair with tag I. Give the single color of the identity update at [I] color 0 instead. This is a fixed color of τ. Include its padded calls and R layers in the comparison with color 0. Two pending calls still have to agree on the update and the input, and the shift of colors in the J comparison still preserves every distinction. For comparison with W the newly included prefix differs from H. Thus no other identity-update label is lost. The extra instruction realizes J(V I) = u, and (192) now sends I to b while still sending K to a. No computable classifier even on the fixed row alone can distinguish this pair.
+
+This strengthens the infinite control without giving an example of finite nontrivial count. For instance deleting the whole second family of links in (174) that used T(t) as an input does not establish a finite bound. It removes the earlier proof by explicit labels, while the reversed construction still gives infinitely many genuine solutions.
