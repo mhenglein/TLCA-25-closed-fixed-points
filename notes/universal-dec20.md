@@ -34,8 +34,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§55–58](#55-where-the-reverse-order-gives-new-fixed-points) remove every explicit label creating a second answer. Listing all orders with arbitrarily many state variables in (185) still misses a closed injection. Passing one expanded controller in (186) defeats that list. The classifier test in §58.1 works independently of the list.
 * [§§59–63](#59-changing-the-operator-and-answer-together-in-one-proof) give a joint test for the choice label and presentations blocking it at every proof. Even with an arbitrary operator family, only unary marks at the root of the prepared answer can work on all closed substitutions. A proper injection with infinitely many fixed classes admits exactly this change, which forces nested copies in the specified answer.
 * [§§64–67](#64-exactly-what-can-witness-failure-of-erasure-transfer) reduce a failure of erasure transfer to one occurrence in a normal stack. For normal templates with zeros in operator positions, one transition gives a closed injection or a uniform reduction of all late inputs to a system on zeros. The special list of §67.2 excludes every finite count above one there. The second example has infinitely many fixed classes, all indistinguishable on every closed argument and by every full-promise classifier.
+* [§§68–71](#68-one-reduction-for-a-whole-family-of-erasure-tests) transfer all tests of a normal approximation at once, even at arbitrary diagonal choices. Both proposed answers of the original printer have that property. A proper injection has the choice label at every solution of every power, yet a single test excludes a whole injection from all those choices. At this test no infinite chain of normal returns can keep succeeding.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -4653,3 +4654,185 @@ For proof, any simultaneous solution c of D gives an F-fixed N(c) displaying C�
 Lift the **second** path of (218), starting with the same constructors as in §66.2. In the resulting marked term the first reading omits z. Thus in the second reading, substituting Z(p) as in (211), every remaining z is in a field and hence inside an operand of p. Use this particular reduct of C(A(p),z) for the guarded-variable lemma. If C(A(I),z) needs z we get an injection of the abstracted observations, hence of the answers A(W₀ t) themselves. Otherwise transfer the loss at I by the literal solution lemma to C(P_I(L_Iⁿ(Z)),z) at a free tuple. Use (209) and Z(y) as in (213). This gives the first alternative at m = d+n, with n enlarged to be positive.
 
 For instance the dependent counterexample in [Erasing arguments §6](erasing-arguments.md#6-how-to-get-the-open-equation) has F f x y = f x (λk.k (y K) x). It fails the old open test for the single retained argument y. For N(a) = λx y.a (y K), the directed return F N(a) →* N(a) works. The observation f z I loses z there but keeps z at the other fixed point λx y.x. Here N(K t) already injects all closed classes t. The example checks the difference between retaining an argument and retaining a particular computation on it.
+
+## 68. One reduction for a whole family of erasure tests
+
+The question after (218) is whether an ordinary fixedness join supplies a returning normal template, at least using **open β equality** for the return. Sections 70–71 give a negative example, even allowing new templates at each visit. The example has infinitely many fixed points. To test for such a failure at a proposed two-element fixed set we first strengthen the positive result for choices.
+
+For any term M let L(M) consist of all finite contexts C(−,z) such that C(M,z) loses the free name z. Contexts can contain other free names and use the input more than once. For open terms keep their parameters fresh for each test. In particular writing L(N) for a template means testing with its slots **free**. Specialization by any closed tuple can only increase L. Write [R] here for the β-normal term obtained by putting a different fresh head q at each current redex as in §64.2, including those under binders. Filling each q by λu v.u v gives a reduction to R.
+
+### 68.1 Simultaneous preservation
+
+Suppose N(a) is normal and u is a closed tuple. Then
+
+    N(u) →* R       implies       L(N) ⊆ L([R]).                         (219)
+
+There is no bound on the ranks or lengths of the tests in this inclusion. The same R works for all of them. Substitutions u can diverge. Different occurrences of the same name in N can even be filled independently after splitting it, since identifying free variables cannot create a redex.
+
+Use the [labels and transport of §64.2](erasure-transfer.md#2-transport-and-replacement). Fix any one successful test. Start with labels zero on C(N(a),z), and choose b positive above all ranks of the witnessing reduction. Fill the slots by the u entries with **all** nodes of each entry initially labelled b. The successful path still uses only ranks below b. A slot is a free name in that path. No contraction is required inside its filling or between its filling and an exterior argument. The remaining labels outside the fillings are the original ones by induction through substitution and root raising.
+
+In N(u) every redex has binder label at least b. Inside a filling this follows from the initial labels. At the boundary the only new redex has the root of a filling as its binder, by normality of N. This property persists in every reduction of N(u). A new redex uses a lambda supplied as the result root of the step, or inserted for a variable in operator position. Both have their roots raised to at least the fired binder's label plus one. Residual binders retain their lower bound. This works also for a redex created inside the body of another lambda.
+
+Now reduce all copies in the test to R and transport the successful path. Transport is valid from these nonuniform labels. The projection squares use maxima at insertion and at a contractum root and do not require starting at zero. The transported path still has ranks below b. Therefore no current redex of R, even after copying, changes of its fields or reduction in its argument, need ever fire. Guarding each one preserves the path as in §64.2. In particular a guarded application can never be required to supply a binder. This proves (219). Normality matters. With N = λx.(λt.I) x the test of applying to z succeeds, but guarding the redex before doing anything else destroys that success.
+
+### 68.2 A cofinal sequence of normal tests
+
+Write d for full development. For each closed X the sets
+
+    L([dⁿ(X)]),          n = 0,1,…
+
+increase to L(X). For monotonicity instantiate the old guards and continue one development, using (219). The union statement is §64.2. In fact for every normal N with some closed specialization β-equal to X, **one** n suffices for the inclusion L(N) ⊆ L([dⁿ(X)]). Join the specialization to X and continue to a full development of sufficiently high index, using the parallel triangle. Apply (219). Thus the increasing sequence, up to mutual cofinality by inclusion, depends only on the β-class. Equality of unions alone would not give this argument.
+
+Here is a way to obtain simultaneous transfer to F. Assume that a closed X has a cofinal sequence of reducts
+
+    Qᵢ[Uᵢⱼ]ⱼ,             Qᵢ[x,…,x] = Fⁿ⁽ⁱ⁾ x          with x free,        (220)
+
+where the sites are disjoint, Qᵢ has no other free variables, and each Uᵢⱼ is closed with a head redex **already present**. This means a lambda applied to one or more arguments. A cofinal sequence goes beyond every finite reduction, and we require positive n(i) arbitrarily far out. Take N as above. Join its specialization to X and reach one such reduct R. By (219) every test in L(N) succeeds on [R]. At each marked site the new guard of its head redex is applied to the two parts and any remaining arguments. Fill it by a constant of that arity returning x. Restore all other guards. There is no redex in R crossing *out* from such a site since it is syntactically an application. The result gives
+
+    L(N) ⊆ L(Fⁿ⁽ⁱ⁾ x)                 with x still free.                  (221)
+
+Filling a guard with a term in the fresh x is allowed because it cannot introduce z. Thus one depth works for all tests at this normal approximation, even if no bound on the witnesses is given.
+
+For example both P and S of the [unmodified printer](meeting-prefix.md#1-a-tag-with-a-known-origin) have (220), independently of any coverage or separation proof. Write B[x] for the given body. For P its only initial redex is D D, and d(P) →* B[P] by the prescribed opening. Take Q₀(x) = x and Qᵢ₊₁(x) = d(Qᵢ(x))[x := B[x]]. Then Qᵢ(P) works. Each step extends full development since P is an application and the remaining sites can be opened separately.
+
+For S put Bᵢ[x] = dⁱ(B[x]) at the free x, Aᵢ = λl v.Bᵢ[l l v] and Sᵢ = Aᵢ Aᵢ I. Then S₀ = S, d(Aᵢ) = Aᵢ₊₁ by neutrality of l l v, and d(Sᵢ) → Bᵢ₊₁[Sᵢ₊₁] after the last argument is supplied. Use Qᵢ(Sᵢ) with Bᵢ₊₁ in the update of Qᵢ. Again every step extends a full development and Qᵢ(x) = Fⁱ x openly. These arguments work under arbitrary copying of the sites. Neither one requires treating equality of closed inputs as an open equality. Since P and S are fixed, (221) in both directions and §68.2 show that even the two sequences of normal tests are cofinal in one another. This does not identify the terms.
+
+## 69. Uniform transfer for arbitrary diagonal presentations
+
+Use any arity k ≥ 1, writing Δh x for h applied to k copies of x. Take a closed T, any m ≥ 1, and require
+
+    ΔT x = Fᵐ x                 at every closed x.                          (222)
+
+Let p(h) have only h free. Use just two tests, with no common period required. At c = Ω and c = Ω Ω suppose p(c) is eventually periodic under Δc. This includes all programs giving eventually periodic answers at every closed operator. Take any j ≥ 0 and X = Fʲ(p(T)).
+
+**Uniform transfer.** For every normal N with a closed specialization in [X]β there is a single positive l with
+
+    L(N) ⊆ L(Fˡ y)                    for fresh y.                          (223)
+
+In particular **every** test successful at X succeeds at every deep point of F by §68.2 and substitution. No fixedness at X is required. Thus one erasure separating a fixed solution from even a single deep input excludes that solution from **all** these orbits. This extends the [transfer for literal application prefixes](erasure-transfer.md) to simultaneous tests, multiple arguments and diagonal rules only on closed inputs. Even when X is fixed, this gives no decision procedure for nonmembership.
+
+### 69.1 All the children pass the tests
+
+Both diagonal maps in the two tests are injective by cancellation at the rigid head. Thus we can remove any preperiod. We get an open reduction
+
+    p(h) →* h p₁(h) … pₖ(h)
+
+with every pᵢ passing both tests. Here are the details of the change from the [unary calculation](closed-choices.md#2-why-the-tests-can-be-repeated). Join p(Ω) to its positive iterate. The latter has rigid Ω with exactly k operands. Lift the path from p(Ω) through the marked Ω copies. An occurrence of the substituted Ω cannot cover a longer application prefix, and cannot occur strictly inside the head Ω since its proper subterms are normal. Thus we get h with k operands or a literal Ω with k operands. In the latter case substituting Ω Ω contradicts the other test, since the positive iterate there has k+1 operands after Ω. Now at either c, comparing with its d-th iterate shows that every pᵢ(c) equals (Δc)ᵈ⁻¹(p(c)), still periodic. [Lean question 25](../reviews/universal-dec20.md#targeted-lean-questions) checks this step including inheritance. The tests persist at any open reduct by congruence.
+
+### 69.2 Cutting just before a head contraction
+
+Join the prescribed specialization of N and Fʲ(p(T)) to R. Choose b positive and larger than all binder ranks on the latter path, starting at zero. Use the literal outer applications of F in that source. First on the **open** term p(h) take p₀(h) = dᵇ(p(h)). Increase b if necessary so that at least the first h with its k children is exposed, using §69.1 and cofinality. We will specialize this reduction to T without reducing inside T or taking any extra steps. Every redex already present before specialization has binder label at least b. Indeed full development removes all current redexes, and new ones have higher binder grade. Equivalently use [the rank property of A015](../research/approaches/A015.md#dates-on-syntax-nodes). The labels on the old binders remain the same after specialization, since filling a variable only raises the root of its replacement as required.
+
+In p₀ follow the whole finite tree of **literal** h heads until the first non-h head on each path. Each such h has exactly k arguments and those children still pass the tests, by §69.1 and the persistence of a free head. Each frontier term must therefore have a literal head redex. A bare lambda could not reach h, and there is no other free head. No enclosing binders were traversed. Mark these frontier terms after filling T. They are closed applications with an already present head redex of rank at least b. Only these particular redexes need the rank bound. Inserting T can of course create other redexes of small rank.
+
+Project the fixed reduction to R past this prior reduction inside Fʲ, using [rank transport](erasure-transfer.md#2-transport-and-replacement). We obtain a reduct V of R, reached from Fʲ(p₀(T)) by steps of ranks below b. Every marked site that survives is still a closed application with the same head redex up to reductions in its parts. That redex cannot fire, and no part of its spine can supply a binder outside. Marked copies can disappear or multiply. Replacing each original frontier site independently by a closed term replays all exterior steps to the corresponding changed V, skipping internal steps. By (219) all tests of N succeed at [V]. As in (220), the changed V can be obtained by filling guards of [V], using a constant on each surviving marked spine. It follows that these tests succeed at Fʲ applied to the T tree with **any** closed replacements of its frontier.
+
+Take D the greatest leaf depth, counting h nodes. At a leaf of depth e insert Fᵐ⁽ᴰ⁻ᵉ⁾ Ω, where the exponent is m(D−e). At every internal node all k values agree up to β, by induction from below. Formula (222) applies on these closed values and gives Fᵐᴰ Ω at the root. Thus l = j + mD works at Ω. Lift any such loss to y by tracking the Ω input, which has only self-steps and cannot supply a binder. This proves (223). The proof does not replace T inside the program p by a different closed presentation. Such a replacement need not respect the nondiagonal uses.
+
+## 70. A proper injection for which every normal return fails at one test
+
+There is a single closed F and a single test C(−,z) with z free, occurring once, with all of the following properties.
+
+* F is injective on all closed β-classes and misses I. All its outputs agree at every closed argument, including divergent ones.
+* There is a closed injection b ↦ Xᵦ of all closed classes into Fix(F). At Xᵦ the test succeeds exactly when b z loses z. Both outcomes contain closed injections. Thus the count is exactly countably infinite. The successful fixed points lie outside all the orbits of §69.
+* Every computable classifier on the whole promise of §15 has the choice label at **every** valid pair (Fᵐ,Y) with m ≥ 1.
+* If N is any normal template with even **one** closed specialization in the image of F, then C(Fⁿ N,z) fails at all sufficiently large n with slots free. Hence (218) can fail even with the return weakened to β equality at free slots, even at arbitrary powers and without requiring the template to contain any particular answer. Section 71 gives the more precise version for changing templates.
+
+This is an obstruction to deriving a normal return from ordinary fixedness and a single success. It does not exclude a proof using finiteness. The example combines a change of the [periodic control](erasure-transfer.md#4-a-periodic-control-for-finite-lists-of-erasures) with a separate retraction. The closed and the open assertions require different arguments.
+
+### 70.1 The operator
+
+Use the following terms. Here B is local to this example.
+
+    B = λx.I,         v(z) = λa c.a z,          u(z) = λc.c (v(z)),
+    g₀(r) = λa c.c r,          δ(c) = λr.c (g₀(r)),       g(s) = λc.s (δ(c)),
+    Rᵦ = λd r.r b (d d),      Hᵦ = Rᵦ Rᵦ,                h(s) = s H_B,
+    E(s) = λc.s c,             P(f) = λs.f (E(s)),        C(f,z) = f (u(z)).
+
+For arbitrary closed b we have Hᵦ = λr.r b Hᵦ and δ(Hᵦ) = Hᵦ. For the second equation, under λr the body gives (g₀(r)) b Hᵦ = Hᵦ r. Reabstract using the actual lambda of Hᵦ. Also
+
+    sₙ = gⁿ(u(z)) = λc.c (g₀ⁿ(v(z))),
+    sₙ Hᵦ = b z,       h(sₙ) = I,        h(g s) = h(s),      E(sₙ) = sₙ.     (224)
+
+All these are β equalities. P is an open retraction since E(E(s)) = E(s). Take A to be an exact [C021 classifier](../research/claims/C021.md) identifying all closed f for which P(f) = f, with no further identifications beyond β. The required block is computably enumerable by testing the equation, so one can print all pairs of successes. Write a₀ = A(P(I)). Take a separate literal [classifier J identifying every closed input](closed-arguments.md#1-the-coding). Write ⟨…⟩ for a Church tuple and put
+
+    Fₚ f s = Ω (J(⟨p(h(s)), A(f), f(E(s)), f(g(s))⟩)),
+    F = F_I,             r₀ = Ω (J(I)).                                    (225)
+
+These are literal bodies under the f,s binders. P(Fₚ f) = Fₚ f openly since h,E,g are unchanged on precomposing with E. For all closed p,f,s we have Fₚ f s = r₀.
+
+Recall the [open comparison](fixed-traces.md#2-two-positions-inside-one-output) for J. A common reduct of J(U),J(V) gives a smaller common reduct of U and V or of U with a closed end. Also J(U) loses a free variable iff U does. For necessity compare a loss with the result of replacing just the missing variable by I. The same endpoint is obtained. Every possible match on that second side omits the variable. With no other free names the smaller closed reduct is immediate. These comparisons also hold after putting Ω outside, by cancellation. A tuple admits the corresponding tests entry by entry by the variable head.
+
+Suppose F f = F f′ with arbitrary closed f,f′. Apply to fresh s. Since s H_B needs s, a match against a closed end is impossible. Hence A(f) = A(f′) and f(E(s)) = f′(E(s)). Either f = f′ already or both are in the block identified by A. In the second case abstract the last equation and use P(f) = f and P(f′) = f′. This proves injection, without inferring η equality on general terms. The application to s also excludes I from the image. Dropping A would wrongly identify I and P(I), distinct normal forms after reduction. Equality of their restrictions to E inputs is insufficient.
+
+### 70.2 Actual solutions with both outcomes
+
+Define
+
+    b_w(t) = Ω (J(⟨w,a₀,t,t⟩)),
+    D_w = λd v.b_w(d d v),         T(w,t) = D_w D_w t,
+    Xᵦ = λs.T(h(s), s Hᵦ).                                                  (226)
+
+Then T(w,t) →² b_w(T(w,t)). By (224), Xᵦ(g(s)) = Xᵦ(s) and P(Xᵦ) = Xᵦ. In particular A(Xᵦ) = a₀, so (225) fixes Xᵦ.
+
+Here are two uses of the literal expression T.
+
+1. If w needs a free name, T(w,−) is injective even on open terms. Suppose two calls have a common reduct. Before the last operand is consumed the reduct is an application whose operator still reaches a binder, with last operand a reduct of the supplied term. After consumption it is a reduct of b_w of the original call, with outer operator Ω. This split follows by [weak head factorization](../formal/FrontierResearch/WeakHead.lean). The only two initial head steps are the two displayed in (226). The two cases cannot meet. In the first case compare operands. In the second, the comparison for J must match tuples to each other since w needs its name. It gives a strictly smaller common reduct of the same two calls via the third field. Induction on size proves the assertion.
+2. T(I,t) loses z exactly when t loses z. Sufficiency follows by reducing the supplied argument. For necessity minimize a z-free reduct. In the first case take the last operand. In the second use the smaller z-free reduct of the payload, then its third field, contradicting minimality.
+
+Thus Xᵦ determines s Hᵦ at fresh s, hence Hᵦ, and then b by applying to fresh r and comparing heads. This is a **closed injection**. At the test input C(Xᵦ,z) = T(I,b z), proving the asserted exact criterion. The choices b = λx.t and b = λx.Ω t x for arbitrary closed t give separate injections on the two sides by cancellation. Success is even c.e.-complete on this family. Use a [waiting computation](guarded-arguments.md#5-falsifiers-and-limits) for b that returns B on halting and otherwise has no binder reduct, so that b z retains z. The presence of the failures and (223) exclude all successes from the indicated orbits.
+
+### 70.3 Every classifier at every power
+
+For a closed p put eₚ(s) = λc.p(s c) and Vₚ f = λs.f(eₚ(s)). Then eₚ commutes with g and with E, and h(eₚ(s)) = p(h(s)). Every Vₚ f is in the P block for closed f. Consequently
+
+    Fₚ(Vₚ f) = Vₚ(F f)              for every closed f with P(f) = f.       (227)
+
+Indeed the A entries both give a₀ and the other three entries match by the displayed laws. At p = I we have V_I = P. Let Y be any solution of Fᵐ Y = Y with m positive. Then P(Y) = Y because Y is in the image of F. Thus (Fₚᵐ,Vₚ Y) is a valid pair for every closed p. At p = B the answer becomes λs.Y B = λs.r₀, since Y is an output of F.
+
+Now vary q in the operator G_q f = V_q(F_B f). All these operators fix λs.r₀. Indeed F_B fixes it by (225) and closedness of the entire tuple after substitution and reduction. At q = I we have G_I = F_B, even with f free, by P on the output. At q = B every closed input maps to λs.r₀. Use the valid pairs (G_qᵐ,λs.r₀). At the last endpoint the unique fixed class is necessarily the one chosen by every ordinary choice program. By [precompleteness](../research/approaches/A073.md) the label of a §15 classifier is constant first along q, then along p. This proves the full assertion. No step uses invariance of the classifier under mere agreement of operators at closed arguments.
+
+## 71. Why no changing chain of normal templates works here
+
+Keep (224)–(226). For any f free of z and all n ≥ 0,
+
+    C(Fⁿ f,z) loses z   iff   f sᵢ loses z for every 0 ≤ i ≤ n.            (228)
+
+Indeed at sᵢ the first two fields of (225) are z-free up to reduction, and the last two give f sᵢ and f sᵢ₊₁. Use the loss comparison for J and induction. No closed equality is invoked for the last fields.
+
+**Uniform obstruction.** Let N be any normal template with N(u) = F f at even one closed tuple u and one closed f. Then
+
+    N sₙ needs z        for all sufficiently large n, with slots free.      (229)
+
+In particular (228) gives the last assertion of §70. The proof needs the simultaneous guarantee in (219).
+
+### 71.1 A finite cutoff at the marked stream
+
+Write H = H_B. Its only redex is the self-application of two normal halves. Put H⁽⁰⁾ = H and H⁽ᵏ⁺¹⁾ = λr.r B H⁽ᵏ⁾. The reducts of H are exactly these terms. At the open stream s H the same holds below the s head. Guarding the remaining redex of H⁽ᵏ⁾ replaces the bottom H by q R_B R_B. Direct reduction gives
+
+    sₙ [H⁽ᵏ⁾]   =   I                                if n < k,
+                   q R_B R_B (g₀ⁿ⁻ᵏ(v(z)))           if n ≥ k.              (230)
+
+The second term is normal after expanding the indicated g₀ and v expressions to normal form. It retains z and cannot supply a binder, whatever the excess n−k. Each of the first k layers consumes one g₀, or meets v and gives B z. Only the stream designated inside h uses this cutoff. No restriction is placed on streams built inside f or the lists.
+
+### 71.2 Lifting through an arbitrary join
+
+Use the representative of F f in (225) with the first field literally s H. Mark this whole field. With the binder on s opened, it is neutral throughout any reduction. Join to N(u). The common reduct has the form λs.W′ with zero or more separate marked copies s H⁽ᵏ⁾. On replacing all those copies by the same fresh w we obtain λs.W(w,s), with
+
+    Ω (J(⟨w, A(f), f(E(s)), f(g(s))⟩)) →* W(w,s).
+
+This follows by replay and omission of the steps inside the marks. In particular for every n, W(w,sₙ) needs w by the open loss comparison for J. Thus a copy must survive.
+
+Take n at least the largest k at the join. By (219), loss at N sₙ would imply loss on applying the guarded join to sₙ. Inside its body we may first reduce all the marked parts to the second form of (230), by confluence. There is no guard straddling the boundary of a mark since it starts with s as head. The rest is precisely the guarded W at sₙ, with these terms in the separate w positions. Every such inserted term needs z and cannot supply a binder. Any loss of z therefore replays on the guarded W with w restored, losing w. For clarity, a surviving mark is still a whole term containing z. An erasure path cannot keep even one. The same exterior steps with w in their place erase all w. Restoring the other guards by λu v.u v gives a loss of w at W(w,sₙ), impossible. This proves (229).
+
+### 71.3 Even a sequence without repetitions
+
+Suppose there are normal templates N₀,N₁,… with any finite slot counts. Require a positive transition length dᵢ at each step, and
+
+    Fᵈⁱ Nᵢ(a) = Nᵢ₊₁(Dᵢ(a))                          at free slots.          (231)
+
+Here the exponent is dᵢ. The Dᵢ can be arbitrary tuples of terms in the slots. Suppose C succeeds with slots free at infinitely many of the Nᵢ. There is no such chain. Indeed N₁ has a closed specialization in the image of F by (231). Compose the equations starting at N₁ and specialize the successful losses back along them. This contradicts (228)–(229) at unbounded exponents. Even if each edge is known just at all **closed** fillings with some closed output tuple, the same conclusion follows. Start N₁ with Ω in every slot, follow any finite path on closed inputs and lift each resulting loss back through the original Ω copies.
+
+In the reverse direction, for **any** F and test C, if C(Fᵈ y,z) loses z with y free for some d > 0, then a repeating normal template with open β return at power d always exists. Apply §64.2 to Fᵈ y itself, keeping y as one more slot name. We get a normal N(a) with C successful openly and Fᵈ y = N(V(y)) by restoring guards and filling all y sites by y. Substitute N(a) for y in that identity. This is a β return. The statement does not assert a directed path or an injection from a power into the fixed points of F.
+
+**Remaining question.** Can finite exhaustion with a second class force (223) for every normal N specializing to a fixed class, or at least transfer separately for each C? Sections 70–71 block extraction of (231) from ordinary fixedness, injectivity, agreement on every closed argument and the choice label at every power. They also show why excluding even all diagonal choices at an answer does not produce a classifier separating it. In the existing two-name example (221) already holds at both proposed classes. The case of two answers agreeing on all these tests remains open.
