@@ -46,8 +46,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§96–98](#96-no-closed-pair-of-programs-can-undo-the-lift) rule out a uniform inverse by two closed programs even when both outputs may change away from the lifts. Three pairs suffice. Exact operator recovery at two divergent tests forces productivity at every lifted input.
 * [§§99–102](#99-when-one-proof-sends-periodic-inputs-to-actual-fixed-points) turn the signed differences in a symmetric proof into returns from powers. At exact two, a distinguishing component gives coherent closed retractions on specified powers. A stream with one added layer shows why bounded copying matters.
 * [§§103–106](#103-comparing-different-shifts-without-cancelling-an-operator) compare shifts for the same program, force a common prime if the count is finite and give an exact transfer between power promises. A rotation preserving the entire count excludes all bounded differences at once.
+* [§§107–112](#107-what-a-comparison-on-one-history-says-openly) recover an open equation from a single comparison across levels, give disjoint copies with the exact same time pattern, and distinguish a uniform period from individual entry times. A counterexample needs exactly two input occurrences at every power, even after changing closed presentations.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -6520,3 +6521,206 @@ Suppose F has a finite fixed count greater than one. Fix B ≥ 1. Choose n divis
 There is a related conclusion without assuming finiteness. Suppose the two witnesses work for all f and k divides n. In (322) evaluate B at G_f with any fixed closed argument y. Every projection gives an actual f-fixed **choice** by (326), uniformly in f. If at G_F the action recovers either diagonal answer from the two, that original answer downstairs is itself a choice. For that diagonal pair upstairs a full P₁ classifier also has the choice label, by varying f in the genuine pair consisting of G_f and the diagonal of the projected choice. At constant f that pair is unique.
 
 These results do not give such a bound B on all successful comparisons. Nor does one n remove all larger periods. The actual fixed point count, the order of a proper cycle and the existence of a classifier at the original pair are separate conditions.
+
+## 107. What a comparison on one history says openly
+
+A shift in [§103](#103-comparing-different-shifts-without-cancelling-an-operator) had to hold on **every** closed input. Here we can infer one from **one** comparison on a selected sequence. The point is to allow different levels, repeated labels and completely new conversion proofs. The difficult implication for Q001 remains. A second solution does not give the comparison.
+
+Fix different closed F-fixed classes a,b. Use [§18](#18-histories-given-by-one-closed-program-at-each-level) with at least this pair. The history consists of computably given closed programs Hᵢ satisfying Hᵢ = λx.F(Hᵢ₊₁ x). Everything below is simultaneous in the labels, which can be any closed terms. The levels start at zero. Equality throughout includes reduction under binders.
+
+For an m-ary P with levels i₁,…,iₘ, put
+
+    P⟨t⟩(x) = P(F^(t−i₁) x₁,…,F^(t−iₘ) xₘ)
+
+for t at least all its levels. Use separate variables even for identical levels and identical labels. Define Q⟨t⟩ using j₁,…,jₙ on the other side. We first prove two properties of the **same** H.
+
+1. For either order c,d of a,b and **every** t, there is no closed E with
+
+       E(K c,K d,Hₜ) = c,         E(Hₜ,Hₜ,K d) = d.                     (330)
+
+2. If
+
+       P(Hᵢ₁ u₁,…,Hᵢₘ uₘ) = Q(Hⱼ₁ v₁,…,Hⱼₙ vₙ),                       (331)
+
+   for all sufficiently large t we have the following two **open** expressions using one common term J with finitely many holes. Each hole occurs once. Repeated rows of the table are allowed.
+
+| Kind of hole | Filling in the expression for P⟨t⟩(x) | Filling in the expression for Q⟨t⟩(y) |
+| --- | --- | --- |
+| Shared (l,r) | xₗ | yᵣ |
+| Left l | xₗ | Hₜ(V(y)) |
+| Right r | Hₜ(U(x)) | yᵣ |
+
+These filled terms equal the indicated programs by β at free x or y. At a shared hole uₗ = vᵣ. Each U,V is an arbitrary term in the displayed variables only, chosen separately for that hole. J has no other free variables. Zero holes or empty lists are permitted.
+
+**Proof.** For (330) schedule every proposed countercertificate at a strictly later level s. If it is valid, reply K p at s for the pin p of [§18.3](#183-overlap-at-arbitrary-levels) for c,d. At a first exception the previous ordinary replies give Hₜ = W(Hₛ), where W(z) = λx.F^(s−t)(z x). Inserting W(K r) in each position of E gives a program passing (63), since W(K c) = K c and W(K d) = K d. This is impossible. The positive gap avoids any η argument.
+
+For (331) at each t also check the first t proposed proofs, skipping indices at or above t. Validate on the actual finite texts. For each valid proof search for the two open equations and the finite label equalities in the table. These are positive searches over syntax. Require all these finitely many hits before proceeding to the other scheduled instruction at t. If there is a first failure here it is a permanent wait at a valid proof. Thus the earlier answers give
+
+    P⟨t⟩(Hₜ u₁,…,Hₜ uₘ) = Q⟨t⟩(Hₜ v₁,…,Hₜ vₙ).
+
+Now, and only under the permanent wait assumption, the supplied Hₜ are closed zeros with cofinal reducts having no proper closed zero. As in [Linear images §1](linear-images.md#1-one-operator-for-every-list), mark the displayed operators through the two reductions to a join. Each survivor still has its immediate operand, a reduct of the original closed label. Advance outermost **operators** to clean stages. Strict nesting of operators is then impossible and coincidence gives equality of the two labels. The **calls** consisting of operator and operand can still nest.
+
+Punch holes for the outermost entire marked calls of the union. A shared one has no mark inside it. A left-only outer call is read as xₗ on the left. On the right it has a reduct of Hₜ as operator, and inside its operand there can be right calls. Replace those entire calls by their right variables to get V(y). The result at this hole equals Hₜ(V(y)). Use the reverse construction for a right-only outer call. There are no dependencies on enclosing binders since each marked call started closed. Projecting each path, skipping steps inside that side's own calls, gives the two open equations. Hence the search would succeed.
+
+The schedules can be interleaved with those of §18 by the [waiting construction](binder-return.md#a-waiting-program-with-a-specified-failure-path). The same least-exception argument applies to the union. In particular the equations in the table remain valid when Hₜ actually returns. The proof does **not** then assume that Hₜ itself is a zero. Conversely the two equations alone need not give (331), since we have omitted the constraints on the operands needed for this direction.
+
+## 108. Exact matching without deciding persistence
+
+Call a table on {a,b} **essential** if its values are in {a,b} and each input changes the value on some edge of the cube. Different edges may witness different inputs. This allows, for example, a majority table with no change on any single deviation from a constant tuple. The assumption is about the table only. No discriminator for these two terms is supplied.
+
+Use [width](linear-images.md#2-recovering-multiplicities-and-the-open-equation) for a free input at separate variables. At any reduct label its occurrences individually by fresh variables. Count those whose new name cannot be erased. Width is the supremum of these counts. Use the **same H** from §107 for all programs. Assume P,Q essential, and suppose for arbitrarily large common t the two open programs P⟨t⟩,Q⟨t⟩ have width at most one per input. No bound is imposed on the other levels. No list of the programs or of the good levels has to be computed.
+
+**Theorem.** Under these assumptions (331) is equivalent to
+
+    m = n and some bijection π from left slots to right slots satisfies
+    uₗ = v_{π(l)} and P⟨t⟩(x) = Q⟨t⟩(y) openly with y_{π(l)} = xₗ        (332)
+
+at some common t. Hence the open equation holds also at every later t with the same π, by simultaneous substitution. Taking xₗ = Hₜ uₗ proves sufficiency. We give the necessity in detail.
+
+### 108.1 Erase separately in the two expressions
+
+Choose a late t with the width bounds and use §107. A **direct** site means a whole hole filled by xₗ on the left or yᵣ on the right. In each column of the table separately, test the direct sites for persistence in the **filled expression at free variables**. A direct site may disappear via a binder supplied by an opposite call. Make no assumption on Hₜ.
+
+Here is the replacement rule we need. In either expression every dispensable direct site may be given an arbitrary replacement, simultaneously, without affecting its β-class. Indeed first name all direct sites separately. Renaming or identifying free variables creates no redex. Join the finitely many erasing paths by confluence, so all the designated names vanish in one reduct. Substitute back, using any replacements at the vanished names. This works also after further substitution for the other variables. The two expressions can use completely different erasing paths.
+
+In each expression at most one direct site of an input is persistent. Indeed width applies at β-equal spellings, by projecting independent persistent sites to a common reduct. If one of them had no persistent descendant we could erase all its descendants simultaneously. Track only the shared holes whose direct sites are persistent **on both sides**. They give a partial bijection. A matched slot has no other persistent direct site on its side.
+
+### 108.2 The remaining table calculation
+
+Fix any assignment of a or b to the matched pairs. Let A and B be the two tables on the remaining left and right slots respectively, keeping the matched values fixed. Suppose B on the constant d tuple gives d. Then A cannot have value c at any tuple, where c,d are different. Choose the resulting assignments x,y, including the agreed matched entries. Use the following fillings in J to obtain E in (330).
+
+* At a shared hole use the value of its persistent side, or either if neither is persistent. If both are persistent, the values agree.
+* At a left-only hole l with persistent direct site apply the first or second argument of E to V(y), according as the chosen left value is c or d. If dispensable, use Hₜ(V(y)) in both readings.
+* At a right-only hole with persistent direct site apply the third argument to U(x). This right slot must be unmatched, so its chosen value is d. If dispensable, use Hₜ(U(x)) in both readings.
+
+The first reading at a persistent left-only site erases its operand. At a persistent right-only site it restores Hₜ(U(x)). This gives exactly the left expression except possibly at dispensable direct sites. The same argument on the other reading gives the right expression. Thus even a matched variable occurring inside an unmatched operand causes no extra assumption. The powers in P⟨t⟩,Q⟨t⟩ preserve a,b. This proves the implication and it works after exchanging sides.
+
+Consequently if **either** remaining table returns its input on either constant tuple, both are constant with that value. This includes zero remaining slots. Otherwise both exchange a and b on the constant tuples. Postcompose the two readings by the unary diagonal of A with the matched slots fixed. This closed program exchanges a,b. The new tables both return their inputs on both constant tuples, again impossible by the same argument, applying the program after the fillings. This uses no global implementation of Boolean operations.
+
+The two tables are therefore constant and equal for each assignment to the matched slots. Essentiality leaves no unmatched slot. To recover the **open** equation give each matched pair one fresh variable. At shared holes use the persistent side's variable if there is one. At a left-only hole use Hₜ(V(y)), at a right-only hole Hₜ(U(x)), with the agreed fresh variables throughout. All one-sided direct sites are now dispensable. This one filling of J agrees with both open expressions up to dispensable direct sites, proving (332).
+
+The conclusion is stronger than diagonal agreement. It pairs even slots used at the same label and different levels. It does not require that opposite calls be zeros, or that a shared site erasable on one side can also be erased on the other.
+
+## 109. Exact copying of a time pattern
+
+Use (332) on all pairs of programs Fʳ P,Fˢ P with r,s ≥ 0 at the same list of levels. Assume a positive arity and an essential table for P. In particular this works simultaneously for **every** such P when F z has no weak head form, F z has width one, and P on separate variables is a zero of width one per input. Indeed substitution of zeros projects each reduction to the outer term and to copies of the inner terms. A persistent site must come through a persistent outer occurrence and an independently persistent site in the corresponding inner copy. Either erasure could otherwise be replayed. This gives the required upper bound, including when the exterior power is zero. See also [Linear images §2](linear-images.md#2-recovering-multiplicities-and-the-open-equation).
+
+Set Z = P(Hᵢ₁ u₁,…,Hᵢₘ uₘ). The **entire** relation
+
+    r ∼ s   iff   Fʳ Z = Fˢ Z                                            (333)
+
+depends on the labels only through their partition by β equality. In (332) the allowable permutations are exactly those preserving this partition **pointwise on blocks**, i.e. each position is sent to a member of its own block. Take the union of the resulting open-equation tests. This argument allows arbitrary β proofs on both sides.
+
+In particular there is a closed map v ↦ Z(v) realizing exactly (333) for every closed v, with images for different v in disjoint forward components. Choose distinct Church numerals for the finitely many blocks and replace uₗ by the pair ⟨v,number of its block⟩. Only existence of the finite partition is used. A meeting for v,w at any two times would give equality of two such pairs by (332), hence v = w.
+
+Consequently **one** eventual return with least period p and entry time r supplies a closed injection of the entire β-quotient into disjoint cycles of exact length p after that same entry time. In particular p = 1 produces infinitely many genuine fixed classes. This distinguishes a true fixed hit from each longer period. Failure of every comparison gives disjoint copies of the nonrepeating trajectory instead.
+
+### 109.1 Where a classifier has to agree
+
+Suppose Fʳ Z = F^(r+p) Z with p > 0. Put W = Fʳ P⟨t⟩ using one witness of (332). Then for one permutation ρ of the variables,
+
+    W(x) = Fᵖ W(ρ x) openly.                                             (334)
+
+On the subspace of tuples constant around each cycle of ρ this gives a closed family in S(Fᵖ). It contains Fʳ Z by using Hₜ uₗ and it contains every answer of the two-value table on those tuples. The chosen label block at one position need not fill other cycles. By [precompleteness](marked-answers.md#2-what-a-classifier-can-see), any partial computable integer classifier total and β-invariant on S(Fᵖ) has the same value on all these answers. Indeed package the independent arguments in a tuple and precompose by projection and this family. This gives a total invariant on closed texts. The conclusion applies in particular to full classifiers with the operator Fᵖ supplied, or with F supplied on the promise of p-return. It connects the actual hit to the constant rows even when those rows have a common value. It does not identify either row with a choice without another argument.
+
+For any e > 0 use ρᵉ and pe instead. Thus whenever the table takes both values on tuples fixed by ρᵉ, no effective classifier on S(F^(pe)) separates a,b. Such an e exists, for example the order of ρ. We cannot just omit e in this last implication. A symmetric exclusive-or table on two letters is constant on the fixed tuples of a transposition. This tests the table inference only.
+
+### 109.2 The identity and a shift
+
+For arbitrary F suppose Fⁿ z has width at most one at a fresh name for every n. Use §108 for all pairs of powers with arbitrary levels. Then simultaneously for all u,v,r,s,i,j,
+
+    Fʳ(Hᵢ u) = Fˢ(Hⱼ v)
+      iff  u = v and F^(r+t−i) z = F^(s+t−j) z openly for some t ≥ i,j. (335)
+
+In particular any repeat at one level, even after a forward advance, implies a uniform open power law with that positive difference p. Conversely an open law F^(N+p) z = Fᴺ z forces **every** complete history Yᵢ = F Yᵢ₊₁ to satisfy Fᵖ Yᵢ = Yᵢ by using the entry at level i+N. No computability is needed in this direction. The periods of each distinguished level are precisely the positive differences in the open laws. If there is no law we obtain a disjoint copy of the whole integer line per label by putting time −i at Hᵢ and positive times beyond H₀. Compare the [single zero test](linear-images.md#2-recovering-multiplicities-and-the-open-equation), which has no negative times.
+
+More generally take unary P permuting a,b whenever (332) applies to the indicated comparison. Then
+
+    P(Hᵢ u) = F(P(Hⱼ v))
+
+requires u = v and gives the open shift (t−i,t−j) for P at F, of signed size j−i. Thus an actual comparison at some levels gives a law on every closed input after a fixed preprocessing. Two comparisons with different displacements for the same program give exactly the obstruction of §103. These are row laws at one F. We have not inferred them uniformly in the operator.
+
+## 110. Growth of the number of required positions rules out even a cycle
+
+Width can increase with every power. For this test take different a,b fixed by F and suppose the width of Fᴸ z is **finite at arbitrarily large L**. There need be no common finite bound. For an m-ary D with
+
+    D(x,…,x) = Fᴺ x   for all closed x,
+
+call a set T of slots successful when D with a on T and b elsewhere gives a. Write τ(D) for the least number of slots meeting every successful set. Here N ≥ 1. These presentations need not agree with the power at free x.
+
+**Theorem.** If any such D for any positive power has τ(D) ≥ 2, one can take H of §18 with **all integer times distinct**, for every closed label, and with disjoint orbits for different labels. The further simultaneous requirements of §§107–108 are allowed. Hence if every computable history has an eventual repeat, every such table at every power admits a single slot meeting all the successful sets. This condition tested separately at each pair is necessary only.
+
+By [Selector blocks §4](selector-blocks.md#4-exponential-growth-from-a-two-value-table), composing D on a full tree of height q yields hitting number at least τ(D)ᑫ for the indicated selections of leaves. At each active vertex choose a successful set of children and continue there. Other subtrees take b throughout. An avoiding selection exists unless the blocked subtrees at the root hit every successful set, proving the estimate by induction. Appending up to N−1 exterior F's to the output preserves these tests. Thus at every power M ≥ N we have a presentation with hitting number at least 2^floor(M/N).
+
+Add a slot for each proposed proof Fʳ(Hᵢ u) = F^(r+p)(Hᵢ u), p > 0, at t > i. On invalidity answer ordinarily. On validity wait for (330) at Hₜ for c = a,d = b and reply K p₀ for its impossible pin p₀. At a first exception only permanent waiting is possible. Write X = Hₜ u. By the preceding ordinary replies
+
+    Fᴸ X = F^(L+kp) X    for all L ≥ r+t−i and k ≥ 0.                    (336)
+
+Choose such an L with finite width w, then k with 2^floor((L+kp)/N) > w and L+kp ≥ N. Compare the left term with the high presentation just obtained at **the same X** in every slot. At a clean join mark the supplied operators Hₜ. The shared positions meet at most w different high slots when we count only those persistent on both sides.
+
+For detail, apply the outer-call construction of §107 to this join with **no further advance**. Mark as matched only those shared positions whose direct sites are persistent on both sides in §108.1. These use distinct persistent sites of the one free input of Fᴸ, so their number is at most w. Choose a successful set avoiding their high indices. On the high arm read those slots as a and the others as b. Read the low arm at b. At a shared hole only persistent on the high side use its chosen high value. At all other shared holes use b. Handle the one-sided holes as in §108.2, applying the third argument at every persistent low-only site since **all** low entries take d = b. The replacements are valid without width one and give (330), impossible. Hence every slot returns ordinarily and no repeat occurred. Disjointness across different labels follows also from (61).
+
+This proof chooses L and the high presentation **inside the contradiction**. Neither the widths nor a growth witness have to be recognized by the program. It uses the ability to compare arbitrarily distant powers at a single failed slot. A lower bound such as 2ⁿ on the width of Fⁿ by itself would not contradict finiteness of each individual width. The conclusion concerns orbits. It supplies no extra fixed class unless a separate return argument succeeds.
+
+## 111. The uniform period test on closed arguments
+
+Here the widths can belong to different programs with the same action on **closed** inputs. They can even belong to separate observations of a large output. The following condition suffices.
+
+For every lower bound B and every h > 0, choose a finite collection of closed observers G. It may depend on both numbers. Require the following.
+
+1. Together the observers distinguish all different classes in the image of some power Fᵏ. The exponent k may depend on the collection.
+2. For each G, some closed L satisfies L(G a) = a and L(G b) = b. There is no condition on the width of L.
+3. For each G there are at least h different n ≥ B at which some unary program of width at most one agrees with G ∘ Fⁿ on every closed argument. The n's and the programs may depend on G.
+
+There is no effectiveness requirement on these choices. Taking just G = I, the condition holds if arbitrarily late powers admit width-one presentations on closed inputs. For the rotation of §106, take the projections when the operator downstairs satisfies this last condition. Use multiples of the rotation length. Projection on a free tuple variable has width one and is a zero, so the presentations downstairs applied to this projection still have width one. The projections distinguish all tuples, and the diagonal embedding recovers the anchors. Thus the number of fields need not be bounded across examples.
+
+**Dichotomy.** One can take the history of §107 with the following properties.
+
+* If F has no law F^(N+d) x = Fᴺ x for all closed x with d > 0, under conditions 1–3 all integer times of the history are distinct at every label.
+* If there is such a law, take its least positive difference d. **Without** conditions 1–3, all entries at all labels can be required to have exact period d. Every complete history has period dividing d.
+
+In both cases different labels give disjoint orbits. In particular under 1–3, the following are equivalent. Every computable complete history has a forward repeat. Every closed starting value has a forward repeat. There is a uniform closed law. For the nontrivial implication the first item of the dichotomy produces an actual computable complete history **and** a closed starting value H₀ u with no repeat. In the periodic case every member of S(Fᵈ) lies in the image of Fᴺ, by taking a large enough multiple of d. The converse is the law. Every effective classifier on that row is constant by precomposition with Fᴺ and precompleteness. So are the classifiers on the full pair promises at that row, including at all the original fixed classes. For d = 1 this contradicts finite nontriviality. For d > 1 the classifier has been restricted to a different promise.
+
+### Proof without a law
+
+Use the same extra slots as in §110. At a first permanent wait (336) holds with X = Hₜ u, starting at B = r+t−i. Choose the collection at B and h = p+1. For each G two of its exponents l < m are congruent modulo p. Let U,V be its width-one presentations there. Then U(X) = V(X). The clean join in §107 at this **very wait** gives the two open expressions with a single slot on each side. Use §§108.1–2, applying L after the joint reading to obtain (330) in the missing-match case. More explicitly, if there is no doubly persistent shared hole, assign a on the left and b on the right. A shared hole required by only one side takes that side's value. At left-only persistent sites use the first argument, at right-only persistent sites the third. All other replacements are as in §108.2. The answers after L are a,b. Thus there must be a doubly persistent shared hole. The open replacement argument then gives **U = V at the free variable** without applying L. This last order is important.
+
+Consequently G ∘ Fˡ and G ∘ Fᵐ agree on every closed argument for each G. Take N at least k and at least all the l's. Take d a common positive multiple of all m−l. Each G now agrees at Fᴺ x and F^(N+d) x for all closed x. Separation gives the forbidden law. The argument requires only one observer giving a contradiction at the wait. The finite collection ensures that one exists. No search for inequality or width is run.
+
+### Proof with a law
+
+Any Yᵢ = F Yᵢ₊₁ has Fᵈ Yᵢ = Yᵢ by going N places back. For each p from 1 to d−1 choose a closed yₚ in the image of Fᴺ not fixed by Fᵖ. This is possible by minimality. All forward iterates of yₚ also fail the p-test since F acts invertibly on S(Fᵈ). In the extra slots check proposed proofs Fᵖ(Hᵢ u) = Hᵢ u for these p. Upon success at t > i reply K yₚ. The earlier ordinary answers give Hᵢ u = F^(t−i) yₚ, a contradiction. This makes the least period exact and disjointness follows from (61). For d = 1 there are no extra tests.
+
+## 112. Two necessary qualifications and explicit controls
+
+First, on **open** arguments one cannot raise the bound in (335) to two. Take the example V of [Periodic open §2](periodic-open.md#2-two-presentations-with-exactly-the-same-closed-action) with its base operator the identity. For n ≥ 1 its power at free z equals the pair ⟨L z,Pⁿ[R z]⟩ in that notation. Each field contains exactly one persistent z and no further z can occur in a reduct of this display, by the protected payload argument there. Hence the width is exactly two. It has the same action on closed inputs as a width-one idempotent, yet no open power law. All its complete histories are stationary.
+
+Second, on **closed** arguments we can keep width **exactly two even after taking the minimum over all presentations**. We give an operator with infinitely many fixed classes, every forward orbit eventually fixed, and no uniform closed law. This tests the hypotheses of §111. It is not an example at finite count.
+
+Use the [searchable block of Periodic open §3](periodic-open.md#a-searchable-set-on-every-orbit), with L,R now the two Church projections. Fix a computable list Xᵢ covering the closed terms. Put
+
+    W(g,x)  iff  x = gᵏ Xᵢ for some k ≥ i.
+
+Use the literal classifier J having one block W(L t,R t) and otherwise singleton classes. Write c = J ⟨I,I⟩. The indicated input is in the block. Instead of sending the entire pair around the recursion as in that lift, use a separate unary C and define
+
+    C x = J ⟨C,x⟩,               F z = ⟨L z,C(R z)⟩.                     (337)
+
+Ordinary self-application gives the equation for C openly. For closed x, C x = c precisely at W(C,x). Outside this test C x = C y implies x = y. The test persists forward, and for x = Xᵢ holds by the i-th iterate. Thus each orbit under C eventually stays at c and C c = c. Its fixed set is exactly {c}.
+
+The entry times are unbounded. For inputs x outside the image of C let n be the first test hit. If Cⁿ x = Cᵏ Xᵢ for k ≥ i, cancel until one side reaches time zero using failure at all earlier steps on the x side. The case k > n puts x in the image. Otherwise C^(n−k) x = Xᵢ. For fixed i and n−k at most one such starting class occurs, by the same cancellation on the earlier steps. So only finitely many starts outside the image hit by any prescribed time. There are infinitely many starts outside the image, for instance Ω applied to distinct normal numerals, since the classifier returns an abstraction. This proves the assertion and also that every Cⁿ is nonconstant.
+
+For n > 0,
+
+    Fⁿ z = ⟨L z,Cⁿ(R z)⟩ openly.                                         (338)
+
+All the periodic classes, including any from inputs not initially displayed as tuples, are exactly the fixed classes ⟨x,c⟩. Every closed input reaches one. A closed law with a positive difference would bound the entry times of C on the right by testing pairs, impossible.
+
+In (338) expand the indicated n applications of C using (337), leaving C in the **first** field of each classifier payload as closed syntax. Each right payload retains its original input exactly once, even under pending binders, by the same [payload argument](periodic-open.md#2-two-presentations-with-exactly-the-same-closed-action) as above. The new printed terms are closed relative to z and R z is neutral. Thus the chosen display has one persistent z in each field in all reducts. Its width is two.
+
+For the lower bound let T agree with Fⁿ at every closed input. At free z it reduces to λs.s U V, allowing s free in both fields. Indeed head reduction with z filled by Ω reaches this shape by confluence with the pair and head standardization. It cannot have entered Ω. Replay at z. For every closed filling of z, confluence inside the rigid head s gives U = L z and V = Cⁿ(R z) at that filling, still with s free. Each field varies with the closed filling. Erasability of every z in a field would erase them simultaneously and make its action constant. Both fields therefore have a persistent site, disjoint under s. This proves the exact minimum. The first projection sees every difference of fixed answers but misses the late variations. The second sees arbitrarily late variations but agrees at all fixed answers. Their two distinct successes do not constitute one observer meeting §111. The unary C alone also shows why the two distinct anchors are needed there.
+
+For a positive control of §110 take the Church booleans true and false for a and b and use
+
+    D(x,y) = λt f.x t (y t f),                 F x = D(x,x).
+
+Each single true is successful. At n ≥ 1 the normal form of Fⁿ z is λt f.(z t)^(2ⁿ) f, with iteration of the indicated unary map. Its width is exactly 2ⁿ by the normal form. Thus §110 applies with no uniform bound. In contrast the identity and a two-argument first projection have width and hitting number one on the relevant diagonal. Every complete history of the identity is stationary. These controls concern the existence of a period. None of them converts a proper period at an arbitrary operator to a fixed class.
