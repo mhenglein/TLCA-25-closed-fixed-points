@@ -2,7 +2,7 @@
 
 20 December 2026 · [Draft](../notes/universal-dec20.md) · [Issue 149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7877115124) · base `2bc131d9373a716dadbb27160c5318b5f3fa0674`.
 
-**Status.** Ordinary arguments for review. The author performed these checks. There is a separate review of part of §11. The remaining mathematical arguments await independent review. No proof of [Q001](../research/problem.md), finite count above one, new formal module, paper or publication is claimed.
+**Status.** Ordinary arguments for review. The author performed these checks. There are separate reviews of parts of §§11 and 15. The remaining mathematical arguments await independent review. No proof of [Q001](../research/problem.md), finite count above one, new formal module, paper or publication is claimed.
 
 ## Scope of the checks
 
@@ -63,11 +63,23 @@ The important proof checks are as follows.
 
 Prior inputs include [the application graph](../notes/pointed-decision.md#1-a-graph-of-application-positions), [inverse words on several copies](../notes/double-trace.md#1-two-readings-of-the-same-term), the segment comparisons of [Delayed openings](../notes/delayed-openings.md) and the surviving terminal lemma of [Exit diamond](../notes/exit-diamond.md). In particular (46) is used with the actual order of the readings. The numerical inequalities do not implement a closed Boolean on terms.
 
+A [separate review at 04c605e](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/04c605eb741e54b68a4fa090a818a5ded5c1370d/reviews/cut-review-dec20.md) of §§15.1–2 at 6b5421b reports no failure of the cut lemma. Its independent check covered 4,736,236 path and cut pairs, including 540,069 deleted next lookups with a nonempty interval list. The review records a corrected trace cap and limits on later cuts. It does not cover the rest of the classifier.
+
 **Changing names, §16.** A two-point witness for Φ(P u),Φ(P v) need not be the same as a witness for a second pair. In §16.2 one witness excludes a binder result on a zero and another gives the list. The length is forced by the result alone on each probe. The waiting proof excludes a *periodic zero* by a positive test, even though being zero is not required to be enumerable. Omitting the zero condition could reject binder outputs satisfying a period. In the constancy argument an off-promise return is safe because that very return enforces the promise.
 
 * In §16.3 the label is invariant even when proof search returns a completely different witness. The tag control varies the input q and keeps J fixed. A β-invariant choice of a normal coding of the operator would be an extra hypothesis.
 * At the two applications in §16.4, the first section takes a zero to a binder. The history argument fixes the answering classes before choosing any interpolation requests. No program on classes computing inequality is used.
 * At the triple in §16.6 the same T is essential. Deriving H uses only one unary interpolation of M. In (54) a right period can give exactly the demanded answer at the zero even with positive arity. The positive control catches this failure. In the all-binder case the ambiguity at identity is real, so witness independence does not follow there from (50).
+
+**History labels, §17.** At the later of two merge stages, following an earlier redirect still lands in the same current group. Answering only at the original name could give an incorrect residue. A cut only has to separate one missing left position from **every** right position. All prescribed generating arrows use equal levels within each edge. A cut internal to a common level then compares identical powers. For arbitrary levels it would compare potentially unrelated terms Fⁱ p and Fʲ p. In an arbitrary finite proof the equalities within a label can be certified by merging, or by explicit β steps in the proof.
+
+* Constant assignments alone would not rule out permutations. The asymmetry comes from the preorder of [Joint seeds §2](../notes/joint-seeds.md#2-a-pin-excluding-every-directed-path). The direction on a one-coordinate change is essential to the Lean test below.
+* (57) also covers a marked label repeated several times. In the hypothetical reply start one occurrence at a and the others at b. Both can move up to the same later Fᵏ p. Testing only the two-point assignments misses a repeated leaf when M(a,a) = b.
+* The two promises about codes are different. Numerals for the syntax of c,d can be supplied to a closed interpreter. From hᵢ(c),hᵢ(d) alone, even using much more general closed observers, the order obstruction at the two inputs still applies. On a non-total operation the directed path is only a necessary test. A direct arc would be too much to infer from that test.
+
+**Applying a λ-term to the actual label, §18.** In the overlay use the surviving operators with their immediate arguments. The operators may be nested in the **arguments** of opposite occurrences even at a clean stage. This does not obstruct the open reading. A shared operator cannot belong to the chosen occurrence when the chosen label is missing, even if its operand is nonnormal. With other shared labels there is an extra unmatched case. Giving all left marks their test positions on the right would require changing part of the right computation. The additional backwards arrow in (63) pays for that case. The five-point control in §18.4 is a reflexive relation with programs chosen separately at each pin. It is not a model of pure λβ.
+
+**Classifying pairs, §19.** The two theories used in (65) need not embed in one extension. The pair (Lₚ,a) must have an actual β proof before comparing labels through either theory. Assignment of p = a makes the second equation a comparison with a choice at the same operator. Assigning p = b in that step need not do so. The two-bit checks below test just this logical use of the hypotheses. For (67) the constant replies already force distinct outputs, irrespective of any test on q. The infinite control has the required [open axes](../notes/closed-replacements.md#cutting-the-calls). None of these arguments counts the fixed points of an arbitrary section M(a,−).
 
 ## Local tests
 
@@ -75,7 +87,7 @@ Use Python 3.12.5, one process at a time, in the root of the branch. No random s
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -98,6 +110,9 @@ done
 | [blocks.py](../experiments/universal-dec20/blocks.py) | 1,512 template checks through size five and budgets 0–3. 102 prefix comparisons through length three, 2,112 sites restored and 5,069 complete developments. 48 identity returns and the first 17 positive prices in §14.5. Two failed immediate fillings. All 15,295 contractions checked against named substitution. 262,144 numerical pairs with n,k from 1 to 512. |
 | [cuts.py](../experiments/universal-dec20/cuts.py) | 10,898 starts, 50,197 paths including empty ones, 314,176 cuts and 52,985 interval comparisons. 88,408 changes of next visit under a step, 11,368 remaining intervals there and 30,703 new pieces in all. Compared 41,501 contractions with named substitution. 153 classifier examples gave 5 zeros and 148 positives, including 144 cases attaining (48) for j from 1 to 12 and k from 1 to 6 in two presentations. One further spurious overlap. |
 | [recodings.py](../experiments/universal-dec20/recodings.py) | 21 tag unfoldings, 49 application tests, 18 raw fixed pairs and their encodings, four further identity choices, six ambiguous lengths at periodic zeros, three periodic corners, nine tests on pairs of corners, seven flip checks and 700 checks of list length. The 1,423 contractions were compared to named substitution. |
+| [histories.py](../experiments/universal-dec20/histories.py) | 1,048,576 cut checks on 4,096 graphs giving 355 preorders. 216,480 slot tests over 216 three-step merge schedules. Six admissible gates on a,b,p. The ternary programs of §18.4 passed all 13,720 comparisons, the unit all 196. Nine accepted bit patterns on the two assignment comparisons and three independent-reply tests. |
+
+On the directed path test 843,776 comparisons passed and 204,800 failed as predicted by direct cut enumeration. The function checks covered all tables. On two labels the unary, binary and ternary counts were 3/4, 6/16 and 20/256 respectively. On three labels they were 4/27 and 5/19,683 in arities one and two. The small gates include all 729 completions of (60) to tables on a,b,p. With a,b both below p and no other strict comparisons, the six preserving completions allow all three values at a,a. One has b there, so tests using only constant assignments of a or b would lose a repeated leaf. These are finite tests of arguments on relations. No unbounded search or fixed count in λβ was inferred from them.
 
 The list checks use all β-normal bodies through size eight with one available variable and a variable head, at four specified zeros without periods. The classifier tests use the supplied joins and §15 test code, with 15 zeros and 25 positives across the 40 cases. The normalization comparisons on the flip use a 25-step cap. No cap was exhausted there. These controls do not construct a mixed recoding of a finite nontrivial example.
 
@@ -118,6 +133,7 @@ Temporary files outside the repository imported only Std. The tests used Lean 4.
 5. Do the interval hypotheses in §11.4 force the bound without assuming a bound on word length? Yes. `Signed.step` and `Signed.bound` used propext and Quot.sound. For a nondecreasing prefix peak function H, each rise must be at most one or come from two intervals with peak offset d at both ends and without a strict crossing in the indicated direction. Starting at d and taking at most r pieces gives at most d(1+r). Source SHA-256 `4c94e2a08860a7f7f568350e741bed6824612cf40d49c1e77cfb3f488c644611`.
 6. Does recurrence (41) imply (36) for every positive block length including a final short block? Yes. `Blocks.bound` takes n ≤ k m and gives the bound at m blocks. `Blocks.grid` takes n ≤ k² with forward cost at most a k. `Blocks.long` uses a single block. Each uses propext and Quot.sound. The first run used an unavailable name for strong induction. The final run used Nat.strongRecOn. Source SHA-256 `7f9efcb7ca5664e7beb6e599999c288f9e83b0214e2dc0cfb3fd4226d1c7d71f`.
 7. Given noncrossing, the two clock inequalities, the shifted count on each operand edge and the suffix recurrence, do (48)–(49) follow at arbitrary depth and positive arity? Yes. `Cuts.clock` used propext, Classical.choice and Quot.sound. Its `Edge` predicate includes the time shift and noncrossing hypotheses. The induction on suffix length uses coverage by k times the remaining depth. This test does not check the cut lemma, machine semantics or the construction of the classifier. Source SHA-256 `6cdf1974be84fbfb70fb8518c6900ae9de5c2b73d1caf8a87c17822ede74998d`.
+8. Does the conclusion on operations in §17.3 hold at arbitrary finite arity when the output can have different witnesses in every row? Yes, assuming a total single-valued relation and its stated directed edge test on rows that differ in at most one coordinate. `LabelCheck.classify` uses propext, Classical.choice and Quot.sound. The coordinate type has a covering finite list, possibly empty. The label type is inhabited and any two labels have a common different label. The first run needed a change to Classical.byContradiction for Std. The check does not verify the construction of h, the order lemma in Joint seeds, or (57). Source SHA-256 `190b4bc270d1f6a7416065c12cfc1a108b4efe5097a1ed5ea63319b138e7d042`.
 
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
@@ -132,6 +148,7 @@ c1ca3fbfb8ad88c038d6dbc46d46e4393e16a7be11fe07a33199104ba01363c8  experiments/un
 fcee1c9545eabf048cb0351726d53a3d3104139ea74b52f31d6c849f796bf417  experiments/universal-dec20/check.py
 b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/universal-dec20/cuts.py
 10d070beed1f9dd5bdc9d2a03d2049ed0dcd73c08820b875ed57a3293905d4ca  experiments/universal-dec20/delays.py
+19ae771e19ee8d3c47f09a875eb4f5398606faa6892a41387e354d7439a9a0c4  experiments/universal-dec20/histories.py
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py
 4148584e5327746ffa552ec7e73cf70b8929155b13b36cfdd874aaae95030623  experiments/universal-dec20/readers.py

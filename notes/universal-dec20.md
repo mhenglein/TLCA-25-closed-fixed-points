@@ -15,8 +15,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§14](#14-changing-the-operator-on-open-inputs) gives a square-root bound on the reverse price of a word under a change of the closed presentation, if one presentation has bounded reverse prices. An additional condition on a single history gives a constant bound.
 * [§15](#15-a-nonconstant-classifier-on-the-entire-promise-of-fixed-pairs) gives a nonconstant computable test on all closed operator and solution pairs. It recognizes a particular normal pair and its strict head condition. It is zero at every operator of finite count.
 * [§16](#16-what-remains-of-the-test-after-a-change-of-names) tests changing the names of solutions. Even simulating unary operations at two points forces a restriction. If a finite row has both kinds of image, F acts as identity on all the codes and joint application fails at a specific triple.
+* [§17](#17-which-operations-can-act-on-a-family-of-histories) constructs complete histories on codes of arbitrary closed labels. The closed operations total on these labels give only constants and projections. The two-axis expressions determine their entire support even with repetitions, but miss every fixed class under finite exhaustion.
+* [§§18–19](#18-histories-given-by-one-closed-program-at-each-level) treat λ-terms on the actual inputs. Two equalities at a single history entry rule out a proposed classifier on P. An absorption condition suffices for all high powers. At F itself one additional test remains.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -1452,3 +1454,220 @@ To see this let A = Φ(a), W = Φ(w). By §§16.3–4 the outputs demanded are A
 On fresh x,y the head of H x y must be reached, since the first instance has a binder. It cannot itself be a binder, since the other instances are zeros. At head x with k arguments the last instance gives a right period of W unless k = 0. A bare x fails the middle instance. A head y fails symmetrically. For the converse, the first two pairs just use the second projection. The first and third need only interpolate t ↦ t a at M a and M w and ignore the second argument. The last two use a constant.
 
 A zero with a period can spoil (54) as a test. For A = I and W = (λd.d d I)(λd.d d I), ordinary application works since W = W I. Also, excluding a joint T at three points does not exclude the two-point condition (50). An algorithm on syntax printing application on image names would not suffice as T.
+
+## 17. Which operations can act on a family of histories?
+
+Fix a closed F with at least two different fixed classes. Let b be the particular fixed point in [Joint seeds §1](joint-seeds.md#1-two-kinds-of-marked-terms), and let a be **any other** fixed class. The letters in §§17–18 follow that reference. In particular b is now the tagged answer. A label is a closed β-class, with arbitrary closed syntax as its name. Write S for a finite list of different fixed classes containing a and b. Specify explicitly when it is exhaustive.
+
+The question is whether the many available inputs on complete histories can be combined and returned to the fixed set. We construct a single computable family with the following properties.
+
+* Even after taking any numbers of further steps under F, every closed operation total on these labels with outputs in the family acts on the labels as a projection or a constant. No transposition on even **two** labels is possible.
+* A binary expression built from a collision at b, evaluated on the family, determines its whole set of input labels. This works with repetitions and without associativity. Under finite exhaustion **no** nonempty expression ever reaches a fixed point, even allowing different times and extra observations.
+* The inputs can be computed from raw syntax, respecting β. They can be given by a closed term on **numerals** coding syntax. They cannot be given by a single closed term on the actual λ-inputs. Section 18 treats that change of domain.
+
+The proof uses the directed path obstruction of Joint seeds. Separating distinct labels by assigning one of two fixed values would leave an unwanted symmetry. We use a third value on the side of a directed cut. All arguments in this section are ordinary proofs.
+
+### 17.1 Statement with preorders
+
+Let R be **any** reflexive transitive relation on labels, with no computability or compatibility assumption. For the computably given closed terms hᵢ(u), i ≥ 0, to be constructed, define ≤ᵣ to be the least reflexive transitive relation on closed β-classes preserved by application and containing
+
+    hᵢ(u) ≤ᵣ hᵢ(v)       whenever u R v, at each common i.                (55)
+
+Preservation by application means x ≤ x′, y ≤ y′ imply x y ≤ x′ y′. It implies preservation by closed programs of any arity, including those containing the terms in (55). Every comparison has a finite proof using β, the generators and these rules. For an equivalence R this is precisely the corresponding congruence on closed terms.
+
+**Theorem.** The same h works simultaneously for all R. It respects β in u and
+
+    hᵢ(u) = F(hᵢ₊₁(u)).                                                  (56)
+
+Take arbitrary finite lists of labels u₁,…,uₘ and v₁,…,vₙ. At each occurrence choose any index i or j independently. Take closed m-ary L and n-ary N with
+
+    L(b,…,b) = b,       N(b,…,b) = b.
+
+Mark any positions r on the left at which changing just that b to a gives a. Then
+
+    L(hᵢ₁(u₁),…,hᵢₘ(uₘ)) ≤ᵣ N(hⱼ₁(v₁),…,hⱼₙ(vₙ))
+         implies   for every marked r some s has uᵣ R vₛ.                (57)
+
+Zero arguments on the right mean just the constant b. This allows a different choice of L,N after seeing the entire family. For unary observers fixing a,b, (57) reflects the directed relation between labels even with different observers and levels. In particular the restriction of ≤ᵣ to each single level is exactly R. A sequence of arbitrarily many applications and moves through unrelated classes cannot add a comparison there.
+
+We can also prescribe any c.e. list of true finitary Boolean conditions on equations of closed terms. Include the λ-theory laws containing β and the differences in S. Under exhaustion include F x = x ⇒ ⋁_{c∈S} x = c for each closed x. For every assignment σ of members of S to labels, there is a theory respecting the list in which
+
+    hᵢ(u) = σ(u)                 for every i,u.                           (58)
+
+Different assignments may require different theories. In particular these extensions keep exactly the original closed count when the exhaustion clauses are included. The restrictions (57) concern the original β, with just (55) for comparisons. They are **not** asserted to hold inside the extensions (58).
+
+### 17.2 Two possible replies
+
+By [Joint seeds §2](joint-seeds.md#2-a-pin-excluding-every-directed-path) choose p such that in the compatible preorder generated by
+
+    a ⪯ p,             b ⪯ p
+
+we have a ⋠ b, meaning here that **a does not precede b**. This is the only use of the special presentation of b in (55)–(58). For any closed G fixing a,b,
+
+    a ⪯ G p,             b ⪯ G p.
+
+We spell out the construction to account for input names that are proved equal only late. It uses the scheduling idea of [Complete orbits §1](complete-orbits.md) and the assignment test of [Separated products §6](separated-products.md#even-extensions-preserving-the-full-count).
+
+Number all closed texts. Give every name e a column of slots hᵢ(e). Use the [numerical recursion theorem on names](equivariant-numberings.md#1-setting) to compute the texts uniformly. A slot at i reads a common finite schedule through stage i. A continuing instruction returns syntax for F(hᵢ₊₁(e)). It does not evaluate its successor. All searches examine finite certificates on the literal slot texts and can therefore run before the meanings of the slots are known.
+
+At stage s merge the groups of names joined by β-proofs seen up to that stage, using only indices at most s. Keep earlier merges. Use a growing bound on proof lengths and indices. Other names are singletons. In the absence of an exceptional reply at s, each name uses the continuing instruction with the **least** name of its current group in place of e at the successor. Hence if two names merge at s their slots agree at s and every later level, provided the schedule continues. They agree at earlier levels by finite unfolding. This proves β-invariance and (56) once we rule out a first exception.
+
+Test every proposed finite certificate of either type below fairly, at stages at least as large as all its name indices and all levels used as designated slots. Repeat certificates, for instance by growing finite bounds. The first valid exception determines **all** current slots, with an arbitrary continuation thereafter. If an earlier slot is used, its value at level i ≤ s now equals F^(s−i) applied to the reply for its current group. This follows because earlier successor choices never leave that group. Literal appearances of slot texts in unmarked programs are allowed and do not have to be found or changed.
+
+1. A certificate for (57) gives the endpoint equations on a,b, a finite comparison proof and its finite list of generating pairs of names at equal levels. It also gives a marked position and a cut of the current groups. This cut must contain that position's label, omit every right label and admit no generating arrow out of the cut. For this test check the finite proof with the displayed arrows as hypotheses, without testing R. Reply p inside the cut and b outside it. Each generating comparison now holds in ⪯. Inside the cut the two powers of F are the same, and an incoming arrow uses b ⪯ Fᵏ p. On the right all inputs give b. On the left start with a in the marked position alone and b elsewhere. Every coordinate precedes the reply in ⪯, so a precedes the left result. Transitivity gives a ⪯ b, impossible.
+2. A certificate against (58) is a finite propositional contradiction from the prescribed list and finitely many assignments of slots to members of S agreeing on the current groups. Reply by these members, using b on unspecified groups. All assignments in the certificate now hold in β because F fixes S. This contradicts truth of the list in β.
+
+No exception can occur. A counterexample to (57) would give a finite comparison proof. Take the cut of labels reachable by R from the failing label, and restrict to the finitely many names in the proof and endpoints. It is constant on merged groups, so a certificate of type 1 would have been detected. It does not matter if the cut itself is noncomputable. A failure of (58) gives a finite contradiction by propositional compactness, hence a certificate of type 2. No future equality between two presently separate groups is presumed false. Even at a premature exception we would have a contradiction using just the certified facts.
+
+The same argument works for any computable sequence of maps Gᵢ fixing S in (56). Use the product Gᵢ ⋯ Gₛ₋₁ in both replies. In fact no cancellation of F or positive depth of any term was used.
+
+### 17.3 A sharp restriction on programs of any arity
+
+Say X carries u if
+
+    Fᵐ X = H(hᵢ(u))                                                        (59)
+
+for some m,i ≥ 0 and some closed H fixing S pointwise. No index or program has to be recoverable from X. If X ≤ᵣ Y and X,Y carry u,v, then u R v. Advance both to the larger m, absorbing extra powers into their H's, and apply (57). In particular a carrier has a unique label. A carrier cannot reach any member of S. Indeed (58) with all labels b would force that member to be b, and assigning a instead forces a. In the exhaustive case this excludes even eventual fixedness.
+
+Now feed a single closed k-ary T the tuple
+
+    hᵢ₁(u₁),…,hᵢₖ(uₖ)
+
+at fixed input levels. Restrict to any set of rows on which the output carries a label. If rows u and v have output labels x and y, there is a **directed path** from x to y using the arrows uᵣ → vᵣ. Indeed take R to be their reflexive transitive closure and apply (55) and the preceding implication. A path of length zero is allowed. For k = 1 two distinct answers require x = u₁ and y = v₁, in this order. A partial unary action on its successful labels is either constant or identity.
+
+If every tuple succeeds and k ≥ 1, the resulting label function is a **projection or a constant**. Every unary section is constant or the identity. If one section in coordinate r is the identity, change one other coordinate from s to t while keeping r as the varying coordinate. If the new section were constant d, choose a label x different from s and d. With x in position r the section in the changed coordinate takes s to x and t to d, impossible. Thus the identity section propagates throughout, giving projection r. If no section is the identity, change coordinates one at a time to get constancy. Conversely a projection or a constant carrier works. The argument also works on a common set of at least three labels when all outputs stay in that set. On two labels the unary test would also allow conjunction.
+
+A useful stronger alternative holds at finite exhaustion. For the **same T and input levels**, even a single row eventually reaching a fixed value c forces every row which reaches the fixed set to reach c. It excludes all carrier rows. To compare two returns advance by the same sufficiently large power. In (58) with all labels assigned the same class the inputs agree, so the two protected values must agree. For a carrier row the same calculation, with the common assignment first a and then b, would force c equal to both. This argument allows all terms at every other row to be unclassified.
+
+**Changing domains.** By ordinary interpretation on codes there is a closed term giving hᵢ(u) from numerals for i and a code of u. The construction is a total computable syntax operation respecting β on labels. It admits no closed implementation u ↦ hᵢ(u) on the raw terms at even one level. Take c = a and d = b as labels. In (55) use the preorder generated by c → d. Applying a proposed implementation to hᵢ(c) ≤ᵣ hᵢ(d) gives
+
+    hᵢ(hᵢ(c)) ≤ᵣ hᵢ(hᵢ(d)).
+
+Reflection requires hᵢ(c) R hᵢ(d), impossible because these are distinct carriers, neither of which is a or b. The same argument excludes a closed interpolation at just the raw inputs hᵢ(a),hᵢ(b). Also (50) fails for Φ = hᵢ. For example take the unary λ-program exchanging the two Church projections on these projections. No single closed term can exchange their codes.
+
+### 17.4 Expressions from a collision
+
+Assume b is a centre with a binary program M such that
+
+    M(b,b) = b,       M(a,b) = M(b,a) = a.                              (60)
+
+In particular at finite count take b from any one of the [colliding normal seeds](paired-inputs.md#1-keeping-the-input-free). The path lemma used the tag I there. One can arrange a collision involving that tag by varying it over closed inputs in the fixed point family and applying [A073](../research/approaches/A073.md). Equivalently the seed proof in Joint seeds works unchanged at either normal tag of a collision, with the tag fixed in the half and at the call. The two open axes M(b,z) = Fᵈ z = M(z,b) imply (60).
+
+Build any finite binary tree with these gates, allowing different choices of M at different nodes, arbitrary unary maps fixing a,b on edges and at the root, constants b, and leaves hᵢ(u). Its support is the **set** of labels in the indicated leaves. Each such occurrence is marked in (57). Indeed b at all positions gives b, and a at one position propagates through the unique path to the root. We can give two occurrences different test values in this calculation even when the actual leaves coincide.
+
+* A comparison of two results in ≤ᵣ requires each left label to reach some right label under R. In β, equality implies equality of supports. This includes meeting after any different numbers of F steps. It does not assert the converse.
+* No nonempty support can yield b, even after those steps. Under finite exhaustion it cannot yield **any** fixed class. A fixed answer would be in S, so assigning b everywhere in (58) would force that answer to be b. This excludes a return even at a single pair of repeated labels. No rule at M(a,a) was used.
+* One can replace a leaf by a term as in (59) if the tree uses its **advanced** value Fᵐ X. One cannot in general move those powers outward through M.
+
+Thus one can distinguish all finite nonempty sets of closed β-classes within this family without a β-equality test or a λ-term decoder. The same method excludes the particular fixed-point returns it might suggest. Neither (55) nor (58) supplies a new fixed point.
+
+## 18. Histories given by one closed program at each level
+
+Keep a,b,S from §17, with a distinct from the centre b. Now require a closed Hᵢ for each i, **applied to the actual input u**, with Hᵢ = λx.F(Hᵢ₊₁ x). In particular these equations hold with the last argument free. This is a different family from §17. There is no need for injectivity of F.
+
+### 18.1 Comparisons with disjoint sets
+
+We can require the following for every pair c,d of different members of S. At arbitrary levels on the two sides,
+
+    L(c,…,c) = c,    N(d,…,d) = d,
+    L(Hᵢ₁ u₁,…,Hᵢₘ uₘ) = N(Hⱼ₁ v₁,…,Hⱼₙ vₙ)
+                   imply   uᵣ = vₛ for some r,s.                        (61)
+
+Either side may be empty, in which case its expression is the indicated constant. This is the finite-list version of [Binder return §3](binder-return.md#3-a-single-family-of-complete-histories), using [the multi-call lift](separated-products.md#1-a-test-with-more-than-two-calls). We also require (58) with Hᵢ u in place of hᵢ(u) for σ **given by a closed program** on the prescribed labels. The assignment can be partial on labels. For instance take the constant b on all inputs, or use any finite lookup table on numerals. The list of conditions for the extensions is fixed before constructing H.
+
+Here are details to check the simultaneous requirements. Give every proposed proof of the hypotheses of (61) a slot t at least as large as all marked levels. After validating the proofs, replace each Hᵢ u by F^(t−i)(y u) in the indicated positions only, and similarly on the right. This gives two programs U(y), V(y) with U(K c) = c and V(K d) = d, where K c = λw.c. Race a proof of a matching pair of labels against a closed D satisfying
+
+    D(y,Hₜ) = U(y),         D(Hₜ,z) = V(z)
+
+at free y,z. A match gives the ordinary instruction λx.F(Hₜ₊₁ x), as does an invalid proof. The other event uses the impossible reply in Separated products §1. These replies use only the finite preselected orientations of the anchor pairs. Other slots check for a finite contradiction with the assignments. Include proofs W u = s in S for all used assignments of the proposed common closed program W. Reply W on a valid proof and ordinarily otherwise.
+
+At a first failure of an ordinary instruction the assignment reply is impossible. Earlier instructions would give Hᵢ u = F^(t−i)(W u) = W u at each of those positions, contradicting validity in β of the prescribed conditions. A failure at (61) must therefore be a permanent wait at a valid proof. Then U(Hₜ) = V(Hₜ). The waiting operator is a zero with cofinal stages containing no proper closed zero. At a join, coincident marked operators imply a matching pair by the immediately following closed operands. If no pair matches, remove nesting by continuing the outermost marked operators to clean stages. Now the disjoint reading gives the two open equations, impossible. Thus every instruction is ordinary and the finite proofs force actual matches. Compactness gives the asserted extensions, including for infinite domains of W.
+
+### 18.2 One extra condition for overlapping sets
+
+Take the [history assumption (2)](closed-replacements.md#1-a-test-using-computable-histories) in the present orientation. A computable history is a computable sequence of closed texts Yᵢ with F Yᵢ₊₁ = Yᵢ. Assume for all closed C
+
+    C(b) = a   ⇒   C(Y₀) = a for every such history.                    (62)
+
+Then the entire support conclusion in β of §17.4 holds also for H on **arbitrary** closed labels. In fact in a comparison as in (57) with equality, choose any marked occurrence on the left. Hold all other left calls fixed at their actual values. The resulting unary program sends a to a. Start with a at the chosen position and b elsewhere. Replacing one other b by its actual history preserves a by (62), applied to the whole program with those other slots frozen. A suffix beginning at any index is again a computable history. Continue finitely many times, including at repeated labels. Now (61) with just the chosen left position and the whole right side proves that the chosen label is on the right. The assignment constant b rules out every other fixed answer under exhaustion.
+
+This also gives a direct test **without assuming (62)**. For any such equality missing a marked label, the unary program with the other slots frozen does not fix a, by (61). Along the finite substitutions just used, the first change from a gives an actual counterexample to (62). There need be no decision procedure identifying that first change.
+
+For example, take M as in (60), u ≠ v, and a closed N fixing both a,b. If
+
+    M(Hᵢ u,Hⱼ v) = N(Hₖ w)
+
+then (61) forces w = u or w = v. If w = u, then M(Hᵢ u,a) ≠ a by using (61) with just the v input variable. Yet M(b,a) = a. Further, no closed W can give W u = b and W v = a. That assignment would force a = b in a protected theory. For w = v the transposed assertions follow. Neither the finiteness of S nor agreement on all fixed arguments has been shown to imply (62).
+
+### 18.3 The unresolved shared occurrence
+
+Here is a sufficient test for dispensing with (62). For the given a,b it would suffice to find a closed p for which **no** closed ternary program C has
+
+    C(a,b,p) = a,             C(p,p,b) = b.                              (63)
+
+This is a one-step test in the compatible reflexive relation generated by a → p, b → p and p → b. Dropping the second arrow gives the established adjacent test. Dropping the last gives the directed path obstruction of §17.2. Neither result by itself handles all three arrows together.
+
+To check sufficiency add slots as in §18.1 for the comparison with a missing marked label. Race a proof of equality of this label to a right label against a proof of (63) with the **waiting operator as pin**, using K a,K b for the operator values. More precisely search for a term E with
+
+    E(K a,K b,Hₜ) = a,        E(Hₜ,Hₜ,K b) = b.                           (64)
+
+Reply K p on (64). Then C(x,y,z) = E(K x,K y,K z) contradicts the test. A match or invalid certificate gives the ordinary reply.
+
+At a permanent wait mark all displayed occurrences of the waiting operator on each side of the comparison expanded to level t. At a clean join a shared mark cannot be the chosen left occurrence, because the following operand would give a match. To obtain the two target readings, use these substitutions for the surviving operators.
+
+| Origin of the operator | First reading | Second reading |
+| --- | --- | --- |
+| Chosen left occurrence | K a | Hₜ |
+| Other left occurrence only | K b | Hₜ |
+| Shared occurrence | K b | K b |
+| Right occurrence only | Hₜ | K b |
+
+Abstract the three changing pairs to obtain E. Restore copies of Hₜ by advancing them on the opposite path. The first reading computes a by the single marked change, and the second gives b on the diagonal. This proves (64) and excludes permanent waiting. No relation between the operators before and after a positive reply is assumed beyond the two certified equations. In particular giving K b to all shared occurrences does **not** justify giving it to an unshared left occurrence in the second reading.
+
+This reduces a stronger version of the nonreturn test to (63). The absence of a pin for (63) has not been proved either. Even a successful exclusion would protect the constructed family from returns, leaving the original count question.
+
+### 18.4 A finite control for the extra arrow
+
+The two-arrow test alone cannot supply (63) by compatibility of operations with a reflexive relation. Consider the chain l < a < w < b < u and its order relation with just (a,b) deleted. Both a → w and w → b hold, so no preserving binary operation can take (a,w) to a and (w,b) to b.
+
+Nonetheless at **every** t there is a preserving ternary operation giving the two results in (63). For t = b use the first projection. Otherwise the prescribed triples are incomparable in the ordinary product order on the chain. Give the two required answers there. Give u strictly above either triple and l everywhere else. This is monotone, and a comparison of values a → b is impossible by incomparability. Thus it preserves the smaller relation. Even a full binary unit at b is possible. Combine by minimum on a,w,b, with l absorbing and u absorbing when l is absent. This operation is monotone by the formula. A result a requires an input a, while changing it to give b would require both inputs to end at b.
+
+Every finite monotone system even has a least fixed point by iteration from the bottom tuple. Systems taking related tuples to related tuples across the two systems give related least fixed points. Start from identical bottom tuples and iterate both past stabilization, using the smaller relation at each step. This is an external selection on monotone systems. The example tests an implication between conditions on relations and does not give λ-terms for (63).
+
+## 19. The same histories test a separator on all fixed pairs
+
+Return to the promise P of §15. Fix **any** partial computable classifier ℓ, invariant and total on P. All choice pairs have one value by [precompleteness](marked-answers.md#2-what-a-classifier-can-see). This includes any total computable choice on closed syntax respecting β, since all choices agree at constant operators. Subtract that common integer. Write Θ for an ordinary closed fixed point combinator. We now have ℓ(G,Θ G) = 0 for all closed G.
+
+### 19.1 Just two equalities
+
+Take any F fixing different b,a, and any closed binary L. Write Lₜ for the **term** L t. Suppose L_b a = a. In the history constructions include the following c.e. conditions in the prescribed list. For any two pairs certified in P on which ℓ returns different integers, require the operators or the solutions to remain different. These are true Boolean conditions on equations, enumerated using β proofs of fixedness and the computations. The extensions are not required to compute ℓ or extend its domain.
+
+For **every** entry p of either family in §§17–18 we have
+
+    Lₚ a = a   and   Lₐ(Θ Lₚ) = a       ⇒       ℓ(L_b,a) = 0.             (65)
+
+The family may depend on the classifier, but works at all levels for all such L at once. In fact use any single sequence of computable F-histories admitting the two assignments p = a and p = b in separate extensions with those conditions. Such a sequence needs just the assignment search of §17.2, so the conclusion does not need b tagged. Any other closed pointwise choice may replace Θ.
+
+Indeed the first test gives an actual β-pair (Lₚ,a) in P. Assign p = b to see that it must have the same label as (L_b,a). Independently assign p = a. Then Lₚ = Lₐ and the second test gives Θ Lₚ = Lₚ(Θ Lₚ) = a in that theory. Hence the actual pair (Lₚ,a) has the same label as the actual choice pair (Lₚ,Θ Lₚ), namely zero. Only applications of protected differences were used. No decision on arbitrary unpromised pairs is required.
+
+**Consequences under (62).** Suppose just
+
+    L_b = G,            G a = a,              Lₐ b = a,                  (66)
+
+and Θ G begins a computable F-history. Then **every** classifier on P has ℓ(G,a) = 0. Apply (62) to t ↦ Lₜ a for the first test. Apply it to Lₐ for Lₐ(Θ G) = a. Now apply it to t ↦ Lₐ(Θ Lₜ) for the second test. This proves the claim by (65). Only these uses of (62) are needed.
+
+* At **G = F** the condition on Θ G is automatic. The operator identity in (66) is literal β, with just the single other value Lₐ b required. If S(F) = {a,b} and a classifier separates (F,a), then Θ F = b. Thus given (66) at F, already one of t ↦ Lₜ a and t ↦ Lₐ(Θ Lₜ) must violate (62) on **each** of the chosen history entries. Both take b to a. This is a necessary test in the exact two-class case.
+* At a collision centred at b take G = λz.Fᵈ z. Both axes supplied at every sufficiently large d in [Paired inputs §1](paired-inputs.md#1-keeping-the-input-free) give (66). Any solution of G begins a computable F-history by cycling its d successive iterates in reverse order. Thus under (62) every classifier gives zero at (G,a) for all these d, even if G has infinitely many other solutions.
+* If in addition C(F² z) = F z at free z, postcompose the power axes by C iterated d−1 times. This gives (66) at F whenever F has a binder reduct. Indeed C fixes a and λz.F z = F by reducing F to an abstraction first. A finite count ensures this last hypothesis by [the zero-operator result](../formal/FrontierResearch/Address.lean#L321). No general rule of η-conversion is needed.
+
+Neither existence of (66) at F nor (62) follows here from finite exhaustion. A classifier at (F,a) need not give its value at a power. Even agreement of all classifiers on P still differs from agreement of all classifiers restricted to the single fixed set of F. On that smaller promise a supplied finite exhaustive list itself permits separation by positive proof search.
+
+### 19.2 A failed test with an independent history
+
+Here is why one extra equality can carry no information. Consider the attempted return
+
+    M(pᵢ,Hⱼ Q) = Fᵈ(Hⱼ q)                                              (67)
+
+where M has the open power axes at b and d ≥ 1. The intention was to force a useful q by assigning the first history and the second terminal in different ways. In fact there are a computable F-history pᵢ and a computable family Hⱼ = λu.F(Hⱼ₊₁ u) for which (67) fails simultaneously at **every** Q,q,d,M,i,j of this kind. This holds as soon as F has a different answer a, even with infinitely many fixed classes.
+
+Use independent columns and check certificates for (67) and the axes at stages beyond both indices. Give the ordinary instructions until a first hit. At that hit assign the p terminal a and the H terminal K b. Earlier slots now give a and Hⱼ u = b respectively. The two sides of (67) are a and b, impossible. Thus all instructions continue. For a concrete control use the infinite-count injection of [Closed replacements](closed-replacements.md), with the tagged family and the distinct protected answer there. Its b is the common tagged answer of that construction. The argument for failure is independent of any classifier. This is why (65) uses a **single** history entry in both tests.
