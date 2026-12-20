@@ -60,9 +60,14 @@ where z occurs only inside decorations**. Thus the same display,
 varying only decorations, represents C B₀ for every complete history B.
 
 All Aᵢ are zeros by the [contextual lambda test](route-c-branches.md#proof-of-the-list-requirement)
-applied to shifted histories. At finite count use the
-[bare calls](route-c-readers.md#what-a-finite-count-would-force)
-for H with two distinct normal tags. They have one fixed value b.
+applied to shifted histories. Indeed compare A₀,Aᵢ as starts of
+(Aⱼ) and (Aᵢ₊ⱼ) for the same finite-count H under the identity
+observer. A lambda at Aᵢ would give one at A₀.
+
+At finite count use the [bare calls](route-c-readers.md#what-a-finite-count-would-force)
+for H with two distinct normal tags. Use a **separate** normal
+decoder Q_H with Q_H I = H, independent of the display code Q.
+These calls have one fixed value b.
 Cutting their join at one common depth d ≥ 1 gives W with
 
     W(z,b) = Hᵈ z = W(b,z)  openly.
@@ -70,8 +75,13 @@ Cutting their join at one common depth d ≥ 1 gives W with
 Use b represented by a bare call on each of the two paths from
 C(W(A_d,b)) and C(W(b,A_d)) to a common finished display of E.
 Such paths exist by confluence and cofinality. Mark just this
-b input and its successors. Every surviving mark is a redex with
-two identical normal one-binder halves. In a finished display
+b input and its successors. Initially the mark is a redex Uᵣ
+with two identical normal one-binder halves Pᵣ. There is no step
+strictly inside it. Its root step gives Pᵣ L Q_H r Uᵣ. Mark only
+that last Uᵣ at the next generation. Every exterior step preserves,
+copies or drops whole marks by substitution, since a closed redex
+is neither a binder nor a free variable. This induction permits
+arbitrary wrapping, erasure and duplication by H. In a finished display
 the only redexes outside decorations are D D, J J and Jₜ Jₜ.
 Their halves have at least two leading binders. So every mark
 lies inside a decoration, even when that decoration is arbitrary.
@@ -98,9 +108,14 @@ free locally. This exhausts the other positions.
 
 Hence T(x,y) reduces to a display with no x leaf. The opposite
 lift gives a display with no y leaf. By count invariance the
-first has neither. Filling both with a gives C A₀ up to β, so
-the tag counts are E's. Fill y by b instead. Confluence and
-cofinality give the asserted reduction with n = d+k. The history
+first has neither. Fill (x,y) by (a,b). Substitution changes only
+decorations, and
+
+    T(a,b) = C(W(A_d,b)) = C(Hᵈ A_d) = C A₀,
+
+since Hᵏ b = b. Hence the tag counts are E's. With only y filled
+by b, T(x,b) = C(H^(d+k) x). Confluence and cofinality give the
+asserted reduction with n = d+k. The history
 conclusion follows by substituting Bₙ for z.
 
 In particular, take C to be the identity and A₀ = Xₛ fixed.
