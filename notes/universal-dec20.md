@@ -21,8 +21,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§23–24](#23-the-two-mixed-tests-on-the-proposed-single-list) exclude the classifier at both proposed answers of Meeting prefix. If distinct they force both mixed returns to fail. A new operator realizes this obstruction with infinitely many fixed classes, even after all ordinary choices agree at each positive power.
 * [§§25–26](#25-exact-paths-on-the-two-answers-and-other-histories) determine the symmetric test on the list image and the exact cost through its histories. Use the earlier [Symmetric pins §2](symmetric-pins.md#2-several-paths-at-once) for arbitrary pairs and every symmetric distance.
 * [§§27–28](#27-varying-a-fixed-pair-and-reading-an-intermediate-result) give a test on intermediate results at every factorization of a positive power. A width bound gives genuine fixed answers. One family with a unique periodic class per operator separates the closed and open versions.
+* [§§29–30](#29-varying-the-operator-at-a-zero) test a periodic answer at just one tuple of zeros. For a finite normal skeleton over clean zeros, either a sharp bounded power is constant at free parameters or every specialization has infinitely many genuine fixed classes.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fourteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -2444,3 +2445,143 @@ Each nontrivial block comprises exactly the two displayed classes for one p. Thi
 For the upper bound on width, use [the literal normal generators and cofinal expansions](finite-without-return.md#2-normal-generators). In each finished expansion the old payload occurs once. The other payloads are printed by closed programs. This works unchanged under the outer λ and with free p in the old payload. In a Church tag the data positions are arguments of a bound head, with each data placeholder used once. Expand each nested J in its own old payload by the same prescription. After n+1 insertions there are cofinal stages with just n+1 free occurrences of p. More explicitly start with the unfolded literal abstractions J, abstracting the field letter freshly at each nesting. Each wave advances all the old forest nodes and develops the payloads, using the same recursive advance in the old nested tags. No old tag is applied. This extends a full development by the cited cofinality proof and adds no free p. A larger independently persistent set in any reduct would survive to such a stage. The matching lower bound follows from §28.1. The same lower bound applies to all iterates beginning with Y, which are now **openly** equal to Y.
 
 One can also read the complete word action. Cancel equal initial G letters by joint injectivity. If one word ends first at X(v), the other side can agree only if its next letter is v and its argument is X(v), by (104). Iterate. Thus the only ambiguity of words with a marked terminal parameter is deleting a last letter equal to that terminal, repeatedly. This control has one genuine fixed class per operator. It tests the closed-substitution inference, not the existence of a finite count above one.
+
+## 29. Varying the operator at a zero
+
+**Question.** In §27 we needed a very particular visible use of the parameter in an answer. A parameter may occur under a diverging head, or the answer may be supplied only at one specialization. Can even a **periodic** answer there force a genuine fixed answer everywhere? Sections 29–30 give such a test. It applies to arbitrary closed inputs to the operators. It does not assume a single program giving the answers.
+
+Write H(p) for an operator expression with a finite tuple p of free variables. Allow an empty tuple. Suppose that for **one** closed tuple c, some closed F of finite fixed count, some closed R,L and d ≥ 1, we have
+
+    Fᵈ x = L(R x),             H(c) x = R(L x)           for all closed x. (105)
+
+Thus H(c) itself of finite fixed count suffices. It can also be a positive power of such an operator. There is no requirement on H(t) at other tuples t. Choose any tuple w of closed zeros (terms with no abstraction reduct) and put M = H(w), P = H(c). Use Ω in all coordinates if desired.
+
+Write T for the Lévy–Longo tree, including a binder above divergence. We order by extension and use ∧ for the common part. The same weak-head views and the rule for requests under local binders are described in [Uniform views §5](uniform-views.md#5-the-tree-calculation). Write D₁(A) for the intersection of the images of the finite powers of A on closed β-classes. Choose any fixed X of F and set S = R X. Then L S = X and P S = S.
+
+### 29.1 An exact equality at each depth
+
+For any closed observer C, any n ≥ 0 and any Y in the image of Mⁿ,
+
+    T(C(Mⁿ Ω)) = T(C Y) ∧ T(C(Pⁿ Ω)).                                   (106)
+
+This did not need (105). Indeed write Y = Mⁿ Z. The left tree is below each right tree by monotonicity. Conversely consider any common finite view of the two right trees. In C(H(p)ⁿ y) the view succeeds at (w,Z) and (c,Ω). A successful run cannot consult a supplied zero for a head constructor. Before a first request of p or y the computations coincide. Neither can be first, by the two successful runs. This holds separately for the finitely many requested paths. Thus the view holds with all the names free, including y. It still holds if all the original occurrences receive separate arbitrary inputs. This is the finite-view perpendicularity used in [A125](uniform-views.md#3-the-parameter-family-and-its-times). It makes no claim of common β-reducts of distinct inputs.
+
+### 29.2 Comparing histories at different operators
+
+Assume (105). There is b ≥ 1 such that for all Y in Mᵇ(D₁(M)),
+
+    T(Y) ≤ T(S),           T(Y) = supₙ T(Mⁿ Ω).                          (107)
+
+In particular these conclusions apply to every periodic Y of M, of any positive period. Here is a proof with the two directions of transfer separated.
+
+* Every Z in D₁(M) has tree **compatible** with T(S). For any prescribed finite view of S, [A106](visible-recursion.md#1-two-tests-for-infinity) at X with observer R gives this view at Pⁿ U = R(F^{d(n−1)}(L U)) for every closed U once n is large enough. Write Z = Mⁿ U. Its tree is below that of Pⁿ U. Thus no conflicting finite view can occur. Also T(L Z) and T(X) are compatible since L S = X. One can apply L to a common extension of the trees, or just follow the two finite query records up to any alleged conflict. This uses no definability of the extension.
+* Choose b with d(b−1) at least the bound in [A125, result 1](uniform-views.md#1-results) for F. If Y = Mᵇ Z with Z as above, then
+
+      T(Y) ≤ T(Pᵇ Z) = T(R(F^{d(b−1)}(L Z))) ≤ T(R X).
+
+  The last inclusion uses that result with the compatible input L Z, the fixed point X and observer R. Compatibility alone at the first step would not give inclusion.
+* Such Y belongs to D₁(M). Every finite view of Y now occurs at Pⁿ Ω for all sufficiently large n, by A106 again. Use (106) at the identity observer. The converse holds at **every** n by Y in D₁(M). The trees of Mⁿ Ω increase by monotonicity.
+
+The argument in the last bullet also works at each C by using C after R. In particular each successful view there is eventually forced by every word of the given length in the H(t), on **all** starting terms, by §29.1. The length can depend on the view. No common exponential rate or equality of the terms follows.
+
+### 29.3 How soon a whole finite display is forced
+
+Group a finite string of binders with its variable head and operand list. If there is no such head use bottom. This gives the Böhm tree. It forgets, for example, all h binders in Kʰ Ω. The tree is monotone under substitution of a term with a larger tree into a context. To see this directly, follow a request for a variable head with its binders and arity. On entering a supplied term with a pending stack, first determine its head normal form on fresh names. A genuine failure to reach a variable persists after extra arguments and substitution for those names. Otherwise consume the displayed binders against the pending stack, retaining the remaining binders and looking up the head if supplied. Recurse at requested children with the stored substitutions. As in the weak-head query argument, success uses finitely many answers and is preserved when the same answers are available. This proves also congruence of tree equality. No η-conversion is used.
+
+Let Y be as in (107) and let a be the finite number of variable-headed nodes in its Böhm tree, counting each with its whole binder prefix once. Then **Mᵃ Ω already has that entire Böhm tree**. Indeed each finite Böhm display is a finite weak-head request. Thus the increasing chain of Böhm trees reaches all those nodes by (107). A single equality between successive trees would persist by congruence. Each strict increase adds at least one of the a nodes. This includes a = 0. For B = Mʳ fixing Y, r ≥ 1, the same conclusion holds at Bᵃ Ω. A display obtained there also holds at Bᵃ y for fresh y since Ω supplies no head. Equivalently, for the weak-head tree itself one may count every visible binder separately as well as every variable head and use exactly the same argument.
+
+## 30. A bounded constant power from one periodic answer
+
+Call a closed zero **clean** here if each reduct has a further reduct with no proper closed zero subterm. Examples include Ω and the permanently [waiting programs](binder-return.md#a-waiting-program-with-a-specified-failure-path) there. Such a term has no reduct displaying an application with a zero operator. Otherwise confluence and permanence of that application would prevent cleaning. In particular Ω I is a zero which is not clean.
+
+Assume (105). Suppose M = H(w) has **at least one periodic class** Y with a presentation
+
+    Y = N(v₁,…,vₛ),                                                        (108)
+
+where N(z₁,…,zₛ) is β-normal with just the indicated free occurrences, one per slot, and the vᵢ are closed clean zeros. Repetitions among the actual values are allowed. They need have no connection with the tuple w. Count a variable-headed nodes in the Böhm tree of Y as in §29.3. In N count a bound head only if it is reached without passing down an operand of a slot head. There is no count for a slot head in a. In s count **all** slots, hidden ones included.
+
+**Theorem.** With e = a+s ≥ 1 there is a term D(p) independent of y such that
+
+    H(p)ᵉ y = D(p)                                  with p,y free.         (109)
+
+In particular every H(t) has exactly one closed periodic class. It is fixed, and at w it is Y itself. The bound is independent of the supplied period. The result includes N normal and closed with no slots. Clean values are required only at the indicated answer, not on any of the other inputs to H.
+
+### 30.1 Which slot can a computation copy?
+
+Let B = Mʳ with r ≥ 1 and B Y = Y. Take a common reduct of B N(v) and N(v). On the right only reductions inside the vᵢ are possible. A closed zero cannot supply a binder even when already applied to operands. Advance the s slots separately until all are clean at once, following both histories.
+
+On the left mark just the s input occurrences. Each survivor is a closed zero reduct of its input. It occupies a **whole target slot**. Indeed it cannot be strictly inside one, by cleaning. In the normal skeleton an abstraction cannot be a zero, a local variable or its spine is not closed, and an application headed by a supplied zero has a permanent operand. The latter is impossible for a reduct of a clean value. These cases include proper prefixes of spines under binders.
+
+Replace each input mark by its own variable and skip internal steps. Exterior reductions, including substitutions under local binders, replay. At the endpoint restore each unmarked target slot to its original class. We obtain an open equation
+
+    B N(z) = N(C(z)),                Cᵢ(z) in {vᵢ,z₁,…,zₛ}.               (110)
+
+A copied source and its target have equal β-classes, but equality of classes alone did not choose the projection. All iterates of this equation hold openly.
+
+### 30.2 A hidden projection cannot be the only cycle
+
+Draw i → j for Cᵢ = zⱼ, with no edge at constants. Call a slot visible if its variable is not in an operand of another slot head. It may itself have arbitrarily many operands. After s steps the only surviving variables come from cycle indices. Indeed a path of s edges visits s+1 vertices, so it has already entered a cycle.
+
+Join Bˢ N(z) to N(Cˢ(z)). If the right has a free occurrence, it retains that occurrence at every reduct. Only closed constants at slots can reduce on that side. On the left every free occurrence comes from N. If it came from a hidden position, it began inside an operand of an outermost slot head zₖ. A copy is still inside such an operand. A free head cannot consume the operand, and exterior substitution copies or erases the enclosing application together with it. Internal reductions in an operand cannot move anything outside it. Thus **some input variable from a visible slot survives** at the join. Its index k is on a cycle by the right side. This argument does not count a permanently hidden subterm as a finite observation.
+
+At k let l be the number of operands. Fill every coordinate leading to its cycle by the same Kˡ t with t arbitrary. Fill every other coordinate by its original vᵢ. The whole assignment is fixed by C, using equality of copied source and target classes in (110). Hence the resulting N is fixed by B. At k we read t itself since the l operands there are ignored. The path to k uses only fixed binders and local heads. In fact this gives a closed injection by comparing this path in a common reduct. Already I and K give two periodic points of **M** with conflicting finite views, impossible by (107). Thus after s steps every C-coordinate is constant. This includes the empty tuple. Consequently Bˢ N(z) converts to a closed term, hence reduces to a closed term by confluence.
+
+### 30.3 Removing the entire bottom subtrees
+
+The preceding erasure also works on **all** terms displaying the finite Böhm tree of Y, with arbitrary bodies at bottom positions. Here is why merely reading the same skeleton at the two ends is unnecessary.
+
+In N mark each maximal bottom, including its leading binders. The marked form is
+
+    λu₁…uₕ.zₖ V₁ … Vₗ
+
+at a visible slot. The V may involve the u, enclosing variables and other slots. Follow the reduction of Bˢ N(z) to a closed endpoint. Replace each whole mark by an arbitrary new expression in the local scope. At exterior substitutions update that expression too. Skip internal steps in a mark. At a contraction consuming one of its initial binders keep the residual body marked, with one fewer binder. In the new reading just append the corresponding argument to the replacement. The application is already present and requires **no** contraction in that reading. Keep substitutions and any earlier replacements in that argument. We can discard their separate tracking inside the new mark. Even after the last binder is consumed the old marked body still has free head zₖ and never releases an argument. If a marked piece is copied, keep its current replacement with each copy. When it is erased the whole replacement disappears.
+
+No mark can survive at the closed endpoint. Thus the very same closed endpoint is reachable for every substitution of bodies at the indicated bottom positions, allowing fresh external parameters as well. By §29.3, Bᵃ y displays that tree. It follows that B^{a+s} y is constant at free y.
+
+First this proves that B has a unique fixed class. Since M Y also solves B, we have M Y = Y. **Repeat with r = 1** to obtain the bound a+s for M. Finally follow a reduction of M^{a+s} y to a closed term, marking the supplied w throughout the operator copies. They are closed zeros. Skipping their internal steps restores p at each marked place and cannot introduce y. This gives (109). A constant positive power sends every periodic point to the same value at sufficiently large multiples of its period. The value is fixed by commutation. This proves the theorem on the full closed domain.
+
+### 30.4 The test at two classes and on the full pair promise
+
+Here are three consequences.
+
+1. Suppose H(w) has the one answer (108) at a tuple of zeros. Either (109) holds or **every** H(t) has infinitely many closed fixed classes. In particular two distinct periodic classes at **any one** specialization suffice for infinitude at every specialization. Even failure of (109) at free names suffices. For this use F = H(t) at a putative finite specialization and the trivial factorization.
+2. Under (105), F^{d(e+1)} x = L(H(c)ᵉ(R x)) is constant on closed x. Thus F has a unique fixed class. In particular if F has two distinct fixed classes, exhibiting (108) at just the indicated zero specialization of the reversed factors refutes finiteness. This is a conclusion about F itself, even though its d-th power could in principle have more fixed classes. We do not need to decide which forward iterate of a periodic point to take.
+3. In §27 let G(p)ᵈ agree with L(p) ∘ R(p) on closed inputs at each p, and let H(p) = R(p) ∘ L(p). If one G(c) has finite count, a single answer (108) again suffices. Now **every** G(t) has a unique periodic class, fixed by G(t). Every classifier on all valid fixed pairs has the choice value there. In particular if X(p) is any family of periodic answers at G(p), even without a common period, it suffices that R(p) X(p) have a β-normal form with p free. Take all parameters Ω. Replacing their occurrences in the open normal form by separate slots gives (108), since R(t) transports periods to H(t). Without factors take H = G and test X itself. An open normal form is sufficient, not necessary. No pointwise β-equality has been upgraded to an open one in this argument.
+
+The result can use **different** operators for displaying and refuting constancy. Use Church pairs, first projection D and a fixed clean u. Take
+
+    H(p) x = ⟨D x,p⟩,                   Y = ⟨u,Ω⟩.
+
+Then H(Ω) Y = Y and H(I) distinguishes two constant first entries after every power. Hence all the operators have infinitely many fixed classes, also directly by filling their first entries. In the other direction H(p) x = ⟨p,p⟩ is constant. The requirement of a zero substitution for the first test cannot be dropped. For H(p) x = p x, at p = I every normal term works, whereas H(K I) is constant. The same family tests cleanness. At p = Ω every fixed answer has just a bottom Böhm tree, since Y = Ω Y. Thus asking merely for an answer with a finite tree at a zero would also give the wrong conclusion.
+
+### 30.5 Both counts in the bound are sharp
+
+For **every** a,s ≥ 0 with a+s > 0 there is an example with w = Ω where exactly a+s steps are needed for a constant power. We give the formulas because counting only the visible slots would miss an unbounded delay.
+
+For s ≥ 2 put m = s−1 and let
+
+    c t = λx₁…xₘ.t I x₁ … xₘ₋₁.
+
+Thus cⁱ t reduces to λx₁…xₘ.t Iⁱ x₁ … xₘ₋ᵢ for 1 ≤ i ≤ m, with i copies of I. Until i = m the first supplied argument survives at the variable head t. At i = m it disappears. Use the following final field, with a term A and a function Z, under fresh t.
+
+    V(A,Z) = λt.p A t                                 if s = 1
+    V(A,Z) = λt.p A (t (Z (c t)))                     if s ≥ 2.
+
+First take a ≥ 1. Put k = a−1 and n = k+1 if s > 0, n = k otherwise. For n > 0 let πᵢ be the i-th n-place selector, indexed from 1. With u local write
+
+    P₀(y) = y u (Kⁿ u),                  Pᵢ(y) = y u πᵢ  (1 ≤ i ≤ n),
+    H(p) y = λu g.g P₀(y) … Pₖ₋₁(y) [V(Pₖ(y),Pₙ(y))].                    (111)
+
+There are exactly k entries before the brackets. Include the bracketed field only for s > 0. If n = 0 use H(p) y = I.
+
+For n > 0, P₀ applied to a first output reduces to u, and Pᵢ for 1 ≤ i ≤ k reads the preceding Pᵢ₋₁ on the previous input. Hence Pₖ(H(p)^j y) becomes u at j = k+1. At j = k it is P₀(y). If s = 0 this same computation for the last field gives a constant at k+1 steps and the last unknown P₀(y) after k steps. The case n = 0 is immediate.
+
+For s > 0 the final field starts with Pₖ of the preceding input. For s ≥ 2 each further reading through Z consumes one more output and advances t by c. After s layers the next Z disappears. At H(p)^{k+1+s} y all s copies of Pₖ therefore reduce to u. One step earlier the deepest gives P₀(y). The s = 1 formula uses just that field. With p = Ω the normal skeleton of the result has the bound head g with k further visible heads u and exactly s slots, all but the first hidden. After replacing their heads by Ω every remaining redex contracts to itself. Thus the two closed inputs K² I and K² K give distinct results at the preceding power, by the retained P₀(y).
+
+For a = 0 use H(p) y = p when s = 1, and otherwise
+
+    H(p) y = λt.p (t (y (c t))).
+
+For s ≥ 2 the same c calculation ends the recursion after s layers. One step earlier the last y applied to c^{s−1} t still occurs under a variable head. For s = 1 the previous power is the identity. K I and K K distinguish the results at Ω in either case. In all examples the constant value solves the original equation and is the only periodic class.
+
+**Limit.** At exact two, no instance of (105) can admit even the single (108). The new obligation is to produce such a zero specialization, or to treat non-clean bottom fields. A finite count together with two fixed classes has not been ruled out for unrestricted F.
