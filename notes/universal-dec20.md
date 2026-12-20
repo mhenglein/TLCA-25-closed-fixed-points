@@ -40,7 +40,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§75–76](#75-a-single-infinite-control-with-the-same-interval-test) realize the second alternative with genuine extra fixed points as well. A closed injection encodes all operator and input pairs with the exact fixedness test. Even classifiers defined just on the whole receiving row cannot split the successes.
 * [§§77–79](#77-fixed-answers-with-no-joint-replacement-even-after-changing-representatives) disprove the same joint replacement with a directed opening that skips full development. A single infinite operator has an exact calculus for paths between a sequence of its true answers. Any prescribed finite list of seed types must occur inside the late terminal calls themselves.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+* [§§80–85](#80-a-printer-carrying-an-arbitrary-injective-state-update) give a recognizable copy of all operator and solution pairs on one fixed row. A second example has a single solution recognized among all periodic answers and isolated from every varying computable family of solutions. One program satisfies both axes on all periodic inputs, but a single computable history prevents any such program there. The restriction on cofinally missing subterms still holds.
+
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-nine auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -5256,3 +5258,243 @@ Consequently **no representative of any Aₖ with k > 0 can satisfy (232)** for 
 Even changing the representation of the problem by a retraction has a limitation. Suppose closed E,T give T(E X) = X at just S,Aₖ,A₂ₖ. If a new operator G fixes E S and E Aₖ, it cannot have both (232) at E Aₖ and a seed for E S disjoint as in §72.1. Otherwise in (234) at G take C to be identity and the second program to be E after D₁ᵏ after T. Feed E of the same argument to both inputs of the joint program and apply T. This gives the forbidden step of (254). No intertwining on unrelated inputs, and not even fixedness of E A₂ₖ, is needed.
 
 **Limit for finite exhaustion.** The very D₁ used here maps all closed inputs to fixed points and is nonconstant. At finite count that is excluded by A073. Thus this obstruction defeats the proposed general replacement rule under its weaker structural premises, while leaving an argument using finiteness itself open. One can now ask whether all persistent seed intersections in (255) have to arise from such a map into genuine solutions. The implication would require more than hidden dependence of a fixed input on a tag.
+
+## 80. A printer carrying an arbitrary injective state update
+
+**Question left by §79.** Must that obstruction disappear at a fixed point which cannot belong to **any** varying computable family of actual solutions? We give a negative answer. The obstruction in §84 survives even though one joint program works on **all periodic inputs**. Section 83 also gives a stronger test of [the classifier question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152). One fixed row contains a recognizable copy of the whole problem, including a way to extend every computable classifier of the original pairs to this row. On changing the domain back to all operator and solution pairs, the entire copy receives the choice label. Neither example has finite count.
+
+### 80.1 The program
+
+Let G be any closed term injective on closed β-classes. For §82 assume in addition that every periodic point of G has a binder reduct. The two applications use [C010](../research/claims/C010.md), where every image has one. We use **one** list and a new terminal. Use I,J,C,K of §23.1, with J = λu v.u v. Write
+
+    D = λd c p q y.c J I I I (c J C K I d p q (d d c p q) y),
+    Hᵣ(p,q,t,x,v) = p p q r t (r x) v,         Tᵣ(p,q,t) = q p q r t,
+    Bₑ(p,q)[x] = λr.r e p q (Hᵣ(p,q,t₀,x,Tᵣ(p,q,t₀))),
+    A = λe p q h y.Bₑ(p,q)[h(G y)].
+
+Here r is fresh. The index t₀ and successor are as in §23.2. Take the normal Church tree Q of (C I I I (K I I)) R with R the [forward SKI compilation](../formal/FrontierResearch/Generator.lean#L52) of A. Use the [two traversals](return-components.md#1-a-return-that-reads-every-part-of-its-code). Put
+
+    F(p,q) = λx.B_D(p,q)[x],             W(p,q,y) = D D Q p q y.
+    W(p,q,y) →* B_D(p,q)[W(p,q,G y)].                                        (256)
+
+The reduction is open at p,q,y. Reduce the first traversal to I and decode the second to A **before** supplying D,p,q,D D Q p q,y. Keep y untouched. We install p = f,q = g below, then suppress these parameters and write B[x] for the literal installed field. In particular
+
+    F W(G y) = W(y).                                                      (257)
+
+The three rigid fields D,f,g outside the list are intentional. D will track successive activations. All three will force the normal data when deciding whether a given spelling can reach the terminal. There is no occurrence of Q required in f,g.
+
+### 80.2 The default class and a separate infinite family
+
+Use exactly the normal generators of [Nested cuts §1](nested-cuts.md#1-the-list-and-the-new-terminal) with the following new front and back prints. Use (233) with
+
+    R₀ = λx h.h f g x,                Q₀ = λp q x.B_D(p,q)[x].
+
+Write V(u) = λv l h.h(v v u R₀ Q₀) and b(u) = V(u) V(u) u R₀ Q₀. Every b(u) is fixed. Put S = b(I). At free p,q before installation use p,q in place of f,g, renaming binders to keep these free. At **every** index the front is
+
+    (t I) V(I) V(I) I R₀ Q₀.
+
+Use E(t), Y(t) and the selector with the six dummy arguments of §75.1 for the back. Inside its two thunks use, respectively,
+
+    (t I) V(E(t)) V(E(t)) E(t) R₀ Q₀,
+    Y(t) F(p,q).
+
+Here V(E(t)) denotes the **literal abstraction** with E(t) inserted, with no applied constructor. It is normal at free p,q,t. In particular there is no β-redex inside either generator. At indices 2j,2j+1 this gives b(uⱼ),Yⱼ F for the respective enumerations in §75.1, including divergent uⱼ. The front gives S. Opposite expansions at the same address give F b(uⱼ) = F S = S and F(Yⱼ F) = S. Fixedness of b(u) and [the successor calculation](closed-choices.md#2-why-the-tests-can-be-repeated) of §75.2 give
+
+    b(u) = S for every closed u,     Y F = S for every Y passing (81).     (258)
+
+In particular every pointwise closed choice at every positive power gives S. The three rigid fields do not affect any stage or wrapper calculation of §23.2. Every old wrapper survives once, every added value is S and F is injective on all closed classes. A value different from S is again called nondefault.
+
+A display of depth n follows n finished fields by one selected wrapper at each, ending at a prescribed literal term by forward reduction as in §24.3. The following terminals will be used separately,
+
+    W(y),                N(x) = L L f g x,        L = λl p q x.B_D(p,q)[l l p q x].
+
+The letters x,y may stand for arbitrary open terms. Neither terminal has a display from S. Here and below we mean **no such display to any label at any depth**.
+
+* Include all b(u), all productive specializations in §23.6 and all raw sources in the exclusion. For b(u) the weak head path of §73.1 has at most four operands. At four it starts with V(u), with exactly three initial binders, whereas L has five. The distinct numbers persist since the respective bodies have rigid variable heads. For a guard there are five additional operands until it exposes V. At exactly five the first operand is V, which cannot reach D by the same binder count. During selection there are at least six additional operands until the dummy path, where the first operand at four or five is I. The remaining alternative is productive. These checks use the substitution arguments in §75.1. Earlier work inside an index or print goes in the suffix.
+* For a productive specialization mark each supplied list body as in §23.6. An entire such body can never supply a binder. All proper application prefixes of either terminal and the terminals themselves can. Their remaining data outside x,y are normal. Thus any surviving mark is inside a label. Replacing each supplied F by λx r.r D f g (v r x) gives a path to a terminal with a possibly changed label. This contradicts the first field with permanent head v at its last argument. Both terminals have first fields with the infinite stage head there. This settles depth zero without assuming any separation.
+* At positive minimum depth use [exact factorization](../research/claims/C019.md) to the first binder. For b(u) that binder is the literal field at b(u), for a productive specialization the next specialization is productive, and the raw choices lead to those same cases. An old slot or a new print would therefore give a shorter display from the excluded collection.
+
+The openings of W(y) in (256) and of N(x) to B[N(x)] give cofinal waves as in §24.2. First develop the label as well. All other initial work at each terminal is its one self-application. On the old fields finish a full development using the six-step and four-step blocks, preserving the specified old slot. Thus a join with either terminal continues to a display of the same kind, at arbitrarily large depth. In particular neither **class** can be S, even after closing local names arbitrarily. At N the only possible four-operand stop is the initial one. Its first field has the literal old call, and there is no display from a print. Induction on depth therefore shows that every display from N(x) to N(x′) has x = x′ in β. Continuing a join gives injectivity. Hence the total number of closed fixed classes of F is **countably infinite**, regardless of the periodic points of G.
+
+## 81. Recovering the input kept in a recursive call
+
+One cannot read y from the first weak head binder of W(y). Decoding may stop at a binder before reaching the literal body in (256). Also a copy of D D in a later terminal could conceivably have come from **inside y**. We prove
+
+    W(x) →* display of depth n ending in W(y)    implies    y = Gⁿ x.      (259)
+
+The equation holds in β with all local names left free. The right binder of the terminal D D descends from the right binder of the starting D D. This second conclusion concerns the actual path, including early openings.
+
+### 81.1 Two consecutive tags
+
+For the proof alone allow closed atoms dⱼ, j ≥ 0, all read as D D. Decorate every binder by a natural key and an extra term at the binder's **outer** scope. Rename, substitute and reduce also in these decorations. On contraction discard the consumed binder's decoration. Use key 0 and any fixed closed decoration for plain binders. Give the atoms the rules
+
+    dⱼ → λc p q y.c J I I I (c J C K I D[j+1,y] p q (dⱼ₊₁ c p q) y).
+
+D[k,t] has just its outermost binder decorated with key k and extra term t, with ordinary body. These are finite proof labels. Erasure gives one β-step at D D. Every ordinary reduction from an erasure lifts. A visible atom erases to an application with a single internal redex at its root, so no redex can cross it as an already available abstraction. Outside the atoms use ordinary substitution, including in the extra terms.
+
+This enlarged reduction is confluent. In the parallel triangle take the indicated closed right side at an atom and develop both parts of a decorated binder. The application case with an initial binder has the usual substituted body as development, dropping that binder's decoration. Parallel substitution holds by induction since every atom rule is closed and the new binder component just uses the outside substitution. The triangle gives the diamond and then confluence. A [temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) verifies confluence for arbitrary such closed rules and preservation by erasure given a parallel step per rule. The choice of rules, lifting and the argument below are ordinary.
+
+Start W(x) with d₀ at the initial D D, everything else plain. Take n+2 canonical openings in this calculus. At the two levels just beyond n, the rigid D tags have keys **n+1 and n+2**, and the first carries the state Gⁿ x up to erasure and β. Indeed (256) can decode A before it receives the arguments. It then uses the supplied tag once at the rigid position, and passes the next atom to the old call. One may leave all existing fields alone for this comparison.
+
+Lift the proposed path in (259). From its final terminal take two more openings by that same prescribed route, then join with the preceding decorated calculation. At each of the n+2 levels the selected slot is forced in a common completion. To see this, erase and use §23.2. The endpoints W are nondefault at **every** closing. A value in the image of F has at most one nondefault slot and every old wrapper persists. Apply the comparison from the outside in. All completions can take place on the same decorated term by lifting, and the prefix r D f g preserves the tag binder and key. The comparison can be made with local names free, since any competing selection would persist after closing.
+
+At the lifted terminal there are just two possibilities.
+
+* Its head D D is an atom dⱼ. The two keys read j+1 and j+2. Thus j = n, and comparison of the extra terms on the first D gives y = Gⁿ x by erasure.
+* Its head is an ordinary application. No atom can occur visibly inside either normal D or Q,f,g. Open that application by ordinary substitution. The first tag now receives **the outer binder of the passive D**. The new self-application consists of two copies of that same passive D. Thus the next tag receives the very same key. This is impossible even if the state argument contains arbitrarily many atoms and the passive D already has a nonzero key.
+
+This proves (259). A mark in the hidden decoration cannot enter the ordinary term by reduction. A visible atom comes either from an earlier visible copy or from the displayed atom rule. At the latter its right D comes from the second d in d d c p q in the active half, filled with the previous right D. Thus tracing back follows that right binder. In a continuation starting at a displayed terminal under exterior fields one simply starts the marking there. Its wrapper with permanent head r cannot import code. The same argument applies to its entire interior, including a state with local names. No assumption that the recursive call waits for its code argument is needed.
+
+### 81.2 Exact reflection
+
+Compare W(x),W(y) at closed inputs by continuing any join to a display using the waves on the first side. Apply (259) on both arms at its **same** depth. Cancellation through G proves that W is injective. Together with (257) and injectivity of F this gives, for all closed x,y and h ≥ 0,
+
+    Fʰ W(x) = W(y)    iff    x = Gʰ y.                                   (260)
+
+In particular every return time is preserved, with direction reversed on cycles. Also W(x) lies in every iterated image of F, with computable history W(Gⁱ x). At a fixed state z all its cofinal openings have end calls equal to W(z). The terms give (220) by keeping the terminal site free. In each wave the exterior is developed as in §68, then one new B is inserted there. Thus this fixed point passes the simultaneous erasure tests (221).
+
+## 82. Detecting the entire image on the periodic promise
+
+Assume now also the binder condition on G in §80.1. There is a partial computable β-invariant bit, total at every closed spelling X periodic under F, with
+
+    χ(X) = 1   iff   X = W(y) for some closed y.                          (261)
+
+No witness of periodicity, representative of y or test of inequivalence is supplied. We give the details that change from §24.3.
+
+Find a period s > 0 by search. A periodic spelling may have local names left free in a conversion to a closed periodic term. By comparison with B at the periodic predecessor, every payload of a finished field of a periodic spelling is periodic. At a nondefault value exactly one is nondefault and it equals the predecessor, including with local names free. At S all are S.
+
+A forward display of depth d to some W(y) now implies X = Fᵈ W(y₀) after closing the local names arbitrarily in y. All selections must follow nondefault slots by §80.2. Cancel Fᵈ to get periodicity at W(y₀), then use (260). Taking k ≥ 0 with k+d a multiple of s gives X = W(Gᵏ y₀). Conversely (261)'s right side gives displays at every sufficiently late wave by §80.2, including from every reduct. In particular the promise used for each descent is available on *both* sides of the decision.
+
+### 82.1 The root test with an arbitrary last operand
+
+Decide existence of a display of depth zero from a periodic spelling. Run weak head to the first binder, known to exist. At each stop with a binder and **five** pending operands, test the operator and first four operands for forward reductions to D,D,Q,f,g respectively. Leave the last operand completely free. This suffices by exact factorization. For each normal target check weak heads recursively at abstractions and at variable heads with their arities, running siblings in parallel. A finite mismatch rejects the stop, full agreement accepts. If neither happened, by finiteness the spelling would reach the indicated call with disjoint stalled holes in those five pieces. At its own local names a stall has no weak head form. Substitution cannot change this, since an infinite weak head run never reaches a variable head.
+
+Close ambient names arbitrarily. We exclude every such damaged call.
+
+1. A binder is necessary at the call. The two traversals demand all of Q and of their supplied J,I,I,I and J,C,K,I, by the [prefix calculation](return-components.md#which-cuts-stop-the-program). The all-I traversal visits all subtrees as operators. The second prefix C I I I (K I I) forces the supplied combinators. Every enclosing application prefix down to those traversals is needed as well. A stall demanded there precludes any binder. Afterward take the forward decoding to A before supplying the five arguments, allowing damage in these arguments.
+2. The first three arguments must reach D,f,g. Indeed the field has rigid head r, so comparison at a periodic point with B on its predecessor forces the three normal tags. This checks the entire initially passive D and both installed generators, as well as the three sites supplying them. Use the occurrence of d in the **tag position** here. A stall in the passive D cannot be excused by looking only at the part of D that acts.
+3. The resulting old payload is periodic. Its operator comes from d d c p q. Any damage at an application prefix there or at the first d blocks the next activation. Damage at c blocks the traversal. Damage at the second d,p,q fails the next tag check. Thus this operator is intact and the old payload is W(G v), where v is the argument at the **internal y site** of the active D after substitution.
+4. By (260), G v is periodic. Injectivity of G implies v is periodic, so v has a binder reduct. This excludes the last possible stall at that internal y. No condition was placed on the spelling of the external operand for this decision.
+
+Thus every stop terminates. Step 4 is essential to the argument. If the update simply discarded its state, damage at that occurrence could be invisible forever.
+
+### 82.2 A computable depth and the selected edge
+
+Use the two comparisons in §24.3. Find forward paths
+
+    X →* U,        X →* s finished levels ending at U,        U →* Z ←* B²ˢ[U].
+
+Indeed compare X with Bˢ[X], finish and follow the s original wrappers. U is a closed reduct of X. For the last comparison use periodicity at U. Give U separate preorder numbers. In the ordered histories of [Splitting heads](splitting-heads.md#4-computing-the-depth-bound) let K ≥ 1 bound the sizes of all binder words contracted on U →* Z, counting the contents of brackets too. Use (86) for the finite budget M.
+
+Suppose χ(X) = 1 and d is the minimum display depth at U, with arbitrary final state. Every display from Z has depth at least d+2s. The original 2s binders on the right cannot be the terminal application and every selected wrapper there must be old. Project U →* Z across a minimum display. In that display's terminal both of the following contractions are forced.
+
+* Its D D must fire. Work inside the state still leaves a permitted terminal.
+* Some copy of the new recursive D D must fire. Otherwise at its creation under the waiting binders replace it by a fresh z. This replays the projection since that application has only one internal redex and no exterior binder before it contracts. Join openly with the computation of (256) giving B[z Q f g (G y)]. Its old slot persists. Restore D D in that slot, allowing any further reduct of the last argument. This gives depth d+1 from Z, still too short.
+
+The first contraction bounds the active binder word by K. The second includes the original passive binder word through the first d in d d c p q, so bounds it too. Apply the [old operand argument](splitting-heads.md#getting-an-old-operand-edge) as in [Seed recognition §3](seed-recognition.md#3-finding-an-original-edge-within-a-bounded-search). It yields U →* V in at most 2K individual steps with a depth d display whose right edge into the passive D descends intact from V. The argument uses only those two binder roots. Each projected step on a different singleton binder can change the last argument without losing the display.
+
+Append this path and display to both copies of U. Join the displays with equal additive labels from X, then continue the common term to a finished display of depth at least d+s. The old chains agree up to the shorter length by nondefault uniqueness. Use (259) separately on each continuation to trace the same final passive binder to the earlier passive binders, regardless of copies hidden in the states. Give unit widths to the first d+s selected wrapper edges and zero elsewhere. On the longer arm all units go to those old edges. On the shorter arm s units collect on the terminal operand edge, the **only** right edge on the terminal path to that binder. None goes into y. That edge is intact back to V. Above it the two copies of V have the same widths of total d, translated by s. A width greater than s would cross its translate by [noncrossing](gate-intervals.md#1-noncrossing-without-a-normal-form). Hence d ≤ s r(V) ≤ M, with r as in (86).
+
+### 82.3 Spending the budget
+
+Start at U. On a failed root test with positive budget, take a finished comparison to B at the periodic predecessor. Choose the early payload of the specified original slot, as in [Nested cuts §4](nested-cuts.md#4-all-earlier-operands-at-once). Pass to it and lower the budget by one. At zero use only the root test.
+
+For precision, factor the path to that field at the first binder and rigid head, the six-operand stage stops, the four-operand bare tails and the permanent applications splitting nonempty tails. Expose the wrappers at r with one operand. Keep the payloads at these stops. The nonpayload data normalize independently to the indicated field. In particular the chosen early payload equals the predecessor.
+
+Here is why a positive display of depth h at a yes input gives one of depth h−1 at that payload. Move the prescribed head steps first across the display as in the cited proof. The field binder can be taken first by weak head factorization. The subsequent steps are in pieces without a binder reduct under a permanent name. A surviving head step still lies on their operator spine until taken. It cannot hit the terminal D D, since every ancestor up its left spine up to and including W(y) admits a binder, then the path meets a right edge at a wrapper. Work in y is harmless. Complete exterior blocks, retaining the display.
+
+At the resulting early stops mark the **whole** selected r Y. It can be treated as an inert unary constructor allowing steps inside Y. The permanent r is never substituted. Join the independent completion and the competing display with this mark. On the prescribed side the unique nondefault wrapper of the first field retains the mark. On the competing side the same wrapper is selected in the common completion. It must have been marked already at that display. Its application root persists, and a mark inside a payload cannot move to that root. Thus its payload there is a reduct of Y, before any further opening needed for the join. This argument needs no normalization bound inside the arbitrary label.
+
+Conversely each accepted route gives a real display by completing the other pieces independently. Thus the search terminates and proves (261). On a hit one can recover the unique closed β-class of the state by enumerating conversions to W(y). This is an external procedure. It gives no closed decoder.
+
+## 83. All pairs recognized inside one fixed row
+
+Write π₁,π₂ for the projections of Church pairs, and take G to be the [C010 lift](../research/claims/C010.md) of
+
+    U(t) = ⟨π₁ t, (π₁ t)(π₂ t)⟩.
+
+Use its actual closed construction with π₁(G z) = U(π₁ z) for every closed z. All its images are pairs. For each r let
+
+    t(r) = Θ(λv.π₂(G⟨r,v⟩)),        T(l,x) = W(⟨⟨l,x⟩,t(⟨l,x⟩)⟩).
+
+Here Θ is an ordinary fixed point combinator. T is a closed injection on all pairs by §81.2. It satisfies
+
+    F T(l,x) = T(l,x)    iff    l x = x.                                 (262)
+
+Indeed the second component of G⟨r,t(r)⟩ already agrees, and its first is U(r). Apply (260) and project the indicated r. This is a fixedness test, without an assertion about all return times for this particular t(r).
+
+Every fixed answer with χ = 1 is one of the successes in (262). By (260) its state is G-fixed. Its first projection r is U-fixed, hence a pair with l x = x. By uniqueness of the periodic lift its state is ⟨r,t(r)⟩. It follows that **every computable β-invariant integer classifier on the promise of all genuine operator and solution pairs extends along T to a classifier on the entire fixed row of F**. Use §82, answer zero on a miss and search for (262) and a proof of its success on a hit. This recovers the equivalence classes of both inputs uniquely. In contrast, in §76 every such row classifier agrees at all the encoded successes. A closed decoder here would also be too strong. Even on the two valid pairs (I,I),(I,K), recovering the second component would distinguish by different normal forms. At each W supply its first field by (256) and mask the whole list body. No such mask can survive in a normal form or supply an exterior binder. A normal result therefore replays at the other input.
+
+**On all pairs as domain.** For either application of §80, let Gᵐ y = y, m > 0. For every closed p,
+
+    (F(p,g))ᵐ W(p,g,y) = W(p,g,y)
+
+by (256) with q = g. The power operator here is λx.(F(p,g))ᵐ x, or at m = 1 one may use F(p,g) directly. Vary p from f to a six-argument constant returning I. Then F(p,g) becomes constant, since the list body ignores x and the three tags are independent of x. Thus any computable β-invariant classifier on **all** valid pairs has the choice value at this power and W(y), by [the waiting argument](marked-answers.md#2-what-a-classifier-can-see). It has that value at S too by §80.2. In particular not even the bit separating these two fixed answers extends to that domain. This holds simultaneously for all successes in (262). No finite-count assumption or closed equality oracle enters the comparison.
+
+## 84. Mandatory intersections at an isolated fixed answer
+
+We now choose G differently. For every periodic input one and the same program will satisfy the two axes below. A single computable history rules out **every** proposed joint program as soon as the axes include it. This separates the history question from the periodic one even at an answer isolated by (261).
+
+### 84.1 One periodic state
+
+Take a closed ν identifying exactly the members of the one block consisting of all closed terms equal to ⟨l,x⟩ with x periodic under l. More precisely, ν u = ν v iff u = v or both belong to the block. The set is β-saturated and computably enumerable by positive conversion proofs with a positive period. Apply the same [partition theorem](../sources/README.md#one-injective-transformation) used in C010. This choice is independent of the final F. Take G to be the C010 lift of the constant operator with value
+
+    c₀ = ⟨I,ν(⟨I,I⟩)⟩.
+
+Thus π₁(G v) = c₀ for every v. Its only periodic class is fixed, say z₀ = ⟨c₀,t₀′⟩. Set
+
+    a = W(z₀),       ρ(u) = ⟨I,ν(⟨F,u⟩)⟩,       D′(u) = W(⟨ρ(u),t₀′⟩).
+
+By (260) and (261), χ separates a from **every other periodic class**, including S. In particular every total computable β-invariant map on closed terms taking values among F-periodic classes and hitting a is constant up to β. Compose with χ and apply the waiting argument. This includes every closed program into fixed points hitting a, even with several inputs by varying one coordinate at a time. The conclusion is about maps through this answer. The operator still has infinitely many answers elsewhere.
+
+For all closed u, D′(u) is in every iterated image of F and
+
+    D′(u) = a   iff   D′(u) is periodic   iff   u is periodic under F.     (263)
+
+Indeed a periodic output has the unique periodic state, and ρ(u) = c₀ tests precisely the designated block. Thus the closed program D′ hits a on **all** periodic inputs yet can vary on histories.
+
+### 84.2 A single bad history
+
+Put z = ⟨⟨K,I⟩,t₀′⟩ and Yᵢ = W(Gⁱ z) for i ≥ 0. Then F Yᵢ₊₁ = Yᵢ. No Yᵢ is periodic by (260), injectivity of G and the first projection of z. Nor can any forward iterate of Yᵢ be periodic by injectivity of F. For all i,m,h ≥ 0,
+
+    D′(Fᵐ Yᵢ) ≠ Fʰ Yᵢ.                                                   (264)
+
+In fact write z′ = ⟨ρ(Fᵐ Yᵢ),t₀′⟩. Its first projection differs from c₀ by (263) and differs from π₁ z by I ≠ K. For h ≤ i equality would give z′ = Gⁱ⁻ʰ z. For h > i it would give z = Gʰ⁻ⁱ z′ by (260). Both are impossible.
+
+For any n,m ≥ 0 consider the two axes
+
+    L(x,S) = Fⁿ x,                  L(a,y) = D′(Fᵐ y).                   (265)
+
+The closed L(x,y) = Fⁿ x works for **all x and all periodic y**. Yet for each i there is no closed L even just at the two tests (S,S) and (a,Yᵢ).
+
+Suppose it works. At (a,Yᵢ) take a display to W(z′). Spell the inputs B[a], B[Yᵢ₊₁] and mark their whole list bodies. Apply §23.3 with three rigid tags. The stage and tail tests are unchanged. A surviving mark in the terminal can only lie inside its last argument. If no selected whole stage was marked, replay with S in both places to get a display from S to some W(v), impossible by §80.2. Otherwise at the first such stage the argument test gives R = r, so the field there has the class of **the corresponding input**, either a or Yᵢ. Both are nondefault. At length h to this field the output has an h-step preimage. Hence it is Fʰ a or Fʰ Yᵢ by §23.2. The first is excluded by (263), the second by (264). This does not depend on computable detection of the reason for the failure.
+
+In particular the history implication (62) can fail with C = D′ and b = S even when its conclusion is true for **every periodic input**. The example also rules out repairing (265) by extra forward powers on both inputs. At the second test even applying an arbitrary extra power to the proposed output and asking for equality still fails. For that variant cancel the extra power using a history of W(z′) from (257). The same two exclusions then hold, since equality of the earlier output with an iterate of either input implies equality of its advanced value with a further iterate.
+
+### 84.3 At every late successful opening
+
+Take (255) for this a. Such displays occur cofinally by §81.2, with all state labels representing z₀. At every sufficiently late such opening the designated calls collectively contain every prescribed finite list of seeds from (233) with the specified R₀,Q₀ and normal tags. Indeed join a to D′(b(t)) by (258),(263) and track the seed marks on that side. If disjoint from the designated sites, §72.2 replaces these sites and the marks to give (265) at some powers, contrary to §84.2. A proper subterm of a seed is normal. Join the finitely many cuts before continuing as in §79.
+
+Consequently no spelling of a has (232) at any positive power. This answers the last question of §79 negatively even allowing computable families into **periodic** answers. In contrast to (250) for the earlier example, we have used no literal return to the unchanged state. We have neither excluded such a literal return here nor used an assumption of finite exhaustion.
+
+## 85. The observation restriction still holds here
+
+Check the [additional finite-count test on intermediate answers](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7893154029). Use D₁ = ⋂ₙ im Fⁿ. In both examples of §§83–84, **for every closed H and X in D₁**, if H X misses even one closed M cofinally, then
+
+    H(Fᵏ z) = H X   with z free, for every sufficiently large k.           (266)
+
+Here missing means every reduct can reach a further reduct containing no reduct of M as a subterm, even under a binder. Thus the defect of (265) is compatible with the full observation restriction through arbitrary intermediate values. The argument is a short application of [Delayed names §1](delayed-names.md#1-a-fixed-point-outside-all-classes-missing-a-payload) using (258) directly. It needs no change to the printer.
+
+First for X = S spell S as b(M), using **this very M** as tag. Follow the seed V(M) V(M) from that side up to a common reduction extended to miss all reducts of M. On any survival its two halves have tags reducts of M. They can differ, but activation takes both next halves from the second, and R₀,Q₀ are normal. All survivors would therefore retain such a reduct. With none left, the replacement of §72.2 gives (266). It reads a generation j seed as λl h.h(Fᵏ⁻ʲ⁻¹ z), ignoring the internal steps in either tag. We choose k above all generations used. This also works with extra free names on the outside.
+
+Next use b(I) = b(K) = S with two **different normal** tags. A common reduction gives, for some p, a closed program A with
+
+    A(x,S) = Fᵖ x,                      A(S,y) = Fᵖ y
+
+openly. Indeed the seed marks can neither overlap nor coincide since every proper subterm is normal and the seeds differ. Use §72.2 on the two seed sets. The choice of M played no part in this comparison.
+
+Write X = Fᵖ q with q in D₁. This is possible by injectivity, taking and cancelling p steps in preimages of depth p+j for every j. For large enough k the first argument of this section gives H A(q,Fᵏ y) = H X = H A(Fᵏ x,q) openly in the indicated variables. Choose v with q = Fᵏ v **after** k is fixed. Then H A(Fᵏ x,Fᵏ y) equals H X with either variable alone set to v. By [perpendicularity for an exact closed value](depth-observations.md#2-which-predicates-work) it does so openly. Fill y by S to get (266) at p+k, then substitute further powers.
+
+Apply this to each change of one D₁ input to another inside a context. An output missing M cofinally has the very same β-class on the other side by (266) and a deep enough preimage. The argument works in either direction, so the same class continues along any finite chain, including after applying any common context. This is precisely the observation conclusion for the compatible equivalence generated by D₁. Here D₁ = ⋂ₙ Fⁿ(D₁) by injectivity.
+
+**Limit.** None of §§80–85 uses a bound on the number of solutions. They rule out forcing the joint law from isolation at a, all periodic tests, all the stated tag and choice equalities and this observation restriction, even together. To use finite exhaustion it remains necessary to exploit a restriction involving the other solutions or a different test of the histories. In §84, for example, F has other fixed answers even though (261) detects exactly one. A finite-count argument could try to force an additional return by varying one of those other answers. No construction here asserts that the original two-name program has a third answer.
