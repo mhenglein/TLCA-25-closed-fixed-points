@@ -42,8 +42,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§80–85](#80-a-printer-carrying-an-arbitrary-injective-state-update) give a recognizable copy of all operator and solution pairs on one fixed row. A second example has a single solution recognized among all periodic answers and isolated from every varying computable family of solutions. One program satisfies both axes on all periodic inputs, but a single computable history prevents any such program there. The restriction on cofinally missing subterms still holds.
 * [§§86–90](#86-preserving-the-whole-count-while-making-the-history-implication-fail) preserve the full periodic action of an arbitrary operator. In the resulting injection, (62) fails at every fixed answer. The two tests in (65) can fail on **all** aperiodic inputs even with the open first axis and every successful periodic entry unchanged. The construction preserves any finite fixed count that occurs.
 * [§§91–93](#91-keeping-both-open-axes-by-counting-the-intervening-blanks) preserve **both** open axes, their exponent, the first projection and every periodic success at periodic pairs. Both mixed tests can still fail on all aperiodic inputs. All full-promise classifiers agree across these presentations at each corresponding lift, irrespective of the chosen second field.
+* [§§94–95](#94-a-single-classifier-unchanged-by-every-number-of-pair-lifts) give one nonconstant classifier unchanged by arbitrarily many pair lifts. A fixedness proof bounds both the search for a recursive call and the depth of the successful projection. Positive answers force infinitely many classes.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-two auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -5844,3 +5845,114 @@ For every lift in §§86–92 and [C010](../research/claims/C010.md), the same a
 * A projection identity does not entail uniqueness. Set f = K I and H = λz.⟨I,π₂ z⟩. Every ⟨I,u⟩ is fixed, including at arbitrary unsolvable u. Thus one must justify the identification of A at the selected endpoint. The example itself has constant label on that family.
 
 Consequently a separator after the lift would give a separator before it, even with no effective way of selecting the auxiliary field. The converse would require control of the range of D on classifiers. An assertion about an arbitrary single-row classifier, such as the positive searches in the exact two case, still supplies no classifier on P. For the mixed-return argument the next question is whether a successful connection to a choice can be built at T(f) itself, where there is no longer a second-field obstruction.
+
+## 94. A single classifier unchanged by every number of pair lifts
+
+The operator D from §93 raises a concrete question. Can a nonconstant computable test on the **whole** promise survive the lift even once? We obtain one with Dℓ = ℓ. Thus even arbitrarily deep lifting need not destroy a distinction. This leaves open whether a distinction is possible at a finite row.
+
+### 94.1 The value and its limits
+
+Let K = λu v.u, write [Z]ⱼ = Z K … K with j selectors, and take a fresh free y. For m ≥ 0 use the following test on (G,X) in P.
+
+1. For each 0 ≤ j < m, [G y]ⱼ has a reduct λs.s A B. Both fields may contain y and s.
+2. For some k ≥ 1 the following holds **openly**, with arbitrary final operands.
+
+       [G y]ₘ =β [y]ₘ T₁ … Tₖ.                                         (290)
+
+3. [X]ₘ has a binder reduct.
+
+Write ℓₘ = k on success and 0 otherwise. At m = 0 this is §15. At most one depth can succeed. At that depth the free head precludes the pair shape required by any deeper success. All tests and the value of k are β-invariant by confluence. Set ℓ equal to the unique positive value if there is one, and 0 otherwise.
+
+**Theorem for review.** The functions ℓₘ are uniformly partial computable, total on P. So is ℓ itself, with no depth supplied. For the lift (287),
+
+    Dℓₘ₊₁ = ℓₘ,             Dℓ₀ = 0,              Dℓ = ℓ.                 (291)
+
+For the shift, [T(f) y]ⱼ₊₁ =β [f(y K)]ⱼ and [E x]ⱼ₊₁ =β [x]ⱼ. Replacing a fresh w by y K makes no redex and reflects the requested heads. Every reduction lifts since this normal term has a rigid free head and cannot supply a binder. At head w the substitution adds exactly the first K. At a requested K in the remaining positions, reduction to the closed normal K reflects back since no inserted y can be in the result. This proves the equalities, including failure cases. In particular ℓ = 1 on (λy.y y,I) and all its iterated lifts. By (289) the same ℓ works across the unique-fibre lifts there, including compositions of any finite length.
+
+**Why this does not decide the two-class case.** Even (290) alone forces infinitely many fixed classes. This implication permits k = 0 as well. Indeed every [Gʰ y]ₘ for h ≥ 1 has head y with at least the same m leading K arguments, by substitution and (290). Suppose two different tagged points of §5.3 collide at S. Take its open axes M(u,S) = Gᵈ u and M(S,v) = Gᵈ v. At [M(u,S)]ₘ and [M(S,v)]ₘ request their respective free heads, full arities and just the first m operands as **complete normal K's**. The finite cut of [§5.3](#53-cutting-a-tagged-fixed-point-in-the-extra-rules), here for pure β, replaces S by Gⁿ y in the first and Gⁿ x in the second at one large n. Now fill u by Gⁿ x and v by Gⁿ y. Both terms are [M(Gⁿ x,Gⁿ y)]ₘ. The preserved initial K's allow the next use of the iterated equation, so this term has incompatible heads x and y. Thus the entire tagged sequence is pairwise distinct. In particular every ℓₘ and ℓ vanishes on every finite row. Their common value on choices is zero by §19 and a constant row.
+
+### 94.2 How the machine sees the guards
+
+Use the unshared machine of §15.1 and the notation
+
+    Z = [X]ₘ,        S₀ = [G X]ₘ,       S₀ =β Z.
+
+At first ask only for the two open conditions. Test each pair by reaching a binder, then its variable with two operands. Use the actual outside K at each stage but stop just before its lookup to check the variable and the number of new operands. Equivalently run the body with that binder rigid and keep the later outside arguments separate. If the test passes, take the lookup, run K and proceed. Stop on the first free head y after the m stages. Check its arity, then check the initial m closures Cᵢ(y) for K in order. For each require two binders followed by the first bound variable with zero arguments. No η is used.
+
+These trials are forced along the real calculation of S₀ if they succeed. The details matter for this use of the actual run.
+
+* Through the first y the earlier trials follow the computation before entering X. Up to observing a binder one can reserve the waiting outer arguments, since the isolated run does not use them. In checking its body the variable for the supplied K is kept rigid just until that lookup. A different use gives a mismatch.
+* Upon reaching y, X receives the original closures Cᵢ(X) followed by k more. For i from 1 to m, provided the preceding closures have passed, X applied to those i−1 arguments has a pair head by condition 1 and G X =β X. Therefore it really enters the next supplied closure with two operands before using any later frame. To see this, reserve that frame up to the binder, and run the body with the variable rigid until its first head lookup. The arity there is two by confluence. Repeated uses of earlier arguments need no time estimate of their own.
+* Successful checking of Cᵢ(y) follows this part of the actual run up to the lookup of its first bound variable. The open check keeps y and the two names rigid. In particular it finishes before using any filling of a free y in this closure. Environments saved at pushes are retained. At a different rigid head the open test fails straight away.
+
+At every requested stage divergence before a required head would persist under the fillings and extra stack. Thus if Z is **already known** to have a binder, all these tests finish up to the first failure, since S₀ also has a binder. Otherwise we need a bound on successful open trials. If they all pass we have
+
+    Z =β Z T₁[X/y] … Tₖ[X/y].
+
+The [§15 algorithm](#156-the-algorithm-on-p) at (λv.v T₁[X/y] … Tₖ[X/y], Z), with v fresh, then decides condition 3. This invocation is on a proved fixed pair. The proof of termination of the open trials is the remaining issue.
+
+## 95. Bounding the projected trials and the depth
+
+### 95.1 Transporting visits around a square
+
+An ordinary parallel β round can contract any subset of the current redexes, taking selected inner steps first. A redex created at a previously ineligible root has to wait. We need the diamond with **ordered inverse words** and with the same number of rounds on the opposite sides.
+
+Give each node a word of positions, initially its own singleton. To substitute for a variable prefix its word to the root word of the inserted copy. To contract a redex prefix the application word and then the binder word to the resulting root. Other labels stay. Write pre(w,T) for prefixing just the root. These are exactly the inverse words of §15.1 by induction over an inside-first script.
+
+Parallel reduction on such labelled terms has the diamond. Indeed repeated prefixes concatenate in order. Renaming and substitution commute with pre, and the usual composition of substitutions holds, with the variable case supplied by concatenation. Thus a parallel step survives pre, and parallel reduction in a body and in all the fillings gives one parallel reduction after substitution. In the root case of the latter assertion, commute substitution with prefixing and use composition under the binder. Now compare two parallel steps by induction. If both keep the root, join the subtrees. If both contract, join body and operand separately, substitute at the joins and prefix the same two words. If one contracts and the other retains, use the joined body and operand under that same prefix. One path uses parallel substitution and the other takes the root with its substeps. This covers erasure and copying. Temporary Lean checked this labelled diamond, with the scope recorded in the [author checks](../reviews/universal-dec20.md).
+
+Tile rectangles with these squares, allowing identities. At a meeting term every node then carries the **same word**, not merely the same last position. In particular, expanding any finite prefix of visits through either path gives the same length in the original run.
+
+### 95.2 Projecting a hypothetical success
+
+Find an arbitrary finite join X →* R ←* G X. Append m untouched selectors and write
+
+    A₀ : Z →* [R]ₘ,       C₀ : S₀ →* [R]ₘ.
+
+Let n count the elementary steps on C₀, and M_C the maximum length of a C₀ inverse word. Suppose the answer at this m is positive. Use the following reduction P₀ on S₀. Work first with y free. Expose each λs.s A B in turn, contract with the next K, then expose the final y with its m+k operands. Reduce its initial m operands to literal K's. Fill y by X throughout without taking any step in that inserted X. Suppress the substitution in the notation Tᵢ. Project C₀ around P₀ by §95.1.
+
+    S₀       ─── P₀ ──→   Z T₁ … Tₖ
+    │                      │
+    C₀                     C′   (at most n parallel rounds)
+    ↓                      ↓
+    [R]ₘ     ─── D′ ──→   V.                                            (292)
+
+There is a choice of this rectangle in which all the original exterior selectors of [R]ₘ are used before the first surviving visit in V. Here and below this refers to the first call through the variable of each K.
+
+To ensure this, leave the unused selectors outside the square construction. At each stage project through the exposure of λs.s A B first. Any remaining n rounds from this shape act only inside the two arguments. The opposite term has the same rigid shape. Use the next literal K on **both** sides and contract the three spine steps on both. The n rounds continue in the selected field after substitution. Equality of labels follows by parallel substitution, with the prefix laws for those three steps. Equivalently, at each of those steps choose the root against a retained root with reductions only in the fields. The step using K's first variable deletes that lookup into the prefix of the first subsequent visit. Repeat, then project the remaining steps normally. This proves the stated ordering, even if a field uses s again.
+
+On the upper route each initial Cᵢ was normalized with y free. The first use of the resulting i-th K in the Z of Z T₁ … Tₖ expands to include the check of the corresponding closure in §94.2. In detail, before normalizing the Cᵢ, the exposed spine gives the original saved arguments with substitutions performed. One may take the exposures by head evaluation, temporarily under a binder for its rigid test. Reversing those steps reintroduces the machine lookups at their original positions. Within an operand, expansion through normalization to K restores all visits up through the first lookup of its bound variable. That lookup survives at the bare variable of K. Exterior arguments cannot have been used before this point in its isolated two-binder test. This is why the last **lookup**, not just arrival at a selector, is included in (292).
+
+### 95.3 A computable budget at fixed m
+
+List all scripts B of at most n parallel rounds from Z, with targets U. There are finitely many and each has a computable inside-first realization. If any U is a binder, use the known-binder procedure of §94.2. Otherwise, under the hypothetical success, C′ cannot have contracted an application on the exterior k-spine. Its first such contraction would require a binder reduct of Z after fewer than n rounds. Thus
+
+    V = U V₁ … Vₖ
+
+with a listed B on Z. Let A be A₀ followed by D′. Apply [§§15.3–5](#153-two-readings-of-a-copy) to B and A at this head U. With notation there, a expands the initial k pushes by A. Let v u be the prefix of the isolated run of U **through** its first changing visit u. Write D₀ for tree depth of U in edges and M for the largest inverse word length on B. Using b₀ = M and bᵢ₊₁ = M(bᵢ+1),
+
+    |a| ≤ |a L(v u)| < |B(v u)| ≤ M(|v|+1) ≤ b_{D₀+1}.                  (293)
+
+The first change exists because Z has a binder. By the construction of D′, a already contains the last exterior K lookup of Z if m > 0. In particular B(v u) passes this same event in the run of Z.
+
+Expand the initial k pushes of V and the prefix v u back to S₀ on the lower route. Its length at [R]ₘ is at most |a L(v u)| since expansion by A₀ only adds visits. Hence length at S₀ is at most M_C b_{D₀+1}. By the labelled rectangle this is also the length on the upper route. There the expansion by C′ includes the k pushes and B(v u) inside the indicated Z, before expansion by P₀. By §95.2 this reaches every required open trial. With no selectors the same reasoning includes the opening through entry into X, or one may use §15 directly.
+
+Consequently one can allow each open trial M_C times the maximum b_{D₀+1} over the list, plus one visit for reporting a rigid stop. An overrun returns 0 since it rules out a positive answer. This particular timeout is justified by (293). The separate caps in the experiment have no such status. On completing the open trials use §94.2. This proves uniform computability at prescribed m.
+
+### 95.4 A bound before m is specified
+
+The depth D₀ in (293) appears to grow with m. The initial selectors responsible for this growth have **already been popped** at the cut in (46).
+
+Use the same unprojected join and suppose m > n. Put r = m−n. Each parallel round can take at most one of the initial selector applications on the spine, since only the innermost one still present could be a redex at the start of the round. No step is internal to a literal K. Hence no listed U is a binder, and each B is an unchanged tail of r selector applications around
+
+    B* : [X]ₙ ⇒ … ⇒ U*          (at most n rounds).
+
+Its maximum length M is that of B*. The extra nodes all have singleton inverse words. The changing visit u must be in U* by (46), since its B word has length greater than one. In particular v contains at least the r initial pushes.
+
+At the cut t = |a L(v)| the original m selector frames have all been popped, by the last lookup in a. Every unmatched push of B(v) stays unmatched up to t because the intervening d in (46) has nonnegative prefixes. Thus **none** of the initial r pushes is pending after v in U. They have singleton expansions and would otherwise be among these unmatched pushes. On the lexical path to u, each of the initial r left edges consequently contributes zero in the proof of (48). All further edges lie in U*. We have h ≤ k depth(U*), so the proof of (49) gives
+
+    m−n ≤ |v| ≤ b_{depth(U*)}.                                          (294)
+
+Enumerate just the finite list from [X]ₙ and add n to the maximum right side of (294). Testing all depths up to this number suffices. This works also for the empty script n = 0. The computed bound can change with the supplied spelling or join. The resulting function cannot, by its description in §94.1.
+
+**Remaining issue.** A nonconstant solution of Dℓ = ℓ need not detect anything beyond an observable recursive call. The test used the positive surplus k to force a change of order. It proves no separation at two solutions with the same finite observations. Nor does it yet give a preimage under D for an arbitrary classifier.
