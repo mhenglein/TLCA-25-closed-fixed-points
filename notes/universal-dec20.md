@@ -26,8 +26,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§33–34](#33-a-test-which-allows-every-closed-term-inside-each-hole) allow every closed term to occur inside a diverging field. Two periodic terms differing at selected fields force the input to be the head, with no condition on their other branches.
 * [§§35–37](#35-a-single-occurrence-in-an-arbitrary-bottom-equation) use arbitrary fields of a finite weak-head tree. A second answer forces changes at one repeated coordinate, arbitrarily deep under diverging subterms. An injective singleton can require exponentially many copies to change together.
 * [§§38–40](#38-eliminating-a-block-while-keeping-both-answers) either reduce a two-answer system of at least two equations or force all conditional selections to agree on one answer. In an infinite control every such selection misses a whole family with the choice label, even allowing eventual periods and arbitrary diagonal presentations.
+* [§§41–44](#41-simultaneous-agreement-on-every-proper-block) realize that agreement for every proper block at once. The choice value itself belongs to a closed injection into genuine solutions. Every other fixed tuple leaves infinitely many solutions at every proper frozen block, only one of which returns to that tuple.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventeen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -2937,6 +2938,8 @@ In particular T itself has a periodic answer with one bottom, a nonconstant powe
 
 ## 38. Eliminating a block while keeping both answers
 
+**Prior work.** [Selector comparisons](selector-comparisons.md#what-fixing-one-argument-can-miss) and [Selector blocks §6](selector-blocks.md#6-what-the-smallest-finite-count-would-require) already give the disjoint-block argument and the common singleton at a minimum count for a single diagonal operation. The following is its vector version for unrelated rows, with the count on frozen subsystems, the syntax qualification and the application to (129). The new control for agreement is in §§41–44.
+
 **The obstacle.** Solving one row of (129) after freezing the other entries need not solve any of the other rows. Can we solve that row *as a function of* the others and then substitute? There is a necessary consistency condition even for different such functions on different blocks. It gives a dichotomy at exactly two answers. Sections 39–40 test the stronger conjecture that a missed answer must have a different classifier value.
 
 Take m ≥ 2 closed equations on closed β-classes
@@ -3104,3 +3107,275 @@ Suppose P(Ω) = Xⱼ(t), and take the join to a finished tree of §39.2. This ti
 At the terminal we therefore get Xⱼ(t″) for some closed t″, by normality of D and the prefix test in §39.2. At every further depth along that path its k-child is a zero. Take any required depth from §40.2 beyond the terminal. This contradicts the required I and proves (141).
 
 **Limit.** Even the simultaneous failures at all proper blocks, positive powers and diagonal presentations do not justify separating the missed answers (139) by a computable invariant on all valid pairs. There are infinitely many solutions here. In §38 the stronger second alternative requires *agreement* of all selections on one answer in addition to a missed answer. Neither that agreement nor an example of finite nontrivial count follows from (141).
+
+## 41. Simultaneous agreement on every proper block
+
+**Can the agreement in §38.1 itself force the missing return?** It cannot by itself. The following stronger control also applies to the common-output formulation of [Selector blocks §6](selector-blocks.md#6-what-the-smallest-finite-count-would-require). It is separate from §§39–40. The new point is simultaneous control of the full problem, **every** uniform selection, and the fixed-row classifiers. Here we do not impose (140) on arbitrary other presentations.
+
+For every m ≥ 2 there is one closed system of m fields and its packed operator G with these properties.
+
+1. All solutions consist of fields with one binder and a body having no weak head form. There is a fixed tuple a. All closed programs giving an eventually repeating orbit for every operator take the value a at G, and likewise for each positive power.
+2. For any nonempty proper block, every closed selection (133) keeps **just a**. At the outside entries of any periodic answer, even programs promising only eventual repetition at every outside input reach the corresponding part of a in at most max(1, 2s−2) steps on that block, where s is the block size. The bound does not involve the promised periods or entry times.
+3. Nevertheless the full system and **each** such block frozen at any other fixed answer have countably infinitely many genuine fixed classes. For every r ≥ 1 each of these maps admits a closed injection of r-tuples of arbitrary closed classes into its rth-power fixed set, with the map acting by rotation. The all-I tuple goes to the very answer in 1 or 2. In particular every computable β-invariant classifier even just on that **one power's fixed row** gives the same value throughout the injection.
+4. Even for periodic answers of different periods, agreement on the indicated observation at **one** coordinate forces equality on the full system. The example does not take a product of independent fixed sets.
+
+This uses the [two tests for closed choices](closed-choices.md), the [strict comparison of C021](../research/claims/C021.md#a-bound-for-individual-joins), and self-reference as in §9.3. Related controls include [the injection through the choice value](binary-spellings.md) and [gates with selected arguments](selector-feedback.md). Here a zero absorbs either input of a binary operation, and every other output determines both entries. The fields hide an operator and a datum at two different applications of a single term. Varying the operator independently at the boundary of a block is essential.
+
+### 41.1 An exact last argument
+
+Use Ω = (λx.x x)(λx.x x), V = Ω Ω and W(t) = Ω (Ω t). As usual both Ω and V are zeros with only self-steps. In particular application of either cancels an argument.
+
+Suppose M(f) →* Ω B(f) with f free. There is a term b(f) →* B(f) such that for **every** closed h and every actual reduction
+
+    M(h) →* L R                with L having no binder reduct,
+
+we have b(h) →* R. The stronger hypothesis that L is literally Ω is unnecessary.
+
+Indeed by [exact weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284) the open reduction has a weak head prefix to P b, with P →* Ω and b →* B. At h the prefix specializes, and P(h) has no binder reduct. Factor the given closed reduction too, obtaining a weak head stop Q c with Q →* L and c →* R. By confluence Q has no binder reduct. The deterministic prefixes are comparable. After the earlier stop the last operand stays literally unchanged, since the operator can never consume it. Thus c is the very b(h). The statement also holds with any target operator that stays without a binder reduct after all substitutions. See the [temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) of this step.
+
+Use two types of passing expressions z(f), allowed no other free variables. In each case require eventual repetition of z(h) at h = Ω and h = V under the corresponding map
+
+    plain        x ↦ h x,
+    wrapped      x ↦ W(h x).                                               (142)
+
+Equivalently they return from the beginning, since these four maps are injective. Periods can differ. Both sets of expressions are enumerable by finite positive tests. At each type the test is nonempty by the usual fixed point program. For the plain test, z(f) weak head reduces to f q(f) with q passing the same test.
+
+For the wrapped test there is a reduction
+
+    z(f) →* Ω (Ω (f q(f)))                                                  (143)
+
+with q passing the wrapped test. Indeed at Ω take a join with the application given by a positive return. This gives Ω (Ω (Ω R)) as a reduct. Lift it, marking the supplied Ω. Each of the three Ω heads stays Ω or becomes f. Its normal halves cannot contain a mark, and no mark covers an enclosing application. Testing V in that same reduction and comparing with Ω (Ω (V S)) by cancellation forces precisely the last head to be f. At both original tests cancel one application of the map in the return equation to get the same period for q.
+
+We need an exact endpoint version of (143). Apply the last-argument assertion twice, first at the outer Ω, then to its open operand reducing to Ω (f q(f)). The second open operand reduces to f q(f), so its weak head steps reach f q₀(f) for q₀ convertible to q. Thus for any closed H = λx.L[x] where L[x] starts with a binder,
+
+    z(H) →* Ω (Ω R),  R a literal binder     ⇒    L[q₀(H)] →* R.          (144)
+
+Indeed the second open operand at H reduces to R by the two assertions. Its weak head steps reach L[q₀(H)], so the abstraction endpoint factors through this binder, as in §9.2. The new q₀ still passes. A reduction to some endpoint convertible to R would not give the size decrease used below.
+
+### 41.2 The operations and the equations
+
+Write C(u) = λs.s u. Use the **literal** J° of §9.1 whose list we specify in §42. All definitions below are syntax templates at its parameter E. Use ordinary Church pairs ⟨p,x⟩, and the following binary operation and constant.
+
+    Hₚ = λz.C(J°(⟨p,z⟩)),       B(p,x) = W(Hₚ x),       k = W(C(J°(I))).  (145)
+
+In particular the extra binder C is present *inside* W. We need it for (144). Denote a field, its two test arguments and its observed datum by
+
+    [d,h] = λl.Ω (l d h),       b = λd h.d,       c(x) = λd h.h x,
+    data(U) = U b.
+
+Thus data([d,h]) = Ω d and [d,h] c(x) = Ω (h x). The enclosing Ω cannot be projected away by application. The test at c(x) uses the fresh local l in the body, without asking the field to return a binder after l.
+
+Take indices modulo m. On arbitrary closed U₁,…,Uₘ define the simultaneous update and its packed map by
+
+    Rᵢ(U) = [Uᵢ₊₁ c(data(Uᵢ)), H_{data(Uᵢ)}],
+    G z = ⟨R₁(U), …, Rₘ(U)⟩                  where Uᵢ = z πᵢ.              (146)
+
+The packing and πᵢ use length m. Write dᵢ(z) = data(z πᵢ). At a fixed tuple the observed entries xᵢ satisfy
+
+    xᵢ = B(xᵢ₊₁,xᵢ),       Uᵢ = [Ω (H_{xᵢ₊₁} xᵢ), H_{xᵢ}].               (147)
+
+Conversely any such data solution gives exactly that fixed tuple. These are full equalities of closed terms, using the whole field on the right in (146). No η-principle or inverse on field data is used.
+
+## 42. The absorbing value and the two tests
+
+First define labels and one more finite template. For each r ≥ 1 let gᵣ be the literal program
+
+    gᵣ = λv.⟨v π₂, …, v πᵣ, v π₁⟩,
+
+using length r also at r = 1. Thus it shifts the entries left. Let fst,snd denote the two projections of a pair. Take one common label update S and write
+
+    S l = ⟨fst l, (fst l)(snd l)⟩,       Lᵣ(v) = ⟨gᵣ,⟨v₁,…,vᵣ⟩⟩,
+    oᵣ = Lᵣ(I,…,I).
+
+Call these Lᵣ(v) *labels*. S rotates them and S oᵣ = oᵣ. Each Lᵣ is injective in all entries. The gᵣ are pairwise distinct by the arities at the bound tuple head in their normal forms, so labels of different lengths cannot coincide. A label is ordinary if some entry differs from I. All its iterates differ from all oᵣ. We need no test recognizing an ordinary label.
+
+For any closed A write
+
+    D_A = λd l.J°(⟨A d l, W(C(d d (S l)))⟩),
+    X_A(l) = W(C(D_A D_A l)).                                              (148)
+
+In particular X_A(l) = B(A D_A l, X_A(S l)). The weak head steps of the internal call D_A D_A l expose **exactly** J° with this input pair and no reduction required in either entry.
+
+### 42.1 A finite list program
+
+Use index zero and ordinary successors as in §9.3. The partner index program constantly returns zero. Use I at zero. At the other indices list the following pairs of terms, meaning that **each entire Church pair on a line** is one input linked to I. The variables p,v,A range over all closed terms, r ≥ 1, and i,j over the m coordinates independently.
+
+    ⟨k,v⟩
+    ⟨p,z(Hₚ)⟩                          z passes wrapped
+    ⟨dᵢ(z(G)), dⱼ(w(G))⟩               z,w pass plain
+    ⟨p,X_A(oᵣ)⟩.                                                           (149)
+
+List the second and third lines by finite certificates of the corresponding (142). We specify their literal implementation because the proof below uses individual reductions. At the appropriate indices present z(h) as (Y t) h, for a program Y whose output on index t represents a certified abstraction λf.z(f) up to β. Thus (Y t) f itself passes the test with f free. Use the same convention for w. The arbitrary closed data in (149) can likewise be applications of interpreters to the index. For oᵣ use a program returning the indicated label up to β. All four syntactic templates allow these unevaluated arguments.
+
+More explicitly with e in place of E form Hₚ, k, G, D_A literally as above. Let E = Θ(λe t.M(e,t)), using the literal unroll of §9.3. M has a selector on t applied to I and the four **actual templates** (149) at e,t. On a number the selector reduces on free branch variables to the appropriate variable, hence reaches it by weak head steps without extra arguments. Use independent enumerations of all finite certificates, inputs and indices, with valid fallbacks at invalid codes. Thus every required instance occurs up to β. On the literal indices, including the unevaluated partner applications, the weak head prefix of a listed term goes to I or to the chosen **literal pair**, with E itself installed. No recursive expansion of E is needed to write M. In particular both ends of any link before this prefix are applications.
+
+### 42.2 Consequences of the links
+
+For any plain z(f), let z₁,z₂ denote the successive passing tails in §41.1. We have
+
+    dᵢ(z(G)) = B(dᵢ₊₁(z₂(G)), dᵢ(z₁(G))).                                (150)
+
+For later use the **literal weak head stops** matter. Put x = dᵢ(z₁(G)) and y = dᵢ₊₁(z₂(G)). The calculation first reaches
+
+    Ω (b ((z₁(G) πᵢ₊₁) c(x)) Hₓ).
+
+The argument to this Ω, taken on its own, weak head reduces to
+
+    Ω (c(x) ((z₂(G) πᵢ₊₂) c(y)) H_y).
+
+Indeed b chooses its first input, then (146) at the next field gives this second stop. Again start at the **argument** of Ω. Now c(x) uses its second input, giving H_y x and reaching its C binder. Neither selection takes place by weak head steps under the surrounding Ω. The two applications of §41.1 allow us to resume at the two arguments separately.
+
+Now apply the links in the following order.
+
+* Every wrapped z gives z(Hₚ) = k at every closed p. Indeed by (143) this is B(p,q(Hₚ)) and the **successor** q passes, so the second line of (149) applies. Taking a wrapped choice by ordinary recursion shows B(p,k) = k. Also B(k,v) = k by the first line.
+* For plain z all dᵢ(z(G)) equal k by (150) and the third line. Unfold z and its next tail in (146). The actual field values are all
+
+      a₀ = [Ω (Hₖ k), Hₖ],                    a = ⟨a₀,…,a₀⟩.                 (151)
+
+  Thus z(G) = a. Conversely a is fixed by (147). If Y h gives an eventual period for every operator h, it passes the plain tests. So does Y(λx.hʳ x) at each r ≥ 1. This proves the whole-operator assertion of §41, for literal powers λx.Gʳ x.
+* For every A and r, X_A(oᵣ) = k. Indeed S oᵣ = oᵣ and the last line of (149) applies to the pair in (148) at p = A D_A oᵣ.
+
+It follows that the **exact** kernel of the binary operation is
+
+    B(p,x) = k    iff    p = k or x = k,
+    B(p,x) = B(q,y) ≠ k    implies    p = q and x = y.                    (152)
+
+In fact on the quotient the listed pairs comprise exactly all Church pairs with a k entry. Each was accounted for above, and every ⟨p,k⟩ occurs up to β by wrapped choice. I is not a Church pair by its bound head with zero arguments. So [C021](../research/claims/C021.md) gives one block with I and precisely these pairs, leaving all other pairs separate. W and C are injective. This proves (152) without assuming anything about which other terms or solutions exist.
+
+## 43. Separation from all four kinds of entries
+
+The kernel does not suffice for separation. For example a contractive implementation of the corresponding rule could erase the distinction being sought, as in [A149](congruence-feedback.md#4-what-the-guard-excludes). Use the actual spellings in §42.
+
+Use two kinds of A in (148).
+
+    A* = λd l.W(C(d d (S (S l)))),
+    Aₚ = λd l.p                                   for any closed p ≠ k.
+
+Write X(l) and Xₚ(l) respectively. Thus
+
+    X(l) = B(X(S² l), X(S l)),             Xₚ(l) = B(p, Xₚ(S l)).          (153)
+
+**Claim.** At every ordinary label both outputs differ from k. Each of X and, separately, each Xₚ is injective on the labels of any one length, including oᵣ.
+
+### 43.1 The comparison
+
+Call X_A(l) on the left protected when l equals an ordinary label and A is one of the two kinds just specified. Allow arbitrary spellings of the label argument, keeping D_A literal. Exclude common reducts of a protected term with any of
+
+1. k,
+2. z(Hₚ) at any p with z passing wrapped,
+3. dᵢ(z(G)) with z passing plain,
+4. X_{A′}(u) for arbitrary closed A′ when Sⁿ l ≠ Sⁿ u for every n ≥ 0.
+
+Here u in the fourth comparison need not be a label. In particular it can be any spelling of oᵣ, with any possibly different r. Comparisons 2 and 3 refer to actual substitution into the passing open expressions. They are not defined by arbitrary β-conversion of their spellings.
+
+Suppose one comparison possible. Use an endpoint of minimum size among them all, with size the number of syntax nodes. Strip the two permanent Ω heads of the protected term, leaving a C binder. In case 2 use (144). In case 3 use the two actual stops after (150), with the exact last-argument property of §41.1, then factor at the binder of H. In cases 1 and 4 the same two Ω heads were already present. Comparing the two C binders at the common endpoint gives a strictly smaller endpoint, at the internal call D_A D_A l on the left.
+
+In case 4, before supplying the last argument on either side the endpoint would still be an application with last argument a reduct of that argument. Once supplied the term is a binder. Indeed the weak head prefix at D_A D_A gives λl.J°(…), so every abstraction reduct of this prefix still has that inner binder. Two pending calls cannot meet, by l ≠ u. In cases 1–3 the other term at this comparison already starts with the literal J° binder after the factorizations. We therefore have a common reduct of literal J° terms with inputs
+
+    P = ⟨A D_A l, X_A(S l)⟩
+
+and, respectively,
+
+    I,
+    ⟨p,q₀(Hₚ)⟩,
+    ⟨dᵢ₊₁(z₂(G)), dᵢ(z₁(G))⟩,
+    ⟨A′ D_{A′} u, X_{A′}(S u)⟩.                                         (154)
+
+This uses weak head factorization on both supplied calls, including all earlier work done under the l binder.
+
+### 43.2 The first change
+
+Apply the smaller-join path of §9.1 from P to the other input. The literal P is a binder and no literal list end is. Thus there is a join with a strictly smaller endpoint to a listed term or the other input. If the two inputs happen to be literally identical, the same conclusion requires care. For I this is impossible. In case 4 literal identity of second entries would imply S l = S u, excluded. In cases 2 and 3 we can also rule out literal identity, as follows.
+
+* In case 2, q₀(Hₚ) cannot literally be Ω (Ω (C(t))) for any t. Indeed Hₚ starts with **two** binders, so no substituted Hₚ can be either normal half of either Ω, or the single C binder, or an enclosing application. Hence q₀(Ω) would still have two Ω heads followed by a binder. Its wrapped test at Ω instead gives two Ω heads followed by a zero. Cancellation contradicts this. Here q₀ itself need not start with an application taking Hₚ as last argument.
+* In case 3 the argument dᵢ(z₁(G)) is an application with last operand b, whereas X_A(S l) has a last operand beginning with Ω applied to C. These cannot be identical.
+
+The resulting smaller join to I is impossible by its head arity. For a pair in (154), go to its second entry. This is another excluded comparison since q₀ and z₁ pass their tests, the left label is now S l, and in case 4 unequal labels stay different after any further simultaneous shifts.
+
+For a join to a listed term factor to its literal selected branch as in §42.1, since P is a binder. I is again impossible. Inspect the four lines in order.
+
+* At ⟨k,v⟩ we have a smaller join of A D_A l with k. For Aₚ this contradicts p ≠ k. For A* this gives the very same endpoint from X_A(S² l). Indeed before l is supplied the immediate operator reaches a binder, and no such operator can reduce to the rigid Ω at the head of a reduct of k. Factor the reduction of A* D_A to its binder, then substitute the last argument. The corresponding body is exactly X_A(S² l). Thus we get a smaller comparison of type 1.
+* On the second line the join at the second entry is a smaller comparison of type 2. The passing expression uses the actual, possibly unevaluated index with f free.
+* On the third line read the second entry, giving type 3 with the second displayed program.
+* On the fourth line read the second entry again. Every simultaneous shift keeps the left label ordinary and the right equal to the special label oᵣ. This is type 4.
+
+Each case contradicts minimality. This proves the exclusions. By §42.2 each X_A(oᵣ) equals k. Two distinct labels of a fixed length stay distinct under all simultaneous shifts since rotation is invertible. This proves the injectivity claim, including comparisons with the all-I entry.
+
+In particular the **true** scalar operator x ↦ B(x,x) already has an injection of closed classes through k at r = 1. For fixed p ≠ k the operator x ↦ B(p,x) does too, by Xₚ. At p = k it is constantly k. On the diagonal at higher periods the two arguments in (153) can differ. Its first equality alone does not make X(l) periodic under x ↦ B(x,x). The system below supplies exactly the needed two argument times.
+
+## 44. Closing the cycle and freezing arbitrary blocks
+
+### 44.1 Actual periods
+
+At a periodic point of G index the periodic states by all integers n. Each is a packed tuple. Put xᵢ(n) = data(Uᵢ(n)). Applying (146) twice gives
+
+    xᵢ(n) = B(xᵢ₊₁(n−2), xᵢ(n−1)),
+    Uᵢ(n) = [Ω (H_{xᵢ₊₁(n−2)} xᵢ(n−1)), H_{xᵢ(n−1)}].                    (155)
+
+If any xᵢ(n) = k it stays k forwards by (152) and hence everywhere at i by periodicity. The preceding coordinate now also has datum k everywhere. Going around the cycle forces (151) at all times. In every other case each ordered pair on the right of the first equality is recovered uniquely up to β from its left side by (152).
+
+In particular compare any two periodic states with one common observed entry xᵢ at time zero. Either both are a or their xᵢ agree at all earlier times by the second input in (155). Their xᵢ₊₁ agree at all times ≤ −2. Continue around the cycle and then use a common period to recover *all* times. The second equation gives equality of the full states. This is reflection of equality, without a closed decoding program.
+
+For a label l put the same following field in each of the m positions of a tuple Q(l).
+
+    [Ω (H_{X(S² l)} X(S l)), H_{X(S l)}].
+
+The datum is X(l) by (153), and a direct substitution gives
+
+    G Q(S l) = Q(l).                                                        (156)
+
+Taking l = Lᵣ(v) proves the claimed injection by §43. On its image G acts by the inverse rotation, including at every tuple of smaller period dividing r. The all-I tuple gives a. For each r ≥ 2 there are infinitely many different orbits of **least** period r by using one non-I entry, for instance one arbitrary closed zero among I's. The r = 1 result alone proves the full fixed count, by countability of closed syntax.
+
+### 44.2 The boundary test
+
+Fix a nonempty proper active block of size s. Take any closed list T of programs of the outside fields giving an eventually periodic starting list for the active update at every closed outside input. A boundary index i is active with i+1 outside. Hold the other outside entries fixed and vary the i+1 field as [d,h] at any fixed d. Then
+
+    Y(h) = data(Tᵢ(…, [d,h], …))
+
+passes the wrapped tests. Indeed at each step its coordinate datum evolves by x ↦ W(h x), independently of the other active entries. Eventual repetition of the active list implies eventual repetition of that datum. Thus at h = Hₚ for any closed p the starting datum is already k by §42.2. Only the two given outside changes were needed.
+
+Consequently if **each outside field** has the form [d,Hₚ], with arbitrary and independently chosen d,p, every boundary coordinate equals a₀ after one step and stays there. This follows from (146) and Ω (Hₚ k) = Ω (Hₖ k) by (152) and cancellation. When a successor field is permanently a₀ its preceding active coordinate gets datum k within one more step by B(k,x) = k, and becomes a₀ within a second step. Each active index is within s−1 such backward edges of a boundary. This preliminary bound of 2s−1 uses only the two probe tests at each boundary. In particular it works at the outside fields of any periodic tuple by (155). A genuine periodic starting list must already be the all-a₀ list. That list is indeed fixed at these inputs.
+
+Every selection of §38 gives a fixed starting list. Hence at outside fields of a it keeps a. At the outside entries of any other fixed answer it misses the answer at **every** active coordinate by §44.1. The agreement alternative of §38.1 holds for this system.
+
+**A sharp improvement when all outside inputs are covered.** For a boundary with another active index immediately preceding it, write x(n) and y(n) for their respective data at time n. Irrespective of the initial field shapes,
+
+    y(n+2) = B(x(n),y(n+1))               for n ≥ 0.                       (157)
+
+At every outside assignment we have one of the two positive tests
+
+    ∃n ≥ 0, x(n) = k                 or                 ∃j ≥ 2, y(j) = y(1).
+
+Indeed if x never reaches k, (152) makes each step of (157) injective on its second argument, with exactly k giving k. If y(1) = k it stays so. Otherwise every later y is different from k. Cancel a repetition of y at times ≥ 1 back to time 1. Even with different x's at corresponding steps, (152) recovers the previous y.
+
+By [finite avoidance](one-context.md#1-a-local-test-equivalent-to-both-laws) one test holds throughout. Explicitly a tuple of waits could answer the first certified test on its own texts with a chosen outside tuple failing that test. The search terminates by coverage, a contradiction if both fail somewhere. At the outside successor [d,Ω] the boundary datum starts periodic under x ↦ W(Ω x), by injectivity. Every such value is in the image of this map, which excludes k by the binder in (145). Hence the second test holds everywhere. At the intended [d,Hₚ] outside we have x(n) = k from the start. Then y(j) = k for all j ≥ 2, forcing y(1) = k too.
+
+Thus the first preceding field is permanently a₀ by step two. Allow two further steps per remaining edge. If the longest consecutive active run has length L, the bound is max(1, 2L−2).
+
+This is attained. Use an active run of length L and fix any off-default solution on the full cycle from (156) at r = 1 with a non-I entry. At the boundary with outside successor V choose d(V) by ordinary recursion satisfying
+
+    d(V) = V c(Ω d(V)).
+
+For L ≥ 2 start that field at [d(V),Hₖ] and all earlier active fields at the same off-default field of (156). The boundary goes to its fixed field at step one for every V. The first preceding datum becomes k at step one, then stays there by (157). So the remaining fields become permanently a₀ successively for **all** outside inputs. One may use the same rule on other runs. At intended outside entries every earlier active field starts with non-k datum and has non-k first update except for that first preceding field. Indeed incoming fields there have the form [d,H_q] with q ≠ k. By (152) and (157) the field j steps back from the boundary, 1 ≤ j < L, first gets k at time 2j−1. Its field is still different from a₀ then, since its second entry is H of the preceding non-k datum. For q ≠ k, H_q ≠ Hₖ by testing a non-k argument and using (152), and the two field entries cancel at Ω and the bound head l. At time 2j the field is a₀. For L = 1 start at [d(V),H_q] with any q ≠ k. One step is necessary and sufficient at the intended outside entries.
+
+### 44.3 The solutions missed on the frozen block
+
+Freeze the complement at any genuine fixed tuple other than a, and fix one boundary index i. Its outside successor has the form [d,Hₚ] with p ≠ k by (147) and (155). The single field
+
+    U(l) = [Ω (Hₚ Xₚ(S l)), H_{Xₚ(S l)}]
+
+has datum Xₚ(l). At the chosen boundary the update sends U(S l) to U(l) by (153). At all other active indices put a₀. They stay a₀ because every successor still has the form [d′,H_q] and B(q,k) = k. This gives a closed injection through the all-a₀ solution at every length r, with the same return rule as (156). Thus even the **smallest** frozen problem, one active equation, has infinitely many genuine fixed classes. At the complementary entries of a the only periodic answer on any proper block is all-a₀. This last assertion holds without any program T, by propagation from a₀ itself.
+
+All classifier conclusions on these injections follow by precompleteness on their arbitrary closed tuple entries one at a time. A partial computable classifier halting and invariant on every solution of the **fixed** rth power gives a total computable invariant of each varying parameter. At the all-I tuple an ordinary choice of the power does give the displayed default. For the full operator use §42.2. For the packed frozen problem apply an ordinary choice to the corresponding power while varying the outside inputs. At every input this gives a packed periodic tuple by the positive exponent. Project to get a uniform starting list and apply §44.2. Thus in particular the value on each injection for the whole valid-pair promise is the choice value.
+
+### 44.4 One common output
+
+Take the m-argument operation
+
+    D(z₁,…,zₘ) = ⟨R₁(U),…,Rₘ(U)⟩,        Uᵢ = zᵢ πᵢ.
+
+Its diagonal is G. In a block put the same unknown z at all active entries. A solution of the resulting row is necessarily packed. Its active projections solve the active update with outside fields zₖ πₖ. Conversely every such list gives a row solution by using the output of D at these active fields and the prescribed outside ones. Projecting to the active fields recovers the list. This bijection is on all closed classes.
+
+A selector in the sense of [Selector blocks §6](selector-blocks.md#6-what-the-smallest-finite-count-would-require) yields the boundary test of §44.2. Indeed on the outside argument zᵢ₊₁ start with the fixed tuple at which we are testing the selector. Vary its **one** projected field as [d,h] under the same tuple head. Leave the remaining outside arguments unchanged. At the appropriate d,Hₚ this recovers the original input up to β. The same propagation applies to the projected active answer. At diagonal inputs from the fixed set of G the selector therefore keeps exactly a. It can have no other fixed point on its diagonal since every such point solves G. At all other G-fixed diagonal inputs the frozen row has the injections of genuine fixed points from §44.3.
+
+**Limit for Q001.** This realizes agreement even for the common-output problem. It refutes use of this agreement as a reason to separate a missed answer by a computable classifier. It also shows why asking for more and more conditional solutions on a frozen row need not return *those* solutions to the original problem. In the construction every outside coordinate already determines the complete fixed tuple. All other frozen solutions necessarily fail the remaining equations. We do have genuine infinitude for G by the separate simultaneous construction (156). The unresolved step for arbitrary F is to get a family like (156) from a second solution **without** assuming the special literal implementation of (145).
