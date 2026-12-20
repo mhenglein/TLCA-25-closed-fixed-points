@@ -98,7 +98,11 @@ Otherwise orient each pair as (aᵢ,bᵢ) with bᵢ the diagonal value in
 its chosen witness. Form Church tuples a,b of those entries, using
 the same coordinate order. They are distinct by projection. Each
 R(E) step now has the form P(b,a),P(a,b), by projecting either
-tuple as needed. Thus for each i choose
+tuple as needed. Explicitly, given the common program W of an edge,
+form P(s,y) by supplying W with πⱼ s for each usage of bⱼ → aⱼ
+and πⱼ y for each usage of aⱼ → bⱼ. Constants stay unchanged.
+Evaluating at (b,a) reads all sources. At (a,b) it reads all targets.
+Thus for each i choose
 
     Pᵢ(b,a) = uᵢ,      Pᵢ(a,b) = wᵢ = Qᵢ(a,b),      Qᵢ(b,a) = vᵢ.
 
@@ -117,7 +121,8 @@ fixed classes after different finite numbers of F steps. Postcompose
 by the larger power, since both destinations are fixed.
 
 If the full count is k < ∞, **Eₙ is empty by n = k(k−1)/2**.
-Indeed the operation is monotone, so the sets decrease. Each nonempty
+Indeed E₁ ⊆ E₀ by definition. If Eₙ ⊆ Eₙ₋₁ then R(Eₙ) ⊆ R(Eₙ₋₁),
+so every witness for Eₙ₊₁ is a witness for Eₙ. Each nonempty
 finite set must lose at least one pair by simultaneous recovery.
 Consequently a construction keeping some pair at every depth, even
 with different pairs and different witnesses, would force infinitely
