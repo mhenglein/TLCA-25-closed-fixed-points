@@ -251,6 +251,33 @@ by (2) at that tuple. Every row with the selected input different from b
 now gives the shifted value by (2), and a hit with that input b would
 have to select a different coordinate.
 
+## Consequence for the absorption proposal
+
+Take any other fixed a. At G = Hᵈ with d positive, assume the
+[closed tests (66)](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a756a0138cbd2d80f1b3b5ed591b8234f95448aa/notes/universal-dec20.md#191-just-two-equalities)
+in the weaker form L(b,z) = Hᵈ z for all closed z and L(a,b) = a.
+The second test is already a periodic return. By (2) on the first axis,
+for every nonperiodic x in I∞ we have
+
+    L(a,x) ∈ im H^(d+1)   ⇒   L(a,x) = Hᵈ x.
+
+Either way L(a,x) never becomes periodic, by H cancellation. Thus
+C(z) = L(a,z) refutes (62) on **every** nonperiodic computable history
+of H. Under finite nontrivial count the required axes are available
+for some d by [tag collision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a756a0138cbd2d80f1b3b5ed591b8234f95448aa/notes/universal-dec20.md#174-expressions-from-a-collision).
+This rules out deriving that absorption principle from finite exhaustion
+on the lift unless the finite case itself is impossible.
+
+If also L(z,b) = Hᵈ z, the same argument excludes L(x,a) from periodic
+points. There is even one N such that **every** auxiliary solution
+y = L(x,y) lies outside im Hᴺ. Take N at least d+1 and the exponent n
+on the second slot in the certificate at L(u,b) = Hᵈ u. If y were in
+that image, supply its n-step predecessor in this certificate. The
+proof of (2) only needs that many predecessors in the unselected slot.
+It forces y = Hᵈ x, nonperiodic in I∞, contradicting the two-axis
+exclusion at x,y. This argument alone says nothing about L(a,y)
+for such a shallow y.
+
 [Local checks](../experiments/route-c/predecessor.py) cover projection
 errors, stage head arities, depth arithmetic and the rejected full-diagonal
 variant. They do not verify the open replay. This test restricts programs
