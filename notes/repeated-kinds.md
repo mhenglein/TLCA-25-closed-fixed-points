@@ -12,7 +12,7 @@
   - 129 of them have NEED, so Lemma O gives them infinitely many closed fixed classes. Each already had a route; this is a second one. TAG-N holds for all 129. The census table of `redexes13.py`, which covers sizes up to 13, gives INF for 42 of the 50 of them up to size 13 and no verdict for 8. It never gives one class.
   - For the other 87, need.py finds no NEED certificate, and this note says nothing about their classes.
 - **Exact steps (§1).** `wordproc.py` keeps the exact level steps unless their invariants fail at levels ≤ 3. It kept them for 237 of the 286. For 199 of these the invariants read off n ≤ 5 fail at level 5, and words reached for n ≤ 7 lack them. In 195 a level step grows with n, and in 4, all passing, a run of K does. So the closure at levels ≤ 3 was weak evidence, as #173 suspected. Read with their signs, the 178 local ones among them pass the context check.
-- **Passing processes: no argument (§4).** The other 70, A and B among them, have a rule that puts letters in front of an argument. The context check refuses them. Lemma 4 of #166 still covers A and B by hand only: the claim asked the check to reproduce it, and it does not. Read with the signs of their steps, 19 of the 29 without a level step 0 close at levels ≤ 6, and every word reached for n ≤ 7 has their invariants. For 4 the runs of K grow, and the invariants fail at level 5. The other 6, A and B among them, reach the cap of 500,000 words at level 4 or 5.
+- **Passing processes: no argument (§4).** The other 70, A and B among them, have a rule that puts letters in front of an argument. The context check refuses them. Lemma 4 of #166 still covers A and B by hand only: the claim asked the check to reproduce it, and it does not. Read with the signs of their steps, 19 of the 29 without a level step 0 close at levels ≤ 6, and every word reached for n ≤ 7 has their invariants. For 4 the runs of K grow, and the invariants fail at level 5. The other 6, A and B among them, reach the cap of 500,000 words at level 4 or 5. *(20 December 2026: [passing-processes](passing-processes.md) (#177) gives an argument for every level for 18 of the 70. The 14 with heads that move pass with the signs of their steps. A, B and two others pass with exact steps, through Lemma C and a walk along the chains, and all four have NEED. So A and B now have a mechanical route besides Lemma 4 of #166. 52 of the 70 remain.)*
 - **A level step 0 (§1).** For 41 of the passing processes the invariants, read with the signs of the steps, have a level step 0. The enumeration of `wordproc.py` builds no word with a step 0, but the invariants accept such words. So for these 41 the closure at levels ≤ 3 of [word-processes §4](word-processes.md#4-corpus) checked only part of the invariants, and for two of them a word reached for n = 6 lacks the invariants. `wordlevels.py` now reports their bounded check as NOT RUN. The repair of `wordproc.py` is #176. *(20 December 2026: #176 is repaired. The size runs of `wordproc.py` now report these 41 as `closure not run`, and `wordlevels.py` still takes them.)*
 
 ## 1. Closure at larger bounds
@@ -129,14 +129,14 @@ The words that the check drops never become children, so the check covers every 
 - 4 have runs of K that grow, and fail at level 5 in both modes (§1).
 - 6, A and B among them, reach the cap at level 4 or 5. With exact steps, A, B and λx y z.y (λu.y) (λu.x (x z)) close at levels ≤ 4, on 97,649, 56,461 and 97,649 words, and reach the cap at level 5. The other three close at levels ≤ 6, on up to 49,865 words.
 
-#177 asks for an argument for every level for them.
+#177 asks for an argument for every level for them. *(20 December 2026: [passing-processes §5](passing-processes.md#5-theorem-w-and-the-70) gives one for 18 of them: the 14 with heads that move, and A, B, λx y z.y (λu.y) (λu.x (x z)) and λx y z.y (λu v.y) (x (x z)).)*
 
 **Join.** TAG-N (`tagneed.py`) holds for all 129 local operators with NEED, and for all 34 passing ones. The census table of `redexes13.py` covers sizes up to 13. Of the 50 local operators with NEED up to size 13, it gives INF for 42 and no verdict for 8. Of the 35 local ones without NEED, it gives INF for 33 and no verdict for 2. Of the 21 passing ones, it gives INF for 15 and no verdict for 6. It gives one class for none of them, so nothing here conflicts with the census. The 180 of size 14 are not in the table.
 
 **The four of #171.** [word-processes §4](word-processes.md#4-corpus) names four of the 54 normal operators that #171 left for its last proofs, whose kinds repeat and which have no NEED certificate.
 
 - λx y z u.y (x (x (λv.y))) z is local and passes the context check in both modes, with 40 and 70 contexts. Fⁿ w has a normal form for every n.
-- λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)) are passing, like B and A. Their exact steps close at levels ≤ 6, on up to 42,280 words, and all words reached for n ≤ 7 have them.
+- λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)) are passing, like B and A. Their exact steps close at levels ≤ 6, on up to 42,280 words, and all words reached for n ≤ 7 have them. *(20 December 2026: the check of [passing-processes](passing-processes.md) refuses both, because a letter takes two arguments.)*
 - λx y z.y (x (x (λu.y))) (λu.z) is passing, and its runs of K grow (§1).
 
 ## 5. Validation
@@ -180,7 +180,7 @@ The six checks of the default run:
 ## 7. Limits
 
 - Not reviewed. Lemma L rests on the word processes of #167 and its Lemma U, which are checked against NbE only for small n.
-- Passing processes, A and B among them, have no argument for every level here, only bounded closure and deep checks.
+- Passing processes, A and B among them, have no argument for every level here, only bounded closure and deep checks. *(20 December 2026: [passing-processes](passing-processes.md) gives one for 18 of the 70, A and B among them.)*
 - The check is sound, not complete. The cuts at A and B, the signs of the steps and the filter of dropped words may all refuse a process whose invariants are closed. It refuses no local process of the corpus.
 - The invariants are read off n ≤ 5. Lemma L does not care where they come from, but the roots must have them, so each run reads them off the roots too.
 - NEED comes from `need.py`, which is not reviewed.
@@ -190,9 +190,9 @@ The six checks of the default run:
 
 - **What #173 asked.** Closure at levels ≤ 3 was weak evidence: for 199 operators the exact steps fail at level 5, and for 41 it skipped the words with a level step 0. For local processes a finite check replaces it, sound at every level, and every local process of the corpus passes it with the signs of its steps. This is the second route of [word-processes §8](word-processes.md#8-implications-and-next-question), a finite abstraction of the level steps.
 - **What it settles.** Nothing new. #171 settles every operator through size 14. The 129 local operators with NEED get a second route, which shares only NEED with TAG-N.
-- **What it leaves.** The 70 passing processes, A and B among them. A rule that puts letters in front of an argument makes the stack hold words with letters from several earlier positions, and runs of K can grow with n. In 41 of them a level step 0 lets a word grow at a fixed level, so an argument for them also needs another bound on the length of a word.
+- **What it leaves.** The 70 passing processes, A and B among them. A rule that puts letters in front of an argument makes the stack hold words with letters from several earlier positions, and runs of K can grow with n. In 41 of them a level step 0 lets a word grow at a fixed level, so an argument for them also needs another bound on the length of a word. *(20 December 2026: 52 of them remain after [passing-processes](passing-processes.md).)*
 
-**Next question** (#177): for a passing process, do the words on the stack have a finite description, for instance letters added in front of an argument along a path of bounded shape, that makes a context check like Lemma L sound? It would cover A and B without Lemma 4 of #166.
+**Next question** (#177): for a passing process, do the words on the stack have a finite description, for instance letters added in front of an argument along a path of bounded shape, that makes a context check like Lemma L sound? It would cover A and B without Lemma 4 of #166. *(20 December 2026: [passing-processes](passing-processes.md) answers it in two cases. When every letter takes one argument, the words on the stack are chains of the words built on arguments (Lemma C). When those words have one letter, a finite walk along the chains is sound. When every head moves, only the first letter is read. Together these pass 18 of the 70, A and B among them.)*
 
 ## Commands
 
