@@ -28,8 +28,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§38–40](#38-eliminating-a-block-while-keeping-both-answers) either reduce a two-answer system of at least two equations or force all conditional selections to agree on one answer. In an infinite control every such selection misses a whole family with the choice label, even allowing eventual periods and arbitrary diagonal presentations.
 * [§§41–44](#41-simultaneous-agreement-on-every-proper-block) realize that agreement for every proper block at once. The choice value itself belongs to a closed injection into genuine solutions. Every other fixed tuple leaves infinitely many solutions at every proper frozen block, only one of which returns to that tuple.
 * [§§45–47](#45-every-answer-against-an-effective-list-of-tests) give one sequence of proper injections. Every proposed full-promise classifier gives the choice label on **all** solutions of every power at every sufficiently late index. The fixed sets and all other exact periods are infinite. Even a joint return by closed observers to two specified fixed answers is eventually impossible.
+* [§§48–49](#48-keeping-two-supplied-answers-distinct-in-a-test-on-histories) test actual lifts of new fixed classes, allowing both operator and answer to vary. With the original operator, unbounded successful rows force equality on the relevant answers to decide halting.
+* [§§50–51](#50-which-observations-of-these-histories-can-even-repeat) exclude periods at a single active leaf. Two open axes, both baseline identities and a period bound on the same mixed inputs still allow every prescribed proper period at the first test in (65).
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, eighteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, nineteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -3525,3 +3527,214 @@ A useful anti-circularity check is to supply a certified first answer aᵢ. Its 
 ### 47.4 Boundary
 
 For each fixed classifier there are infinitely many operators, even proper injections with all ordinary choices agreeing, where it misses **the whole distinction on every solution**. This goes beyond testing a named family of answers. The statements concern a single effective sequence and do not exchange the classifier and operator quantifiers. A finite exhaustive list would supply a classifier on one fixed row by direct positive search. A general extension of such a classifier to the full promise and a third solution from two given names remain unproved. These remain separate steps in [Q001](../research/problem.md).
+
+## 48. Keeping two supplied answers distinct in a test on histories
+
+The last experiment in §47 has a limitation. If an algorithm is given **two distinct** answers, forcing all its guesses to the first answer can identify the two supplied ones. One guess may just repeat the second input. The [third-answer question](third.md) allows wrong guesses. [Tuple escape §§2–6](tuple-escape.md#2-the-product-and-the-promise) already protect finite diagrams and exclude effective escape on a sequence of products under exhaustion. We will work at the **original** F and allow a lift to **any actual operator and solution pair**. This addresses [#152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152) even if no operation returning to F has been supplied.
+
+Use any closed F with distinct closed fixed classes a,b. No knowledge of any other solution is required. The construction uses the joint instructions of [Choice orbits §1](choice-orbits.md#1-one-array-for-different-operators) and the history comparison in [Boolean extensions §6](boolean-extensions.md#6-what-a-promised-classifier-alone-forces). Two differences are important here.
+
+* We choose the histories **before** any proposal for a classifier on the full promise, and use one descending sequence of c.e. theories. All the theories preserve finite weak head observations. No extra cancellation or rule forcing a new fixed point to be a Boolean mixture is imposed.
+* At each sufficiently late row, a class can be fixed in the theory yet have **no** representative supplied by any genuine fixed pair, even allowing a different operator equal to F in the theory. This assertion assumes a separating classifier. At the original operator alone, finite exhaustion suffices. Unbounded successful lifts at the original operator imply a lower bound on deciding equality of genuine answers. We also give a separate test for proper periods.
+
+All statements concern finite untyped terms, including terms with no head normal form. An actual solution means equality in β. All tests on computable functions use syntax as input.
+
+### 48.1 The rows and their equations
+
+Use the bound Dₙ and programs on input n from §45.1. We can construct closed terms h(i,j,k) effectively for i,j,k ≥ 0. A slot means the pair (i,j), row and column, with k the time going backwards. Write hₛₖ for the term in slot s at time k. In β,
+
+    hₛₖ = F hₛ,ₖ₊₁.                                                     (161)
+
+There is a c.e. set of assigned slots, **finite in each row**, containing all j ≤ Dᵢ there. Every assigned history is constant in β at a or b. Call the remaining slots free. This refers to the instructions, not to free variables. We do not decide membership in the free set.
+
+Let Tₙ be the least applicative congruence containing β and
+
+    hₛₖ = hₛ,ₖ₊₁        for all s = (i,j) with i ≥ n, all k ≥ 0.          (162)
+
+This includes assigned slots, so Tₙ is uniformly c.e. By abstraction, compatibility with application on closed terms suffices for all closed contexts. The Tₙ descend. Every hₛₖ in this tail is F-fixed in Tₙ.
+
+**Assignment property.** Give **each free slot in the tail** one arbitrary value a or b. There is a single consistent λ-theory R containing Tₙ in which all its entries have that value. R satisfies simultaneously every list of index ≤ Dₙ true at n in the sense of §45.1. One may insist on a ≠ b from the outset. In particular R may keep an exact finite count if supplied by a fixed true list and n covers its index. R is allowed to change with the assignment. No effectivity of R or of the assignment is assumed.
+
+**Consequences.** Different free slots give different Tₙ classes. Their classes differ from each of a and b. Every finite set of distinct free slots can be assigned independently. In fact for any n the Tₙ-fixed set of F is infinite. If a,b exhaust in β it cannot be covered by β-fixed representatives. These conclusions about Tₙ are not counts in β.
+
+To see that Tₙ can be taken literally as (162), observe that any finite selection of hypotheses in (162) follows in R from the assignments or from β. Conversely the subsequent tests use no other generators in Tₙ. For large n the original count can thus hold in **every** R used while failing in their intersection. This last phenomenon also occurs in [Tuple escape §6](tuple-escape.md#6-what-can-be-enumerated).
+
+### 48.2 The construction
+
+Use a single deterministic stream of events. Histories know their own finite texts by [program self-reference](equivariant-numberings.md#1-setting). The command at k looks only at the first k stages of the stream. If that slot has been assigned, it gives the prescribed value. Otherwise it gives F applied to the command at k+1. The stream is generated by finite simulations and checks on syntax, never by consulting a negative test on its eventual outputs. On a first assignment at any finite stage all earlier entries of that slot also give the prescribed class by β, since F fixes it. With no assignment the miss equations hold forever. This proves (161).
+
+First schedule assignment to a for all still unused (i,j) with j ≤ Dᵢ, by the increasing finite approximations to the bounds. Also run the following searches, interleaving all tasks fairly. For every n and **every subset** S of the initial segment of programs through Dₙ, start one task when eligible. Never restart it after a hit. Seek a finite Boolean contradiction from
+
+1. the laws of a λ-theory containing β, consistency and a ≠ b,
+2. the lists printed by S on n,
+3. finitely many assignments to currently unused slots of rows i ≥ n, each to just one of a,b at all times used.
+
+Only finitely many clauses and times are used at a hit. Commit all slots in that certificate to those respective values, then retire the task. Even a conflict using no assignments retires the task. Check availability at the moment of commitment. A stale proposal using a slot that is no longer available does not retire the task. Enumerate all certificates, so a certificate involving only permanently free slots will be tried if the task is still active.
+
+Every task contributes only finitely many slots. For row i only the finitely many tasks for n ≤ i can contribute, besides the finite initial assignment. **No task with true lists can fire.** Indeed its assignments in the finite proof would then be true in β, as would all the other clauses. This argument does not depend on which other programs are true. It proves the assignment property by taking S to be the entire true subset for n. Any contradiction for the chosen assignment would already have a finite certificate on free slots. Apply propositional compactness as in §45.3.
+
+In particular the construction has no global condition that the tested programs halt or behave correctly. Giving each program infinitely many fresh attempts at the same cutoff could use up a row. Giving a task access to slots which it can no longer change would invalidate the first-hit argument.
+
+**Observations and intersection.** For an unassigned slot the commands may take a formal argument f for the displayed F in the miss rule. The fixed text of the event enumerator is independent of f. The commands at all k then unfold on a free f to the same infinite unary tree of f heads. Thus their finite weak head observations agree, also after substitution of F, by the [finite-view congruence](../research/approaches/A060.md) as in [Boolean extensions §6](boolean-extensions.md#6-what-a-promised-classifier-alone-forces). Assigned slots give actual equalities. Hence (162) preserves these observations, including solvability. This argument concerns Tₙ itself. It makes no such assertion for R.
+
+Every fixed false β equation can be protected by its negative literal, so the intersection of all the Tₙ is β. More generally any computably chosen finite menu at n has its exact β truth values in Tₙ at all sufficiently large n. Compile a separate single negative literal for each equation, as in §47.3, using a halting output to bound the codes whenever the menu returns. We do not claim that such a menu suffices to find a free slot.
+
+## 49. Actual lifts, including changes of operator
+
+### 49.1 Varying both entries
+
+Let P be the promise G X =β X from §15. An actual lift of a Tₙ pair (U,V) is **any** (G,X) in P with
+
+    G = U in Tₙ,                  X = V in Tₙ.                           (163)
+
+Only the last two comparisons use the theory. In particular (F,hₛₖ) need not be an actual pair. We can allow actual lifts even when we do not know in advance whether U V = V in Tₙ, since (163) implies this.
+
+**Theorem for review.** Suppose some partial computable classifier ℓ halts and respects β on P and separates (F,a) from (F,b). At every sufficiently large n **no** free slot in any row i ≥ n at any time has an actual lift of (F,hₛₖ). This includes operators G of any shape, chosen after all the syntax and Tₙ proofs are known. If a is an ordinary choice and b the proposed second class, separation here is precisely the distinction from all choice pairs by §19.
+
+Here is a more general test. Form a pair of expressions U,V by applying two closed programs to finitely many entries of free tail slots. Reuse of a slot at different times is allowed. Assign one value a or b to **each slot**, using the same value throughout that slot. If two such assignments yield actual pairs with different labels, (U,V) has no actual lift. There is no condition at the other assignments. The threshold depends on ℓ and not on the programs, slots, times, assignments or proposed lift.
+
+**Proof.** Include the single list (160) which keeps differently labelled actual pairs distinct. It is true and has fixed program index. For either assignment take R in §48.1. A lift would become equal there to the corresponding actual pair by application congruence. Its label therefore agrees with that pair's label in the original β promise. These two comparisons use the **same actual lift** in the two theories. The labels disagree, which is impossible. The first assertion uses the constant F and the slot itself.
+
+One can even take **partial computable** programs respecting β on their common domain of definition, provided they return terms on the original tuple and the two assigned tuples. Include the c.e. ground implications that whenever both computations return, equality of the corresponding inputs implies equality of the results. These formulas hold in β. Now the cutoff may depend on the programs. No λ-term deciding a label, and no extension of ℓ to a theory, was used.
+
+Two useful variants concern the domain.
+
+* A partial labeler which respects β wherever defined **on P** excludes just the lifts on which it returns a label, if the two comparison pairs are labelled differently. For a computable family of labelers selected using n this works even at individual n where the relevant list is true and its index covered. A separate program need not know that fact.
+* If a,b exhaust at F, the promise restricted to G =β F has a total invariant labeler by searching for the two proofs. It excludes lifts with G =β F. It gives **no label** at an arbitrary G = F in Tₙ. In fact at F itself neither power iteration nor choice of a different β spelling helps with this restriction. Any X with Fᵈ X =β c for c fixed and X = hₛₖ in Tₙ gives c = hₛₖ there, since this last class is fixed. Under exhaustion c is a or b, already impossible for every free slot.
+
+### 49.2 An oracle test at the original operator
+
+No classifier hypothesis is needed here. Write E₁ for β-equality on certified actual fixed names of F, Eₚ for β-equality on certified actual periodic names. Use any effective listing of certified names with repetitions. Certificates use finite conversions. Both relations are c.e.
+
+Suppose for arbitrarily large n there is a free tail slot s, a time k and an X such that
+
+    X = hₛₖ in Tₙ,                  F X =β X.                             (164)
+
+Then E₁ has the Turing degree of the halting set. In particular there are **infinitely many genuine β-fixed classes**. With Fʳ X =β X instead, for some r ≥ 1 allowed to vary without bound, the same conclusion holds for Eₚ and the **periodic** count. It does not then follow for the fixed count. The proof works for Eᵣ on one power if r is fixed. Eventual returns can be advanced to actual returns, because the target class is fixed in Tₙ.
+
+**Proof.** To decide halting of the machine of index m on empty input, search all n ≥ m and all slots in rows i ≥ n, including assigned ones. Search for an X and proofs as displayed, using the relevant equality oracle to check
+
+    X ≠β a,                         X ≠β b.
+
+Extending the proofs for a,b gives period certificates when needed. Do **not** ask whether a slot is free. An unbounded supply of (164) guarantees the search ends since the free classes differ from both anchors even in Tₙ.
+
+Read the **entire finite Tₙ proof**, including all its uses of (162). Take the maximum column J over those uses and the slot compared with X. If every slot in this finite set were assigned, all uses of (162) would be β equalities and the compared slot would be a or b. That contradicts the oracle checks. At least one slot (i,j) in the set is free. Hence
+
+    J ≥ j > Dᵢ,                 i ≥ n ≥ m.                                (165)
+
+If m halts, its empty-input halting time occurs in the maximum for Dᵢ. The outputs on the varying input i need not be monotone. Simulate m up to J steps. This decides halting. It would be incorrect to use just the compared column unless the proof is confined to that slot. Reading the full proof works even if the search returned an assigned slot. The other degree bound follows from c.e. equality. A finite exhaustive list would make equality computable by classifying each certified input through positive proofs against that list. This contradicts the lower bound.
+
+This contrasts with the [earlier return theorem](choice-orbits.md#5-what-a-successful-return-would-imply) using **every** admissible open array. Here a single effective array at F suffices, with the positive comparison in the ordinary theory (162). The search over unbounded n is essential to this form of the proof. Selecting even one free slot per arbitrarily high requested lower bound already computes halting, by the initial segment in §48.2. Requiring a computable selection would make a putative return test vacuous.
+
+**Two-class consequence.** If a,b exhaust but actual periodic lifts exist at unbounded n, Eₚ is complete and those lifts at free slots have proper periods. They cannot all be hidden behind an invariant bit separating a,b on the periodic promise. Such a bit would exclude them by §49.1 with that promise in place of P. If S(Fʳ) is finite for each r, even without uniform knowledge of the lists, each bounded set of periods disappears for all sufficiently large n. Use the proof separately for each r. This is a restriction on a proposed periodic return, not a proof that any lift exists.
+
+## 50. Which observations of these histories can even repeat?
+
+There is a useful addition to §48 which keeps **all** its conclusions. We use it both for a positive obstruction and to test its boundary on the two outputs of (65). The operators in §51 show why it matters that a time assignment is shared at repeated inputs.
+
+### 50.1 Extra comparisons with genuine histories
+
+Before making the array, optionally give the following data.
+
+* A uniformly computable supply of actual F-histories. A history is a sequence uₖ with F uₖ₊₁ =β uₖ at all k ≥ 0. Include constant a and b. Eventual or exact periodicity is not required.
+* Any fixed c.e. list of true finitary Boolean constraints on closed equations. This can include **all** the inequalities of a specified aperiodic orbit and the laws distinguishing the Church projections.
+
+For every assignment of one reference history to each free slot there is a consistent theory containing β and those constraints in which each free entry equals its prescribed entry at the same time. This theory is **separate** from R of §48 and need not contain (162). Indeed it must not collapse all times on a history with a protected proper period.
+
+**Proof.** Run one further search for a finite contradiction using the fixed list and finitely many assignments of this new kind to currently unused slots. As before, use at most one history per slot and recheck availability before commitment. On a hit commit those slots to the indicated histories, returning the supplied term at the command's own time k from then on. At a hit at stage m all earlier entries also equal the indicated values, by (161) up to the exit and the actual history equations for the replies. Hence a hit would make every clause of the contradiction β-true. This search never fires. The old proof for ordinary tasks remains valid. This construction needs total reference programs, or a total rule producing the required closed names. It does not simply trust a machine that might hang after a commitment. The same compactness argument applies.
+
+The following is the implication **in β**. Let C be any closed observation of finitely many free entries. If at just one consistent reference assignment C gives a term z with
+
+    Fⁱ z ≠ Fʲ z          for i,j in some specified set of pairs,             (166)
+
+and those inequalities are protected, they hold with C on the actual entries too. It suffices to protect the inequalities of the known comparison output, and compare C there by conversion. This applies even if the program C contains unvaried copies of entries. A β equality on the observed tuple survives in the theory. The proposed assignment and the protected inequality contradict it. If (166) holds in the theory for another reason, for instance by distinct Church projections, no additional protection is required.
+
+### 50.2 An aperiodic reference for every proper injection
+
+Assume F is injective on all closed β-classes and omits one known class o. There is a computable history v with no two different forward iterates of v₀ equal. Wait at depth k for a proof of any repetition from v₀, with k bounded steps of a common search on its own syntax. On a miss give F of the next term. On a hit give o. A first exit at depth m would give v₀ = Fᵐ o. Cancelling the common initial power from a repetition puts o in the image, impossible. Hence all miss equations hold and the history has the required property. This part uses **no** assumption on the number of fixed points.
+
+Include this history and its integer translates in §50.1, with all inequalities between different forward times at v₀. To put v₀ at time k use F powers at smaller times and the appropriate v entries afterwards. Include the inequalities for the other translates too, by the same cancellation or by advancing to v₀.
+
+Consequently any closed observation which at one such reference assignment gives a translate of v₀ can **never even repeat** on the actual free entries. The test needs one β comparison. In particular suppose all but one slot can be given constant a or b and changing the remaining entry to z gives Fᵈ z for all closed z, d ≥ 0. If the changing slot occurs just once, assign it v₀ there. This applies to trees of binary operations at b with both power axes, and F iterates on edges, whenever a leaf has its own slot. It works for repeated leaves if a **single** assignment gives the comparison. Assigning v₀ to one copy and b to another copy of the same term is not a permissible proof.
+
+This addresses a proper period which mere protection of fixed labels does not exclude. The statement for observations is about the observed terms themselves. A different periodic term agreeing only modulo Tₙ is the weaker comparison of §49.2.
+
+## 51. A proper period on the very same mixed input
+
+**Test of the remaining implication.** Can eventual periodicity, even on *all* inputs, replace fixedness in (65) when we know both open axes, injection and the baseline identities at b? No. There is even an example for each prescribed exact period r > 1, with **no preperiod**. We also give the case r = 1. No finite count above one is claimed.
+
+For each r ≥ 1 there are a proper closed β-injection F, distinct fixed b,a, and a closed binary M. The following hold.
+
+1. M(b,z) = M(z,b) = F z with z **free**, and M(a,t) = a for all closed t.
+2. For **every** closed t, both M(t,a) and M(t,t) are fixed by Fʳ. The second mixed expression M(a,Θ(M t)) always equals a. Here M t denotes the unary operator still waiting for its second input.
+3. If r > 1, on an array as in §§48–50 **every free entry** p gives M(p,a) and M(p,p) of least period r. Thus L = M passes L_b = F, L_b a = a, Lₐ b = a and Lₐ(Θ L_b) = a. Both expressions in (65) are periodic at the same p. The first is not fixed and cannot eventually hit either supplied answer. This remains true with the aperiodic test of §50.2 turned on.
+4. All genuine periodic solutions are described below. There are countably infinitely many fixed classes, including a closed injection of the entire β quotient. In this example b is distinguishable from a by a finite observation. In particular b is **not** the common output of all ordinary choices with a second solution invisible by every finite observation.
+
+### 51.1 The first field
+
+Let q = r+2. Number the q arguments from 0 to q−1 and let πᵢ be the corresponding closed projections. Let σ fix 0,1 and cyclically permute positions 2,…,q−1. Define
+
+    E A     = λx₀ … x_{q−1}.A x₀ … x_{q−1},
+    S A     = λx₀ … x_{q−1}.A x_{σ(0)} … x_{σ(q−1)},
+    R(A,B)  = λx₀ … x_{q−1}.A (B x₀ … x_{q−1}) x₁ … x_{q−1},
+    D(A,B)  = S(R(A,B)).
+
+All names xᵢ are fresh. Sʳ A = E A, and E acts as the identity on the image of S, denoted by D₀. Thus D₀ is precisely the image of E and S has inverse Sʳ⁻¹ there. This includes r = 1 with S⁰ the identity. All these laws follow by β reductions under the displayed binders, without η.
+
+Put u = π₀ and v = π₁. Then S πᵢ = π_{σ(i)} and
+
+    D(u,A) = S A = D(A,u),       D(v,A) = v,
+    D(πᵢ,A) = S πᵢ for i > 0.                                         (167)
+
+In the axis calculation R gives E A, and S(E A) reduces to the same term as S A. The equations hold with A open.
+
+### 51.2 An auxiliary word with open axes
+
+We need one closed binary program C depending on b. Make a [normal-generator list](finite-without-return.md#2-normal-generators) with **both** prints b at every level. This can be compiled for any given closed syntax b. Use that note's Hₖ, Bₖ and Gₖ with their fresh outer letter w. Put
+
+    C(x,y) = λw.H₀(x,B₁(y) G₀),           B(x) = λw.B₀(x).
+
+The front and tail expansion respectively give C(b,z) = B(z) = C(z,b) with z free. The old payload may remain a variable in those literal reductions.
+
+For closed x,y, equality of two C values implies equality of the words obtained from the two input lists by **deleting all entries equal to b**. This uses the one-layer [ordered reading](fixed-changes.md#2-the-whole-fixed-set-at-the-repeated-answer). It needs only that both prints are b. Read the root followed by its children in order. A front expansion moves the old root to the first child and introduces b. A tail expansion adds b. The finished-forest induction reads the root and then each child, so the word is preserved at a common finished reduct. In particular B is injective. A pair of non-b entries can match no B value. Two such pairs match only coordinatewise. Every C value differs from I since just inside the binder the head runs through whole expansion blocks forever, whereas I exposes its bound variable.
+
+### 51.3 The second field and the list instructions
+
+Use Church pairs with first projection P. We use a closed J contractive **in every theory** as in [Passive recursion §1](passive-recursion.md#1-a-classifier-that-contracts-in-every-theory) with additional specified links. Concretely, use that construction's index-zero inputs ⟨0,x⟩ and add the desired pairs between such inputs. It permits computably enumerable instructions on the literal program J. Its proof that J contracts in every theory relies only on the forward packet links (3) there, so it is unchanged. In β every detour through the auxiliary tag 1 which comes back to tag 0 still identifies only β-equal inputs. Indeed the same packet index must be used, and a passage to the opposite side gives its premise p =β q. Replay the finite certificate by the packet links. Removing these detours leaves precisely the equivalence generated on inputs by β and the additional links. Do **not** close the additional links under application inside J.
+
+For the prescribed J define
+
+    b        = ⟨u,J I⟩,
+    F x      = ⟨S(P x), J(B(x))⟩,
+    Z(A)     = ⟨A, J(B(Z(Sʳ⁻¹ A)))⟩,
+    a        = Z(v),
+    M(x,y)   = ⟨D(P x,P y), J(C(x,y))⟩.                                  (168)
+
+The line for Z uses a single ordinary fixed point of a program on one variable function. Use that literal solution to compile the instructions. B,C are the programs in §51.2 built with this b. The following list can now be computed from the code of J.
+
+    I       ∼ B(b),
+    C(x,y)  ∼ B(Z(Sʳ⁻¹ D(P x,P y)))                                    (169)
+
+on the second line for x = y, for x = a or y = a, and for x = Z(A), y = Z(A′) with A,A′ in D₀. Enumerate the indicated literal shapes using all closed terms and all S-outputs. No membership test or decision of equality is required. Constructing B,C with the quoted b requires only the ordinary syntactic guard transformation on a finite term. It is performed on the already provided finite text of J, without running the list or first knowing its kernel.
+
+### 51.4 Checking the entire kernel needed for F
+
+The first link already makes F b = b. For every A in D₀, (168) gives F Z(A) = Z(S A). All Z(A) are therefore periodic. In **every theory** two F-periodic entries with the same first projection agree. To check this, take a common return time, write the two cycles as equal-length tuples, and use the equality of the successive first fields. Adjoin all J(h x) = J(h y) at the tuples. The corresponding second fields now agree as well, using the predecessor coordinate in each h, so the two tuples agree. Apply contractivity in that theory. The argument also works for periods first obtained in the theory. In particular Z(u) = b already in β.
+
+Now check the β graph (169). Regard B(x) as the vertex marked by x. The I vertex meets just the vertex marked b. For a pair with both entries different from b its C vertex is outside the marked vertices. By the word property it determines the ordered pair of entries. Hence every instruction from there has the **same** target, even at an overlap of clauses.
+
+If one input is b, the C vertex is B(t) for the other input t. On a prescribed line with this property, t is b, a or a Z(A) with A in D₀. In every case Z(P t) = t. By (167) the intended target is exactly B(t). This includes x = y = b. These are all possible coincidences since the pair and word readings work on arbitrary closed terms. Consequently the graph never connects different marked vertices, and F is injective on the whole closed β quotient. Its image misses I since each output is a Church pair.
+
+Every periodic X is a Z(A) for A in D₀. Indeed the first field of a periodic entry is an S-output, and Z with that same first field is periodic. Apply uniqueness. Its least period is precisely that of A under S by projection. In particular the fixed solutions are **exactly** Z(A) with S A = A. The terms A = λx₀ … x_{q−1}.t for arbitrary closed t give an injection into those solutions. This covers the count independently of any classification of the possible bodies A. In particular it includes terms with no normal form.
+
+### 51.5 Testing the same two substitutions
+
+Equations (167) and §51.2 give both open axes. For each instructed pair (169),
+
+    M(x,y) = Z(D(P x,P y)).
+
+This gives M(a,t) = a and both Fʳ claims on **all closed t**. For r > 1 include the backward history starting at Z(π₂) around its r-cycle among the optional references of §50.1. Include its finitely many translates. To test p at any time assign the translate taking that value there. Then M(p,a) and M(p,p) both become Z(S π₂) in the comparison theory. No smaller positive power of F fixes that value there, since the first projections would equate distinct q-way projections. Applying these projections to suitable tuples would collapse the whole theory. Hence neither original expression has any smaller positive period in β. With the upper bounds this proves 3. In particular the proof uses **one** assigned value for both occurrences of p.
+
+For r = 1 the very same construction makes **every** M(t,t) fixed. Thus the single changing leaf in §50.2 cannot simply be duplicated. Also every class fixed by F in any Tₙ has an actual lift at F. If X is such a class put A = S(P X) using its literal representative. Then S A =β A, since S = E. The genuine fixed Z(A) agrees with X in Tₙ by the uniqueness there. This supplies an actual positive control for (164), independent of the membership problem for the free slots.
+
+**Limits.** For all r the two answers even lie in one actual family of solutions Z(λx₀ … x_{q−1}.t x₀ x₁), varying the closed parameter t between the two binary projections. Therefore no full-promise classifier separates them, by precompleteness. Take Θ here to be Turing's fixed point combinator. At Θ F the first projection cannot be u. Unfolding the ordinary head recursion to inspect that projection on q variables keeps calling the next instance on permuted variables, never exposing the first variable. More generally the finite observation distinguishing u,v already puts these examples outside the finite case. The counterexample rules out an inference from open axes, both baseline identities, cancellation and periodicity alone. It leaves the use of finite exhaustion or the particular collapse at a tagged centre to be proved.
