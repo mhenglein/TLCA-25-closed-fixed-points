@@ -184,13 +184,21 @@ A closed program tested at all operators includes the usual fixed-point combinat
 
 For the period calculation use the least eventual period and allow unequal times in (181). The conditions on the updates concern the open argument, even when every closed input tested gives the same answer. If the update erases, the last-argument comparison alone cannot guard a label in all its successors. A single exceptional literal end could meet many colored classes for unrestricted data. The proof of §57 needs the actual controlled head stops of the printer. It is not a theorem for arbitrary exceptions.
 
+**Joint markings, §§59–63.** In (193) a root deficit is a failure of the particular replay. It cannot be subtracted as an operator mark. A gain at the root of the left sibling can suffice with no gain at the supplied occurrence. The positive example is a zero with nonterminating head reduction and a genuine infinite fixed set. One constant that ignores a single argument there still passes through the supplied y. The two-argument constant removes both.
+
+The marks of §60 may have extra arguments only with the original expression **last**. At a zero substitution this permits the same final-argument step everywhere. The proof does not assume a decidable zero test. For the two-length lemma both lengths must be positive. At positive length the supplied copy cannot be a child of Ω. The different head lengths are needed even when Y is unchanged. The identity exception does permit all marks on the answer.
+
+The first preparation used two sites at which a mark could wrap the full answer. The final (195) calls the same V twice. The first call visits its entire body before the final I is used. Visiting both lists of I arguments needs two different application sites in B. A term that originally discards a variable still has both sites. Normalization of the prefix needs head expansion **with** strongly normalizing discarded arguments. We restrict this proof to unary marks. A mark with extra operands could hide arbitrary divergence in an operand. The proof for an arbitrary operator distinguishes open from closed fixedness. Even using every closed input in (200) need not give an open equation.
+
+In (201) the lift must simultaneously mark p and y, with disjoint sources. A shorter suffix equality could occur at a zero w for which X = wʲ X already. Choosing t avoids this before using confluence to obtain the free p. For §63 compare the actual ends, including delayed computations of the address. The final t argument persists until a literal abstraction appears. In a mixed comparison at P t = I, equality of classes alone would not give the **smaller** join. Question 23 checks the required direction. The construction gives a lower bound of infinitely many solutions and thus the cardinality. It need not exhaust them by the Z formulas. The open case obstruction and the proper injection establish no implication from the two-class hypothesis to (200).
+
 ## Local tests
 
-Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
+Use Python 3.12.5, one process at a time, in the root of the branch. The joint marking samples use a fixed local seed of 607. The tests need no extra packages, stored census outputs or network access.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -219,6 +227,7 @@ done
 | [frames.py](../experiments/universal-dec20/frames.py) | 1,592 individual contractions replayed with two independent substitutions. 7 moving pairs and 3 small Church codes. 45 each of six-, four- and one-argument stops, 15 front/back pairs, 12 open or closed axes on guarded constant prints. 100 four-step returns for m from 1 to 5, including 25 constant specializations. 9 guards and 9 broken controls. The 16 logical rows leave one false hit for each of four single-premise omissions. |
 | [paths.py](../experiments/universal-dec20/paths.py) | 102,400 endpoint tests on ordered pairs of reflexive relations, all directed on three vertices and all symmetric on four. 2,368 use just the parallel route. All 49,152 directed distances on four vertices, with 3,840 shortened and 12,288 infinite. 1,500 truncated maps. 91 exchanges, 28 boundary cases, 144,019 rescalings. 89 contractions with both substitutions, including 12 probe routes and a positive test at the identity. |
 | [moving.py](../experiments/universal-dec20/moving.py) | 72,533 joint placements at 14 pairs, 254 valid, 62 with both terms changed and 142 with a head hit. One extra four-site example. Eight source traces truncated at 110 visits are UNKNOWN past the cap. 3,472 head shapes with data, 70 accepted and 14 passing just at Ω. 3,584 contractions checked by named substitution. 81 systems, 1,215 possible losses including 42 terminal and 162 operator losses. 102,780 suffix comparisons. |
+| [joint_marks.py](../experiments/universal-dec20/joint_marks.py) | 672 single sites and 318 multiple markings. 954 open normal forms and 36 cases of root marks alone. 24 printer addresses, 2,076 stops before the binder. 85,375 direct β steps and 4,326 steps cross-checked by named substitution. |
 | [reverse_orders.py](../experiments/universal-dec20/reverse_orders.py) | 5,232 β steps. 270 direct calls including 90 with m = 0, 54 guarded returns and 144 padded returns. 26,136 residue comparisons and 23,394 power checks. |
 | [hidden_periods.py](../experiments/universal-dec20/hidden_periods.py) | 3,300 β steps. 297 head stops, 12 binder checks and 20 printer addresses. In finite projection tables, 12 default and 67,364 proper cases, including 33,688 with extra inputs. |
 | [mixed_periods.py](../experiments/universal-dec20/mixed_periods.py) | 4,374 finite schedules, 6,561 partial tables, 5,501 proof supports. Checked period parameters 1 to 7 including both free-variable axes in the first field, 280 projection pairs, 10,181 β-steps against named substitution and 35,534 instruction incidences in 913 word graphs. |
@@ -263,11 +272,13 @@ The §52 example uses r from 2 to 7 and a rigid letter instead of the list body.
 
 For §57 the program uses a rigid free R. It tests all controller selections for k = 1 to 3 and m = 0 to 2 at one choice of state updates. The guarded samples use k ≤ 2 with the finite loops unrolled at those lengths. They check two successive returns, keeping the compiled half as a single marked term before normalizing the state projections. For the pad calculation the erasing update is also run. At the free variable the expansion is different, while on the actual half all 24 tests reduce back to it. The finite map test uses all endomaps of up to four points and r = 1 through 6. It compares orbits with time residues to graph components of the r-th iterate. The 126 cases of period three at r = 2 all give fixed classes on the quotient. No actual list equalities are inferred from the finite maps.
 
+In §§59–63 the six terms are I, K, Ω, X and F of §59.3, and K Ω. The independent closure machine visited all sites outside the last identity before its use. Each sample also followed the final operands, reaching a binder in 954 cases and the original term in 36, with at most six steps of D. The traversal and normal form checks use a single free name. There is a separate control for a discarded mark before preparation. The printer uses the actual four-way rotation, successors and unrolling, with P left free and the list replaced by a simple abstraction retaining E and its payload. Initially a misassociated successor in this test failed to reach a binder. Correcting the code to f (f (n f a)) as in the proof gave the stated exact stops. This check does not implement the interpreter, the lists or the infinite family.
+
 These are bounded positive checks, comparisons and controls. The programs do not decide β-conversion. A failed bounded search would be UNKNOWN.
 
 ## Targeted Lean questions
 
-Temporary files outside the repository imported only Std for questions 1–16 and 18 and the existing FrontierResearch.WeakHead module for question 17. The tests used Lean 4.33.1 with one thread, no builds. These are reports of auxiliary checks. The temporary files are not formal dependencies.
+Temporary files outside the repository used Std or the existing FrontierResearch imports named below. The tests used Lean 4.33.1 with one thread, no builds. These are reports of auxiliary checks. The temporary files are not formal dependencies.
 
 1. Does the abstract integer test at the three cells imply the claimed formula for arbitrary m? Yes. `CensusReturn.localTest` used propext and Quot.sound. `CensusReturn.obstruction` additionally used Classical.choice. I first needed to distribute the products over subtraction for linear arithmetic. Source SHA-256 `b22c167488c86b736867ccf2b8bada3b8c33af7e609c6224e4fcdc321826d04d`.
 2. Given the exact two readings, fiber condition on the hit, clean alternative and absence of a decoder, do the two arms give the forbidden pair even when no sites survive? Yes. For arbitrary types, `OneHistory.fill` and `OneHistory.both` used propext. `OneHistory.prevent` used no axioms. Source SHA-256 `71b69b58f909eddc59e02af255434b8bf0850285ec74019b12342a1c9ce1ceb3`.
@@ -302,6 +313,10 @@ Temporary files outside the repository imported only Std for questions 1–16 an
 
 21. Can internal reductions on a call padded by arbitrarily many η abstractions lose both descriptions of its final operand? No. `EtaStop.stop` on `FrontierResearch.WeakHead` gives a split for every actual reduct of a doubly abstracted half with i outer expansions applied to any two terms. Either the function and the last operand reduced separately to the two children, or the exact body after both substitutions reduces to the endpoint. It uses no η rule. The printed axioms were propext and Quot.sound. This checks the split in §57.2. It does not prove the exclusions of other orders. Temporary source SHA-256 `d3aa27b8cd5f315d7ae75df852619cf9f4845b313e3b82cc4a328ec0eba2f623`.
 
+22. Do fixed arguments Ω A₁ … Aᵢ and Ω B₁ … Bⱼ of **different positive** lengths force reduction of the operator applied to a fresh variable to that variable? Yes. `LastSpine.twoLengths` on `FrontierResearch.Probes` assumes two actual closed displays, distinct lengths and the two fixedness conversions. It concludes the open reduction in §60.1. The printed axioms were propext, Classical.choice and Quot.sound. Conversion from arbitrary representatives to such displays is by congruence in the ordinary proof. Temporary source SHA-256 `a12bf575fe3345997386d2c720bbf9ea433afeb7ad2b3b4244666178434dc234`.
+
+23. If P =β I and P (Ω A) →* Ω B, must there be an actual reduction A →* B? Yes. `HeldCopy.keepActual` on the same import proves this for all closed P,A,B. The proof keeps the reduction from the original input under every closing substitution, and excludes the open Ω spine using the identity conversion. The printed axioms were propext, Classical.choice and Quot.sound. This tests the smaller mixed join in §63.2 only. Temporary source SHA-256 `bf065370ebef00a7ca378cf39f4db7e74375809f5904d87ef1983cfe43d95303`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -318,6 +333,7 @@ b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/un
 2bcf205186f4c470f441fe884231b5bfdcee1f1f3ff17a235e5e9f28dcb03c08  experiments/universal-dec20/frames.py
 6840c39562ad148cb3408f472f683ae7f4355367c04891be84561677d0ce9d27  experiments/universal-dec20/hidden_periods.py
 19ae771e19ee8d3c47f09a875eb4f5398606faa6892a41387e354d7439a9a0c4  experiments/universal-dec20/histories.py
+9f219d5939b538644cfbc130e6f30014781fad7500a905ae3365a157717b0a8d  experiments/universal-dec20/joint_marks.py
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 6a62c0658ac7c56b517a3c675a65aa4b10d9a4b3b3b144c9180ee7af8144bf70  experiments/universal-dec20/mixed_periods.py
 53d54021a27222805e527ea0e02d7730b7d6cca78c728c34d5a24a978a29e29d  experiments/universal-dec20/moving.py

@@ -32,8 +32,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§50–51](#50-which-observations-of-these-histories-can-even-repeat) exclude periods at a single active leaf. Two open axes, both baseline identities and a period bound on the same mixed inputs still allow every prescribed proper period at the first test in (65).
 * [§§52–54](#52-the-same-failure-at-a-common-tagged-answer) hide the fixed classes from every finite view and give one answer to all uniform choices at every power. Both mixed tests have exactly the same prescribed proper period at each free history entry, even with a closed injection through the two original answers.
 * [§§55–58](#55-where-the-reverse-order-gives-new-fixed-points) remove every explicit label creating a second answer. Listing all orders with arbitrarily many state variables in (185) still misses a closed injection. Passing one expanded controller in (186) defeats that list. The classifier test in §58.1 works independently of the list.
+* [§§59–63](#59-changing-the-operator-and-answer-together-in-one-proof) give a joint test for the choice label and presentations blocking it at every proof. Even with an arbitrary operator family, only unary marks at the root of the prepared answer can work on all closed substitutions. A proper injection with infinitely many fixed classes admits exactly this change, which forces nested copies in the specified answer.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -4148,3 +4149,263 @@ For clarity, §53.2 needed the zero-color sources of the printer, and the compar
 There is also a version of this example with an injection through **both** b and a. Add one pair H u opposite the literal V I. Print the latter inside a whole guarded pair with tag I. Give the single color of the identity update at [I] color 0 instead. This is a fixed color of τ. Include its padded calls and R layers in the comparison with color 0. Two pending calls still have to agree on the update and the input, and the shift of colors in the J comparison still preserves every distinction. For comparison with W the newly included prefix differs from H. Thus no other identity-update label is lost. The extra instruction realizes J(V I) = u, and (192) now sends I to b while still sending K to a. No computable classifier even on the fixed row alone can distinguish this pair.
 
 This strengthens the infinite control without giving an example of finite nontrivial count. For instance deleting the whole second family of links in (174) that used T(t) as an input does not establish a finite bound. It removes the earlier proof by explicit labels, while the reversed construction still gives infinitely many genuine solutions.
+
+## 59. Changing the operator and answer together in one proof
+
+**Question.** Could the replay of §4 exclude a classifier on all valid pairs at a second solution, independently of how a fixedness proof was presented? Allow unrestricted changes to **both** terms by this method. An individual success can exclude the classifier even without finiteness. But the test can be made to fail at *every* proof on selected equivalent representatives. We give a positive test first, followed by this obstruction. Sections 60–61 use neither the lists nor the period laws of §§52–58.
+
+### 59.1 The available parameters
+
+For an arbitrary closed fixed pair (F,X), give nonnegative weights to nodes of F and X separately. Use (9) and the exact replay of §4 with both sets of weights. Both occurrences of X get the same weights. The extra application in F X is unmarked. A solution of the resulting linear system gives open terms F(p),X(p) with
+
+    F(p) X(p) = X(p),         F(I) = F,        X(I) = X.                  (192a)
+
+Here p acts as a unary wrapper. Repeated applications at the same position are allowed. All equalities mean β. More generally the first equality on all closed fillings suffices. Every classifier on the full promise is constant on this family, whether or not F is constant on any class of inputs. No such conclusion is available from proof search confined to the row of F unless we first show the operator stays in that row.
+
+A sufficient test for the choice label is to find such a solution making F(p) constant in its argument at **some** closed p. We can also use a constant positive power. The following gives a test requiring only the answer's reductions when X is a zero.
+
+### 59.2 Reading the operator back from the endpoint
+
+Suppose F reduces to λy.C(y), X is a closed zero and F X = X. Take a join with C(X) on one side. Mark every occurrence of X introduced by the substitution into C. A whole marked copy remains closed and cannot supply a binder at any step. Delete the steps internal to these copies and replay the others at y. This gives
+
+    C(y) →* B(y),          X →* B[X₁,…,Xₘ],          X →* Xᵢ.             (193)
+
+Here B has m occurrences of the free y, enumerated separately in the second display. At copying steps each output copy has its own continuation. These are actual reductions, with no change to the join on the X side. The deduction uses exactly the inability of X to supply a binder. Conversely, given (193) the fixedness proof is immediate. At m = 0 the operator is constant already.
+
+Transport weights w from the nodes of X down **only** the last two kinds of paths in (193), once to the entire endpoint and once to each Xᵢ on its separate path. Use the rule of §4, including zero weights at every operator binder consumed. For each i require that
+
+* every weight strictly below the root of the embedded Xᵢ agrees with its counterpart in the separate calculation,
+* at the root the embedded weight is **at least** the separate weight.
+
+Keep the excess at occurrence i of y in B, and retain all the weights on the rest of B from the entire endpoint. Call these weights v. With a superscript for unary wrappers, we have openly
+
+    Bᵛ(p,Xʷ(p)) = Xʷ(p).
+
+Indeed reduce the copies on the left by their separate paths with the transported marks. At each root the additional wrappers give exactly the number on the right. The remaining nodes match directly. The operator λy.Bᵛ(p,y) at p = I is β-equal to the **original operator** by the first part of (193). Here we use the original binder. Merely identifying the action on closed arguments would not prove equality of the operator in the promise.
+
+For a node of B, include in its region its whole subtree, then enlarge that subtree by ascending through left-child edges of applications for as long as possible. If the union of the regions of positive v covers every occurrence of y, the pair has the choice label. Take p = λz.Kᴺ I, with N larger than the size of B and Kᴺ as in §27. This erases both the wrapped expression and every operand encountered in this ascent. If a larger region is already erased, smaller ones in it cause no problem. Formally, take the maximal enlarged subtrees, which are disjoint. For each, work down its left spine to the first marked site. At this site at most N pending operands have to be dropped. After the reductions all the y occurrences are gone.
+
+This last test is finite at given paths. The union of the supports of feasible solutions can be used, by addition of nonnegative solutions. One can check the finitely many questions vᵢ ≥ 1 with rational linear feasibility and clear denominators. An infeasible coverage test says nothing about other proofs.
+
+### 59.3 A control using a single change of the operator
+
+Write D = λd.d d (d d) and X = D D. The head calculation continually adds arguments, hence X is a zero. Take F = λy.X y. The step X → X X gives (193) with B(y) = X y, with the second X as the designated occurrence and its separate path empty. F is injective on closed β-classes since X is a zero. Put
+
+    D(p) = λd.p (d d) (d d),     X(p) = D(p) D(p).
+
+Then X(p) → p X(p) X(p). The recovered operator is λy.p X(p) y. The excess at the input y is zero, but its **left sibling** is marked at the top. The enlarged region covers y. In particular the choice label is forced at this pair. The term and its operator use every bound variable. The actual count is infinite by [the zero-operator theorem](../formal/FrontierResearch/Address.lean#L321) applied to X, whose fixed equation is the same. This is a control for the proof test, independent of any finite example.
+
+## 60. Two substitutions that block the entire joint replay
+
+For each closed M we give an effectively made representative P(M) reducing to M. Take **any** F,X, and insert unary applications of fresh variables around arbitrary nodes of P(F),P(X). They may be repeated at any node, under binders, using any number of names. Write G,Y for the open terms obtained. For a closed w let G[w],Y[w] fill **all** new variables with w. The original pair is recovered at w = I. Use Ω = (λx.x x)(λx.x x).
+
+**Theorem for review.** Suppose both tests hold
+
+    G[Ω] Y[Ω] = Y[Ω],            G[Ω Ω] Y[Ω Ω] = Y[Ω Ω].                  (194)
+
+Then there is **no mark** on P(F). Unless F = I, there is no mark on P(X) either and F X = X. In particular G = F openly and, in the second conclusion, Y = X openly. All conclusions are in pure β, including the operator equality. No normal form or fixedness of X is assumed before (194). The proof allows a mark on U to have the more general form p A₁ … Aₗ U for any extra operands, even open ones in scope, with U still **last**. For these more general marks we do not assume recovery by I.
+
+In particular at any hypothetical finite count, **no** successful joint replay on these representatives can change either class, even using a different proof of fixedness. The two tests are necessary even if the marked equation is only claimed on closed fillings. The obstruction says nothing against trying other representatives. We will use the same pair as §59.3 to see the difference.
+
+### 60.1 Two lengths at a divergent head
+
+Call a term of length k here an Ω with k arguments, up to β, the arguments arbitrary. All its reducts from this display still have the same display with the last k arguments reduced. Indeed Ω only reduces to itself, and it cannot supply a binder. Thus the length is unique, and for k ≥ 1 equality implies equality of the last arguments. The simple facts for display lengths 0 and 1 enter the [two tests for choices](closed-choices.md#2-why-the-tests-can-be-repeated).
+
+**Lemma.** If F fixes terms of two different positive lengths, then F y reduces to y for a fresh y.
+
+Take the display A of the first length k. Join F A to A. Mark the whole argument A. It is a zero, so as in (193) the join is a filling of a reduct of F y by copies of reducts of A. No copy can lie properly inside the head Ω. Its two children are normal. Nor can a copy fill a strict prefix of the left spine, which has length less than k. If it fills the whole term then F y reduced to y. Otherwise the entire Ω and the k application nodes of its spine are present literally in the open reduct. All other arguments to F therefore give that same length, contrary to the second fixed term. This proof permits the marked copy to be entirely absent. See [Lean question 22](../reviews/universal-dec20.md#targeted-lean-questions).
+
+The open reduction to y implies F = I. Before the fresh argument is consumed the closed F must expose a binder. After application its body with that binder opened reduces to the free variable, so reducing under the binder gives I.
+
+### 60.2 Constructing the representative
+
+Write A = λa b.a b. In a syntax tree replace every application U W by j [U] [W], leaving variables and binders alone, with j fresh. Use [ ] for this guarding. Introduce
+
+    B = (λh.h M) I,               E = λj.[B],           V = λu.E (u A).
+
+Choose n strictly greater than the number of binders in B. Here t Iⁿ means t applied to n separate copies of I. Put
+
+    T = λa b c.(a I I I) (b Iⁿ) (c Iⁿ),
+    P(M) = (λv.v T Iⁿ v) V I.                                               (195)
+
+This is finite and preserves use of every binder if M has that property. We run the **same** V twice. At I we have V I →* E A →* B →* M. For the middle reduction restore the applications with A from the bottom up. At T we have V T Iⁿ →* I by a traversal that visits **every** syntax node of V and T, even when M discards an argument or never exposes a head.
+
+Here are details of the traversal. Run by weak head reduction, or equivalently push operands, consume one at each binder and follow the supplied arguments at variable lookups. Supply I for local variables. Follow a guarded subterm of B with enough pending copies of I to pass its binders. A variable gives I. At a binder consume one I and enter the body. At a guarded application the head j supplies T A, leading to
+
+    (A I I I) ([U] Iⁿ) ([W] Iⁿ)
+
+with the older stack still pending. The first part gives I, followed through the first guarded child to I and then through the second to I. More precisely, with any extra stack to the right, stop when the residual I is ready to consume that extra stack. Induction gives that stop with the extra arguments untouched.
+
+For visits, continue this calculation with the second v and the final I on the stack. Every guarded node is reached by the induction. Each A I I I visits the binders, application and both variables of A, and all three I arguments including their bodies. Indeed each residual I has another operand. Both lists of n identities in T are visited in full, possibly at **different** uses of T. At the inner h M of B the left child is h supplied with I. At the outer application the right child is I. Both therefore run through the corresponding entire list, with another operand still available. This also visits both heads b,c in T. At the top, the result of the outer application uses the original n identities in the same way. Thus when the second v exposes the binder of V to consume the final I, every node of (195) outside that final I has been visited. This includes the whole body of V by its **first** use.
+
+### 60.3 What can be changed
+
+Call the inserted applications marks. Until a mark is reached at the head, the original head computation can be followed with all the marks still in place. A visited mark instead exposes its fresh variable with **at least one** argument. This describes actual weak head steps with the usual substitutions, without reduction inside a mark.
+
+For any marking M′ of (195), one of the following holds.
+
+1. There are no marks and M′ reduces to M.
+2. M′ reaches a free marking variable with k ≥ 1 operands and no preceding binder. On setting the variables to w = Ω or Ω Ω, the resulting lengths are k and k+1 respectively.
+
+Here is a stronger property of the second case. Use the partial operation D on classes given by
+
+    D(L U) = U   if L is a zero.                                           (196)
+
+Confluence makes this well defined. Two such displays of the same term must have equal final operands. Its domain excludes every abstraction. We claim there is a length j, independent of the closed zero w, at which
+
+    Dʲ(M′[w]) is a binder class for every w,
+       or
+    Dʲ(M′[w]) = M for every w.                                             (197)
+
+The previous powers in the chosen calculation are defined for all these w. The result also holds with j = 0 in the unchanged case.
+
+A mark on the outside of a subterm can be stripped by one D step if that mark has no further pending arguments. Indeed after substitution its function child is a zero even with extra operands. Use this to remove any marks at the full root. If these were all the marks we reach M.
+
+For a remaining mark reached before the final I is consumed, the last operand at the head mark is that I, possibly marked. Take D and strip any outside marks on I. The result is a binder even if its body has more marks. The only other possibility for remaining marks is that **all** are on or inside this I. By §60.2 the returned V is then unmarked. Write I′ for the marked identity. The calculation gives E (I′ A). The operand reaches a marking variable, directly if the binder was marked, otherwise by substituting A into the marked body. The application of E uses that operand at the outermost j of [B], with the two guarded children as arguments. Thus a head mark is reached, and D now gives the literal I since the right child of B is I.
+
+This proves both alternatives and (197), using just the computation through the return of M, regardless of its subsequent behavior.
+
+### 60.4 The two tests suffice
+
+If M′ changed as in alternative 2, its two test values cannot both be periodic for the partial operation D. Otherwise their D paths continue indefinitely, excluding the binder case of (197). At step j they agree. Advancing to a common positive multiple of the two periods at least j gives equality at the start, contrary to the different lengths.
+
+Suppose G reaches a marking variable. The two G values are zeros. If Y is unchanged, applying G to Y gives different lengths at the two tests while Y is unchanged. If Y is changed, (194) gives D(Y[w]) = Y[w] at both fillings, again impossible. Hence G = F openly. If Y is in alternative 2, §60.1 applied to (194) gives F = I. This proves the theorem.
+
+Thus for F ≠ I the joint nonnegative kernel is exactly zero at **every** fixedness proof of the prepared pair, whether or not the original terms discard any arguments. This includes the pair in §59.3. The same classes admitted a successful change before preparation. The identity exception is necessary. P(I) fixes every marked answer, and a proof reducing P(I) to I before using its argument allows all weights on that answer.
+
+## 61. Allowing the operator to vary freely
+
+Can we keep just the prepared answer, and let a proof pick a completely different operator? This matters for §59.2, which reads an operator out of an arbitrary reduct. The following gives a uniform obstruction to that test. It will matter whether the equation holds openly.
+
+Let Y be obtained by **unary** markings of P(X). Let G be any open term in the same list of marking variables, which need not all occur in Y. Set F = G[ I ] as in §60. Suppose F is neither constant on closed inputs nor equal to I. In particular these two exclusions hold at any finite count greater than one.
+
+**Theorem for review.** If G Y = Y openly, then Y is unmarked, so Y = X openly. If X is a zero, also G = F openly. Thus in the zero case the positive coverage of §59.2 fails for **every** path choice from P(X), even permitting an arbitrary change of operator representative. Without the zero hypothesis the assertion concerns the answer only.
+
+### 61.1 The possibilities for a marked answer
+
+There are just three possibilities up to open β, each tied to exact sites.
+
+* With no marks the answer is X.
+* If **any proper site** is marked, the answer has an open normal form with a marking variable at its head and at least one argument.
+* With one or more marks all at the root the answer is a nonempty word of marking variables applied to X, associated to the **right**, so for instance p(q X).
+
+For proof we first show strong normalization of (195) **without** its last operand I. Strong normalization means that no infinite reduction exists, including under binders. Use the following head expansion rule. If U and T′[x:=U] W₁ … Wₘ are strongly normalizing, then so is (λx.T′) U W₁ … Wₘ. Before contracting the displayed redex, steps in U are bounded. Steps elsewhere project to steps in the contractum, allowing multiple copies of a step in U or none. After contraction one has a reduct of the given contractum. This proves the rule.
+
+In the traversal of E (T A) Iⁿ use induction on guarded subterms with local variables set to I, as in §60.2. Each call with enough I arguments is strongly normalizing and reaches I by head steps. The variable case is a string of identities. The binder case uses the expansion rule. In the application case the two subcalls U′,W′ on n identities each are strongly normalizing and reach I. Thus (A I I I) U′ W′ with any remaining identities is strongly normalizing. Indeed run A I I I, U′ and W′ successively to I by head steps, letting each I select the next. Reverse these head calculations by the rule, since each argument used is strongly normalizing, either directly or as a subterm of a reduct of the corresponding subcall. The three steps supplying the arguments to T can then be reversed too, since A is normal and the other two arguments occur in the subcalls. This proves the induction.
+
+Both T and A are normal and T A is strongly normalizing by inspection of the body with A supplied. Thus we can reverse the initial steps of V T Iⁿ. Also V itself is strongly normalizing by the rule, since u A at a free u is neutral and normal, and inserting it at j in [B] leaves a normal form. We may now append V to the head calculation of V T Iⁿ and reverse the steps from I V as above. Reversing the initial substitution for v gives strong normalization of the entire prefix. In particular **every proper subterm** of P(X) is strongly normalizing.
+
+The same prefix with arbitrary unary marks is still strongly normalizing. Forgetting the marks projects every contraction to a contraction. More precisely keep the marks as unary constructors throughout reduction, since a marking variable can never supply a binder. Also the final I, however marked, is strongly normalizing.
+
+Strip marks around the full expression and follow §60.3. A head mark reached before the last I is consumed gives a normalizable term. The marked prefix alone has reached an inert head with strongly normalizing arguments, and the remaining operand is strongly normalizing too. For marks confined to the final I the operand I′ A normalizes with a free head. Inserting that normal form as j in [B] again gives a normal form. Putting back the stripped marks preserves normality once the inside has been normalized. This proves all three assertions.
+
+### 61.2 The surviving copy
+
+In either of the last two cases Y has a reduct C with the following property
+
+    no reduct of C contains a reduct of Y as a proper subterm.               (198)
+
+For a normal form, use confluence and strict decrease of size on passage to a proper subterm. For the word take the displayed chain itself, or a common reduct with it. Every reduct keeps that exact chain with some closed term at the end. A proper subterm is a bare variable, a shorter suffix, or inside the closed end. None can join the full chain. In particular no contraction in the closed end can produce a free marking variable. Here and below compare subterms with their enclosing binders opened at fresh names.
+
+Also Y can never supply a binder, since it has a reduct with a free head. Join G Y to C. Replay on G y at fresh y, marking just its argument as in (193), now with the other parameters kept free. At the endpoint a surviving copy would have to occupy the **whole** term by (198). In that case G y reduces to y, so F = I. If no copy survives, G y reduces to an expression independent of y, so F is constant. Both are excluded. Thus Y = X openly.
+
+When X is a zero, join G X to X and again replay on G y. The endpoint is free of all marking variables, and replacing whole copies of reducts of X by y preserves that fact. Hence G y reduces to a term without marking variables. So does G. If no binder consumed y, read the function child. If it did, replay the remaining steps under that binder with y bound again. Substitution of I at all marks now gives G = F openly.
+
+The zero hypothesis in this last step has content. For example take X = Θ (λz.λu.z) with Θ a fixed-point combinator, G = λy.y p. Then G X = X openly and G[ I ] is neither constant nor I, but G depends openly on p. The marked answer here can simply be unmarked P(X). No finite count is asserted.
+
+### 61.3 What the two substitutions still give
+
+In the normal form case of §61.1 the two tests (194) alone suffice to reach a contradiction even for this arbitrary G. Identify all marking variables with p. The normal form N(p) stays normal with a free head. For **any** Q(p),
+
+    Q(Ω) = N(Ω),    Q(Ω Ω) = N(Ω Ω)    imply    Q(p) →* N(p).              (199)
+
+Indeed N(Ω) reduces only to itself. Lift the reduction to it from Q(Ω) by marking the inserted copies of Ω. They cannot supply a binder. Every literal Ω of N(Ω) is at a substituted leaf. The original N is normal, and Ω has no proper subterm equal to Ω. Thus the open endpoint is N with perhaps some occurrences of p already replaced by literal Ω. Fill p by Ω Ω. Both this result and N(Ω Ω) reduce only to themselves, so they coincide, forcing every occurrence to be present as p by size. Apply (199) with Q = G Y after identification, then use §61.2 on the resulting open equation. The specialization F at I has not changed.
+
+Thus on the full closed promise **every** unary mark of the prepared answer must be at its root. When there are several parameters we may identify them in testing this case. It then has the form Y(p) = pᵏ X with k ≥ 1, meaning k nested calls.
+
+## 62. The cost of a change on closed inputs only
+
+Let k ≥ 1, G an arbitrary open operator in p, F = G(I) neither constant nor I, and X closed. Assume
+
+    G(p) (pᵏ X) = pᵏ X      for all closed p.                              (200)
+
+The k calls are nested as in §61.3. In particular X is a genuine fixed point of F. We ask for more than the forced choice label of §27. The answer X itself must support the following recursions, which include arbitrarily long **mixed** nesting of whole copies. No shared bound on the reductions for different closed p is assumed.
+
+### 62.1 Recovering the outer calls
+
+There is a term B in p,y with
+
+    G(p) y →* pᵏ B(p,y)     openly,           B(I,y) = F y    openly,
+    B(w,wᵏ X) = X           for every closed w injective on closed classes. (201)
+
+Moreover every reduct of B(p,y) contains y. The last equality in (201) includes every closed zero w, by cancellation of the last argument.
+
+Take two different w = Ω t with t closed normal and X unequal to w V for any V. Indeed at most one t up to α need be avoided, by cancellation on the Ω spine. Use (200) at w and join to wᵏ X. Lift the path from G(w) (wᵏ X) to G(p) y by marking the inserted w for p and the **whole** wᵏ X for y. Both are zeros, so the lift is possible. The endpoint on the closed side has the exact outer k calls with X replaced by some reduct of X.
+
+A copy from y cannot account for the whole endpoint. Otherwise G(p) y reduces to y and F = I. Nor can that copy fill a shorter suffix wʲ X′ with 0 < j < k. Cancelling gives X = wᵏ⁻ʲ X, which was excluded. Inside any displayed w, the copy cannot fit either. Its Ω spine has length two, whereas w has length one, its left child has length zero and all proper parts of Ω and all of t are normal. A copy from p can only fill a complete w in these outer levels, by the same argument. Therefore the open endpoint has k nested calls, each headed by p or by that literal w. The two open endpoints must join. Every displayed head is inert, and neither literal can join the other or p. Consequently **every** one of the k heads is p. This proves the first assertion.
+
+Now specialize at I for the second assertion, and cancel in (200) for the third. Loss of y in B would make F constant. In fact just three different tests Ω t suffice to get the first assertion, since at least two work for any X. This last statement needs (200) only at the three tests.
+
+### 62.2 Persistent copies under any prescribed sequence
+
+Fix any nonempty finite sequence w₁,…,wₘ of closed zeros, with repetitions allowed. Starting from **any** representative of X, some reduct has the following property at every subsequent reduct.
+
+* There is a subterm which is a reduct of w₁ᵏ X. Inside its last nested argument, i.e. inside the part coming from X, there is a subterm which is a reduct of w₂ᵏ X, and so on through wₘ. At each level the term allowed inside the argument can be the entire argument. All k calls at every level still have their application nodes.
+* One can require the property simultaneously for any finite list of sequences. There is no disjointness claim between sequences.
+
+To prove this, write R_w z for B(w,wᵏ z) by literal insertion. Each R_w X equals X by (201). Start from R_{w₁}(R_{w₂}(…(R_{wₘ} X)…)). In every reduct of R_w Z a whole reduct of wᵏ Z survives. Indeed the lift back to B(p,y) marks w and wᵏ Z separately, and the open reduct still contains y. Since w is a zero, in the surviving copy all k calls persist and its innermost argument is a reduct of Z. Iterate this observation and take a common reduct with the representative requested, using confluence also for the finitely many sequences.
+
+For example w = Ω t with t normal can demand the literal tag t. Here we require an entire self-copy below the tag, in a prescribed order, and we concern the **specified** fixed answer X. The general [occurrence theorem](one-power.md) has other hypotheses and conclusions. We have not inferred (200) at an arbitrary second answer.
+
+### 62.3 What this proves for a classifier
+
+Let the classifier be partial computable on syntax, defined and β-invariant on all valid closed operator and solution pairs as in §15. If (200) holds, (F,X) has the choice label. Indeed every closed p gives a valid pair, so the label is constant by A073. At p = λz.I the answer is I and the operator is constant on closed inputs by (201). It has a unique fixed class, hence the choice label there. This argument works even for a classifier that is defined nowhere else.
+
+For a prepared answer, any unary marking that changes the answer openly and extends to a valid pair on every closed substitution, allowing an arbitrary operator family, implies (200) by §§61.1 and 61.3. Conversely (200) suffices for such a marking, by inserting the k calls around P(X) itself. Thus (200) is exact for this method under the stated exclusions on F. Neither direction claims existence at finite nontrivial count.
+
+## 63. A proper injection with the closed changes and no open change
+
+The distinction in §61 is real even at a zero X. We construct a single proper injection F with infinitely many fixed classes including X. For that same F,X there are operator families (200) for **every** k. Their fixedness equation fails openly. We check the count independently because the closed changes themselves give no further fixed answers at F.
+
+### 63.1 The entries
+
+Use Church pairs ⟨r,s⟩ = λc.c r s with fresh c, L(x) = λv.x with fresh v, and the literal list abstraction J(u) of §9.1. Write
+
+    Z(x) = Ω J(L(x)),        X = Z(I),
+    F = λy.Ω J(⟨I,y⟩),       G(p) = λy.p (Ω J(⟨p,y⟩)).                     (202)
+
+Use the following links, on β-classes of closed terms, with all closed p,x
+
+    ⟨p,p X⟩  ~  L(I),                ⟨I,Z(x)⟩  ~  L(x).                    (203)
+
+By the forward direction of C021 we get (200) at k = 1 and F Z(x) = Z(x). Also G(I) = F as terms. For k > 1 use G(λz.pᵏ z), which still specializes at I to F by β. The main danger is circularity. If two Z's had already collapsed, the right-hand links could themselves connect distinct labels. We control the literal list entries before using its kernel.
+
+Here is one exact implementation. Use Church index zero and successor by two, with partner function successor by one. Thus the actual arguments of E over all entries represent 0,1,2,3,…, with the pairs (0,1),(2,3) and so forth. Choose a closed program P on indices such that P t enumerates all closed terms up to β on each of indices 4j and 4j+2, and agrees between 4j+2 and 4j+3. For example decode the term with number ⌊n/4⌋, with a fixed fallback, using a closed interpreter as in §9.3.
+
+With a variable e in place of E in the list define Jₑ,Zₑ,Xₑ by the same **literal insertions**. Write the following four alternatives
+
+    A₀(e) = λt.⟨P t,(P t) Xₑ⟩,        A₁(e) = λt.L(I),
+    A₂(e) = λt.⟨I,Zₑ(P t)⟩,           A₃(e) = λt.L(P t).
+
+Take E = Θ (λe t.(t R π₀ A₀(e) A₁(e) A₂(e) A₃(e)) t), with π₀ first projection on four arguments and R = λs a b c d.s b c d a. Use the [literal head unrolling](../formal/FrontierResearch/Stages.lean#L117) of Θ. Church successors may be taken directly as λn f a.f (n f a) and λn f a.f (f (n f a)). Thus for every actual argument t the head path of E t has the following form.
+
+* Until the **final** use of t, every stop is an application with t as its last argument. This includes the first application to t. It gives the displayed body of the outer λt, again with t last. Each R rotates the four alternatives on the stack, and the projection selects the literal alternative.
+* The last step supplies t to the selected Aᵢ(E), exposing the indicated literal pair or label abstraction immediately. In particular no calculation inside Zₑ or P is needed to reach the abstraction.
+
+By [weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284), an application reduct therefore retains a reduct of t as last argument. Every binder reduct comes by reducing the indicated literal abstraction. This explains the extra argument t in the definition of E. Distinct literal addresses cannot already have a common application reduct.
+
+### 63.2 Descent in an actual join
+
+Suppose J(L(x)), J(L(x′)) have a common reduct for closed x ≠ x′ in β. Minimize its size over all such instances. In the [strict path of C021](../research/claims/C021.md#a-bound-for-individual-joins) color each listed endpoint by the forced label of its link, I or the class of P t on the second kind. Color the starting and ending literal labels by x,x′. Both ends of each link have the same color. We claim every smaller join in this path also preserves color.
+
+A common application reduct can occur only for the same address, by the last argument above. At a binder join use the literal templates. Labels compare only to labels since the other bodies have the fresh bound head c and two arguments. Equality of labels gives equality of colors. For pairs, two of the first kind have the same color. Two of the second kind have a smaller join of their Z entries in their second fields, hence a still smaller join of their literal J abstractions, since the head Ω persists. Minimality gives the same color.
+
+In the mixed case P t = I from the first fields. A join of (P t) X with Z(x′′) in the second fields is already a join of X with Z(x′′). Indeed lift the reduction from (P t) X by marking the zero X. The resulting open reduct of (P t) y must reduce to y, since P t = I. But its filling is an Ω with one argument. A marked copy cannot fit strictly inside Ω, whose children are normal. Unless it fills the whole result the literal Ω spine remains in the open term, precluding reduction to y. Hence that endpoint really is a reduct of X. Comparing the arguments of Ω now invokes minimality for I and x′′. See [Lean question 23](../reviews/universal-dec20.md#targeted-lean-questions) for the directed step. This proves the claim in all cases. The path cannot change color, a contradiction.
+
+Thus Z is an injection on all closed β-classes. The images are zeros, they are fixed by F, and they include X. The exact cardinality of S(F) is therefore countably infinite, without an exhaustiveness assertion for this displayed family.
+
+### 63.3 The operator itself
+
+In the least equivalence on classes from (203), the only linked addresses of shape ⟨I,y⟩ have y = Z(x), and each belongs to a component with just one label L(x). Distinct labels cannot be connected by the result just proved. Pairs and labels are disjoint, and the first family with p = I contributes only X = Z(I). Thus no two different ⟨I,y⟩ are identified. Cancel Ω and apply C021 to get injectivity of F. All its values are zeros, so it omits I. In particular the exclusions of §61 hold.
+
+For any classifier as in §62.3, all the pairs (F,Z(x)) have the choice label by A073 and (200) at X. Only the equation on **closed** substitutions was used. No such G gives open fixedness of the changed answer, by §61.2. Thus even the mixed nesting test of §62.2, together with proper injectivity, is compatible with a large family missed by this classifier distinction. This example neither produces a finite nontrivial count nor rules one out.
