@@ -16,7 +16,7 @@ This note closes all 41 at every level without invariants, by a weight on the le
 - **Corollary P (§2).** Then every tree of words is finite. By Lemma U, Fⁿ w has a normal form for every n. With NEED, Lemma O gives infinitely many closed fixed classes.
 - **The 41 (§3).** 29 meet (a) and 12 meet (b), all with c = 3. 22 of the 41 have NEED, so each of these 22 has infinitely many closed fixed classes. Like A and B in passing-processes, they reach this without Lemma 4 of #166.
 - **The other 29 passing processes** are refused by the conditions. The weight alone has an edge that does not fall in each of them.
-- **The count.** With the 18 of passing-processes, 59 of the 70 are closed at every level. 11 remain: the 7 whose argument words are runs of K, and the 4 with a letter of two arguments.
+- **The count.** With the 18 of passing-processes, 59 of the 70 are closed at every level. 11 remain: the 7 whose argument words are runs of K, and the 4 with a letter of two arguments. *(20 December 2026: [letter-multisets](letter-multisets.md) closes 9 of the 11 by an order on letters, Theorem M, which contains Theorem P. So 68 of the 70 are closed, and the 2 left lack NEED.)*
 
 The conditions read the rules and the root words only, not words reached for small n, so the check takes no time. The script tests the proof by brute force on every short word, on the words reached for n ≤ 8, and on random and mutated rules (§4).
 
@@ -273,6 +273,8 @@ The run over files reads the 286 lines of the run of #173 over the operators who
   - weights per kind;
   - argument words that are runs of K;
   - for the two processes with two arguments, words built on the rest words of the letter before.
+
+*(20 December 2026: [letter-multisets](letter-multisets.md) answers with an order in place of weights. An order on letters, compared as multisets, closes the same 9 by a proof (Theorem M). In the first of the two exceptions, a reached child arises from its parent by putting letters in, so no weight per kind with weights that are not negative closes it.)*
 
 ## Commands
 

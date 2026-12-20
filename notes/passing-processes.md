@@ -15,8 +15,8 @@
   - For A and B this is a mechanical route that does not use Lemma 4 of #166. It answers the next question of [repeated-kinds §8](repeated-kinds.md#8-implications-and-next-question) for them.
 - **Refused: 52 (§5).**
   - 41 have a level step 0. *(20 December 2026: [weighted-letters](weighted-letters.md) closes all 41 at every level by a weight on the letters, Theorem P. 22 of them have NEED. 11 of the 70 remain: the 7 and the 4 below.)*
-  - 7 have heads X, one argument per letter and argument words of K only. Their chains are runs of K. For 4 of them the runs of K grow with n.
-  - 4 have a letter that takes two arguments. Two of these are among the four of #171 that [word-processes §4](word-processes.md#4-corpus) names.
+  - 7 have heads X, one argument per letter and argument words of K only. Their chains are runs of K. For 4 of them the runs of K grow with n. *(20 December 2026: all 7 meet case (ii) of Theorem M in [letter-multisets](letter-multisets.md), which closes them at every level by an order on letters.)*
+  - 4 have a letter that takes two arguments. Two of these are among the four of #171 that [word-processes §4](word-processes.md#4-corpus) names. *(20 December 2026: the other 2 meet case (ii) of Theorem M. The 2 of #171, λx y z u.y y (x (x (λv.z))) and λx y z u.y (λv.y) (x (x z)), remain, and neither has NEED ([letter-multisets §4](letter-multisets.md#4-the-last-two)).)*
 
 The check is sound and finite. It fails or refuses a process whenever it cannot certify a step, and every bound it keeps errs on the safe side. Against brute force on 347,701 chains of the four processes, it agrees. With exact bounds, the walk along each chain gives the verdict of the child itself. With the bounds of the check, it never passes a child that fails (§6).
 
@@ -256,7 +256,7 @@ The four checks of the default run:
 - The check is sound, not complete. Its caps, and its bounds on Λ, may refuse or fail a process whose invariants are closed. The brute force of §6 finds no chain that the bounds fail wrongly, but it covers levels ≤ 4 only, and mutations of A and B at levels ≤ 3.
 - The run over the 70 reads the output of `wordlevels.py --from`, which is not committed. The commands of [repeated-kinds](repeated-kinds.md#commands) and [word-processes](word-processes.md#commands) produce it.
 - NEED comes from `need.py`, which is not reviewed.
-- 52 of the 70 remain without an argument for every level. *(20 December 2026: 11, since [weighted-letters](weighted-letters.md) closes the 41 with a level step 0.)*
+- 52 of the 70 remain without an argument for every level. *(20 December 2026: 11, since [weighted-letters](weighted-letters.md) closes the 41 with a level step 0. Later that day: 2, since [letter-multisets](letter-multisets.md) closes 9 of the 11.)*
 
 ## 9. Implications and next question
 
@@ -267,7 +267,9 @@ The four checks of the default run:
   - 7 whose argument words are runs of K. A chain is then a run of K as long as the run of letters that built it.
   - 4 with two arguments per letter, where a letter takes words from two places.
 
-*(20 December 2026: [weighted-letters §7](weighted-letters.md#7-implications-and-next-question) asks instead whether a weight per kind closes the 11 left. In an exploration it makes every edge fall in 9 of them.)*
+  *(20 December 2026: [letter-multisets](letter-multisets.md) closes the 7 and 2 of the 4 by Theorem M, an order on letters that needs no invariants.)*
+
+*(20 December 2026: [weighted-letters §7](weighted-letters.md#7-implications-and-next-question) asks instead whether a weight per kind closes the 11 left. In an exploration it makes every edge fall in 9 of them. [letter-multisets](letter-multisets.md) then closes the same 9 by an order on letters, with no walk. Of the 7 candidates below, 5 are among them. The other 2 are the two processes of #171 with two arguments.)*
 
 **Next question:** take the 7 candidates of §5: the 3 with argument words of K only that close with the signs of their steps, and the 4 with two arguments. Does a walk like the chain check pass them? It would follow a run of K whose length is bounded by the invariants, or the two places from which a letter takes its arguments.
 
