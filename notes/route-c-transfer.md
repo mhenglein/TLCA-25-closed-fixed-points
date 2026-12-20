@@ -103,10 +103,12 @@ reduct G′ of G and t = c₀, Zₕ(G′,t) equals y = (Yₕ G) R c₀.
 This y is fixed by x ↦ J_{r c₀}(x).
 
 Use the directed cost D(u,v) of a join, charging parallel rounds
-only on u. Fix a representative y of a proposed class. Let V contain
+only on u. Fix a representative y of a class that occurs. Let V consist of
 y and all literal projections (r c₀)ⱼ Kᵢ equal to y for i = 0,1,
-in the notation of Open clocks. V is finite. Only finitely many
-stream cells are active, and junk is Ω whereas y has a binder.
+in the notation of Open clocks. At this particular k the event
+program has finitely many announcements, each giving a finite block.
+Every other cell projects to Ω, whereas y has a binder. Thus V is
+finite even though no last activation time is given.
 Put b = max over v in V of D(v,J_{r c₀}(y)).
 
 If this class occurs at h, minimize p = D(Zₕ(G′,t),v) over the
@@ -117,20 +119,34 @@ creates the next redex. They are forced by the binder on the right.
 At the cut, the remaining g binder has unchanged body
 g (Nₕ Iʰ Nₕ g), and its operand is some further reduct of G′.
 
-Freely advance this operand to G″ with the second component a
-finished forest under x,s,z and the J binder. This uses cofinality
-with x,z free. The distinguished wrapper still encloses the normal
-x R (σ z). Neither s nor x can have consumed an argument. The first
-component can have reduced arbitrarily. Supply G″, project with R
-and supply the current reduct t′ of t. This gives a finished forest
-with distinguished payload **Zₕ(G″,σ t′)**. There is no assumption
-that the delayed program survives literally unchanged. These advances
-are free on the charged side by the parallel rectangle.
+Every reduct of G has shape λx s.s U V′, since s is a variable.
+Leave U untouched. Suppose the original second component reached
+V′ in m parallel rounds under the binders. Starting again from that
+**original** component take m cofinal waves of Open clocks §1.
+Each extends full development of the preceding forest. Complete
+the old stages and terminal tails, visiting children first, and
+develop old data. The five-step front moves the selected wrapper
+once into its child. A three-step back adds a child without changing
+old wrappers. A tail application cannot fire across its stage.
+Thus by induction the selected wrapper still contains x R (σ z),
+which is normal. Work under fresh names so the local wrapper binder
+cannot capture x,z. By monotonicity and the parallel triangle V′
+reduces to this very forest. We need no claim about where the
+wrapper was in an intermediate pending binder on the path to V′.
+
+Use just this continuation to obtain G″. Supply G″, project with
+R (erasing the first component) and supply the current reduct t′
+of t. Substitution changes only forest data. The distinguished
+payload becomes **Zₕ(G″,σ t′)**. These advances are free on the
+charged side by the parallel rectangle.
 
 The finished-forest comparison of Open clocks §1 now gives that
 payload against y or a literal right projection at cost at most
-p+b−h−1. It belongs to the same class y since σ t′ = c₀. Thus the
-right target belongs to V, forcing h+1 ≤ b by minimality.
+p+b−h−1. It belongs to the same class y since σ t′ =β c₀. The
+right comparison starts at J_{r c₀}(y), so a printed target is
+literally (r c₀)ⱼ Kᵢ. No change of index on the charged side is
+needed. Hence the right target belongs to V, forcing h+1 ≤ b by
+minimality.
 Each class occurs only finitely often. This proves infinitude already
 after the two applications to R and c₀, hence also at G.
 
