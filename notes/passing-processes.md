@@ -14,7 +14,7 @@
   - All four have NEED, so by Lemma O they have infinitely many closed fixed classes.
   - For A and B this is a mechanical route that does not use Lemma 4 of #166. It answers the next question of [repeated-kinds §8](repeated-kinds.md#8-implications-and-next-question) for them.
 - **Refused: 52 (§5).**
-  - 41 have a level step 0.
+  - 41 have a level step 0. *(20 December 2026: [weighted-letters](weighted-letters.md) closes all 41 at every level by a weight on the letters, Theorem P. 22 of them have NEED. 11 of the 70 remain: the 7 and the 4 below.)*
   - 7 have heads X, one argument per letter and argument words of K only. Their chains are runs of K. For 4 of them the runs of K grow with n.
   - 4 have a letter that takes two arguments. Two of these are among the four of #171 that [word-processes §4](word-processes.md#4-corpus) names.
 
@@ -193,6 +193,8 @@ Let its invariants, read off the words reached for n ≤ R, pass the check of `w
 | Heads X, a letter with two arguments | 2 | 2 | refused | refused |
 | A level step 0 | 22 | 19 | refused | refused |
 
+*(20 December 2026: the 41 with a level step 0 meet Theorem P of [weighted-letters](weighted-letters.md), 29 by its case (a) and 12 by its case (b). So Fⁿ w has a normal form for every n, and by Lemma O the 22 with NEED have infinitely many closed fixed classes. Theorem P needs no invariants.)*
+
 - **Reads.** The invariants read off n ≤ 5 and off n ≤ 6 give the same verdicts.
 - **Failures.** The exact steps of the 14 with moving heads fail at a pair whose step grows with n, as in [repeated-kinds §1](repeated-kinds.md#1-closure-at-larger-bounds).
 - **Agreement with #173.** Each of the 18 that pass closes at levels ≤ 4 in [repeated-kinds §4](repeated-kinds.md#4-the-286-operators), in the mode in which it passes, and every word reached for n ≤ 7 has its invariants in that mode. No process passes in a mode in which #173 found a failure.
@@ -254,16 +256,18 @@ The four checks of the default run:
 - The check is sound, not complete. Its caps, and its bounds on Λ, may refuse or fail a process whose invariants are closed. The brute force of §6 finds no chain that the bounds fail wrongly, but it covers levels ≤ 4 only, and mutations of A and B at levels ≤ 3.
 - The run over the 70 reads the output of `wordlevels.py --from`, which is not committed. The commands of [repeated-kinds](repeated-kinds.md#commands) and [word-processes](word-processes.md#commands) produce it.
 - NEED comes from `need.py`, which is not reviewed.
-- 52 of the 70 remain without an argument for every level.
+- 52 of the 70 remain without an argument for every level. *(20 December 2026: 11, since [weighted-letters](weighted-letters.md) closes the 41 with a level step 0.)*
 
 ## 9. Implications and next question
 
 - **What #177 asked.** For passing processes, the words on the stack do have a finite description when every letter takes one argument. They are chains of words built on arguments, whose reading is a run of the parent read backwards (Lemma C). When each such word has one letter, a finite walk replaces the closure at a bound. When the heads move, the question disappears, since only the first letter is read.
 - **What it settles.** Nothing new: #171 settles every operator through size 14. Four operators get a second route to infinitely many classes, through NEED and Lemma O, without Lemma 4 of #166: A, B, λx y z.y (λu.y) (λu.x (x z)) and λx y z.y (λu v.y) (x (x z)). The 14 with moving heads get normal forms at every n.
 - **What it leaves.**
-  - 41 processes with a level step 0, which need a bound on the length of a word at a fixed level.
+  - 41 processes with a level step 0, which need a bound on the length of a word at a fixed level. *(20 December 2026: they need none. [weighted-letters](weighted-letters.md) ends their trees by a weight on the letters, Theorem P.)*
   - 7 whose argument words are runs of K. A chain is then a run of K as long as the run of letters that built it.
   - 4 with two arguments per letter, where a letter takes words from two places.
+
+*(20 December 2026: [weighted-letters §7](weighted-letters.md#7-implications-and-next-question) asks instead whether a weight per kind closes the 11 left. In an exploration it makes every edge fall in 9 of them.)*
 
 **Next question:** take the 7 candidates of §5: the 3 with argument words of K only that close with the signs of their steps, and the 4 with two arguments. Does a walk like the chain check pass them? It would follow a run of K whose length is bounded by the invariants, or the two places from which a letter takes its arguments.
 
