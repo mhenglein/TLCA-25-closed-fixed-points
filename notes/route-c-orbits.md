@@ -11,7 +11,10 @@ Construct uniformly computable complete histories hᵢ(n) such that
   holds simultaneously for every finite list of the seeds below,
 * for any set I of columns, U_I contains a fixed point iff I meets W.
   In that case it contains infinitely many. Otherwise it is exactly
-  the union of the integer orbits of those histories.
+  the union of the integer orbits of those histories,
+* for W empty, **every tagged seed is isolated from every other
+  actual fixed class** in the signed test, even allowing all fixed
+  classes as sources at once.
 
 Here W is any set of natural numbers whose members can be listed
 by an algorithm (c.e.). R_I is the reflexive transitive closure of all steps
@@ -177,7 +180,63 @@ single-column set Uᵢ is itself c.e. by finite proof search.
 Taking W to be the halting set gives a complete c.e. test for this
 one F, while the seeds alone already give infinitely many fixed points.
 
+## All fixed classes as sources
+
+Keep the array. Let I avoid W and J be disjoint from I. Strengthen
+each step at t to allow a program on **any finite tuple of F-fixed
+inputs**, all changed to t. Use I forward and J backward.
+From any Bₜₐ₉ the exact reachable set is
+
+    {Bₜₐ₉} ∪ ⋃{Oᵢ | i ∈ I}.
+
+Every fixed input is a zero since it equals its Ω application.
+At the seed endpoint, the suffix argument therefore applies to all
+supplied inputs at once. A nontrivial exit must be a forward move
+replacing one suffix. All indicated orbit members are reached directly
+by changing the seed under a power of F.
+
+At the clean endpoint of Oᵢ the only closed zero subterms are
+
+1. suffixes in Oᵢ, including the full term,
+2. Ω itself,
+3. the whole clean wait stages.
+
+Indeed the state prefixes reach binders. The prefix triples have
+variable heads inside their binders. The stream Aᵢ Aᵢ y and Aᵢ Aᵢ
+reach binders, and Aᵢ is normal. The clean stages have no proper
+closed zero subterms by the cited waiting result. This accounts
+also for occurrences inside X and S, using the chosen finite prefixes
+and stream tail. Here the full state suffix after stripping any number
+of Ω layers belongs to Oᵢ by the history equation.
+
+None of the three types is fixed. The first is aperiodic and Ω
+cannot equal Ω Ω. A permanent wait is outside the image of F.
+Otherwise a join with Ω u continues to a clean stage, which would
+have to contain Ω despite its only redex being the different waiting
+redex. No entry of a column in J belongs to any type either. It is
+in the image of F, differs from Ω, and has a different orbit.
+Thus neither direction can change the term, by the same marked
+replay. This proves the formula and hence isolation from **all**
+other fixed classes. Reversing a path interchanges the signs, so
+for W empty the isolation holds in both directions.
+
+For forward steps alone, even the common upper bounds of the whole
+fixed set are exactly the indicated orbit union. Every fixed point
+can change under a power of F by the same direct steps. The starting
+seed itself is excluded by applying the formula at a second seed.
+This works also with just one chosen seed and any different fixed
+input as the generating pair. Indeed a step ending at the seed
+cannot have a different start by the reverse-step argument there.
+
+The starting seed matters. For any index r let M(z) = Eᵣ(z,Cᵣ(z)).
+It is injective and always fixed. Even with W empty, the single
+step M(a) → M(hᵢ(0)) changes one genuine solution into another.
+Thus isolation at the seeds is compatible with nontrivial changes
+elsewhere in the very same fixed set.
+
 [Checks](../experiments/route-c/orbits.py) replay 18 history unfoldings
 and fixed joins with two reducers and compare 900 bounded reducts.
-They do not check the general proof. The open question is how
+They also check the closed application shapes in 12 finite displays
+with dummy normal wait code. They do not check the general proof.
+The open question is how
 **finite exhaustion** changes the possible paths.
