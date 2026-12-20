@@ -24,6 +24,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§29–30](#29-varying-the-operator-at-a-zero) test a periodic answer at just one tuple of zeros. For a finite normal skeleton over clean zeros, either a sharp bounded power is constant at free parameters or every specialization has infinitely many genuine fixed classes.
 * [§§31–32](#31-recovering-every-fixed-answer-from-a-product-of-parameters) give a return from a complete product of periodic answers without assuming a decoder. The operator permutes coordinates and arguments there. The induced action after reversal gives genuine fixed classes and a constant classifier on them.
 * [§§33–34](#33-a-test-which-allows-every-closed-term-inside-each-hole) allow every closed term to occur inside a diverging field. Two periodic terms differing at selected fields force the input to be the head, with no condition on their other branches.
+* [§§35–37](#35-a-single-occurrence-in-an-arbitrary-bottom-equation) use arbitrary fields of a finite weak-head tree. A second answer forces changes at one repeated coordinate, arbitrarily deep under diverging subterms. An injective singleton can require exponentially many copies to change together.
 
 See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifteen auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
@@ -2474,10 +2475,12 @@ Assume (105). There is b ≥ 1 such that for all Y in Mᵇ(D₁(M)),
 
     T(Y) ≤ T(S),           T(Y) = supₙ T(Mⁿ Ω).                          (107)
 
-In particular these conclusions apply to every periodic Y of M, of any positive period. Here is a proof with the two directions of transfer separated.
+In particular these conclusions apply to every periodic Y of M, of any positive period. Such a Y has predecessors in its own finite orbit at every depth, all in D₁(M).
+
+We use **congruence and monotonicity of the weak-head tree**, in particular at zeros. Every closed zero has exactly the bottom tree. Equal input trees give equal output trees in a term context. Replacing an input by one with a larger tree preserves every positive finite view. Indeed record a successful weak-head query one head, binder and requested operand at a time, with delayed substitutions at a binder. A lookup from a supplied tree uses just the label at a finite path. Another tree giving all these answers permits the same query, including under locally bound names. This proves the statements by testing finite views. In particular it justifies replacing every w by c in tree inequalities even though the terms at those slots need not be convertible. Below the same monotonicity also applies to Ω in the starting position. Write b₀ for the single bound for F from [A125, result 1](uniform-views.md#1-results), and use b = 1+⌈b₀/d⌉. Here is the transfer.
 
 * Every Z in D₁(M) has tree **compatible** with T(S). For any prescribed finite view of S, [A106](visible-recursion.md#1-two-tests-for-infinity) at X with observer R gives this view at Pⁿ U = R(F^{d(n−1)}(L U)) for every closed U once n is large enough. Write Z = Mⁿ U. Its tree is below that of Pⁿ U. Thus no conflicting finite view can occur. Also T(L Z) and T(X) are compatible since L S = X. One can apply L to a common extension of the trees, or just follow the two finite query records up to any alleged conflict. This uses no definability of the extension.
-* Choose b with d(b−1) at least the bound in [A125, result 1](uniform-views.md#1-results) for F. If Y = Mᵇ Z with Z as above, then
+* Now d(b−1) ≥ b₀. If Y = Mᵇ Z with Z as above, then
 
       T(Y) ≤ T(Pᵇ Z) = T(R(F^{d(b−1)}(L Z))) ≤ T(R X).
 
@@ -2514,7 +2517,9 @@ Let B = Mʳ with r ≥ 1 and B Y = Y. Take a common reduct of B N(v) and N(v). O
 
 On the left mark just the s input occurrences. Each survivor is a closed zero reduct of its input. It occupies a **whole target slot**. Indeed it cannot be strictly inside one, by cleaning. In the normal skeleton an abstraction cannot be a zero, a local variable or its spine is not closed, and an application headed by a supplied zero has a permanent operand. The latter is impossible for a reduct of a clean value. These cases include proper prefixes of spines under binders.
 
-Replace each input mark by its own variable and skip internal steps. Exterior reductions, including substitutions under local binders, replay. At the endpoint restore each unmarked target slot to its original class. We obtain an open equation
+For precision, initially label **positions**, one per input slot, irrespective of equality of their contents. At every stage there is a disjoint set of marked subtrees, each a reduct of the closed filling indicated by its label. Read the tree also with all these marks replaced by the corresponding fresh variables. A step inside a mark changes just that reduct. For an exterior (λx.U) V, no marked root can supply the operator binder. Substitution does not reach into marked parts of U, which are closed. Keep these and insert an identically marked copy of V at each free x in U, none at erased sites. The second reading takes the same step since the new names are fresh. A step under a binder works after fresh renaming. This proves the invariant by induction and includes **the entire continuation to the cleaned endpoint**. The target slots in that continuation need no tracking from the left to specify their positions. They are determined by their fixed addresses in N on the right.
+
+Consequently each occupied target address gives a unique source label, even if several addresses carry the same source or identical values. Restore the unmarked target slots to their original classes by conversion. We obtain an open equation
 
     B N(z) = N(C(z)),                Cᵢ(z) in {vᵢ,z₁,…,zₛ}.               (110)
 
@@ -2526,17 +2531,23 @@ Draw i → j for Cᵢ = zⱼ, with no edge at constants. Call a slot visible if 
 
 Join Bˢ N(z) to N(Cˢ(z)). If the right has a free occurrence, it retains that occurrence at every reduct. Only closed constants at slots can reduce on that side. On the left every free occurrence comes from N. If it came from a hidden position, it began inside an operand of an outermost slot head zₖ. A copy is still inside such an operand. A free head cannot consume the operand, and exterior substitution copies or erases the enclosing application together with it. Internal reductions in an operand cannot move anything outside it. Thus **some input variable from a visible slot survives** at the join. Its index k is on a cycle by the right side. This argument does not count a permanently hidden subterm as a finite observation.
 
+In more detail, for each hidden input occurrence choose the single operand edge at its **outermost** slot ancestor that contains it. Label descendants by their occurrence of origin. Induct through the reduction from the left. Each surviving descendant is still on the right of a copy of that edge, whose left spine has the original visible free head. Steps below the edge leave the head or update its arguments without moving a right descendant out. A step at that edge cannot occur. At an enclosing redex, a copy in the argument brings the entire edge, and a descendant in the body keeps its edge with the exterior substitution performed. A binder is always renamed away from the free names. If there is no surviving descendant the assertion is empty. Thus one visible name really occurs, whether the chosen survivor was visible to begin with or reached via this induction. The right side of the join puts **that same index** on a cycle after s steps.
+
 At k let l be the number of operands. Fill every coordinate leading to its cycle by the same Kˡ t with t arbitrary. Fill every other coordinate by its original vᵢ. The whole assignment is fixed by C, using equality of copied source and target classes in (110). Hence the resulting N is fixed by B. At k we read t itself since the l operands there are ignored. The path to k uses only fixed binders and local heads. In fact this gives a closed injection by comparing this path in a common reduct. Already I and K give two periodic points of **M** with conflicting finite views, impossible by (107). Thus after s steps every C-coordinate is constant. This includes the empty tuple. Consequently Bˢ N(z) converts to a closed term, hence reduces to a closed term by confluence.
 
 ### 30.3 Removing the entire bottom subtrees
 
 The preceding erasure also works on **all** terms displaying the finite Böhm tree of Y, with arbitrary bodies at bottom positions. Here is why merely reading the same skeleton at the two ends is unnecessary.
 
-In N mark each maximal bottom, including its leading binders. The marked form is
+To construct the finite context, start at the root of N and group each maximal binder prefix with the following head spine. At a bound head keep the binders, head and operand places, and recurse independently in each operand. At a slot head cut off the **whole** block, including its leading binders. Thus no cut lies inside another. The procedure terminates by descent on N. Its kept part is exactly the finite Böhm display because a supplied slot has no abstraction reduct even with operands. Conversely, if a term displays these kept nodes, reduce to the stated head normal form at the root and recurse in its finitely many indicated operands, under the binders. At a cut do nothing. The surrounding bound heads and their arities persist. This constructs a reduct of the input given by this context with some fillings, with no head requirements at the cuts. With a single bottom there is nothing to reduce. With no cuts this constructs N itself.
+
+Mark each removed block in the original N. The marked form is
 
     λu₁…uₕ.zₖ V₁ … Vₗ
 
 at a visible slot. The V may involve the u, enclosing variables and other slots. Follow the reduction of Bˢ N(z) to a closed endpoint. Replace each whole mark by an arbitrary new expression in the local scope. At exterior substitutions update that expression too. Skip internal steps in a mark. At a contraction consuming one of its initial binders keep the residual body marked, with one fewer binder. In the new reading just append the corresponding argument to the replacement. The application is already present and requires **no** contraction in that reading. Keep substitutions and any earlier replacements in that argument. We can discard their separate tracking inside the new mark. Even after the last binder is consumed the old marked body still has free head zₖ and never releases an argument. If a marked piece is copied, keep its current replacement with each copy. When it is erased the whole replacement disappears.
+
+Formally, a marked region has two contents. The first still has a remaining prefix of h′ binders and free head zₖ with arguments. The second is a term scoped at that region, initially the desired new filling. At a β-step in ordinary syntax substitute into **both** contents, using the corresponding reading of the argument and capture avoidance in each. Equivalently use a simultaneous substitution of marked syntax until reaching a maximal region. One may keep inner records for substituted arguments, or forget them once included inside a region, because every step further inside can be skipped in the second reading. At a boundary contraction the first region is an operator with h′ > 0. Move the region boundary to the resulting whole body with h′−1 binders, and take as second content its previous second term applied to the second argument. In particular a local name originally bound outside a region receives its actual argument, whereas the h original internal names are not assumed to occur in the arbitrary new filling. These rules preserve the first shape under fresh renaming. They prove by induction that the second reading is reachable, including during duplication or erasure of the surrounding redex. The regions never become a source of exposed operands in the first reading.
 
 No mark can survive at the closed endpoint. Thus the very same closed endpoint is reachable for every substitution of bodies at the indicated bottom positions, allowing fresh external parameters as well. By §29.3, Bᵃ y displays that tree. It follows that B^{a+s} y is constant at free y.
 
@@ -2812,3 +2823,111 @@ Let l,k be the binder and operand counts for F in (126). We have k ≥ l. Otherw
 Every Aₑ is fixed, since the supplied argument ignores its operand. Here l = 0 and k = 1. Section 15 gives the same **positive** value on all these pairs, separating them from every choice pair. Thus connecting solutions by varying data need not connect them to a choice, even for this quite restrictive test. The hypotheses giving full coverage in §32.2 cannot be dropped from its zero-label conclusion.
 
 An opposite control is F y = λx.x (y I). This is idempotent on closed inputs, fixes λx.x W for every closed W and has a local head. The source operand can really be lost because the enclosing name is supplied with I. Neither keeping a silent body alone nor just counting its depth gives (126).
+
+## 35. A single occurrence in an arbitrary bottom equation
+
+**Question.** Can the proper copies in §33 be treated without knowing the generators or data? Mere occurrence is too weak by [A137](finite-sections.md#1-what-would-a-closed-representative-require). We now force an actual change of the **same** coordinate, with only one occurrence at the start. The argument allows nested calls, tests arbitrary closed starts and uses no decision procedure on the resulting classes. Section 36 follows the copies of that occurrence. Section 37 gives a singleton control.
+
+Use any M, any r ≥ 1 and Mʳ Q = Q with **finite** weak-head tree C, in the notation (121). Thus at each of the m holes we have
+
+    vᵢ = λx₁…x_d.Xᵢ,                  d = dᵢ,
+
+where the only possible free names of Xᵢ are the displayed ones. Xᵢ has no weak head normal form, even with those names free. Assume Mᵇ Ω displays C for some b, and that no periodic point of M displays a binder at one of the holes of C while displaying C. Both requirements follow from (107). The same b as in §32.3 suffices there.
+
+**Test at i.** Look for a closed program A(z) in one parameter, written as λx₁…x_d.B(z), with all of the following properties.
+
+* There is exactly one free occurrence of z. It has at least d operands in B, as in z U₁ … U_d. They may involve the local names at the site.
+* B(z) has no weak head normal form **with z free**.
+* For some t ∈ L(d),
+
+      A(vᵢ) = vᵢ,                  A(t) ≠ vᵢ.                              (128)
+
+If the test fails at all holes then M^{b+m} is constant on closed inputs. If Q′ = C(u) is a second periodic answer, we can require t = uᵢ at a differing hole, taking a common returning exponent. We need not have A(t) = t.
+
+### 35.1 The equations and their head graph
+
+Expose C in Mʳ(C(f)) with the bodies initially fᵢ xᵢ at free names fᵢ. The exposure replays from Q by [Paired feedback §2](paired-feedback.md#2-projecting-the-equations). At each hole abstract the enclosing names as in §31.3. This gives a tuple G of expressions with
+
+    Mʳ(C(f)) = C(G(f)),                 G(v) = v.                          (129)
+
+The first equation uses the full list of arguments in (121) and holds also at free f. Each Gᵢ has dᵢ literal lambdas. Every free occurrence of fⱼ in a body has at least dⱼ arguments since the original saturated prefix cannot contract or lose an argument. This is true even when one such call is inside the arguments of another.
+
+After its dᵢ lambdas the open body of Gᵢ either has no weak head form, or has head fⱼ with at least dⱼ arguments. A binder or local head would persist at v. In the latter case draw i → j. A directed cycle would give a different periodic display. Indeed put the same K∞ = Θ K, satisfying K∞ = λx.K∞, at every vertex on the cycle. The equations there hold regardless of all other inputs, since K∞ absorbs any extra arguments too. Solve the remaining finite system by simultaneous fixed points, for example by packing its right sides into a Church tuple, taking a fixed point and applying the projections. All outputs have the required binders. Equation (129) gives an Mʳ-fixed answer displaying C with a binder at a cycle hole. This proves acyclicity. In particular after m iterations of G each open body has no weak head form. Along a head edge consume the prescribed binders of the next row, carrying any remaining arguments. Reaching a body without weak head form ends the calculation, since substitution and application preserve that failure.
+
+### 35.2 Cutting at the first repetition
+
+For m positive suppose Gᵐ(s) ≠ v for some s ∈ ∏ⱼ L(dⱼ). Pick a differing root row. Build a finite tree by inserting a new row j for **each occurrence of the variable** fⱼ in a row i. The occurrence is a leaf in the syntax even when its application contains other calls. Insert whole abstractions without capturing free variables. Stop a branch at its first repeated index, before expanding it again. A constant row has no children. The cut depth l in edges is at most m. For each cut remember its unique earlier vertex of the same index, called its match.
+
+With vⱼ at all cuts the root value is v at that row. With G^{m−l}(s)ⱼ at each cut of index j and depth l it is the corresponding component of Gᵐ(s). If s is a fixed tuple u these latter values are just uⱼ.
+
+Change the cuts one at a time, in **decreasing depth of their matches**, breaking ties arbitrarily. At each step check whether the subexpression starting at the match still has its original value. Before the first failed check, the next match always starts with its original value. A successful change preserves its own match and every ancestor by congruence. It can affect only vertices strictly deeper than that match on that branch. No such vertex can be a later match. This reasoning is about occurrences in the unrolled tree, before any contractions. A failure must occur, since otherwise the differing root would keep its original value.
+
+At the first failure take A(z) to be the expression at its match, leaving just the changed leaf as z. This is one occurrence with the required arity, and (128) holds. Here is the check that the body has no weak head form. From that match follow the open head edges, consuming the next row's binders as in §35.1. They cannot reach the changed leaf or any earlier changed cut. Indeed such a cut below the match has its own match at least as deep, so the path to it includes a repetition and hence a directed head cycle. A cut whose match lies strictly above the current start has not yet changed. Its original vⱼ diverges after dⱼ arguments. The path must either stop there or reach an open body without weak head form. This proves the second requirement even if the new values at earlier cuts have arbitrary visible constructors.
+
+If no test succeeds, Gᵐ is constantly v. This also holds for the empty product. Thus M^{b+rm} is constantly Q, since Mᵇ sends every closed input to a display of C. In particular M Q = Q by commutation. Apply the result again at r = 1 to obtain b+m. For the two periodic points take s = u after increasing r to a common multiple. Equation (129) and cancellation at C give G(u) = u, as needed. This use of the second answer identifies an **actual** alternative argument of the same arity, including its local dependencies.
+
+**Why the order matters.** Take G₀(x,y) = Ω y and G₁(x,y) = x y. Put h = λa.Ω (a a) (a a), v₁ = h h and v₀ = Ω v₁. These two coordinates are fixed together. Expand row 0 for two layers, giving Ω (x y). With s = (I,I), changing the leaf x first leaves the root unchanged since I v₁ = v₁. But the test at the remaining match, row 1, now has body I z. Its head is z. Changing y first, as required, gives v₀ z instead. It has no weak head form and separates v₁ from I there by cancellation at Ω.
+
+## 36. Proper changes arbitrarily far inside the very same field
+
+Here is a version using only the syntax of the supplied answer at the end. Count strict ancestors of a position whose subterms, **with local variables free**, have no weak head normal form. The ancestors need not be consecutive. This is not the visible depth of §34.
+
+Keep §35's hypotheses. Suppose no power of M is constant on all closed inputs. Then there is **one index i** with the following property for every positive n.
+
+Start at any representative of the open Xᵢ. There is a reduct R such that in **every** further reduct one can choose a finite nonempty set of pairwise disjoint proper positions satisfying all three conditions.
+
+1. The subterm at each position is a reduct of an instance Xᵢ[U₁,…,U_d] of the **same** field, where d = dᵢ. The arguments can use names local to that position.
+2. Each position has at least n strict ancestors as counted above.
+3. Simultaneously replace these subterms by w W₁ … W_d, where w is **one closed clean zero** and the W's can vary with the site. The new whole body differs from Xᵢ up to β. In fact its class and w can be fixed before taking further reducts. The W's need not be the old U's.
+
+If a second periodic Q′ = C(u) is given, the index can be required to have uᵢ ≠ vᵢ. The same positions also work with **uᵢ in place of w**, with possibly different argument lists. Under the full hypothesis (107) both of these alternatives use calls that still have no weak head form. At d = 0 the positions are actual closed copies up to reduction and there is no freedom in the new arguments.
+
+### 36.1 Forcing nested occurrences
+
+For m = 0 the display hypothesis gives constancy at b, so suppose m > 0. Put D = Gᵐ from §35. Each body after the prescribed lambdas in D has no weak head normal form with the input names free. Splitting separate occurrences of those names does not change this. A weak head calculation consulting even one would have reached a free head. Use D as literal expressions with the saturated calls at the leaves, leaving substitutions for rows as whole abstractions.
+
+Apply the first-repetition argument to the rows of Dⁿ, written as n layers of these expressions. There is an s with (Dⁿ)ᵐ(s) ≠ v. Otherwise M^{b+rm²n} is constant by (129). In the two-answer case take s = u and a common returning r. We obtain A(z) and t as in (128). Its body contains a single distinguished call z U₁ … U_d, surrounded by at least n nested row bodies of D. Each such body has no weak head normal form **even when the next indicated body, or finally the distinguished call, is replaced by a fresh variable**. For a row inserted as a whole abstraction, keep its dⱼ lambdas and replace the part under them. For the final call one can replace its head by a function discarding d arguments and returning the variable. Both assertions follow from the open divergence just proved.
+
+There is a clean closed zero w with A(E_d(w)) ≠ vᵢ. Use the [waiting program](binder-return.md#a-waiting-program-with-a-specified-failure-path) replying with t on finding the opposite equality. A reply would give A(t) = vᵢ by E_d(t) = t, impossible. Thus it waits forever and has the stated property. We have proved these assertions for some index at each n. As there are finitely many indices, one works for unbounded n, hence for every n by ignoring extra depth. No computation to recognize that index is needed.
+
+### 36.2 Keeping the strict ancestors
+
+First follow reductions of the open body at free z. Mark the n nested bodies just described and the distinguished call. A marked body cannot supply an abstraction even after substitution, and the call keeps its free head. An exterior step can copy, erase or substitute into each such subterm, preserving these properties. A step at the root of a body keeps its mark on the result. Each surviving call keeps a surrounding copy of every marked body in order.
+
+Here is why two successive marks cannot coalesce. For each pair of successive levels consider a surviving outer body. Replace the outermost marks of the next level inside it by a fresh variable, with no capture. Initially the result has no weak head form. This persists under a step. Reductions within an erased subterm are ignored. Outside steps replay on the erased body, including substitution with the corresponding erasures in the substituted arguments. No erased subterm could act as a binder. For an enclosing step one need only track the new copies and substitutions on this body. This argument is local to each surviving copy, including a copy inserted inside a different marked argument. If a next-level mark came to cover this whole body, its erasure would now be a bare variable. That is impossible. Thus each surviving distinguished call has the claimed strict depth. Nothing here says that contracting a marked body must keep every child.
+
+For the actual computation use the body of A(vᵢ) with the d head steps at the distinguished site already made. Mark the **whole** instance Xᵢ[U] there. Take a join with the requested representative of Xᵢ and follow any further reduction. Replay as in [Paired feedback §2](paired-feedback.md#2-projecting-the-equations), keeping the arguments in the marks. In detail, at an exterior substitution update each marked argument too. Ignore internal contractions of the whole instance. At each outermost marked position the instance with the current arguments in the original reading reduces to the actual subterm. This assertion is preserved by substitution and by reducing substituted arguments. There is no exterior contraction requiring an instance to supply a binder.
+
+The replay at free z is therefore a reduct of the open body with z applied to the recorded arguments, possibly themselves containing calls. Take the outermost marked positions. Their ancestors in the open replay have the depth proved above. Substituting vᵢ and finishing reductions **inside** the outermost calls cannot alter the positions or give a weak head form to one of those ancestors. This proves conditions 1 and 2. Now read those same calls with E_d(w) or with t, interpreting their arguments recursively in that reading. This changes only the indicated positions and gives exactly the corresponding body of A up to β. Condition 3 and nonemptiness follow by (128) and the waiting test. This reasoning does not commute an arbitrary substitution with the inside of an applied call.
+
+### 36.3 One choice of zeros for all reversals
+
+Here is a consequence using the original second solution **before** choosing any operators to test. Let F have distinct fixed classes a,b. There is a computable sequence of closed clean zeros w₁,w₂,… such that for all finite arities k, all closed H in k parameters with a further input, and all c,R,L,d as in the two equations (105), we have
+
+    H(w₁,…,wₖ)ⁿ (R a) ≠ H(w₁,…,wₖ)ⁿ (R b)           for every n ≥ 0.     (130)
+
+For this assertion finiteness is unnecessary. Have every waiting program search for the same first certificate. Search over k,H,c,R,L,n for equality in (130) and the four **closed** proofs
+
+    L(R a) = a,   L(R b) = b,   H(c)(R a) = R a,   H(c)(R b) = R b.
+
+At a hit give the first k entries of the sequence the corresponding c values and the others I. This contradicts a ≠ b. Hence the permanent waits are clean zeros. These are simultaneous instructions on actual syntax as in the waiting construction. One never searches for agreement on all closed terms or for an inequality. The four equations follow from (105). If a,b are merely distinct periodic points one can instead test at the particular exponent n for closed proofs that a common decoder sends the two **iterated** answers at c back to a,b. Such a decoder exists by (120) and additional iteration to a common multiple.
+
+Consequently, with two fixed classes and a collision in U_F of §32.3, the **same sequence** works for every such reversal. At M = H(w₁,…,wₖ) every periodic answer with finite weak-head tree has a field satisfying §§35–36. Indeed (107) supplies the hypotheses on the displays and (130) excludes constant powers. This includes the empty tuple, in particular M = F. At finite fixed count the collision is automatic. Alternatively, if for every proposed sequence there is a reversal and a periodic answer of this kind failing the necessary field condition, the given family U_F already injects all closed classes into S(F).
+
+The use of one sequence does not let us replace a supplied witness at Ω by a witness at these zeros. Nor is it enough for a single field to have no such changes. To use this criterion against an arbitrary F, all fields at **one** suitable answer must fail, or one must obtain new solutions from a surviving field.
+
+## 37. A singleton where many copies must change together
+
+One occurrence at the beginning of (128) does **not** give a bound on how many of its later copies must change together. The following control also shows why the deep changes on their own do not give a second fixed class. Fix q ≥ 2 and use Church tuples of length 2q−1 with their usual selectors. On **all** closed inputs consider the equivalence which, in addition to β, equates any two inputs having the same value on a strict majority of their respective projections. The sets of indices witnessing the majorities may differ. There is at most one majority value per input up to β by intersection of q-subsets. This proves transitivity. The equivalence is searchable by enumerating the subsets and β proofs.
+
+Take a contractive J realizing exactly this kernel by [A149](congruence-feedback.md#1-the-condition). Put
+
+    B(y₁,…,y_{2q−1}) = Ω (J ⟨y₁,…,y_{2q−1}⟩),       T y = B(y,…,y).     (131)
+
+T is injective on all closed classes by cancellation at Ω and the exact kernel on diagonal tuples. Nevertheless **T has exactly one periodic class X**. Indeed it is guarded by J as in [A149 §4](congruence-feedback.md#4-what-the-guard-excludes), since the tuple constructor on y is a closed operation and Ω is closed. Thus every positive iterate is guarded. A common return of two inputs implies their equality by contractivity. Existence follows by the fixed point theorem. Every output is a closed zero.
+
+For any n ≥ 1 the expression Tⁿ z has one occurrence of z before unfolding, has no weak head form there and satisfies (128) at X, even with any other closed class as t. Expand just the applications of T in its definition, retaining the indicated old input occurrences under the fresh tuple binders. In the resulting tree of height n on input X, the minimum number of **these designated leaves** one must change in order to alter the result is exactly qⁿ.
+
+At least q child values must change to affect a node, since q unchanged children still give the old value. Induct up the tree. Conversely fix y ≠ X and choose q children at each selected node, starting at the root. At depth n replace exactly the selected leaves by y. At a selected node of height h the new value is Tʰ y by the majority rule. This differs from X by injectivity. Thus the bound is attained even with the **same** replacement throughout. We make no assertion about the minimum over arbitrary positions in the program text.
+
+In particular T itself has a periodic answer with one bottom, a nonconstant power at every depth, and the property in §36. Unlike §33, there is no governing condition forcing an important change to return at the root of a field. To turn the necessary test into an infinitude proof one must use more than a nonconstant self-return. A second actual answer gives the specified t = uᵢ. What still fails in general is that the new output of A should itself be uᵢ, or that solving this one row would solve all the original equations.
