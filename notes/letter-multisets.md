@@ -25,7 +25,7 @@
   - In the first, a child reached for n = 3 arises from its parent by putting letters in: Dk1 Gk2 has the child Dk1 Dk0 Gk1 Gk2. So no order closes it in which taking letters out of a word makes the word smaller. That rules out every multiset order on letters, every sum of weights that are not negative, and every simplification order on words.
   - In the second, every edge reached for n ≤ 12 falls in the order Gk < Gv < Dv < Dk. But the word Dv1 Gk2, not reached for n ≤ 12, has the child Dv1 K Gk2, which falls in no multiset order on letters. So the second needs an invariant on the words, and the first needs another kind of order.
 
-The conditions read the rules and the root words only, so the check takes no time. The script tests the proof by brute force on every short word, on the words reached for n ≤ 8, and on random and mutated rules (§5).
+The conditions read the rules and the root words only, so the check takes no time. The script tests the proof by brute force on every short word, on the words reached for n ≤ 8, and on random and mutated rules (§5). *(20 December 2026, #178: [derived-corpus](derived-corpus.md) adds a case (iv), heads that all move, by Lemma H. It runs the conditions over all 1,034 derived processes through size 14, and they accept 1,006.)*
 
 ## 1. The order
 
@@ -207,7 +207,7 @@ The run over files takes the 286 lines of the run of #173 in under a second (§3
 - **What #177 asked.** An argument at every level for the passing processes. All 34 with NEED now have one, and so do 34 of the 36 without NEED. Through Lemma O, the 34 with NEED have infinitely many closed fixed classes by a route that does not use Lemma 4 of #166. The routes are not reviewed.
 - **What it settles.** Nothing new through size 14, since #171 settles every operator. 8 operators gain a mechanical route to infinitely many classes, and 99 local processes gain a second route.
 - **Beyond the corpus.** The conditions read the rules and the root words only. So they apply at any size, to any operator that `wordproc.py` derives, at no cost.
-- **What it leaves.** Two passing processes, neither with NEED. So closing them would give normal forms, but no classes through Lemma O.
+- **What it leaves.** Two passing processes, neither with NEED. So closing them would give normal forms, but no classes through Lemma O. *(20 December 2026, #178: over all 1,034 derived processes, [derived-corpus §5](derived-corpus.md#5-the-last-two) leaves two more, both with NEED. In each, a reached child puts letters in, as in the first here.)*
 
 **Next question:** is there a set of words that holds the roots of λx y z u.y (λv.y) (x (x z)), is closed under children, and has every edge falling in the order Gk < Gv < Dv < Dk? Its trees have n + 11 words for 3 ≤ n ≤ 12, so the words reached have a short description with the levels as parameters. For λx y z u.y y (x (x (λv.z))), the order must use where the letters sit, not only which letters a word holds, for instance the level b where the run of Dk meets the run of Gk (§4).
 

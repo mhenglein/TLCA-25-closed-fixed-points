@@ -123,6 +123,8 @@ The words that the check drops never become children, so the check covers every 
 | … with NEED | 0 | 0 | 0 | 2 | 9 | 23 | 34 |
 | … with a level step 0 | 0 | 1 | 1 | 3 | 10 | 26 | 41 |
 
+*(20 December 2026, #178: with case (iv) of [derived-corpus](derived-corpus.md#1-lemma-h), for heads that all move, the conditions of Theorem M accept 280 of the 286. Lemma H gives the 117 local processes whose heads move, and the 14 passing ones, a second route.)*
+
 **Passing processes.** Of the 70, 56 have heads X and 14 have heads that move, and 34 have NEED. For the 41 with a level step 0 the bounded check is NOT RUN. Every word reached for n ≤ 7 has the invariants for 39 of them, and for the other 2 the runs of K double with n (§1). Of the 29 without a step 0, read with their signs:
 
 - 19 close at levels ≤ 6, and every word reached for n ≤ 7 has the invariants. 14 of them have heads that move. With exact steps, 17 of the 19 fail at level 5. For the other 2, the size run had already needed the signs.
