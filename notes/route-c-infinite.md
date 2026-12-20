@@ -125,9 +125,33 @@ To rule out finite exhaustion it would suffice to force such a walk
 for every permitted a and array. We have no such construction, and
 do not claim separation between two other members of S.
 
+### Disjoint sets containing complete histories
+
+For each set I of columns take the common upper bounds
+
+    U_I = {x | a R_I x and b R_I x}.
+
+Every entry in those columns belongs to U_I. For c.e. I this set
+is c.e. uniformly by enumerating finite proofs. **U_I and U_J meet
+exactly when I and J meet.** A shared column suffices. For disjoint
+sets a shared x gives b R_I x and a R_J x, violating (1).
+No U_I meets S. For an answer other than b use (1) with the other
+set empty. For b itself use the reverse of the path from a.
+
+Each U_I is closed under every finite-arity program C taking both
+values a,b somewhere on the cube of a,b inputs. Indeed use the two
+witnessing corners and move each coordinate to the requested member
+of U_I by compatibility. In particular F preserves each U_I. Hence
+even after closing each column under all these operations, different
+columns have disjoint forward orbits. For finite exhaustive S this
+gives infinitely many disjoint c.e. sets containing complete histories,
+each missing even eventual arrival at a fixed point. Producing an
+actual fixed point in any one of them would suffice.
+
 [Finite controls](../experiments/route-c/infinite.py) test the
 exchange implication on all 4,096 pairs of reflexive relations on
 three points. Of these 2,995 pass exchange. In 381 pairs the sorted
 description fails without it. Five four-point preorders test the
-common predecessor case using every monotone unary map. These
-checks do not verify the λβ inputs.
+common predecessor case using every monotone unary map. Four disjoint
+two-cycles above a,b show why the order and history laws alone cannot
+force a fixed point there. These checks do not verify the λβ inputs.

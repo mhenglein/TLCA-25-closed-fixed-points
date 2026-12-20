@@ -71,6 +71,41 @@ def check_predecessor():
     print(tested, "predecessor cases checked")
 
 
+def history_control():
+    # 0,1 are fixed. Each other pair is a two-cycle above both.
+    columns = range(4)
+    points = range(10)
+    ids = {(x, x) for x in points}
+
+    def f(x):
+        return x if x < 2 else x ^ 1
+
+    def h(i, j):
+        return 2 + 2*i + j % 2
+
+    def relation(indices):
+        return ids | {(x, h(i, j)) for x in (0, 1)
+                      for i in indices for j in (0, 1)}
+
+    for i in columns:
+        assert all(f(h(i, j+1)) == h(i, j) for j in (0, 1))
+    subsets = [frozenset(i for i in columns if mask >> i & 1)
+               for mask in range(16)]
+    upper = {}
+    for s in subsets:
+        r = relation(s)
+        assert star(r) == r
+        assert all((f(x), f(y)) in r for x, y in r)
+        upper[s] = {x for x in points if (0, x) in r and (1, x) in r}
+        assert all(f(x) in upper[s] and f(x) != x for x in upper[s])
+    for s, t in product(subsets, repeat=2):
+        assert bool(upper[s] & upper[t]) == bool(s & t)
+        if not s & t:
+            assert (1, 0) not in star(relation(s) | converse(relation(t)))
+    print("256 column pairs checked with fixed-point-free upper sets")
+
+
 if __name__ == "__main__":
     check_exchange()
     check_predecessor()
+    history_control()
