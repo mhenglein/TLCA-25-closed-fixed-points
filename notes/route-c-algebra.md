@@ -69,11 +69,26 @@ We use three finite comparison facts. Sizes count all syntax nodes.
    The score is the sum of payload weights minus cₖ for each child added
    at a level k tail, over all levels. At a join of two forests at the
    same level scores agree if every payload comparison at a **smaller**
-   join respects weights. This is the same nine and seven argument
-   calculation. A pending final binder compares bodies with a fresh
-   tail end. External free variables in payloads are allowed since they
-   avoid the local wrapper and tail names. No global assignment of
-   weights to β-classes is required.
+   join respects weights. No prior coherence on β-classes is required.
+
+   Here is the induction on join size for open inputs. Compare fronts
+   and tails separately, allowing fresh terminal variables of score zero.
+   Each complete block preserves score. By head factorization the front
+   stops have the same remaining arity, cycling from nine to one
+   (five environment arguments plus h,k,y,z). At arity ≥ 2 compare the
+   final wrapper and tail separately. The wrapper head h is rigid.
+   At arity one compare the tails, then open the common operator binder
+   at a fresh z. On each side its body comes from the first expansion
+   above with z for V. Its score is precisely the old payload weight,
+   since the new print offsets the new child. Apply induction at the
+   strictly smaller body. Local h,z are fresh for all external names.
+
+   At tails a variable only meets itself and two bases have score zero.
+   Two applied children split componentwise since a front cannot reach
+   a binder. Against an applied child a base must finish its seven steps
+   (D,h,k), since earlier its immediate operator still reaches a binder.
+   Split the result in the same way and subtract the common offset.
+   All splits use proper subterms of the join.
 2. A join of T(p),T(q) gives a smaller join of p,q, including for open
    states. At an application the last arguments still meet, by
    [head factorization](../research/claims/C019.md). At a binder
@@ -272,10 +287,12 @@ does not put an arbitrary original fixed point there while preserving
 the global count. That transfer, or an argument independent of the
 display hypothesis, remains open.
 
-Run `python3.12 -B experiments/route-c/algebra.py`. On one repeated
-product link, two reducers check the blocks and 324 intermediate
-positions (seed 151), plus nested calls at two tags. The first nested
+Run `python3.12 -B experiments/route-c/algebra.py`. Two reducers check
+the five-generator nine/seven blocks, transport of a product link
+through the preceding reflexive level, the pending final binder and
+324 intermediate positions (seed 151), plus nested calls at two tags.
+The earlier three-generator control used seven/five blocks. The first nested
 test captured the tag with the wrapper binder. Using a fresh name
-restored the displayed call. The four partial prefixes can all be completed
+restored the displayed call. The six partial prefixes can all be completed
 to a code. Infinite binder depth by itself would therefore be an
 invalid position test. These controls do not check the unbounded proof.

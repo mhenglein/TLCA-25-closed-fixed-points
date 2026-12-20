@@ -5,8 +5,8 @@ from random import Random
 from beta import app, lam, parse, steps, subst
 import reference
 
-# One repeating product link C(d0,T(d1)) ~ A1. No numeral decoder is needed.
-env = "w f g"
+# The even link is reflexive, the odd link is C(d0,T(d1)) ~ A1.
+env = "w f0 f1 g0 g1"
 zero = "(λu v.v)"
 one = "(λu v.u v)"
 tag_a = "(λq.q)"
@@ -26,7 +26,7 @@ def cell(p, x):
 
 
 def label(m):
-    return f"(λb.f {env} b {zero} (b {m}) (g {env} b {zero}))"
+    return f"(λb.f0 {env} b {zero} (b {m}) (g0 {env} b {zero}))"
 
 
 def code(p):
@@ -54,11 +54,14 @@ left, right = cell(p0, code(p1)), box(one)
 succ = "(λr h.r (k r h))"
 D = tuple(map(parse, (
     f"λ{env} p x.{code(label(cell('p', 'x')))}",
-    f"λ{env} a k y z.f {env} a k (a {left}) "
-    f"((f {env} a {succ} y (g {env} a {succ})) z)",
-    f"λ{env} a k.(f {env} a {succ} (a {right}) (g {env} a {succ})) (g {env} a k)",
+    *(f"λ{env} a k y z.f{i} {env} a k (a {p}) "
+      f"((f{1-i} {env} a {succ} y (g{1-i} {env} a {succ})) z)"
+      for i, p in enumerate((box(zero), left))),
+    *(f"λ{env} a k.(f{1-i} {env} a {succ} (a {q}) "
+      f"(g{1-i} {env} a {succ})) (g{i} {env} a k)"
+      for i, q in enumerate((box(zero), right))),
 )))
-W, F, G = D
+W = D[0]
 T = call(W, *D)
 
 
@@ -93,17 +96,22 @@ def head(t, n, prefix=()):
 
 def check_blocks():
     assert not any(list(steps(v)) for v in D)
-    # The front on Q and the tail on P give exactly the same forest.
-    a = head(term(label(right)), 7, (0,))
-    b = head(term(label(left)), 5, (0, 1))
-    assert a == b
-    assert head(call(term(code(p0)), term(code(p1))), 5) == term(code(label(left)))
+    assert head(term(p0), 9, (0,)) == head(term(p0), 7, (0, 1))
+    # Transport the odd link up to the even root. Check the pending
+    # last binder as well as its application to the original tail.
+    a = head(term(label(right)), 9, (0,))
+    b = head(term(label(left)), 9, (0,))
+    child = (0, 1, 0)
+    pending = head(a, 8, child)
+    assert lam(pending[0][1][0][0])
+    assert contract(pending, child) == head(b, 7, child + (1,))
+    assert head(call(term(code(p0)), term(code(p1))), 7) == term(code(label(left)))
     # Countercontrol: T itself has infinite order but takes a state as input.
     assert call(T, term(p1)) == term(code(p1))
-    for i in range(4):
+    for i in range(len(D)+1):
         args = (*D[i:], term(p1))
         assert call(call(W, *D[:i]), *args) == term(code(p1))
-    print("normal generators, product link, 4 prefix traps")
+    print("normal generators, 9/7 blocks, product link, 6 prefix traps")
 
 
 def paths(t, marker, path=()):
@@ -123,7 +131,7 @@ def check_arguments():
     for r, k in product(range(4), range(1, 4)):
         base = term(code(p0))
         for i in range(r):
-            base = head(base, 4, (0,) * i)
+            base = head(base, 6, (0,) * i)
         for _ in range(3):
             t = call(base, *markers[:k])
             for j in range(9):
