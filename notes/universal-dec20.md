@@ -38,8 +38,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 
 * [§§72–74](#72-changing-both-recursive-inputs-at-a-common-value) combine whole blocks of changes around the two genuine answers. For the specified list, modulo mutual reachability only two classes occur between the endpoints. Either there are exactly two actual terms up to β there, or in each class infinitely many orbits never reach a fixed point.
 * [§§75–76](#75-a-single-infinite-control-with-the-same-interval-test) realize the second alternative with genuine extra fixed points as well. A closed injection encodes all operator and input pairs with the exact fixedness test. Even classifiers defined just on the whole receiving row cannot split the successes.
+* [§§77–79](#77-fixed-answers-with-no-joint-replacement-even-after-changing-representatives) disprove the same joint replacement with a directed opening that skips full development. A single infinite operator has an exact calculus for paths between a sequence of its true answers. Any prescribed finite list of seed types must occur inside the late terminal calls themselves.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -5133,3 +5134,125 @@ For example, no partial computable β-invariant decoder defined on every F-solut
 Even in the single interval, every encoded pair has the **exact** fixedness test, positive powers add no false positives there, and varying the last argument gives genuine infinitude. The disjoint orbit argument uses the original x explicitly. A proof about F alone does not produce multiple solutions for any one source operator G. In fact for G constant all the successful encodings at that G have the same x. This is also why using only a common fixed-point classifier label in the two-class case would be insufficient.
 
 For the original printer the remaining issue is whether a change at a reversible side payload ever gives a genuinely new fixed answer or a contradiction. Equations (243)–(245) were proved with a new schedule. The original can print other certified fixed inputs, so its depth-zero test would not justify the induction excluding a differing terminal from **every** raw print. Neither this control nor the interval dichotomy proves that the original P,S coincide or differ.
+
+## 77. Fixed answers with no joint replacement, even after changing representatives
+
+**Question after §72.** Can we replace the directed full-development hypothesis by ordinary fixedness or by (220)? We give a negative answer even assuming (220), an exact directed return to the chosen spelling, agreement of all the tags in (233) for a fixed R,Q, and agreement of all ordinary choices at every positive power. The example has infinite count. It tests the replacement step itself, including at fixed inputs. It does not exclude an argument using finiteness beyond those consequences.
+
+We first specify the control. We then compute exactly which paths between its nested **actual fixed points** can be realized by arbitrary closed programs. This is a different use of paths from [the question with independent diagonal parameters](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7892759760). Here every generating input is itself fixed. Neither a bound on syntax nor a fixedness promise is imposed at any intermediate result.
+
+### 77.1 Adding every tag to the control
+
+Keep §75 except for the following change of addresses. Write b(u) for (233) at tag u with the R,Q of §73.1. As before S = b(I₀). At all three addresses 3j, 3j+1, 3j+2 print W(uⱼ,uⱼ) at the front. Print respectively S, Yⱼ F, b(uⱼ) at the back. This is another installation. Use its own f,g,F,W,κ,R,Q,P,S throughout §§77–79.
+
+The selector of §75.1 now has three thunks, still followed by six I₀ arguments. In the third body use the guarded seed as in the first, putting E(t) at **both** tag positions, inside the half as well as in the outer call. E(t) is normal at the free index. At the actual index it may have many redexes or be unsolvable. The weak head path of §73.1 still opens this seed to B on itself, without touching the tag. In a guarded five-argument stop with first operand the new half V, this operand need not be normal. But it has three binders and then a rigid head at the third bound variable. It cannot reduce to the five-binder L. The two-operand tests used only R and g. Thus the checks of §75.3 still apply, adding all b(u) to the first no-display claim and using the same b(u) as its old continuation. This also justifies the depth-zero test when an arbitrary tag can contain a whole terminal.
+
+The links at 3j yield (243), those at 3j+1 give the choice result, and at 3j+2 they give F b(uⱼ) = S. Every b(u) is fixed by its own unfolding. Thus **all** closed tags give S for this R,Q. The proof of (244)–(248), including separation from P, is unchanged. In particular (235) and ∼ at the endpoints S,P have all the properties in §73.
+
+### 77.2 The actual fixed points
+
+Use K from §76, the closed D₁(z) = K(I₀,z), and set
+
+    A₀ = S,                  Aᵢ₊₁ = D₁(Aᵢ).                               (249)
+
+Here D₁ is distinct from the normal tag D of the field. The labels in D₁(z) are ⟨I₀,z,P⟩ and ⟨I₀,z,S⟩. Each σ step leaves these labels unchanged up to β. Hence D₁ is a closed injection into genuine fixed points, its image misses S, and the Aᵢ are pairwise different. All Aᵢ are mutually reachable with S under (235), and they have the same computable classifier labels as S even when the domain is just the fixed row. For the last assertion vary the third entry of the first triple as in §76.2.
+
+Each positive Aᵢ has a spelling T with
+
+    T →* B[T]                                                             (250)
+
+using the **literal** T on the right. Take the indicated W, perform (242), and reduce just the two σ calculations on the triples, keeping z,P,S unchanged. It also satisfies (220). At each wave advance both labels by full development before applying κ, as in §75.3. The new terminal has a head redex and still represents Aᵢ. At each wave the template with this one site free is the corresponding open power of F by the construction in §68. These two facts do not give (232). The step in (250) omitted work inside the labels.
+
+### 77.3 Keeping the labels through an arbitrary program
+
+Use π₂ and π₃ for the second and third projections of triples. For **any** closed term X a witness at X will be a finite chain of §23.2 ending at W(u,v), together with a closing substitution for the local names in u,v. Denote the closed labels by u₀,v₀ in this paragraph. Require for every n ≥ 0
+
+    π₃(σⁿ u₀) ∼ P,                  π₃(σⁿ v₀) ∼ S.                         (251)
+
+Record the entire sequence s(n) = π₂(σⁿ u₀). A chain can start with zero fields. It is enough to have **one** closing substitution at a witness. We use the same one in comparing the two program readings.
+
+These labels never meet, since P and S are in different ∼-classes. Thus the terminal at the chosen closing is nondefault by (244). This gives three facts.
+
+1. S has no witness. For each i, Aᵢ₊₁ has the constant witness sequence Aᵢ. At **every** witness of Aᵢ₊₁ the sequence is eventually Aᵢ. Indeed a nondefault terminal at a chosen closing makes every previous selected payload nondefault at the corresponding outer closing. A finished field equal to a fixed value can have only that value as a nondefault payload, even with local names free. Apply the comparison successively from the root and then close the names. Thus the terminal has class Aᵢ₊₁. Use (245) and the constant action of σ on its constituting triples to obtain the assertion.
+2. On continuing a join with the witness one can keep the chain and pass to a suffix of its sequence. Complete the old fields with wrapper persistence and use cofinal openings (242) at the terminal. Earlier local names are retained, and new field names may be closed arbitrarily. Substitution commutes with the reductions on the two labels. In particular a chain specified by conversion can be used in a comparison of actual reductions.
+3. Any two A indices give ∼-equivalent values. Hence in any two readings of a common term at two tuples of A indices, (251) at one reading implies (251) at the other, provided the labels are given by common expressions and the same closing. Use the congruence ∼ on each projection, at **every** n.
+
+Let e be a set of ordered pairs of natural numbers. A step X →ₑ Y means that for some finite tuple of pairs (iᵣ,jᵣ) in e and one closed program U we have X = U(Aᵢ₁,…), Y = U(Aⱼ₁,…). Repetitions and unused inputs are permitted, as is the empty tuple. This is the reflexive compatible relation generated by those pairs of actual answers. Reversal of the step uses the converse of e.
+
+**One-step rule.** Given such a step and a witness at X with sequence s, one of the following holds.
+
+* There is a witness at Y with sequence t such that for every n there is an r with s(r) →ₑ t(n).
+* There is a supplied pair (i+1,j) in e with s(r) = Aᵢ for some r. Either j = 0, or j = k+1 and Y has a witness with constant sequence Aₖ.
+
+For proof, use fact 2 and present the inputs to U as frames with their H bodies masked as in §23.3. All these inputs are fixed. Follow the chosen chain to the terminal. If a whole field body of a selected level is covered by an input mask, the open chain ends there at the corresponding input frame, by the local argument test of §23.3. On the X side the remaining chain gives a witness at that input. By fact 1 it must be Aᵢ₊₁ and a term of the original sequence is Aᵢ. On the Y side the same prefix ends at the corresponding input Aⱼ. For positive j continue by its literal W, giving the claimed constant sequence. This is the second alternative.
+
+Otherwise the selected fields survive openly. At the terminal all proper application prefixes can expose binders, and L,f,g are normal. Hence the only possible holes there lie **inside the two labels**, including a whole label. The common open labels can be read at either tuple by filling each body variable with δ of the corresponding argument, as in §73.2. Keep all field names at the same chosen closing. By fact 3 we have a witness at Y, and applying π₂ after n shifts to the first label gives the required step from the advanced sequence on the X side. This proves the first alternative. The argument does not project the second entry of a label from a closed F-solution by a λ-program. It uses an actual finite display at one specified reading.
+
+## 78. An exact calculation of all paths between these fixed points
+
+Given a finite list w of sets e as in §77.3, use one step per set in the listed order. All intermediate β-classes are allowed, including terms that have no abstraction reduct. Define a judgement [w] i j on natural numbers as the **least** relation with the following rules.
+
+| Rule | Conclusion | Premises |
+| --- | --- | --- |
+| Stay | [w] i i | None, including for the empty list |
+| Use a pair | [(e)] i j | (i,j) ∈ e, on the one-entry list |
+| Concatenate | [uv] i k | [u] i j and [v] j k |
+| Add a level | [w] (i+1) (j+1) | [w] i j |
+| Use two paths | [w] i j | [w] i 0 and [w] 0 j |
+
+Then
+
+    Aᵢ reaches Aⱼ by the specified steps    iff    [w] i j.                 (252)
+
+The last rule uses the **whole same schedule** on each premise. It does not require disjoint parts of the time interval.
+
+### 78.1 Proof
+
+Each rule is sufficient. For adding a level use D₁ at every vertex. For two paths use M of §23.5 pointwise. Its endpoint laws M(Aᵢ,S) = Aᵢ and M(S,Aⱼ) = Aⱼ are all that is needed. At each step combine the two finite input tuples and compose the programs. Arbitrary intermediate values of M are allowed.
+
+For necessity, reversal of a schedule reverses its order and takes the converse of each set. The rules respect reversal, exchanging the two premises of the last rule. So do actual paths. We prove simultaneously, in order of length and then sum of the two indices, the full necessity and the following one-sided assertion.
+
+* If X has a witness with constant sequence Aᵢ and X reaches Aⱼ along w, then [w] (i+1) j or [w] (i+1) 0. Use the sum i+1+j.
+
+At each size prove the one-sided assertion first. Follow §77.3 along the path, using its first alternative as long as available. At any new witness, **each** entry at the current position has a path to it from Aᵢ using the prefix so far. For a specified entry work backwards one step, taking its own earlier index. Constancy at the start is enough. There is no need to choose one index that would work for every position or to put a bound on those indices.
+
+If the whole schedule is used this way, Aⱼ has a witness, j = k+1, and an entry of its sequence equals Aₖ. Hence there is a path from Aᵢ to Aₖ along the same schedule. Apply full necessity with smaller sum and add a level. This works also for an empty schedule.
+
+Otherwise write w as u, then one set e, then v, at a use of the second alternative with supplied pair (c+1,d). A path from Aᵢ to the answer at index c has already used u. Apply full necessity on this shorter list, add a level, then use the supplied pair. We have reached d in the rules. If d = 0, stay at 0 for v. If d = k+1, apply the one-sided assertion on the shorter list v from the new witness with constant sequence Aₖ. Either outcome gives the required conclusion. This proves the one-sided assertion without assuming the intermediate β-term is the answer at index d.
+
+For the full assertion, at any positive starting index use its constant witness. We obtain the desired judgement or one ending at 0. At any positive final index apply the one-sided assertion in reverse and reverse the resulting judgement. This gives the desired judgement or one starting at 0. If neither direct answer was obtained, the last rule now applies. A zero endpoint needs only the other direction, and two zeros allow staying still. This proves (252).
+
+### 78.2 Finite calculation and distances
+
+For a finite input table at step t let cₜ be the greatest of 0 and its increases j−i. Any judgement increases its starting value by at most the sum of the cₜ over its schedule. Check by induction, using the second premise for the last rule. Thus at starting value i we only need indices up to i + ∑ cₜ. Indeed in a derivation each subinterval's left boundary is bounded by i plus the increase budget of the preceding steps. Use the bound on the first part at a concatenation. The other rules either decrease a boundary, start at zero or keep the same left boundary. All right boundaries are bounded too. One can saturate the finite table on each consecutive interval, starting with the shortest. This decides the existence of an actual path here, even through unrestricted λ-terms.
+
+For example a **single** table containing (1,0) and (0,2) gives [w] 1 2 by the last rule. The other rules alone cannot do it. By contrast with (0,2) and then (1,0) at two different positions there is also the path 1 → 3 → 2. One must allow adding a level on a subinterval.
+
+Fix k > 0 and take r copies of the table with just (0,k). Then
+
+    [w] i j   iff   j = i + t k for some 0 ≤ t ≤ r.                     (253)
+
+For necessity induct over the rules. In the two-path rule the first premise forces i = 0. For sufficiency increase the current index by k at any t positions by adding levels to (0,k). In particular **from S the exact distance to Aₘₖ is m**, and every index that is not a multiple of k is unreachable. The relation for a single step is just the set of pairs U(S),U(Aₖ) for closed unary U, since we can repeat one input. Thus transitivity fails on actual fixed answers, at S,Aₖ,A₂ₖ. The same lower bound holds if a path may end at any value reaching Aₘₖ after any finite number of F steps, by injectivity.
+
+## 79. Where the disjointness has to fail
+
+Take b = S, a = Aₖ for k > 0. In (234) take C to be identity and take the right program to be D₁ iterated k times. The common value is a. Even if we require **only**
+
+    L(S,S) = S,                          L(Aₖ,Aₖ) = A₂ₖ,                  (254)
+
+no such L exists, by (253) with one step. In particular (234) is impossible even at fixed arguments, for any choice of positive powers on the different inputs. Eventual hits of the two respective answers in (254) would be just as impossible.
+
+Here is a necessary condition on **all** attempted openings of this a. Choose any finite list of different normal tags in (233) at the R,Q of §77.1. There is a reduct R₀ of any given spelling of a such that at **every** later reduct of the form
+
+    C[U₁,…,Uₘ],       Uⱼ closed applications with head redexes,
+    Uⱼ = a,           C[x,…,x] = Fⁿ x   openly,  n ≥ 1,                  (255)
+
+each chosen seed Z occurs **inside at least one of the Uⱼ**, counting equality as containment. Here C has no other free names and the designated sites are disjoint. Compare the finite-count result on [rigid tags in exterior powers](one-power.md#1-what-every-late-iterate-at-a-zero-would-have-to-contain). Here the example has infinite count, the marks are the actual Z seeds, and the conclusion concerns the terminal calls themselves. Such openings do exist arbitrarily late by (220).
+
+For one tag take a join with D₁ᵏ(b(t)) and follow its seed marks from that side. If at any further endpoint (255) the marked seeds avoid the designated sites, replace those sites by independent input x, and the marks by the other-input replacements of §72.2. At x = a every old site is restored. At the other input S every seed is restored. This gives (254) since D₁ᵏ(Aₖ) = A₂ₖ. A proper subterm of a seed is normal, so if the groups intersect the seed must occur in a designated site. For several tags join the finitely many endpoints before continuing. Marks from different tags cannot overlap. This proves the claim.
+
+Consequently **no representative of any Aₖ with k > 0 can satisfy (232)** for any h or any open presentation of the indicated power. A larger normal tag is available than the proposed finite terminal, and iterating (232) would give arbitrarily late (255) with that same terminal. The same argument excludes a fixed finite menu of such terminals. This control satisfies (250), (220) and all the stated tag and choice collapses at once.
+
+Even changing the representation of the problem by a retraction has a limitation. Suppose closed E,T give T(E X) = X at just S,Aₖ,A₂ₖ. If a new operator G fixes E S and E Aₖ, it cannot have both (232) at E Aₖ and a seed for E S disjoint as in §72.1. Otherwise in (234) at G take C to be identity and the second program to be E after D₁ᵏ after T. Feed E of the same argument to both inputs of the joint program and apply T. This gives the forbidden step of (254). No intertwining on unrelated inputs, and not even fixedness of E A₂ₖ, is needed.
+
+**Limit for finite exhaustion.** The very D₁ used here maps all closed inputs to fixed points and is nonconstant. At finite count that is excluded by A073. Thus this obstruction defeats the proposed general replacement rule under its weaker structural premises, while leaving an argument using finiteness itself open. One can now ask whether all persistent seed intersections in (255) have to arise from such a map into genuine solutions. The implication would require more than hidden dependence of a fixed input on a tag.
