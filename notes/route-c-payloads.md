@@ -164,8 +164,15 @@ under binders. This proves both invariants by induction. The holes
 are disjoint leaves, regardless of the number of copies.
 
 Join the starting side to the displayed value and extend the join
-to a cofinal display. New fields have class U and older fields keep
-their classes. Apply replay along this whole reduction. For each
+to a cofinal display **chosen from the displayed value**. Its first
+m fields reduce independently. Each further layer comes from one
+terminal opening there, hence contributes a reduct of U. This is a
+statement about that chosen endpoint, before replay. The program
+path to it need not create any of those fields in the same way.
+Positions are determined by following right children through the
+chosen layers. A print inside a left child's field is never on
+that right branch, even if it is identical to the terminal.
+Apply replay along the whole program path. For each
 field not covered by a larger hole, let Tⱼ be its subtemplate.
 The field is closed, so λx₁ … xᵣ.Tⱼ is a closed program. Its A
 value equals the old field and its B value gives the new one.
