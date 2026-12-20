@@ -33,8 +33,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§52–54](#52-the-same-failure-at-a-common-tagged-answer) hide the fixed classes from every finite view and give one answer to all uniform choices at every power. Both mixed tests have exactly the same prescribed proper period at each free history entry, even with a closed injection through the two original answers.
 * [§§55–58](#55-where-the-reverse-order-gives-new-fixed-points) remove every explicit label creating a second answer. Listing all orders with arbitrarily many state variables in (185) still misses a closed injection. Passing one expanded controller in (186) defeats that list. The classifier test in §58.1 works independently of the list.
 * [§§59–63](#59-changing-the-operator-and-answer-together-in-one-proof) give a joint test for the choice label and presentations blocking it at every proof. Even with an arbitrary operator family, only unary marks at the root of the prepared answer can work on all closed substitutions. A proper injection with infinitely many fixed classes admits exactly this change, which forces nested copies in the specified answer.
+* [§§64–67](#64-exactly-what-can-witness-failure-of-erasure-transfer) reduce a failure of erasure transfer to one occurrence in a normal stack. For normal templates with zeros in operator positions, one transition gives a closed injection or a uniform reduction of all late inputs to a system on zeros. The special list of §67.2 excludes every finite count above one there. The second example has infinitely many fixed classes, all indistinguishable on every closed argument and by every full-promise classifier.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, twenty-four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -4409,3 +4410,246 @@ Thus Z is an injection on all closed β-classes. The images are zeros, they are 
 In the least equivalence on classes from (203), the only linked addresses of shape ⟨I,y⟩ have y = Z(x), and each belongs to a component with just one label L(x). Distinct labels cannot be connected by the result just proved. Pairs and labels are disjoint, and the first family with p = I contributes only X = Z(I). Thus no two different ⟨I,y⟩ are identified. Cancel Ω and apply C021 to get injectivity of F. All its values are zeros, so it omits I. In particular the exclusions of §61 hold.
 
 For any classifier as in §62.3, all the pairs (F,Z(x)) have the choice label by A073 and (200) at X. Only the equation on **closed** substitutions was used. No such G gives open fixedness of the changed answer, by §61.2. Thus even the mixed nesting test of §62.2, together with proper injectivity, is compatible with a large family missed by this classifier distinction. This example neither produces a finite nontrivial count nor rules one out.
+
+## 64. Exactly what can witness failure of erasure transfer
+
+The next objective is to compare a particular answer X with every other solution, including solutions missed by (200). We ask whether a context can lose an extra free name at X and keep it at another solution Y. The distinction implies infinitude in §§65–67 for a class of answers with nested arguments. The following reduction of the **unrestricted** question also specifies what to look for outside that class.
+
+As in [Slot depth §3](slot-depth.md#3-the-remaining-erasure-question), say a term loses z if it has a reduct with no free z. Say it needs z otherwise. Both conditions are invariant under β by confluence. Ordinary contexts may use the input many times, include other free names, and reduce under binders.
+
+**Stack test.** For any closed X,Y, if C(X,z) loses z and C(Y,z) needs z, there is a nonempty list of β-normal arguments U₁,…,Uₖ such that
+
+    X U₁ … Uₖ loses z,                  Y U₁ … Uₖ needs z.                  (204)
+
+Only two free names z,q are needed in the entire list, and z occurs **exactly once**. One may instead fill q by Ω. Then there is only z free and the arguments reduce only to themselves. Conversely every such test gives a context. This concerns a variable supplied to the terms, unlike the question about the [first loss of the input](erasing-observations.md#1-the-first-loss-can-be-tested-by-a-stack).
+
+### 64.1 Eliminating the surrounding program
+
+First allow arbitrary arguments in (204). Suppose that every stack losing z at X loses z at Y. In a term mark finitely many disjoint copies of X, or of arbitrary reducts of X. If the term loses z then replacing the marks by Y preserves loss.
+
+For detail, fix a reduction to a z-free target. Factor it into a weak head path and separate reductions in the immediate children, including the child under a binder. The latter are absent at a variable. Use [weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284). Induct lexicographically on the target size, length of the chosen head path, and number of current marks. A remaining suffix of the head path with the same child reductions is already a factorization, so one need not refactor it.
+
+* A whole marked term needs no argument, since Y is closed. If the head path has ended otherwise, pass to the immediate children with their own factorizations. Each target child omits z, using fresh names for binders. Combine the resulting losses.
+* For a first head step internal to a mark, update this mark and use the shorter path. Replacing by Y ignores this step. For an exterior step independent of marked binders, replay with Y, copying or discarding marks as prescribed. The head path shortens even if the number of marks grows.
+* If a marked binder is about to consume an outside operand, the **entire current term** is a marked reduct of X applied to a stack. Forget only this mark. Induction at the very same factorization, with fewer marks, permits all the changes inside the operands. The resulting stack loses z at X by conversion. Now use the stack assumption, with the operands already changed.
+
+This proves the claim and gives a stack separating X,Y by contraposition. The step forgetting one mark is needed. Merely choosing an original occurrence would not account for copies containing other calls. [Lean question 24](../reviews/universal-dec20.md#targeted-lean-questions) checks this implication directly on the repository syntax.
+
+### 64.2 Making all arguments normal
+
+Use the [dates of A015](../research/approaches/A015.md#dates-on-syntax-nodes) starting at zero. Take b ≥ 1 strictly greater than all ranks in the successful loss proof for X on the stack. Rank means the date on the contracted binder. First perform b full developments separately on **each operand**, with no step across an argument boundary. Every redex now in an operand has binder date b. By [rank transport](erasure-transfer.md#2-transport-and-replacement) the loss proof after these prior reductions may still use only ranks below b.
+
+In the developed operands guard all current redex applications, replacing (λx.R) S by q (λx.R′) S′ with a fresh free q and continuing inside. These operands are normal. At an unguarded application the function child did not start with a binder, and guarding never introduces a binder at its outer root. The low-rank path still works. Keep each guarded application as a constructor with the binder and argument as fields, subject to copying, erasure, reduction inside each field and capture-avoiding substitution into both. Its binder persists with date at least b. It cannot fire on this path, and the whole application cannot supply a binder. Thus every step replays. Guarding an endpoint which lacks z introduces no z.
+
+Y must still need z. Substituting λa b.a b for q would otherwise give loss at the developed operands and hence the original ones. Split all free occurrences of z across the list into separate fresh names. The X reduction replays with them distinct, since free variable identification creates no redex. Some single name is needed at Y. Otherwise the finitely many losses combine by confluence and remain a loss on identifying them. Rename that name z and identify every other free name with q. This preserves both results by the same lifting of free variable identifications. Last, Ω cannot supply a binder. A loss after filling q with Ω lifts through those copies, so the stated alternative follows.
+
+This proof also gives a positive approximation usable at **any** finite list of successful tests on a term X. Perform b full developments on X itself and guard all the current redexes with q, using a common b for the list. The result N(q) is normal and N(λa b.a b) = X. All the specified losses persist at the free q. Even different guards at different sites work. No claim that F maps this template to itself follows from the approximation. That issue matters below.
+
+## 65. One transition on a normal term filled with zeros
+
+Here is a class on which we can answer the [erasure transfer question](erasure-transfer.md) for **all** tests at once. The old [one-transition argument](erasing-arguments.md#6-how-to-get-the-open-equation) allows a closed zero at a leaf. We allow that zero as the **operator** applied to local expressions of arbitrary normal form. A second zero may act inside such an operand. For example the normal template λx y.a (y K) is allowed, with K = λr s.r and a filled by any closed zero. The result needs no bound on the amount of closed syntax the zero can generate, unlike §30.
+
+Use a finite normal term N with each free occurrence given a separate name aᵢ, called a slot. Allow repeated actual fillings. Suppose for a closed F we have even one transition
+
+    F N(u) = N(v)        with u,v tuples of closed zeros.                   (205)
+
+It suffices to have one fixed point N(u). As usual a zero has no reduct starting with a binder. No test for zeroness is being assumed.
+
+First absorb each closed application prefix headed by a slot into a single new slot, interpreting closedness after filling all slots. Take maximal such prefixes. The new values on both sides are still closed zeros by permanence of the head. In this convention a bound variable occurring in a subterm but bound **outside** counts as free there. The choice therefore depends just on the template. Keep the notation N,u,v for the result, and let s be the remaining number of slots.
+
+**Theorem for review.** At least one of the following holds.
+
+1. There is a closed injection of **all** closed β-classes into the actual fixed classes of F.
+2. There is a simultaneous system D of s rows, with one variable per slot, and a positive h with the following properties, using N also for the map assembling the tuple.
+
+       F N(a) = N(D(a)),              Fʰ y = N(W(y)),
+       W(F y) = D(W(y)),              W(N(a)) = Dʰ(a).                  (206)
+
+   All these equalities hold **openly** at fresh variables. Every entry of W and, for s > 0, of Dˢ is a zero after arbitrary substitutions. Here W is a tuple of terms in y, and h ≥ s. The maps N and W give inverse bijections at fixed points. On periodic points N is a bijection preserving exact periods. It also gives a bijection of complete backward histories, component by component.
+
+In the second case **every** pair of terms from the closed image of Fʰ passes exactly the same tests for loss of an extra free name, including (204). This includes N(v) when the transition is a fixed point. For (205) in general N(u),N(v) also pass just these tests. For the separate question of [erasing the input](erasing-observations.md), the finite depths of *all* observers are bounded by h+s. The two alternatives can overlap in infinite examples. At finite count we necessarily obtain 2.
+
+If s = 0, F fixes the closed normal N. The [display theorem](erasing-arguments.md#4-forcing-a-display) gives 1 or a constant open power with value N, as required for the empty tuple. Hence take s positive below.
+
+### 65.1 Recovering D from (205)
+
+Join F N(u) and N(v). The right side can reduce only inside its slots. Indeed all application heads are single bound variables or zeros, neither of which can cross an application edge. The same observation proves that N is injective on tuples of zeros, even with additional free names chosen away from its binders. In a common reduct compare the corresponding positions.
+
+On the left mark each input slot and follow whole copies. In the common reduct every copy lies **in** an output slot, possibly filling it. A copy cannot cover a binder or a bound variable head, nor a spine with such a head. At a prefix with a slot head and at least one operand, closedness is impossible by the compression above. The outside variable occurrences witnessing this are on the normal skeleton, so they cannot have been lost in a slot reduction. At a slot itself the assertion is automatic.
+
+Lift the left path to fresh a by treating these marks as inert and skipping steps within them. The endpoint is exactly N(D(a)), where Dᵢ is the i-th output slot with surviving input copies replaced by their respective names. It contains no local binder name free, since these copies were closed and the output slot was closed. We have
+
+    F N(a) →* N(D(a)),                  Dᵢ(u) = vᵢ.                        (207)
+
+The first is a particular directed path. In the second, the reducts used at different copies can differ. Conversion suffices. In particular Dᵢ(a) at free names either has a divergent weak head computation or reaches some aⱼ with zero or more operands. An exposed binder would persist at u.
+
+### 65.2 The graph at the heads
+
+Draw i → j in the latter case. Each row has at most one successor. If the graph has no cycle, Dˢ(a) consists of zeros even after arbitrary substitutions. Indeed follow the indicated head steps, keeping extra arguments pending. A divergent row is reached before a free input from the starting tuple could be used. Divergence with the variables free persists on substitution since no free head is reached.
+
+A cycle already gives alternative 1. Here are the details to ensure both actual fixedness and injection through N. Keep a cycle root i as the parameter x. Solve all other rows simultaneously by the literal self-application of [Guarded arguments §2](guarded-arguments.md#2-a-general-erasure-lemma) with x free. With any zero substituted for x all these values are zeros. Follow a row at the head. Its literal unfolding either leads to divergence, passes to x or follows the next row with some more pending operands. An infinite path consumes infinitely many head steps without exposing a binder at the outside.
+
+At row i, substituting these solutions gives an expression reducing at the head to x U₁ … Uₗ for some l ≥ 0. Indeed follow the cycle up to first return. Use
+
+    A = λd t.d d t U₁′ … Uₗ′,      Uⱼ′ = Uⱼ[x:=d d t],      x(t) = A A t.
+
+These are actual root solutions by two head steps. Each is a zero and the parameter is recoverable on β-classes, even when t itself diverges. For clarity, take a half to mean any λd t.d d t with arbitrary additional operands on the body. Its reducts are halves. For each parameter t allow the following grammar, inductively, with arbitrary further operands on each expression.
+
+* two halves applied to one another and then to t′, where t →* t′,
+* (λw.R) t′ where R is in the grammar for the free w and t →* t′.
+
+This grammar is closed under reduction. Firing the two halves gives the second form. Firing the second form substitutes t′ for the free w in its body, which gives the grammar for t by induction with fresh binders. In this induction the free w representing the selected tag has no nontrivial reduct. The other sites involve just internal steps or more operands. No member is a binder. In a common expression, the head abstraction has exactly two initial binders in the first form and exactly one in the second. The operand after that number of binders is a reduct of the parameter. This proves recovery, in the spirit of [C002](../research/claims/C002.md).
+
+Fill the other rows as above at x(t). The resulting tuples are fixed by D, with all entries zeros. Now (207) and injectivity of N on these tuples give 1. This argument is also a way to see that there is a fixed point displaying N's outside tree in the acyclic case. An ordinary simultaneous solution of D then automatically consists of zeros.
+
+## 66. Passing all local arguments through the slots
+
+The difficulty in (207) is that its inputs already have the prescribed hidden operands. In general we cannot read them back from a term just because it displays the same visible tree. We will instead allow arbitrary arguments at first. A recursion on a larger tuple permits the removal of **all** local dependencies at the same finite time, or gives an injection.
+
+### 66.1 A family that contains the entire display at I
+
+Assume the graph is acyclic. For each slot i write xᵢ for the list of names bound above it, in their order, even when i is hidden in the operand of another slot. Use fresh names throughout. Put
+
+    sₚ(x) = λk.p(k x),                   Pₚ(Z) = N[ aᵢ ← Zᵢ (sₚ(xᵢ)) ].    (208)
+
+Here k x applies k to all names in the list, or leaves k alone for the empty list. The right formula inserts at the indicated sites in scope. Z is a tuple of unary functions.
+
+Retain the binders and the bound heads of N with all their operands recursively. At a slot head cut off the slot together with **all** its operands, leaving a hole. Keep any binders leading to this hole. This defines a finite display C whose holes are indexed by the visible slots. From §65.2 some fixed point of F displays C. Hence [the display theorem](erasing-arguments.md#4-forcing-a-display) gives 1 or a d > 0 for which Fᵈ y displays C openly.
+
+Every term displaying C equals P_I(Z) for a suitable Z, also with additional free variables. At a visible hole i with a desired body Mᵢ and l original operands on aᵢ, put
+
+    Zᵢ = λb.b (λxᵢ.λw₁ … wₗ.Mᵢ)
+
+using fresh unused w's. Empty binder lists insert no binders. At s_I(xᵢ) this restores the local names and discards the old operands, including any hidden slots. Use arbitrary terms at those hidden slots. In particular we have Fᵈ y = P_I(Z(y)) openly.
+
+### 66.2 The lifted recursion
+
+There is an actual finite simultaneous operation Lₚ with
+
+    F(Pₚ(Z)) = Pₚ(Lₚ(Z))              openly in p,Z.                        (209)
+
+The construction adapts [passing arguments](erasing-arguments.md#3-simultaneous-equations-with-arguments). Its extra feature is that the new call is placed **at the slot head**, possibly with more slots among its operands. It need not replace a whole bottom subtree.
+
+On the left of (207) replace each aⱼ by a constructor Rⱼ(xⱼ) with these names as fields. Under substitution update all fields, allowing nested constructors. The first reading forgets the fields and gives aⱼ. The second evaluates Rⱼ(T) as Zⱼ(sₚ(T°)), using this same second reading ° on its list of fields. Both readings commute with substitution for ordinary names. Every step of the directed path (207) in the first reading lifts to this syntax. There is no redex inside the free aⱼ or contracting it against an operand. An exterior step simply substitutes throughout, copying and erasing fields as needed. In the second reading the same steps are still possible. Extra redexes do not have to be taken.
+
+At the marked endpoint, ignore the interiors of constructors for the moment. Every remaining constructor sits inside some Dᵢ, by (207). No ordinary free occurrence of a name of xᵢ can remain in Dᵢ outside the fields. **Inside** those fields such names can and do remain. Define row i of Lₚ(Z) to abstract over b the following expression. Keep the syntax of Dᵢ with its marks, replacing each outermost Rⱼ(T) there by
+
+    Zⱼ (λk.b (λxᵢ.k T°)).                                                (210)
+
+Use the original outer names of slot i in λxᵢ, freshening all intervening binders in Dᵢ. The tuple T° keeps any of those intervening names in scope. Nested constructors in T use the ordinary second reading, with no further use of b. Thus the row has no free local names. At b = sₚ(xᵢ) the final operand of Zⱼ in (210) reduces to sₚ(T°) with the outer names restored. This recovers the second reading of the endpoint and proves (209). Different surviving copies can carry different lists. The terms used to fill the slots still have only the permitted parameters.
+
+### 66.3 Fixed points of the lifted recursion
+
+Use the literal simultaneous construction of [Guarded arguments §2](guarded-arguments.md#2-a-general-erasure-lemma) on Lₚ, with fixed closed payload Ω I. Call its tuple Z(p). The choice is syntactic with p left free, and its closed specializations use the same construction. Write
+
+    Hᵢ(p,xᵢ) = Zᵢ(p) (sₚ(xᵢ)),             A(p) = Pₚ(Z(p)).                 (211)
+
+Here Zᵢ(p) denotes coordinate i of the chosen tuple. Every A(p) is fixed by F by (209). Furthermore **each** Zᵢ(p) b is a zero, even at arbitrary b and under substitutions. Its head computation unfolds the literal solution, consumes b, then follows Dᵢ with each occurrence of aⱼ replaced by a call Zⱼ(p) b′, using (210). A head failure at free a stays a failure. At a hit on aⱼ continue on j with extra operands pending. The acyclic graph forces failure eventually. No part of this argument assumes that b or p is a zero.
+
+Consequently a conversion between two A values implies equality between the corresponding Hᵢ with the local names left free. Indeed at both display terms all the inserted heads are zeros and no outer beta step can take place. In a common reduct inspect the original slot positions and open the same local binders. This works equally for a slot inside a never-read argument.
+
+If some Hᵢ(I,xᵢ) needs any one of its local names, apply the [guarded-variable lemma](erasing-arguments.md#2-guarding-a-variable-gives-a-closed-injection) to Hᵢ(p,xᵢ). In (211) that name occurs only in the argument of p. The lemma gives a closed W₀ for which the abstracted bodies Hᵢ(W₀ t,xᵢ) distinguish all closed classes t. The other local names can also be abstracted. By the preceding paragraph **t ↦ A(W₀ t)** is a closed injection into genuine F-fixed classes. In particular one need not return from a fixed point of a higher power.
+
+Otherwise each Hᵢ at I has a reduct losing all its local names at once, by confluence. Apply the [erasure lemma for the literal solution](guarded-arguments.md#2-a-general-erasure-lemma) to (211), separately for each of these finitely many names. It gives a common n ≥ 1 such that
+
+    (L_Iⁿ(Z))ᵢ (s_I(xᵢ))    loses all the xᵢ, at a free tuple Z.          (212)
+
+After taking the largest of the required exponents, use confluence again. Empty lists impose no loss. Write Vᵢ(Z) for resulting reducts, depending on Z alone. Now (209) gives
+
+    Fⁿ(P_I(Z)) = N(V(Z))              with Z free.                          (213)
+
+The inability to perform an erasure at a free tuple in this argument is tested using a *fixed solution of a different system*, namely L_I. Its use is justified by the exact transport (209).
+
+### 66.4 Recovery at all late inputs
+
+Insert the representation of Fᵈ y from §66.1 into (213) and iterate (207) another s times. Take
+
+    h = d+n+s,         W(y) = Dˢ(V(Z(y))).
+
+The entries of W are zeros after any substitution by §65.2. This gives Fʰ y = N(W(y)). Compare the two calculations of Fʰ⁺¹ y and of Fʰ N(a). Cancellation of N is legitimate because D(W(y)) consists of zeros too, by its representation as Dˢ of another tuple. Likewise Dʰ(a) consists of zeros. Thus
+
+    W(F y) = D(W(y)),                  W(N(a)) = Dʰ(a)
+
+as tuples, with **all** variables free. This establishes (206). The equalities give effective witnesses once the finite exposure and erasures have been exhibited. No effective alternative is claimed on failure of a bounded search.
+
+Every fixed tuple of D consists of zeros and gives an F solution. Conversely for every fixed Y we have D(W(Y)) = W(Y) and N(W(Y)) = Y. Recovery on fixed tuples follows from W(N(a)) = Dʰ(a). For a periodic point of either system, first move h steps backwards on its cycle to recover the element itself. The maps commute with the actions. For a complete backward history Yⱼ of F, use the D history W(Yⱼ₊ₕ) at index j. It projects to Yⱼ. Applied after mapping a D history by N, this inverse returns the original history by the last identity of (206). This proves the remaining correspondences, without a definable projection from an arbitrary instance of N.
+
+## 67. The two erasure questions and an infinite control
+
+### 67.1 Uniformity of the whole late image
+
+Suppose (206) holds. For any closed tuples of zeros U,V, the two terms N(U),N(V) pass the same tests for loss of any extra free name z. Indeed a loss at N(U) lifts to N(a) with a fresh tuple, by marking the entire zeros and skipping internal steps. Each is closed so introducing fresh names does not expose any z. Restore V and use the reverse argument. This includes arbitrary applications of a slot to local names, even applications within the arguments of another slot. It also works with free tuple entries which omit z and remain zeros in scope. In particular a test succeeds at N(u) in (205) iff it succeeds at Fʰ y with y fresh, with **one h for all tests**.
+
+For loss of the input y itself, let Aᵢⁿ(y) = (Dⁿ W(y))ᵢ and let Sₙ be the set of i whose Aᵢⁿ needs y. All Aᵢⁿ are zeros. Write Rᵢ for the set of j such that Dᵢ(a) needs aⱼ, and R(H) for the corresponding set for H(N(a)) with H independent of y,a. Then
+
+    i ∈ Sₙ₊₁       iff    Rᵢ ∩ Sₙ ≠ ∅,
+    H(Fʰ⁺ⁿ y) needs y   iff    R(H) ∩ Sₙ ≠ ∅.                             (214)
+
+Indeed if the intersection is empty, erase all unnecessary variables in the exterior term and specialize the remaining entries by their y-free reducts. Losses of finitely many variables can be combined by confluence. If the intersection contains j, replay any proposed loss by lifting through the zeros. The exterior term still contains aⱼ, so a reduct of the corresponding Aⱼⁿ would have had to lose y. This is impossible.
+
+By (206), Aᵢⁿ⁺¹(y) = Aᵢⁿ(F y). Hence Sₙ is decreasing. Its first equality persists by (214), so Sₛ is already stable. This proves the h+s bound in §65, including a possible drop at time zero. If there has been no loss by h+s, no finite iterate gives one. A bound on finite depths need not hold for general operators, [even injective ones with unique fixed point](open-payloads.md#2-all-finite-erasure-depths).
+
+### 67.2 A class excluding every finite count above one
+
+Take the specific closed injection J of [Contractive tails §2](contractive-tails.md#2-one-zero). If F fixes even one N(u) with every **compressed** slot of form Ω (J(tᵢ)), then either F has a unique periodic point or there is a closed injection into its fixed points. The surrounding normal term may apply those zeros to arbitrary local operands and hide one application inside another.
+
+Indeed (207) yields D(u) = u at this point by injectivity of N on zeros. If the proof of §§65–66 has given an injection we are done. Otherwise the graph of D is acyclic. By the [same zero test](contractive-tails.md#2-one-zero) every row of D is a projection or is guarded in the sense there. Each projection is a head edge. Acyclicity makes Dˢ guarded, as in the [simultaneous proof](contractive-tails.md#simultaneous-systems). Thus u is the unique periodic tuple. Now use (206). This does not allow silently replacing a compressed slot by its leftmost operator, or changing J to a list with the same kernel. The case s = 0 is as in §65.
+
+### 67.3 Agreement on every template input is insufficient
+
+Here are controls with the **same** N and D, one actual periodic class in the first case, and infinitely many actual fixed classes in the second. No equality oracle is used. In the second example a single loss test isolates the first solution among all periodic answers, even though all of them agree on **every closed argument**. Moreover no computable classifier on the full promise of §15 separates **any** solution at **any** power from the choice pairs.
+
+Use the same J and write
+
+    I = λx.x,       K = λa b.a,            T(x) = λk.k K x,
+    N(a) = λx y.a (y K),                   D(a) = Ω (J(a K)),
+    L(w) = Ω (J(w)) K,
+    F₊ f x y = Ω (J(f I (T(x)))) (y K),
+    F₋ f x y = Ω (J(f x I)) (y K).                                         (215)
+
+The right sides for F₊ and F₋ give literal bodies under the three binders. D and L are guarded by the same contractive list and thus each has just one periodic point, necessarily fixed. Write v for that of D and r = v K for that of L. Thus v = Ω (J(r)). Both displayed operators satisfy
+
+    F₊ N(a) = N(D(a)) = F₋ N(a)
+
+openly, since T(x) K →* K and I K → K. Both fix X = N(v). Its slot takes a local operand. F₊² f already belongs to N's image openly, since
+
+    F₊ f I (T(x)) = Ω (J(f I (T(I)))) K.
+
+It follows from the open action on N and the zero outputs of D that X is the only periodic point of F₊. More explicitly every periodic input reaches N(a) with a zero a. At return cancel N on such fillings and use uniqueness for D.
+
+For F₋ consider H(f,z) = f z I at a fresh z. Then H(X,z) = r, whereas
+
+    H(F₋ⁿ f,z) = Lⁿ(f z I)                                                 (216)
+
+needs z at every n ≥ 0 with f free. Indeed f = K would give Lⁿ z and L is injective on all closed classes by confluence and injectivity of J. Hence the second alternative of §65 is impossible by §67.1. We obtain an injection into the actual fixed points of F₋, giving countably infinitely many classes. The extra answers are missed by solving D, even with arbitrary closed inputs allowed in N.
+
+For any Y fixed by F₋ᵐ with m ≥ 1, (216) at a closed z gives Y z I = r by uniqueness of the periodic class of L. Also
+
+    Y x = λy.Ω (J(Lᵐ⁻¹(Y x I))) (y K)           at free x.                  (217)
+
+Thus Y t = X t for every closed t. If Y z I loses z, it equals r openly by substitution of I. Now (217) gives Y = X, using the actual binder of the returned term. This proves the assertion about the single loss test.
+
+Finally, at a closed q put Y_q = λx.Y(q x). This operation commutes with F₋ by (215). Thus (F₋ᵐ,Y_q) is a valid pair for every closed q. At I and K I its answers are Y and X respectively by the binder and the agreement just proved. The full-promise classifier has the same value by A073. To identify that value, put
+
+    G_q f x y = Ω (J(f (q x) I)) (y K).
+
+These operators all fix X. At I we recover F₋ itself. At K I every output is already in the image of N on zeros and the action there is still D. Thus G_{K I} has only one periodic point. Apply A073 to the valid pairs (G_qᵐ,X). At K I a uniform choice must return X, so the classifier gives the choice label throughout. Here a power as a term means λf.G_qᵐ f, with exponent one recovering G_q by its literal binder.
+
+This verifies the distinction on the entire promise. It does not turn positive search for a loss at a specified fixed input into a total decision, or address finite counts when (205) is unavailable.
+
+### 67.4 For a single test the conditions can be weakened
+
+For a separating observation C(−,z) one does not need zeros in the list at all. Here is a test with **only a finite positive certificate** on the side of a candidate X. Take any normal template N as in §65 with at least one slot and no compression requirement. Use a separate fresh name at each site.
+
+    F N(a) →* N(D(a))       at free a,
+    C(N(a),z) loses z       at free a.                                      (218)
+
+The rows D are arbitrary terms in a, with no free local names. The path in (218) is **directed**. The application headed by an output slot can now itself become a redex. Do not fire that redex in writing the required endpoint.
+
+Then either C(Fᵐ y,z) loses z for some positive m with y free, or there is a closed injection into the F-fixed points. In particular if a fixed Y fails the test, the injection follows, without an assumption on the count. This separates two issues in trying to apply §64.2 to an arbitrary fixed X. One can always achieve the second line of (218) with a normal template specializing to X when C(X,z) loses z. We have not established the first line for such a template.
+
+For proof, any simultaneous solution c of D gives an F-fixed N(c) displaying C₀, the visible display of §66.1. This fact needs no restriction on c since the display makes no demand at a slot head. Obtain the injection or d and Z(y) as there. The construction of (208)–(211) works unchanged for fixedness and for (209). We no longer claim the Zᵢ(p) b are zeros or cancel the slots.
+
+Lift the **second** path of (218), starting with the same constructors as in §66.2. In the resulting marked term the first reading omits z. Thus in the second reading, substituting Z(p) as in (211), every remaining z is in a field and hence inside an operand of p. Use this particular reduct of C(A(p),z) for the guarded-variable lemma. If C(A(I),z) needs z we get an injection of the abstracted observations, hence of the answers A(W₀ t) themselves. Otherwise transfer the loss at I by the literal solution lemma to C(P_I(L_Iⁿ(Z)),z) at a free tuple. Use (209) and Z(y) as in (213). This gives the first alternative at m = d+n, with n enlarged to be positive.
+
+For instance the dependent counterexample in [Erasing arguments §6](erasing-arguments.md#6-how-to-get-the-open-equation) has F f x y = f x (λk.k (y K) x). It fails the old open test for the single retained argument y. For N(a) = λx y.a (y K), the directed return F N(a) →* N(a) works. The observation f z I loses z there but keeps z at the other fixed point λx y.x. Here N(K t) already injects all closed classes t. The example checks the difference between retaining an argument and retaining a particular computation on it.
