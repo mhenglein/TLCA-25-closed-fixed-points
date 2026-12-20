@@ -16,7 +16,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§15](#15-a-nonconstant-classifier-on-the-entire-promise-of-fixed-pairs) gives a nonconstant computable test on all closed operator and solution pairs. It recognizes a particular normal pair and its strict head condition. It is zero at every operator of finite count.
 * [§16](#16-what-remains-of-the-test-after-a-change-of-names) tests changing the names of solutions. Even simulating unary operations at two points forces a restriction. If a finite row has both kinds of image, F acts as identity on all the codes and joint application fails at a specific triple.
 * [§17](#17-which-operations-can-act-on-a-family-of-histories) constructs complete histories on codes of arbitrary closed labels. The closed operations total on these labels give only constants and projections. The two-axis expressions determine their entire support even with repetitions, but miss every fixed class under finite exhaustion.
-* [§§18–19](#18-histories-given-by-one-closed-program-at-each-level) treat λ-terms on the actual inputs. Two equalities at a single history entry rule out a proposed classifier on P. An absorption condition suffices for all high powers. At F itself one additional test remains.
+* [§§18–19](#18-histories-given-by-one-closed-program-at-each-level) treat λ-terms on the actual inputs. Every program nonconstant on an exhaustive two-class table misses the fixed set on the histories. A separate absorption condition suffices to exclude the proposed classifier on P for high powers. At F itself one additional test remains.
 
 See the [author checks](../reviews/universal-dec20.md) for bounded experiments, eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
@@ -1563,7 +1563,9 @@ Thus one can distinguish all finite nonempty sets of closed β-classes within th
 
 ## 18. Histories given by one closed program at each level
 
-Keep a,b,S from §17, with a distinct from the centre b. Now require a closed Hᵢ for each i, **applied to the actual input u**, with Hᵢ = λx.F(Hᵢ₊₁ x). In particular these equations hold with the last argument free. This is a different family from §17. There is no need for injectivity of F.
+Keep a,b,S from §17, with a distinct from the centre b. Now require a closed Hᵢ for each i, **applied to the actual input u**, with Hᵢ = λx.F(Hᵢ₊₁ x). In particular these equations hold with the last argument free. This is a different family from §17. There is no need for injectivity of F. For this section S can be any finite list of at least two fixed classes, without the tag hypothesis on b.
+
+**Correction to [719e120](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/719e1206e1951fb8b450703beb59c47912f81550/notes/universal-dec20.md#183-the-unresolved-shared-occurrence).** I missed the earlier three-arrow lemma and treated (63) as open. [Selector blocks §1](selector-blocks.md#1-four-waiting-programs) proves it. [Linear images §1](linear-images.md#1-one-operator-for-every-list) already gives the support conclusion for one zero. We extend the argument to computable histories, different levels and substitutions. The overlap conclusion needs **no** absorption assumption. Section 19 still uses that assumption separately. The restricted example in [Pinned interval §4](pinned-interval.md#4-partial-and-total-operations) gives prior projection and constant results for a different domain, including actual fixed points of a particular operator.
 
 ### 18.1 Comparisons with disjoint sets
 
@@ -1583,7 +1585,7 @@ at free y,z. A match gives the ordinary instruction λx.F(Hₜ₊₁ x), as does
 
 At a first failure of an ordinary instruction the assignment reply is impossible. Earlier instructions would give Hᵢ u = F^(t−i)(W u) = W u at each of those positions, contradicting validity in β of the prescribed conditions. A failure at (61) must therefore be a permanent wait at a valid proof. Then U(Hₜ) = V(Hₜ). The waiting operator is a zero with cofinal stages containing no proper closed zero. At a join, coincident marked operators imply a matching pair by the immediately following closed operands. If no pair matches, remove nesting by continuing the outermost marked operators to clean stages. Now the disjoint reading gives the two open equations, impossible. Thus every instruction is ordinary and the finite proofs force actual matches. Compactness gives the asserted extensions, including for infinite domains of W.
 
-### 18.2 One extra condition for overlapping sets
+### 18.2 The earlier argument under a stronger assumption
 
 Take the [history assumption (2)](closed-replacements.md#1-a-test-using-computable-histories) in the present orientation. A computable history is a computable sequence of closed texts Yᵢ with F Yᵢ₊₁ = Yᵢ. Assume for all closed C
 
@@ -1599,40 +1601,99 @@ For example, take M as in (60), u ≠ v, and a closed N fixing both a,b. If
 
 then (61) forces w = u or w = v. If w = u, then M(Hᵢ u,a) ≠ a by using (61) with just the v input variable. Yet M(b,a) = a. Further, no closed W can give W u = b and W v = a. That assignment would force a = b in a protected theory. For w = v the transposed assertions follow. Neither the finiteness of S nor agreement on all fixed arguments has been shown to imply (62).
 
-### 18.3 The unresolved shared occurrence
+### 18.3 Overlap at arbitrary levels
 
-Here is a sufficient test for dispensing with (62). For the given a,b it would suffice to find a closed p for which **no** closed ternary program C has
+**Theorem.** In (61) allow L(b,…,b) = b = N(b,…,b) and take any subset A of left positions with the property that giving them a and all other positions b makes L return a. At equality **some** label in A occurs on the right. This works simultaneously for every such test and every pair of different a,b in S. More generally the value of L on all b is unnecessary. The return at A and N on all b suffice.
+
+For each ordered a,b choose a closed p for which **no** closed ternary program C has
 
     C(a,b,p) = a,             C(p,p,b) = b.                              (63)
 
-This is a one-step test in the compatible reflexive relation generated by a → p, b → p and p → b. Dropping the second arrow gives the established adjacent test. Dropping the last gives the directed path obstruction of §17.2. Neither result by itself handles all three arrows together.
+The theorem of Selector blocks cited above takes the generating arrows in the order a → p, p → b, b → p. Apply it to (x,y,z) ↦ C(x,z,y). Its four waiting programs are essential to that proof. Here only finitely many failing pins must be supplied.
 
-To check sufficiency add slots as in §18.1 for the comparison with a missing marked label. Race a proof of equality of this label to a right label against a proof of (63) with the **waiting operator as pin**, using K a,K b for the operator values. More precisely search for a term E with
+Add slots as in §18.1 for each certified comparison and successful subset A. Race a proof of equality of any label in A to a right label against a proof of (63) with the **waiting operator as pin**, using K a,K b for the operator values. More precisely search for a term E with
 
     E(K a,K b,Hₜ) = a,        E(Hₜ,Hₜ,K b) = b.                           (64)
 
 Reply K p on (64). Then C(x,y,z) = E(K x,K y,K z) contradicts the test. A match or invalid certificate gives the ordinary reply.
 
-At a permanent wait mark all displayed occurrences of the waiting operator on each side of the comparison expanded to level t. At a clean join a shared mark cannot be the chosen left occurrence, because the following operand would give a match. To obtain the two target readings, use these substitutions for the surviving operators.
+At a first permanent wait mark all displayed occurrences of the waiting operator on each side of the comparison expanded to level t. At a clean join a shared mark cannot belong to A, because the following operand would give a match. To obtain the two target readings, use these substitutions for the surviving operators.
 
 | Origin of the operator | First reading | Second reading |
 | --- | --- | --- |
-| Chosen left occurrence | K a | Hₜ |
+| Left occurrence from A | K a | Hₜ |
 | Other left occurrence only | K b | Hₜ |
 | Shared occurrence | K b | K b |
 | Right occurrence only | Hₜ | K b |
 
-Abstract the three changing pairs to obtain E. Restore copies of Hₜ by advancing them on the opposite path. The first reading computes a by the single marked change, and the second gives b on the diagonal. This proves (64) and excludes permanent waiting. No relation between the operators before and after a positive reply is assumed beyond the two certified equations. In particular giving K b to all shared occurrences does **not** justify giving it to an unshared left occurrence in the second reading.
+Abstract the three changing pairs to obtain E. Restore copies of Hₜ by advancing them on the opposite path. The first reading computes a by the joint change on A, and the second gives b on the diagonal. All extra powers taking the earlier positions up to this comparison preserve a,b. This proves (64) and excludes permanent waiting. No relation between the operators before and after a positive reply is assumed beyond the two certified equations. In particular giving K b to all shared occurrences does **not** justify giving it to an unshared left occurrence in the second reading.
 
-This reduces a stronger version of the nonreturn test to (63). The absence of a pin for (63) has not been proved either. Even a successful exclusion would protect the constructed family from returns, leaving the original count question.
+This proves the assertion, including if some inputs are copied or erased altogether. As before, calling an operation after a further F step just changes the observing program. Taking singleton subsets gives §17.4 on the raw H family in β. In particular the proposed equation at distinct u,v at the end of §18.2 is impossible on this family. No claim is being made for arbitrary preorders on the raw labels.
 
 ### 18.4 A finite control for the extra arrow
 
-The two-arrow test alone cannot supply (63) by compatibility of operations with a reflexive relation. Consider the chain l < a < w < b < u and its order relation with just (a,b) deleted. Both a → w and w → b hold, so no preserving binary operation can take (a,w) to a and (w,b) to b.
+The older two-arrow test alone cannot supply (63) by compatibility of operations with a reflexive relation. Consider the chain l < a < w < b < u and its order relation with just (a,b) deleted. Both a → w and w → b hold, so no preserving binary operation can take (a,w) to a and (w,b) to b.
 
 Nonetheless at **every** t there is a preserving ternary operation giving the two results in (63). For t = b use the first projection. Otherwise the prescribed triples are incomparable in the ordinary product order on the chain. Give the two required answers there. Give u strictly above either triple and l everywhere else. This is monotone, and a comparison of values a → b is impossible by incomparability. Thus it preserves the smaller relation. Even a full binary unit at b is possible. Combine by minimum on a,w,b, with l absorbing and u absorbing when l is absent. This operation is monotone by the formula. A result a requires an input a, while changing it to give b would require both inputs to end at b.
 
 Every finite monotone system even has a least fixed point by iteration from the bottom tuple. Systems taking related tuples to related tuples across the two systems give related least fixed points. Start from identical bottom tuples and iterate both past stabilization, using the smaller relation at each step. This is an external selection on monotone systems. The example tests an implication between conditions on relations and does not give λ-terms for (63).
+
+### 18.5 A nonconstant operation at exact two
+
+Assume S is exhaustive. A row of a k-ary closed program T is an assignment of S to its k positions. There are no restrictions on T away from these rows. Suppose every row gives a member of S. Use the **same H** for all T and all arities.
+
+If |S| = 2 and the table is nonconstant, then
+
+    T(Hᵢ₁ u₁,…,Hᵢₖ uₖ) never reaches a fixed class under F.                (64a)
+
+This even excludes a single hit at any closed labels and levels, including all labels equal. Moreover taking all labels equal to a single varying parameter gives a closed injection of the whole β-quotient into pairwise disjoint F-components. Two inputs are in the same component here if some nonnegative forward iterates meet, allowing different times.
+
+To prove this, choose one input b as baseline and call the other a. The baseline output is d. Some subset of positions changed to a gives a different output c. There is a closed J taking c,d to a,b in that order. If necessary use the very section of T that made the change, with one variable on the subset and b elsewhere. In that case it exchanges a and b. A hit in (64a) could only give d by the protected assignment constant b in §18.1. Now postcompose the relevant power and T by J. Compare against the constant b, with no right label, in §18.3. This is impossible. Comparing two forward iterates of the single-parameter expression in the same way gives the stated injection.
+
+For larger S choose a,b to form a [minimal ordered pair](diagonal-chains.md#5-one-pin-for-every-fixed-pair). On the finite set of different ordered pairs in S put an arrow from (a,b) to (c,d) if some closed program sends a,b to c,d respectively. Choose a pair for which every outgoing arrow has a reverse. Thus (64a) and the injection hold whenever T is nonconstant on the rows using just that pair. Both arguments only need the baseline and one changed row with distinct listed outputs and such a reverse. In particular they allow unspecified outputs on the remaining rows. For other pairs, a fixed hit forces every such differing row to give an arrow **without** a reverse. Along a chain of such tests with successive outputs used as the next input pair, there must be fewer than |S|(|S|−1)/2 strict changes. Indeed a chain cannot revisit even an **unordered** pair. A composite sending a,b to b,a is its own reverse on the pair, contradicting strictness by composition. If every test has the same second coordinate b, there are fewer than |S|−1 strict changes. We do not infer that an arbitrary nonconstant table varies on a minimal pair.
+
+In particular, fix b. At each step one may choose any tested T admitting a fixed hit, returning b on the constant b row, and any subset of its positions. The unary map inserting its variable on that subset and b elsewhere fixes b. Every product of |S|−1 such unary maps sends all of S to b. Otherwise follow a surviving a ≠ b through that product, getting too many strict changes. Different factors can have quite different witnesses for the hit. This says nothing about the product outside S.
+
+Here is a three-symbol control for this argument. On 0,1,2 take T(2,1) = 1, with 0 everywhere else. In the algebra with just T and all constants, every unary term is constant, the identity or valued in {0,1}. So no unary term takes the output pair 1,0 back to the required input pair 2,1 or 1,2. This nonconstant table also has constant diagonal. It tests the limits of the arrow argument only. It supplies no λ-term with a fixed hit.
+
+There is a different conclusion if the inputs are separated by their labels. Whenever a closed lookup W can assign the chosen row to the labels, (58) makes any fixed hit agree with that row's output. Thus a fixed hit requires a constant diagonal on S. In particular if the labels are distinct Church numerals, (64a) holds at **every finite size** for a nonconstant table, by choosing two such lookups. Also, for any nonconstant table there is some unary section on S varying on two inputs. That section applied at Hᵢ u can never reach the fixed set, by constant assignments. Every one of these nonreturn results is consistent with a single fixed answer being returned by a program constant on the listed table. For example take K b.
+
+### 18.6 A finite set of labels at every successful row
+
+Assume only that a,b are distinct listed solutions. Say X represents a nonempty finite set V if some Fᵐ X can be written as
+
+    N(Hⱼ₁ v₁,…,Hⱼₙ vₙ)                                                   (64b)
+
+where V is the set of the v labels. Require N to return b on all b, and a on changing any **one** argument to a. This includes single carriers and the collision trees of §17.4. By §18.3 two representations must give the same V. Advance both to the same time and use each position of each representation in turn. The set may be recovered as a finite list of names by search on the promise, without deciding repetitions.
+
+Let T(b,…,b) = b at k ≥ 1 positions. Fix input levels as in (64a). If T at the history entries represents V, then V is contained in the set of the input labels. Use the labelled comparison with T on the right. If all rows of **arbitrary closed labels** represent nonempty sets, there is one fixed nonempty subset A of the input positions such that each output represents exactly
+
+    {uᵣ | r in A}.                                                        (64c)
+
+For a proof, for each nonempty A test for a representation with this support. Use conversion proofs for coverage of each listed position in each direction. Multiple positions can use the same proof partner. This is a c.e. β-invariant test on arbitrary tuples of input names. Finitely many such tests covering all tuples force one universal test. Otherwise choose one missed tuple per test. A tuple of waits watches jointly for a hit at its own texts and on success returns the missed tuple of the winning test. There must be a hit by coverage and such a hit contradicts its proof.
+
+In fact, if no subset works globally, there is a **closed injection of all labels into failing input tuples**. Use k waits as operators. Look for any closed u at which the tuple of their applications to u passes any one test. On success have the waits return the constant functions for the corresponding missed tuple. Again success is impossible. Each permanent wait is a zero, so even its single application cancels the operand by confluence. This does not claim distinct output classes on failing tuples.
+
+The same finite-cover argument allows listed fixed returns as extra alternatives, one test per listed class for eventual entry. Thus under finite exhaustion either every row returns the same fixed answer, (64c) holds throughout, or there is such an injection of failing tuples. All three alternatives concern the family (64a) for a single anchored T. No claim about inputs outside this family is needed. In particular total output in singleton carriers forces a projection of the input labels. The anchor condition matters. On unary inputs T = H₀ itself sends H₀ u to the carrier with label H₀ u. This does not give a projection, since that label already differs from b at u = b.
+
+### 18.7 A test on whole ranges
+
+We can use the same construction to recognize several open substitutions simultaneously, extending [Separated products §4](separated-products.md#4-testing-an-open-substitution-by-a-closed-program). The stronger point is recovery from **one combined output** with no projections assumed on that result.
+
+Let g₁,…,gₘ and f₁,…,fₙ be arbitrary closed unary programs, with n ≥ 1. Fix any N with the table in (64b). Write Jᵢ(g) = λz.Hᵢ(g z). For a common level i,
+
+    there exists closed L with
+       L(K b,…,K b) = K b,
+       L(Jᵢ(g₁),…,Jᵢ(gₘ)) = λy.N(Hᵢ(f₁ y),…,Hᵢ(fₙ y))
+
+    iff for each r there are j and a closed D with fᵣ y = gⱼ(D y)
+    at a free y.                                                          (64d)
+
+The choices of j and D may differ. This includes constant fᵣ, giving simultaneous membership in the union of the ranges on closed inputs. For the reverse implication use L applying each chosen input to the corresponding D y and combining the results by N under λy. The same direction holds if the chosen source levels are later than the target levels, by applying F the required number of times.
+
+For necessity add slots as in §18.3 in the same construction of H, including all such range tests and finite β proofs. The target levels and the source levels can even all differ in this direction. At each target position race the positive substitution test against (64). On a permanent wait apply the equation to a fresh y. Mark the waiting operators on both sides as before. A match on the chosen target position would give equality between fᵣ y and some gⱼ e. Indeed, tracking a call under the source abstraction, its closed operator always retains its operand, up to reduction and the substitutions into z so far. A copy can have its own e, possibly involving the surrounding bound variables. The target operand has only y free. Close all other local variables in the resulting equation by I, giving D. If no such match exists, first use the overlay in §18.3 with the target on the left. Then specialize y to I. We get (64), since setting the source operators to K b gives K b at every J slot and hence b on applying the result to I. This contradiction proves necessity. Closing y before the comparison would lose the open conclusion.
+
+In particular let one source g(x) be the Church pair of x and F x. Use targets fᵣ(y) given by the pair of tᵣ(y) with itself. By the projections in these **labels**, (64d) tests exactly that every F(tᵣ(y)) = tᵣ(y) openly. Substituting tᵣ(y) back proves the converse, without an η law. Under finite exhaustion a nonempty expression (64b) still cannot itself give a fixed class by §18.3 and the assignment constant b. Thus even recognizing simultaneous open solutions does not supply one extra closed solution.
 
 ## 19. The same histories test a separator on all fixed pairs
 
