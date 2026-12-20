@@ -1,5 +1,8 @@
 # One bound for all prescribed inputs
 
+**Update.** [Independent inputs](route-c-arrays.md) excludes every
+finite k in the last test and proves strictness directly.
+
 [Route C](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7892165868) · [Problem](../research/problem.md) · 20 December 2026
 
 **No tagged generator is needed for a uniform bound.** If a nontrivial
@@ -134,7 +137,3 @@ successor. The input zigzags provide that missing fact here.
 reversal of the fork legs on 8,191 sign lists. Of 4,096 pairs of
 reflexive relations on three vertices, 1,920 change their product
 when reversed. These checks concern the combinatorics only.
-
-The open test is to exclude all finite k for arbitrary distinct U,V,
-or realize the schedules. Even an exclusion would still require
-a proof that a finite fixed cover above one forces recovery.

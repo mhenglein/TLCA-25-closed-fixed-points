@@ -1,5 +1,8 @@
 # Two successive changes with independent inputs
 
+**Update.** [Independent inputs](route-c-arrays.md) extends the
+exclusion to every finite length with independent pins.
+
 [Route C](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7892274508) · [Problem](../research/problem.md) · 20 December 2026
 
 **For any distinct a,b there are closed p,q with no path**

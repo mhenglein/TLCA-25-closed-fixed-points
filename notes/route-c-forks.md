@@ -1,5 +1,9 @@
 # Mixed paths between fixed answers
 
+**Update.** [Independent inputs](route-c-arrays.md#arbitrary-signed-proofs)
+excludes unrestricted recovery at all finite lists without tags.
+It still uses the first fork construction below.
+
 [Route C](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7891936154) · [Problem](../research/problem.md) · 20 December 2026
 
 **An arbitrary zigzag now works in the radius-one test.** Each link
