@@ -63,13 +63,19 @@ The important proof checks are as follows.
 
 Prior inputs include [the application graph](../notes/pointed-decision.md#1-a-graph-of-application-positions), [inverse words on several copies](../notes/double-trace.md#1-two-readings-of-the-same-term), the segment comparisons of [Delayed openings](../notes/delayed-openings.md) and the surviving terminal lemma of [Exit diamond](../notes/exit-diamond.md). In particular (46) is used with the actual order of the readings. The numerical inequalities do not implement a closed Boolean on terms.
 
+**Changing names, §16.** A two-point witness for Φ(P u),Φ(P v) need not be the same as a witness for a second pair. In §16.2 one witness excludes a binder result on a zero and another gives the list. The length is forced by the result alone on each probe. The waiting proof excludes a *periodic zero* by a positive test, even though being zero is not required to be enumerable. Omitting the zero condition could reject binder outputs satisfying a period. In the constancy argument an off-promise return is safe because that very return enforces the promise.
+
+* In §16.3 the label is invariant even when proof search returns a completely different witness. The tag control varies the input q and keeps J fixed. A β-invariant choice of a normal coding of the operator would be an extra hypothesis.
+* At the two applications in §16.4, the first section takes a zero to a binder. The history argument fixes the answering classes before choosing any interpolation requests. No program on classes computing inequality is used.
+* At the triple in §16.6 the same T is essential. Deriving H uses only one unary interpolation of M. In (54) a right period can give exactly the demanded answer at the zero even with positive arity. The positive control catches this failure. In the all-binder case the ambiguity at identity is real, so witness independence does not follow there from (50).
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. No random seeds, extra packages, stored census outputs or network access are used by these tests.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -91,6 +97,9 @@ done
 | [call_tables.py](../experiments/universal-dec20/call_tables.py) | All incomplete tables without isolated vertices of sizes 2×2, 2×3, 3×2, 3×3 (6, 24, 24, 264). With three further controls, 321 joins, 1,658 marked calls, 51,849 sites forced zero. 12 translated joins and 27 projections in four selected tables. 22,977 contractions checked by both substitutions. |
 | [blocks.py](../experiments/universal-dec20/blocks.py) | 1,512 template checks through size five and budgets 0–3. 102 prefix comparisons through length three, 2,112 sites restored and 5,069 complete developments. 48 identity returns and the first 17 positive prices in §14.5. Two failed immediate fillings. All 15,295 contractions checked against named substitution. 262,144 numerical pairs with n,k from 1 to 512. |
 | [cuts.py](../experiments/universal-dec20/cuts.py) | 10,898 starts, 50,197 paths including empty ones, 314,176 cuts and 52,985 interval comparisons. 88,408 changes of next visit under a step, 11,368 remaining intervals there and 30,703 new pieces in all. Compared 41,501 contractions with named substitution. 153 classifier examples gave 5 zeros and 148 positives, including 144 cases attaining (48) for j from 1 to 12 and k from 1 to 6 in two presentations. One further spurious overlap. |
+| [recodings.py](../experiments/universal-dec20/recodings.py) | 21 tag unfoldings, 49 application tests, 18 raw fixed pairs and their encodings, four further identity choices, six ambiguous lengths at periodic zeros, three periodic corners, nine tests on pairs of corners, seven flip checks and 700 checks of list length. The 1,423 contractions were compared to named substitution. |
+
+The list checks use all β-normal bodies through size eight with one available variable and a variable head, at four specified zeros without periods. The classifier tests use the supplied joins and §15 test code, with 15 zeros and 25 positives across the 40 cases. The normalization comparisons on the flip use a 25-step cap. No cap was exhausted there. These controls do not construct a mixed recoding of a finite nontrivial example.
 
 The cut sweep takes all closed applications through size 12, paths through three contractions, and five specified starts through four. The two visit caps are 160 and 130. No path exceeded the source-size guard of 110 at expansion. The **46** truncated source runs give bounded prefix checks only, with later behaviour UNKNOWN by that computation. The separate classifier checks enforce the proved bound within a test cap of 350, with early rejection also on absence of any overlap. No tested classifier input hit an unresolved cap. The two ambiguous graph results use the separate graph function in [Pointed decision](../experiments/pointed-decision/trace.py) at the pinned base. In this check the interval references come from direct machine environments. They are compared after chronological deletion against the separately reconstructed inverse words.
 
@@ -126,6 +135,7 @@ b4a295b7a8bed1ed9fd7bd3e4c39d5131350aab1672ac4d7c7e9ab0363a2b5e2  experiments/un
 8f4061e413dd2b67e22ec707c98417af0feefd1058d0a3f7544f27d0e43a9301  experiments/universal-dec20/loops.py
 04db5e233d144b40b5a6d12a4b26fa1c0014f17180ac9819efcf763ca94e06b6  experiments/universal-dec20/one_history.py
 4148584e5327746ffa552ec7e73cf70b8929155b13b36cfdd874aaae95030623  experiments/universal-dec20/readers.py
+0bb2a9ab454cba29e6d74f58fff1a2e0975f6b2fdb8d862c4ae34735a454c1b3  experiments/universal-dec20/recodings.py
 6c05db6332da5c5f8f1c26477ea2774ac10bedc5fead247f86716ba9c5e8fad4  experiments/universal-dec20/replay.py
 e0ee411e8030556f71057e8840da1fba1cf4449662b9e90b22dc42f95979406c  experiments/universal-dec20/signed_exit.py
 19590197c5081b01f2dc704584ba3d83da3d6e456c44fd748e5598e17c28e07a  experiments/universal-dec20/towers.py

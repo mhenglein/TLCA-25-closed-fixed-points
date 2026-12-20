@@ -14,6 +14,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§12–13](#12-keeping-the-pair-actually-used-at-each-contraction) keep the two sites of a contraction separate. They constrain calls visible to a context and let us program the untested pairs independently. A single operator realizes an arbitrary finite table, even when the marked sites are never observed.
 * [§14](#14-changing-the-operator-on-open-inputs) gives a square-root bound on the reverse price of a word under a change of the closed presentation, if one presentation has bounded reverse prices. An additional condition on a single history gives a constant bound.
 * [§15](#15-a-nonconstant-classifier-on-the-entire-promise-of-fixed-pairs) gives a nonconstant computable test on all closed operator and solution pairs. It recognizes a particular normal pair and its strict head condition. It is zero at every operator of finite count.
+* [§16](#16-what-remains-of-the-test-after-a-change-of-names) tests changing the names of solutions. Even simulating unary operations at two points forces a restriction. If a finite row has both kinds of image, F acts as identity on all the codes and joint application fails at a specific triple.
 
 See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
@@ -1334,3 +1335,120 @@ For every total computable β-invariant choice on closed names, composing the cl
     X = (λx.H H (λw.(x I) w) x) Q,       U = H H Q Q.
 
 On B take the outer step, then reduce Q I to I inside the binder by two steps. On A continue from U by the three setup steps and the two identity steps to U U. Thus X is an idempotent and a zero by repeated head unfolding of U. At the I binder u in the **first** Q argument of U the L word is just the old I binder of the Q supplied to X. It occurs in B(u) after four visits of net balance one, with nonempty remainder of balance minus one. Indeed the contraction of Q I in B uses that very binder to consume I. In the calculation on U this site u is visited, since H calls p. Yet its overlap is not synchronized as in the first equation of (46). This rules out deciding by just a position match, a height shift and evidence that the position is executed.
+
+## 16. What remains of the test after a change of names
+
+This section tests the proposal at the end of §15.7. Consider a total computable map Φ from closed syntax to closed syntax respecting β. Its action on classes need not be injective, or given by a λ-term. Call a class a **binder** if it has an abstraction reduct, and a **zero** otherwise. Say a set is mixed if it contains both kinds.
+
+Ask for only the following interpolation property.
+
+    For each closed P,u,v there exists a closed H such that
+    H Φ(u) = Φ(P u),       H Φ(v) = Φ(P v).                              (50)
+
+H can depend on all three arguments. There need be no one H for a whole P, no algorithm choosing H invariantly and no joint application program on codes. In particular one cannot assume an operation on two encoded inputs just from (50). Write u ~ v when Φ(u) = Φ(v). This is an applicative congruence on closed terms, by (50) applied to the two sections of application.
+
+**Theorem for review.** Suppose a pair of distinct tags collides in [Paired inputs §1](paired-inputs.md#1-keeping-the-input-free) for F. Finite count suffices.
+
+1. If Φ sends two fixed points of F to a binder and a zero, respectively, then F z ~ z for **every** closed z. In this case the collision centre must have binder image, and every global H implementing F on these images is β-equal to I.
+2. In particular an **injective** Φ satisfying (50) cannot have both kinds on a finite row. Without injectivity one still cannot use a global implementation of F to obtain a positive §15 test at one fixed image and a zero at another.
+3. There is a computable invariant on all of P of §15 that uses just (50) when the range of Φ is mixed. Its value agrees with the strict test through **any** global implementation, when one exists. It vanishes on every finite row.
+
+The mechanism is a uniform count of added arguments on a whole class of divergent codes. The output test uses a single such code as a probe. We first work without any fixed-count assumption.
+
+### 16.1 An enumerable exception among zeros
+
+For a zero W let W* consist of W applied to any finite list of closed arguments, including the empty list. Every member is still a zero. Call W periodic on the right if W = W U₁ … Uₘ for some m > 0. The set of **zeros periodic on the right** is computably enumerable (c.e.). Search for the list and the conversion. On each such witness apply §15 to (λy.y U₁ … Uₘ, W). Retain exactly the zero answers. A binder satisfying this equation would give m. This use of the classifier, in particular its termination at divergent inputs, is important.
+
+For a zero W with no such period, each member of W* determines its list uniquely, up to β in each slot. Cancel final operands by confluence, since none of the prefixes can reach a binder. Unequal lengths would leave a positive period. Every member also lacks such a period. Indeed a period of a member would give two lengths from W.
+
+Now assume Φ has mixed range. Call w a probe when Φ(w) is a zero without a right period. The complement of the probes is the union of two c.e. predicates. Fix a name c with zero image and a name b with binder image. A term waiting for either predicate on its own name can reply c to the binder test and b to the periodic zero test. Each reply contradicts β-invariance. Thus there is a probe. We can include more c.e. β-invariant predicates in this argument if given an effective contrary reply for each. This is the [waiting construction](../research/approaches/A019.md#a-general-waiting-argument) on the text **before** applying Φ. No property of the recoding on a permanent wait has been assumed.
+
+Two consequences will be used.
+
+* Any partial computable invariant with an integer answer on every probe is constant there. If two answers differ, add its return as an event and reply with a probe giving a different answer.
+* An enumerable invariant condition holding on all probes holds on **all** closed terms. Otherwise add it as an event and reply with one counterexample.
+
+In the first assertion answers off the probes can be arbitrary. Replying with a probe makes the original waiting term a probe by β-invariance. The decision need only respect β on that promise.
+
+### 16.2 The uniform number of arguments
+
+Write P as mixed if the range of x ↦ Φ(P x) is mixed. For **every** zero image W = Φ(w), a mixed P has Φ(P w) in W*. First, if Φ(P w) is a binder, use (50) with a name whose output is a zero. A closed H producing a binder on a zero would produce a binder on every input. Indeed H y at a fresh y must itself expose a binder, since a computation to y would leave a zero, and divergence would persist. This is impossible. Now use (50) with a name whose output is a binder. The open H y must reach y with some list, giving the assertion at W.
+
+For a probe w search for the list, by enumerating closed lists and β proofs. Its length is computable on the promise, unique and invariant. By §16.1 this is one integer n(P) ≥ 0, the **same for every probe**. In fact for every w with zero image the length n(P) is possible. The c.e. condition
+
+    Φ(w) has a binder reduct  or  Φ(P w) = Φ(w) U₁ … Uₙ for some list of length n(P)
+
+holds on the probes, hence everywhere. In particular,
+
+    n(P) = 0    iff    P z ~ z for all closed z.                         (51)
+
+For the forward direction apply §16.1 directly to Φ(P z) = Φ(z). The other direction uses uniqueness on a probe.
+
+If P and Q are mixed, a probe is taken by Q to another probe. Hence **when P ∘ Q is also mixed**, n(P ∘ Q) = n(P) + n(Q). No cancellation or unique length is needed at a zero with a right period. Also n(P) is effective on the mixed promise by fixing just one probe once for Φ. More generally on the promise that P has at least one binder output, one can distinguish the all-binder case from the mixed case and in the latter find n(P). Run the list search and the binder search at that probe.
+
+For example all the right applications Pᵥ = λx.x v are mixed, by testing constant functions. Their common length is independent of v by [constancy on all names](marked-answers.md#2-what-a-classifier-can-see). It is positive, since Pᵥ cannot act identically modulo ~. Otherwise taking x = K z would give K z ~ z for every z, so z u ~ z for all z,u, contradicting the two images at z = I. Here K z = λu.z with u fresh. In particular every solvable term has binder image. Applying a term in head normal form to enough arguments with a suitable constant at its head variable can return b. Starting at a zero image, all those right applications would still give zero images.
+
+### 16.3 A test on all fixed pairs
+
+Still assume mixed range. For (G,X) with G X = X choose **any** H in (50) at X and a single fixed probe w. Find it by proof search. Return the §15 value at (H,Φ(X)). This defines a partial computable classifier on the original promise. In fact its answer is exactly
+
+    κ(G,X) = n(G)   if G is mixed and Φ(X) is a binder,
+             0      otherwise.                                            (52)
+
+A zero Φ(X) gives zero. Otherwise if G is mixed the two readings force H y to reach y with n(G) arguments by the probe calculation. In the all-binder case H takes the zero probe image to a binder and therefore exposes a binder already at y. This proves independence of the chosen H and invariance in both original entries. In particular any global implementation, even chosen ineffectively, gives this answer. The formula is semantic. One must not try to decide its conditions separately on all syntax.
+
+Every computable β-invariant choice gives value zero by composition and evaluation at I. Here is a precaution for the specific tags producing the two axes. Write J = λa d.a d, R = λs q.q J s. For a fixed normal tag i put
+
+    V(q) = λv p f.f (v v i R q),        S(q) = V(q) V(q) i R q.
+
+For **all** closed q one has S(q) = q J (S(q)). So q ↦ κ(q J,S(q)) is a computable invariant on all closed names. It gives zero at q = K I. In particular κ(F,a) = 0 at the actual collision centre a, using q equal to the normal code of F. This does not require choosing that code β-invariantly from the operator.
+
+### 16.4 The zero centre is impossible
+
+Suppose now we have the collision of §16, giving a fixed a, d ≥ 1 and a binary M with
+
+    M(a,z) = Fᵈ z = M(z,a).                                               (53)
+
+Closed z suffices here. Suppose A = Φ(a) is a zero and a fixed b has B = Φ(b) a binder. For every closed z apply (50) twice.
+
+* The section t ↦ M(t,b) sends a to b. Testing at a,z forces Φ(M(z,b)) to be a binder, since a zero is taken to a binder.
+* The section t ↦ M(z,t) therefore has binder output at b. Test at a,b. The output Φ(Fᵈ z) at a must be a binder or in A*, by the free-head argument of §16.2.
+
+These are disjoint c.e. alternatives, giving a computable invariant bit on all z. They differ at a,b, impossible.
+
+**A single history of challenges.** This step even gives countertests without assuming (50). With the indicated A,B there is one computable sequence of closed names Yᵢ with F Yᵢ₊₁ = Yᵢ such that for **every** i, Φ(Yᵢ) is a zero outside A*. At stage s check for either positive predicate on any Φ(Yᵢ), i ≤ s, with proof code ≤ s. On no hit return F Yₛ₊₁. On a first hit return a at s for the binder test and b for the A* test. Use the [simultaneous syntax construction](closed-replacements.md#1-a-test-using-computable-histories), taking a deterministic tie rule. At a first hit, unwinding to i gives a or b, respectively, contradicting that predicate. Thus every return is ordinary. For **every** M,d as in (53) and every i the two indicated interpolation requests at z = Y(i+d) cannot both be met. There is no claim that a member of this history is fixed.
+
+Now if the fixed images are mixed, G = F in (52) is mixed, the centre image must be a binder and n(F) = 0. This proves the first assertion by (51). A global H for F sends a zero probe image to itself and some input to a binder. Thus H y reaches bare y. The closed H must expose a binder first, so H =β I. Injectivity of Φ would make every closed z fixed. That is impossible at finite count. If the range of Φ is mixed but the fixed images are all binders, (52) is the same on all fixed points, hence zero by the choice at F. All zero images give zero directly. This proves the assertions.
+
+**Scope.** The mixed fixed images here may still be possible if Φ identifies each z with F z. The result does not assume any return converting new fixed points back to old ones. The conclusion that H = I is precisely where such a return would have to handle arbitrary new solutions. In particular nothing in the proof yields a third fixed class of F. Equations (50) are imposed on all closed inputs, including inputs outside the fixed set. A transformation depending jointly on G,X and defined only on the promise need not obey them.
+
+### 16.5 Global implementations and other necessary conditions
+
+Suppose the recoding sends (G,X) to (Ψ(G),Φ(X)), where both maps are computable and respect β on all closed inputs, and Ψ(G) Φ(t) = Φ(G t) for **every** closed G,t. For any fixed finite-count operator the strict test on these pairs agrees with its value on every choice pair. So do all the particular normal-pair bits in §15.7.
+
+For mixed range this follows from §§16.3–4 and the zero at the identity. An all-zero range always gives zero. For an all-binder range the strict value depends only on Ψ(G), and is constant by composition with (G,Θ G) for one ordinary fixed point combinator Θ. If that value is positive, use **Ψ(I)**. It fixes every Φ(x) and has positive strict value. Hence §15.7 decides Φ(x) = I on all x. This bit is constant too. Either none equals I or they all do. In the latter case the prescribed normal-pair bit again agrees everywhere with its restriction to (G,Θ G). The common strict value itself need not be zero in this all-binder case.
+
+For example let R = λr y x p.p r (x y) and E x = λp.p R x. Then E x (E y) = E (x y). E is injective by confluence under the outer binder. Taking Ψ = Φ = E gives strict value **two** on every fixed pair. Conversely the identity recoding at G = λx.x x gives different values at a binder I and a zero Z = Θ G. Indeed Θ can be Turing's combinator, so Z unfolds repeatedly at the head to Z Z with ever more pending operands. This is an infinite row by the open-head theorem. Without the global implementation or mixed range, (50) by itself need not single out any value for a test at a chosen H. On the all-binder image E the action of I is implemented both by I and E I.
+
+Two further restrictions on the possible mixed case with F z ~ z may help test stronger proposals.
+
+* Every term with **two initial binders** has binder image, for any mixed Φ satisfying (50). Let D x = λs t.x t s. Then D² x = λs t.x s t and D⁴ x = D² x. If a two-binder term has zero image, D² is mixed, since it fixes all such terms, including K. It has length zero by idempotence. D must also be mixed, so its length is zero too. This would make D act identically modulo ~. But D K interchanges the two projections. Congruence would identify all inputs. This reasoning gives no η-law in the original calculus.
+* In the mixed fixed-image case **the class of a modulo ~ is decidable on all terms with binder image**. For a name t on that promise use the operator z ↦ M(t,z). It has a binder output at a by (53) and F z ~ z. The last test of §16.2 detects exactly whether this operator is mixed of length zero. This is equivalent to t ~ a, using congruence in one direction and testing at a in the other. Consequently every computable β-invariant family on all names with only binder images and containing a modulo ~ must be constant modulo ~. In particular **no two-binder term** can be equivalent to a modulo ~. Use the family λs t.x s t parametrized by x, which contains all two-binder terms up to β and separates the projections.
+
+The computability conclusion concerns the smaller promise just stated. Deciding t ~ a on all inputs would give an immediate contradiction. The tests above do not supply that decision.
+
+### 16.6 Three applications already fail
+
+There is an unconditional obstruction to **joint** application in the mixed fixed-image case. Assume (50) as before. For any probe w, consider the following three pairs of raw inputs.
+
+    (M a, a),          (M a, w),          (M w, a).
+
+No single closed T satisfies T Φ(u) Φ(v) = Φ(u v) at these three pairs. In particular a mixed set of fixed images is impossible for any such joint recoding of application. Conversely **each two** of the three pairs admit a common T.
+
+To see this let A = Φ(a), W = Φ(w). By §§16.3–4 the outputs demanded are A,W,W respectively, with A a binder. Interpolate the raw unary program M at a,w by (50), obtaining L. Thus H x y = T (L x) y would satisfy
+
+    H A A = A,          H A W = W,          H W A = W.                     (54)
+
+On fresh x,y the head of H x y must be reached, since the first instance has a binder. It cannot itself be a binder, since the other instances are zeros. At head x with k arguments the last instance gives a right period of W unless k = 0. A bare x fails the middle instance. A head y fails symmetrically. For the converse, the first two pairs just use the second projection. The first and third need only interpolate t ↦ t a at M a and M w and ignore the second argument. The last two use a constant.
+
+A zero with a period can spoil (54) as a test. For A = I and W = (λd.d d I)(λd.d d I), ordinary application works since W = W I. Also, excluding a joint T at three points does not exclude the two-point condition (50). An algorithm on syntax printing application on image names would not suffice as T.
