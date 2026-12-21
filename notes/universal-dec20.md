@@ -59,8 +59,11 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§148–153](#148-deciding-the-count-from-a-recurrent-return-at-zeros) decide the count at every filling from one recurrent periodic answer at a tuple of zeros. A failed erasure test gives a closed injection at the original operator even through a reversal on closed inputs.
 * [§§154–158](#154-one-orbit-that-every-successful-reversal-would-have-to-separate) replace the directed return by a condition on a recurrent partial pattern. They exclude every reversal of this kind for the single list under its field facts. At periodic zeros the size of the pattern bounds the required depth independently of the observer.
 * [§§159–161](#159-deciding-the-alternative-for-a-partial-pattern) decide the partial-pattern alternative by two finite graphs. One protected application per block excludes every such presentation unless a power is constant. Even changing all stored states with the driver can leave every coded solution a choice value.
+* [§§162–164](#162-a-missed-state-at-ω-with-a-normal-one-state-update) answer the state question in (473). Even a state with the same width, phase and projected letters as a choice can be missed by every computable invariant choice. Varying the update can still force the choice label on its code.
+* [§§165–167](#165-an-entire-recognized-fixed-set-at-ω) give a second normal update. At Ω a bit on the entire promise of fixed pairs recognizes an exact copy of any prescribed fixed set. Every choice misses it. A different word makes every coded answer a choice value.
+* [§§168–169](#168-exactly-two-and-eliminating-spurious-fixed-codes) give the two singleton bits at Ω under an exact two and reflect fixedness on raw inputs. A common closed test distinguishing two original solutions by region membership would produce infinitely many genuine solutions.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-two auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -8801,3 +8804,345 @@ Unfold twice to get g(Yₓ(g)) by the open state identity. This uses the given x
 The update V(t,d) = d t (λa b.t) gives a useful boundary case. Substituting B(g) gives g t, since the last supplied binder ignores the updated state. Thus even this one-state question includes asking for an invariant choice of fixed points of g itself with a prescribed value at Ω. The identity holds by ordinary β with a free g.
 
 A concrete next test at Ω is a one-state update V(t,d) for which a fixed state at Ω cannot be obtained by **any** total computable β-invariant choice of fixed states for U_g on closed g. A separating bit on P at that code would imply this failure, since applying such a choice to (473) with the proposed V would yield a total invariant choice on operator names. Failure alone would not give the bit, as the different zero control of §139 shows. This restriction on the test at Ω makes no assumption that the original operator for a finite row is a zero.
+
+## 162. A missed state at Ω with a normal one-state update
+
+21 December · [continued #152 test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7910101021).
+
+**Yes** to the state question in §161. There is a β-normal V with a fixed state at Ω missed by every computable β-invariant choice of states. We give more than one such state. In §163 one of their codes at Ω is missed even by every closed fixed-point choice, yet every computable invariant bit on the full fixed-pair promise P assigns that code the choice label. These are three different assertions.
+
+Write [a₁,…,aₙ]t for n Church pairs with the indicated first fields and final tail t, in that order. Write L and R for first and second projections. Use
+
+    I = λx.x,       K = λx y.x,       δ = λx.x x,      Ω = δ δ,      E = λa b.I.
+    Vᵤ(t,d) = [u,(t K)(t K) I,u,d I E]t,
+    Bᵤ(g) = λt d.g (d Vᵤ(t,d) d),          Uᵤ,g(t) = Vᵤ(t,Bᵤ(g)).       (474)
+
+The update in the question is V = Vδ. Keep u general for the control later. The letters t K use the variable t in operator position. The written λt d.Vδ(t,d) is normal. In particular it contains no Ω. One can unfold Bᵤ(g) I E to g I without inspecting the state passed to E. Thus
+
+    Uᵤ,g(t) = [u,(L t)(L t) I,u,g I]t,         R⁴(Uᵤ,g(t)) = t.          (475)
+
+All terms and comparisons below use pure β, except for numerical decisions explicitly made on syntax. There is no η step at g.
+
+### 162.1 Periodic states and shorter words
+
+Uᵤ,g is injective on all closed classes by (475). Thus any eventually periodic state is already periodic with the same positive return time. On every positive iterate the first field is u. For every m > 0 we get the exact equivalence
+
+    Uᵤ,gᵐ(t) = t    iff    t = [u,u u I,u,g I]ᵐ t.                      (476)
+
+Indeed a return supplies the first field already at the start. In the converse direction the word itself supplies it. Every subsequent update therefore prepends the same four letters.
+
+Use the [word decision in Splitting heads, §§2–4](splitting-heads.md#2-displays). A display of width k at depth j consists of j cells ending in A B. Each half is λr followed by k cells ending in r r. Letters can depend on local binders. On a certified nonempty word return there is a decision on **all spellings** of the state for existence, width and phase j modulo k. The projected tails repeat with period k from the start on a hit. For this last fact, sufficiently many second projections first reach two identical halves, so the sequence of tails is eventually k-periodic. The original word gives a period from the start. Translate any comparison by a sufficiently large multiple of that period.
+
+Use just the bit for width two. It is partial computable and invariant on all (u,g,t) with t eventually periodic for Uᵤ,g. Search for a positive period, using (475), then use (476) and the word algorithm. No global bound on the period, reductions or size of the three arguments is needed. By the tail equality R² t = t,
+
+    a hit implies    u u I = g I.                                       (477)
+
+Compare fields two and four in (476). A temporary Lean check of the cancellation and comparison is recorded in the [author checks](../reviews/universal-dec20.md#targeted-lean-questions). It assumes the tail equality and does not prove the display algorithm.
+
+Take u = δ and g = Ω. For any u put
+
+    Dᵤ = λr.[u,u u I] (r r),                    sᵤ = Dᵤ Dᵤ.               (478)
+
+Then sδ returns after one update at Ω, by two openings, and has width two. For a negative control the four-cell half λr.[u,u u I,u,g I] (r r) applied to itself is fixed for **all** g with width four, even when the letters in positions two and four agree. A second negative control at g = Ω Ω admits no width-two periodic states at u = δ. Indeed Ω I and Ω Ω I only stutter and differ. At the positive input there is even a closed injection into width-two hits, by [the tagged construction](splitting-heads.md#6-what-no-choice-of-letters-can-remove) for prefixing [δ,Ω I]. Every such fixed answer is fixed by the double prefix and hence by (475). This also explains why the example itself cannot have finite count.
+
+### 162.2 Even a finite list on operator texts
+
+Fix u = δ. Allow a procedure taking names of closed g, required just on zeros, returning a finite list of eventually periodic states of Uδ,g. The list can depend on the spelling, with no supplied proof or period. For **some spelling of Ω** all the returned states miss width two. The same spelling works for any given finite collection of these procedures.
+
+Concatenate the lists. Use a term g [waiting on its own name](../research/approaches/A019.md#a-general-waiting-argument) to run the procedure and the decision just proved on each reply. Return Ω Ω on any hit, otherwise Ω. If this computation diverges, g is a zero, so the procedure and decisions terminate. Thus g is always a zero. A hit would give g = Ω Ω, contrary to (477). The result is Ω, with no hit. This argument uses the answers on the spelling actually passed to the procedure.
+
+For a β-invariant choice of states, one answer up to β per input, the miss holds on **every** spelling of Ω. In particular this covers the choices required on every closed g, producing a genuine fixed state at every g. The conclusion even holds for choices of eventual periodic states with exponents varying without a bound. It concerns a fixed V. It does not impose any restriction on how a choice on the entire promise of operators might change V.
+
+## 163. A missed choice value that every full-promise bit must accept
+
+Write B(g) = Bδ(g), U_g = Uδ,g and C_g(t) = B(g) t B(g). Then
+
+    C_g(t) = g(C_g(U_g(t))).                                             (479)
+
+At any closed zero g and **all** closed s,t, the code equality of [§121.1](#121-reading-the-number-of-stored-arguments-after-erasing-the-guards) gives
+
+    C_g(s) = C_g(t)   iff   s = t.                                      (480)
+
+Indeed the guard cannot supply a binder. Join the two terms and finish the incomplete supplies on the path through the guards. The same number of layers must have opened on both sides, since the next pending application has a binder-capable operator. Equality of the two left bodies, after supplying the saved right driver to the local d, gives equal states after the same further number of steps. Cancel by (475). This uses the code equality at a **common** driver. In particular at these g, for m > 0,
+
+    gᵐ(C_g(t)) = C_g(t)   iff   U_gᵐ(t) = t.                             (481)
+
+Expand the right occurrence in the left equation by (479) m times, cancel the g applications and use (480). The reverse follows by unfolding. This checks positive periods separately from fixedness.
+
+### 163.1 Two inputs rule out closed choices
+
+Let s be any width-two state fixed by U_Ω. If a closed Y gives Y Ω = C_Ω(s), then Y G is **not even eventually periodic** under any closed zero G with G I ≠ Ω I. For example take G = Ω Ω. This is stronger than excluding a closed pointwise fixed-point choice. It does not exclude arbitrary numerical choices of outputs for the operator G.
+
+Here is the lifting argument. Join Y Ω to C_Ω(s). On the code side finish to a ready application as in [Rewired proofs §1](rewired-proofs.md#1-the-test-and-the-obstruction). Every reduct can advance to this form. At a ready application, work inside the state still allows reading that state up to conversion. The right binder B(Ω) itself only stutters because V is normal. Hence we have a reduction to
+
+    Ωʲ((λd.Ω(d W(d) d)) B(Ω))                                           (482)
+
+where W(B(Ω)) = s. Indeed the starting state is fixed, every complete opening advances by U_Ω, and earlier internal reductions give the same result after substitution.
+
+Mark the argument Ω of Y Ω. It can supply no binder and only stutters. Restore a free g on its surviving copies in (482). Outside W a mark can only be one whole guard. The two terminal halves are binders different from δ, the required spines have bound head d, and V is normal. Thus the restored prefix guards, left guard and right guard are individually either Ω or g, with no change in V. Denote the restored entry by W′(g,d).
+
+If Y G were eventually periodic, cancel its initial delay using that G is a zero. Every exposed outer application with a zero operator on its rightward unfolding must have operator equal to G and right child again periodic under G. To see this compare T = A T′ with T = Gᵐ T for m > 0, where A is a zero. Confluence gives A = G and T′ = Gᵐ⁻¹ T, hence Gᵐ T′ = T′. Apply this through the prefix, through the left opening, and once more through the right opening. Since G ≠ Ω, every guard must have been restored to g. In particular the right half at G really is B(G), and
+
+    v(g) = W′(g,B(g)),            v(Ω) = s,             C_G(v(G)) is periodic.
+
+By (481), v(G) is periodic for U_G. But v(G) still has width two. Lift a reduction of v(Ω) to a two-cell display by marking its supplied Ω. A mark cannot be a cell, its rigid head or the last r r. It cannot cover the terminal application, whose two halves differ from δ. Thus all survivors lie in loose letters. The display works with a free parameter and then at G. This contradicts (477).
+
+This proof is about a λ-term Y applied to two arguments. A computable operation on input texts need not have an open computation to lift. Conversely §162.2 applies to procedures on texts but requires the specific state promise at all zero inputs.
+
+### 163.2 A varying driver joins the code to a choice
+
+Take the actual sδ in (478). Every partial computable β-invariant bit halting on P gives (Ω,C_Ω(sδ)) the common choice label. Use the closed family with parameter u
+
+    gᵤ = u u,            xᵤ = Bᵤ(gᵤ) sᵤ Bᵤ(gᵤ).                         (483)
+
+By (475) and (478), Uᵤ,gᵤ(sᵤ) = sᵤ, so gᵤ xᵤ = xᵤ for **every** u. At δ we have the specified code. At u = E the operator sends everything to I, so the pair is a choice pair. The bit pulled back along (483) is total and invariant on closed u and therefore constant by [precompleteness](marked-answers.md#2-what-a-classifier-can-see). Choice pairs themselves have a common label by the same argument along each choice and their agreement at the constant operator. This includes computable invariant choices on texts.
+
+The obstruction even works for a bit promised only when the operator is a zero. Set u₀ = λb.Ω. Both δ and u₀ give gᵤ = Ω. Distinct bits at the two endpoints would give a waiting u computing the bit at (483) on its own name, returning the endpoint with opposite bit. Nontermination would make u and u u zeros, so this call is promised even then. The two bits therefore agree. At u₀ we have the value of an actual closed choice at Ω. Given **any** g, put u = λb.g and use xᵤ, since u u = g. This last formula gives a genuine choice everywhere. The waiting comparison does not require the operators at untested parameters to equal Ω.
+
+**Scope for #152.** At the very same state we have a numerical miss for fixed V, a two-input miss for closed Y, and failure of separation on P. The last statement uses (483), where the symbol u in the update varies along with the operator. In particular (483) is not a section of the fixed update in §162. These statements do not decide whether a numerical choice of actual Ω answers can reach the code.
+
+## 164. The same width, phase and projected letters
+
+The width bit does not explain every miss even for (474). Keep u = δ, now asking for width **four** at phase zero. There is a state at Ω with the same width, phase and all the same successive letters as the four-cell choice in §162, still missed by every computable invariant state choice.
+
+Use the open expressions
+
+    T = λa b.b a I,                      H = λa b.b (λc d.d (λe f.f K)),
+    Z(r) = (r I K)(r I K) I,
+    Qᵤ = λr.[u,Z(r),r T H u,Z(r)] (r r),           qᵤ = Qᵤ Qᵤ.            (484)
+
+Qδ is normal. We have Qᵤ I K = u. Using the three selectors in H to skip to the last cell and then take its first field, Qᵤ T H = Z(T) = I. So
+
+    qᵤ = [u,u u I,u,u u I]qᵤ.
+
+This proves fixedness at g = u u even before specializing u. Compare qδ with the ordinary four-cell choice at Ω.
+
+Here is a test halting on the same state promise as §162.2. Require width four and phase zero. From any display at depth j take j+4 second projections. This installs the outer selectors, giving two copies of a closed right half Q. As 4 divides j we have
+
+    t = Q Q,              Q = λr.[Z₁,Z₂,Z₃,Z₄] (r r).
+
+Keep local names in these fields, including cell binders. Q is determined up to β. Indeed two such terminal applications must join, and even on opening them repeatedly the final right operand is always a reduct of the corresponding Q. Test the following open shapes, where each square permits any expression in scope.
+
+    Z₁ = δ,            Z₃ = r (λa b.b a □) H □,            Z₄ = Z(r).       (485)
+
+These are positive tests by reduction, invariant by the rigid heads of the prescribed shapes. They also admit rejection. Use the [demand order of §125.2](#1252-finding-the-tag-on-the-entire-promise). The actual first and third projections both give δ by (476). Test the first shape through the body of δ and its argument, since the filled result reduces to that normal form. For the other two, follow the third projection. At each demand require the indicated **open** weak head before making the indicated binding. After the head r put Q on the three arguments of Z₃. Check H on the cells of Q with the first argument of Z₃ installed for r. Each successive selector in H skips a field until its K takes the last one. Check the head r of Z₄. In each call r I K require the two binders and b a □ of the first argument of Z₃. K uses its first input, demanding that I. The first resulting identity acts on the second, and that result on the final I, used in turn on the trailing hole of Z₃. This checks every required node, without following either hole. The stack is nonempty at every demanded binder whose body must be checked. Divergence at an open request would persist on the actual run to δ. A wrong head rejects, even if a substitution could repair it.
+
+On a hit Q I K = δ by the first check. Thus the fourth field at r = Q gives Ω I, independently of cell selectors. This forces g I = Ω I by (476). The waiting proof of §162.2 now applies with (485). The ordinary choice at Ω fails (485) already at Z₃. The closed-choice obstruction of §163.1 also applies to the code of qδ. In lifting the display one can use the normal terminal Qδ, which cannot contain a surviving Ω. Earlier cells give depth divisible by four. Finally (483) with qᵤ for sᵤ again gives the choice label on P. Thus merely matching the full projected sequence, even with its ordinary display data, does not give a section of this fixed update.
+
+## 165. An entire recognized fixed set at Ω
+
+**Theorem for review.** There is one β-normal update in (473) with the following property, uniformly for **every** fixed closed F. There are two closed maps J₁,J₂ on solutions of F. They give disjoint copies of S(F) inside S(Ω), with both copies using this same update. On the full promise P of §15 we can decide
+
+    (G,X) ∈ { (Ω,J₁(x)) | F x = x }                                   (486)
+
+up to β, and on a hit compute a name for x up to β. No membership promise for the operator G, arity, state or code is needed. All J₂(x) with F x = x are values of closed fixed-point choices at Ω. Every J₁(x) with F x = x is missed there by **all** computable β-invariant fixed-point choices, even those promised only at zeros. In particular every corresponding fixed state for the specified update is missed by every computable β-invariant choice of fixed states.
+
+This also gives the requested contrast at the end of §160. The two Ω answers for any one x agree on every observation (455) by §161, but differ on a computable bit on P. The bit uses a proof of the promise found from the input. This is an ordinary proof using the earlier decision lemmas, including §15.
+
+### 165.1 Driver and state
+
+Restart the notation for V,B,U,C. Use
+
+    V(t,d) = t t (d I I),         B_g = λt d.g (d (t t (d I I)) d),
+    U_g(t) = V(t,B_g),            C_g(t) = B_g t B_g.
+    B_g I I = g I,                U_g(t) = t t (g I),
+    C_g(t) = g(C_g(U_g(t))).                                             (487)
+
+In B_g I I the argument of g reduces to I (I I (I I I)) I = I. These are open calculations. We do **not** have the left inverse (475). At Ω use the [one-state equality](rewired-proofs.md#4-all-fixed-classes-within-an-arity)
+
+    C_Ω(s) = C_Ω(t)   iff   U_Ωⁿ(s) = U_Ωⁿ(t) for some n ≥ 0.             (488)
+
+In particular equality of fixed states is reflected, and a code is Ω-fixed exactly when its state eventually reaches a fixed state. The code then agrees with the code of that fixed state.
+
+Use the symbols J,C,K,I,pad,A,data and the two traversals of [§125.1](#1251-the-program), with C the S combinator. Let r be any SKI tree interpreting to F, obtained for example by bracket abstraction. Fix **once** a tree h interpreting to the following program M, and use this new h throughout.
+
+    E_p(z) = λv.v A p z,                 Pᵣ = data(pad (h r)),
+    M = λf p z m.E_p(⟨[Ω I,m] (L z), f(R z)⟩),
+    sᵣ(w,x) = E_{Pᵣ}(⟨w,x⟩).
+
+L and R are the first and second projections of a Church pair as before. In particular M itself can use Ω, whereas its tree data and the open V are normal. In the first traversal every fork and leaf of Pᵣ is visited. The second reads M F. Thus for arbitrary z and m, even divergent ones,
+
+    E_{Pᵣ}(z) E_{Pᵣ}(z) m = E_{Pᵣ}(⟨[Ω I,m] (L z), F(R z)⟩).
+    U_g(sᵣ(w,x)) = sᵣ([Ω I,g I]w, F x).                                 (489)
+
+Choose two words
+
+    D = λr.[Ω I] (r r),                  w₁ = D D,
+    D_g = λr.[Ω I,g I] (r r),            w₂(g) = D_g D_g.
+    J₁(x) = C_Ω(sᵣ(w₁,x)),              J₂(x) = C_Ω(sᵣ(w₂(Ω),x)).          (490)
+
+Here r bound locally in a word half is unrelated to the index tree. The first word opens twice and the second opens once for the update at Ω. Hence both states are fixed exactly at fixed x. The two words have distinct widths. By (488) and the projections of the state, the two maps on S(F) are injective with disjoint images. For **each** fixed x the closed program g ↦ C_g(sᵣ(w₂(g),x)) is a fixed-point choice everywhere by (487)–(489). These choices use the given x without selecting it from F.
+
+### 165.2 Why the decision matters
+
+Given the decision (486), pull its bit back along any computable invariant choice on all operator names. This is a total invariant bit, hence constant, and it misses at the identity operator. More strongly, allow any computable finite list of G-fixed answers, required only on zero operators G, with no invariance assumption. Some spelling of Ω misses (486) at every listed answer. Use the waiting argument of §162.2, returning Ω Ω on a hit and Ω otherwise. Divergence would give a zero so the calls terminate. A hit would then force G = Ω = Ω Ω, impossible. With β-invariance the miss holds on all spellings. Apply the result also to choices of states by composing with C_g. This proof would even allow states promised only to settle to fixed states, by the zero-guard version of (488).
+
+More generally every partial computable invariant on the row S(F) with a chosen default value extends along J₁ to P. Read the payload on (486) and use the default elsewhere. Restriction back along J₁ preserves these invariants. This says nothing yet about separation **at F itself**.
+
+## 166. Testing a driver without a promise that G is Ω
+
+Here and in §167 we prove (486). A zero means a closed term with no binder reduct. In an open term use “diverges” for absence of both a binder and a variable spine in weak head evaluation. Such divergence persists under arbitrary substitution and further supply. All searches for positive reductions or equalities use finite proofs. We never use a negative equality oracle.
+
+Dovetail the following on (G,X) in P.
+
+* Look for a positive witness to (486), enumerating x and conversion proofs. On success return the positive answer and x.
+* Reject if G reaches a binder.
+* Form the finite candidate list below. Reject when every member has been rejected, including the empty list.
+
+In the last branch we must cover every negative instance with G a zero. To show safety we need only show that on each positive instance some listed candidate escapes every rejection. The work with G a zero makes no assumption that G is irreducible.
+
+### 166.1 Finite list
+
+Find by search
+
+    X →* U,            X →* G′ U,            G →* G′,           U →* Z ←* G² U.
+
+These exist at a zero G by joining X to G X and using U = X. Use the history bound of [§133.1](#1331-bounding-the-depth) with m = 1. In detail let h ≥ 1 bound the sizes of contracted binder histories on U →* Z, counting nested brackets and their contents. Let b be the maximum right depth among terms reached from U by at most 2h individual contractions. Search through depth b **inclusive**, starting at U. At a current spelling T = X find a factored head prefix to P₀ Q₀ where P₀ reduces to a reduct of G and Q₀ = X. This exists by joining to G X and exact weak head factorization. Record every **whole** redex
+
+    (λd.N) Q                                                              (491)
+
+on that prefix, with no further operands. Descend into Q₀. All recorded terms equal X. No test that P₀ diverges is needed.
+
+On a positive instance G = Ω we need one recorded candidate with
+
+    N →* Ω(d W₀(d) d),                    Q →* B_Ω,                      (492)
+
+and arbitrary W₀. Here is the precise use of the bound. At U take the least depth of **any** ready arity-one display under literal Ω layers as in [Rewired proofs, §§1–3](rewired-proofs.md#3-the-depth-bound). Such displays exist by (490), confluence and completion of partial supplies. Each has right half equal to B_Ω by joining and reading the last operand. B_Ω only stutters, so it is reachable. The bound applies with the G² arm because its two left factors reduce to Ω and cannot supply binders. On projecting U →* Z across the minimum display and completing, the two persistent outer layers force at least two openings by minimality. Indeed remove those two layers after reducing them to Ω. What remains is a display reachable from U. The first opening and the preliminary supply for the next one use the histories of the two initial binders, so the old operand argument takes at most 2h steps. In the additive comparison the shifted layers are one apart, since G′ also reduces to Ω. Thus the same interval argument bounds depth by b. If necessary reduce G′, and the two copies of G on the second arm, inside the left factors. This does not change any right edge used in the comparison. The [whole-redex argument](#1332-listing-whole-redexes) now gives (492). In particular we did not minimize subject to having an already settled entry.
+
+### 166.2 Three rejection rules
+
+The following open tests use actual closed fillings σ with Tσ = X. Assume G a zero.
+
+1. To obtain a split, reject an exposed open binder or variable head of T. In parallel search for T →* L₀ H with L₀σ = G and Hσ = X. If the first rejection never occurs, the split exists. Lift a join of Tσ with G X through the substitution as in [Rewired proofs §2](rewired-proofs.md#2-testing-the-next-call-without-deciding-divergence). Every masked occurrence retains a free head and its spine in the lift. A mask covering the whole result gives a free head, excluded here. Otherwise the two exposed children specialize to the required classes. Keep the rejection running even after accepting a split. Thus on any candidate never rejected, L₀ diverges openly.
+2. To require a particular free head and arity of T, reject a wrong head and also reject a split T →* A C with Aσ = G. Without rejection the required head must appear, by rule 1. We use this only where the desired head takes two operands and its filling on the good candidate is B_Ω. In that case rejection by the split is impossible. Aσ = Ω precludes a binder in A. Joining to the desired spine makes A equal to the variable with one operand. Its filling still has a binder, a contradiction.
+3. For an expression applied to two arguments giving X, require its first two binders or require a specified bare variable, as indicated below. Reject a head mismatch and also reject if the expression **with just the first argument installed**, after all current fillings, equals G. Divergence before the requested head or under the first requested binder would make the expression with that first argument a zero. Cancellation in the equality to G X would then give the latter rejection. At the good candidate the expression after filling is B_Ω, so it still has a binder after one supply.
+
+In these rules and below, “never rejected” is a proof device. The algorithm runs all stated searches in parallel when their inputs become known. It does not branch on absence of a witness.
+
+### 166.3 Reading a provisional state
+
+Use (491) and apply rule 1 to N with d := Q. Apply rule 2 to its right child with the same filling. On an unrejected candidate this gives
+
+    N = L₀(d) (d Z₀(d) J₀(d)),         a = Z₀(Q),      j = J₀(Q),
+    L₀(Q) = G,                         Q a j = X.
+
+Use rule 3 to require Q →* λt e.N′. Apply rules 1 and 2 to N′ and its right child, using t,e := a,j, requiring head e with two operands. We obtain
+
+    Q = λt e.L′(t,e) (e V′(t,e) J′(t,e)),
+    L′(a,j) = G,            v = V′(a,j),         p = J′(a,j),       j v p = X.
+
+Apply rule 3 with arguments v,p to require that J₀(d) reduces to bare d. Thus j = Q. Now Q v p = X. The open L′ diverges in the absence of rejection. Hence L′(v,p) is a zero, and cancellation gives
+
+    p V′(v,p) J′(v,p) = X.
+
+Use rule 3 with these last two arguments to require that J′(t,e) reduces to bare e. This order supplies the justification for each new demand.
+
+On (492) all these tests succeed. In each split the left child after filling equals Ω, so the open child cannot supply a binder. Confluence with the required shape then gives the two children separately. This proves at the first split that the right child has the claimed head and ends in d, so j = Q. At the second it shows openly that L′ = Ω, V′(t,e) = t t (e I I) and J′ = e. Thus both uses of rule 2 and all uses of rule 3 have the stated protection, even with arbitrary choices of proof witnesses.
+
+On an unrejected candidate put W(t) = V′(t,Q). We now have
+
+    X = Q a Q,             Q u Q = L′(u,Q) (Q W(u) Q),        X = Q W(a) Q.   (493)
+
+The last step uses cancellation against G X. The equality Q a Q = Q W(a) Q forces Wⁿ(a) = Wⁿ⁺¹(a) for some n ≥ 0. Here the guards L′ may depend on **both** arguments. For clarity, join the two codes after choosing the above spelling of Q. A completed layer has left child a zero at every substitution. The next partial supply or ready application has an operator reaching a binder. After completing partial supplies, the two sides have therefore opened equally many layers. The final right operand is still Q up to β. Under the last binder e on the left the operator L′(u,e) still diverges, so the two right children there join. They have rigid head e. Compare their first arguments and substitute Q for e. This gives equality of the next states after that common number of steps, as in (488). We used only the necessary direction here. Equality after iteration need not by itself identify two codes with varying guards.
+
+Search for such an n and put s = Wⁿ(a). This search terminates unless the candidate is rejected. Repeated cancellation in (493) gives
+
+    W(s) = s,               Q s Q = X.                                    (494)
+
+On (492) the state s is exactly the state in (490) up to β, by (488) and fixedness. For other candidates it is essential still to test the driver.
+
+## 167. Forcing the operator from a marked letter
+
+### 167.1 Exposing the update
+
+Apply [§15.6](#156-the-algorithm-on-p) to (λt.W(t),s), requiring answer **two**. This is a legitimate fixed-pair call by (494). If an earlier rejection is still pending, every subsequent call is dovetailed with it. On a hit, s reaches a binder and W(t) has head t with two operands. Require the corresponding open shape of V′(t,e) with e still free. An open divergence persists. A head e after filling by Q would give a binder at zero or one argument, and a zero at two or more by the open divergence of L′. Thus
+
+    V′(t,e) = t T(t,e) N(t,e).
+
+Require s = λv.v A′(v) P′(v) Z(v) by weak head evaluation under its first binder. Open divergence there would preclude W(s) reaching a binder. Require T(t,e) to reach bare t. Its filling T(s,Q) is called with the three fields of s and the remaining N(s,Q), and the result must reach a binder. Hence the open demand terminates. Put m = N(s,Q). Now
+
+    s = s s m = A′(s) A′(A′(s)) P′(A′(s)) Z(A′(s)) P′(s) Z(s) m.          (495)
+
+Require A′(v) = A and P′(v) = Pᵣ by the interleaved check of §125.2 with this h. In (495) the additional m sits below the traversals and cannot affect their demands. Only the syntax of the finite tag and the two sets of handlers is required. The successful demands together give reductions to the required normal forms before substituting for v. Do not normalize the free payload.
+
+Put z = Z(s). By (489) the right side equals E_{Pᵣ}(⟨[Ω I,m] (L z), F(R z)⟩). Compare with s under its binder. The last operands agree openly, so substituting s for v gives the following identities with w = L z and x = R z.
+
+    s = sᵣ(w,x),              w = [Ω I,m]w,               x = F x.          (496)
+
+This proves actual fixedness even for arbitrary unsolvable payloads.
+
+### 167.2 Testing the exact word
+
+Require width one at w by [the word algorithm](splitting-heads.md#2-displays). Thus R w = w and m = Ω I. We can require the **exact** w₁ of (490). From depth j use j+1 projections to obtain
+
+    w = T T,                T = λr v.v Z(r,v) (r r).
+
+As in §164 the half is unique up to β. The first field gives Z(T,K) = Ω I. Test Z(r,v) = Ω I openly. Reject a binder or variable spine. In parallel search for Z →* Ω H with H(T,K) = I. One must occur, since the lift through substitution of a reduction to Ω I either gives a free head or keeps the left Ω intact. Every nonempty mask of Ω leads to a free head by [Rewired proofs §2](rewired-proofs.md#2-testing-the-next-call-without-deciding-divergence). In the second case require H to expose λa.a with r,v rigid. Both weak head requests terminate because the filled H reduces to I. At a positive instance T = D by the uniqueness of the terminal right half, so every required shape holds. Conversely a match gives T = D and w = w₁. Width alone would leave other possibilities for T.
+
+### 167.3 Testing the exact driver
+
+We know N(s,Q) = m = Ω I. Now require N(t,e) to expose e with two operands, say e A₀(t,e) B₀(t,e). Reject a mismatch and in parallel reject a reduction to Ω H. The same masking argument as in §167.2 covers divergence. At the intended driver the open e head excludes that reduction.
+
+Put a′ = A₀(s,Q) and b′ = B₀(s,Q). Using the shape of Q and the divergence of L′ gives
+
+    Ω I = Q a′ b′ = L′(a′,b′) (b′ V′(a′,b′) b′),
+    L′(a′,b′) = Ω,                  b′ V′(a′,b′) b′ = I.                  (497)
+
+This is the step that forces **G itself**. Lift a reduction of L′(a′,b′) to Ω. Any surviving mask would force a free head in the open L′. Thus L′ = Ω openly. In particular G = L′(a,j) = Ω.
+
+Require B₀(t,e) to expose λz.z openly. Its filling b′ has to act on two arguments with result I, so divergence either before the binder or inside it would persist. On a match b′ = I. Therefore
+
+    a′ a′ N(a′,I) I = V′(a′,I) I = I.
+
+The same open test of A₀(t,e) now terminates, since a′ must act on three arguments. Require λz.z again. Checking in this order prevents a spurious demand on an ignored argument. The resulting two identities give V′(t,e) = t t (e I I) openly. We have Q = B_Ω, and (494) and (496) give precisely X = J₁(x).
+
+Thus a candidate never rejected on a zero input forces (486). At the guaranteed candidate of a positive instance all the demands in §167 hold by (487)–(490) and (492), independently of representatives. On any negative zero instance all finitely many candidate searches must reject. The binder search covers the other negative inputs. This proves termination on P and completes the decision. Any witnesses for the inverse agree by (488)–(490).
+
+## 168. Exactly two, and eliminating spurious fixed codes
+
+Now suppose S(F) = {a,b} with a = Θ F and a ≠ b. There are exactly two pairs in (486). There is an invariant bit on P recognizing **just** (Ω,J₁(b)). Run the decision and, on a hit, race equality of the recovered x with a and with b. Exactly one race succeeds. There is also such a bit for (Ω,J₁(a)). On the other hand **no** bit on P separates the two J₂ answers. This uses the same fixed operator Ω, same V, same tree and same payloads. The word is the only change. The race uses genuine exhaustion on the original row, with the two names given, after the fixedness check in (496).
+
+### 168.1 Raw inputs
+
+For either i = 1,2 and arbitrary closed x,y, (488) and (489) give
+
+    Jᵢ(x) = Jᵢ(y)    iff    Fⁿ x = Fⁿ y for some n ≥ 0,
+    Ω Jᵢ(x) = Jᵢ(x)  iff    Fⁿ⁺¹ x = Fⁿ x for some n ≥ 0.
+
+For example, at a constant F every input gives a fixed code. To require exact reflection on raw inputs, take [C010](../research/claims/C010.md) with injective H over F. Use the closed lift
+
+    l(x) = ⟨x, Θ(λz.R(H ⟨x,z⟩))⟩.
+
+L(l(x)) = x. The second projection of H(l(x)) is the second entry of l(x) by construction. Its first projection is F x and H always produces a pair. Thus H(l(x)) = l(x) iff F x = x. C010 gives uniqueness among fixed lifts, so these are **all** fixed H-inputs. Use a tree for H in §165 and put Kᵢ(x) = Jᵢ(l(x)) with that tree. For every closed x,y we have
+
+    Kᵢ(x) = Kᵢ(y)    iff    x = y,         Ω Kᵢ(x) = Kᵢ(x)    iff    F x = x.  (498)
+
+This time the common iterates cancel by injectivity of H. The two images remain disjoint, even on arbitrary raw inputs, by comparison of the two stationary word coordinates in (488). A [temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) verifies these last implications and coverage given the code and lift laws. The recognized region with this H is exactly the K₁ image of S(F), with inverse obtained by a further L. These are statements about fixedness. A choice of the lift for period one does not assert preservation of other periods by that same lift.
+
+### 168.2 One tag for every input pair
+
+Take a single tree for H over the universal operator F*(t) = ⟨L t,(L t)(R t)⟩. The pairs ⟨G,X⟩ for (G,X) in P are exactly its fixed classes. Then
+
+    (G,X) ↦ (Ω,K₁(⟨G,X⟩))                                                (499)
+
+is injective on arbitrary closed pairs, reflecting and preserving the promise. Its image on P is a recognized region of P. Every computable invariant bit on P extends along (499) to another such bit by using the inverse there and zero elsewhere. Conversely any bit on that region restricts back to P. The same reflection holds for K₂, though the extension along K₂ fails for every nonconstant bit by the choice property. For example take the bit of (486), with F the identity, and compare the two words at the same payload. This example of failure already uses β-invariant numerical procedures, without a requirement of a closed implementation.
+
+Thus the exact #152 separator question can be asked between the two universal codes in (499) at (F,a),(F,b) inside this **one** Ω region. A difference on them pulls back to a bit separating (F,b) from every choice pair, after orienting by (F,a). Literal coding of the known F in §165 supplies a different tree and a different promise on the payload. This distinction also occurred at [δ in §126](#1261-a-uniform-coding-of-all-pairs). At Ω there is now a choice-valued copy with exact reflection on all the very same raw inputs. Thus even injective exact reflection in (498) gives no right to transfer a bit between the two copies.
+
+## 169. A test forcing actual F solutions
+
+Can a closed computation on the two answers use membership in (486) to separate them? A single successful distinction of this form would give infinitely many **genuine** F answers. The test only needs the queries to be valid on the two given inputs.
+
+Take any closed source F, any two periodic inputs u,v of F and any target tree r of §165, with interpretation T. Take closed programs G,Y. Assume the two pairs (G u,Y u) and (G v,Y v) belong to P. If one passes (486) for T and the other fails, the [seven-binder family for F](depth-observations.md#1-one-open-test) injects all closed β-classes into S(F). Even if both pass, in the absence of that injection the two recovered payloads can be given on this table by a **single closed** program on the source.
+
+**Proof.** Suppose the seven-binder family has a collision. Every periodic point has a complete backward history. A hit at u forces G u = Ω. By [the exact-answer case](depth-observations.md#2-which-predicates-work) G v = Ω too. Both values of Y are thus Ω-fixed. Apply [Rewired proofs §6](rewired-proofs.md#interpolation). Its necessity argument uses just this collision. The hit gives a display of arity one. On these two inputs we can compute the right binder and the settled state by common closed terms D and S, respectively. Their existence uses a maximum of **two** finite settling times, without a choice of a bound on all inputs.
+
+At u the right binder is B_Ω. Its only internal steps are stutters of Ω. The exact-answer test therefore gives D v = B_Ω. The state S u shows the finite view λd.d A Pᵣ □. By the [finite view test](guarded-observations.md#finite-views) so does S v. Both are fixed for the same U_Ω. The calculation (495)–(496) therefore applies to each. In particular with D₃ = λt.t (λa b c.c), both S inputs are of the form sᵣ(w,x) where
+
+    w = L(D₃(S input)),                 x = R(D₃(S input)),      T x = x.
+
+At u the first expression gives w₁. Every reduct of w₁ consists of cells with letter Ω I ending in D D as in (490), up to stationary steps. None contains a seven-binder seed. The exact-answer test gives this same word at v. Therefore the second pair passes too, and the second expression supplies the closed program for x on the table. This proves both conclusions.
+
+The same proof works on a finite table. In particular one may ask finitely many adaptive questions of type (486), use recovered payloads in subsequent closed computations and branch on the answers. The queries must be promised where asked. Under a collision, induction along one finite transcript gives the same transcript everywhere on the table. This result is about branching on region membership. It does not cover arbitrary analyses of the **syntax** returned by the inverse.
+
+**Consequence for two classes.** If the exhaustive pair really exists, every such common program producing a pair in P on each input must either miss the chosen region twice or hit it twice. In the latter case its two payloads, if different, are genuine target solutions produced from the source by a common term. For T = F, even the identity gives distinct payloads by using J₁ directly. An external race on them then distinguishes the inputs, but that program has only been promised fixed inputs of this F. It does not answer arbitrary pairs in P. Conversely the universal code (499) is promised everywhere on P, but recovering its payload just restores the original question. No third fixed class of F follows from the count of marked answers at Ω.
