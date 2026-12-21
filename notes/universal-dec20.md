@@ -90,8 +90,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§254–258](#254-a-test-at-one-arbitrary-zero) allow a single hit at an arbitrary closed zero. They give a count for several classes of outputs, including separate tests on the fields of a high call.
 * [§§259–260](#259-independent-changes-using-the-missed-state-of-478) force changes in the first open layer using the missed state. The same label can give an actual answer at one site and a value outside the entire image at another, with unboundedly many distinct such values.
 * [§§261–263](#261-one-zero-with-arbitrarily-many-irrelevant-occurrences) count at a zero that generates every closed term. One input suffices to test a whole family of images with arbitrary final data. A periodic point outside gives an injection of genuine fixed classes outside as well.
+* [§§264–268](#264-a-return-from-one-layer-when-the-input-has-width-one) get a genuine return to the second point from a single change using the missed label at width one and a singleton fibre. One cancellation test suffices to obtain two open one-step axes.
+* [§§269–270](#269-the-missing-predecessor-with-two-inputs-free) exclude a predecessor on two free inputs and on a specific fibre of closed inputs. The test uses no comparison of the two supplied labels.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -13307,3 +13309,230 @@ Conversely, if K has finite nontrivial fixed count, then for **each** P in (722)
 Use the fixed input in (723) with d = 1 and cancel Xⁿ by injectivity. There is also a computable sequence of suitable closed terms under this promise given the fixed representative. At each depth find the preimage by positive proof search. To construct (725), search for a finite path from B c to a cofinal presentation of X(v), then lift those reductions. The right tag is an explicit term on the free input and the unused whole-path alternative has been excluded. The path search can enumerate the full waves from §260.2, or finite presentations with their unfolding certificates. The number of lifts per depth is finite and their current target labels are supplied by the known positive hit. No decision of absence is needed.
 
 This last consequence is about an intersection of images, as in [Complete orbits](complete-orbits.md). A single X tag need not itself have an X predecessor. No infinite path is inferred from that single occurrence. Nor does agreement at every finite prefix give β-equality of two infinite histories.
+
+## 264. A return from one layer when the input has width one
+
+The problem with (714) was the possible loss of fixedness. For one class of operators we get a **rooted** return, with an explicit composition law. It is enough to observe one persistent occurrence per input, even if a reduction actually copies that input or puts it in operator position. The result also identifies a precise compensation that can prevent cancellation. It does not assert a third answer from a return to the second one.
+
+For a fresh name z assume F z has no weak head normal form and has **width one** in z. Use [the width of Linear images §2](linear-images.md#2-recovering-multiplicities-and-the-open-equation). At a reduct give each occurrence of z its own fresh name. Count the names that **cannot** be erased from that term by any reduction. Width is the supremum of the count over reducts. We do not assume there is a presentation with exactly one syntactic copy at every future stage. From F z a zero and finite count above one, the head condition is automatic. A variable head would have to be z, giving infinitely many fixed classes by [C002](../research/claims/C002.md). In particular all closed fixed points considered here are zeros.
+
+Suppose S(I) = S(t) = U for one t from (713) with the missed state. This follows under finite count. Use S of (571) for F. Let Y be **any** other fixed class.
+
+1. In a reduct of F z there is a nonempty disjoint group of **whole closed subterms** of class U. Replacing just these occurrences by w gives B(z,w) with
+
+       B(z,U) = F z,             Fⁱ(B(U,w)) = Fʲ⁺¹ w                         (728)
+
+   **openly** for some i,j ≥ 0. In particular B(U,Y) reaches the genuine answer Y. If the fibre over Y is the singleton Y, then B(U,Y) = Y itself. This requires neither global injectivity nor the claim that every term on a mixed path is fixed. Here the subterms can be whole recursive descendants containing the labels. We do not require these particular changes to be bare Z replacements.
+2. There is also a presentation at one layer on the other side of the comparison, with the indices interchanged. The two first-layer changes can be related by **one** intervening operation, as in (730) below. For either one the change at U,Y differs from U in (707), by applying F the required number of times.
+3. Suppose, only for the cancellation conclusion, that for every n ≥ 1 and every closed v,
+
+       Fⁿ v = Fⁿ Ω     implies    v = Ω.                                    (729)
+
+   This holds for every closed β-injection F. Then i = j and the second equation of (728) can be replaced by B(U,w) = F w **openly**. There is a representative with one position for each of the two arguments. This gives a one-step operation, while [C012](../research/claims/C012.md) and [the open version](paired-inputs.md#1-keeping-the-input-free) by themselves only give axes at sufficiently late powers. Section 266 will use less than (729) for a different source of one-step operations.
+
+### 264.1 A unique necessary child
+
+We use two elementary consequences of width. It is unchanged by β. Indeed a persistent position has at least one individually persistent descendant at every later stage. Otherwise erase all its descendants after naming them separately, using confluence to erase the dispensable names simultaneously. Identify their names again, a contradiction. Distinct original positions have disjoint descendants. Join the spellings to obtain the claimed invariance. If A(z) = F z openly, at **any** spelling exactly one position is persistent. No spelling can omit z. Erasing all the other position names together leaves only copies of the persistent one. Thus under separate fillings the term is β-equal to F applied to that one filling. This assertion holds also at arbitrary open fillings independent of local binders.
+
+Follow a reduction from one of the two starts to any finite reduct. There is a tree decomposition of that actual syntax. Each node represents the whole class U. Its leaves have form
+
+    Z(a,b) c R′ Q′,
+
+where a,b,c are reducts of the initial label on this side. At an internal node the children are disjoint closed subterms. Replacing the children by one free z gives an expression β-equal to F z openly.
+
+For the proof the displayed mixed calls are equal to U, by (571) and preservation of the label class. Outside the three labels the first possible step in such a call is the root of Z. Its result has the shape
+
+    (λp f.f [ Z(b,b) a R′ Q′ ]) c R′ Q′.
+
+The bracketed subterm is a whole closed zero of class U. Replacing it by z gives F z up to β. Project every remaining step through its copies. The exterior cannot use a copy as a binder, and an interior step has no effect on the exterior. Each surviving child carries a shorter finite reduction from the new call. Induct on the path length. This proves the claimed decomposition, including unfinished decoding work. Every node has a leaf below it, since the width condition prevents loss of all children. Each necessary child is a **proper** subterm since F z cannot be z.
+
+From the root choose at each internal node its unique necessary child. Replacing the entire node at depth k on this path by x gives Fᵏ x at the root, openly. This follows by the one-position assertion applied to successive ancestors. In particular we need no comparison of the other children after the change.
+
+### 264.2 Comparing the paths
+
+Take one common reduct of S(I),S(t). The terminal leaves of the two necessary paths are disjoint. Both have a seed and neither can hold a seed of the other label. Indeed by §259.1 the labels contain no such seed, Q′ and R′ are normal and the displayed seed is the only other redex. The two labels have no common reduct.
+
+Along the first path take the **last node containing both leaves**, then its necessary child. Do the same for the second path. The two last nodes are nested or coincide, since each contains both leaves. Each selected child contains just its own leaf of this pair. Hence both children are contained in both last nodes, and they are disjoint. For example a child intersecting the inner last node cannot contain that node, as it would then contain both leaves.
+
+Call the inner last node M and the outer N, interchanging the sides if necessary. Let their depths on their respective paths be i,j. At the two selected children in M insert independent variables x,y, with x on the M side. Denote the result by P(x,y). In N replace M by z and call the result C(z). Put D(y) = P(U,y). These are expressions on free arguments. All the indicated subterms being replaced are closed. The equations are
+
+    P(x,U) = F x,      C(D(y)) = F y,        C(U) = D(U) = U,
+    Fʲ(C(z)) = Fⁱ z,                       Fⁱ(D(y)) = Fʲ⁺¹ y.                (730)
+
+For the middle comparison replace M in the **entire common reduct**. The first path reads Fⁱ. The second reads Fʲ of the changed N. For the last comparison replace just the y child. The first path reads Fⁱ of the changed M and the second Fʲ⁺¹. All equalities are open. At coincident last nodes take C(z) = z. The variables are not put inside any introduced abstraction over a name in their fillings.
+
+In particular the first side satisfies (728) with P. On the other side take C(P(x,y)) in the opposite order. It reads F y at x = U and C(F x) at y = U. Applying Fʲ to this last value gives Fⁱ⁺¹ x. For an actual reduct of F z, join P(z,U) to F z openly, tracking the inserted U, a closed zero. The surviving disjoint subterms are still of class U and independent of z. Replaying with w gives P(z,w) up to β. They cannot all disappear by (730). Apply the same argument to the other side. This proves 1 and 2, using the singleton fibre backwards from Y if available.
+
+If it is important to keep the specified t rather than the label I in the inserted **whole call**, use the side opposite the selected t child. Use that actual child of class U in the join. Its descendants are reducts of mixed t calls. Each still contains a leaf of that kind by §264.1, so still contains the literal sδ. The disjoint replacement is of the whole descendants. In particular this improvement uses the missed label and does not infer a choice at that label.
+
+## 265. Equal depth by a test at Ω
+
+If H(z) is any expression on one variable and Fⁿ H(z) = Fⁿ z openly, (729) gives H(Ω) = Ω. No reduct of H can lose z since Fⁿ z has width one. The width follows by [multiplication for zero templates](linear-images.md#2-recovering-multiplicities-and-the-open-equation), or by projecting a reduction through the copies of the inner zero as in §255.3. Join H(Ω) to Ω. Every marked Ω only stutters and never gives a binder. Thus at least one survives in the literal endpoint Ω, necessarily at its root. Projecting back gives H(z) = z openly. For n = 0 the open cancellation is immediate.
+
+In (730) suppose i < j. Then H(z) = F^(j−i)(C(z)) is such an identity at Fⁱ. Impossible since F has divergent weak head computation on every argument. If i > j, use H(y) = F^(i−j−1)(D(y)) at Fʲ⁺¹. By the same reasoning i must equal j+1 and D(y) = y openly. But P(U,y) = y implies P(x,y) = y openly by lifting that reduction through copies of the closed zero U. Indeed the endpoint is a free variable, so no copy of U survives. This contradicts P(x,U) = F x. Thus i = j. Now C(z) = z openly by the same test, and D(y) = F y by (730).
+
+This proves the two one-step axes. The proof only used the open cancellation at the variable for powers. It did **not** cancel Fⁱ at arbitrary outputs on the basis of its value at Ω. At (729) equality of the indices was needed before cancellation at the unequal fillings could be avoided.
+
+## 266. Adding positions without assuming the input is passive
+
+The comparison with [Exposed inputs §1](exposed-inputs.md#1-augmenting-a-finite-collection) gives a different route to **arbitrarily many** one-step axes. In that proof the input was never an operator and only one copy existed in every reduct. For F z with no weak head normal form it is enough to use width one. The point supplying axes will initially be a recurring value of delayed calls. Section 267 relates the choice of that value to (713).
+
+Use just the cancellation
+
+    F(H(z)) = F z openly    implies    H(z) = z openly,                       (731)
+
+which follows from (729) for n = 1 alone by §265. Let V be a fixed point and let R be any closed expression in its class. A position in R counts here if it holds a closed A = V and replacing it by z gives F z **up to open β**. No common derivation is assumed for the different positions.
+
+**Claim.** If the delays of [Exposed inputs](exposed-inputs.md#a-delayed-fixed-point) give V for unbounded lengths, every nonempty finite set of disjoint such positions can be augmented after further reduction, retaining one descendant for each. Thus if the count is finite some V admits for every m ≥ 1 a closed m-argument operation P with each variable appearing just once in its body and
+
+    P(V,…,V,x,V,…,V) = F x openly     at every one of the m positions.          (732)
+
+Take R = F V for the start. In fact (732) holds from any starting position, and no search for a normal form of V is needed.
+
+### 266.1 Following the necessary descendant
+
+Project through one selected A at a time. Every reduct of A is a closed zero. No contraction uses it as a binder. Substitution can now make or erase copies. The exterior reduction is one from a representative of F z. Exactly one of the surviving copies is individually persistent as in §264.1. Keeping just that one free and putting the actual others back gives F z openly, so its position qualifies. Different old positions retain disjoint descendants. All marked terms are closed and disjoint, so substitution cannot insert one inside another.
+
+For a parallel round, each final copy of a tracked term contains a reduct reached by at most one internal parallel round. Contract selected redexes inside out as usual. Steps outside a copy transport the whole closed expression or drop it. Furthermore a **weak head** path at the root cannot take any step inside a tracked copy, even a dispensable one. If it first entered a copy, the projected weak head path would reach a variable head, contradicting the hypothesis on F z. This is the replacement for passivity in the cost argument.
+
+### 266.2 Cost of an overlap
+
+We include the inequalities because merely bounding the length of one supplied join would not give the result. Write Tₕ for the delayed call with h compulsory parallel rounds. Before those rounds and at their end the expressions pre(j,h) in [the delay calculation](exposed-inputs.md#a-delayed-fixed-point) have no proper closed zero. This uses the individual normal operands of that construction. Tₕ opens to F Tₕ. For each original content Aᵢ first reach a reduct of F V. From then on it always contains a proper closed zero, by §266.1 and F z distinct from z. Make these advances independently and retain the same names Aᵢ,R.
+
+Take b such that each Aᵢ reaches some common reduct with R within b parallel rounds on the Aᵢ side, with any finite reduction allowed from R. Choose h > b with Tₕ = V and put L = F Tₕ. Minimize l so that for some i
+
+    L ⇒ˡ M →wh* N ←* Aᵢ.
+
+This is possible since all those terms at the two ends represent V. Project the comparison costing b over Aᵢ →* N. The parallel rectangle gives N ⇒ᵇ Z ←* R. Thus in Z we have an eligible position with content P from the input of L reached within l+b internal rounds from Tₕ. We also have eligible descendants from the old positions in R with contents Aⱼ′. The bounds apply to **any** surviving copies used here by §266.1.
+
+If P overlaps one of the Aⱼ′, write H(z) for the outer content with the inner replaced by z. Reading at both positions gives (731). The outer therefore weak-head reduces to the literal inner, by the head path to z with the latter term substituted for z. If P contains Aⱼ′, take P′ = Aⱼ′. In the other direction take P′ = P. We have
+
+    Tₕ ⇒ˡ⁺ᵇ P →wh* P′ ←* Aⱼ.
+
+Here P is **past** all the pre(j,h), since it contains a reduct of Aⱼ or is itself such a reduct. Strip the h compulsory rounds. Project the remaining rounds from pre(0,h) over its opening to L. This gives L ⇒ˡ⁺ᵇ⁻ʰ W ←* P. By [weak head projection](exposed-inputs.md#paying-only-for-the-left-arm), W reaches a reduct of P′ by weak head steps. This contradicts minimality of l since b < h. Hence the new position is disjoint from all the old ones. Repeating the argument proves the claim.
+
+This proves a restriction with a possibly **different** V from S(I). It gives genuine Y on each individual change to Y. It does not assert any fixedness for the joint change of two or more positions.
+
+## 267. Getting the return on all the prescribed labels
+
+The class of the delayed calls in §266 need not be identified with U. Here is a return at the **specific U of (713)**, using the two paths of §264 instead. It uses no estimate on the work required to reach a binder.
+
+Assume the head and width conditions of §264 and the equality S(I) = S(t) there. Take one P(x,y) and i,j from (730). Choose any additional finite nonempty list t₁,…,tₘ of the form (713), with pairwise distinct normal first fields and with S(tₕ) = U on the list. This includes every such list at finite count. Use h here as the list index only.
+
+**Claim.** There is a common reduct R(z) of F z with m disjoint groups of literal Z positions of the respective indices, nonempty within each group. Even the following can be done **on one joint expression** B with fresh variables z,w₁,…,wₘ. Pick one r ≥ 1 and replace each marked Z of index h at generation g by box(F^(r−1−g) wₕ) using the bare box of §259. Then
+
+    B(z,U,…,U) = F z,                  B(z,U,…,w,…,U) = P(z,Fʳ w),            (733)
+    Fⁱ(B(U,U,…,w,…,U)) = F^(j+1+r) w                                        (734)
+
+openly, for a single change at **any** of the m positions. Generations are counted separately from the original calls used in the proof. In particular with w = Y an F-fixed class, replace **just the group** by the common box(Y) and leave every other occurrence unaltered. This reaches Y under Fⁱ. The result is already Y whenever the fibre over Y is a singleton. This conclusion can be imposed simultaneously on any number of such Y, because the open proof works for all arguments.
+
+Indeed compare F z to every P(z,S(tₕ)) by confluence with z free. Use a single written occurrence for the second input as provided by §264. Mark its Z on each path. The endpoint positions for distinct indices cannot coincide or nest by §259.1. Choose r strictly above all generations including those erased. Reading **each** history by (706) proves (733) since other groups restored at U give their original seeds up to β. There is no assumption of a simultaneous decoder reading different indices in a single history. Now apply (730). No group can be empty, since the width of the right side in (734) is one. This argument also applies with further reductions at the price of increasing r. At fixed w the literal box(w) readings never need adjustment.
+
+Under (729) take i = j as in §265. In this case the unchanged second axis of P is F itself. The right side in the second part of (733) at z = U therefore gives F^(r+1) w without any outer power. At w = Y the group achieves its exact return even if the fibre over Y has further members. These are axes indexed by the **actual missed labels**. The first coordinate remains one copy of the input up to open conversion. The groups need not be single positions at the joint reduct, and one cannot drop the exponent r at arbitrary closed w.
+
+### 267.1 Testing for a third class
+
+At exact two and with the rooted return to Y upgraded to equality, each single change to Y gives that second class. To obtain another solution by the joint reading, at least two of these coordinates would have to be changed if we use only U and Y at z = U. The tests do **not** make a combined change periodic. To see the issue even with (729), take §260. Its F z has no weak head normal form. It uses z once in a field. In the closed syntax of an H layer before the outer binder is restored, the old field is under a variable a. The [literal head expansion test](finite-without-return.md#reading-a-finished-forest) keeps the old field once at every finished stage. Since these stages are cofinal also with z free, every reduct has at most one individually persistent z. The count is positive by injectivity. Apply this through all the H layers, using the projection through zeros of §255.3. Hence F z has width one. It has (729) by injectivity.
+
+Now use only j = l at the positions of §260.3, choosing m ≥ 2 different indices. Each individual change at U returns every fixed Y by (719). By §260.4 **every** subset of at least two changes to Y ≠ U gives a nonperiodic answer outside the entire image. This control uses the individual return identities, not an assertion that the chosen positions are the ones produced by every proof of §264. It still has infinitely many fixed classes by another mechanism. Thus neither this control nor the width-one result decides the exact two-class case.
+
+## 268. Cancellation for a single application on zeros is enough
+
+One can remove both the range of powers in (729) and the need to test inputs with an abstraction reduct. Keep the assumptions on F z of §264. Use just
+
+    F(H(z)) = F z openly and H(z) a zero    implies    H(z) = z openly.        (735)
+
+Here H is an expression in z alone. A sufficient condition is
+
+    v a closed zero,     F v = F Ω    implies    v = Ω.                       (736)
+
+Indeed H(Ω) is then a zero. Use §265 at n = 1. Substitution of a zero for a free variable in a zero preserves that property. Project through the inserted terms, which cannot supply a binder.
+
+**Conclusions.** The equal-depth and both one-step conclusions of §265, the augmentation of §266 and the one-step case of §267 all hold under (735). Even with neither (735) nor (736), the individual rooted returns to Y of §§264 and 267 only need a singleton **zero** fibre over Y to be exact. The latter follows since D(U) = U, so D(y) is a zero at the free y. Substituting Y and applying F preserve zerohood. The same holds for the other side C(F y). Thus every cancellation on the way back to Y is at a zero.
+
+### 268.1 Comparing two open arguments
+
+Suppose G(z),H(z) are open zeros on a fresh variable. Under (735),
+
+    F(G(z)) = F(H(z)),    and the common expression needs z
+        imply     G(z) = H(z).                                               (737)
+
+Here no bound on the widths of G,H is needed. Take a common reduct, and in it choose an individually persistent free occurrence of z. There is one since the name cannot be lost. Project each path through its copies of G(z) or H(z). The chosen occurrence belongs to one surviving copy in each history. In the corresponding exterior each of these two copies must occupy an individually persistent position. Otherwise the exterior erasure replays after changing just that selected z, losing its fresh name. The exterior expression with these copies collapsed to a single variable is a reduct of F applied to that variable.
+
+The two copies are nested. Suppose G′ contains H′ and let L(x,z) be the subterm G′ with just this H′ replaced by x. Both G′ and H′ have no other free variables or dependence on enclosing binders. Read the common reduct with H′ replaced by a fresh x. Its own exterior reads F x, by width one and §264.1. On the other side the reading is F(L(x,z)), by the same argument. The remaining copies on each side can use z without restriction.
+
+Since L(H′,z) gives the zero G′, L(x,z) is itself a zero. At z = Ω, (735) gives L(x,Ω) = x. Project the reduction to x through those copies of Ω. None survives at x, so L(x,z) = x openly. Substituting H′ gives G′ = H′. The opposite nesting is the same. This proves (737). An argument cancelling at arbitrary closed inputs would be unjustified here. The common **free occurrence** is what aligns the two copies.
+
+If Fⁿ(H(z)) = Fⁿ z openly for H(z) a zero, repeated use of (737) gives H(z) = z openly. The common targets need z by the width product. All intermediate terms are zeros. In (730) both C and D are zeros on a free input, since both give U at U. Therefore (735) gives every cancellation used in §265. In §266.2 the intervening H also gives V at V, since both positions contain V. That V is a zero. This proves the claimed weakening for the delay comparison too.
+
+### 268.2 A control with the input in operator position
+
+This is a genuine relaxation. Make a separate instance of §260, using the following change throughout its finite program and **also** in the computed texts of its prints.
+
+    Hⱼ(u) = Ω (J cⱼ(u I)),            bⱼ(t) = cⱼ(Pⱼ₋₁(S(t)) I).              (738)
+
+Keep P₀(u) = u and Pⱼ, F, S, X, U defined from these new H's as before. All Pⱼ(S(t)) for j ≥ 1 and S(t) still agree by the same links. The one listed block is now exactly the cⱼ(U I). Every S(t) and X(t) is a zero by its reduction to a term with a rigid Ω prefix and confluence. On **zero inputs** (717) holds verbatim. Indeed equality u I = v I cancels the I when both operators are zeros, by a common reduct and the permanent application. This includes the comparison with U I. It follows that (736) holds. But
+
+    F(λr.z r) = F z
+
+openly, and the two arguments differ even at Ω. Thus (731) and unrestricted injectivity both fail.
+
+The old argument is used once at each H layer, now immediately applied to I. In a finished presentation the expression in that position is still a zero, for the open z and for all intermediate layers. No redex at that application has to be developed. The argument for width one in §267.1 therefore applies, and the head still diverges. No representative can have the earlier passivity property. If one did, after inserting λr.z r at its single input every reduct would retain that abstraction or a reduct of it. It cannot be used as an operator by projection, and has no internal redex. The common reduct with the original representative would have z in operator position.
+
+For the other answers the same moving tag proof as in §260.2 works. The extra application to I is at a closed zero child in every cofinal presentation. Neither it nor the I is a new seed, and no new redex outside the old list is introduced at these stops. Each layer still passes the value of its old child by its Hⱼ. Reading an X seed against U would give a constant power on all inputs. Injectivity on **zeros** alone excludes this, for example by Ω and Ω I. The X against X argument is unchanged. Hence this is again a closed injection into further fixed classes. In particular there are distinct fixed zeros to which §268 applies. They all have extra nonzero preimages by the displayed η-expansion. Those preimages are not being counted as fixed points.
+
+## 269. The missing predecessor with two inputs free
+
+What does the one-step operation give away from the two axes? Here is an obstruction independent of which missed label produced them. Use (735), the head and width assumptions of §264 and two different fixed points U,Y. Let P be **any** closed operation satisfying
+
+    P(x,U) = F x = P(U,x)     openly.                                         (739)
+
+In particular this includes the operation of §§264 and 268 under just one collision of S. It is the operation before inserting the powers at the marked Z's of (733). Since U is a closed zero, the open P has width one in each variable by projection. It too is a zero, by specialization at U,U. Each Fʳ P has the same two widths by the product argument. In fact P has no weak head normal form on its free arguments. A head variable would survive on the axis varying that variable, contrary to (739).
+
+Let A(x),B(y) be **any** zeros on separate variables, each needing its own variable. For 0 ≤ r < s and any open zero H(x,y),
+
+    Fʳ(P(A(x),B(y))) ≠ Fˢ(H(x,y))     openly.                                 (740)
+
+The inequality still holds with extra parameters fixed to arbitrary closed expressions if the resulting hypotheses hold. For example P(F x,F y) cannot be F(P(x,y)) openly. The argument does not infer a failure on closed inputs from an open failure.
+
+**Proof.** First take A(x) = x, B(y) = y, r = 0 and s = 1. Substituting U for one variable preserves zerohood of H. Thus (735) would give H(x,U) = x and H(U,y) = y. In a reduction of H(x,U) to x, project through the copies of U. None survives at x. This gives H(x,y) = x openly, contrary to the other identity.
+
+For the other exponents one may cancel r applications by (737). That argument works with finitely many variables when one of them is needed. Use a persistent occurrence of that name, put Ω for **all** the old variables in the intervening L with x fresh, and project as there. In the present case the widths in the two variables are positive by projecting through the two inserted zeros. At every cancellation the arguments of F are zeros. The rest of the right side after its next F is still a zero. This reduces the identity-input case to the preceding paragraph.
+
+In general take a common reduct. Choose one individually persistent occurrence each of x and y. On the left they belong to two disjoint copies of A and B in individually persistent positions of the open exterior. On the right they belong to a **single** copy of H. Otherwise two positions of the exterior Fˢ would be individually persistent. Here an exterior erasure would erase even the fresh name inserted at the selected occurrence inside the copy. Neither left copy can contain the right one, since each lacks the other variable. Thus both lie inside the selected copy on the right. Replace these two whole left copies by fresh c,d. The left now reads Fʳ(P(c,d)) openly. Indeed the remaining copies can be filled independently, since only the selected site of each input persists in that exterior. The right now reads Fˢ(L(c,d,x,y)) where L is a zero, since reinstating the two copies gives a reduct of H. Fill x,y by Ω. This contradicts the identity-input case. This also explains why beta-equivalent spellings with many residual copies pose no exception.
+
+For instance the two arguments can be S(x),S(y) from (571). They are zeros since they reduce to F applied to themselves. Every reduct retains a free occurrence from the original parameter by the tree argument of §264.1 with the parameter free. Yet if all closed S values agree, at every **closed** substitution the mixed expression with these two arguments is just U. In particular at every closed substitution it has a predecessor. In this example (740) gives an explicit failure of passage from all closed substitutions to the open equation with H = P(S(x),S(y)).
+
+## 270. One closed test for predecessors
+
+Keep (739) and its assumptions. There is one closed zero T depending only on U,Y such that for **all** closed a,b, all 0 ≤ r < s and all closed H,
+
+    H T is a zero,               Fˢ(H(K U)) = U
+        imply     Fʳ(P(T a,T b)) ≠ Fˢ(H T).                                   (741)
+
+Here K u v = u. In particular H(K U) = U suffices for both conditions. Indeed H z is then a zero, hence so is H T. There is no linearity, injectivity, head or normality requirement on H itself. The test allows a = b and even a,b containing T.
+
+Take the [clean wait of Linear images §1](linear-images.md#1-one-operator-for-every-list) with the two values U,Y. It has cofinal reducts with no proper closed zero, and no closed G satisfies
+
+    G(K Y,T,K U) = Y,                G(T,K U,T) = U.                          (742)
+
+Suppose equality in (741). At a common reduct keep the two kinds of marks on the left, **operators** T with their attached operands, and on the right copies of the **whole** H T with the supplied T tracked inside each. The latter T may occur without any operands or with many. Whole calls on the left and whole H T on the right are closed zeros. All the indicated operators T are closed zeros too. Thus reductions through each history can be projected as usual. Advance the outermost of the tracked T positions in the union to clean stages, retaining both histories. Any remaining tracked T positions in the union coincide or are disjoint, since strict containment would put a proper closed zero in a clean stage. This applies only to the marked T positions. One can be inside an operand of another.
+
+On the left select one whole call from each input, at its individually persistent position in the projected exterior Fʳ P. On the right select the one such copy Z of H T in the projected Fˢ. By width one, replacing just the selected calls by x,y reads Fʳ(P(x,y)), and replacing just Z by z reads Fˢ z. These readings hold openly. Unselected copies may be left unchanged.
+
+**Both** selected left operators must coincide with tracked T positions **inside Z**. If one fails, puncture just the two selected operators and the tracked T positions in Z. Use the three variable inputs of G according to this table.
+
+| Position among these marks | Insert |
+| --- | --- |
+| Chosen missing operator | First input |
+| Any other left-only operator | Third input |
+| Shared operator | K U |
+| Right only | Second input |
+
+At (K Y,T,K U) restore all right-only operators to their stages. The two selected left calls now return Y and U in some order. This gives Y by (739) and fixedness. At (T,K U,T) restore all left-only operators. Inside Z every tracked T has become K U. Replaying the interior path gives H(K U) up to β. There is no requirement that an untracked literal T in H or in another copy be changed. Thus the result is U by the hypothesis. Restoration before taking the reading handles even marks inside operands on the opposite side. These are precisely the two impossible equalities (742).
+
+Z contains both disjoint operators, so also their two whole calls. Replace the calls by independent variables c,d. The equality of the two readings is now Fʳ(P(c,d)) = Fˢ(L(c,d)) openly. The changed Z is a zero L since restoring the calls gives Z. This contradicts (740).
+
+**Consequences.** Write D for all closed values H T with H(K U) = U. This is the fibre over U in the compatible relation generated by T → K U. Every member is a zero. The set contains P(T a,T b) and is closed under F. The largest s with Fʳ(P(T a,T b)) in Fˢ(D) is **exactly r** for every r ≥ 0. In particular none of the terms on these orbits is periodic. If any two of their levels are equal they have equal depths, even with different a,b. The label comparison and nonperiodicity alone also follow from [Linear images §2](linear-images.md#2-recovering-multiplicities-and-the-open-equation) and (735).
+
+For a proposed inverse at the closed test, the requirement of returning to U is crucial to this proof. A possible arbitrary zero predecessor of P(T a,T b) could be outside D. A predecessor exposing a binder would also require a different argument. This is a restriction on how to obtain new answers, not a way of counting any of these mixed values as fixed.
