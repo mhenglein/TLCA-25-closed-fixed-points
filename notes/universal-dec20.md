@@ -53,8 +53,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§125–127](#125-recognizing-a-whole-fixed-row-inside-self-application) select all answers for each operator by one finite view among the idempotents. The decision covers all periodic pairs. Two codings preserve every return time but transfer different classifiers. A closed transfer hitting one tag on a finite row must use that tag on the entire promise.
 * [§§128–131](#128-two-assignments-for-closed-operations-on-idempotents) strengthen the code test to an open identity. Two divergent tests force a closed update to keep its supplied answer or use the same specified default at every operator. An algorithm on syntax can violate this conclusion.
 * [§§132–135](#132-missing-even-the-choices-computed-from-syntax-at-a-zero) give a zero fixed by itself which every invariant choice on names misses, even allowing eventual periods. Any finite list of procedures also fails together at one spelling. All bits on P give the choice label there.
+* [§§136–139](#136-two-different-recursive-calls-with-no-test-on-the-data) put all pairs inside that obstruction. One zero has a recognizable part of its row that reflects every positive return time. No invariant choice hits it, and all full-promise bits give it the choice label.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -7753,3 +7754,212 @@ By the computability recursion theorem take a machine for the following search u
 If the machine never stops, G is a zero. The procedure and all proof searches therefore succeed. Every rejection search then succeeds by §§134–135.3. This contradicts no stop. So it stops, G = Z and every recorded rejection is sound. If any returned answer equalled Z, §133 would have supplied a candidate satisfying (399), a contradiction. This proves §132. The search does not ask whether potential replies are invariant under changing spelling.
 
 There are two distinct consequences for #152. First, even the failure of **every** total β-invariant choice procedure on the zero operators, allowing eventual periods, need not give the desired bit on P. Second, the closed update obstruction of §129 really tests a point simultaneously outside all those selections. It still cannot force the bit at an operator of finite count, since its test point lives at an operator of infinite count. [The author checks](../reviews/universal-dec20.md) include a temporary Lean check of the last stack contradiction and bounded tests of the controller. The simultaneous theorem itself is an ordinary proof for review.
+
+## 136. Two different recursive calls, with no test on the data
+
+Could a bit on P come just from recognizing the exceptional answers of §132 within their row? To stress this implication we will place a faithful copy of **the entire problem on pairs** inside the answers missed by all the procedures there. Membership will be decidable on the row, and the encoded answers can even have different row labels. We will see that **every** bit on P forgets those differences. This concerns a proposed method for the two-class case. The new operator again has infinitely many answers. We would still need an argument using finiteness at the original operator.
+
+### 136.1 The two halves
+
+For any k ≥ 0 take closed halves of these forms
+
+    A = λd.d ū d (d v̄ d),           L = λt̄ d.d l̄ d (d r̄ d).              (402)
+
+Each bar has k entries, arbitrary terms in the indicated scope. In particular they can depend on d and need not normalize. Write l(s̄),r(s̄) for the tuples obtained in L by installing the closed tuple s̄ and **L itself** for d. Use u[L],v[L] for the tuples from A. Put
+
+    V_L(s̄) = L s̄ L,
+    A L = V_L(u[L]) V_L(v[L]),       V_L(s̄) = V_L(l(s̄)) V_L(r(s̄)).     (403)
+
+The second equation for V opens k supplies then the d binder. A display now means a reduct reaching A L after some number of right descents with zero left siblings. Its arity is k. We allow depth zero.
+
+Here are the needed properties of (402).
+
+1. All V calls are zeros. A L is a zero too. A reduct of a call is a finite application tree with leaves at various stages of supplying L. This includes a tree of one leaf. A leaf has a final operand reducing from L. Its operator reaches a binder. At an internal node both children are zeros.
+2. If two calls are equal then their arities agree and their drivers L agree up to β. For a fixed L,
+
+       V_L(s̄) = V_L(t̄)   iff   for some j ≥ 0 and every word w of
+                                 length j in l,r,  w(s̄) = w(t̄).         (404)
+
+   Tuples are compared coordinate by coordinate modulo β. The words apply the tuple maps in path order. In particular the right paths eventually agree.
+3. A display persists under β equality, allowing a new depth. If G is a zero and Gᵐ Y = Y, m > 0, a display of Y at depth d gives
+
+       Y = Gᵈ (A L),    Gᵐ (A L) = A L,    G = V_L(u[L]),
+       V_L(v[L]) = Gᵐ⁻¹ (A L).                                            (405)
+
+   In particular the right call is m-periodic. Across **all** periodic answers of G there is at most one arity and one β-class of driver in displays.
+
+For (1) keep track of the tuple at each leaf, initially the given input. Before the last binder is fired, the operator of a leaf consists of the remaining supplies to a prefix of binders followed by the two rigid d spines of (402). The input terms, the two tuples under the binders and the separate copy of L on the right may all reduce. A supply substitutes into loose entries only. Completing the supplies at such a leaf makes it ready. Installing the original L in the two tuples at readiness gives, modulo β, l and r of the tracked input. Indeed reducing under the remaining binders respects subsequent substitution, and a reduced final driver can be replaced by L for this comparison. Opening the leaf creates two new leaves with exactly those next classes as inputs. These cases give the description by induction on reduction. No tree can be an abstraction. In the induction the only other possible contraction, across an internal application, is excluded since its operator is itself such a tree. Starting from A L just changes the first two inputs.
+
+In a common reduct the trees in (1) match by the test on the left child. At any matched leaf compare final operands to recover the driver, hence k by the binder count before the rigid head. With a common driver one may use just that driver in both starting calls by congruence. At the matched leaf finish the remaining supplies in the identical term. The number remaining is the number of applications before the last operand above the binder prefix. Compare the exposed tuples under d and then install L. This gives equality of both **next** tuples. Thus all paths agree on inputs one level beyond their matched leaves. Pad to a common depth using congruence. Conversely open both sides to the indicated depth and use (403). This proves (2). The extra level matters if l,r discard a coordinate.
+
+For (3), extend a join along the rightmost path, completing pending supplies. This is possible by (1), including for reductions inside fields. In a periodic term each displayed zero operator must equal G by comparing with Gᵐ applied to that term and cancelling at the outside application. The right child then equals the preceding iterate, again m-periodic. Repeat, including at the opening of A L, to get (405). Apply (2) to G.
+
+### 136.2 Both depth and arity are bounded
+
+Use (394), with the chosen finite ordinary reduction U →* S of length N. If a display of arity k exists, consider the minimum such depth d at U. Then (395) still holds, and
+
+    1 + (2m−1)(k+1) ≤ N.                                                 (406)
+
+Indeed project U →* S across the display as in §133.1. The projected path has N **parallel** steps, including possible stutters. At the end finish only pending supplies on the rightmost path. Its depth is at least d+2m. The first 2m edges from the other arm of (394) persist with zero operators. The rest is a display of the same arity from U. Thus the projection itself has made at least 2m openings there. From readiness the first opening costs a parallel step. Between consecutive openings k supplies are needed. Each supply and the next opening contract redexes newly exposed by the preceding step. No parallel step can contract two of them on this path. This proves (406), also at k = 0.
+
+The two binder histories used in (395) are still bounded by h there. On this path the final d of the right call has its own literal position independent of the fields. It passes the old right binder to the next terminal, and the other copy supplies the operator. In getting an old operand edge, residuals with binder word different from the first cannot open this terminal. Here one must allow steps **inside** its halves. They only change loose entries, preserving both outer binder histories, the two rigid spines and the depth. This is the same allowance as for letters in [the old-edge proof](splitting-heads.md#getting-an-old-operand-edge). For the width comparison, give weight only along the specified right path. At each opening the left subtree and all the additional copies inside loose entries receive zero. Hence the width transfer to the last operand and the shift by m in §133.1 are unchanged.
+
+Use §133.2 through (395). A successful candidate is now a recorded (λd.M) Q at which the two halves reduce separately to (402). Existence of a display implies such a candidate by that factorization. Conversely each success gives a display, since only zero operators were passed on the descents, and U is a reduct of Y. We may use any proof found for the positive period.
+
+### 136.3 Simultaneous exclusion at any zero
+
+**Claim.** For each fixed closed zero Z and each procedure as in §132 there is a spelling G = Z on which **no returned answer has any display (402)**. This includes a finite list of procedures and any prescribed finite set of input texts to avoid. In particular every procedure invariant on the zeros misses all such answers at Z. For the last assertion invariance of the finite set of returned β-classes suffices.
+
+If no periodic answer at Z has a display the assertion is immediate. Otherwise fix the unique k from (405). This is an existence argument for each Z. It uses no uniform decision about Z. Run §§134–135 with this k and the given closed Z in R. The stage program can use that finite text. The proofs there about R use only that Z is a zero. By (405) it suffices to exclude the chosen k **on release**.
+
+The searches in §135 require only the two heads and the two next-to-last bare drivers. They never ask that the loose fields be the normals of (392). In (400), after supplying any i ≤ k operands a successful Q still has the specified remaining binders and a rigid head at the last one. This is the only needed comparison after the partial supplies. The positive rejections are thus sound on release against (402), including the open searches for (397). In the case of no release, the growth argument of §135.3 still uses arbitrary closed entries and no information at all about the final operands. It ensures rejection at every recorded candidate for k. The same self-reference as in §135.4 therefore releases. This proves the claim.
+
+Formula (406) is useful for recognizing displays, independently of this spelling argument. It would be circular in the latter to choose a spare stack length at the start from the proof that the procedure will later supply on that very text.
+
+## 137. Recognition when the operator is fixed by itself
+
+On the promise
+
+    Z Z = Z,                    Zᵐ Y = Y for some m > 0,                  (407)
+
+one can decide whether Z is a zero and Y has **any** display (402). In the positive case one can return the unique arity and a text for the driver, unique up to β. This does not give a canonical text. The exponent may be unknown. When Z is known to be a zero one may even promise just an eventual positive period and cancel. Otherwise detect the binder alternative on (δ,Z) by §15, with δ = λx.x x, and return negative there. From here on Z is a zero.
+
+### 137.1 An open test with a closed filling
+
+Suppose that a closing substitution σ and some list of s ≥ 0 extra arguments give
+
+    (Mσ) H₁ … Hₛ = Z X                                                   (408)
+
+for some X. There is a decision whether the open weak head of M is a binder, or whether it is a particular free name with a prescribed number h of operands. For a binder request use h = 0. The argument uses (408) only as a promise.
+
+Run open weak head reduction. In parallel reject if one finds
+
+    M →* T B₁ … Bₕ₊₁,                       Tσ = Z.                       (409)
+
+This is a positive search for finite reductions and conversions. The prefix T cannot reach a binder, since that would persist under substitution. Thus (409) precludes either requested form by confluence, even if T itself reaches a free name.
+
+If the open computation diverges, the same weak head steps run after substitution. Thus Mσ is a zero. For s > 0 compare (408) at the last application, then use Z = Z Z as often as needed, cancelling with zero operators. This gives Mσ = Z. For s = 0 we have Mσ = Z X. Either way Mσ is convertible to Z with h+1 operands, using Z = Z Z on the left. Join, preserving these applications. By [weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284), a deterministic weak head prefix from Mσ ends with h+1 outside applications whose operator before these operands reduces to a reduct of Z. Indeed the internal part of this factorization preserves the entire application spine down to its first variable or binder. Each step of the prefix comes from the open path, by determinism and open divergence. Its endpoint is the filling of an open term with at least h+1 applications on that spine. A putative shorter spine could have grown on substitution only at a free name, already a terminating open head. This gives (409). We never decide arbitrary open divergence.
+
+### 137.2 Reading the final operands as well
+
+Use the finite lists of §136.2. Try the possible k from (406) at each whole redex
+
+    (λd.M) Q = Z X,
+
+itself m-periodic. We give all the fillings needed by (408). Rejection ends the test of that k at this stop. All head requests leave the indicated local names free.
+
+1. As in (398)–(401) ask for M headed by d with operands Ū,V,W. Use d := Q in (408). Write ū,v,w for the filled operands. Now Q ū v w = Z X. Ask Q for k+1 binders t̄,e, one at a time, using the supplied prefix of ū for already exposed binders and leaving the other operands on the stack. Ask its resulting body N for e Ā B C, using t̄,e := ū,v and leaving w. All these requests use (408).
+2. Ask V for bare d. Its filling v has the extra operands Ā[ū,v], B[ū,v], C[ū,v], w by (401). On success v = Q. Ask B for bare e, using the filling ū,v. Its value now serves as operator after one more opening of Q, exactly as in §135.2. This gives (408) in each case. On success Q s̄ Q is a zero for every closed s̄ by §135.3. The proof there requires only the left spine, even if C has an unexpected shape. Cancel in (Q ū Q) w = Z X to obtain w = X, again m-periodic.
+3. Ask W for d Ū′ J with k+1 operands. Use d := Q and no further arguments. This is allowed because **any** m-periodic term T equals Z (Zᵐ⁻¹ T). Write v̄′,j for those filled operands. We have
+
+       w = Q v̄′ j = j Ā[v̄′,j] B[v̄′,j] C[v̄′,j].
+
+   So ask J for bare d with the indicated stack on j. On success j = Q and the operator before the last argument is a zero, by step 2. Hence C[v̄′,Q] is again m-periodic.
+4. Ask C for e Ā′ J′ with k+1 operands, using t̄,e := v̄′,Q. With ā′,j′ the filled operands, C[v̄′,Q] equals Q ā′ j′. Opening Q gives j′ as operator with the three groups of arguments as in step 3. Ask J′ for bare e with the same filling as C. This finishes the test.
+
+A success yields (402) by reducing the inspected subterms independently in their original scopes. The fillings justify termination and never stand in for the open head tests. Conversely the two required forms force all the matches by confluence and head factorization. Thus the finite list test decides the stated predicate on **all** spellings satisfying (407). In particular the algorithm does not have to recognize a presentation of Z before starting.
+
+## 138. The exact answers counted by a display
+
+### 138.1 No arbitrary tail condition
+
+Fix L in (402) and a zero G. For m > 0, the m-periodic answers at G admitting a display with driver L are in bijection with **all** closed tuples t̄ satisfying
+
+    rᵐ(t̄) = t̄,      V_L(l(rⁱ(t̄))) = G    for 0 ≤ i < m.                 (410)
+
+The map is V_L. On these states it takes the action of **r backwards** to the action of G. Condition (410) uses the actual substitutions of L for d. A different spelling of the closed driver does not change these maps modulo β. Compare the two rigid spines under the same fresh binders in a join and substitute at the end.
+
+For sufficiency use (403) m times. For injectivity use (404) along the all-right path, then advance to a common multiple of the periods. For coverage, (405) gives an m-periodic V_L(v̄) for v̄ = v[L], with the proposed Y equal to Gᵈ⁺¹ V_L(v̄). For each i ≥ 0 apply the same cancellation after opening V_L(rⁱ(v̄)). The left child equals G and the right child is again m-periodic. After m openings we have V_L(rᵐ(v̄)) = V_L(v̄), by cancelling Gᵐ. Hence rⁿ⁺ᵐ(v̄) = rⁿ(v̄) at some n by (404). Take n large enough and **congruent to −(d+1) modulo m**. Then V_L(rⁿ(v̄)) = Y. This gives (410) and shows why simply returning the first visible tuple need not work. At k = 0 there is just the empty tuple.
+
+After recognition one can find the unique periodic tuple by proof search in (410) with the additional test V_L(t̄) = Y. In particular it is recoverable on names without a closed projection from a zero. Neither this computation nor the proof of the bijection assumes that a conversion of the states can be recognized by a terminating equality test.
+
+### 138.2 The original count inside one row
+
+For any closed F put b = Θ F and use k = 1 with
+
+    L_F = λt d.d b d (d (F t) d),     W_F(x) = L_F x L_F,
+    Z_F = W_F(b).                                                         (411)
+
+Then Z_F Z_F = Z_F. For every m > 0, the entire set of answers with a display among the solutions to Z_Fᵐ Y = Y corresponds exactly to S(Fᵐ) by (410). Here and below S(Fᵐ) denotes the fixed classes for m applications of F. No requirement to recognize L_F has to be added to the test. By (405) and (404) **any** successful display has that driver. In particular at m = 1 a putative exact two gives exactly two such classes, both missed by all the invariant choices of §136.3. For nonperiodic raw x there may still be a periodic W_F(x). For example when F is constant all W_F(x) coincide. We next remove this ambiguity.
+
+On the entire promise (407) there is a useful distinction from P. Along (F,x) ↦ (Z_F,W_F(x)), any computable β-invariant bit on pairs Fᵐ x = x with **F reaching a binder** extends to (407) with the same m. Also one can take the union of positive periods on both sides. Use §137 and give a default unless the arity is one. Read a state t from §138.1. Apply the bit to (λs.r(s),t). The recovery is invariant and returns a promised pair. At L_F it gives λs.F s, which equals F by reducing F to its binder. The same last inference for a zero would be η. This is the distinction already present in [Rewired proofs §4](rewired-proofs.md#classifiers-on-varying-operators). Operators of hypothetical finite count do reach a binder by [the zero-operator theorem](../formal/FrontierResearch/Address.lean#L321). For a bit at just **one** F, the same method works on the row of Z_F, without the binder restriction, since F is known there. It gives no instruction to identify F among arbitrary drivers.
+
+### 138.3 One fixed operator for every pair and every return time
+
+Use U(t) = ⟨π₁ t,(π₁ t)(π₂ t)⟩ as in §126.1. Take **one** block, all closed t periodic under U. This block is β-saturated and computably enumerable by finite proofs. [Statman and Barendregt, Theorem 1.5(i)](https://www.cs.ru.nl/~henk/1999StatmanBar.pdf#page=2) gives a closed ν identifying precisely β-equal inputs and inputs both in this block. See [the source check for C010](../sources/README.md#one-injective-transformation). No covering condition is needed. Put
+
+    h(t) = ⟨I,ν t⟩,                    q = h(⟨I,I⟩),
+    D = λt d.d (h t) d (d (U t) d),   V(t) = D t D,
+    Z = V(q),                          E(g,x) = V(⟨g,x⟩).                 (412)
+
+Every h(t) is U-fixed. Thus h(q) = q, and h(t) = q exactly on the periodic block. Equation (403) gives
+
+    V(t) = V(h(t)) V(U t),                Z = Z Z.
+
+In fact V is a closed injection on **all** closed β-classes. If V(t) = V(s), compare the zero left children to get V(h(t)) = V(h(s)). By (404) their right paths eventually agree. Both h outputs are U-fixed, hence equal. Thus t = s or both t,s are U-periodic. In the latter case use (404) on the original calls and extend the right path to a common multiple of the periods. This proves injectivity.
+
+For every m > 0,
+
+    Zᵐ V(t) = V(t)   iff   Uᵐ t = t,
+    Zᵐ E(g,x) = E(g,x)   iff   gᵐ x = x.                                 (413)
+
+Indeed an m-return of V(t) implies V(h(t)) = Z at the first opening by cancellation. Hence t is U-periodic. For every periodic t all h(Uⁱ t) = q, giving V(t) = Zᵐ V(Uᵐ t). Cancel Zᵐ and use injectivity in the first direction. The same equality gives the converse. Apply projections for the second equivalence. This includes **every** positive exponent with no dependence of E on that exponent. In particular the least periods agree. Since Z is injective, an eventual return under Z already gives a return of the same period from the start. A transient state for U cannot create a spurious periodic answer this way. No preservation of forward transient orbits is claimed.
+
+On the row of Z, the predicate of §137 is now exactly membership in the range of E on the corresponding pair promise. By (405) and (404) the driver has to equal D. By (410) the state is U-periodic and hence a pair, since U always produces one. Conversely (413) supplies an actual solution with a display at every valid pair. The outside gives no extra hits. We may use positive search for the two inputs of E with certificates, unique up to β. In particular **all** bits on P, on Pₘ or on P₊ correspond to restrictions along E of bits on the matching row of this single Z. In extending a bit return a default off the recognized subset. For P₊ no promise of knowing a least period is needed. The test and recovery do not implement a closed equality oracle.
+
+The row has infinitely many distinct fixed classes E(I,x). It also has answers off this image even among fixed points, for example Θ Z and Curry's value, by §136.3. A temporary Lean check established the implications giving injectivity, idempotence and the first equivalence of (413) assuming the indicated properties of h,U,q, the zero and unfolding facts for the calls and the all-right consequence of (404). The grammar, recognition, partition construction and choice arguments are ordinary proofs.
+
+## 139. Row distinctions disappear at the same missed answers
+
+In (412) replace D by Dₚ, and make the same change in (411) with h constant b, U = F and q = b. Put
+
+    Dₚ = λt d.p (d (h t) d) (d (U t) d),
+    Vₚ(t) = Dₚ t Dₚ,                       Gₚ = p (Vₚ(q)).               (414)
+
+Use a fixed t with Uᵐ t = t, m > 0. Then h(Uⁱ t) = q at every step. Hence Vₚ(t) = Gₚᵐ Vₚ(t) **for all closed p**. At I the actual operator is Z, even without η. At p = λa b.I it is a constant with only one periodic class.
+
+It follows by [the waiting argument](marked-answers.md#2-what-a-classifier-can-see) that every computable β-invariant bit on Pₘ, or on P₊, gives every displayed pair here the choice label. Use P at m = 1. Likewise for P at the corresponding power operator λx.Gₚᵐ x. Each bit is constant along this family since its composite is a total invariant of all closed p. On choice pairs the same argument in the operator alone gives a constant, and these constants agree at the constant operator. In particular, the two displayed solutions for an exact two in (411) would be indistinguishable on P even though they are separable on their row. This says nothing yet about distinguishing the **original** two pairs.
+
+At Z of (412), one can see the difference without any finite-count hypothesis. The two fixed answers
+
+    E(δ,I),                              E(I,I)                           (415)
+
+are separated in the row by extending §15 through (413). No computable β-invariant bit on P separates their pairs. Neither answer, nor any other recognized one in this row, can be returned there by any invariant procedure satisfying §132, by §136.3. This includes a numerical selection on **all** operators applied to the text for λx.Zᵐ x, if its answers there and at every such power of every zero are eventually periodic for the supplied power. Compose with power formation and multiply the two exponents in (393) by m. Invariance of the answers on powers of equal zeros is needed for the conclusion at each spelling.
+
+### 139.1 Restricting even the classifier to zeros
+
+There is a second obstruction. Restrict the classifier itself to the pairs in Pₘ whose operator is a zero. Do not assume that all choices necessarily have the same label on this restriction. Nevertheless each displayed pair in (411) or (412) with the indicated m has the label of **some choice** on this restricted promise. Here a choice outputs an answer of period dividing m. At m = 1 it is a fixed point choice.
+
+Use (414) at p = I and p = λa.Ω. The two operators are zeros, respectively Z and Ω. If p is any zero, Gₚ is again a zero by permanence of the application. A bit on this smaller promise must give equal answers at the two indicated p's. Indeed otherwise a term waiting to see the bit of its own pair can return the p with the other label. If it never returns it is a zero and the bit must be defined. On return the two possible pairs are both promised, a contradiction to invariance. At p = λa.Ω the answer is the value at Ω of the closed choice
+
+    R_t(g) = A(g) t A(g),                   A(g) = λs d.g (d (U s) d).
+
+In fact R_t(g) = gᵐ R_t(g) for **every** g by iterating U on t. This proves the assertion. It does not identify R_t(Z) with V(t). By §136.3 they differ. Thus it would also be wrong to use the display test of §137 on all zero operators without the additional promise on the operator. Displayed and nondisplayed pairs already get the same bit along this comparison.
+
+### 139.2 Controls and limit
+
+* Dropping the dependence of h on t in (412) while keeping it constant at q identifies any two different inputs with the same U output after one opening. Take g = λx.I and compare ⟨g,I⟩ with ⟨g,K⟩. That second input would give a false fixed hit.
+* If h is the identity and q is U-fixed, the left comparison instead forces V(t) = V(q) for a periodic hit. For U-fixed t this forces t = q by (404). The many other fixed inputs are lost.
+* A proper two-cycle of the operator interchanging components of Church pairs survives as a proper two-cycle by (413). Taking a hit at the square as evidence of fixedness would admit both wrong answers. Using Z itself as the **forward** action on encoded data also fails. On a three-cycle it acts by the opposite rotation.
+* Even though E is injective, there is no closed decoder recovering x at every E(I,x). If a closed context returns a normal form at one of these zeros, mark all inserted copies. They cannot supply a binder, and none can survive in the normal form. Omitting all the internal marked reductions gives the same result on replacing the input by any other zero. Take I,K as the desired two outputs.
+
+The important obstruction for #152 is therefore simultaneous. A recognized class can be outside **every** invariant numerical choice, admit arbitrary distinctions inherited from the original pair promise on its row, and still have a choice label on the full promise. The evidence is for an infinite operator and for a method of transferring labels. It is neither a finite example nor a proof that the original extra answer must have this label. One remaining test is the dependence on the saved driver in (402). Formula (414) relies on the equalities of the installed states surviving the change of driver. An equality obtained only at d := L need not survive it.
+
+### 139.3 A failure with the old input, repaired by moving it
+
+Take k = 1 and write
+
+    Dₚ = λt d.p (d t d) (d d d),     H = D_Ω,       D = λt d.d t d (d d d),
+    Xₚ(s) = Dₚ s Dₚ,                 X(s) = H s H.
+
+At p = I we have Dₚ = D and Xₚ(D) = Xₚ(D) Xₚ(D). If we keep this input and take p = Ω, unfolding gives
+
+    X(D) = Ω X(D) X(H),              X(H) = Ω X(H) X(H).
+
+In fact X reflects the input. In any common reduct either both calls are pending or both expose the outer application with left child Ω applied to a reduct of the next left call. In the pending cases the input remains as an argument before the final H, or just under the binder in the left call with rigid d head. These alternatives follow by reduction since Ω has only a stationary contraction. In the opened case descend to the strictly smaller common reduct of the left calls. Thus X(D) ≠ X(H), since the two binders of D and H are followed respectively by a rigid d and a zero. In particular X(D) is **not** fixed by Ω X(D). The example even fails every positive return there, since the second left operator is Ω X(H), which differs. On the other hand taking sₚ = Dₚ throughout gives Xₚ(sₚ) = p Xₚ(sₚ) Xₚ(sₚ) for every p.
+
+In general at a fixed state t̄ for r a sufficient condition for a choice label on P is a computable β-invariant family of states s̄ₚ with s̄_I = t̄ and
+
+    s̄ₚ = r̄[t̄ := s̄ₚ, d := Lₚ],                                         (416)
+
+where the notation on the right substitutes for the formal parameters of (402), and Lₚ inserts p as in (414). Indeed take Gₚ = p (Vₚ(l̄[s̄ₚ,Lₚ])) and answer Vₚ(s̄ₚ). At I we get the given pair by (410), and at the binary constant we get a constant operator. This uses a moving **left** input too. For the restricted zero promise use §139.1. At p = λa.g the whole expression gives a choice as g varies, since (416) also holds on these parameters. Existence of a section (416) through a specified t̄ is a separate question. Without that input requirement an ordinary simultaneous fixed point would suffice.
