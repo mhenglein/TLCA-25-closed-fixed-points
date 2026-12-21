@@ -79,8 +79,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§216–221](#216-every-bounded-part-can-pass-with-exactly-the-original-fixed-classes) give a specific third fixed class under an unbounded return test. Every bounded version can preserve the original count. Curry's fixed-point combinator can still hit a protected answer.
 * [§§222–223](#222-the-exact-possible-first-arrival-times) give the possible first correction times and a decision under coverage of one full fibre even with the output labels unspecified.
 * [§§224–227](#224-reading-hidden-labels-in-a-common-theory) drop the return map at observably different hidden names. They give the exact code kernel and return condition in a theory equating the fixed pair, including a control with infinitely many false positives in one new class.
+* [§§228–230](#228-all-genuine-periodic-terms-in-a-class-of-the-enlarged-theory) count every genuine periodic state and code in one class of the enlarged theory. The count there can be any c.e. quotient size, including exactly two. Numerical inversion of an additional injection can reveal a hidden distinction.
+* [§§231–233](#231-the-difficulty-of-naming-exactly-two-answers) give a halting lower bound with exactly two classes guaranteed. A single such instance escapes any given effective family of sound distinctions. Distinct genuine returns from it would give a third original solution.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -11820,3 +11822,216 @@ Use finite projections to the differing entry for each β-inequality. Use R(q,t)
 To meet the collision hypothesis concretely, take C of [Binary spellings §§1–5](binary-spellings.md#1-rate-on-a-periodic-class), with the unique rate-at-most-one periodic class and infinitely many fixed classes specified in [Depth observations §5](depth-observations.md#5-why-this-family-of-tests-can-miss-a-difference). Here C = π₁ ∘ (E ∘ C) openly, with G the reverse composite. The open rotation argument there applies to (571). One seed step gives its fixed template with a single recursive hole, and the same open comparison applies at all n installed layers in a bounded additional number of parallel rounds. Thus π₁(S(t)) always has C-rate at most one. Since G-fixed points are in the image of E, S is constant for G. The resulting ≈ is consistent by §225.1. Alternatively if a C with exactly two classes existed, G would have exactly two too and the same control and consistency would follow immediately from a collision by finiteness. In neither case is counting the additional spellings in ≈ evidence for another β-fixed solution.
 
 An ordinary numerical classifier on the two-name promise can emit different normal numerals. Even composing its outputs externally with the code construction does not give a closed D in (650). The implication still needed is to force an observation whose **parameters** remain different in the generated theory, or another independent route to an F-fixed class. Merely putting both current solutions into the missed part by x ↦ N(q,x) respects their equation on the parameters and cannot do this.
+
+## 228. All genuine periodic terms in a class of the enlarged theory
+
+There is a converse to §227 on a promise of **actual** periodicity. The point here is to count every β-periodic term in one ≈-class, including candidates outside the images of both closed programs. Keep the assumptions of §225. The tag q and name x are arbitrary closed arguments, possibly unaccepted. Define a set of pairs of β-classes
+
+    A(q,x) = { (r,y) : R(r,y),  r ≈ q,  y ≈ x }.                             (651)
+
+Use [t] below for the ≈-class of t. Write Per_β(G) for all closed terms of positive period at G in **β alone**. All equalities between sets below are up to β. There are bijections
+
+    Per_β(U) ∩ [M(q,x)] = { M(r,y) : (r,y) in A(q,x) },
+    Per_β(Ω) ∩ [N(q,x)] = { N(r,y) : (r,y) in A(q,x) }.                     (652)
+
+Every point in either intersection is already β-fixed. C_Ω is a bijection from the first intersection to the second. In particular these are all missed answers of §208, not just terms related to such answers in a larger theory. We use the word “missed” with respect to the corresponding computable invariant choices on **all** operator names.
+
+### 228.1 Inspecting an arbitrary periodic state
+
+Take s ≈ M(q,x) with Uᵉ s = s in β for some e > 0. Criterion (649) first gives U M(q,x) ≈ M(q,x). Here and below when applying that criterion to a state one uses just the middle equivalence. By the finite view in (580), s must have a reduct
+
+    λv.v A P Z(v) v Q(v).
+
+A and P are the actual normal terms. The two holes may refer to v. The two traversals of §208.1 still give the canonical formula at the **first** step, with tag Q(s) and word R′(α,Q(s),s κ). They do not use the third field. Further updates preserve this canonical form. Thus s itself equals T_r(Ω w) for some closed r,w by β-periodicity. By projection and (644), r ≈ q and w ≈ W_x. From Uᵉ s = s, cancellation in β gives
+
+    J_rᵉ(w) = w                                                            (653)
+
+for the word update in (648).
+
+We explain why even a very long period in (653) cannot escape. The word display of §225.2 holds at w, by w ≈ W_x. Thus w is a finite prefix of cells terminating in an application of **possibly different** width-one halves. Open once. With A(l) of §225.2 the old right half B = A(l) now gives the tail B B = C_{l[B/r₀]}(B B), writing r₀ for its binder variable. Therefore after some finite prefix every letter is the same and every remaining suffix is this same tail. On the other hand (653) writes w as a word of length 2e on top of w, with a list of closed letters whose second, fourth and successive even entries are κ. Repeat this equation until one has passed the finite prefix. Cancellation of Ω and both arguments of each cell proves that **every one** of the repeated letters is κ. At a multiple of 2e beyond the finite prefix the suffix is both the stationary tail and w. In particular w = C_κ(w).
+
+The outer comparison in (653) now forces the last input word to be w, by cancelling C_κ. The last letter gives b(α,r,w) = κ. Since w is a zero, (579a) in β gives w = W_y for an accepted (r,y). By (640), y ≈ x. Thus s is M(r,y) as required. Conversely each listed M is β-fixed by (581) and belongs to the stipulated class by (642). The same proof at the first canonical state shows that if s ≈ M(q,x) is only **eventually** β-periodic, it reaches a listed M after at most one update. Indeed cancel (648) on the canonical part to return to the first canonical state, and use (649) from the eventual equality by cancellation in ≈. This extra assertion is not needed to count (652).
+
+A [temporary Lean test](../reviews/universal-dec20.md#targeted-lean-questions) verifies the stationary suffix inference for (653) with an arbitrary cancellative cell constructor. It assumes the finite prefix and constant tail display.
+
+### 228.2 Codes that were not supplied by the program
+
+Now let V₀ ≈ N(q,x) with Ωᵉ V₀ = V₀ in β, e > 0. The driver display of §225.2 holds at V₀. By opening it, V₀ = Ωʲ C_Ω(t) for some j ≥ 1 and some closed t. This is obtained from the square P by t = P(B), with no preceding inverse assumed. Cancel j prefixes to get Ωᵉ C_Ω(t) = C_Ω(t) in β. By (487)–(488) this means U^{i+e} t = Uⁱ t in β for some i. In detail Ωᵉ C_Ω(t) = C_Ω(t) = Ωᵉ C_Ω(Uᵉ t) by the return and (487), so cancel Ωᵉ before using (488).
+
+Independently (649) gives Ω N(q,x) ≈ N(q,x), hence C_Ω(t) ≈ N(q,x) by cancelling j prefixes in ≈. By (641) we have Uˡ t ≈ M(q,x) for all sufficiently large l. Take l ≥ i in that range and apply §228.1 to Uˡ t. It is an actual marked fixed state M(r,y). Now
+
+    V₀ = Ω^{j+l} C_Ω(Uˡ t) = N(r,y)                                         (654)
+
+in β since the right side is already β-fixed. The converse follows as for states. Injectivity in (652) is the β-injectivity in §208.1. Any eventual repetition at Ω also gives periodicity just by cancelling prefixes. This proves both full counts.
+
+### 228.3 The importance of the promise
+
+Even a β-periodic Y ≈ N(q,x) was not assumed to be a program output. The display and (654) are essential for the upper bound. Without β-periodicity the example of §227.2 gives infinitely many nonperiodic code spellings in one class even in a consistent theory. Conversely the bare word equation (653) without its width condition would admit longer presentations. For instance use the one-cell operator w ↦ C_κ(w). A two-cell half applied to itself has period two. It is not fixed, by the width comparison under the terminal binders. This control concerns the word inference, not a purported solution at the original state.
+
+## 229. A single fixed theory with every finite count inside a class
+
+One might hope that even a *single* class in (652) cannot have a finite nontrivial count, since every member of that intersection is missed. We give an unconditional counterexample. One proper c.e. λ-theory, one choice of lists and **the same** V(t,d) = t t (d I I) work throughout.
+
+For a uniform enumeration of all c.e. β-saturated sets of closed terms D_e there are computable tags qₑ and a fixed closed embedding L with the following property. For each e the two intersections
+
+    Per_β(U) ∩ [M(qₑ,L I)],           Per_β(Ω) ∩ [N(qₑ,L I)]                 (655)
+
+are exactly the respective images of D_e under
+
+    t ↦ M(qₑ,L t),                     t ↦ N(qₑ,L t).                        (656)
+
+Both operations are closed β-injections, including on raw terms. At fixed e there is an effective inverse on the corresponding promise, up to β. All answers in (655) are β-fixed and missed by every computable β-invariant choice of the corresponding kind. Thus both counts can be **zero, any positive integer or countably infinite**. In particular we get exactly two with actual separation and coverage in (655). This is a relative count inside an extra equivalence class, not the count of either whole operator.
+
+### 229.1 A closed β-injection constant in the new theory
+
+Use C of [Binary spellings §§1–5](binary-spellings.md#1-rate-on-a-periodic-class) as in §227.2, now directly, and choose two different C-fixed terms a,b. The rate argument there gives a collision at C. Fix ≈ generated by a = b. It is c.e., strictly larger than β and consistent by §225.1. No input set D_e has been chosen yet.
+
+For completeness use a separate ordinary [A123 classifier](finite-without-return.md#2-normal-generators) K with just the following prescribed links, for every two closed t,u. Use distinct normal numeral tags 0,1.
+
+    pair(0,t)  —  pair(1,triple(t,u,a)),
+    pair(0,u)  —  pair(1,triple(t,u,b)).
+    L(t) = K(pair(0,t)),       B(t,u,z) = K(pair(1,triple(t,u,z))).          (657)
+
+This simple use of extra links is related to [Relative contraction §1](relative-contraction.md#1-what-can-be-enforced-by-cancellation). The actual β-kernel is the least equivalence generated by β and these links. In β the two types of middle packet cannot meet, since a ≠ b. A packet using a can meet another one using a only at equal t,u by projection. The same holds for packets using b. Thus each middle packet belongs to just one input class, and L is a β-injection. Yet B(t,u,a) = L(t) and B(t,u,b) = L(u). Hence L t ≈ L u for all t,u by a ≈ b. We do **not** apply the empty-prescription cancellation of J to this restriction of K.
+
+### 229.2 Programming all the counts
+
+Take qₑ to be the Church numeral e. For the D_e enumerate the names printed by program e, checking closed syntax and closing under β by positive search. Prescribe (578a) with
+
+    R(q,y)  iff  q = qₑ and y = L t for some e and some t in D_e,             (658)
+
+up to β. This one instruction is c.e. We can retain (586) too. There is no computation deciding membership in D_e. The programs implementing J and ℒ now stay fixed for **all** e. The K in (657) is already given, not one of these two programs.
+
+Distinct qₑ stay distinct in ≈. Each L t is equivalent to L I. Thus the set (651) at (qₑ,L I) consists precisely of (qₑ,L t) for t in D_e. Apply (652). The inverse on a hit can search over all finite β proofs for a spelling of a preimage, using β-injectivity for uniqueness. The decision of §208.2 on the full fixed-pair promise also applies. After a successful marker test it recovers a tag which is a normal numeral up to β, so one can even decide which of these intersections contains the answer. No such decision for arbitrary closed inputs is used.
+
+For e listing the first n numerals this gives exactly n. For a program listing all closed terms the count is infinite. For e listing all solutions of any proposed F by β proofs it gives exactly the original count, in these restricted regions, with no bound or enumeration of inequivalent classes needed. By contrast the original Ω has infinitely many β-fixed solutions by (655) at the infinite index alone. The very same holds for U.
+
+### 229.3 Why this does not return the answers
+
+Even with a proposed finite exhaustive pair X,Y for F, the embedding (656) has no closed inverse on those two inputs. The map t ↦ M(qₑ,L t) uses its argument only through J(L t) in the two halves of W. Thus a closed inverse would give a guarded operation fixing X,Y. The same applies to the code by composition with C_Ω. This would contradict joint contraction without any assumption about the number of F solutions. There is an effective inverse, which is an operation on names.
+
+Also no single closed operation can have as its **whole** fixed set the finite list of two or more terms at a given tag in (655). For the states this follows by §208.3, the tag being normal. For the codes use the corresponding code test of §§196–197 with the extra normal child of §208.3. We can have finite exhaustion within the class because its definition uses a separate relation. Neither having every member missed by choices nor being able to decide the region on the fixed-pair promise eliminates that restriction.
+
+
+## 230. Using the numerical state inverse in a comparison
+
+Here is a limit on building the desired closed observation program by program. It covers the **numerical** inverse itself, under a specific restriction on its further use. It also gives a two-input control exactly at that restriction.
+
+Use the theory generated by a proposed pair X = Y of F solutions. Consider the [fixed-pair promise](#2082-decision-on-the-full-fixed-pair-promise). For two inputs (g,V₀),(h,V₁) on the promise, assume g ≈ h and V₀ ≈ V₁. If there is a collision at F, the marker test of §208.2 gives the **same bit** on both. On positive replies, the inverse gives pairs of raw names related coordinatewise by ≈. Indeed a hit forces g = Ω, hence h = Ω by §225.1. Now apply the **upper bound** in (652) to V₁. Use symmetry for the other direction. The same holds for the state test at g = Ω. This implication even works on periodic pairs whenever the two marker predicates are given, without claiming their decidability on that broader domain.
+
+Consequently take a common finite program on an F solution. It may do any of the following.
+
+* Use closed λ-operations on the current registers.
+* Ask the fixed-pair marker test, guaranteed to be on its promise on both computations. Branch on the bit. On a hit, retain either or both names supplied by the numerical inverse, with arbitrary spellings.
+* Observe a normal form when promised to exist, including reading a numeral, and branch or compute further common instructions on this result.
+
+Different queries can use different lists (578a),(586). They are chosen from the **common** discrete data. No arbitrary inspection of the spellings is included. Each computation need only terminate at X,Y. The transcripts of discrete replies must agree or (571) is a closed injection into S(F). Indeed induction preserves ≈ at the registers. Closed operations respect it, the previous paragraph covers the marker operations and a normal form has only its β-class. The same argument applies to programs with loops, by following the terminating computations. This gives another test of actual infinitude for #152. Unlike §169 we do not need a closed program returning the raw names on the table.
+
+### 230.1 One more numerical inverse can separate the two terms
+
+In §229 take the index e for exactly the two normal forms I and K₀ = λx y.x. The one closed operation
+
+    z ↦ N(qₑ,B(I,K₀,z))                                                     (659)
+
+takes a,b to the two distinct β-fixed codes of (655), respectively. Both outputs are in one ≈-class. Both are missed. The numerical inverse of §208.2 returns L I and L K₀ in the second position, still ≈-equal. But the extra partial computable inverse of **L** on its image gives I and K₀ up to β. Search for a preimage by positive proof and normalize that preimage on this two-input promise. This separates the actual a,b. Neither the marker test alone nor branching on the normal forms of the available registers could do that, by §230 and the collision at C.
+
+The construction even works starting with **any** two different F-fixed a,b under the collision hypothesis, including a hypothetical exhaustive pair. Use these two in (657) and take ≈ generated by their equation. It is not necessary to know how to discriminate them by a λ-term. The closed program (659) gives the two specified marked answers anyway. If a,b exhaust the original solutions it gives a closed bijection of that row with the two marked solutions in this class. Its inverse exists on names. There is no closed inverse there, since (659) is guarded as a function of z through J(B(I,K₀,z)). More generally, if any common operation on these two codes reaches **different actual F-fixed solutions**, even after different numbers of F steps, a third F class exists. Use the larger number of steps. A return to a,b in either order would violate joint contraction, so at least one of the outputs is new.
+
+Thus an extra computable inverse of a closed β-injection can turn permitted intermediate names into different bits without forcing an injection by (571). There is no conflict with (642). That formula preserves the equality on L I,L K₀, and not cancellation at the extra L. This distinction already occurs at the one fixed theory of §229. It does not answer whether finite exhaustion forces a return to the **original** F.
+
+
+## 231. The difficulty of naming exactly two answers
+
+The input here is a **single index e** with the promise that (655) contains exactly two β-classes in each intersection. Use either intersection, with the other one available by the correspondences of §229. We study uniform algorithms. No special spelling of the index as a λ-term is required. We can supply the number e itself.
+
+For any oracle O the following abilities on this promise are equivalent.
+
+1. With O one can produce a finite list consisting of genuine members and containing a name for every class. Repeated entries, even β-equivalent spellings, are allowed.
+2. With O one can give two inequivalent names.
+3. With O one can compute a nonconstant β-invariant bit on those answers given e and a name. The computation can be partial away from the promise.
+4. With O one can supply the index of an **ordinary** partial computable invariant bit on the entire promise P of fixed pairs, separating the two corresponding codes at Ω.
+5. O computes the halting problem.
+
+In particular, for each separate e there **is** such an ordinary bit. There is no ordinary uniform algorithm even for the first task. In §177 one was given different representatives and asked to extend a decision elsewhere. Here even on the two classes themselves, guaranteed to be exhaustive in (655), there is an obstruction.
+
+### 231.1 Keeping the count exactly two in both outcomes
+
+Fix I and K₀ = λx y.x. For a program n construct wₙ by [waiting](../research/approaches/A019.md#a-general-waiting-argument) for it to halt on empty input, returning I on success. On failure it is a zero, with no abstraction reduct. Print an index e(n) for the following list, without waiting to learn the outcome.
+
+    Print I and wₙ immediately. If n halts also print K₀.                      (660)
+
+If n runs forever the two classes are I and wₙ. If it halts they are I and K₀. In particular with Hₑ denoting **either** operation (656), the terms
+
+    Aₙ = H_{e(n)}(I),             Bₙ = H_{e(n)}(wₙ)                           (661)
+
+are always genuine fixed answers in the indicated intersection. We have
+
+    Aₙ = Bₙ    iff    n halts.                                               (662)
+
+Only β is used in this comparison. The ≈-class is already common to the entire intersection. Positive proofs of both memberships can also be supplied uniformly. Use the first two prints, the forward implication from membership in (658) to actual fixedness and the equivalences of (657), or search for the resulting proofs. Neither membership needs a timeout. So equality of even these specified genuine answers is complete for c.e. predicates by many-one reduction. General equality is c.e. by proof search.
+
+### 231.2 Proof of the equivalences
+
+Given a list as in 1 on e(n), run n and in parallel search for proofs that every entry agrees either with Aₙ or with Bₙ. In the nonhalting case the search succeeds. In the halting case the list must include the other genuine class and that search cannot succeed. Thus 1 gives 5. The same implication from 3 uses just comparison of the two bits at (661), and 2 gives 1. This proof survives supplying (661) as additional data, **without** an inequality promise on those two names.
+
+Given 5, enumerate the prints in (658) and test β-equality with the first by the oracle. On this promise the procedure finds two distinct names and gives 2. To obtain 4 hard-code their codes, including the tag. Run §208.2 on the promised input. Reject a miss or a different numeral. In the right region exactly one of the two equality searches on the codes succeeds. This algorithm needs no oracle once the two constants have been chosen. For 4 to give 3, at a state t in the intersection apply the bit to (Ω,C_Ω(t)). For codes just use the code itself. This completes the proof.
+
+The full-promise version for states is equally available. On a promised (g,t) with U_g(t) = t use (g,C_g(t)), which is in P by (487). At Ω this gives exactly the desired two-way test. None of these algorithms tests membership of an arbitrary closed term in the fixed set of Ω.
+
+
+## 232. One exact pair escaping an entire effective family of distinctions
+
+Fix any c.e. relation W(e,c,d) on triples of an index and two closed terms. At every e with exactly two classes in the chosen intersection of (655), require only
+
+    c,d in the intersection and W(e,c,d)    imply    c ≠ d in β.              (663)
+
+From an index for W one can effectively construct an e with exactly two classes there, and two names that exhaust them and are different. **No ordered pair of any spellings of these two answers belongs to W at e.** The conclusion concerns one instance even if the tests use the given e. One can include tests about both intersections by taking the union after translation on the respective images.
+
+Use the [program fixed point](equivariant-numberings.md#1-setting) to choose n whose empty-input computation searches for a W(e(n),c,d) hit with c,d equal in either order to (661). Test the two matches by β proofs. All texts including e(n),Aₙ,Bₙ are computed from the index n without running n. The numerical fixed point needs equality of the computations, not syntactic equality of program texts. On a hit n halts. But (660) keeps **exactly two** even then, and (662) contradicts (663). Hence n never halts, the two names exhaust and no hit is possible. In particular W need not be β-saturated.
+
+One may grant the numerical parameter n itself as part of the test information on the subfamily (660), using W(n,c,d) and (663) there. A finite list of proposed additional data computable for all n also costs nothing. By contrast, soundness restricted to the case where (661) are **different** would not suffice. The relation that always reports different on the exact ordered spelling (661) is a counterexample to such a change.
+
+### 232.1 What the tests can do
+
+In particular no uniformly c.e. family of partial invariant bits on the promised intersections separates every such pair, even allowing **any** one member to suffice at each index. A partial member must agree on β-equal inputs whenever both computations terminate there. Enumerate conflicting outputs of one member on the two names. This is a W as in (663). One can include full-promise bits on pairs evaluated at the corresponding pairs with Ω. Each separate instance still admits an ordinary full-promise bit by §231. The set of all sound programs was not supplied as a c.e. family.
+
+For a second application take any c.e. set D of pairs of provably or otherwise known β-inequivalent closed terms. Only their actual inequality matters. Use a W reporting success if some common closed λ-term maps two tuples of inputs from {c,d} to two ends of a pair in D, up to β and in either order. The two tuples must have the same finite arity. Include every such arity, any simultaneous use of both representations by closed maps from the states, and any extra common closed arguments. The search is c.e. A hit when c = d would identify the ends. One can even start before **either** operation (656), using the raw terms I,wₙ in the search with parameter n. Equivalently search for preimages at the given e, relying on the β-injections. The proof of (663) is unchanged.
+
+This is stronger than failure of a specified inverse. For one e the entire family of closed operations, even chosen **after** e is known, fails to give any of the listed distinctions. It does not say that the two inputs are equal. W cannot contain every true distinction. For example D containing just the resulting pair would distinguish by identity, but the pair was constructed in dependence on D.
+
+### 232.2 More than two
+
+For any given k ≥ 2 the assertion holds with exactly k classes, avoiding W on every pair simultaneously. Change (663) to the exact k promise. Use a single wait pₙ returning λz.I on a halt and otherwise a zero. Initially print pₙ t₁,…,pₙ tₖ for k distinct normal numerals tᵢ. On a halt also print k−1 different normal terms other than I. In the nonhalting case the initial terms are distinct by cancellation at a zero. In the halting case the initial terms all equal I and the backups give precisely k. Trigger the halt on any reported distinction among the initial terms after encoding, including matches by proof as before. This extension also permits simultaneous tests of the two intersections. In particular no class-count oracle on this promised family can replace the missing selection in §231 simply by announcing the count.
+
+
+## 233. An exact-two return test at the original operator
+
+Let F be any closed operator with two different known fixed answers a,b. No collision or exhaustion assumption is needed. Take D = {(a,b)} in §232.1 and choose the two **states** for its conclusion. Write s,t for the resulting names and c,d for their codes at Ω. Thus all four are actual fixed points at their respective operators. In the two restricted regions all β-periodic points are exhausted by these pairs. The two states are missed by every computable invariant choice of states, and likewise for the codes and choices on operators.
+
+For these particular names the following implication holds. Suppose a common closed operation H, with any finite arity, gives on two tuples from the states and codes (same kind per slot) outputs x,y such that
+
+    Fⁱ x = X,          Fʲ y = Y,          F X = X,        F Y = Y,    X ≠ Y. (664)
+
+Here i,j may be different nonnegative integers. **Then one of X,Y is outside {a,b}.** Indeed compose with the common larger iterate of F. Rewrite code inputs as C_Ω applied to state inputs. If both answers were old this would be a forbidden hit in §232.1. In particular with X = a one has named a specific third answer Y. One may use the same test on the raw preimages, as explained there.
+
+If a,b exhaust, every such common program whose two outputs both eventually become F-fixed gives **the same** answer on those two tuples after settlement. Even if allowed fresh programs on every new instance, the assertion
+
+> Every exact-two instance (655) admits some common closed operation with two distinct settled F-answers on two input tuples.
+
+would force infinitely many actual F-fixed classes. For any proposed finite exhaustive list use as D all its pairs of different classes, and repeat the proof. Only this last implication uses the possibility of finite exhaustion. The list is used in a proof by contradiction. There is no need to extract a list from F.
+
+### 233.1 If a return is effective
+
+There is a separate effective conclusion even for an operation on **names**. Suppose a partial computable map given n and a member of the chosen intersection of (660) returns a term eventually reaching an F-fixed answer. Require the resulting class to be well defined on β-classes there and to separate the two classes, for every n. No settlement time need be provided. Search at all depths for a proof of fixedness and take the first success. Any two successes give equal answers since the earlier depth is already fixed. On (661) this produces a computable pair Xₙ,Yₙ of genuine F solutions satisfying
+
+    Xₙ = Yₙ    iff    n halts.                                               (665)
+
+In particular equality on genuine F solutions is complete for c.e. predicates. It could not be decided even on that promise, whereas finite exhaustion gives precisely such a decision by comparing both terms with a finite hard-coded list by positive proofs.
+
+More explicitly, given **any** c.e. list D of true inequalities, program n to halt on a proof that Xₙ,Yₙ match an entry in either order. Here the computation of Xₙ,Yₙ is included in the search. It finishes because the original promise holds regardless of how n behaves. If n halts the match contradicts (665). So we effectively have a different pair outside D. Starting with an empty list and adding each new pair gives a computable sequence of genuine unequal pairs, with no repetition even up to order and β. This on its own does not assert pairwise inequality of all individual entries in different pairs. If Xₙ is always a designated a, use D containing its pairs with all other names so far. The second entries then give an effective sequence of individually new answers.
+
+### 233.2 Controls on the missing implication
+
+For F = I the common identity on the states supplies (664), and the program on names in §233.1 exists. More generally a closed β-injection of all terms into genuine F answers suffices by composition. The implications thus apply on actual infinite examples. The **constant** return a always succeeds at fixedness yet supplies no distinction. With two given F solutions a,b one can assign a,b separately by positive proof search on any supplied two different exhaustive representatives. This is a numerical operation with those representatives as advice. It need not be a common closed operation. For the very pair constructed here **no** common closed operation makes this assignment, even after finite settlement and even when given the representatives as common extra arguments.
+
+The proof supplies an exact pair for the test, not the successful H in (664). A pair of periodic answers of period greater than one is insufficient. Neither the decision of §208.2 nor a computable bit chosen separately for this index supplies the missing fixedness and distinction. The unbounded question for F remains open in this argument.
