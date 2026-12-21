@@ -65,8 +65,11 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§170–172](#170-closing-the-marker-feedback-on-a-state) force extra solutions from one form of state feedback and constrain any operator fixing a missed code.
 * [§§173–176](#173-protecting-two-different-payloads-at-the-same-word) protect two payloads with the same word and tag. Any operator fixing both final codes is a power of Ω on an open input. Even before coding, fixing both states forces infinitely many fixed states.
 * [§§177–179](#177-two-names-supplied-in-advance) give two distinct names with individual singleton tests but no uniform extension to one more state. A uniform return to the original row would force a third genuine solution.
+* [§§180–183](#180-a-single-marked-state-test-for-arbitrary-positive-evidence) impose any c.e. saturated predicate as the exact return condition on raw inputs. They give a test by two positive proofs and a simultaneous obstruction under finite exhaustion.
+* [§§184–185](#184-one-clean-equation-for-all-proposed-returns) count at least d+2 genuine classes after d successful comparisons. The two-state version needs only partial programs with separate settlement times.
+* [§§186–188](#186-even-one-hit-after-two-steps) exclude even one special code from the second image of a finite nontrivial operator, test rotations and give a separate obstruction at the states.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -9526,3 +9529,340 @@ If the first line gives just eventual repetition, and the second applies to entr
 Thus there are two concrete ways of breaking the return rule. Numerical recognition of the individual marked states has the wrong uniformity. Positive period has the wrong fixedness guarantee. These examples do not use a finite nontrivial target.
 
 **Next test for #152.** At m = 3 can one use the actual fixed equations at a,b to meet just the first line of §179.2, with a proof of the second implication conditional on a supplied equality? The two-name race by itself blocks on the third state at a nonstopping index. A successful construction would have to provide settlement in precisely that case. No return at a general F, or proof of its impossibility, is claimed.
+
+## 180. A single marked state test for arbitrary positive evidence
+
+There is a way to remove the closed-decoder obstruction **at the states**, while keeping the missed-state and full-pair results. It also lets us prescribe exactly which raw inputs yield fixed states. The prescription can use any computably enumerable (c.e.) predicate stable under β. This is a different construction from §173.
+
+Use an effective numbering of c.e. lists of closed terms. Let Wₑ consist of all closed terms equal in β to something in list e. Empty lists, lists containing divergent terms and lists equal to the whole universe are allowed. Use Church numerals written ē. Take V in (487) once for all.
+
+**Theorem for review.** There is one closed state constructor S and one code constructor Z with
+
+    Sₑ(x) = S ⟨ē,x⟩,              Zₑ(x) = C_Ω(Sₑ(x)).                     (518)
+
+The following hold for every e and every closed x.
+
+* There is a common **closed** projection of ⟨ē,x⟩ from Sₑ(x). Equality of the codes also recovers the index and the β-class of x on all raw inputs.
+* For every m > 0 either indicated return is equivalent to membership.
+
+      U_Ωᵐ(Sₑ(x)) = Sₑ(x)     iff    x ∈ Wₑ    iff    Ωᵐ Zₑ(x) = Zₑ(x).  (519)
+
+  Off membership neither starting point has even an eventual repetition.
+* The region consisting of exactly (Ω,Zₑ(x)) for x in Wₑ, with **any e**, has one invariant decision on all P. On a hit it returns e and a name for x up to β. There is also such a decision at the states on the whole U_Ω-fixed promise. Every positive entry is missed by all the respective computable invariant choices of §165.
+
+All of (518) use a single outer tree and w₁, as well as a single additional word independent of the index. This gives independent control over the *promise* imposed on a raw argument. For instance one may use the terms fixed by F, those terms plus one extra specified term, or a list of exactly two old solutions, without changing either V or S.
+
+### 180.1 The test inside the tag
+
+Use the [fixed tester value](exceptional-row.md#which-family-would-suffice) from [Joint images §2](joint-images.md#2-one-exceptional-equivalence-class) and [C021](../research/claims/C021.md). Write κ for that value. It is independent of the predicate. In particular we may first form
+
+    D = λr.[κ] (r r),                    w* = D D = [κ]w*.
+
+Choose one closed q satisfying on all closed v,w
+
+    q v w = κ   iff   w = w* and ∃ e,x, v = ⟨ē,x⟩ and x ∈ Wₑ.            (520)
+
+This is a c.e. saturated condition by enumeration and conversion proofs. For clarity, first realize the whole predicate as agreement of two programs on a pair. Apply the fixed one-block classifier for agreement of the two projections to their pair of outputs. Its value at ⟨I,I⟩ is κ. In particular (520) requires neither a test of κ inside a λ-term nor circular access to the code of q.
+
+Use a short version of the [width selection of Splitting heads §5](splitting-heads.md#5-which-orbits-can-be-selected), retaining the input on a separate coordinate. Define
+
+    T(y) = ⟨L y, [κ,q (L y) (R y)] (R y)⟩,           Q(v) = ⟨v,w*⟩.
+    S v = sᵣ(w₁,Q(v)),                             r a tree for T.        (521)
+
+On actual pairs T is injective. Just project the first field and take two tail projections of the second. Its outputs are always pairs. For y = Q(v), a return after any positive number of steps requires every added pair of letters to be κ,κ by projection along w*. Even the **first** added pair thus gives (520). Conversely membership gives one-step return. By injectivity on pairs this proves the corresponding equivalence also for eventual repetition. No cancellation is implied on unpaired raw inputs of T.
+
+The state equation follows by (489) since the word w₁ is stationary. For codes, by (488) equality agrees with eventual meeting under T at the same time. On pair inputs cancel the intervening T steps. Moreover C_Ω(s) = Ωᵐ C_Ω(U_Ωᵐ s). Cancel Ωᵐ to compare a positive return at a code to equality of two codes. An eventual repetition of Ω cancels to a return since Ω is a zero. This proves (519), injectivity and the off-promise assertions. For the closed projection from states use L of the second field of the third operand, namely L(R(S v (λa b c.c))).
+
+### 180.2 Decision on every spelling
+
+On P use (486) for the single T and recover an actual T-fixed y on a hit. It has the form ⟨v,w⟩ with w = [κ,q v w]w. Apply the word decision to this length-two return. Accept just width one. It gives R w = w, hence q v w = κ and, by (520), w = w* and the promised pair v. Conversely w* has width one by its own half, so every displayed input is accepted. Search for the two components of v with the membership proof. Numeral normal forms and projection give uniqueness. This step uses **no** test for equality of an arbitrary letter to the nonnormal κ. The requirement on w itself in (520) permits that simplification. Without it width one can have infinitely many solutions for the same v by [Splitting heads §6](splitting-heads.md#6-what-no-choice-of-letters-can-remove).
+
+On an arbitrary fixed state use the code first. By (488) equality of such codes implies equality of the original fixed states. The misses follow from §165. On the controlled region, every uniform partial computable invariant of the promised (e,x) extends to P by the decision and inverse, with a default outside. Conversely restrict along (518). In particular a pair-specific constant e in this observation is quite different from an invariant choice of an index for each β-class of operators.
+
+The temporary check of the word implication in (519) is in [the author checks, question 54](../reviews/universal-dec20.md#targeted-lean-questions). It uses the two projections, the loop equation and (520) as hypotheses.
+
+### 180.3 The rest of the same tag
+
+At the fixed word w₁ every T-fixed payload gives another U_Ω-fixed state with the same tag. For every closed v there is a fixed payload with first component v. Take a fixed point w of w ↦ [κ,q v w]w. For each v the prefix construction in [Splitting heads §6](splitting-heads.md#6-what-no-choice-of-letters-can-remove) even gives injections into width-two solutions and solutions with no display. All these fail the decision of §180.2. They remain distinct after coding. Thus even a closed projection covering exactly two recognized answers does not give a two-element count. In fact this same projection on **all** fixed states of the tag covers every raw input.
+
+
+## 181. A third state with a genuine closed readout
+
+In §177 a stronger obstacle prevented a closed program from even giving two specified different outputs at the endpoints. That obstacle can now be removed. Moreover we can test the return on a **whole history** with no issue about how many moves must first be undone.
+
+### 181.1 Any pair of fixed classes
+
+Fix F and two different fixed points a,b. Take a program index e with two possible events as in §177, now asking that event 0 select a and event 1 select b. Construct a computable sequence hₑ,ⱼ of closed terms with
+
+    F hₑ,ⱼ₊₁ = hₑ,ⱼ     for all j ≥ 0,
+    hₑ,ⱼ = a on event 0,                   hₑ,ⱼ = b on event 1.             (522)
+
+At stage j check the first j steps for an event. On a hit give its answer. Otherwise give F applied to the next stage. This is the bounded command construction of [§48.2](#482-the-construction), or a single λ-recursion on Church numerals with the fixed F,a,b installed. If the event occurs, all earlier values agree by fixedness. If neither event occurs, the first equation holds by construction. We assume no ability to test divergence.
+
+For any j use index n for the three-element list of **texts** a,b,hₑ,ⱼ, with their β-closures implicit. Write
+
+    A = Sₙ(a),             B = Sₙ(b),             C = Sₙ(hₑ,ⱼ).             (523)
+
+These are U_Ω-fixed for one and the same V. At the second projection of the closed readout in §180 we have exactly a,b,hₑ,ⱼ, even at C on divergence. A and B have **genuine** F-fixed readouts. At C the readout has predecessors to every depth by (522). Each of the at most three state classes individually admits a singleton decision on all fixed states, and likewise for the corresponding codes on P. Indeed fix the true partition of the three positions by equality. Use the universal decision and index, then race the three proof searches and return the block of any success. This is a separate algorithm for each fixed partition. It does not determine the partition from e.
+
+In contrast to §177 the least applicative congruence generated by both C = A and C = B identifies a,b immediately, by **closed projection**. We use theories on closed terms containing β. In any such theory C = A is equivalent to hₑ,ⱼ = a and similarly for B. These are statements about the **states**. On the final codes the numerical inverse alone would not justify an inference in the theory.
+
+### 181.2 A direct adverse test under finite exhaustion
+
+Given any known finite set D of pairwise distinct F solutions including a,b, compute one index e that monitors **all j and all forward steps** for a hit of any Fⁱ hₑ,ⱼ in D. Return the bit of the opposite endpoint, taking event 0 if the hit differs from a and 1 if the hit is a. This program can obtain its own index, hence the finite terms of (522). It only tests positive β proofs. Neither event can occur since it would contradict the very hit. Thus no such iterate belongs to D. In particular with a finite exhaustion **none of these readouts ever settles**. The states are still actual fixed states, including at the third entry. The three classes in (523) are then all distinct. Without exhaustion an actual settlement anywhere here would already give a new F solution.
+
+The failure of uniform extension remains true with this closed readout. A uniform algorithm giving any β-invariant labels at the three states and separating the first two for every e at j = 0 could compute its labels at A and C. Return event 1 if they agree and 0 otherwise, at the program's own index. This contradicts (522). The same holds for the codes and even if A and B happen to be classified by different known proofs at F. More generally one may first wait for outputs at **some** j together with sound settlement or separation certificates. The reply in (522) works simultaneously for every j.
+
+## 182. Two separate positive comparisons
+
+The [two-output strengthening of §179](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7912642470) reduces the requirement for infinitude. It suffices to compare two settled F values. The third input need not have an independently specified label, and distinct returned classes need not be recognizable in advance. Here is a sufficient test on (523) in which agreement and disagreement can have **independent proofs**. There need not be a common program on the marked states.
+
+For actual β statements write = as usual. Write Σ ⊢ s = t for a finite proof in the least applicative congruence with additional closed equations Σ. A finite list in a premise can use states (523) at different j with their respective indices. Write Σ₀(e) for all equations C = A at these positions and Σ₁(e) for all C = B. Each set is uniformly c.e. One may use an arbitrary fixed c.e. family of ground inference rules valid in β, with finite premises. The claims below use **soundness on true premises**. The rules need not be sound in arbitrary larger theories.
+
+**Sufficient condition.** For every e with neither event suppose there are closed u,v with actual F-fixed iterates x,y, and proofs
+
+    Σ₀(e) ⊢ x = y,               Σ₁(e), x = y ⊢ a = b.                    (524)
+
+Here a,b are the two fixed solutions of §181, chosen before e. They need not be x,y. More generally the last conclusion can be an equation between the endpoints of any difference certified by a fixed c.e. test. The derivation then has a false conclusion under that certificate. Then equality on certified F solutions is many-one complete for c.e. sets. In particular F has infinitely many genuine fixed classes.
+
+**Proof.** Search simultaneously for the terms, settling proofs, two separate derivations and any required certificate of distinct targets. Every test is positive. If event 0 occurs any success gives x = y in β. If event 1 occurs a success forces x ≠ y, since all the second premises except the hypothetical equality already hold. These facts apply even to a proof printed before an event. The program waiting for the proofs never has to establish a negative β judgment.
+
+Given a halting query n, program e on its own index to await the first such success. Then return 0 on halting of n, remembering earlier halting, or 1 on a proof of x = y, giving halting priority on a tie. Success must occur since otherwise there is no event. Event 1 is impossible. Thus x = y exactly on halting of n. Output these two actual certified terms by the same deterministic search. This is a many-one reduction, and the equality problem is c.e. At finite count one could decide it by comparing both terms with all members of a fixed exhaustive list.
+
+More directly, given a finite collection of earlier **different unordered pairs**, wait first for the proofs as above. Command 1 at equality of x,y and 0 on matching one of the earlier pairs in either order. The first is impossible by the second proof in (524). The other is impossible by the first proof. Thus this algorithm grows a list of different unordered pairs without testing inequality. Two pairs already give at least three genuine classes. This alone does not choose a computable infinite sequence of pairwise inequivalent *single* solutions.
+
+### 182.1 How little of the actual equations is used
+
+As one special case take closed L,R with L C and R C settling to x,y and L A = R A. A common later power of F witnesses the first derivation. No settlement at A is required. If L B and R B settle to distinct members of a known list, use any certified edge of this list as the contradiction in the second derivation. Thus (524) includes the [two-program test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7912695072) in this setting. The two derivations can also involve different directions of rewriting, different numbers of inputs, and different depths of (522).
+
+There is an immediate negative test. If the union of the premises admits a congruence respecting the rules and retaining a ≠ b, (524) is impossible, irrespective of how many genuine fixed classes one has. The protected example of §177 can enforce just such a union for the pure congruence rules. Include a search for a proof of a = b from Aₑ = Bₑ = Cₑ in the common stop, using a distinct protected pair a,b. On a hit both guards stop, hence the three coalesce in β. This contradicts the certified difference. Use the same numerical self-reference as there to print the searched state syntax. Thus that search never wins. The two private event implications are unchanged. This **particular** obstruction disappears in (523), since the combined assumptions already imply a = b. But the first proof in (524) must finish with an equality between *actual* F solutions, not arbitrary intermediate terms in that combined derivation.
+
+### 182.2 Sharpness on an elementary infinite target
+
+Take F = I, a = I and b = K. For any e put x = a and y = hₑ,₀. Both are already fixed. The first conclusion follows by reading C = A and the second by reading C = B and using x = y. This tests the orientations in (524) without having to predict a single halt. More generally one can replace I by any target having two compatible actual returns, but a complete backward history alone would give only the two premise implications and leave settlement unproved.
+
+
+## 183. One array on which all the proposed comparisons have to fail
+
+Here is a limit of the two-output test. It concerns a **single computable array** of actual marked states. Both the witnesses and the programs doing the comparison can be chosen **after** the array, and one need not recognize the different outputs. It uses the [oracle argument of Choice orbits §§4–5](choice-orbits.md#4-an-exact-boundary-for-oracle-searches). The points here are to put unrestricted inputs and entire histories together on one computable list, to keep auxiliary rules and to test agreement even without settlement on the agreement side.
+
+Let E be β-equality on **certified** F solutions. Use codes of terms with their finite fixedness proofs, mapping an ill-formed code to a standard fixed point with proof. E is c.e. Suppose E is Turing incomplete, in particular if there are finitely many classes. Fix any c.e. rules as in §182 and any uniformly computable list of F-histories tᵏ, so F tᵏⱼ₊₁ = tᵏⱼ for every k,j. Include all periodic ones, by enumeration of closed terms with return proofs and rotation. No requirement of distinct entries or recognition of their periods is made.
+
+**Claim.** There is a computable array pᵢ,hᵢⱼ of closed terms such that
+
+1. The pᵢ are pairwise inequivalent zeros with cofinal reducts having no proper closed zero. F hᵢ,ⱼ₊₁ = hᵢⱼ for all i,j.
+2. For **any** choices of raw closed rᵢ and numbers kᵢ, no two actually different F solutions become equal by the allowed rules, β and congruence with
+
+       pᵢ = rᵢ,                    hᵢⱼ = t^(kᵢ)ⱼ        for all i,j.         (525)
+
+The choices need not be computable. The right sides are literal terms and may contain the array itself. Each assertion uses **one** choice per position or history. In particular it does not permit making a single pᵢ equal to both endpoints of a difference. All constructions are in the original syntax. We do not decide existence of a safe array uniformly in F.
+
+### 183.1 Why a single machine suffices
+
+For each e prepare a candidate array effectively. Its common command is the output of φₑ(e), decoded as finite tables i ↦ rᵢ and i ↦ kᵢ. Use an arbitrary computable total decoding with a computable encoding, filling missing entries by I and a fixed history. Use the [clean waits](binder-return.md#a-waiting-program-with-a-specified-failure-path) for the pᵢ. Race the command against the first proof of β-equality of two pᵢ at different indices. In the latter case give **all** pᵢ their own distinct numerals. This deterministic race uses program self-reference on the finite texts. The latter case cannot win. Thus on divergence the pᵢ are as claimed.
+
+At hᵢⱼ check the command for j steps. If seen, give t^(kᵢ)ⱼ, otherwise give F hᵢ,ⱼ₊₁. These are instructions returning syntax, as in §181. On convergence **all** commanded equations hold in β since every earlier position follows by the history law. On divergence the history law still holds. The commands do not query E.
+
+Suppose every divergent index fails. Compute d(e) with oracle E by racing
+
+* φₑ(e) giving v, in which case output v+1,
+* a finite proof of equality between two certified solutions **unequal according to E**, using one finite pair of tables in (525), in which case output a command for those tables.
+
+All on the second side except the inequality question is a positive search. A proof from infinite assignments has finite support. Thus d is total. If the second answer ever agrees with φₑ(e), all its premises are already true in β, contradicting the tested inequality. This includes proofs found before convergence. So d is diagonally noncomputable, i.e. d(e) differs from φₑ(e) whenever that exists. By [the short completeness argument](choice-orbits.md#5-what-a-successful-return-would-imply), E would be Turing complete. A divergent e as required exists.
+
+Under a given correct finite exhaustion there is a direct version. Have the command search for a proof equating two different members of the list and give its own witnessing tables on success, using its own index. It can never return. This version works also for any fixed c.e. set of true differences in place of the differences on the list. Existence of a history **outside** the chosen computable family is not a license to include it in the substitutions.
+
+### 183.2 What happens at a new marked input
+
+One can take n indexing all raw inputs and prefix both sides of any of (525) with Sₙ. Or for any particular comparison take an index listing exactly the finitely many input terms and their alternative readings. The same index must be used on both sides of each equation. By §180 these are equations of actual missed states, equivalent to the original equations by projection and congruence. In the finite-list version there is again an individual decision for every singleton involved. The array of states using one fixed all-input index is computable.
+
+Write z for any finite tuple of these inputs and z′ for a permitted replacement. Let L,R be arbitrary closed programs on that tuple. Suppose L z and R z settle under F to x,y respectively.
+
+* If L z′ = R z′ then x = y, **even if neither program settles at z′**. Apply a common sufficient power to that agreement and use (525).
+* At any other permitted replacement z″ at which L and R settle to x′,y′ we have x′ = x and y′ = y, by the same argument separately with the second set of equations. Hence the previous agreement excludes different settled answers here.
+
+The first item holds for an arbitrary derivation of x = y by the first assignment. When x = y is true in β the second assignment cannot use it to identify any two actually different solutions. So the two-proof comparison itself fails on this array, even if the inequalities used are picked without any computable test. In particular to use the sufficient test from §182 on a finite candidate one would have to break this conclusion on the appropriate rows. The comparison result is an obstruction under the stated hypothesis, not a way of deducing that hypothesis.
+
+For a concrete consequence with just a ≠ b fixed by F, use the direct version protecting only their difference. No hᵢⱼ or pᵢ can equal an iterate of a or b. At a finite exhaustion the version protecting the whole list excludes settlement anywhere on these histories or at the raw waits. The substitutions to constant a and b give this at once, also after any common forward shift. Conversely any proof forcing agreement of **different** actual solutions under one of (525), for every such unrestricted array with the stated history and zero properties, would imply Turing completeness. It would not need to prescribe the pair in advance.
+
+## 184. One clean equation for all proposed returns
+
+Can we remove the dependence on a preselected list of different answers? We will use **one** closed β-injection D independent of F. It lets us compare all possible returns at once, including partial ones, and count the actual fixed classes needed to sustain them. We give an extra way to test this on an ordinary pair of clean waits. The β-contraction itself has antecedents in [A149](congruence-feedback.md#2-extra-links-that-pay-for-themselves) and [simultaneous contraction](contractive-tails.md#1-contracting-all-the-lists-together).
+
+Fix any c.e. family of ground inference rules with finite premises sound in β as in §182. Write Θ(R) for closure of a set of equations R under these rules, β and closed applicative congruence. A statement that a pair is in Θ means its **equation** is provable. Every membership has finite support. In this section the rules are fixed **before** D. For example, take just the pure theory with no added rules. We cannot later add the rule cancelling this particular D based on its injectivity in β.
+
+**Claim.** There is a closed D, injective on all closed β-classes, and for every finite list R of closed equations a computably supplied pair p,q such that
+
+    u = v in Θ(R)    implies    D u = D v in Θ(p = q).                    (526)
+
+In fact the latter equality uses just pure congruence and β with p = q. Moreover
+
+    R ⊆ Θ(p = q)    implies    all equations of R hold in β.                (527)
+
+If any equation of R fails, p and q are different clean zeros as in §183. If all hold then p = q in β. We do not require the auxiliary equation itself to follow from R.
+
+### 184.1 The construction
+
+For each written R let p,q be two waits with a common command. Search for proofs of all of R from p = q, including the permitted rules. On success give both the answer I. If a proof p = q in β is seen first, answer with different numerals. As in §183 use self-reference on the two actual texts and break ties deterministically. The second answer is impossible. The first implies that all of R is true by replay. Conversely if all are true the first search must succeed. Otherwise the two waits are permanent, inequivalent and clean. This proves (527).
+
+Use a [C021 list classifier](../research/claims/C021.md) C. For each finite R and each proof of u = v in Θ(R), give the record a distinct numeral n. Include precisely the following links, allowing trivial links for invalid records.
+
+    ⟨0,u⟩ — ⟨1,n,p⟩,               ⟨0,v⟩ — ⟨1,n,q⟩.
+    D u = C ⟨0,u⟩.                                                         (528)
+
+Tags and addresses are normal Church numerals. Tuples are nested Church pairs. All endpoint terms can be printed from finite data without knowing which waits succeed. As in [A149 §3](congruence-feedback.md#3-self-reference-and-exactness), enumerate finite certificates and use the closed evaluator on their printed terms. There is no need to pass an arbitrary argument to a program computing its syntax.
+
+The links give (526) immediately. In pure β an excursion from tag zero through tag one can return only on the same record by projection. To change sides requires p = q in β. Then R holds in β, so u = v already holds by soundness of the proof on that record. Removing excursions in the **equivalence** generated by β and the links proves injectivity by C021. This is the only use of minimality. It is not necessary to assume minimality for C relative to a new theory. A [different existing construction](passive-recursion.md#1-a-classifier-that-contracts-in-every-theory) does give a list kernel relative to every theory generated by equations between zeros.
+
+### 184.2 Testing the whole consequence by two evaluations
+
+For the **pure** choice of rules and failed R one can test the right side of (526), or any other equation in Θ(p = q), by just
+
+    X = Y in Θ(p = q)    iff    ∃ closed L, L p q = X and L q p = Y.        (529)
+
+Use the [two-move comparison](selector-comparisons.md#2-combining-two-moves-at-waits) on the reflexive symmetric relation on the two waits. For completeness, represent the right side by a single closed program changing arbitrarily many slots between p and q in either direction. Constants handle unchanged slots. This relation contains β, is symmetric and compatible with application. To compose steps join the two spellings of the middle term, following the supplied slots as marks. Both readings only supply closed zeros. They cannot furnish a binder. Copies can disappear or multiply under exterior reductions. Advance outermost marks in the union to clean stages, retaining both histories. No strict nesting survives since the inner mark would be a proper closed zero. At a shared position the two middle entries have the same index by inequivalence.
+
+In the resulting term abstract one argument per surviving position. At a shared position change the original source to the final target. At a position used only in the first step keep the middle wait as target and at one used only in the second keep it as source. Replaying exterior reductions with the marked sources, or the marked targets, gives the two endpoints. Unchanged waits may reduce internally to the written forms. Thus the relation is transitive. Conversely every such evaluation pair is in the theory. This proves (529). Equivalently there are L₀,L₁ with L₀ p = X, L₁ p = Y and L₀ q = L₁ q, by taking L₀ z = L z q and L₁ z = L q z. No termination requirement is imposed at q.
+
+For a control, the two-output conclusion can be nontrivial at **every** pair on a given infinite computable list without implying equality of X,Y. Take a computable sequence pᵢ of inequivalent clean waits and a list classifier C linking all p₂ᵢ to p₀ and all p₂ᵢ₊₁ to p₁. Then X = C p₀ and Y = C p₁ differ by the exact kernel and agree in every Θ(p₂ᵢ = p₂ᵢ₊₁). All witnesses use just C on that pair. Even two disjoint index pairs illustrate the danger of first intersecting the equivalences on the indices and only then passing to their theories of closed terms. With F = I these are genuine different solutions. One can give both corresponding fixed states singleton tests by using the list X,Y in §180.
+
+## 185. Counting genuine solutions from partial returns
+
+Fix D as in §184. For a relation R on closed terms put
+
+    Φ(R) = Θ({D u = D v | u = v in Θ(R)}).                                (530)
+
+Thus Φ(R) ⊆ Θ(R) by congruence. For finite R containing a β-difference, **some equation of R is missing** from Φ(R). Indeed (526) puts the latter inside Θ(p = q) and (527) applies. This is a joint assertion for every proposed consequence. The resulting Φ(R) need not separate every edge of R.
+
+### 185.1 A chain bound
+
+Suppose R₀,…,R_d are finite lists of pairs of **genuine F solutions** with
+
+    Rᵢ₊₁ ⊆ Φ(Rᵢ)       for 0 ≤ i < d,        R_d contains a β-difference.   (531)
+
+Then at least **d+2 different actual fixed classes** occur among their entries. In particular if only two classes exist, the two outputs of every successful first step must agree.
+
+**Proof.** Let A be the finite set of actual classes used. Restrict Θ(Rᵢ) to A. These are successively finer equivalences by (530)–(531). Every Rᵢ contains a difference since Θ of a true list is just β. At each step an equation of Rᵢ disappears. Both its ends are in A, so the number of blocks strictly increases. We start with at least one block and finish with at most |A|−1 by the final difference. This proves the bound. There is no comparison of sizes of λ-terms and no computation of the finite partitions in this argument.
+
+For arbitrary lists or sets the same conclusion for each d follows by tracing a final unequal pair back through finite proofs. A proof in (530) refers to finitely many displayed premises, each with a finite derivation using the preceding set. Keep only the finitely many pairs needed at each level. Hence arbitrarily long successful chains force infinitely many solutions. For a finite candidate a possible test is to start with all actual solution pairs, apply (530) and restrict back to actual solutions **after each step**. After at most k−1 steps only β-equalities remain if the count is k. Every new pair is required to have two fixedness proofs, or at least to be fixed in fact. A derivation of fixedness inside Θ does not suffice.
+
+[Temporary Lean, question 55](../reviews/universal-dec20.md#targeted-lean-questions) independently checks the last counting step for arbitrary equivalences with the stated strict losses. It assumes those losses and does not check the construction of D.
+
+### 185.2 A direct use of the one-state update
+
+Assume a is fixed by F. Put
+
+    A(x) = ⟨x,D a⟩,               B(x) = ⟨a,D x⟩.
+    M(x) = Sₙ(A(x)),              N(x) = Sₙ(B(x)),                          (532)
+
+where n lists both A(x),B(x) over **all** certified F solutions. These are closed maps with one common index. Both are injective on the whole closed quotient. They meet exactly at M(a) = N(a). By projection and (519), either state has a return of any positive length precisely when x is an F solution. The possible cross-match in the list does not change this predicate. Off that set neither ever repeats. The analogous assertions hold after applying C_Ω.
+
+Every displayed fixed entry is missed by every computable invariant choice of its kind. The union is recognizable on the full promises by testing also n in §180. On the union one computes a genuine inverse up to β by search. It is well-defined even at the common entry. At a given finite exhaustion all these singletons separately admit full-pair decisions by searching the list of representatives, taking the common entry just once.
+
+For the states M there is even a closed readout by two further projections after §180. For N there is a different result. Take **any** permitted input pairs R of actual solutions. One may form two tuples of corresponding terms u,v equal slotwise in Θ(R), give the two tuples of N-values to the same arbitrary closed program, and iterate F to settlement on each side. The two actual answers so obtained give a pair in Φ(R). Indeed A and B here use a common constant a, and the N comparison factors through D in every slot. Apply a common sufficient iterate to the congruence proof. The argument includes the final codes of N, or any finite mixture of them and the states. No action off the two tuples is assumed.
+
+In particular, at exact two, **any** two settled values so obtained coincide, even allowing different depths to settlement and arbitrary closed functions of the supplied pair before applying N. If one can produce different answers then there are at least three genuine classes. More explicitly, on two supplied fixed points a ≠ b one may take just N(a),N(b). A closed program even on those two inputs alone cannot recover a,b or exchange them by (527). Two different settled outputs would therefore supply an answer outside {a,b}. For M the common readout gives the two different answers already. Replacing N by M in this test would lose the count bound.
+
+### 185.3 Why the positive half still matters
+
+At F = I the program returning the N state itself gives different genuine answers at every different pair. Iterating this choice supplies arbitrary lengths of (531). The readout from M still works and an inverse of N on two inputs still fails. Thus the test is for **new solutions**, with no requirement of decoding to the old ones.
+
+In general (530) allows even a finite combination of different programs connected by β proofs and the fixed rules. It suffices to find two genuine F solutions related by that combination and different in β. Nothing in (519) proves that a state in (532), its code, or a proposed intermediate reading is itself fixed by F. In particular an external computation of the inverse on the marked promise supplies no such proof in Θ. This is the remaining implication for the two-class test.
+
+## 186. Even one hit after two steps
+
+The preceding test needs a comparison of genuine solutions. There is also a way to use just **one** marked code, even when it is not periodic at the operator being tested. We give a version covering raw inputs which fail the state test too. It uses [Contractive tails §§1–2](contractive-tails.md#1-contracting-all-the-lists-together) and the [whole-image observation in One zero anchor](one-zero-anchor.md#1-the-tests). We spell out where the argument still needs a hit.
+
+**Result for review.** For the same normal V as (487), one can make the choices of §180 so that the closed map
+
+    P(x) = λb.J x,             Zₙ⁺(x) = C_Ω(Sₙ(P(x)))                       (533)
+
+with J specified below has the following properties. Use any numeral n and any closed x. Write X = Zₙ⁺(x).
+
+* If a closed G takes **one zero different from Ω and Ω I** to X, then G acts openly as G z = Ωᵏ z for some k ≥ 0, or G has a **unique periodic class**, necessarily fixed.
+* If X belongs to the image of G² on closed terms, G has one or infinitely many fixed classes. This uses arbitrary preimages, even terms with a binder.
+* If X is G-periodic and there is any other periodic class of G, then G z = Ωᵏ z openly. If P(x) fails the test at n, then k = 0 here.
+
+These statements do not impose an Ω-fixedness condition on the other solutions of G. In particular with two known different fixed classes, finding **any** input t with G(G t) = X would force infinitely many actual fixed classes of G. It need not decode to either known solution.
+
+### 186.1 Making the test compatible with the conclusion
+
+Use the single empty-prescription list of [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together). Write Jⱼ for its classifier starting at level j, and J = J₀. All are β-injective. Call a closed operation guarded here if its values on all closed inputs are obtained by a fixed closed context of finitely many Jⱼ(h z), allowing different closed h and different levels. Constants count. We need two facts there.
+
+1. If B is guarded, so is B after arbitrary closed preprocessing of its inputs. If a positive power of G is guarded, G has only one periodic class. Indeed at any two periodic classes use a common return time also divisible by that power. At these classes the guarded evaluations agree in the theory generated by equating all corresponding Jⱼ(h z). By joint contraction the two classes already agree in β. An ordinary fixed point exists.
+2. In a reduct of J y we can continue to a finished forest under its binder. Every closed zero subterm is inside a closed payload. Replacing finitely many disjoint closed zero occurrences **there** by a free argument gives a guarded operation after closing the argument. This is [the extra expansion at each old node](contractive-tails.md#what-one-expansion-does), with the original letters still bound. It does not assert that every modified forest equals J applied to just one new argument.
+
+Use κ = J κ₀ where κ₀ is the original fixed tester value in §180.1. Form w* with this new κ. Realize the condition on the right of (520) with that w*, first by q₀ v w = κ₀, and use q v w = J(q₀ v w). Injectivity gives (520). Everything else in §§180–185 is unchanged. The **outer application of J in q** controls the letters even when the condition fails. Merely protecting κ would leave the negative cases open.
+
+For example take any c.e. saturated predicate W on x and choose n listing exactly P(x) for x in W, with β closure. Then (519) reads precisely W(x) at the input in (533). Or add these entries for W = S(F) to the list in (532). They cannot meet A or B since P(x) has two leading binders whereas a Church pair has a variable head after one. The full-promise recognition and numerical inverse on the third part follow by §180, separating the three kinds by positive search and identifying the common entry of the first two. No effective enumeration of inequivalent classes is needed. The branch in (533) makes sense on **all** raw x, whatever the list.
+
+### 186.2 The single hit
+
+Let Y be the specified zero and G Y = X. Write s for the initial state in (533). As in §172.1, join to the code, complete partial supplies to (482) with (487) and mark Y on the G side. A surviving mark on a whole suffix gives the open power alternative. The guards and the fixed right half contain no available place for Y. Otherwise restore z, open the last redex and obtain
+
+    G z = Ωᵏ C_Ω(A(z))       openly,      C_Ω(A(Y)) = C_Ω(U_Ωᵏ s).         (534)
+
+The second equality follows also by opening X k times and cancelling the common Ω prefix, **without stationarity**. By (488) take j ≥ 0 with U_Ωʲ A(Y) = U_Ωʲ⁺ᵏ s. By (487) we may replace A by U_Ωʲ after A and k by k+j on the first side.
+
+At every time i ≥ 0, U_Ωⁱ s has a representative as in (489) with outer word w₁ and payload
+
+    ⟨v,wᵢ⟩,       v = ⟨n̄,λb.J x⟩,       w₀ = w*,       wᵢ₊₁ = [κ,q v wᵢ]wᵢ.
+
+This is why we use the particular pair map (521). Every letter of wᵢ, including the letter in each half of w*, is an application of J up to β. There is no assumption of return to w*.
+
+Join the new A(Y) to this representative and mark Y anew. Finish the displayed occurrences of J to forests. Here are the position checks. Each opened cell is a binder with rigid variable head inside. The unopened terminal of w* always reaches a binder, and in its halves the terminal application uses the local bound variable. Internal reductions in a letter are independent, with only finitely many copies at any finite join. The same cell check in w₁ leaves only Ω and Ω I as possible closed zeros, both excluded by hypothesis. All other pair and state constructors use rigid variable heads under binders, normal data and the displayed fields. In particular λb.J x cannot itself be marked. Thus **every** surviving Y mark is inside a payload of a finished forest. This argument allows arbitrary reductions in the actual x, tester and list data.
+
+Replay exterior steps with the input variable, omitting steps within marked copies. In a marked payload, replacement of closed occurrences by z cannot introduce a dependence on any local name of the surrounding forest. By fact 2 each changed abstraction is guarded. The rest of the state is a closed context of the resulting operations. This remains true when the occurrence lies in a letter under a word half, since the letter was closed. Hence the new A is guarded. The first equation of (534) now makes G guarded as well. This proves the first assertion.
+
+### 186.3 Arbitrary inputs and positive powers
+
+Every X in (533) has two Ω layers by (487). In particular it is a zero distinct from Ω and Ω I, and the same holds of any term with two such layers. Suppose G² t = X and G has finite nontrivial count. It takes a zero value. By [One zero anchor §§1,3–5](one-zero-anchor.md#5-all-tests-together) all outputs have the same ordinary displays and Ω tests. In particular split twice on the right spine, testing the two left children for Ω. Both tests succeed at X, so G t has two Ω layers as well. Apply §186.2 to Y = G t. Unique periodicity contradicts nontriviality. An open power fixes every Ω-fixed term, an infinite set by §165. This proves the second assertion.
+
+If Gᵐ X = X for m > 0, apply §186.2 to Gᵐ at Y = X directly. Any other G-periodic class is also periodic for Gᵐ. Hence Gᵐ acts as an open Ω power. Apply (512) to obtain the same form for G itself. At a negative instance of (519) any positive exponent would give an Ω return, which is impossible.
+
+**Controls.** A constant operator with value X realizes the single-class case. The identity works even at a negative instance. At positive instances Ω itself realizes a positive exponent. The two-step assertion uses the observation theorem only under a hypothetical finite count. It does not require that one application at a binder input admit the marking proof. The code set is large enough to realize arbitrary c.e. promises. No inclusion of any one such code in the second image of a proposed finite G has been proved.
+
+## 187. No zero hit in any rotation of a count-preserving presentation
+
+A possible way to obtain §186.3 would be to change the operator by exchanging factors. Here is a negative test applying to **any** starting count, including infinity. Use the existing [passive recursion lift](passive-recursion.md#2-preserving-periodic-points-while-preventing-rotations) Q of an arbitrary F. In that construction the first projection is a bijection on periodic classes commuting with the action and preserving periods. In particular it preserves the actual fixed count. The following two additional facts there will suffice.
+
+* Every Q output is a Church pair. In particular Q is not onto even modulo R, where R is the least applicative theory equating all closed zeros. For a pair to be R-equivalent to I, applying both to λx y.I would have to identify the different normal forms I and λx y.I. Inert replay keeps different normal forms apart as in the cited proof.
+* Q reflects R by projection and R-injectivity of the stored classifier. We use only this reflection, without cancelling arbitrary applications in R.
+
+Consider a closed G and h satisfying
+
+    h(Gᵈ t) = Qᵇ(h t)      for all closed t,         d,b > 0,              (535)
+
+even just modulo R. Suppose the h image modulo R contains the image of some Qᵐ, with m ≥ 0. Then **G z reaches a binder at a free variable z**. In particular G cannot hit a zero on **any** input.
+
+**Proof.** If the open head computation diverges, every G output is a zero, as is every Gᵈ output. Then Qᵇ makes the h image a single R-class, impossible by reflection and the coverage requirement. This is the obstruction of the cited note.
+
+The other way of failing to expose a binder is an open variable head z with some k ≥ 0 operands. But then G is **onto** on closed terms. At any closed u install the k-argument constant returning u, or u itself for k = 0. This needs no knowledge of the operands. By (535) the h image modulo R equals its image under Qᵇ and hence is contained in the image of arbitrarily high powers of Q. In particular im Qᵐ ⊆ im Qᵐ⁺¹ modulo R. Cancelling Qᵐ makes Q onto modulo R, impossible. These alternatives exhaust weak head evaluation.
+
+Every finite sequence of rotations exchanging A after B for B after A, with pointwise equations on all closed inputs, supplies (535) in the reverse direction with d = b = 1. The composite with the forward map gives Q to the number of rotations by moving operators through their factors. This proves the coverage condition also for zero rotations. Thus even taking F = I, with infinitely many solutions, gives a presentation where no such change can meet the test of §186. **Having two solutions cannot by itself force this kind of hit through rotations.** An argument using the hypothetical upper bound, changing the presentation by a more general construction or using a different test is still needed.
+
+## 188. A comparison at the states themselves
+
+The proof of §186 uses a zero as the **whole** argument. The state itself has a binder. Here is another way to exclude copying a visible field. Use the Berarducci tree, with a split at an application whose operator has no abstraction reduct. A finite path may go through binders, variable heads with their operands, and either child of such a permanent application. It observes a specified free head when it ends there.
+
+**No visible input at late times.** Suppose H has finite fixed count and X = T(p) is a periodic class of H. Here T is any closed program on a finite tuple, every pᵢ a closed zero. There is N depending only on H such that for each m ≥ N, no finite Berarducci path of
+
+    Hᵐ(T(z))
+
+reaches any free zᵢ. The same holds after any fixed closed observer, which can vary with m. This concerns the variables put in these zero positions. It does not assert erasure from the term.
+
+**Proof.** By [the open collision](paired-inputs.md#1-keeping-the-input-free) there is one fixed class U and a context with both open laws at a positive power. Postcompose by further H steps. Thus for each such m we have
+
+    L(t,U) = Hᵐ t = L(U,t)       openly.
+
+Include any observer by postcomposition. The [tree agreement at periodic points](divergent-cost.md#1-the-machine-and-its-observations) lets us replace U by X in any **finite observation** of either expression, retaining the zᵢ as fresh names. If needed, bind them outside the test and reopen on the path. Do not make this replacement as a β-equality.
+
+At disjoint fresh lists x,y consider L(T(x),T(y)). If the proposed path exists, setting y = p gives a path to xᵢ, and setting x = p gives the same path to yᵢ. The first path lifts at free y, since the installed terms are closed zeros. Indeed a marked copy cannot give a binder. It cannot cover a whole ancestor of the final free xᵢ. A permanent split stays permanent on restoration since a binder on the open left would persist on filling. Thus replay the path ignoring internal steps of the marks. The second path lifts at free x in exactly the same way. This contradicts uniqueness of the observed head by confluence. This also proves the version with an observer.
+
+### 188.1 A protected input and one other at the states
+
+Use Sₙ as in §186 with the protected κ. At a fixed n take a raw y = Ω (J x) and **any** other raw u ≠ y. No H of finite fixed count can have both Sₙ(y) and Sₙ(u) as periodic points. It does not matter whether either raw term is in the list. In particular we may take a list consisting of these two terms so both are missed fixed states at Ω and both corresponding codes have singleton decisions on P.
+
+Suppose otherwise. Choose a large common multiple m of the two periods. Mark only y in Hᵐ(Sₙ(y)), joining to Sₙ(y). The position checks of §186.2 work for this input since y differs from Ω and Ω I. Indeed J x has a binder with a divergent body, so is not I. A new possibility is a mark covering the **whole** y at the output. Restoring a free z there would give z openly after the closed readout from Sₙ, even if some letters in w* change. This contradicts the preceding test. A mark strictly within Ω (J x) can only occur inside a forest payload. Thus the whole operation Hᵐ after Sₙ is guarded. Composing with the readout gives a guarded program fixing y and u. This contradicts §186.1.
+
+This leaves open the case of one such state and another periodic point with a different spelling of the infinite words. Nothing requires that point to be in Sₙ's image. The next test is to replace the infinite visible words by fields with no binder reduct, without losing the full-promise recognition or the raw return law.
