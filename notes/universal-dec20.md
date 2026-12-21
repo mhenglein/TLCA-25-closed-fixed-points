@@ -57,6 +57,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§140–143](#140-the-effect-of-supplying-two-arguments-separately) locate the separation threshold at two separately supplied arguments for these controls. One critical fixed state has no computable extension under the proposed modification, yet a different modification gives the choice label.
 * [§§144–147](#144-a-hit-forces-the-same-test-result-on-the-entire-finite-row) rule out even repeated use of that bit and its hidden states to separate a finite row by closed operations. A separating observation gives a closed injection into the original fixed classes. Two families with identical machine times test the distinction.
 * [§§148–153](#148-deciding-the-count-from-a-recurrent-return-at-zeros) decide the count at every filling from one recurrent periodic answer at a tuple of zeros. A failed erasure test gives a closed injection at the original operator even through a reversal on closed inputs.
+* [§§154–158](#154-one-orbit-that-every-successful-reversal-would-have-to-separate) replace the directed return by a condition on a recurrent partial pattern. They exclude every reversal of this kind for the single list under its field facts. At periodic zeros the size of the pattern bounds the required depth independently of the observer.
 
 See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
@@ -8534,3 +8535,164 @@ The [bounded tests](../experiments/universal-dec20/recurrent.py) include two saf
 On any row covered by (439) and (441), every computable β-invariant classifier on the full promise of operator and fixed-answer pairs gives the choice label at **every** fixed answer if the count is finite. This follows from the unique periodic class in case 1 and the [choice argument](#19-the-same-histories-test-a-separator-on-all-fixed-pairs). The same holds on each power promise and on the union. Case 2 gives a specific injection whether or not any classifier separates. In particular a separator on a covered row would certify genuine infinitude. A finite list of known classes and a search for β-proofs on that row do not give such a classifier.
 
 For an exact two-class candidate, it now suffices to realize (441) with a **single recurrent periodic** answer after a zero replacement. It need not be either of the two original solutions or a fixed point at that replacement. The [injective singleton](../research/claims/C010.md) excludes a general construction from failure of constant powers alone. The example obtained there from a constant has one periodic class and all its positive powers are injective. It cannot admit these data by either case. The missing implication is to obtain the data using a **second** fixed class, or extract a distinguishing recurrent partial pattern in (447) without requiring a complete recurrent answer. A pair agreeing on all such patterns remains possible in this argument. Q001 is open.
+
+## 154. One orbit that every successful reversal would have to separate
+
+21 December. Can a different presentation of the [single list](meeting-prefix.md#1-a-tag-with-a-known-origin) supply the missing recurrent witness in §153? **No**, under the old-wrapper and raw-print facts of that construction. We can rule out all (439), (441) for its operator without using the bound on its fixed count or assuming P and S different. This matters because the count argument alone would need the upper bound. First we give the general obstruction, then test the list itself in §155.
+
+Say two closed terms agree on the tests here if, for every closed observer E and every closed compressed recurrent partial pattern K of §149,
+
+    K ⊑ E u    iff    K ⊑ E v.                                           (455)
+
+Application to a closed observer includes any finite context allowing several copies, by abstraction. This is a mathematical comparison. It is not a decision procedure.
+
+**Necessary witness.** Suppose F admits the data of (439), (441) and has no power constant on all closed inputs. There are a closed X fixed by F^{dm}, a single closed u and a single pattern K of size at most s such that
+
+    K ⊑ R X,         K ⊑ R(F^{di} u) fails for every i ≥ 0.               (456)
+
+We can take u = L Zₗ for (449), l = s+1. There is no requirement that u lie outside the image of F, and the same u is used at every step. This assertion makes no assumption on |S(F)|.
+
+Indeed construct K and X as in (450)–(451) and the first two sentences of §152.2. These steps used no collision. Write P = H(c). An orbit success at i gives K ⊑ P^{i+1} Zₗ by the closed laws. By §151.3, K ⊑ P^{i+1} ⊥. The P-iterates at ⊥ increase for ⊑, by filling the innermost ⊥. Advance to any positive multiple of m at least i+1. This gives (452) directly. From that formula through the end of §152.3 the proof uses no collision. It yields (440), hence a constant power of F on closed inputs. This is the contradiction.
+
+**Criterion.** Suppose some positive power of F has outputs agreeing in (455) on all closed inputs. Then
+
+    some data (439), (441) exist   iff   F has a constant power
+                                           on closed inputs.             (457)
+
+In the forward direction compare at a sufficiently large multiple of dm. Apply that many steps to X and u. The first gives X, and the two answers agree in (455) by applying the given power last. This contradicts (456) unless there is a constant power. Conversely if Fᵈ has constant value V, take H(p) = λx.p, w = Ω, Y = Ω, m = 1, c = V, R = I and L = λx.V. This uses exactly the closed-input version of (441). The forward argument would still work if the power giving agreement were chosen separately for each E,K.
+
+For an independent check, if one already knows a finite upper bound on the number of fixed classes of F, §§148–152 give the equivalence in (457) directly, even without the hypothesis on tests. Failure of a constant power together with those data would give the injection. The next verification does not use this shortcut.
+
+## 155. Why the old payload prevents even a change of presentation
+
+### 155.1 Keeping the old input out of every finite recurrent pattern
+
+We use a simple sufficient condition for (455). Suppose a term with a designated input has reducts, for each n, in which every remaining input site lies below n distinct application nodes. Require at each of these nodes that the operator never reach a binder, even after substitution for the local variables. We require these reductions with the input free and the nodes strictly above its sites. The whole term may be used under binders.
+
+Then all closed fillings give the same result on (455). Fix a pattern K of size s and first take n > s. In the observer, start with the indicated reduct, before using any input. If the test succeeds, expose K as a literal pruning by §149.1. During this computation the protected applications cannot contract. Exterior substitution can erase or copy a protected subtree, or act inside it. Each surviving change stays under a copy of every enclosing protected application. This holds even if the input itself gives a binder to a redex **inside** one of those applications.
+
+More precisely, use the innermost of the n application nodes on a path as a region. One can choose disjoint regions by stopping at the first protected node where the count reaches n. Keep a second reading of the whole region with the alternative input. Update both readings under exterior substitution, avoiding capture. Skip steps inside the region in the second reading. A root contraction there is impossible, and the whole region, being an application with a permanently non-binder operator, cannot supply a binder either. Every surrounding protected application persists on any surviving path, since its operator still has no binder under substitution and reduction. The regions may absorb copies inserted by substitution inside them. Copies inserted elsewhere retain their own entire chain. No retained site of K can lie in a surviving region because it would require at least n retained nodes. Hence the same pruning is available after the change. Interchange the fillings to get the converse.
+
+### 155.2 The actual six arguments
+
+Take exactly F = λx.B[x] from [Meeting prefix §1](meeting-prefix.md#1-a-tag-with-a-known-origin), with p = f, q = g installed. In this paragraph use A for the six-argument stage, the last two arguments being the wrapper w and the tail v. The displayed step is an ordinary reduction of the open syntax.
+
+    A(t,w,v) = f f g a t w v
+    A(t,w,v) →⁶ A(t, a V(t), (A(s(t),w,G(s(t))) v)).                    (458)
+
+Here V,G use the same installed parameters as in the source. The outer t stays unchanged. The new stage carrying the **old** w uses s(t). The old tail v is the last operand of a new application, whose operator is that new stage. Each A has no binder reduct even on arbitrary substitutions for a,t,w,v. Weak head evaluation repeats the six steps without inspecting any of these entries. Use weak head factorization to exclude an alternative binder reduct.
+
+Start with w = a x, t = t₀ and v = G(t₀) inside λa.a D (A(t,w,v)). Repeat (458) just at the new stage carrying w, leaving each enclosing application intact. The sole old x now lies under n such applications after n openings. It is the operator of **each protected application** that cannot supply a binder. We do not assume that the entire six-argument head grows a longer and longer outside spine. This verifies §155.1. In particular at any periodic X of F and any closed u the test on E X agrees with that on E(F u), since X itself is in the image. Even **one** application suffices for (455), independently of the observer and pattern.
+
+### 155.3 Why powers are still nonconstant in pure β
+
+For this step use the two stated properties in [Meeting prefix §1](meeting-prefix.md#1-a-tag-with-a-known-origin) and the [finished-stage reading](nested-cuts.md#1-the-list-and-the-new-terminal) used there. The old wrapper is preserved whole and once under completion, and every new payload comes from a raw print equal to S. The latter uses the link argument for positively certified inputs. It does not need the coverage assertion about every nonapproved spelling.
+
+Suppose B[x] = B[y] on closed x,y. Complete a common reduct to a finished field, following the two old wrappers. The argument for the old slot allows arbitrary payloads, since they are passed inside the wrapper with local head a. The finished positions are determined by the common syntax. At the same old position compare the operands under a to get x = y. At different positions each old payload agrees with a new one in the opposite reading, giving x = S = y. Thus F is injective on the closed classes. This is the old-slot argument [already noted on #152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/152#issuecomment-7884483119). In particular all powers distinguish I from λa b.a.
+
+By (457) **no choice of H, w, c, d, L, R and recurrent periodic Y** can meet (439), (441) for this F. This includes the direct presentation and all closed-input reversals in those formulas. The obstruction uses the indicated field facts as inputs. It does not certify the approval scheme or determine whether P = S. In particular it would be circular to infer separation of P and S from nonconstancy on arbitrary closed inputs.
+
+## 156. A uniform bound for all observers on zero answers
+
+Here is a separate test of the reach of (447). Its large exponent might seem to depend on the observer, the periodic answer and the collision. For zero answers one exponent bounded just by the pattern size works for **all** observers. We also check whether the resulting tests must see a difference between two solutions.
+
+### 156.1 Which parts of a pattern can come from the input?
+
+For a compressed recurrent closed K let D(K) consist of its literal subterms which are closed in their own right, compressed, recurrent, different from ⊥ and have no abstraction reduct. Allow K itself. This is a finite set of at most |K| elements, with no assertion here about deciding its membership.
+
+Suppose T has no abstraction reduct. It can be a closed zero, or an open term over fresh external names. Let C be an ordinary context with no capture of these names. If
+
+    K ⊑ C[T],          and for each A in D(K),  A ⊑ T implies A ⊑ V,       (459)
+
+then K ⊑ C[V]. We allow several insertions, and V need not be a zero. The first premise concerns the whole context. The comparisons in the second premise are only at the **bare input**.
+
+Expose K in a reduct of C[T] and mark the residual copies of T. While a copy remains it has no binder reduct. Thus it can be copied, erased or reduced internally, and its own external names are never supplied. Call a copy retained if the root of that copy is retained by the literal K pruning. Its reading is a subterm of K. It has no free variable from outside that subterm, as the copy has no such local variable and K is closed. It has no abstraction reduct, since a binder would lift to a binder of the copy. A skipped copy remains skipped on projecting further steps, even if it is copied.
+
+At each round take a full development of the ambient term, projecting K along it. Then lift a return of its projection to literal K. This is possible by recurrence. Follow a retained copy at the end back to its retained parent. Its reading is a reduct of the earlier reading **through a full development**. Indeed the full step traverses the old copy before any duplication by a surrounding contraction. No exterior substitution enters the copy. Compression can delete it but cannot expose a previously missing part. The same argument without the full step condition applies during the return. In particular these claims concern whole marked copies, not arbitrary subterms recreated inside K.
+
+After |K| rounds, on the ancestry of any retained copy a literal nonmissing subterm of K has repeated. Its complete development therefore reduces back to it. This repeated subterm A is recurrent by §149.1, belongs to D(K), and is a pruning of a reduct of T. The final reading of that copy is convertible to A. This works independently for all retained copies at the final stage.
+
+Replay the exterior reduction with V. At each retained copy its required reading is below V by (459) and conversion. To see the simultaneous match, reduce each required reading inside K to a common reduct with its witnessing pruning, lifting or projecting as in §149.1. Use the corresponding reduct of V at that copy. Disjoint copies permit independent reductions. If a compressed application disappears, omit its whole region in the upper reading. Skipped copies impose no condition. The resulting pruning represents K, as required.
+
+### 156.2 Bounding the depth in (447)
+
+Let F have a periodic zero X. For the given K set
+
+    r = number of A in D(K) with A ⊑ X.                                  (460)
+
+Suppose (446) at F with s ≥ |K| collides on inequivalent inputs. In particular finite fixed count suffices. Then for **every** closed observer E,
+
+    K ⊑ E X    iff    K ⊑ E(Fʳ z) at fresh z.                              (461)
+
+Any larger exponent works too. Thus |K| works simultaneously for every periodic zero and every E. Multiple independent copies and observers using their input inside a binder are allowed. A difference at the bounded depth therefore forces the specified injection into actual F-fixed classes. This implication does not make negative tests of ⊑ decidable.
+
+For each i consider the subset of D(K) below Fⁱ z. These sets increase by substitution. They are contained in the set in (460) by filling z with a periodic predecessor of X. Each Fⁱ z has no binder reduct by the same filling. If two successive sets agree they continue to agree. Indeed take any A newly tested in the next step and apply (459) to A in the context F applied to its input, replacing Fⁱ⁺¹ z by Fⁱ z. Here D(A) is contained in D(K). Thus a success cannot be new. Start at the empty set since a fresh variable has no retained closed nonempty pruning. By (447) at the identity observer every member counted in (460) eventually enters. Hence they have all entered by step r. Apply (459) once more to E at X to get (461). Its converse just uses the predecessor.
+
+The number r can be necessary for this saturation calculation. Take F = Ω, X = D D with D = λv.Ω (v v), and K = Ωⁿ ⊥, with the exponent denoting n nested right arguments. For n ≥ 1 the n nonempty tails Ωʲ ⊥ are recurrent and below X. The other closed zero subterm Ω does not occur as a pruning of a reduct at the root of X. At depth zero D D cannot be pruned to the pure Ω, and after an opening the operator is Ω rather than its half. No other closed zero subterm contributes. Thus r = n. The identity test succeeds at Fⁿ z and fails at Fⁱ z for i < n because only stutters are possible there and the next required application is missing. This is a sharpness example for the finite chain calculation. Ω has infinite fixed count and we do not assert the collision hypothesis there.
+
+The zero restriction in (459) is substantive. Take Curry and Turing as closed terms C = λf.(λv.f(v v))(λv.f(v v)) and Θ = E E with E = λd f.f(d d f). Both have the same recurrent patterns below them. To test a pattern of size s first expose λf.fⁿ T with n > s. The binders and neutral heads persist in every further reduct, so any such literal pruning fits the common prefix alone. But C I = Ω and Θ I differs from Ω. Every reduct of Θ I retains a seed E E. Use the grammar in §131.1 with the supplied I, or treat E E as a constant e with the one opening e → λf.f(e f). The argument supplied to f is kept by I, so the seed is never lost. More explicitly reducts before supplying I are e or λf.fʲ(H f) with j ≥ 1 and H of the same form. After supply there may be any number of I applications around another H I. This grammar is closed under the steps. The pure recurrent pattern Ω therefore separates after application, though no bare recurrent test separated the terms.
+
+## 157. An infinite control and the classifier boundary
+
+The missing implication in §153 fails for distinct solutions in general, even for an entire infinite row. Take any closed zero Z with Z Z = Z, for instance (434). For every Z-periodic X we have X = Z v for a predecessor v. For each n this gives an equal spelling with at least n outside applications on its left spine, with a zero operator at each one. Indeed expand Z = Z Z at the leftmost Z. Such applications persist through reduction.
+
+No nonempty closed recurrent compressed pattern can be below X. Otherwise expose the pattern from a spelling with more such applications than its size. Retaining an application in a compressed pruning requires retaining its operator. The only possible reading is therefore ⊥. By (459), **all periodic answers give exactly the same tests (455)**, even against multiple independent replacements. They agree also with putting ⊥ at those places in the partial calculus. In fact one application Z v with arbitrary v suffices.
+
+For the concrete terms (434) this gives three distinct levels of information.
+
+* The entire periodic row agrees on (455). It contains two disjoint closed injections of all classes by §146.1.
+* On the two families Xₛ,Yₛ, all computable β-invariant classifiers on the full promise P give the choice label by §146.3. This also holds jointly for **any finite tuple** drawn from the families and the answer Z, on the full promise of one operator with that many fixed answers. Use the same parameter p simultaneously in every selected term. At the constant endpoint all answers coincide with the unique choice value. The [tuple argument](stream-labels.md#1-a-test-using-all-the-promised-inputs) applies. It allows unrelated parameters s and repetitions. This assertion about arbitrary classifiers concerns the indicated tuples only.
+* With two separate supplied arguments the test (418) does distinguish the two families. On the fixed row the extra arguments can simply be hard-coded as Z,Z since Z Z Z = Z. A proof search using a finite exhaustive table would similarly work on its own row. Neither observation constructs an extension to P.
+
+**Remaining question.** A classifier on P that did separate two solutions of the original list would have to use information beyond (455). The negative result in §155 also removes every reversal of the stated recurrent kind for that list. A direct way to test a proposed stronger observation is to use the old wrapper under (458). Can the proposed test keep following that one payload through unboundedly many protected applications, distinguish two actual solutions, and still halt on every promised operator and answer? Merely detecting the extra arguments in the last bullet does not suffice. The results here neither identify P and S in the list construction nor establish a general separation theorem for #152. The [bounded checks](../reviews/universal-dec20.md#local-tests) cover the opening, depth and binder controls, along with the partial tests below.
+
+## 158. A partial pattern can supply the return
+
+The [independent proposal on #149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7909626969) relaxes recurrence of Y using a directed return and recurrence after cutting the supplied zeros. We can remove the directed-return premise too. The obstacle is that a solution of a **partial** equation need not supply an actual periodic point at a different filling. The proof uses the axes with an input that preserves one observation instead of insisting on an orbit returning to that input.
+
+Keep H(p), the closed zero tuple w and the conventions of §§148–149. Write J = H(⊥,…,⊥). Suppose some closed compressed recurrent partial K and integers m ≥ 1 and a ≥ 0 satisfy
+
+    K ⊑ Jᵐ K,                  H(w)ᵃ K ≃ Y for a pure term Y.              (462)
+
+We may take Y closed. The inequalities and conversions here are those of §149. No directed return of Y or recurrence of Y is assumed. The second test asks for an actual reduct without holes. Equivalently one can require Y ⊑ H(w)ᵃ K with Y pure, since a pure reading cannot omit any position. An ordinary periodic point is a **consequence**. Apply H(w)ᵃ to K ⊑ H(w)ᵐ K to get Y ⊑ H(w)ᵐ Y, hence ordinary β-equality by purity.
+
+**Conclusion.** Either H(p) has an openly constant positive power or the closed family (446), with s ≥ |K|, injects all closed β-classes into the actual fixed classes at every specialization and at each F related by (441). In the constant case each such F has a constant power on all closed inputs. This is a sufficient criterion. We do not infer the decision algorithm or height bound of §149 from (462).
+
+### 158.1 Moving the active leaf
+
+Fix c, put P = H(c), and use (441). Let K⁺ be the ordinary closed term obtained by installing Zₗ of (449) in every hole of K, l = s+1. Define
+
+    t = L(P^{m−1} K⁺),                  O(T) iff K ⊑ T.                   (463)
+
+Then O(R t), because R t = Pᵐ K⁺ and K ⊑ Pᵐ K. Moreover, for every multiple b of dm and every ordinary context C without capture,
+
+    O(C[t])   implies   O(C[Fᵇ t]).                                      (464)
+
+Indeed, remove the Zₗ entries by §151.3. We get O(C[L(P^{m−1} K)]), also with external variables in C. The inserted entries were closed, even in holes under binders. Now K ⊑ P^{b/d} K⁺ by iteration. Enlarge the input to that value. This gives the desired test, since Fᵇ t = L(P^{m−1+b/d} K⁺) by (441) on **closed** inputs. No application of (441) to a partial term was made. Formula (464) does not say Fᵇ t = t.
+
+Suppose two inequivalent labels collide at F. Use the tree of §151.2 with depth r a positive multiple of dm and large enough for 2ʳ > b(s) of (444). By (464) every axis with active leaf t and inactive leaves A passes in observer R, since its output agrees in this test with F^{rp} t. Here p is the exponent of (448). Cut the inactive leaves to Fᵏ zⱼ with one sufficiently large k divisible by dm. **After** those cuts, apply (464) again to the active leaf in the resulting context with the other names free. It can therefore be Fᵏ t. Section 150.3 on all leaves gives the test with every Fᵏ zⱼ free. Fill all but one with A as before to obtain
+
+    K ⊑ R(F^{rp+k} z).
+
+Fill z by L Zₗ and remove Zₗ by §151.3. This yields K ⊑ P^{1+(rp+k)/d} ⊥. Increase the exponent to any larger multiple of m. The single-installation argument from (452) to (453) uses only K ⊑ Jᵐ K at the outside blocks. Thus K ⊑ Jⁿ ⊥ for some positive n. Finally
+
+    Y ⊑ H(w)ᵃ (Jⁿ ⊥) ⊑ H(w)^{a+n} y                                    (465)
+
+at free y. Both ends are pure, so they are β-equal. Lift the reduction to a closed common reduct with the supplied zero copies marked as in §149.2. The result is (440), without its numerical bound. This proves the alternative.
+
+### 158.2 Which hypotheses are needed?
+
+The earlier directed-return test implies (462). To see this use B(p) = H(p)ᵐ, B(w) Y →* Y, s₀ = |Y| and a recurrent representative K of J^{m s₀} Y. The stabilized sites in §152.1 give K ≃ Jᵐ K. For the other half use the [missing-colour argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7909626969). Run s₀+1 blocks of s₀ returns at the literal Y. Give each block one colour on its supplied w entries in the operators. Their surviving copies remain disjoint. At the final Y some block has no surviving colour. Start just before that block at Y. Replacing just its supplied zeros by free names and then ⊥ leaves the endpoint pure Y, by skipping internal steps and replaying the rest. With a the number of H applications after the block, this is H(w)ᵃ K ≃ Y. The proof uses a single finite path, with no bound on other reducts of Y.
+
+The following controls check (462) itself.
+
+* For a strict first inequality take P x = ⟨I,π₂ x⟩ with no parameters, K = ⟨⊥,I⟩ and m = a = 1. Take F = R = P, L = I, d = 1. Here t = ⟨Zₗ,I⟩ changes to ⟨I,I⟩, a different class. The first field of K is genuinely missing, whereas P K is a pure normal pair up to conversion. The argument using (464) cannot be replaced by assuming that its active input was periodic.
+
+* Let H(p) x = ⟨p W,π₂ x⟩ with W = D D, D = λv.Ω (v v), as in the proposal. Take K = ⟨⊥,I⟩ and m = a = 1. At J the first field compresses to ⊥. At w = Ω a pure pair results. Every last field gives a fixed answer. Replacing π₂ x by I also satisfies the tests, with constant operator. In either version a normal pattern suffices even though the permanent W in the first field prevents recurrence of a periodic spelling at w. Indeed any such spelling could be advanced to the outer pair and then back. The right operand of Ω in its first field would have to contain arbitrarily many permanent Ω layers by first advancing W and then returning to the same spelling.
+* Drop the purity requirement and K = ⊥ always passes. Even with K nonempty, use H(p) x = λu.p x and K = λu.⊥. The first requirement holds. At p = λv.I the operator is constant. At p = I its powers keep their input under successively more binders, so no uniform constant power exists. Drop the first requirement and use any pure normal K at a = 0 for the same family. These are failures of the proposed uniform dichotomy after removing a premise.
+
+### 158.3 The list obstruction still applies
+
+When F has no constant power on closed inputs, (462) gives (456) with X replaced by the possibly nonperiodic t of (463). A single success on that orbit would give (452) and then (465). In addition O(R(Fᵇ t)) holds at **every** multiple b of dm by (464). If some power of F has outputs agreeing in (455), compare t and u = L Zₗ after a sufficiently large multiple of dm. This is a contradiction. Thus (457) and the negative conclusion for the original list in §155 apply even with (462) in place of (439).
+
+The resulting obstruction concerns one strategy for Q001. In particular it uses no equality between the two proposed solutions. A change of approach is needed for that candidate. These proofs do not rule out a classifier using the whole β-proof in a way that cannot be expressed by the recurrent tests.
