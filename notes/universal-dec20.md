@@ -12663,3 +12663,234 @@ Indeed on a disagreement of first letters, two different ordinary images can mee
 If the nonempty words have the same infinite repetition, they are powers of a single nonempty word. For example take the shortest positive shift preserving the infinite string. Subtracting a smaller shift from a larger preserving shift still preserves the string, so division shows that the shortest divides all lengths. Use its prefix of that length in §246.1. All its fixed points are common solutions. This includes an injection even when the intersection of the V_k is empty.
 
 In particular A z = Aₑ z by itself can have exactly two answers. Neither side is the free variable. A fixed-point equation with one of these words on the right always falls in the infinite case. Cancellation of two different keys, or insertion of an inverse at inputs outside an image, would change this conclusion without justification.
+
+## 247. An arbitrary operator through the two common solutions
+
+A single word cannot isolate the two solutions in §245.3. Can changing the operator entirely isolate them? Here is a version where **every** operator fails. The inputs are still the actual missed states, including their arbitrary unsolvable data. The closed injection on them will use a different implementation of (692), with two extra guards. In particular it need not compute a syntactic padding of its argument.
+
+The obstacle is that the two solutions are zeros whose records can store each other. Losing the variable in the open replay is too strong a goal. Instead we will move **all** the variable occurrences inside the unary displays carrying raw data, at possibly different finite depths. The offset in a list comparison then works separately at each depth. We will not assume that a fixed answer is a value of a fixed-point combinator or that the two answers exhaust anything.
+
+**Result.** There is a version of (690)–(691), with all assertions there including the closed injection Q, for which the following holds. Use the same marked states M(q,u) and codes N(q,u) as in §§208 and 229. Fix one of the two kinds. Choose any two different entries s,t of that kind from (655) at the same e. Take
+
+    A = T(X(s)),       B = T(X(t)),          X(x) = J c(x).                   (694)
+
+Thus A = Q(s), B = Q(t). Independently either T may be replaced by **any** of the Wᵢ of §241.1. At both answers the update used to define the original states is (487).
+
+If A and B are periodic at any one closed F, the closed family S of (571) for F is a β-injection into its **actual fixed classes**, outside **every** T(X(x)) and Wᵢ(X(x)) of this implementation. In particular S(I) gives a specific third genuine solution when F fixes both. This statement concerns any one pair, even in an infinite list. We get a stronger exclusion in §252.
+
+The two operators witnessing the intersection can still each have the whole pair fixed. Even the numerical switch, its preimages, and both equalities of images in §245 are available. The [Route C test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7923872167) addresses a different variant which translates the data themselves, and the normal anchors of §241. Here printing the raw data is unrestricted. In particular every closed term occurs up to reduction, by the key *. We do not use absence of a particular normal term. The conclusions here do not assume interchangeability with the original unguarded (684).
+
+### 247.1 A version with the variable index left inactive
+
+In §§247–252 J denotes the **new** list, not the inner lists used to define M,N. Use (682) inside the controller. Write Î = λd x.x for the padded identity and I for the ordinary one. Take the following padded Scott indices and two selectors. Names at new binders are fresh.
+
+    o = λd c b n.n,          s(p) = λd c b n.c I p,
+    i(p) = p I (λd n.I) I I,         j(p) = p I (λd n.Î) I Î.
+
+An iterated s on o is normal. At every such index i(p) reaches I and j(p) reaches Î by **head steps**, before touching any further arguments. At a free p both selectors are normal with head p. Use the literal o and s(p) at all list positions. One can convert the Scott input to the controller's other number systems inside its padded computation by recursion. Here and below a subscript on X or the letter s in (694) is independent of this successor.
+
+As in §245.2 let x(p) be the actual interpreted raw datum, k(p) the ordinary Church numeral program for the key at that print. In each of these two programs guard applications M N recursively by i(p) M′ N′. The resulting programs at free p are normal and give the required terms at indices. Use the same x(p) in both ends. Put
+
+    E(p) = c(x(p)),
+    B(p,h) = d(k(p), raw W at r(k(p)) with field Ω (i(p) h h I c(x(p)))).  (695)
+
+Here k(p) in the index description for W specifies the numerical function only. Compute r of that key from p with **padded** code. Include the numerical computation, list builder and whole driver in the padding. While building this padded expression with the held field still an atomic name, replace every translated application (M I) N recursively by
+
+    ((j(p) I M′) I) N′.
+
+This is still (682). Insert the field last. With p free the padded code now has no redex except the stutter of Ω in the atom. The arithmetical guards can all be removed at a numeral. These instructions are finite syntactic constructions. They leave the x field untouched once the program for it returns. They do not require entering that field to determine a key, a mode or a numerical index.
+
+Use f₀,g₀ from (684) with these prints. Take
+
+    H = λh l x a.l f₀ f₀ g₀ o (a x) (l g₀ f₀ g₀ o),          J x = H H I x.  (696)
+
+With h free or filled by H the two generators are normal except for Ω stutters. Indeed the call i(p) h h I c(x(p)) has a variable head. The two l's ensure the same assertion about H itself with its binders unopened. There is no recursive definition of H in the syntax. In the data programs any applications of δ have also been guarded. In finished forests use h filled by H. The generators there have exactly five and three leading binders.
+
+### 247.2 The strict comparison is retained
+
+The two preliminary changes do not cost a loss of strictness in §242. Allow a J c(u) source also to start at i(p) H H I c(u) with p a numeral. Before exposing the outer binder on either source the argument c(u) is present as the last operand. This follows by the indicated head steps and the restricted suffix. Once the binder is exposed, the first stage begins with I f₀ in place of f₀, and the first tail with I g₀ in place of g₀. These two optional starts add just one preliminary contraction each. An early stop in the extra stage step still has the payload wrapper as penultimate operand and the tail last. At an extra tail stop the immediate operator can still reach a binder. Thus both preliminary stops have exactly the comparisons in §242.1. All later blocks are (686). In particular one may still descend in the size of the **given** joint reduct.
+
+At a binary print the raw controller is in (682) including the numerical preparation, by the j guard. Its held field cannot disappear, by reduction to the call with the field free. Matching two such raw expressions still gives a proper smaller join, now allowing the optional i prefix at the next J. Minimize over those prefixes too, with arbitrary computed data at the unary displays. This proves the separation argument of §245.2 for the new version. The block description (693) is unchanged with the new J. The displayed ends agree by (686) after the preliminary steps. The proofs of (690)–(691) use only these blocks, the marker, and the unchanged first-slot record calculation for the controller. They therefore apply to the new closed injection, with no restriction on the c.e. sets. For example, on a non-event the tagged preimage of Q(x) is still Wₙ(X(x)) at the switch for any key accepting x. A positive numerical event gives the identity **openly** as before.
+
+
+## 248. Two finite forms with room for all raw data
+
+A finite form may have external free names. Draw it under fresh local binders throughout. Children placed inside a form use **none** of the surrounding local names. The following definitions are by finite construction. In particular there is no appeal to a greatest fixed point of a test.
+
+* A **driver form** is a term from the grammar (682), closed except inside its marked atoms Ω L. Each L is a list form. Only the grammar is required of the exterior, not the actual program (678). A particular exterior may use no atoms, or erase some of them.
+* A **list form** is λa followed by a finished forest of the new list at level zero. Thus a stage at k has f₀ f₀ g₀ pₖ (a M) U with literal generators and index, pₖ the kth Scott numeral, and tail U at k. A tail is g₀ f₀ g₀ pₖ or V U′, V a stage at k+1 and U′ a tail at k. Every payload M in these stages has either form
+
+      c(u),              d(k,L)                                             (697)
+
+  where u is **arbitrary** and L is a driver form. In d use the actual Church numeral of the key k, independent of the level. The ordinary fixed generator programs containing the future prints are part of the exterior.
+
+A term passes either test if β-equal to a form of that type. All uses of free names lie in the u's of c(u), including names in children at any finite depth. Substitution for external names preserves the tests. In particular J c(u) passes the list test by starting the first stage without expanding its root. The actual T(X(u)) and Wᵢ(X(u)) pass the driver test. Use the same first stage in each of their markers. These statements also hold openly.
+
+### 248.1 Reaching the forms after arbitrary reductions
+
+Every reduct of a finite form can be advanced to a form of the same kind. We give details to ensure this holds **simultaneously** for all the nested calls. It suffices to extend one full parallel development of the form to another form. Iterate this and use the [parallel triangle argument](finite-without-return.md#cofinal-finite-forests). Thus the number of newly produced child forms per round need only be finite. Consequently a passing term itself reduces to a form by confluence.
+
+Use induction on the given finite form.
+
+* For a driver, replace the atoms by separate variables and develop outside them. The grammar is preserved by §241.2. No atom can act as a binder. Inside each atom the stutter has no effect, and the development on its child extends to a list form by induction. Substitution, duplication or erasure of these new atoms has the required effect.
+* In the list, the only exterior redexes beyond stutters are f₀ f₀ and g₀ f₀ at the nodes. Finish one block at each old node, starting with children, as in (686). The old unary payloads already have the required shape after development. The old binary payloads can be prepared by induction. The old tail and each old payload pass as whole arguments. For a newly exposed unary print leave its program in the raw position. For a new binary print evaluate its key, remove the numerical guards in the controller, and make its held expressions the first finished forests for J c(x(p)). There is no need to evaluate x(p). This gives a driver form with **only unary payloads in those first forests**. In particular preparation of new prints does not require the induction hypothesis on larger forms. Only finitely many preparatory steps were specified.
+
+For later use the same proof works with arbitrary distinct raw data in all the unary positions. The arithmetical gates in the generators, in contrast, are part of the fixed syntax.
+
+### 248.2 Where a distinguished input can move
+
+Suppose some occurrences inside the arbitrary u's of (697) are marked. Follow them under β, allowing a mark on a closed zero to follow the whole of its reduct. If the endpoint is a form of the original kind, **every** surviving such mark is still inside an arbitrary u. Here we mean the actual paths, including reductions in one label before another label starts. The assertion holds even if the finishing witness at the endpoint was chosen for another purpose.
+
+In a driver, mark positions Ω L are intrinsic by (682). Track any one initial atom. Its copies are unchanged apart from reductions inside L and stutters. If a copy survives, it is at an outermost Ω application and its argument now has the list form of the endpoint. Thus the relevant comparison is with the initial smaller L. In a list the initial wrappers a M are inert, with a the local letter. An old wrapper is never used to supply a binder. Every surviving copy in a finished result is a payload wrapper **at the level where it now occurs**.
+
+Here is a path check for the last assertion. Open the outside binder and change the letter on the old wrappers alone to fresh colours. Keep a on the generators. This is possible on the exact given reduction since the letter at a wrapper is free and the application never contracts. The terminal term, forgetting colours, is the given finished body. Factor the coloured reduction by weak head steps. At a stage the five-argument stop in the terminal term requires whole blocks. The old wrapper moves to the first new item in (686) or stays at the root. The suffix acts separately in the arguments, including the smaller tail. In a tail application the operator cannot reach a binder, so both children reduce separately. A base tail advancing to an application with a stage operator must complete its three steps, since its earlier immediate operators can reach a binder. An unexpanded base tail has no old coloured wrapper. This gives the assertion by induction on the finished body and tails. In this argument using a different free letter does not change any head step or arity. In particular a marked wrapper cannot move into the future program of a generator. Along the actual path its contents have only undergone internal reductions, since no wrapper uses any surrounding local parameter except the free head letter.
+
+Finally c cannot become d or conversely under a wrapper. In a d the last argument undergoes only its own reductions. Continue in that smaller driver. In a c the marked data are already where required. This is induction on the **source** finite form, combined with the argument about one finished forest. There is no uniform bound on the number of blocks before the endpoint.
+
+
+## 249. Opening the test at a zero after a collision
+
+Use either test O from §248. We will need only a restricted form of perpendicularity, where the arguments used to specialize are closed zeros.
+
+### 249.1 Two independent specializations
+
+For fresh x,y and closed zeros A,B one has
+
+    O(P(A,y)) and O(P(x,B))    imply    O(P(x,y)).                           (698)
+
+Take the two reductions to forms and specialize to P(A,B). Along the first, the inserted copies for y end inside raw u's, since y was free in the form. Along the second, the x copies do so. Track each distinguished input copy as a whole, including when it reduces internally. A whole copy cannot act as a binder.
+
+We need a **common** further reduct with the two sets of positions agreeing. Erase the distinguished copies throughout to their two respective free names, omitting internal reductions. This gives two open paths out of P(x,y). Join these paths openly. Replay the two continuations on the versions with copies filled, leaving the possibly different contents of each copy alone. This is possible even with different reducts at different occurrences since each open step transports the indicated operands by ordinary substitution. At any remaining occurrence the two contents are reducts of the same original zero. Join them separately. This gives the common term with identical distinguished positions. Continue it to a form by §248.1, following both colours. By §248.2 applied to each earlier form, both sets of positions now lie inside raw data. Replaying with free x,y therefore gives a form. Replacing a closed copy by a fresh variable there cannot introduce use of any local binder. This proves (698). [Temporary Lean test 73](../reviews/universal-dec20.md#targeted-lean-questions) checks the common open reduct and joining the fillings at its leaves.
+
+The assertion is for two separate paths. Merely choosing an unmarked common reduct without reconciling the two histories of the copies would not justify freeing both variables.
+
+### 249.2 Cutting a mixed seed
+
+Use the three-binder seeds Z(s,t) of (571) for **any** closed F. The labels can use external variables but no binder local to the insertion. At a passing term with finitely many indicated disjoint seeds, replace those seeds by
+
+    P₀(Fᵈ z),             P₀(w) = λp f.f w,
+
+with z fresh. The result passes for every sufficiently large d. In fact reach a form by §248.1. Track successors of every seed as in §218.1. The body of a half, apart from the tag, has no redex. A root contraction leaves one successor seed, and ordinary substitution can copy or erase marks.
+
+Every surviving seed is inside a raw u. In a driver the application v v in either half is impossible in (682) outside a marker. It uses the variable of the **outermost binder** of the half, so it cannot hide across an atom boundary. Neither Ω nor the whole atom is such a seed. In a list the two exterior redex patterns have respectively five and five, or three and five leading binders on their halves. A seed needs three and three, with a variable head below each triple. Other exterior redexes are Ω stutters. The headers of (697) are variable spines. This exhausts the possibilities by descent through the finite form. The argument does not require the tags to be normal.
+
+In the replay at a marked generation j read P₀(F^{d−j} z), taking d larger than all generations. The decoding R′,Q′ of (571) respects each root step up to β. The new terminal expression is still a form because only raw u's changed. This proves the cut. In particular
+
+    O(D(S(t)))    implies    O(D(Fⁿ z)) for all sufficiently large n,          (699)
+
+since the initial seed with its three arguments supplies one more F. Here D may be an open context. No collision is needed for (699).
+
+### 249.3 A single periodic zero suffices
+
+Suppose S of (571) has a collision on distinct closed β-classes. If X is **any periodic closed zero** at F, and O(D X) holds, there is some m with
+
+    O(D(Fᵐ z))         at a fresh free z.                                    (700)
+
+All larger exponents work by substitution. We recall how the two specializations suffice even though no assumption is made on the other points of the period.
+
+In the collision take a finite join, following the two seed histories. Opposite marks cannot coincide since the tags would be equal. An overlap is possible only inside a tag. Take p greater than every generation and replace the outermost marks of the union at generation j by P₀(F^{p−1−j} x) for one side and similarly with y for the other. Write M(x,y) for this term and U for the common answer. In every context the tests on M(x,U) and M(U,x) agree with the test on Fᵖ x. Indeed the full cut on one side would give Fᵖ x. Restoring maximal marks on the opposite side by U is valid by β, as Z(s,t) = P₀(S(t)). Omitting edits nested within those marks changes only tags. As in §225.1, the test on any mixed seed agrees with the test on P₀(U). Cut and fill by U in one direction. For the other start with a seed for U, cut and fill by S(t), fixed even with external names. This handles both axes with x free.
+
+Choose Q′ on the cycle of X with Fᵖ Q′ = X. Both D(M(Q′,U)) and D(M(U,Q′)) pass. By (699) at the U sites, choose k sufficiently large with Fᵏ X = Q′ for both cuts. Apply (698) to
+
+    D(M(Fᵏ x,Fᵏ y))
+
+specializing by X on either side. **Only X** needs to be a zero. Now specialize y by U and use the first axis to get (700) with m = p+k. This application of [the open test](depth-observations.md#1-one-open-test) uses a single finite form for the whole argument, not an assertion for each depth with unrelated exponents.
+
+
+## 250. What one finite expression can return
+
+Let ≡ be **any** λ-theory on closed terms. Take two tuples of closed inputs related component by component in ≡, written left and right. Apply the same finite expression to the two tuples. Here a list hit at u means equality in β to X(u) from (694), and a driver hit at u means equality in β to T(X(u)) or any Wᵢ(X(u)). The two hits need not choose the same mode or index.
+
+**Claim.** If the expression passes the list test openly and gives list hits at u,v, then u ≡ v. If it passes the driver test openly and gives driver hits at u,v, then again u ≡ v.
+
+Use β to start at a single form and induct on its finite construction. Occurrences of the same raw name need not be distinct variables. There is no assumption of invariance of the numerical program under changes in the spelling of an input.
+
+### 250.1 Reading the same position in two drivers
+
+In the open form erase each marked atom to a different variable. This gives a common exterior with no external data. For each of the two evaluations choose a join with the actual driver giving its hit. Lift the paths out of the form to the common exterior since the atoms cannot supply a binder. Join the exterior paths openly and replay both continuations. All remaining copies of an atom in the exterior are still marked, with the respective contents reduced, possibly differently at each copy.
+
+Some such position remains. Otherwise the resulting term would have no δ, by (682), whereas the actual T or W on either side keeps a marker in every reduct. At one remaining position the two installed expressions are therefore reducts of the **same chosen child form** on the respective inputs, inside Ω. On the sides of the actual drivers the outermost Ω applications are intrinsic, by §241.2. Thus this same child gives list hits at u and v. Apply induction. Existence of separately chosen positions in two unreconciled histories would not suffice.
+
+### 250.2 Excluding unlisted payloads before comparing classes
+
+Use the finished forest in the list form. With w any integer weight on β-classes of payloads constant on each block (693), the two list hits give
+
+    ∑ⱼ w(mⱼ left)  = w(c(u)) + ∑ᵢ w(Eᵢ),
+    ∑ⱼ w(mⱼ right) = w(c(v)) + ∑ᵢ w(Eᵢ).                                  (701)
+
+The mⱼ are **all** the payloads (697). The second sum counts one E at the level of each tail application, with multiplicity. Indeed these are precisely the scores of §242.1. The source at the hit has only the initial payload and an empty tail score. One can choose a join after both preliminary contractions in (696). The finite form is shared, so the second sum is the same in both lines.
+
+First take the indicator of **not** belonging to any block. Each right hand side is zero. No summand on the left can be negative, hence every payload on **both** evaluations belongs to a block. This step is essential for a binary position. An arbitrary driver form need not itself have a genuine hit.
+
+At a unary position c(z) the two resulting data are related by ≡ since z is a term in the common variables alone. At a binary position the key numeral agrees on both sides. By (693) and the displayed arity these payloads have last arguments β-equal to W at the assigned index with the corresponding X labels. Apply induction to the strictly smaller driver form. Again the two resulting data are related by ≡. Now use in (701) the indicator of all blocks whose data are ≡-related to u, zero elsewhere. The two left sums are equal term by term, giving u ≡ v. This finishes the induction. [Temporary Lean test 72](../reviews/universal-dec20.md#targeted-lean-questions) checks the finite counting inference given the two score identities and child information.
+
+In particular the argument did not require a separate algorithm for recognizing a hit at any of the internal positions, a bound on a print time, or a closed projection from T. Neither orientation of the pair at a binary child was assumed.
+
+## 251. Separating the state labels in the needed theory
+
+First suppose that the two driver choices are the same, counting Wᵢ as T when i has an event. For (694) take the least theory ≡ generated by A = B. We need
+
+    s not ≡ t.                                                               (702)
+
+The strict β-kernel of Q alone would not give (702). Here is a direct proof even in the absence of a collision at F.
+
+First, the cancellation of (642) works in this theory for the inner lists of §208. We detail why the change of hypotheses is possible. The generators of the theory are **closed zeros** with arbitrarily long completed pushes at slot zero and no permanently pending argument, by §239.4 and §241.1. Use (678) on the canonical drivers before installing them in surrounding terms. No such zero can equal Ω or any Ω with positive arity. The former has no unbounded lengths of completed pushes and the latter has pending arguments. These distinctions survive β by [push correspondence](long-arguments.md#1-a-configuration-preserved-by-conversion).
+
+For a contextual replacement lift a path exposing a required display on one side with these zeros marked. A marked copy can only be carried, erased or reduced internally. All survivors are inside the permitted holes, as follows.
+
+* In a normal form there are no closed zeros. In an Ω spine the bare Ω and all its prefixes are excluded by the preceding distinctions, and the halves are normal. In a word of §225.2 the terminal application itself reduces to a cell with permanent arguments. The terminal binders, normal pieces and open spines are excluded, so only letter contents can change. In the last display of §225.2 the extra terminal redex gives another Ω prefix, and B of **that display** has only its fixed Ω occurrences and binder or variable pieces outside them. Thus the indicated square is again sufficient.
+* Inside an ordinary finished forest of the inner lists a closed zero lies inside a payload, by [the zero-input argument](finite-without-return.md#3-reading-changes-of-the-input). The local head letter remains free below the outer binder. This applies also at open arguments. Thus a contextual replacement preserves this display and changes corresponding payloads by ≡ alone. The forest score with the indicator of a class of the least equivalence of ≡ and the printed links is unchanged. Along β steps the score is unchanged by the finished comparison. This gives the same unapplied kernels as §225.1, since the extra feedback links are already β-trivial. In particular the inner empty-prescription list cancels in ≡.
+
+These are simultaneous statements about finite chains, using the display first to propagate the shape and then the invariant at each step. The letter in the terminal right half of §226 and the synchronized driver record (646) therefore work unchanged. The open r r at (645) still cannot be related to a closed term since the two different normal forms there are protected. Consequently M(q,u) ≡ M(q,v) implies u ≡ v, and so does N(q,u) ≡ N(q,v) by (641) at the accepted fixed states. This argument uses the inner lists only. It does **not** presuppose cancellation of Q in ≡.
+
+Now write the two entries as M(q,u), M(q,v), or their respective codes, with u ≠ v in β. They depend on u,v only through the guarded calls of the joint lists of §208. More precisely in the stationary half the occurrence of the name is inside the inner J applied to the name, as in §229.3. Composing with T, Wᵢ or the new X preserves this dependence. Use the contracting theory Δ(u,v) of §219.1 and [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together). It does not identify u and v. **For the same outer driver on both sides**, A and B agree in Δ(u,v) by this guarded dependence. Hence ≡ is contained in Δ(u,v). Cancellation just proved gives (702) in that case.
+
+
+### 251.1 When the driver choices differ
+
+There is a separate check before using (702). At a joint reduct of a driver form and an actual hit, replace every outermost marker Ω L by the **same** Ω I. By (682) these are exactly the atom descendants on either side. The exterior reductions replay at that common filling. Hence the driver with the new constant field is β-equal to the form with all fields replaced, independently of the original inputs. Two hits by one common form therefore require the two actual drivers with that field to be equal.
+
+By §239.4 and the padding check there is just one possibility up to events. Either both are T or eventful W's, or both are the same non-eventful Wᵢ. Indeed an arbitrarily long S record push in T cannot match the dummy control operand or an R-only run. Two distinct non-eventful modes have different R records at every stage. This proves the required distinction even though the last field was erased. In the first case each W on an event agrees with T at **every** label. Apply (702) with those representatives. In the other case (702) already applies. Thus different non-eventful modes would obstruct a common form even on one and the same raw datum.
+
+## 252. The extra fixed points and the remaining implication
+
+Let A,B be as in §247. Neither can reach a binder. If the family S of (571) has a collision on any two inequivalent labels, apply (700) at A, with the identity observer and driver test. Take a sufficiently large multiple of both periods. The resulting single open form at that power gives the two driver hits upon filling by A,B. Pass §251.1, then take the theory generated by A = B. By §250 the two raw labels must agree there, contradicting (702). Thus S is injective on **all** closed β-classes. If even one S(t) passed the driver test, (699) in place of (700) would give the same contradiction. None passes. All the displayed entries of (694), including all of their designated preimages at (691), do pass. This proves §247 and locates infinitely many genuine solutions outside that whole region. These conclusions count the full fixed set up to cardinality. A positive entry or a failure to find a further preimage is not used as a coverage test.
+
+This result applies to **one** common closed operation at an arbitrary pair in the recoded set of §245.3, even if a different operation is allowed for each pair. The requirements are quite different for the original problem. Here is the observation version, which keeps the extra hypothesis visible.
+
+Let X,Y be any two periodic points of F with X a zero. Suppose one closed D sends them to two actual driver hits at u,v. If the modes disagree as in §251.1, or if **some** theory identifying X,Y separates u,v, then S for F is injective. Moreover D(S(t)) never passes the driver test. Indeed repeat the preceding proof at D, using exactly that theory in §250. The corresponding list assertion needs just the theory alternative, with the list test. This covers exchange of the two targets.
+
+The extra hypothesis cannot be omitted from this argument. For arbitrary fixed X,Y the operation Q itself supplies two driver hits, but every theory identifying X,Y already identifies the data of those hits. The marked state encoding (656) followed by Q is also a closed operation. For that observation the data s,t are themselves closed images of the original X,Y, so again agree in any such theory. In §251 we used a theory identifying the **recoded** answers, with the opposite implication supplied by joint contraction. A closed operation returning two distinct original fixed answers from a particular pair from §233 would already give a third by (664). No such return is produced here. The numerical inverse on the promise and the newly proved count for any operation fixing that pair do not transport the count to an arbitrary original F. [Q001](../research/problem.md) stays open.
+
+
+## 253. A single periodic hit with unrestricted competitors
+
+There is a stronger test with **one** change to the set of raw unary displays printed by the program. It also retains (690)–(691), for arbitrary c.e. sets of actual closed terms, and is a closed operation on those terms. This removes the need to know anything about a second solution, even membership in the recoded image. There is a related one-hit result without the numerical identity switch in [Contractive tails §5](contractive-tails.md#5-arbitrary-tags-under-a-zero-that-consumes-every-argument).
+
+Let G be the empty-prescription injection with the joint property for every tail in [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together). G is fixed first. In §247 print **only**
+
+    c(G x),           d(k,W_{r(k)}(J c(G x)))         for x ∈ V_k.            (703)
+
+Use the new list J for these instructions throughout. This includes changing the key * to print c(G x) for every closed x. Start with the literal program for G applied to x(p) and use the outer i(p) guard transformation on this whole computation. At a numeral first remove the guards, then expose the first finished forest of G. There is no need to evaluate x(p). This still gives normal generators up to Ω stutters. Put
+
+    X′(x) = J c(G x),         Q′(x) = T(X′(x)).
+
+**Count.** If Q′(x) or any Wᵢ(X′(x)) is periodic at a closed F, either the whole periodic set of F is a singleton, or S of (571) is a closed β-injection into its genuine fixed points outside all these displayed classes. In particular any other periodic class suffices for the second conclusion. It can be unsolvable and need not be given in advance.
+
+### 253.1 The stricter form
+
+Require the data in **every** c of (697) to be a finished G forest under its own binder, allowing arbitrary raw inputs in its payloads. As before all inputs are independent of the local binders outside them. Here G uses the five- and three-binder normal generators. Keep the same requirement inside every d through its child. This is a finite construction.
+
+Sections 248–249 hold with this requirement. In the full-development step extend each old G by a round of its own ordinary cofinality proof, and prepare newly printed G's just at their initial forest. In the persistence proof colour the old wrappers of G, exactly as for the outer list. No seed can occupy a generator redex of G by the same binder counts. The two sets of zero marks in (698) are therefore both inside actual raw positions of G at the common endpoint. In particular a successful term before any filling admits one finite witness, including the inner forests.
+
+Any such open expression is guarded by the tails of G. To see this in each finished G forest, expand each old node once, beginning with descendants. Every old payload m now occurs inside the standard forest one level down applied to the old tail, by (686) for G. The standard forest part is G at that next level on m, applied to the surrounding letter, up to β. Abstract over the finitely many closed calls after filling the input, keeping their applications to the local letters in the enclosing context. The absence of local variables from m makes this legitimate. Thus at any two closed inputs a,b the whole results are equal in the theory generated by equating all corresponding tail calls on all closed unary operations on a,b. The joint property of G excludes a = b in this theory whenever a ≠ b in β.
+
+If S has a collision, apply (700) at the given periodic zero to obtain such an expression for a power of F. Take a multiple high enough to fix the given point and any competitor by β. The two outputs would equate the inputs in the contracting theory, so the two classes must have been equal. If S merely visits the stricter driver form, (699) gives the same conclusion. This proves the count, since the nonempty periodic set contains a fixed point by the fixed-point theorem. In the singleton case the sole periodic point itself must be fixed.
+
+### 253.2 The intersections are still exact
+
+Only the unary coordinates in (693) have changed. The new blocks are indexed by x and have c(G x) and the displayed binary ends in (703). In the strict proof minimize over different β-classes of the actual unary data **after** G, allowing also the unreduced guarded programs for them. Distinct indices of blocks represent distinct such data by injectivity of G. Equality at a unary display implies equality of those data, and the same smaller comparison at a binary display uses the new J. This proves the stated blocks with equality elsewhere. The proofs of (690)–(691) use Q′ and these blocks verbatim. In particular the * input set is still the entire domain of the original closed argument x, including its nonnormal terms.
+
+As a control Q′ itself is guarded by G, hence has a unique periodic point. The operator z ↦ T(J d(*,z)) instead fixes **every** Q′(x), and the one-hit theorem locates a closed injection of additional fixed answers outside the whole displayed set. The bare z as a binary field does not qualify as a child of the stricter form. It would be invalid to conclude that this second operator was guarded just because it had all the guarded terms as hits.
+
+For any proposed pair at F this gives exact common-image instances with both answers, absolute failure of single-operator isolation there, and an effective inverse on the intersection. Even if F has exactly two classes, at neither kind of intersection is there a requirement for F itself to have a periodic member there. The result leaves precisely that transfer issue.
