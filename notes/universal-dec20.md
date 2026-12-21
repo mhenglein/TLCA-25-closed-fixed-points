@@ -52,8 +52,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§121–124](#121-reading-the-number-of-stored-arguments-after-erasing-the-guards) extend the pair classifier to **all** choice values at I. A single operator has exactly two answers from every closed pointwise choice and a closed injection into the omitted fixed classes. Both selected answers and that injection have the same label on P.
 * [§§125–127](#125-recognizing-a-whole-fixed-row-inside-self-application) select all answers for each operator by one finite view among the idempotents. The decision covers all periodic pairs. Two codings preserve every return time but transfer different classifiers. A closed transfer hitting one tag on a finite row must use that tag on the entire promise.
 * [§§128–131](#128-two-assignments-for-closed-operations-on-idempotents) strengthen the code test to an open identity. Two divergent tests force a closed update to keep its supplied answer or use the same specified default at every operator. An algorithm on syntax can violate this conclusion.
+* [§§132–135](#132-missing-even-the-choices-computed-from-syntax-at-a-zero) give a zero fixed by itself which every invariant choice on names misses, even allowing eventual periods. Any finite list of procedures also fails together at one spelling. All bits on P give the choice label there.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-six auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -7588,3 +7589,167 @@ The menu cannot be extended to an arbitrary given choice in place of Y in (390).
     A_g = λs d.g(d s d),           P(g,x) = A_g x A_g,          Y(g) = P(g,g).
 
 Then P(g,x) →* g P(g,x) openly and P(Z,Z) = Y(Z). At Γ, however, P(Ω,C) differs from P(Ω,Ω). More generally P(Ω,t) reflects t. Each reduct has some number of outer Ω applications on A_Ω t′ A_Ω or (λd.Ω(d t′ d)) A_Ω with t′ a reduct of t. This follows one contraction at a time including the stationary Ω steps. At a terminal the operator reaches a binder, so a common reduct must match the two prefix lengths. Compare the stored t′ in the terminals. Thus the unused argument changes the result even on valid inputs. This example supplies no nontrivial finite count and no decision at a proposed finite F.
+
+## 132. Missing even the choices computed from syntax at a zero
+
+Can the exceptional pair (Z,Z) of §§129–130 be selected by using the text of the operator? This would evade the closed update calculation. Here is a stronger exclusion. It treats algorithms giving different answers on different spellings, even when allowed to give points that only **eventually** repeat. It gives a control for the converse to the full-promise bit condition, now at a zero operator whose own class is the missed solution.
+
+Fix k ≥ 0 and a list q of k closed normal forms. Use bars for lists of k entries, including the empty list. In this section put
+
+    L = λt̄ d.d t̄ d (d t̄ d),          B = λd.d q̄ d (d q̄ d),
+    Z = L q̄ L,                      Z →ᵏ B L → Z Z.                      (392)
+
+At k = 1 this gives exactly Z(q) of §128. The k supplies on the way to B L leave the last L in place. The only steps in the two halves before opening are those supplies. Thus every reduct is an application tree of calls in these stages, including the ready B L. Every leaf operator can reach a binder. Every whole call and every application tree of them is a zero. These facts follow by induction on reduction, including k = 0 where the two halves coincide. In particular Z, as an operator, is injective on closed β-classes.
+
+**Theorem for review.** Take any partial computable procedure on closed operator texts. Assume that on **every text for a zero G** it returns a finite list of closed terms, any length including zero. Assume each returned Y satisfies
+
+    Gᵃ⁺ᵐ Y = Gᵃ Y    for some a ≥ 0, m > 0.                               (393)
+
+The exponents need not be supplied or bounded. There is a spelling G = Z on which **none** of the returned terms equals Z. This applies simultaneously to any finite list of such procedures, by concatenation. One can also avoid any given finite set of input texts by using enough outer identity redexes in giving the test input to the procedure.
+
+Consequently a β-invariant computable choice even just for the zeros, with only (393) required, misses Z at Z itself. In contrast every classifier on P gives (Z,Z) the choice value. Use §130 with k parameters and Lₚ = λt̄ d.p (d t̄ d) (d t̄ d). In fact the varying-operator argument works for all these Z at once. The Z are distinct at different arities by completing the pending supplies in a join and comparing the right binder counts at a matched terminal. At each fixed arity one may compare q by the other half. A procedure with no invariance can certainly give Z at a prescribed spelling by testing the text and using Θ elsewhere. The spelling in the theorem depends on the procedure.
+
+The proof needs the following three ingredients.
+
+1. From (393) at a zero G, compute a finite list of whole redexes in periodic terms. If Y = Z, a redex must occur whose separate halves reduce to B and L. The list may be very large. The bound in §133 uses the earlier old-edge and noncrossing arguments.
+2. Let G wait for a search on its own text. It is always a zero. In the case of no reply, G consists of a permanently running program with a fixed number of extra arguments. On a reply it becomes Z. Section 134 protects the open calculations under possible substitutions.
+3. Search for finite grounds to reject every candidate from step 1 for every returned Y. These grounds must be sound if a reply is made. If there is **no** reply, every candidate has such grounds. The last assertion uses a contradiction between a permanently finite stack and a recursive call adding arguments forever. Thus the search replies, proving the theorem.
+
+Here and below the answer set of the operator Z is infinite by [the zero-operator theorem](../formal/FrontierResearch/Address.lean#L321). We are excluding a route to a bit from failure of all selections. This is not a proposed finite example.
+
+## 133. A finite list for the rightmost call
+
+Suppose G is a zero and (393) is given by proof search. Cancel the first a steps by injectivity. We use Gᵐ Y = Y without replacing m by one. Find finite reductions
+
+    Y →* U,          Y →* G₁(…(Gₘ U)…),           U →* S ←* G²ᵐ U.       (394)
+
+Here G²ᵐ means 2m applications and each Gᵢ is a reduct of G. The first two paths follow by joining Y to Gᵐ Y. Every outer application on the latter arm persists. Likewise U is m-periodic, giving the last join.
+
+### 133.1 Bounding the depth
+
+Call a reduct of U a display at depth d if by taking the right child d times across applications with zero left child one reaches the literal B L of (392). No decision about these zeros is being used. If Y = Z there is such a display by confluence, finishing any pending supplies at the rightmost call. For the minimum such depth, the bound is
+
+    d ≤ m max { r(T) | U reduces to T in at most 2h individual steps }.   (395)
+
+Here r counts the largest number of operand edges on a single syntax path. Number U in preorder. In the [ordered histories](splitting-heads.md#getting-an-old-operand-edge) a contraction with application history a and binder history b prefixes the result with a R[b] and prefixes each substituted copy at a variable of history v with v A[b]. Take h ≥ 1 bounding the sizes, including brackets and contents, of the contracted binder histories on U →* S. Everything on the right of (395) is computable before finding a display.
+
+For clarity here is why the [depth proof for Ω](rewired-proofs.md#3-the-depth-bound) applies with arbitrary zero left children and **two** recursive calls. Project the U →* S arm across the minimum display by ordered residual squares. A completed display reached from S has depth at least d + 2m, by the last arm of (394). The 2m outside edges persist, and after them lies a reduct of U. Such a completion exists on projecting. Reductions on left siblings do not affect the right path. On that path, every opening contributes exactly one edge and leaves L q̄ L to the right, with only preliminary supplies needed to reach the next B L. Even with unfinished supplies the two required openings must already have occurred in the projection.
+
+Both original binder histories in the display thus have size at most h. The first is contracted directly. The second enters the operator of the right call by substitution for the last driver, so occurs inside the history of the binder used in the first preliminary supply or, when k = 0, the next opening. These contractions in the projection have the binder words of source contractions on U →* S. Residual copies may be used independently. Now the [old operand argument](splitting-heads.md#getting-an-old-operand-edge) gives U →* T in at most 2h steps and a display at the same depth whose terminal operand edge comes intact from T. That argument uses an application of a binder to a binder, and the two history bounds. In the projection which removes an innermost bracket of a different binder, the redex cannot open this terminal. Its two halves are normal. Side reductions are harmless since the zero left children remain zeros.
+
+Append the same path U →* T →* display in the first two arms of (394). Join by the [additive labelled diamond](gate-intervals.md#1-noncrossing-without-a-normal-form), then finish pending supplies on the rightmost path and extend until both terminals have opened. The path is unambiguous since the pending call has an operator reaching a binder and an added edge has a zero operator. On the path to the final right binder give unit width to the first d+m right edges and zero elsewhere. At each opening the final d in the **right** call transfers the width on its operand edge and on the new outside edge back to the old operand edge. Preliminary supplies are on the left and leave the right operand edge intact. Thus at the two original terminals the widths there are m and zero. The edge stays intact back to T. The other widths on that path in the identical copies of T total d, and the corresponding intervals are translated by m between arms. A width greater than m would cross its translate. This gives (395) by [noncrossing](splitting-heads.md#shifting-the-intervals). No width or descent into the left recursive call is needed.
+
+### 133.2 Listing whole redexes
+
+Start at U. At each current m-periodic term T find a reduction to G′ V with G′ a reduct of G and V = Gᵐ⁻¹ T. Use [exact weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284). This gives a deterministic head prefix ending in P Q with P →* G′ and Q →* V. In particular P is a zero, and Q is m-periodic. The prefix and the component reductions can be found just by search.
+
+Record each redex (λd.M) R **with no further operands** at which the whole term contracts on that prefix. A reduction to B L at this depth must factor through such a redex, with the two halves separately reducing to B and L. Indeed factor that reduction too. If its head part stops before exposing the first binder of the operator, continue inside the operator to that binder by head factorization. The operand is unchanged. This stop must precede the first cut into a zero operator and its operand. No whole redex can follow that cut.
+
+For a display of positive depth the first descent can use Q. Both factorizations reach an application with zero operator. Neither can have another whole contraction afterwards, so their final operands after the last whole contraction are the same, including when there was no such contraction. Hence the required tail display is reachable from Q. Descend with Q and repeat up to and **including** the bound (395). This proves the finite list assertion. Every recorded redex represents an m-periodic term and in particular equals G X for some closed X. It is this last equation, with no assumption of fixedness at G, that the next test uses.
+
+## 134. A wait with spare operands
+
+Choose r ≥ k+3. To distinguish powers from lists, write H[I,j] for H applied to j successive copies of I. Put R = λb₁…bᵣ.Z, ignoring the b's. We effectively construct a sequence of stages Wⱼ for a given computation. Write
+
+    G = W₀[I,r].
+
+If the computation ever halts, every Wⱼ reduces to R. Otherwise every reduct of W₀ reaches a stage, and W₀ has neither a binder reduct nor a reduct that is an application with zero left child. Thus in either case G is a zero.
+
+We need one additional property **if the computation halts**. In any Wⱼ replace arbitrary disjoint subterms by free variables applied to arbitrary argument lists in the local scope. The heads must remain free, using fresh names under binders. Call the result a masked stage. Then
+
+    a masked stage either reduces to R or reaches a free variable head.      (396)
+
+In particular a masked stage with r or more additional operands cannot reach a free head with just k+2 operands. In the first case of (396) it gives a zero after the r arguments. In the second the extra stack stays on the outside. This is a test by **syntactic exhibition** of an open reduct. It does not require deciding whether the computation halts.
+
+### 134.1 Program and permanence
+
+Use §125 with the normal Church tree P = data(pad h) for a tree h compiling the controller below. Use the normal Church numeral Nⱼ for j+1. Let
+
+    D = λd p n.p J I I I (n I I (p J C K I d p n)),
+    Wⱼ = D D P Nⱼ,
+    T = λd p n.p J I I I (n I I (test n R (d d p (succ n)))).
+
+Here h compiles T. The closed test returns the first selector exactly when the given computation has stopped within j steps at Nⱼ and the second otherwise. This is bounded simulation. Use ordinary Church successor and a forward compiler as in [Return components §1](return-components.md#1-a-return-that-reads-every-part-of-its-code). There is no need for T to contain its own tree. The p argument passes it on. On the indicated inputs the extra scan of p and n inside T returns control, just as in D.
+
+Each stage has one redex, D D, since D,P,Nⱼ are normal. On continuing, Wⱼ reduces via that contraction to Wⱼ₊₁, normalizing the next numeral. On stopping, it reduces to R. If the computation never halts, cofinality follows by the argument of [Wait.cofinalFrom](../formal/FrontierResearch/OpenLabels/Wait.lean#L72). Project a finite parallel reduction across a path to a stage. Its first parallel step projects to a stutter or the compulsory contraction there. In the second case continue to the next stage. Induct on the **remaining** number of parallel steps. This argument starts with a path of length zero to W₀. Each stage is an application whose operator D D P reaches a binder. Neither a binder nor an application with zero operator can reduce to such a stage. This proves the permanence claims.
+
+### 134.2 Checking the masks
+
+Work now under eventual stopping. Along an activation, a mask at a demanded site immediately gives a free head, regardless of its operands. Before the controller, the first scan visits the full data tree and all four handlers as in §125. A Church numeral with positive index applied to I,I and a continuation demands every part of the numeral and both handlers. The second traversal from P forces its four fresh handlers by pad. This also tests the associated application spines. The data passed as **arguments** of the decoded program require separate care.
+
+If no mask has yet stopped the computation, the active copy of D can have damage remaining at the three last variable sites supplying d,p,n. The other D may still have arbitrary damage. The first two scans of T force the passes of p,n. Either the value supplied there was the intact data, or the corresponding variable site was masked, in which case we get a free head. The remaining controller computation uses an intact n. On stopping it returns R independently of the saved driver. On continuing it enters the supplied driver on itself, P and the next numeral. A mask at the pass of d now gives a free head. Otherwise this is a new activation, possibly with the damaged second copy of D. The same argument applies, decreasing the number of continuations before stopping. In particular on the last activation the driver passage really can be erased. Nothing requires its inspection on that round. This proves (396) including masks under binders.
+
+### 134.3 A positive rejection test for open divergence
+
+Suppose M has just a given list of free names. Search for an open reduct of the form
+
+    Wⱼ′ A₁ … Aₛ,          Wⱼ′ a masked stage,          s ≥ r.              (397)
+
+Masks use those free names as heads. This is a positive search by finite reductions and literal matching. If the computation stops, (396) makes (397) incompatible with reaching any free head of arity k+2.
+
+For the reason this search will suffice, suppose the computation runs forever and M diverges in open weak head computation. Suppose a filling of M equals W₀ applied to s ≥ r operands. Join and use cofinality inside W₀. There is a reduction from the filled term to a stage with s operands, since W₀ is a zero. Lift it back before substitution, allowing free-headed masks. For each inserted term keep a mark. Skip reductions inside it. When a marked operator consumes an operand extend the mark over the result, keeping the operand on the free spine in the open reduction. All other contractions replay, including substitution under binders. This is the [projection through substitution](rewired-proofs.md#2-testing-the-next-call-without-deciding-divergence). A mask covering any of the outer application prefixes would already give a free head of M, contrary to divergence. Thus (397) is found. This argument about existence is used only in the case of **no** reply. The rejection does not assert that an arbitrary infinite computation is positively recognizable.
+
+## 135. Rejecting the candidate by two open inspections
+
+Use the same k,r,G. Let a recorded whole redex be
+
+    (λd.M) Q = G X = W₀[I,r] X.                                           (398)
+
+We try to exclude the conjunction
+
+    M →* d q̄ d (d q̄ d),              Q →* L.                             (399)
+
+The search below has exactly two guarantees. If the computation of §134 stops, every rejection is sound against (399). If it never stops, every (398) produces a rejection. Run all searches at each step fairly. A required open shape means the indicated weak head, with the displayed variables left free. Reject an actual different display, including a wrong arity. No timeout is a rejection.
+
+### 135.1 The two heads
+
+1. Ask for M to expose d Ū V W with k+2 operands. In parallel reject on (397) for M. Both rejections are sound upon stopping. If there is no stop, divergence would give (397) by (398). Thus under no stop we get a rejection or the requested head. Write ū,v,w for the operands with Q substituted. We now have
+
+       Q ū v w = G X.
+
+2. Ask for Q to expose k+1 binders, naming them t̄,e. At each i from 0 to k, before asking for binder i+1, also search for the following equality, rejecting on success. Use the first i operands on the left.
+
+       Q u₁ … uᵢ = W₀[I,r−k−1+i].                                        (400)
+
+   Upon stopping the right side has k+1−i ignored binders over Z. Under (399) the left side has that many binders followed by a head at the last binder. These cannot agree. Under no stop, if the open body after i binders diverges, then Q u₁ … uᵢ is a zero. Cancel its k+2−i trailing operands in the comparison with W₀[I,r] X, using zero operators on both sides. This gives exactly (400). Thus either the next binder is found or the candidate is rejected.
+
+3. Write the resulting body as N(t̄,e). Ask for e Ā B′ C′ with k+2 operands. In parallel reject on (397) for N. Under no stop, divergence here would make N(ū,v) a zero. Since N(ū,v) w = G X, cancellation gives N(ū,v) = W₀[I,r], enough for (397). Soundness upon stopping again follows from (396).
+
+All requested shapes are necessary under (399) by confluence and head factorization. In particular on getting them we can use
+
+    v ā b c w = G X,     where (ā,b,c) = (Ā,B′,C′)[ū,v].                (401)
+
+### 135.2 The driver positions
+
+4. Ask V(d) to reach bare d. In parallel reject on v = W₀[I,r−k−2]. On stopping that term has k+2 ignored binders over Z, while (399) would give v = Q = L with only k+1 binders before the rigid head. Under no stop a divergent V would make v a zero. Cancel its k+3 operands in (401) to obtain the rejection. Success at the bare d gives v = Q.
+5. Ask B′(t̄,e) to reach bare e. In parallel reject on b = W₀[I,r−k−3]. On stopping that is k+3 ignored binders, again inconsistent with (399). Under no stop a divergent B′ would make b a zero. In (401) use v = Q and open Q ā b. We obtain
+
+       b Ā[ā,b] B′[ā,b] C′[ā,b] c w = G X.
+
+   There are k+4 trailing operands. Cancellation now gives the stated rejection. These tests never inspect the k transmitted values or the last recursive operand.
+
+If both bare names are reached there is no rejection at this candidate. We show that this is impossible in the no-stop case.
+
+### 135.3 The left branch cannot keep growing
+
+Write →ʰ for zero or more weak head steps. Take the set of terms
+
+    S = { P l̄ R | P →ʰ Q and R →ʰ Q, with arbitrary closed l̄ }.
+
+Each term of S reaches an application of another term of S to one operand by weak head steps. First go to Q in the operator. Supply l̄,R and follow the open head path to e. This reaches
+
+    R Ā[l̄,R] B′[l̄,R] C′[l̄,R].
+
+The operator before the last operand belongs to S since B′[l̄,R] →ʰ R →ʰ Q. It matters that the definition allows a pending path to Q in that argument. Reducing the argument prematurely would not be a weak head step.
+
+Every member of S is a zero. Otherwise take a shortest head path to a binder among its members. The displayed application must occur along this path by determinism. Its operator would reach a binder in fewer steps since one more contraction must consume its argument. This contradicts minimality. In particular the set gives arbitrarily many further permanent operands by iteration.
+
+Now Q ū v lies in S and its application to w equals W₀[I,r] X. In the no-stop case cancel the final operand and then each of the r others, using the step from S each time. Some member of S equals W₀. One more step in S gives an application with zero operator, impossible by §134.1 and confluence.
+
+### 135.4 Closing the self-reference
+
+By the computability recursion theorem take a machine for the following search using its own index in the bounded test of §134. The code of T only needs that numerical index. It does not need to decide the behavior of the search. Form the actual text for G and run the given procedure. Search for proofs of (393), then construct the finite lists of §133. Run the rejection searches of §§135.1–2 on every entry. Stop precisely when each entry has a rejection, including immediate success for an empty collection.
+
+If the machine never stops, G is a zero. The procedure and all proof searches therefore succeed. Every rejection search then succeeds by §§134–135.3. This contradicts no stop. So it stops, G = Z and every recorded rejection is sound. If any returned answer equalled Z, §133 would have supplied a candidate satisfying (399), a contradiction. This proves §132. The search does not ask whether potential replies are invariant under changing spelling.
+
+There are two distinct consequences for #152. First, even the failure of **every** total β-invariant choice procedure on the zero operators, allowing eventual periods, need not give the desired bit on P. Second, the closed update obstruction of §129 really tests a point simultaneously outside all those selections. It still cannot force the bit at an operator of finite count, since its test point lives at an operator of infinite count. [The author checks](../reviews/universal-dec20.md) include a temporary Lean check of the last stack contradiction and bounded tests of the controller. The simultaneous theorem itself is an ordinary proof for review.
