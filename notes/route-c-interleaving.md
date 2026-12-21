@@ -139,15 +139,32 @@ need no update. This covers arbitrary reductions in the F copies
 and in the observer, with no bound on how many boxes survive.
 
 There must be a coincidence of opposite marks at this very endpoint.
-Otherwise advance all outermost marks in the overlay to clean stages.
-A strictly inner mark cannot survive properly inside a stage. Nor can
-it become the whole stage, because its application to its immediate
-argument started inside the outer mark and persists around every
-surviving copy. Marks from each individual path are disjoint.
-Consequently the two groups are now disjoint. Replace the first by
-a variable y and the second by z and abstract both to obtain E.
-Restoring W on one group and reducing its copies replays the path
-for the other group. Replacing the first W by K a in the initial
+Otherwise take the union of the two sets of box positions in
+the common syntax. Keep the positions having no strict ancestor in
+this union. They are pairwise disjoint and each has just one colour.
+Choose a reduction to a clean stage inside each such position.
+Append the **same sequence of ordinary contractions** to both paths,
+one position at a time. No contraction goes above a chosen position.
+For its own colour the whole position remains boxed, changing only
+its contents. For the other colour every box outside that subtree
+stays at its position. Every box strictly inside starts with its
+immediate application inside too, possibly at the chosen root.
+That application cannot contract. By the one-sided induction every
+surviving copy retains the application inside the chosen subtree.
+It therefore occupies a proper position in a clean stage, impossible
+for a closed reduct of W. No inside copy can escape its subtree.
+This accounts also for steps which consume a pending binder of the
+other colour. The induction updates its row independently.
+
+Thus exactly the chosen boxes survive. Pending applications of
+opposite colours can still overlap. Only the **boxes** are replaced
+by y and z respectively. Abstract both variables to get E.
+For example replay the first path with y, including the appended
+steps. At the second colour's positions this gives the actual clean
+stages. E y W reaches that same term by reducing W independently
+at those positions, which are disjoint from all y replacements.
+The symmetric replay gives E W z.
+Replacing the first W by K a in the initial
 call makes its value Fᵈ a = a independently of the unmarked second
 half. The observer fixes a. The other path gives b in the same way.
 This is (6). The advance is only a contradiction in the disjoint case.
