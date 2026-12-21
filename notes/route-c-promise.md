@@ -2,7 +2,13 @@
 
 [Route C](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7925694845) · [Problem](../research/problem.md) · [Controls](../experiments/route-c/promise.py)
 
-**Sufficient condition for each k ≥ 2.** A partial algorithm that
+**Correction.** [The recognizer is impossible](route-c-priority.md)
+for these targets in every effective exhaustive proof order.
+All targets lie in a single program of fixed points. Two different
+outputs already force infinitely many. Retain the implication below
+as a failed test of this choice of targets.
+
+**Original sufficient condition for each k ≥ 2.** A partial algorithm that
 recognizes case A below and never accepts case B gives a closed
 operator with exactly k fixed classes. Both promises concern **injective** operators
 with **infinitely many** fixed classes. The observed list is complete
@@ -150,5 +156,5 @@ The [script](../experiments/route-c/promise.py) checks the literal
 open link computation and finite event orderings. Skipping unanswered
 queries can miss an outsider. Allowing an empty-list collision loses
 the last grant. These controls do not establish the needed separation.
-The next question is whether classification of the earlier proofs
-can certify the first extra class on A while excluding B.
+The [correction](route-c-priority.md) rules this out even with all
+earlier classifications supplied.
