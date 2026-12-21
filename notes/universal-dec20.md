@@ -56,8 +56,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§136–139](#136-two-different-recursive-calls-with-no-test-on-the-data) put all pairs inside that obstruction. One zero has a recognizable part of its row that reflects every positive return time. No invariant choice hits it, and all full-promise bits give it the choice label.
 * [§§140–143](#140-the-effect-of-supplying-two-arguments-separately) locate the separation threshold at two separately supplied arguments for these controls. One critical fixed state has no computable extension under the proposed modification, yet a different modification gives the choice label.
 * [§§144–147](#144-a-hit-forces-the-same-test-result-on-the-entire-finite-row) rule out even repeated use of that bit and its hidden states to separate a finite row by closed operations. A separating observation gives a closed injection into the original fixed classes. Two families with identical machine times test the distinction.
+* [§§148–153](#148-deciding-the-count-from-a-recurrent-return-at-zeros) decide the count at every filling from one recurrent periodic answer at a tuple of zeros. A failed erasure test gives a closed injection at the original operator even through a reversal on closed inputs.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-nine auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -8290,3 +8291,246 @@ Apply (437) starting with any quadratic bound. Choose R greater than eight times
 All required syntax in its chosen reduct therefore has weight zero. The open replay of §147.2 puts every possible difference in a loose field. This proves the open tree conclusion even assuming just (437), and it persists under further input unrolling. In particular any F and H mapping periodic a,b to the Y and X sides of (434) must violate (437) at a for **every** choice of returning block, by filling with a predecessor of b. The control (436) concerns a different comparison.
 
 Pointwise disappearance would not suffice. For example take a = λf.D_f D_f from §131, G = λu f.f (u f), H = λa.a δ with δ = λx.x x. Then G a = a. Here H a is the arity-zero call since D_δ reduces to λd.d d (d d). At each level the outer δ duplicates the next application, with its root push permanent. Thus every bounded path eventually avoids the terminal but at every stage a long enough path reaches it. For the last assertion, expose the i copies of the update first, with a still free. At each duplicated operand the only intervening work is applying the update and δ, with the supplied f passed through aliases. The path of i right choices then reaches the terminal to supply its binder. This example has infinite count by (431), or by the many fixed-point combinators. The abstract functions max(0,j−i) show the same issue with a linear gap. The uniform comparison of (437) is essential to this particular descent.
+
+## 148. Deciding the count from a recurrent return at zeros
+
+21 December. A return to a β-normal template with all parameters set to Ω would be enough for §30. It is a very strong restriction on the **answer**, even for a normal operator. We remove the normal template and the clean slots. The challenge is to use an arbitrary recurring computation at one filling to decide the count at a different filling. Even a two-input test needed by the old proof can now fail.
+
+Use a term H(p) closed except for a finite tuple p, possibly empty. Fix **one** tuple w of closed zeros, terms with no abstraction reduct. Write M = H(w). Assume a closed Y and m > 0 with
+
+    Mᵐ Y = Y,          every reduct of Y reduces back to Y.               (439)
+
+The second condition is recurrence of this particular spelling. It does not mean just periodicity under M. There is no restriction on subterms of Y or on its normalizability. Write s for its number of syntax nodes, counting each application, binder and variable occurrence once. Write h for its number of binders and variable occurrences together.
+
+**Result.** Under (439) we can decide which of two exclusive cases holds.
+
+1. For some 1 ≤ e ≤ h,
+
+       H(p)ᵉ y = D(p)                      with p,y free.                 (440)
+
+   The algorithm finds the least e. At every closed tuple c, H(c) has exactly one closed periodic class, fixed by H(c). At w that class is Y.
+2. At **every** closed c a particular closed term injects all closed β-classes into the genuine fixed classes of H(c). It is the family in §151 with s+1 ignored arguments. There is no test of β-inequality in the algorithm.
+
+More generally take any c, d > 0 and closed F, L, R with
+
+    Fᵈ x = L(R x),           H(c) x = R(L x)       on all closed x.       (441)
+
+In case 1, F has exactly one periodic class. In case 2 the same construction **at F** injects into S(F). This includes H(c) itself, using an identity factor and d = 1. All these statements count unsolvable inputs too. It would be wrong to turn an arbitrary period of H(c) into fixedness under F by applying a projection.
+
+For (439) it suffices to supply two finite reductions. One is Mᵐ Y →* Y. The other is from the complete development of Y back to Y. Under the promise we can find both, even without the period supplied. If only a β-equivalent spelling of Y is given, search for a representative with both certificates. In that case the bounds refer to the representative found. We make no claim to decide the promise or the laws (441).
+
+The decision and exponent are in §149. To prove that the other outcome forces the injection we will use finite prunings of terms, the counting argument of §150 and the transfer in §§151–152. The starting points are [C005](../research/claims/C005.md) for recurrence, [mask projection](../formal/FrontierResearch/BohmView.lean#L80), and [Depth observations §1](depth-observations.md#1-one-open-test) for a collision. The decision, the many-input test and the passage through arbitrary zero heads require more than the fixed-point dichotomy for a recurrent fixed class.
+
+## 149. Finite tests along one return proof
+
+### 149.1 Pruning a term
+
+Only for the proofs use partial terms with a fresh constant ⊥. Add the rule ⊥ V → ⊥ to β. Denote conversion here by ≃. It gives ordinary β on pure terms. In a partial term compress all ⊥ applications by this rule, making **no** β-contractions. The result is unique by structural recursion. Use compressed representatives when comparing syntax.
+
+Both reduction systems have the same complete development argument. In a parallel step allow descent in all children or contraction of a pre-existing redex with the children developed in parallel, including the extra rule. The full step d(T) contracts every pre-existing redex inside out. If T ⇒ U then U ⇒ d(T). Induct on T, using parallel substitution at β, and at ⊥ V either contract the remaining outer application or stay at ⊥. For an application that was no redex one can always retain the application. This proves the parallel diamond and confluence. Any path proceeding by full steps with arbitrary finite further reductions between them is cofinal. Indeed after a competing first round the full step is reachable. Pass the remaining rounds across the further reductions by the diamond, then induct on the number of rounds. Thus d(Y) →* Y suffices for recurrence, by repeating this path. More generally every term convertible to a recurrent representative reduces to that representative.
+
+A pruning of W replaces any subterms by ⊥ and compresses. Equivalently keep a prefix of its syntax, retaining both child places of each retained application, with its left child **not** ⊥. A missing place contains ⊥. Use ≤ for literal pruning. In a list of prunings of the same W, their meet keeps the intersection of the retained nodes. If an application is in that intersection, so is its left child. This also explains why seeing just an application with its operator cut away does not count as retaining that application.
+
+We use the following operations on prunings. These details are important because comparing two reductions after forgetting their common origin can give a different answer.
+
+* Project a step of W on each pruning. Skip it below a missing place. At a retained β-redex the binder is retained too. Contract in the pruning with the pruned argument, and compress. A contraction of ⊥ V in W only performs compression. One may work on uncompressed W in intermediate steps, with every pruned reading compressed.
+* Projection preserves order and finite nonempty meets and agrees through nested prunings. At a substitution a node of an inserted copy is kept just if the variable site and the corresponding node in the argument are kept, subject to compression. A retained old node needs to have survived in the body. Compression loses an application if its left spine has lost its head, and then loses every node below that application. These conditions are conjunctions, so imposing several lists of requirements gives the same result before or after the step. Equivalently check simultaneous substitution by induction on the body, using a fresh name at a binder. At a hidden redex the whole result is missing. This proves the assertions also when a pruning skips a step that another performs.
+* A reduction of a pruning lifts to W with the indicated projection, up to compression. A retained β-redex is at the same place. A step under a compressed-away part has no effect on the compressed result. This proves the assertion even if compression was delayed in the proposed reduction. In particular a reduction of one of several readings can be performed while carrying all of them. A step in the ambient term followed by projection cannot separate two readings that agree literally.
+* Projecting a full step gives a full step of the pruning followed by compression. Use the preceding substitution check, contracting a root only if it was already a redex. An application erased by compression has a spine headed by ⊥, which cannot release any of its operands. In particular it cannot make an extra redex outside that missing place. This verifies the assertion also if a compression in the ambient term is done at the end of the full step.
+
+Write A ⊑ T if reducts of A,T stand in the pruning relation in this order, up to compression. It suffices that some representatives do. Indeed one may join a change to the upper representative by projecting further steps, and one to the lower by lifting them. More explicitly, to move the lower to a common reduct first lift that path and then join the resulting upper with any prescribed spelling of the upper. Project this last extension too. This proves invariance under ≃. Joining the two middle representatives shows transitivity by the same rules. Applications, abstraction and substitution in a common context preserve the relation. In particular a closed partial pattern K below T remains below it after substituting for external variables of T. If K is recurrent one can require a reduct of T having **literally K** as a pruning. Project to any representative of K and lift its return. We take the recurrent K compressed here and below.
+
+### 149.2 Finite computations
+
+Use any closed B with a reduction B Y →* Y. The prunings of the written Y form a finite ordered set with least member ⊥. Define two maps on them.
+
+* D(A) projects the given path with B intact and the input pruned to A.
+* C(A) projects Y ⇒ d(Y) →* Y, beginning with A.
+
+Both maps are monotone. In the first definition D(A) ≃ B A. In the second the successive values give a cofinal path starting at A by §149.1. In particular
+
+    A ≃ Y    iff    some Cⁱ(A) is literally Y.                            (442)
+
+For the forward implication A reduces to Y. A sufficiently late value is then a reduct of Y. It need not itself be Y just by recurrence. To finish the argument, note that a pruning of the pure Y with **no ⊥** is Y itself, and a reduct of a pure term contains no ⊥. The converse follows by projection. Thus iteration until a repeat decides (442). Also **every** pruning has a recurrent representative of size at most s. Take any value repeated infinitely on its cofinal sequence. The same reasoning about cofinality applies at the repeated value, or start the computation there. This argument about repeated values also works for prunings of a compressed recurrent partial term using its own complete development loop.
+
+Starting at ⊥ the D values increase. Each strict step adds a binder or a variable occurrence of Y. If a new application appears, its retained left spine already requires a new such node. Thus the sequence is stationary by step h. For each k ≥ 1 we have
+
+    Bᵏ y = Y at free y    iff    Dᵏ(⊥) ≃ Y.                               (443)
+
+The forward implication substitutes ⊥. Conversely Bᵏ ⊥ reduces to the pure Y. Replay with y. Each compressed ⊥ can stand for a whole y-headed spine. At a contraction of ⊥ V append the current argument in that reading and make no contraction there. Under binders the spines receive the actual exterior substitutions. No such spine can supply a binder. Since none remains at the endpoint we get a pure β-reduction to Y. This argument includes y under arbitrary numbers of binders.
+
+First run (442)–(443) for B = Mᵐ. A negative result through h excludes **every** openly constant power of M. Indeed any such power is still constant after further iterations, including some multiple of m, where its value is Y by (439). If positive then B has only the one fixed class Y, by filling the open equation by any fixed point. M Y is B-fixed, so M Y = Y. Now find a reduction M Y →* Y and rerun with B = M to get the least exponent e ≤ h. Project Mᵉ y →* Y with each supplied w entry in the operators marked separately. Its copies are closed zeros. Skip steps inside them and restore the corresponding free parameters throughout the exterior steps. No such copy can supply a binder. The resulting term D(p) has no free y. This proves (440). Conversely (440) implies constancy at w. Thus the least positive exponent found really is the least in (440).
+
+A constant power has one periodic class. For any periodic point use a sufficiently large multiple of its period, and for existence apply the operator to the constant value and commute the powers. Under (441), F^{d(e+1)} x = L(H(c)ᵉ(R x)) on closed x, giving the same conclusion. Under (439) we can even test constancy of each Mᵏ on **all closed inputs** by the open criterion when M Y = Y. A positive answer on all closed inputs gives Mᵏ (Ω T) →* Y for a closed normal T larger than Y. This stuttering zero cannot survive anywhere in Y. Lifting gives the open equation. If M Y ≠ Y no positive power can be constant on the closed terms.
+
+## 150. How many readings of a recurrent pattern can coexist?
+
+Keep K closed, compressed and recurrent in the partial calculus, of size at most s, counting ⊥ once. Write O(T) for K ⊑ T. The proof needs two finiteness facts about **aligned** prunings. Both allow arbitrary β-reductions and no bound on the size of the ambient term.
+
+### 150.1 A return through a smaller reading
+
+Suppose U ≤ V, V ≃ K and K ⊑ U. Some further reduction of V projects to **literal agreement** of its two readings U,V. This conclusion also holds with a larger ambient term carrying the two readings.
+
+Indeed reduce V to K, carrying U. If agreement is impossible we now have a strict pair U′ < K that stays strict through all reductions of K, and K ⊑ U′ still. Inside U′ expose K by §149.1. Lift to the upper reading. Now put another copy of U′ < K at the bottom of this chain. The old gap must remain strict. The new one must also stay strict, by projection to its upper reading. Repeat. At any finite stage reduce the very top to K. We have obtained arbitrarily long strict chains of prunings of the one finite K, impossible. This proof uses neither cancellation in β nor uniqueness of the way in which K was read.
+
+### 150.2 Bounding the number of simultaneous readings
+
+Consider any finite list of prunings of W, each convertible to K. If there are more than
+
+    b(s) = 1 + s + s² + … + sˢ,                                         (444)
+
+two of the listed readings become literally equal after projecting a single further reduction of W.
+
+Include the meets of all nonempty sublists. Advance W to minimize the number of distinct readings in this enlarged finite list. The minimum is attained since it is a positive integer. From now on distinct readings stay distinct under every synchronized reduction. Order by pruning is preserved **and reflected**, since it is tested by equality with the meet. We bound the cardinality of this finite partially ordered set.
+
+* Every chain lies under some original listed reading. Expose K there by lifting a reduction to K. Thus the chain has at most s strict steps.
+* Each element has a recurrent representative of size at most s. Again expose K above it and use the last assertion about prunings in §149.2.
+* At any element E expose that small recurrent representative. Each immediate strict successor in our finite set must retain something at one of its ⊥ places. Two different such successors have meet E, since an intermediate meet is in the set. They cannot both retain a node at the same missing place, by intersection of retained syntax. Thus there are at most s immediate successors. This argument does not count the number of holes of the large W.
+
+There is a least element, the meet of all the readings. Count paths upward by immediate successors. This gives (444). No procedure to locate the minimizing reduct is required.
+
+### 150.3 A test with independent inputs
+
+Take q > b(s) groups of external parameters in a term T. Fix a substitution of closed terms in each group. Use one test per group, installing **just that group** and leaving the others free. If O succeeds in every test, then it succeeds with every group free. Other external parameters need not be filled. One may instead leave the uninstalled groups at ⊥.
+
+To prove it, fill all groups in the ambient term W. For each i keep group i, pruning all other insertions to ⊥, and call this reading Qᵢ. The meet of any distinct two is Q₀, the reading with every group pruned away. This follows by the intersection rule even for adjacent applications. By substitution O holds at each Qᵢ. Expose K there by lifting to W. Carry the pruning equal to K as well, letting it reduce if necessary while treating the remaining groups. All q readings thus obtained are convertible to K and lie below their respective Qᵢ. By §150.2 two of them agree after further projection. Their common value then lies below the projection of Q₀. This proves O at Q₀, hence also on restoring all the free variables. We never needed confluence for two **independent** sets of origin labels.
+
+Here is a counterexample to using just two tests. Put
+
+    J = λv a b.v v b a,           K = J J I ⊥,        T(x,y) = J J x y.     (445)
+
+The swap returns to its start after two changes. K is recurrent by one full development followed by completing the swaps. Installing I in either slot alone suffices, by pruning the other and rotating if necessary. At two ⊥ entries the test fails. Indeed a cofinal sequence of that term returns to the literal J J ⊥ ⊥. If O held, at that spelling some pruning convertible to K would have to occur, by projecting a path to the next return. Equivalently start with a K pruning at some reduct and follow it to J J ⊥ ⊥. To exclude such a pruning, project further **full swaps**. If a necessary occurrence of J is cut, this can affect the result, so it is important to check the direction. At every literal return both slots are still ⊥ or the reading has lost part of the application spine. No projection can make a slot I. On the other hand the projected full rounds are cofinal. A reading convertible to K therefore eventually projects to a reduct of K, since K is recurrent. But a pruning of the literal J J ⊥ ⊥ cannot contain the pure identity I. Any pure subterm of a pruning is unchanged, and J contains no I. Every reduct of K retains I. To check even under lambdas, regard J J as a binary constant of type o → o → r with the unfolding to λa b.J J b a. Use distinct ground types o,r and regard I and ⊥ as inert constants of type o. This grammar is preserved by reductions. The two new binders are linear and all applications outside J J have arguments of type o. Thus no step erases the I, there is no bottom-headed application and these are all possible reductions. This proves the exclusion and shows why pairwise perpendicularity cannot simply be assumed.
+
+## 151. What a collision forces on a recurrent pattern
+
+Let F be any closed operator. For every s ≥ 1 use l = s+1 ignored arguments. Take closed normal R₀,Q₀ with R₀ z Q₀ = F z at free z, for instance by the [application instruction](paired-inputs.md#1-keeping-the-input-free). Use D for l fresh ignored binders and t̄ for t followed by l−1 copies of I. Put
+
+    V(t) = λv D h.h (v v t̄ R₀ Q₀),          P(X) = λD h.h X,
+    N(a,b) = V(a) V(b),                     U(t) = N(t,t) t̄ R₀ Q₀.       (446)
+
+Then N(a,b) = P(U(b)) by two unfoldings, and F U(t) = U(t). The term promised in §148 is λt.U(t). The label t is an arbitrary closed term, with no normality condition.
+
+**Claim.** Suppose U(a) = U(b) for inequivalent closed labels. Let K be any closed recurrent compressed partial term of size ≤ s. For any periodic X of F and any closed observer E,
+
+    K ⊑ E X      implies     K ⊑ E(Fⁿ z) at free z for all large n.         (447)
+
+Use of multiple inputs is essential to the proof. The converse follows by filling z with a predecessor of X. Period one is unnecessary.
+
+### 151.1 Cutting at a partial reading
+
+In the notation O(T) of §150, if O holds in a context containing designated seeds N(a,b), it holds on replacing them by P(Fᵏ z) for all large k at fresh z. Here the seeds may have free external names in their tags. They do not depend on any local names at the insertion sites.
+
+Expose a literal K pruning at a reduct, carrying each seed as in [Depth observations](depth-observations.md#1-one-open-test). At a head unfolding mark its new seed and increase the generation by one. In a seed only the tags can reduce apart from that unfolding. Choose k beyond all generations. At a surviving seed of generation g the alternative reading has P(F^{k−g} z). At a seed step the alternative readings agree by decoding, and exterior steps respect them by substitution. There is no need to have any seed visible in K.
+
+At a seed position retained by K the operator must be retained. Its long initial run of binders forces the pruning of that operator to be λu₁…uⱼ.⊥ for some 1 ≤ j ≤ s. Contract the application **in the pruning**. The result λu₂…uⱼ.⊥ is a pruning of the alternative reading, which has enough initial binders. Do this at each retained seed and compress as needed. To be precise, on replacing such subterms in a larger pruning, any application lost to compression may simply be cut off in the upper term. We have obtained a representative of K below the alternative reading. This proves the cut, also with independent fresh terminals at the different initial insertions. β-invariance and substitution stability were proved in §149.1.
+
+Consequently N(a,b) and P(U(I)) agree for O in every such context. Cut one and fill with the fixed answer of the other. This argument applies both ways. Similarly a successful observation using U(t) permits replacing it by Fᵏ z for all large k by decoding after the cut.
+
+### 151.2 From two axes to many
+
+Here are details of the collision argument to specify what is used before applying §150. In a finite join of U(a),U(b) follow the two seed histories. At the common term opposite seeds cannot coincide since the tags would join. Proper overlaps can only lie in tags, by normality of the rest of each half and the shape of a seed. Choose p larger than all generations and replace just the maximal seeds of the two groups by P(F^{p−1−g} x) and P(F^{p−1−g} y), respectively. Write M₀(x,y) for the result and A = U(a) = U(b). With ≈ denoting agreement of O in all the permitted contexts, we have
+
+    M₀(x,A) ≈ Fᵖ x,                      M₀(A,x) ≈ Fᵖ x.                  (448)
+
+Indeed restore the maximal seeds of the other group by β. Compared with cutting all the seeds of the chosen group, the remaining differences are inside the tags of restored seeds. They cannot affect O by §151.1, even with x free. This gives (448) by the generation calculation there. No open β-equation between the two sides of (448) is needed.
+
+Iterate M₀ on a full binary tree of depth r with q = 2ʳ > b(s) leaves. Write W for its q-input term. With every leaf A except the ith leaf t, the output agrees with F^{rp} t in every test. Indeed all-A subtrees give A up to ≈ and the path uses (448) r times. All these comparisons are on terms inserted without capture. In particular they apply in the closed observer E.
+
+Choose a periodic predecessor t of X at depth rp. On each of the q axes with t at that leaf and A elsewhere, O succeeds by the premise in (447). Now cut the A inputs to Fᵏ zⱼ with independent free zⱼ at all other leaves. Take one k large enough for every axis. Choose u with Fᵏ u = t. For the template E(W(Fᵏ z₁,…,Fᵏ z_q)) each test installing **only** zᵢ = u succeeds. Section 150.3 gives success with all zⱼ free. Restore A at all but one, and (448) gives O(E(F^{rp+k} z)). Further iteration is just substitution at z. This proves (447).
+
+### 151.3 Recovering a free input from a closed law
+
+We will need an observation also for a presentation satisfying (441) only on closed inputs. Put
+
+    Jₗ = λv d₁…dₗ.v v Iˡ,                    Zₗ = Jₗ Jₗ Iˡ,               (449)
+
+where Iˡ in an argument list means l copies of I. This is a closed zero. Its weak head run repeats. Each reduct consists of a single Jₗ Jₗ with frames inserting unused binders and applications to I. At the seed step just such a collection is added. At an exterior contraction an unused binder and application disappear. The only nonlinear binder is the first binder in a whole Jₗ.
+
+Any pruning of any such reduct having size ≤ s reduces in the partial calculus to ⊥. Indeed it is affine, since a retained first binder of Jₗ must have lost the body before reaching its uses. All the other binders use their variable at most once. Thus reductions terminate by size. A binder at the root would lift to a binder reduct of Zₗ, which is impossible. A closed compressed normal form with no root binder is ⊥.
+
+Hence O(C[Zₗ]) implies O(C[z]) and even O(C[⊥]). Expose the small K pruning, keeping copies of the closed zero marked. No copy supplies a binder. Any retained portion at such a site reduces to ⊥ in the pruning. Compress and replay the exterior steps with arbitrary insertions, as in §151.1. By contrast, simply using Ω for every K would be unjustified. A reading could demand Ω itself.
+
+## 152. Every surviving input must acquire another zero above it
+
+We now prove case 2 of §148. Fix (439), c and (441). Suppose the map (446) at F has a collision on inequivalent labels. We must derive (440). The first part produces a partial pattern that the collision test can see. The last part must remove even dependence that this pattern hides.
+
+### 152.1 Building one periodic family
+
+Write B(p) for the m-step operation of H(p). Fix a reduction B(w) Y →* Y. Mark each supplied w entry of the operator by its parameter index, carrying closed copies through the path and retaining their labels at internal reductions. For another round keep the old labels at the input Y and start the same labels on the fresh operator. At every stage the marked subterms are disjoint closed zero reducts. A marked subterm cannot provide an operator binder and a substitution cannot enter it. Thus the marked sites at the literal Y increase by inclusion each round. More explicitly the new sites are the fixed contribution from the operator together with the descendants of the old sites along the same path. Adding old labels cannot change any existing descendants, since the old and new sources are disjoint and copies remain disjoint. This proves the inclusion inductively, including the coordinate labels.
+
+After at most s rounds the set is unchanged. Replace its whole marked subterms by the corresponding free parameters to form Y*(p). Skipping internal steps at these sites and at the fresh supplied entries gives
+
+    B(p) Y*(p) →* Y*(p),                Y*(w) = Y.                         (450)
+
+This is an open reduction even when the w entries have equal classes. The second equality uses conversion at the sites. Project instead to ⊥ at all these sites and compress. The resulting pruning of Y has a recurrent representative K of size ≤ s by §149.2. Put B₀ = B(⊥,…,⊥). In particular
+
+    B₀ K ≃ K,           B₀ⁿ Y ≃ K for n ≥ s,          K ⊑ Y*(c).           (451)
+
+The middle formula follows by the same marking starting at unmarked Y and cutting only the operators. A cut may swallow a whole application spine. The underlying statement about disjoint closed sites was made **before** compression.
+
+### 152.2 The same pattern with none of the parameters installed
+
+Write S = Y*(c), P = H(c). By (450), Pᵐ S = S. Then X = L(P^{m−1} S) is F^{dm}-fixed and R X = S by (441). Use (447) with observer R. For all large j it gives K ⊑ R(F^{d(j−1)} z). Fill z by L Zₗ. The closed laws yield K ⊑ Pʲ Zₗ. Section 151.3 therefore gives K ⊑ Pʲ ⊥. Choose j = m t so that
+
+    K ⊑ B(c)ᵗ ⊥.                                                          (452)
+
+There is still a change of operator to justify. Take q > b(s) blocks, each applying t copies of B with its own tuple of parameters, starting at ⊥. Install c at exactly one block and ⊥ in every other one. The blocks inside it give at least ⊥. Its own output gives at least K by (452). The blocks outside preserve that by (451) and monotonicity. Thus **every position** for the single installation succeeds. Apply §150.3 with one group per block. This proves
+
+    K ⊑ B₀ⁿ ⊥                      for every sufficiently large n.       (453)
+
+Indeed start at n = tq and append any number of B₀ operations. This use of different times avoids the invalid binary comparison in (445).
+
+### 152.3 Turning the pattern into actual erasure
+
+Fix n ≥ s as in (453). Form the pure Y to Y calculation B(w)ⁿ Y →* Y by n copies of the return path. Project two readings of it.
+
+* Cut only the fresh operator zero entries. The result V is convertible to K by (451).
+* Cut those same sites and also the entire input Y. The result U is a pruning of V and satisfies K ⊑ U by (453).
+
+By §150.1 advance the ambient Y until the two readings agree literally. Continue back to Y by recurrence, keeping the agreement. This gives **one finite block** B(w)ⁿ Y →* Y. We shall repeat it, including that final continuation.
+
+Follow the first reading using actual marked copies of fresh zeros. Its compressed pruning just omits every such copy together with its whole application spine, cutting also the arguments. For the second reading we also need to track the influence of the original input. Mark its root with a separate bit. At a contraction carry ordinary surviving bits with copies. A bit on the application or its binder marks the result root. A bit on a replaced variable marks the root of the substituted copy. Keep existing bits by union. This is the [mask calculation](masked-returns.md#2-a-certificate-permitting-independent-fillings). One may also mark the argument root from a marked binder, as the result root is already covered. These rules commute with union and preserve coverage by outer marks. Cutting all bit positions and compressing performs precisely the projection in §149.1. For a cut binder the redex disappears into a missing place, and for a cut variable the replacement does. An ancestor bit covers propagated bits below it. Enlarging a cut through left edges of applications at compression is harmless. The retained headed spine can never use an operand if its head is still missing. Equivalently keep a fresh free head with all its arguments at every cut in the open reading, as in (443).
+
+Consequently every endpoint bit from the input lies in a region of the first reading, namely at or below the root of a spine headed by a fresh marked zero, including the zero itself as a spine of length zero. Otherwise the second reading would omit a retained node of the first. The same coverage follows if the input is given any smaller set of marks, since the root mark covers them.
+
+To iterate this assertion, proceed as follows. At each block give a new colour to the zeros supplied by that block. Keep all earlier colours too, **without** actually compressing the pure syntax. Their surviving closed zero copies remain disjoint, including across colours.
+
+* A bit covered by a spine of a given colour stays covered by that colour if it survives. Steps inside the zero update its closed reduct. A step inside an operand keeps all affected bits there. No application on the spine itself can contract, even after receiving more arguments. At an enclosing step a spine in the body keeps its head through exterior substitution, and a spine in the argument travels as a whole with each copy. In particular a bit on a spine application cannot spread out by a root contraction there. These cases include steps under binders and copies whose operands receive new variables.
+* Each fresh block puts **all** remaining input bits under its new colour by the equality of the two projections. A spine with one head colour cannot have the same root as such a spine for a different colour. Both heads would be on one left spine, contrary to disjointness of their marked zero copies.
+
+After more than s blocks any bit surviving at the literal Y would therefore have more than s distinct ancestors, counting itself. Thus none survives. Project with just the input cut to ⊥, keeping the operators pure. The endpoint is the pure Y. By the lifting in (443) this gives an openly constant power of M, and §149.2 gives (440) with the stated bound. This contradicts case 2 and proves the injection there.
+
+No argument here requires that an arbitrary periodic class be fixed. If even one proper cycle occurs at any specialization, case 1 is excluded and we have the injection at **every** specialization as well as at any F in (441).
+
+## 153. Tests, consequences for classifiers and the missing implication
+
+### 153.1 Which cases the test adds
+
+The new hypothesis (439) and §30 are different. For example set
+
+    J = λv a b.v v b a,                 V = λa.J J a I.                    (454)
+
+There is a reduction to V after the complete development. Finish the swap and swap again. This recurrent spelling contains a redex but **no closed zero subterm**. In particular J J has an abstraction reduct and J J a uses the local a. Hence V has no presentation (108). Any such presentation would reduce to V by recurrence. In a β-normal skeleton with closed zero entries, reduction takes place only inside those entries and retains a closed zero at each. With no slots this would require V itself normal.
+
+For examples with changing operators take Church pairs with projections π₁,π₂ and put
+
+    H₁(p) y = ⟨V,p (π₁ y)⟩,         H₂(p) y = ⟨V,⟨p,π₂(π₂ y)⟩⟩.
+
+At w = Ω there are recurrent answers ⟨V,Ω V⟩ and ⟨V,⟨Ω,I⟩⟩, respectively. In both examples every periodic answer has the displayed outer pair with first field V. None can have (108). In such a skeleton the outer λ and the local pair head with exactly two operands would be necessary by confluence. The first operand could not retain a free occurrence of that local name since it equals V, and it would itself give (108) for V. Yet the first operator has a constant square at all p, with least uniform exponent two by specializing p to I. The second fixes a separate answer at every possible last field. Thus the test includes examples on both sides outside the earlier slot premise.
+
+In the other direction §30 allows nonrecurrent clean zeros. No claim is made to replace its sharper bound for its own hypotheses. Dropping recurrence in (439) would be false. Take H(p) y = p y. At Ω a fixed point is D D with D = λv.Ω (v v). Every step except a stutter adds another permanent Ω on the left of the call, so there is no recurrence. H(I) is the identity and H(λu.I) is constant. Dropping the zero condition on the parameter would fail for the same family at w = I with Y = I.
+
+### 153.2 What the checks distinguish
+
+The [bounded tests](../experiments/universal-dec20/recurrent.py) include two safeguards.
+
+* Use D = λv u.v v I and Y = ⟨I,D D I⟩. For B y = ⟨I,D D (π₁ y)⟩ a return proof can stop with a hole at the final I in its projected calculation. The extra loop in (442) detects that this hole disappears. The genuine least exponent is one.
+* In an n-tuple put I first, then in each successive coordinate put Ω applied to the preceding coordinate. Update by putting I first and wrapping each preceding **input** coordinate in Ω. The operator-hole projection already hides the input after one step. Actual dependence on y lasts n−1 steps. At step k < n the last field reads a projection of y under k permanent Ω heads. That field still changes, for example on tuples with all coordinates I versus all K, where K = λa b.a. This follows by induction. The direct expansions were also checked for n ≤ 7. This tests the need for §152.3 after (453).
+
+[Temporary Lean](../reviews/universal-dec20.md#targeted-lean-questions), item 50, checked the meet calculation for simultaneous substitution including compressed operator holes. These are ordinary proofs of the decision and transport results. The tests do not certify them.
+
+### 153.3 The two-class case
+
+On any row covered by (439) and (441), every computable β-invariant classifier on the full promise of operator and fixed-answer pairs gives the choice label at **every** fixed answer if the count is finite. This follows from the unique periodic class in case 1 and the [choice argument](#19-the-same-histories-test-a-separator-on-all-fixed-pairs). The same holds on each power promise and on the union. Case 2 gives a specific injection whether or not any classifier separates. In particular a separator on a covered row would certify genuine infinitude. A finite list of known classes and a search for β-proofs on that row do not give such a classifier.
+
+For an exact two-class candidate, it now suffices to realize (441) with a **single recurrent periodic** answer after a zero replacement. It need not be either of the two original solutions or a fixed point at that replacement. The [injective singleton](../research/claims/C010.md) excludes a general construction from failure of constant powers alone. The example obtained there from a constant has one periodic class and all its positive powers are injective. It cannot admit these data by either case. The missing implication is to obtain the data using a **second** fixed class, or extract a distinguishing recurrent partial pattern in (447) without requiring a complete recurrent answer. A pair agreeing on all such patterns remains possible in this argument. Q001 is open.

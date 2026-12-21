@@ -339,13 +339,20 @@ For §126 I checked the two projections separately and the right-right subtree f
 
 For (438), a whole node query includes any aliases from the stored child. Only visits at the terminal contribute. No repeated execution of that child is identified with its earlier use. In the weighted tree the very first head comes from a literal half, while the initial saved site can be revisited once per later chain. Ignoring that first site would wrongly infer bounded cost when only linearly many visits are known. The gap argument uses a fresh constant for the upper bound at each restart. It does not require a lower bound on a uniform proportion of **all** visits. The pointwise countertest has the promised periodic a and exact output but violates (437).
 
+**Recurrent return, §§148–153.** I checked four possible failures.
+
+* The projection of one power can retain a site that disappears on the next complete development. The test in (442) follows a cofinal loop before concluding non-erasure. No decision is based on an unsuccessful reduction search.
+* The swap (445) defeats binary perpendicularity. The bound (444) uses projections of a single common spelling with all their nonempty intersections. Lifting a reduction of one pruning can change the other readings. Minimizing their number first prevents a loss of strict order. At a literal return of the two empty slots, no pure I can occur even after pruning. In proving this I allowed reductions inside the body of the swapping combinator after it unfolds.
+* A seed can straddle a missing site, so absence of a whole seed in the small pattern would not suffice for (447). Its remaining long operator prefix contracts to a shorter binder prefix ending in a hole. In (449) the fresh closed probe also has to exclude matching an internal part at a noninitial reduct. All such small prunings are affine. A forced match of Ω would defeat a naive use of Ω as the probe.
+* Projection to ⊥ can conceal a real dependence. The initial root bit and the actual closed zeros are carried separately through (453). Whole spines can acquire extra operands but cannot lose their head zero while keeping an interior bit outside it. Distinct ages have disjoint closed heads. The last descent counts only the covering ancestors of one surviving bit, with no claim that a single chosen zero must always survive.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. The joint marking samples use a fixed local seed of 607. The tests need no extra packages, stored census outputs or network access.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks slot_states guard_chain interval levels state_calls stalled flag_blocks spacing projected probe_score block_shifts shift_actions late_calls first_meet unused_state choice_codes choice_arity self_row idem_tests stage_control twin_calls supplied rigid_visits
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks slot_states guard_chain interval levels state_calls stalled flag_blocks spacing projected probe_score block_shifts shift_actions late_calls first_meet unused_state choice_codes choice_arity self_row idem_tests stage_control twin_calls supplied rigid_visits recurrent
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -364,6 +371,7 @@ done
 | [towers.py](../experiments/universal-dec20/towers.py) | 12 predecessor and 24 fixedness computations with three classifier bodies, including the literal stages at simple data. Three literal ties with a symbolic menu. For two small bodies, full reductions through depth four gave 2,306 cases of R, 63,624 cases of the first tagged call and 330 of the second. Four negative controls. All 155,856 contractions were also checked by fresh named substitution. |
 | [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
 | [first_meet.py](../experiments/universal-dec20/first_meet.py) | 765 sources. 1,143 ties, two overtakes, four proofs of no meeting and three UNKNOWN comparisons in the sample. 408 identity chains and 48 positive-surplus controls. 2,418 operand edges. Seven decisions of (344) including both results on the same pair. |
+| [recurrent.py](../experiments/universal-dec20/recurrent.py) | 450 small terms, 13 return tests, 28 nested comparisons and the swap and long zero controls. |
 | [rigid_visits.py](../experiments/universal-dec20/rigid_visits.py) | 12 fixed equations, 3,066 timing blocks, 402 grammar steps, 1,146 open replays, 8,174 visit words and 1,009 path controls. |
 | [supplied.py](../experiments/universal-dec20/supplied.py) | 18 complete answers and selector tests, 12 state comparisons, four alternative fixed points. 525 width tests, 50 boundary cases. 2,747 contractions replayed with fresh names. |
 | [twin_calls.py](../experiments/universal-dec20/twin_calls.py) | 746 paired tables. 288 tests with fixed tags. 24 forks, 36 paths, five bad stops, one changed anchor. 871 contractions checked by both substitutions. |
@@ -486,6 +494,8 @@ In `supplied.py` 18 selector and whole-answer tests range over k = 0 through 5 w
 
 In `rigid_visits.py` the Y and X tests include three pairs of data, with Ω also in a hidden slot. There are 24 unsplit comparisons and 18 splits with the selectors (427). The parser on (430) reads the head binder count before choosing the saved operand. The reductions test k = 0 through 5 and every r in that range up to k. A separate small test replaces every single subtree in turn at k ≤ 2 and checks the open replay outside charged roots. The visit check compares the **ordered lists of original syntax addresses** on each entire block, not only the sums. A pending push is sampled at 112 and 224 visits per block as a bounded control, including all paths through nine pushes for (436). Permanence itself comes from the arguments in the note. The final control uses i = 0 through 6 and paths of up to i+3 pushes. In all, 3,905 contractions from `frames.py` and 402 from `cuts.py` agreed with the separate named substitution checker.
 
+In `recurrent.py` sizes 1 through 6 use two available free variables and include terms with binders. The program checked 2,815 full-step projections, 1,317 comparisons with propagated marks and 5,776 comparisons of meets. It checked 2,342 single contractions by the separate named implementation, 133 prunings of the two empty swap slots, 10 swap turns and 87 small prunings at stages of (449) for l from 2 to 9. An initial run that enumerated long-probe prunings before filtering was stopped and counts as UNKNOWN. The final program bounds their size during generation. Of 13 supplied returns, 10 reached an openly constant power including one late clearance and 3 remained nonconstant. These include a proper period two tested at the square, both examples with V in §153, and n = 1 through 7 with 28 direct comparisons for the nested tuples. The open diagonal for the swap and the unbounded last field for H₂ were checked by explicit free-variable reductions. No bounded run establishes the general many-input, collision or coverage argument.
+
 These are bounded positive checks, comparisons and controls. The programs do not decide β-conversion. A failed bounded search would be UNKNOWN.
 
 ## Targeted Lean questions
@@ -581,6 +591,8 @@ Temporary files outside the repository used Std or the existing FrontierResearch
 
 49. Does restarting a uniform contraction force an entire zero stage despite stage-dependent upper bounds? Yes. Temporary Lean 4.33.1 with `Std` checked `all_paths`. For nonnegative integer arrays D on any index type, assume a uniform shrink by every natural factor from every stage. Assume an initial multiple bound by g, and two gaps from g to h and from h to 1. A gap from g to h means that at each stage either a multiple of h bounds the array or some positive g(x) is at most eight times the entry there. The conclusion is one later or equal stage identically zero. Axioms reported were propext, Classical.choice and Quot.sound. Source SHA-256 `8f0af2f2a1d20ded45dadec62929f621f25f6a1aa5dbf32fb402b0e9d3290307`. The λ-calculus estimates, grammar and mask projection were not formalized.
 
+50. Does intersecting two compressed prunings commute with simultaneous substitution? Yes, for aligned readings of one term. Temporary Lean 4.33.1 with the unchanged `FrontierResearch` syntax checked `Pruning.substitution`, using propext and Quot.sound. In the temporary partial syntax application absorbs a left hole. The substitution at each variable on the left is the meet of the two substitutions, and the body on the left is the meet of the two aligned bodies. The result equals the meet after the separate substitutions. This covers lifting through binders. The full development, relative transport, finite counting and λβ dichotomy remain ordinary arguments. Temporary source SHA-256 `5f3dc1d3e1de72bb0e6949eae372262ed34d9188c9989aeb57390d795c233d7d`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -642,5 +654,6 @@ f4bd87cd86f65bf297d92451d25170943cf834807619043378a0e9198c9098a0  experiments/un
 5d955c5652ea126284c8c97075cfca500e20cc2a5593504af2d647aee553ddb0  experiments/universal-dec20/twin_calls.py
 31095685986400b21d3b62651319ce9a2f9a8b8bb56cb1bffa8352804bb4e77f  experiments/universal-dec20/supplied.py
 934c210d34ddcffbd9a1fe09e6b34ac3b007993fc00d78160aa757d1c8909ec3  experiments/universal-dec20/rigid_visits.py
+93ac73fe1ac00bef65501cfb7553b3a04c122ee5c1ffdd946732c89d8a5ce324  experiments/universal-dec20/recurrent.py
 1c03f70510886297db14587b6895ff2f92c82421b957fd85aa470a9b2366ec0f  experiments/fixed-descent/control.py
 ```
