@@ -89,10 +89,24 @@ Suppose two tags have the same Xₕ = X and the same Tₕ = V. Take a
 finite join of their Tₕ terms. In each history mark the initial B B.
 Ordinary contractions transport whole marks by substitution, including
 copying or erasing them. When a mark itself contracts, mark precisely
-the new applications shown in its row above. At the endpoint the two
-sets are disjoint. A mark has normal proper subterms, and tags in the
-two halves distinguish the applications across histories. Coincident
-unmarked text is irrelevant.
+the new applications shown in its row above. For clarity one can colour
+nodes by replacing each entire marked redex by a fresh constant with
+its indicated expansion rule. Initially each history has one colour
+and one occurrence. Induct on the particular reduction. A step at
+a colour gives exactly its row with new colours on the displayed
+children. A step strictly inside is impossible since the halves are
+normal. At any other redex neither the application nor its binder
+is a colour, since colours represent applications. Ordinary substitution
+therefore copies or erases whole constants, and forgetting the colours
+gives the exact next reduct. This covers steps inside an enclosing
+right or take call, including steps made before either is decoded.
+
+At the endpoint no colour of one history can strictly contain another
+because its proper subterms are normal. Equal positions would require
+equal literal applications. The two half shapes differ by the arity
+of f, and each left half contains its tag at the same position for
+that shape. Different tags therefore exclude coincidence. Unmarked
+copies of the same text do not matter.
 
 Number B B generations from zero, increasing by one at succession.
 A B D created at generation j keeps index j. Its two D D children
@@ -112,8 +126,11 @@ The following replacements respect every marked step up to open β.
 
 For D D the next left call adds back the missing F. The B D rule is
 exactly its contractum with both children interpreted. Applying take to
-that rule yields Aⱼ by the L calculation. The next right call yields
-Tⱼ₊₁. Thus both children of a contracted B B give its stated reading.
+that rule yields Aⱼ by the L calculation. At a B B step the first child is
+right(B B), whose marked argument now has index j+1. Its value is
+K(Tⱼ₊₂,Aⱼ₊₁) = Tⱼ₊₁. The second child is take(B D), giving Aⱼ.
+No equation for right(B D) is used. Thus the contractum reads
+[Tⱼ₊₁,Aⱼ] as required.
 Ordinary exterior steps commute with replacement by freshening all
 binders. In particular a marked application cannot itself be the
 binder supplying an exterior contraction.
@@ -123,12 +140,17 @@ classes. For D D use X = F X and D D = [X]. For B D and B B use
 their displayed rows. Replace both groups at the join with separate
 blocks. Restoring either block now gives T₀ on the other, openly.
 This proves simultaneous axes for the entire expression T₀ even when
-K has no relation to a lift. The terminal t is bare and the m base
-inputs are independent. Increasing l is allowed.
+K has no relation to a lift. The recursion starts with the bare variable
+Tₘ = t and independently supplied base inputs. A particular K can
+erase any of them, including t. Only the displayed equations are
+claimed. Increasing l is allowed.
 
 ## Synchronizing the powers
 
-Use (2) and K as above. If the two Tₕ agree, choose n ≥ m+l and in
+Use (2) and K as above. The two Xₕ agree by the base collision.
+Each Tₕ is then G-fixed over X by the reset calculation, so a singleton
+fibre gives their equality. Without uniqueness assume that second
+equality separately. Choose n ≥ m+l and in
 each block use its own free z to put
 
     t = G^(n−m) z,            uⱼ = F^(n−j−1−l) (P z).
