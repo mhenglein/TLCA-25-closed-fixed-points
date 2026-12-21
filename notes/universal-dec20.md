@@ -72,8 +72,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§193–196](#193-requiring-only-one-periodic-point) give a full-promise missed region at the original normal V. Even one periodic state or code there would exclude a finite nontrivial operator.
 * [§§197–199](#197-a-single-step-between-different-terms) allow a hit at any positive power on a zero, or hits at unbounded times on arbitrary inputs. No recurrence of the target is needed.
 * [§200](#200-one-family-of-tags-and-the-order-of-the-quantifiers) gives a joint bound for different tags and realizes every prescribed finite delay without changing any periodic count.
+* [§§201–204](#201-paths-with-mismatched-states) join transitions even when the intermediate labels disagree. A separate positive test counts actual solutions from guarded comparisons on partial tables.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -10459,3 +10460,138 @@ For any j with 1 ≤ j ≤ d one may instead start the 1 at position d−j+1 to 
 For any prescribed finite d, excluding exact count two for every operator satisfying the d hits of §200.3 is **equivalent** to excluding exact count two in general. Use (564) for the nontrivial direction. The same is true for the one-or-infinite assertion. In particular taking F constant realizes arbitrarily long finite schedules with just one periodic class. Taking F to be the identity gives the same schedules with infinitely many fixed classes.
 
 On the other hand, one operator with hits at unbounded times using **different** tags arbitrarily late must have infinitely many fixed classes by §200.2, even before a second solution has been supplied. With a known second class the tags need not change. What (564) does not do is combine these schedules at a single H of controlled count. Any such combination that worked also for constant F with a finite resulting count and unboundedly varying late tags would contradict §200.2.
+
+## 201. Paths with mismatched states
+
+The times in §200 need not be realized by a chain of actual state-to-state transitions. Keep the tag family there and write
+
+    Tᵣ(z) = λv.v A p[r] (z v) v.
+
+Fix one closed H. On these tags draw an edge r → s of weight d ≥ 1 if
+
+    Hᵈ(Tᵣ(u)) = Tₛ(w)                       for some closed zeros u,w.       (566)
+
+There is no matching requirement between the w on one edge and the u on the next. In particular we may use the smaller graph in which both endpoints must be accepted states. All edges in this smaller graph can be enumerated by positive proofs.
+
+**Transport along a path.** A single witness of (566) gives
+
+    Hᵈ(Tᵣ(z)) = Tₛ(B(z))                 openly,
+
+where B takes every zero to a zero. Join and mark u. Positions outside the reduct of w are normal or include the final v. A closed zero mark can occupy none of them. On restoring z the new B has no binder reduct, since one would persist at u. An open divergence persists at every filling, and a head z with operands is a zero after a zero filling. This proves the assertion. Thus any finite path gives (566) between its endpoints at the sum of its weights. Its new witness may use **any** starting zero, even when the path in the smaller graph does not compose as a path on terms. The propagated last zero need not encode anything.
+
+**Restrictions.**
+
+* A finite closed walk visiting two different tags forces infinitely many fixed classes of H. The composite B has a zero fixed point by §197.3. The resulting H-periodic point visits both normal tags, contrary to visible tree agreement at finite count. This part works for any distinct normal tags of the indicated form.
+* At finite fixed count there is a threshold on the sum of weights beyond which every path ends at the **same** tag, if paths reach that far at all. The argument of §200.2 to this point used only the normal tag and the bottom in the third field. These are present in every Tₛ(w) with w a zero. In particular the assertion applies to the actual endpoints of the transported paths.
+* At finite nontrivial count, in the graph on accepted states **all path weights are bounded**. By (563) even the individual edge weights are bounded. A self-edge is impossible by §197 applied at the source tag. In a path of sufficiently large total weight the last vertex and its predecessor would both be beyond the preceding threshold, violating this restriction. The empty graph and the graph with bounded height already satisfy the conclusion. Here height means the supremum of total path weights, not the number of vertices.
+
+It follows that with two known H-fixed classes we can use **arbitrarily long paths witnessed separately on each edge**. The different labels at intermediate nodes do not have to be combined into an actual H-history. A single (566) with unrestricted zeros and identical tags is a weaker condition. For example an edge at a constant output Tᵣ(u) with u a zero says nothing about whether that target is a tested state.
+
+At any one input tag and any one duration, even in the larger graph, two edges must end at the same tag. Evaluate both open laws at Ω and compare the normal second fields. The next comparison treats the information still present in the other field.
+
+## 202. On successful evaluations a closed operation copies a column or contracts
+
+Keep the same ℒ,J and write p_y = Ω W_y as before. Let a closed program take any fixed finite nonempty list of inputs, each either a state Mᵣ(x) or a code Nᵣ(x), with the choice of kind and tag fixed separately in each position. The raw x vary. Allow all closed x, not just elements of S. Use one of two output conventions.
+
+1. Count an output successful if it is Nₛ(y) with y ∈ S and any allowed tag s.
+2. Count an output successful if it reaches Mₛ(y) with y ∈ S after some number of U_Ω steps, including zero.
+
+The number of steps need not be bounded as the inputs vary. Restricting to any subset of the successes will be allowed. The following holds if there is at least one success.
+
+* The successful output tag is constant.
+* Either **one fixed input position** gives the output raw label y on every success, or one guarded closed operation D on the p fields gives p_y from the corresponding tuple of p fields on every success.
+
+These statements include programs undefined as readers off their successful inputs. The program itself is a closed λ-term everywhere. The guarded conclusion uses the joint theory for the actual lists of §195. It does not assert an effective β-test for being a success off the promise.
+
+### 202.1 One closed term for the whole partial table
+
+Compose with C_Ω in convention 2. This changes neither the successes nor their labels by (488) and stationarity of every accepted M. In convention 1, allowing eventual arrival under Ω at Nₛ(y) would also make no change, since Ω is injective and that code is Ω-fixed. Absorb all the input constructors into a single closed program G acting on a tuple of p fields. In particular even a code slot is supplied as C_Ω(Tᵣ(zᵢ)), with zᵢ a separate variable.
+
+Suppose G(p) = Nₛ(y) on one accepted output, writing p for the input tuple here. There are a fixed k ≥ 0 and a closed B such that
+
+    G(z) = Ωᵏ C_Ω(Tₛ(B(z)))                  openly.                        (567)
+
+Indeed use the marking proof of (534) with these several zero inputs. No p_x equals Ω or a suffix of the code, since every suffix has two Ω layers whereas the single operand of p_x has two arguments **on** Ω. The fixed right driver has only Ω as a closed zero subterm. As in §172.1 this leaves marks only in the loose field. Opening the last ready application gives G(z) = Ωʲ C_Ω(A(z)). At the chosen input, (488) and stationarity give a finite l with U_Ωˡ(A(p)) = Mₛ(y). Unroll l further layers in the open equation. Now join this state equality with fresh marks on p. Outside the zero operator Ω W_y the normal pieces and the pending v forbid closed zero marks, exactly as for (566). This proves (567).
+
+Set D(z) = Ω (B(z) κ). For **all** closed z and all accepted w we have
+
+    G(z) = Nᵣ(w)      iff      r = s and D(z) = p_w.                       (568)
+
+To see this, cancel the k layers against the stationary code. By (488) the remaining condition is that Tₛ(B(z)) eventually reaches Mᵣ(w). After **one** step it is Tₛ(Ω (R(α,B(z) κ))) by (554). The action on these canonical states preserves the tag and is injective by (555). Since the target is fixed, eventual arrival forces equality already after that one step, also if the initial state was the target. Comparing the normal tag gives r = s. Comparing R(α,B(z) κ) with W_w = C_κ(W_w) gives B(z) κ = W_w. Conversely that equation suffices because the tester at W_w gives the letter κ. This proves (568) without taking a maximum over the possibly infinite table of successful calls.
+
+### 202.2 The position that transmits a label
+
+At one success join D(p) to p_y. Mark the input zero operators separately, continuing to the forms in §196.1. The only possible unprotected mark is at a prefix Ω T with T an exposed suffix, including at the entire output. No p_x equals Ω or α or a two-argument cell. All one-argument prefixes in an unopened half contain the bound r except for the protected positions and α. The eligible prefixes lie in one chain, so at most one is marked.
+
+With no such mark D is guarded by §196.1. Otherwise restoration gives openly either D(z) = zᵢ or the form
+
+    D(z) = Ω (C_{a₁(z)}(… C_{aₖ(z)}(zᵢ l(z)) …)),            k ≥ 0.         (569)
+
+Here the letters and l may use all inputs. After filling with arbitrary p fields, zᵢ l(z) is a cell with tail W_{xᵢ}. Compare with p_w at any other success. Cancel the outer Ω and then k+1 cells using W_w = C_{a_w}(W_w). Thus W_{xᵢ} = W_w and xᵢ = w. The root case follows by injectivity. This proves the alternatives.
+
+In particular the proof of a guarded action or of (569) can be searched for given a single certified success. The open equalities, finite closed contexts of the actual classifier calls, and all integer parameters have enumerable finite witnesses. One may also allow the first projection form D(z) = zᵢ. No search deciding agreement of unseen labels is used. On a restricted table the same pattern of labels could fit more than one description.
+
+## 203. A test on actual solutions, including partial tables
+
+Fix n for the predicate F x = x as in §196.4. Use only labels pair(n̄,x) and write Q(x) for their p fields. This is a fixed injection on all x. A table below consists of some successful evaluations as in §202 with **every output** at this same index. The test may use additional successes to exclude the projection alternative. A guarded table means that we have the second alternative of §202 on the displayed calls. This follows, for example, if for each input column some successful call disagrees with that column. The counterexamples to different columns may be different calls.
+
+**Two classes.** If the only solutions are a,b then on inputs drawn from them every table of a single closed program is constant or copies a column. Indeed in the guarded case take two such successful evaluations. In the theory Δ on the one-entry tuples Q(a),Q(b), the two evaluations of the guarded D agree. To see it on mixed tuples, change one supplied field at a time. Each classifier call on such a change is among the generators, using a unary function with the other arguments fixed. If the outputs were different, they would give Q(a) = Q(b) in Δ in some order. Joint contraction forces a = b.
+
+For a table with m ≥ 1 inputs on the two names, any failure of both alternatives has a subtable of at most m+1 calls witnessing failure. Keep one disagreement for each column and, if necessary, one more row with a different output. In arbitrary partial tables this is sharp. For m ≥ 2 return 1 on each string with a single zero, and 0 on the all-zero string. With any row deleted the result is constant or a projection. For m = 1 use the exchange. These are formal tables, with no λ-definability asserted.
+
+Thus with a and b known to be different, a nonconstant table failing the column test forces a **third genuine solution among the outputs** on these inputs. For example, on a unary column an answer b at a and a different positive answer at b suffice. That last answer cannot be a either, even if the two settling times differ. There is no assumption that one can decide inequality of any two outputs.
+
+### 203.1 Counting a sequence of comparisons
+
+Let R₀,…,R_d be finite lists of pairs of genuine F-solutions. At each step require the following for **each** pair (u,v) of Rᵢ₊₁.
+
+* It comes from two successes of one guarded table, possibly different tables for the different pairs or steps.
+* At every input position the two x values are related by the equivalence generated on closed β-classes by Rᵢ. In particular identical arguments may be supplied. Only the two evaluations have to settle as required.
+
+If R_d contains a genuine difference, **at least d+2 different actual F-classes** occur in the union of the listed pairs.
+
+Let A be the finite set of classes among those pairs and Eᵢ the equivalence on A generated by the pairs at times i through d. Suppose Eᵢ = Eᵢ₊₁ at some i < d. Use joint contraction on the two tuples of Q fields given by **all** the pairs from i+1 through d, taking left and right columns. Let Δ be their joint theory. For each such pair its comparison uses corresponding inputs equal or connected by that same tail of pairs. For pairs at i+1 this uses Eᵢ = Eᵢ₊₁, and for later ones it is immediate. Inputs outside A can only be unchanged.
+
+Every classifier call in D therefore gives equal values in Δ. Along a connecting chain replace one coordinate at a time, keeping the others fixed, and project the relevant pair from the tuples in the definition of Δ. Reverse the equation when necessary. Closed contexts preserve the result. Hence **all** the tail pairs of Q fields agree in Δ. Joint contraction gives their β-equality, contrary to the last difference. Thus E₀,…,E_d are strictly decreasing as relations. The number of equivalence classes increases at least d times, starts at one or more, and ends below |A|. This proves the bound. There is no need to identify the classes effectively.
+
+Unlike §201 this test concerns changes of labels, not elapsed time under one operator. In particular a program passing the inputs through a change of tag while keeping the same raw labels can be a projection. Such a step by itself does not earn an increase in the bound.
+
+### 203.2 Equality in the bound
+
+Use F = I, choose an index n for all closed terms, and fix one tag r. Put E(x) = Mᵣ(pair(n̄,x)). Let x₀ = I, xᵢ₊₁ = E(xᵢ). All xᵢ are different. E is injective and I is not in its image, by the four-argument head under v. Use Rᵢ consisting of (xᵢ,xᵢ₊₁). The unary closed program E takes each supplied state E(x) to E(E(x)), so the raw return on x is E(x). On the displayed pairs this fails to be a projection, hence is guarded. Exactly d+2 different classes occur. The example uses an actual infinite fixed set.
+
+A further control is the identity on the states. With a single unchanged unequal pair repeated arbitrarily often, the counting conclusion would be false if one allowed every projection to qualify. These controls give no argument that a nonconstant guarded table exists on a proposed two-class row.
+
+## 204. A positive test using the two given names
+
+The preceding test may appear to need evidence that two *new* outputs differ. This is avoidable. The graph below uses finite positive proofs only, apart from the one given difference a ≠ b. It still needs successful returns. Labels always refer to **actual F solutions** at the fixed n, with β-equality understood.
+
+### 204.1 Which comparisons can be used
+
+Write x R y for an allowed pair of labels. Admit a comparison (u,v) from R if some two finite tuples x,y of the same positive length satisfy xᵢ R yᵢ at every position and
+
+    D(Q(x₁),…,Q(xₘ)) = Q(u),         D(Q(y₁),…,Q(yₘ)) = Q(v)                (570)
+
+for one guarded D. More explicitly D is a closed context of finitely many calls Jⱼₖ(h z₁ … zₘ), with h closed and j selecting J or ℒ. The context itself has no other access to z. Constants are allowed, as are β-convertible presentations. This requirement admits finite positive witnesses. It suffices to search over such expressions and the two β proofs. No assumption on other inputs is needed. The comparison of §202 in the guarded case is an instance. Conversely one can implement (570) by a closed term on the fields, or directly on the **states**. At the states apply each to κ, yielding W by (551), (553) and success, and prepend Ω to recover Q. Wrap the result of D in the desired Tₛ. This does not claim closed access to the field from an arbitrary **code**.
+
+In particular take any closed program on a fixed mix of states and codes as in §202, producing raw terms settling under F to u and v, at possibly different times. This gives (570). Rebuild all supplied inputs from the fields, run the program and apply F to a common sufficient depth. Finally apply Q. The last construction uses the result only under J at the paired argument in (551), so D is guarded. If unlimited raw computation of an inverse on the promise were allowed here, the graph test would fail even on two names.
+
+### 204.2 Iteration
+
+Start with R⁰ the universal relation on S(F). Let Rⁱ⁺¹ be the equivalence generated on S(F) by the comparisons (570) from Rⁱ. These are uniformly c.e. for finite i, using fixedness certificates at the endpoints and in the inputs. They decrease by monotonicity. There is no need to know a bound on the number of classes.
+
+**Claim.** For known distinct solutions a,b, a finite proof of a Rᵈ b forces at least d+2 distinct genuine solutions among the finitely many names in that proof. At d = 1, **some input label** must be outside {a,b}.
+
+Indeed trace a connecting path for a,b down to finite paths for each input pair and then down to R⁰. Collect the edges used at each level, with the bottom pairs as the first list. Every edge compares two actual solutions. Some edge of the top path differs since a ≠ b. Section 203.1 applies to these lists using exactly (570). For the additional assertion at depth one, suppose every input on this path is a or b. All output fields then agree across their respective edges in the **one** theory Δ for Q(a),Q(b), by the one-slot replacements of §203. The path gives Q(a) = Q(b) in Δ, a contradiction. This works even if no restriction on the intermediate outputs is known.
+
+Thus a positive search can use different programs, arities and times along the path. With two given solutions a collapse to a single block of R¹ already forces infinitely many fixed classes, since the same relation then persists at every depth. If the count is k < ∞, Rᵏ⁻¹ is equality. For any one program with fixed input kinds and tags, all the successful labels on genuine inputs either copy a single column or lie in one R¹ block. In particular with two classes this block must be a singleton. No effective listing of the blocks is implied.
+
+### 204.3 Controls
+
+For F = I, use the E of §203.2. The pairs Eᵈ(I), Eᵈ(K) are related at depth d. At each step the unary program E on states gives the new labels E(x). One can also witness (570) directly by D(z) = Q(Tᵣ(z)). This uses z only under the final J. Distinctness follows by cancellation. In contrast a search at depth one with **only the two given labels as inputs** cannot connect those same two labels even on this infinite example. The additional input in that test is essential.
+
+A numerical lookup for (570) could read the two given different input names and return the same two names separately. So could an unrestricted projection on fields. Both would falsely certify the comparison without the guard. No positive test here derives a new fixedness proof from the assumption that a and b exhaust S(F). What remains is to force a nonconstant guarded return on the two known labels, or a connection between them using further certified inputs.
+
+Two maps separately satisfying the required loss need not do so together. On the labels 0,1,2 take unary maps with lists of values (0,0,1) and (0,2,0). Each squares to the constant 0. Their composite fixes 0 and 2. Thus in an abstract table allowing both maps one could repeat a difference forever. This is why the choice of classifiers is common to all the comparisons, including ones involving different programs.
+
+[Temporary Lean, question 58](../reviews/universal-dec20.md#targeted-lean-questions) checked the implication from the joint property for every tail and validity of the comparisons to the numerical bound. The hypotheses on the λ-terms and the positive search are ordinary arguments.

@@ -393,13 +393,17 @@ I distinguished the two tree templates. With all local names omitted, having jus
 
 **Tag schedules, §200.** The side leaves may vary noncomputably along a sequence of late hits. The fork at the continuing child is enough to read the limiting direction. A fixed terminating fork makes the last location unambiguous. There is no computable settling bound in this argument. Conversely, in (564) the projected flag is an application to two Booleans on arbitrary inputs. It need not agree with the stored term. The reset to zero, not a Boolean test on these unknown terms, establishes quiescence. Checking only intended schedules would leave spurious fixed states open. Dropping the reset already gives another fixed term for a constant F. I checked the choice of tag at a hit against §197. The source and target tags have different normal forms, so the two tests are consistent.
 
+**Mismatched paths and comparisons, §§201–204.** In (566) the terminal zero changes on transporting a path. Only the tag is retained. The final application at the bound v cannot be occupied by a closed mark. For unbounded accepted paths the penultimate weight must also be large by the bound on individual edge weights. Merely knowing that each edge has finite duration would be insufficient.
+
+In (567) the extra unrolling depth comes from one certified success. The equality used in (568) at any other success follows by cancellation on the canonical family **after** one step. The initial B(z) could be arbitrary. In (569), applying an input Ω W to a changing letter still has tail W. No readout of that letter is needed. A test that treated every such dependence as guarded would wrongly count the identity on the states. In (570) the extra final Q is essential for using a raw computation. The estimates use the same classifiers throughout, but allow a different operation on every edge. The positive paths use the supplied inequality only at their final endpoints. In particular failure to find paths at a bounded depth proves no upper bound.
+
 ## Local tests
 
 Use Python 3.12.5, one process at a time, in the root of the branch. The joint marking samples use a fixed local seed of 607. The tests need no extra packages, stored census outputs or network access.
 
 ```sh
 export PYTHONHASHSEED=0
-for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks slot_states guard_chain interval levels state_calls stalled flag_blocks spacing projected probe_score block_shifts shift_actions late_calls first_meet unused_state choice_codes choice_arity self_row idem_tests stage_control twin_calls supplied rigid_visits recurrent shield caps one_state omega_row guarded_row switches positive_row inert_row argument_row schedule
+for test in check charges words readers loops delays one_history replay towers words_pair signed_exit call_tables blocks cuts recodings histories overlap split frames paths moving zero_power products repeated selections field_cycle finite_alarms mixed_periods hidden_periods reverse_orders joint_marks slot_states guard_chain interval levels state_calls stalled flag_blocks spacing projected probe_score block_shifts shift_actions late_calls first_meet unused_state choice_codes choice_arity self_row idem_tests stage_control twin_calls supplied rigid_visits recurrent shield caps one_state omega_row guarded_row switches positive_row inert_row argument_row schedule columns
 do
   python3.12 -B "experiments/universal-dec20/$test.py" || exit 1
 done
@@ -418,6 +422,7 @@ done
 | [towers.py](../experiments/universal-dec20/towers.py) | 12 predecessor and 24 fixedness computations with three classifier bodies, including the literal stages at simple data. Three literal ties with a symbolic menu. For two small bodies, full reductions through depth four gave 2,306 cases of R, 63,624 cases of the first tagged call and 330 of the second. Four negative controls. All 155,856 contractions were also checked by fresh named substitution. |
 | [words_pair.py](../experiments/universal-dec20/words_pair.py) | Left and right reduction of all 1,023 words through length nine, 2,046 edge checks, 415 threshold checks on the 98 nonempty balanced words, 2,310 positive depth checks and three countermodels without one hypothesis each. At both concrete probe pairs, through four steps on one to three iterates of six inputs, 4,564 pending and 612 exposed cases. 45,994 contractions including comparisons to named substitution. |
 | [first_meet.py](../experiments/universal-dec20/first_meet.py) | 765 sources. 1,143 ties, two overtakes, four proofs of no meeting and three UNKNOWN comparisons in the sample. 408 identity chains and 48 positive-surplus controls. 2,418 operand edges. Seven decisions of (344) including both results on the same pair. |
+| [columns.py](../experiments/universal-dec20/columns.py) | 1,592 tag steps and 3,184 changes at intermediate fields. 6,648 nonempty partial Boolean tables, 5,435 failures of the two alternatives and 8 sharp examples. 111 single maps, 1,692 jointly passing pairs and 1,236 pairs passing separately only. |
 | [schedule.py](../experiments/universal-dec20/schedule.py) | 340 tags, 1,252 bit reads, 196 hits, 98 final-step checks, 240 malformed inputs, 240 transport checks and 30 rotations. 226 comparisons with a symbolic field. |
 | [argument_row.py](../experiments/universal-dec20/argument_row.py) | 4 direct cases, 16 normal driver calls, 64 selector checks, 8 open-half readouts, 8 losses under a constant classifier. 85 steps replayed with names. |
 | [inert_row.py](../experiments/universal-dec20/inert_row.py) | 32 calls, 128 letter checks, 40 width and 2 delayed tests, 3 pending-argument controls, 28 placement checks and 14 hidden positions in the unsafe control. 101 steps replayed with names. |
@@ -567,6 +572,8 @@ The new cells were tested with literal Ω and the normal driver. One extra occur
 
 The schedule test uses all direction strings of lengths 1–4, two choices of F, a small fixed SKI tree and the constant classifier word from the argument test. It checks the complete hit equation also by abstracting the field and normalizing under that binder. The unshared checks visit 452 pending spines. In the adverse variant all-one flags rotate instead of clearing, allowing a distinct fixed state even at a constant F. This does not count the other solutions of the adverse variant. No test computes a noncomputable limiting direction or decides the unbounded-time premise.
 
+The column test uses the same fork directions and small SKI tree as the schedule test. It replaces the output field by either of two fresh variables according to the incoming last bit. It checks under three binders, from the original start and from a changed field at each step. The cap is two million visits per shared normalization. The table checks include every partial Boolean function of arity 1–3 with nonempty domain, and sharp instances through arity 8. The finite graph checks use all partial unary maps on 2 and 3 labels and all total unary maps on 4 labels. For each unordered pair with repetition passing separately, the test on every nonempty edge set is compared with iteration from the universal relation. This concerns only the finite graph operation, with no realization of the guard proved.
+
 These are bounded positive checks, comparisons and controls. The programs do not decide β-conversion. A failed bounded search would be UNKNOWN.
 
 ## Targeted Lean questions
@@ -678,6 +685,8 @@ Temporary files outside the repository used Std or the existing FrontierResearch
 
 57. For (564), does the reset and shift on arbitrary flag values force all periodic inputs into the intended image with exactly the old periods? Yes. Temporary Lean 4.33.1 with Std checked `Delay564.dark`, `Delay564.late` and `Delay564.classes` using propext, Classical.choice and Quot.sound. The forward period equivalence `Delay564.period` uses no axioms. The statement assumes the shift with an evaluation fixing zero, the action once all flags vanish, the left inverse and the action on the image. Its flags are numbered 0 through d, so its width is d+1. I corrected a rewrite for the iteration law. SHA-256 `fb536dfcd36030a71429a8153d02dc422f6b87cb1ab583f890bf1bc01303046b`. This tests the counting implication, not the λ-program or (563).
 
+58. In §203.1 can the comparisons use different operations at every step? Temporary Lean 4.33.1 with Std checked `Compare568.bound`, with propext, Classical.choice and Quot.sound. It assumes a joint implication for every tail (inclusion in its tested relation forces equality) and that each new list is in the tested relation of any list connecting the previous pairs. The theorem derives strict losses between the equivalences generated by the tails and uses `Count531.bound` for the final injection from Fin (d+2). The ambient type is arbitrary. To count the classes appearing in the proof, restrict the type to them. It does not derive the hypotheses on D or formalize the search. Scratch SHA-256 `9f8cf16bed2b106d21b4acaafa17f70f63c7d7ee3a7df9a3154ebb1e955653a7`.
+
 In particular none of these files verifies the general β arguments, the self-referential searches, the uniform tests or the finite-count question. No repository Lean build or audit was run.
 
 ## Source checksums
@@ -685,6 +694,7 @@ In particular none of these files verifies the general β arguments, the self-re
 SHA-256 values below refer to the tested scripts and the external named-substitution control.
 
 ```text
+95ccd0bf92c3d9c930c7db336c3f28b6bea2c03fa2f9e87e059d21bfd5c33f0f  experiments/universal-dec20/columns.py
 d0b3ea8726dcf0c824e784b03bebdb207587b753237d78487512254751d9c22b  experiments/universal-dec20/schedule.py
 ffd6c147ea46f831c1a27c3c2e2f038a4d602ed006b9a411c8e5ced23208106c  experiments/universal-dec20/argument_row.py
 ab412bf8f383f983eb9c3c9459743a505cbb0a99082971d0c36e6f74f25dc4ac  experiments/universal-dec20/inert_row.py
