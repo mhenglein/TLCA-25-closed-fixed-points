@@ -56,8 +56,12 @@ replay. At the endpoint each surviving copy needs just a change
 between reducts. Separate copies can be changed successively.
 All uses of confluence here can be found by finite search.
 
-For a chain, take the outermost among all positions changed anywhere
-in it. These positions are disjoint and present throughout, since no
+Only now take the outermost positions changed in the **middle
+chain ≈ of (1)**. It consists solely of replacements. It contains
+no intervening β step, even inside a replacement. For example a
+swap inside (λx.x x) A followed by duplication becomes a β step
+on the outside arm and two separate swaps at the copies in the
+middle chain. These positions are disjoint and present throughout, since no
 strict ancestor changes. At each position the initial and final
 subterms are safe. Before its first change and after its last, use
 invariance inside this subterm. Hence L,R are fillings of **one**
@@ -109,19 +113,33 @@ words by h. Apply the old operand argument in Splitting heads to
 these two words. Neither histories nor residuals are computed across
 an equation step.
 
-Replay this particular path in the common context of (2) from U′,
-cutting it at V′ corresponding to V. Both end at the identical
-Ωᵈ P. The old edge and the ancestors of its chosen source copy
-in V are outside all surviving holes. Otherwise its binder would
-still lie inside a closed filling at the display. They have identical
-positions in V′. More explicitly, collapse the holes to fresh leaves
-throughout this path. Internal steps disappear. Every remaining
-step has the same application, binder and substituted occurrences
-on both arms, as no occurrence of that binder lies inside a hole.
-Thus pulling a path to the terminal right binder back through those
-steps gives the same exterior edges and the same width sums for
-the first d layers. Internal steps have zero contribution on that
-path, even when other copies of a hole remain in V.
+### Replay of an edge
+
+Mark the common holes of U and U′ in (2). Project the path
+U →* V →* Ωᵈ P to open syntax, replacing each marked copy by a
+fresh free name shared by its descendants. By the forward induction
+above, steps inside marks project to identities, exterior steps
+to the same β contractions. The endpoint has no marks. Refill
+with the U′ data and perform just the exterior contractions.
+This gives U′ →* V′ →* Ωᵈ P, cutting at the image of the cut V.
+V′ need not be reachable in the same number of steps as V.
+
+For precision, pull the path to the terminal right binder back
+to the cut, using the [width rules](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/83d5310ea676564fa7422bd1820ae8c744f4da10/notes/gate-intervals.md#1-noncrossing-without-a-normal-form).
+By backward induction its endpoint stays exterior and its position
+and edge weights agree with those on the open path for identical
+final weights. At an internal step the path therefore misses the
+changed subtree entirely. At an exterior step (λx.M) N, a path
+outside the result or into the retained body just restores unchanged
+edges or zero-width edges. Inside a substituted copy follow the
+same suffix into N and sum the widths through M to that occurrence
+of x. The suffix ends outside marks by induction. The path to x
+is exterior because no closed filling has a free x. These are
+all cases, including contractions erasing other copies. The same
+induction applies to the refill. It also tracks the intact operand
+edge since the decision to keep an edge or group edges is identical.
+Thus this edge comes from the same position in V and V′. No bound
+on work inside the discarded copies is needed.
 
 Append the two paths in (2), replaying on the longer arm. Use the
 [interval argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/83d5310ea676564fa7422bd1820ae8c744f4da10/notes/splitting-heads.md#shifting-the-intervals)
@@ -140,8 +158,10 @@ This proves the claim without requiring a labelled diamond for T.
 
 Choose a multiple n of m with n ≥ M+4. Form (1) at U = Ωⁿ U by
 iteration in T. A change covering any of the n layers again gives
-a negative answer. Otherwise we have an actual β path from U to
-n Ω layers. No infinite supply of layers has been assumed.
+a negative answer. Otherwise (1) itself supplies the β path.
+Its right endpoint is Ωⁿ U₀. No hole lies inside a literal Ω or
+covers any of the n layers, so the common context forces the left
+endpoint to be Ωⁿ U₁. Only the first M+4 layers will be used.
 
 Here are details of the finite version of
 [Rewired proofs §2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/83d5310ea676564fa7422bd1820ae8c744f4da10/notes/rewired-proofs.md#2-testing-the-next-call-without-deciding-divergence).
@@ -199,8 +219,12 @@ Then P is already β-fixed by H. There are just two possibilities.
 Indeed Hᵐ P =β P by protection. Trace the initial argument P as a
 whole to a join Ωʲ P. It cannot supply a binder. Every surviving
 copy has the shape Ωⁱ P, so there is at most one, at a whole suffix.
-Replay outside the copies with z. This gives a constant or
-Hᵐ z →* Ωˡ z. In the first case H P is also periodic and therefore
+Replace the initial marked P by z and replay exterior steps only,
+as in the forward induction. If every copy disappeared the result
+is the same closed endpoint. If one survives as Ωⁱ P, replacing
+that whole suffix by z gives precisely Ωˡ z with l = j−i. These
+exhaust the cases because the suffixes are nested whereas distinct
+copies are disjoint. In the first case H P is also periodic and therefore
 equals P. In the second, H z has no binder reduct. A binder would
 persist upon substituting Hᵐ⁻¹ z for z, contradicting confluence.
 Mark H z in Hᵐ⁻¹(H z). Every occurrence of z comes from that mark.
