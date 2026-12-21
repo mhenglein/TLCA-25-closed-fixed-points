@@ -54,8 +54,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§128–131](#128-two-assignments-for-closed-operations-on-idempotents) strengthen the code test to an open identity. Two divergent tests force a closed update to keep its supplied answer or use the same specified default at every operator. An algorithm on syntax can violate this conclusion.
 * [§§132–135](#132-missing-even-the-choices-computed-from-syntax-at-a-zero) give a zero fixed by itself which every invariant choice on names misses, even allowing eventual periods. Any finite list of procedures also fails together at one spelling. All bits on P give the choice label there.
 * [§§136–139](#136-two-different-recursive-calls-with-no-test-on-the-data) put all pairs inside that obstruction. One zero has a recognizable part of its row that reflects every positive return time. No invariant choice hits it, and all full-promise bits give it the choice label.
+* [§§140–143](#140-the-effect-of-supplying-two-arguments-separately) locate the separation threshold at two separately supplied arguments for these controls. One critical fixed state has no computable extension under the proposed modification, yet a different modification gives the choice label.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-seven auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -7963,3 +7964,170 @@ In general at a fixed state t̄ for r a sufficient condition for a choice label 
     s̄ₚ = r̄[t̄ := s̄ₚ, d := Lₚ],                                         (416)
 
 where the notation on the right substitutes for the formal parameters of (402), and Lₚ inserts p as in (414). Indeed take Gₚ = p (Vₚ(l̄[s̄ₚ,Lₚ])) and answer Vₚ(s̄ₚ). At I we get the given pair by (410), and at the binary constant we get a constant operator. This uses a moving **left** input too. For the restricted zero promise use §139.1. At p = λa.g the whole expression gives a choice as g varies, since (416) also holds on these parameters. Existence of a section (416) through a specified t̄ is a separate question. Without that input requirement an ordinary simultaneous fixed point would suffice.
+
+## 140. The effect of supplying two arguments separately
+
+This addresses the missing implication in (416). It also locates exactly how much **extra input** can make the desired bit exist at the controls (411)–(412). We will get a shorter proof of §136.3 with no masked stages. The relevant distinction is the number of operands **presented to the classifier**, even at the same β-class of operator. A finite row at the original F still supplies no such presentation.
+
+Write P[m,n] for the promise on closed names
+
+    (B,a₁,…,aₙ,Y),         G = B a₁ … aₙ,           Gᵐ Y = Y.             (417)
+
+Here n ≥ 0, m > 0. Also use P[+,n] for the union over m. Write P⁰ for the restriction requiring B a zero. Bits must halt and respect β in each **separate** input on their promise. A choice on this presentation takes B,a₁,…,aₙ and supplies a promised Y. It must work on every allowed input. We allow algorithms on names. At n = 0 these are the previous pair promises. No uniqueness of a decomposition without the extra inputs is assumed.
+
+**Result.** At every n ≥ 2 the following bit exists on the whole of (417), also for +.
+
+    B is a zero and Y has a display (402).                               (418)
+
+It is zero on every invariant choice, even on the restricted zero promise. One can return the arity and recover the driver up to β on hits. At n = 0 and 1 **no** bit separates the displayed answers in (411)–(412) from all choice values, with the separate operands obtained by splitting the operator at its zero left children. This last assertion persists on the zero promise. In particular two is sharp for separation at these inputs. The bound does not grow with the arity k of (402).
+
+### 140.1 Inspecting a head under the promise
+
+First take n = 2 and B a zero. Write G = B a b. Use §136.2 to list whole redexes through the finite depth and arity bounds. Here is the replacement for (409). Assume with a known closing substitution σ and some supplied arguments that
+
+    (Mσ) H₁ … Hₛ = B a b X.                                              (419)
+
+We want M to reach a specified free head e with h operands. In a true match assume eσ reaches at least c consecutive binders. Alternatively we are asking for a binder of M, where in a true match M itself reaches at least c consecutive binders. In this case take h = 0. The search below is sufficient when
+
+    h+s−3 < c,                  c ≥ 1.                                   (420)
+
+The condition on the binders is required only for soundness **against a true match**. The algorithm need not have established it yet.
+
+Run the open weak head of M. Reject a wrong head or arity. In parallel reject on the following positive evidence.
+
+* For s ≥ 3 search for (Mσ) H₁ … Hₛ₋₃ = B.
+* For s < 3 search for M →* T U₁ … U₃₋ₛ with Tσ = B.
+
+If the open computation diverges, Mσ is a zero. At s ≥ 3 cancel the last three applications of (419) to obtain the first rejection. At s < 3 cancel the last s. The remaining 3−s applications have zero operator B before them. The factorization and open lifting in §137.1 give the second rejection. This last implication with arbitrary length was [tested in temporary Lean](../reviews/universal-dec20.md#targeted-lean-questions), item 48.
+
+For soundness at s ≥ 3, in a true match the proposed left side would reach a binder by (420). At s < 3 the proposed T cannot reach a binder since Tσ = B. So the outside applications in the rejection survive. This excludes any binder request. For a free head the request would require h ≥ 3−s and T itself to reach e with h−(3−s) arguments by confluence. Filling it would give a binder by (420), again impossible.
+
+### 140.2 Delay just one of the requests
+
+Follow §137.2, using X for the preceding iterate of the currently tested term. Thus (λd.M) Q = G X with X m-periodic. The M test, the k+1 tests along Q, the N test and the V test are justified by (419) exactly as there. Use f for the first saved operand of N, previously denoted B, to keep B for the zero in (417). At this point the open forms with the last two subtests of the right calls still pending are
+
+    M →* d Ū d W,        Q →* λt̄ e.e Ā f C.                             (421)
+
+Do **not** yet require f to reach bare e by using its filling at the left tuple ū = Ū[Q]. That would use s = k+4 in (419), one argument too many. Begin its open head search anyway, rejecting on any actual mismatch. In parallel search for
+
+    Q ū Q = G,                       w = X,       w = W[Q].               (422)
+
+This is necessary at a true match by the zero left child. It also follows if f reaches bare e, by §135.3. If f diverges openly then f[ū,Q] is a zero. Opening Q ū Q once gives Q applied to Ā[ū,Q], f[ū,Q], C[ū,Q]. Opening that first Q again makes f[ū,Q] the operator with further operands. Thus Q ū Q is a zero in this case too. Cancel in (Q ū Q) w = G X. This proves that a rejection or the certificates (422) must arrive.
+
+Now inspect W and its final J as in §137.2, using (422). In case of success we have
+
+    w = Q v̄′ Q,                   w = G X′   for some X′.
+
+For the delayed test of f use the **right tuple** v̄′ instead. Write ā′,f′,c′ for the three groups Ā,f,C filled at v̄′,Q. Expand w twice.
+
+    w = Q ā′ f′ c′ = f′ Ā[ā′,f′] f[ā′,f′] C[ā′,f′] c′.                 (423)
+
+There are k+3 operands on f′. This saves one. We can now decide the open request at f. On success f′ = Q, the operator before c′ is a zero by §135.3, and c′ is m-periodic. Finish C and its last operand as in §137.2. Here are the exact inequalities used, with each arity counting operands after the indicated head.
+
+| Request | h | s | c |
+|---|---:|---:|---:|
+| M | k+2 | 0 | k+1 |
+| Binder after i of Q, 0 ≤ i ≤ k | 0 | k+2−i | k+1−i |
+| N | k+2 | 1 | k+1 |
+| V | 0 | k+3 | k+1 |
+| W | k+1 | 0 | k+1 |
+| J in W | 0 | k+2 | k+1 |
+| f in (423) | 0 | k+3 | k+1 |
+| C | k+1 | 0 | k+1 |
+| Last operand in C | 0 | k+2 | k+1 |
+
+For N the later check of V justifies the assumed binder count on a true match. For the remaining free heads the true filling is Q up to β. The table satisfies (420), including at k = 0. As before the actual success witnesses are in open syntax. This proves recognition at two supplied operands on the zero promise.
+
+### 140.3 All prefixes, including binders
+
+For n > 2 take B a₁ … aₙ₋₂ as the zero prefix. To remove the promise that B is a zero, search also for a binder reduct of B and return zero if found. A negative answer from the preceding algorithm can be used regardless, since a binder B already requires zero. Accept a positive answer only with the additional finite evidence
+
+    B = V_L(ū) for some (402) and some closed tuple ū.
+
+This implies B is a zero. At a true hit it follows by (405) and peeling n outside applications from G. At each step compare (403) with the application of the supplied zero prefix. Thus a verifier can search for this evidence effectively, and no behavior of the zero-promise algorithm on a binder can cause a false positive. This proves totality and invariance on (417). The positive test on B is a consequence of the hit, not an oracle deciding whether an arbitrary term is a zero.
+
+## 141. A shorter simultaneous exclusion, with any number of supplied arguments
+
+Fix n ≥ 0. Give a partial computable procedure the separate texts B,a₁,…,aₙ. On **every** such input with B a zero suppose it returns a finite list of eventual periodic answers at G = B a₁ … aₙ. Allow an empty list and different exponents, without supplying the exponents to the test.
+
+**At any prescribed input with B a zero there is a spelling of B alone on which all the answers miss (402).** Take a concatenation to cover any fixed finite list of procedures. In particular an invariant choice on these inputs always misses. At n = 0 this gives §136.3 directly from the depth proof and §140. The spare stack program of §§134–135 is unnecessary for this version.
+
+Indeed it suffices to consider a prescribed input admitting a display at some periodic answer. By (405) and peeling n applications B is a call V_L(ū). Open twice going left to obtain B = C v w for a zero C. The following argument works with any such decomposition. Set
+
+    Bₚ = (p C) v w,                  Gₚ = Bₚ a₁ … aₙ.                     (424)
+
+At p = I this recovers B. For **any** zero p, and also at I, the prefix p C is a zero. Run the procedure on Bₚ and the unchanged remaining arguments. On the above parameters all the answers are periodic by cancellation. Apply §140 with prefix p C and n+2 arguments to each, asking whether there is at least one hit. No invariance of this question in p is assumed.
+
+At p = Ω, and at every spelling equal to it, the answer must be negative. The term Gₚ can then be presented as Ω with a fixed finite number of operands. It cannot be a V call. Such a call has arbitrarily many permanent left applications by (403), while after cancelling the specified number of operands the remaining Ω cannot equal an application with zero operator. Its only reduct has a binder as operator.
+
+Use a term p waiting for the answer to this question on its own text, returning Ω on a hit and I on a miss, as in [the waiting argument](../research/approaches/A019.md#a-general-waiting-argument). Divergence would make p a zero, so the question would finish. A hit would give p = Ω, impossible. Thus p = I and all the replies miss, as asserted. Identity wrappers put on Bₚ in the text passed to the procedure can avoid any given finite set of spellings. The bit for (424) concerns those actual outputs, with any required comparison to the unwrapped expression by conversion.
+
+The extra inputs in (417) thus do **not** allow a numerical choice to reach a displayed solution. At n ≥ 2 they do let a computable bit label all displayed solutions separately from all choices. This includes a bit on the unrestricted promise, since every choice there restricts to the zero inputs and (418) returns zero on the remaining inputs.
+
+## 142. One supplied argument does not suffice
+
+We give the lower bound for the same fixed and periodic classes as in (411)–(412). More generally take terms l̄,r̄ in k variables, with **no dependence on the saved driver**. Fix t̄ and m > 0 such that
+
+    rᵐ(t̄) = t̄,               l(rⁱ(t̄)) = q̄ for every 0 ≤ i < m.           (425)
+
+At m = 1 the second requirement just defines q̄. Write L for (402), G = V_L(q̄), Y = V_L(t̄). For P[m,1], split G as B a with B a zero. By cancellation this determines both B and a up to β and (403) supplies them. For P[m,0] use just G. Allow + in place of m, with the same fixed exponent in the construction of the choice.
+
+At n = 0, replace both calls as in (414) with tuple maps l,r as in (425). At I the pair is G,Y. At p = λa.Ω the pair is Ω and the value there of the choice with body λs̄ d.g (d r̄ d), started on t̄ and itself, as in §139.1. The waiting comparison through zero p applies unchanged.
+
+For n = 1 change **only** the next-to-last occurrence of the driver. Define
+
+    Dₚ = λs̄ d.d l̄ (p d) (d r̄ d),      Xₚ(s̄) = Dₚ s̄ Dₚ,      zₚ = p Dₚ,
+    Bₚ = zₚ l(q̄) (p zₚ),               aₚ = zₚ r(q̄) zₚ.                   (426)
+
+Here the tuples in the second line are lists of k separate operands. Two openings and (425) give, for every p,
+
+    Dₚ q̄ (p Dₚ) = Bₚ aₚ,              Xₚ(t̄) = (Bₚ aₚ)ᵐ Xₚ(t̄).
+
+At I the supplied entries are exactly B,a up to β. At every zero p the first entry is a zero. To join a choice we now program **any** prescribed entries b,a′, using lower case b for the first input in this construction. Write Ī for k copies of I. Write sel(j,i) for λx₁…xⱼ.xᵢ, numbering from one.
+
+    T = sel(k+5,k+2),                 C = sel(k+3,k+3),
+    z = λs̄ u.u Ī T a′ b,              A = sel(3,2),
+    R = λx₁…xₖ₊₂.A,                  p* = λx.x Ī R I z C.                (427)
+
+For any tuple h̄, z h̄ C = b and z h̄ z = a′. For the second equality the last selection is T Ī T a′ b a′ b. Now Dₚ Ī R = A for any p. Also z Ī R = A b. Therefore
+
+    p* Dₚ = A I z C = z,                p* z = A b I z C = C.
+
+So B at p* is b and a at p* is a′. This works even for open b,a′. Consequently the closed expression in the inputs b,a′ given by X at p* and t̄ is a choice on **all** inputs. It does not require knowing that b is a zero.
+
+Choose b a zero for the comparison. The bit at I must equal the bit at this p* by waiting, since the entire path is promised on zero p and on both endpoints. This proves the lower bound even on the restricted domain. It only forces agreement with a choice value, not equality with a chosen term. Indeed §141 proves the latter impossible for invariant choices. No assumption of the same label for different choices on the zero restriction is needed.
+
+Thus along (411) and (412), the following statements all hold at once.
+
+* Splitting off no operands, or just the last one, cannot separate a recognized answer from every choice by a bit on the corresponding full promise.
+* Splitting off **two** allows this separation, by (418). The operator after application, the answer and their return times have stayed the same. This uses the particular presentation by zero prefixes.
+* If the same applied operator is spelled using B = λu v.G and any two ignored operands, B is a binder. The bit is now zero. A rule on just the β-class of the **product** B a b could not use this difference.
+
+## 143. A specified state with no computable extension in (416)
+
+Here is a negative test of the proposed uniformity in §139.3. It rules out **every** computable invariant choice of the moving state for that insertion. A different change at the very same term then gives a choice label on P.
+
+Use the arity-zero call and a constant returning it
+
+    H = λd.d d (d d),                Z = H H,             J = λa b.Z.
+
+Z is a zero and Z Z = Z. In (402) at k = 1 take
+
+    l(t,d) = t,     r(t,d) = d t J Z t,     L = λt d.d t d (d (r(t,d)) d).
+
+With Lₚ the insertion of (416), i.e. λt d.p (d t d) (d (r(t,d)) d), we have
+
+    r(s,Lₚ) = (p Z Z Z) s.                                                (428)
+
+Indeed Lₚ s J has both arguments of p equal to Z after the two constant applications of J. At I we have L_I = L and r(Z,L) = Z. Hence V_L(Z) is fixed by itself by (403).
+
+**No section (416) through Z.** It suffices to require the procedure on p equal to I and on all zero p. More strongly, allow a finite list of eventual periodic answers to (428) on every such text, and require just one hit equal to Z at each spelling of I. Put B = p Z and supply Z,Z. B is a zero on this domain. Apply (418) to every reply. At I the required hit has a display with driver H. At Ω no hit is possible because Ω Z Z Z has only finitely many permanent left applications. The waiting argument of §141 gives a contradiction, with no invariance needed for the list statement. An invariant section in particular would give the prohibited hit at every spelling of I.
+
+**The same pair on P.** Take instead
+
+    Dₚ = λt d.d t (p d) (d (r(t,d)) d),      Yₚ = Dₚ Z Dₚ,
+    Gₚ = Dₚ Z (p Dₚ).
+
+Now Dₚ s J = Z Z for all p,s. Thus r(s,Dₚ) = Z Z Z s = Z s, so Yₚ = Gₚ Yₚ. At I we recover exactly (V_L(Z),V_L(Z)). At p = λa b c d e.I the operator Gₚ becomes λx.I. This forces the choice label on P. Even the one-operand comparison (426)–(427) still works here. In (426) take the last component to be zₚ (r(Z,zₚ)) zₚ. At the special p* the result is independent of this intervening argument by (427). At I the two presented entries are V_L(Z), V_L(Z). The two-operand test of §140 gives separation on the larger presentation.
+
+Thus inability to move a specified genuine fixed point can occur at the **inner** equation without yielding a bit on the original pair. Conversely a bit made possible by two supplied operands need not descend to P. Neither observation proves that a finite nontrivial F has such a bit, or that it cannot. Finiteness has not supplied a way to present the two operands uniformly. [The local checks](../reviews/universal-dec20.md#local-tests) distinguish the explicit reductions from the general arguments.
