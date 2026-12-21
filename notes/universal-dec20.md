@@ -11942,6 +11942,8 @@ Thus an extra computable inverse of a closed β-injection can turn permitted int
 
 ## 231. The difficulty of naming exactly two answers
 
+Use the backup of [Marked answers §3](marked-answers.md#3-uniform-failure-even-with-a-parameter-and-count-two-guaranteed), which already proves failure of uniform separation with exactly two classes in a family of components. Here the two counts concern whole classes of **one generated theory**, and we determine the necessary oracle even for lists with repetitions.
+
 The input here is a **single index e** with the promise that (655) contains exactly two β-classes in each intersection. Use either intersection, with the other one available by the correspondences of §229. We study uniform algorithms. No special spelling of the index as a λ-term is required. We can supply the number e itself.
 
 For any oracle O the following abilities on this promise are equivalent.
