@@ -20,6 +20,34 @@ def wrapper_tests():
             assert sorted(steps((wrap, t))) == sorted(expected)
 
 
+def test_pair_boundary():
+    k = beta.parse("λx y.x")
+    other = beta.parse("λx y.y")
+    identity = beta.parse("λx.x")
+    pair = beta.parse("λu v s.s u v")
+    omega = beta.parse("(λx.x x)(λx.x x)")
+    a = beta.parse("λs.s (λx.x) (λx.x)")
+    # This is the body of w with one free index for the outer s.
+    w = ((((0, (k, omega)), (k, identity)), (k, (k, a))),)
+
+    def reaches(term, target, reduce):
+        for _ in range(12):
+            if term == target:
+                return True
+            step = next(reduce(term), None)
+            if step is None:
+                return False
+            term = step[1]
+        return False
+
+    for reduce in beta.steps, reference.steps:
+        for reader, expected in ((k, omega), (other, identity), (pair, a)):
+            assert reaches((w, reader), expected, reduce)
+        assert reaches((a, pair), a, reduce)
+        rebuilt = beta.parse("λs.s ((λx.x x)(λx.x x)) (λx.x)")
+        assert reaches((((pair, omega), identity), pair), rebuilt, reduce)
+
+
 def subsets(items):
     for n in range(len(items) + 1):
         for xs in combinations(items, n):
@@ -100,5 +128,6 @@ def test_mixing():
 
 if __name__ == "__main__":
     wrapper_tests()
+    test_pair_boundary()
     test_domains()
     test_mixing()

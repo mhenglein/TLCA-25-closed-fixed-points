@@ -134,6 +134,19 @@ or the first projection on all closed inputs. The change forces
 the latter. Since this very slot passed at every sample, its row
 contains all first coordinates, proving case 2.
 
+### Why arbitrary spellings of a pair of projections fail
+
+Take every row to contain just t₀,t₁. Write K = λx y.x,
+K′ = λx y.y, I = λx.x and D = λu v.⟨u,v⟩. Put
+
+    w = λs.s (K Ω) (K I) (K (K a)),       H z = z D.
+
+Then w K = Ω and w K′ = I. These projections fail both tests,
+since Ω is neither pin input and I is not F-fixed. But H fixes
+every actual pair and H w = (K (K a)) (K Ω) (K I) = a.
+In particular the singleton {w} passes while {⟨Ω,I⟩} fails.
+Thus the two projections alone cannot classify arbitrary inputs.
+
 ## Sharp tests
 
 List all rows consisting of the two pins t₀,t₁ and k arbitrary
@@ -148,7 +161,7 @@ empty set occurs. Print a row for each enumerated face together
 with the two pins, using empty extra lists for idle stages.
 This allows independent control of which finite tests fail.
 
-The script checks both β reducers on prefix examples, 255 finite
+The script checks both β reducers on prefix and projection examples, 255 finite
 row families on 64 samples each, and a finite model of mixing
 slots. If one slot can change the first pin without being a
 projection, two slots can combine to defeat the test. These
