@@ -49,8 +49,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§107–112](#107-what-a-comparison-on-one-history-says-openly) recover an open equation from a single comparison across levels, give disjoint copies with the exact same time pattern, and distinguish a uniform period from individual entry times. A counterexample needs exactly two input occurrences at every power, even after changing closed presentations.
 * [§§113–116](#113-what-a-separator-forces-at-one-spelling) impose a simultaneous agreement test even for choices made on raw syntax. They handle the first meeting of two readings with zero surplus and give an exact period criterion for a family that no classifier separates at the identity.
 * [§§117–120](#117-recovering-a-genuine-answer-from-one-choice-at-the-identity) use one successful choice at I from each input in a common Böhm tree. Allowing a different observer on every input still forces a computable sequence of distinct genuine answers under the two endpoint conditions. A classifier excludes all such returns simultaneously on one family with that very tree.
+* [§§121–124](#121-reading-the-number-of-stored-arguments-after-erasing-the-guards) extend the pair classifier to **all** choice values at I. A single operator has exactly two answers from every closed pointwise choice and a closed injection into the omitted fixed classes. Both selected answers and that injection have the same label on P.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -7110,3 +7111,195 @@ The proof actually gives a dichotomy for the particular z constructed using R,p,
 Take a,b two proposed solutions of F, and p = a, q = b, R = F. Different ordinary trees already imply infinity by [the depth theorem](visible-recursion.md#1-two-tests-for-infinity). In the hard case (363) would give infinitely many solutions too. Under exact exhaustion, §120.1 at the single F instead gives an entire family of inputs in that very tree which fail the test simultaneously. If there is a separating bit on P, its one family applies across all operators and all separated outputs in (361). These two uses of a classifier have different domains.
 
 Taking H = P_c alone asks for eventual fixedness of the input under F by (353). Taking H arbitrary in (363) permits a distinct observer for every input and only asks for a choice value at I. In particular one need not first exhibit a decoder at the unknown input. On the other hand, a period-two state in §116.3 still only gives a V₂ witness here. The identity fixes that answer, just as it fixes every closed term. Neither fact witnesses V. Conversely R = I and H = P_c for its normal code give (363) for any two distinct anchors of one tree with p = a, q = b. In this control (364) recovers precisely z(u). The two-class argument still needs a reason for a success on each test input. No coverage statement of this kind follows in this proof from a list of the actual solutions.
+
+## 121. Reading the number of stored arguments after erasing the guards
+
+21 December. The operator in (351) is frozen by a normal code. In (346) it can instead vary with the input. We now allow even the state update to use the driver itself. The obstacle in (355) was definedness outside the specified image. We give a computable test on **all** choice values at I, without requiring a program making the choice. This will extend bits on P to that entire promise. The extension still has a smaller domain than the row of all solutions of I.
+
+The input to the test below can belong to the larger set W consisting of classes Y I with Y closed and
+
+    Ωᵐ(Y Ω) = Y Ω,          (Ω Ω)ⁿ(Y (Ω Ω)) = Y (Ω Ω)      for some m,n > 0.  (365)
+
+Use Ω = δ δ with δ = λd.d d. This is a positive promise including every Vₖ. By [A108](closed-choices.md#2-why-the-tests-can-be-repeated), Y f is productive at the free name f. This means it reduces to arbitrarily many consecutive unary f heads. The open computation reaches f with exactly one operand and this continues on descent into that operand.
+
+### 121.1 The two shapes
+
+Allow arity r ≥ 0 and r-tuples of arbitrary arguments indicated by bars. Use the [display from Rewired proofs](rewired-proofs.md#1-the-test-and-the-obstruction) with some positive width s, meaning the number of guards released per opening. Also allow the unguarded case s = 0. Write
+
+    A = λd.Ωˢ(d Ū d),          B = λt₁ … tᵣ d.Ωˢ(d V̄ d),
+    R_B(t̄) = V̄(t̄,B),           C_B(t̄) = B t̄ B.                            (366)
+
+The entries U,V may depend on any displayed local binders. In particular d can occur in V. Keep the **last** d, including when r is zero. A guarded display is a reduction to Ωʲ(A B) with j ≥ 0 and s > 0. An unguarded display is a reduction to A B with s = j = 0. Reaching C_B(t̄) suffices for a display by consuming the first r operands. A B in turn reduces to Ωˢ(C_B(Ū[B/d])). One complete round of C_B emits s guards and applies R_B once.
+
+A guarded display determines r,s uniquely and the depth modulo s. The pending terms after an opening consume the r preliminary arguments one at a time and have a final right operand still equal to B up to β. Until the next opening the immediate operator of the pending application reaches a binder. No such application can be Ω applied to anything. The only other changes are inside entries or the stuttering steps of Ω. Hence one can finish a partial supply at any common reduct and compare the number of outer guards and the exposed right halves. This is the [ordinary argument at width one](rewired-proofs.md#further-reduction) with s guards added together. It also works with any fixed closed zero g in place of Ω, allowing separate reductions of g. When comparing right halves or guard counts use confluence and cancellation at the zero. If the class is fixed by the mth power of that zero, necessarily s divides m.
+
+Here are the two equality rules for a fixed kind of display. They include equality of **the drivers** B before comparing states. In the guarded case
+
+    C_B(x̄) = C_E(ȳ)    iff    B = E and some equal numbers of R_B,R_E steps
+                              give equal tuples.                          (367)
+
+In the unguarded case
+
+    C_B(x̄) = C_E(ȳ)    iff    B = E and some possibly different numbers
+                              of steps give equal tuples.                  (368)
+
+For (367), the two sides have made equal numbers of openings at a common completed supply. Read the entries under d on the left and substitute the actual right operand for d. This gives equality one further update along. This is [the fixed-state calculation](rewired-proofs.md#4-all-fixed-classes-within-an-arity) and works with a zero g as above. For (368) the run has one level-zero push per round, storing B up to inlining. Its length at round i is i+2(r+1), from r+1 pushes, i lookups of the operator d and r+1 pops. A sufficiently late such push survives across any fixed conversion by [the long argument lemma](long-arguments.md#1-a-configuration-preserved-by-conversion). Its operand gives B = E, hence the same arity by the rigid head after the binders. Its operator is B on the current tuple. Compare the variable-headed bodies **before** consuming that last operand. After the preliminary supplies the equal operators are λd.d V̄(x̄ᵢ,d) d and λd.d V̄′(ȳⱼ,d) d. Compare their entries at free d and then substitute B. This gives a meeting one step later. Conversely unfold and use equality of the drivers and states in each rule. Equality of drivers identifies the updates by confluence under the binders and cancellation of the common guards and rigid heads.
+
+Thus the unguarded arity, if present, is also unique and independent of spelling. To see that a term **convertible** to an unguarded display admits one by reduction, one can use survival of a sufficiently late level-zero push. The inlined operator and operand reduce to the indicated shapes up to changes in their entries, by confluence. Reduce both independently. No standing assumption about the normalizability of an entry is needed.
+
+### 121.2 The transfer at I and Ω
+
+For Y as in (365),
+
+    Y I has unguarded arity r    iff    Y Ω has guarded arity r
+                                         at some positive width.           (369)
+
+The more informative implication starts at I. It gives an actual open form
+
+    Y f = fʲ(C_{B(f)}(ū(f))),       B(f) = λt₁ … tᵣ d.fˢ(d V̄(f,t̄,d) d),  (370)
+
+with j ≥ 0, s > 0 and s dividing m. In (370) use C with the indicated free f guards. The following argument extends the [two halves comparison](bare-decision.md#5-passing-from-closed-inputs-back-to-an-open-choice) to erasure and to arbitrary entries.
+
+Transfer a sufficiently long level-zero push from the unguarded run to Y I. At Y f continue past each f by descending to its unique operand. Inserting I adds a pop and lookup at each dispatch and leaves the same continuation. The selected application is not an inserted pop or lookup. At that application the inlined open calculation therefore gives
+
+    Y f →* fʰ(L(f) Q(f))
+
+with L Q productive. At I the operator L(I) is convertible to λd.d Ū d and the operand Q(I) to λt₁ … tᵣ d.d V̄ d. These assertions concern the actual arguments of the surviving application. They are not inferred from the head behaviour of the whole term alone.
+
+First study L in isolation. Its head cannot diverge, since it reaches a binder at I. If it reaches f, productivity with Q pending requires bare f, impossible since I differs from λd.d Ū d. Thus L exposes the first binder. In its body leave d free. At I it has head d with r+1 operands, the last convertible to d. Before reaching d openly, each head f must have one operand by productivity after installing Q. Peel it and continue. Only finitely many can occur since at I this is part of the finite head computation to d. We have obtained
+
+    L(f) →* λd.fᵃ(d M̄ J),                 J(I,d) = d.
+
+Now Q receives r+1 operands and that application is productive. The same argument yields all its r+1 binders. At a putative earlier f there are either at least two operands still pending, or exactly one. In the latter case bare f would specialize to I instead of the remaining λd.d V̄ d. An earlier head on a local name would persist at I. After exposing all the binders, peel the initial guards as above, obtaining
+
+    Q(f) →* λt₁ … tᵣ d.fˢ(d N̄ K),         K(I,t̄,d) = d.
+
+In both displays the last entry must be d **openly up to reduction**. After one use of Q, the installed J is reached with r+1 operands. If J reaches f there are too many operands, except possibly at r = 0 and bare f. That would give I instead of d at I. Since J(I,d) = d, a binder, divergence and any head different from d with zero operands are excluded as well. Thus J →* d. This makes the next operator Q again, so the installed K is also reached with r+1 operands after that use. The identical argument with all local names rigid gives K →* d. A [temporary Lean test](../reviews/universal-dec20.md#targeted-lean-questions) checked the last-operand step for an arbitrary nonempty list of pending arguments. No entry of M̄ or N̄ has to be used. This order avoids assuming that the last operand supplies a copy of the driver before proving it.
+
+Taking the resulting Q as B(f) gives (370) with j = h+a and ū obtained by installing B(f) in M̄. Width zero for Q would now give an endless open computation with no further f, contrary to productivity. At Ω the width divides m by the guarded comparison. This proves the forward implication.
+
+Conversely lift a guarded display of Y Ω to Y f by [inert substitution](../formal/FrontierResearch/Probes.lean#L79). Mark the inserted Ω. No copy can supply an exterior binder. Outside the entries a surviving copy can only be a whole Ω guard. Neither a binder, a path with a bound head d, a proper piece of δ, nor the terminal A B can be a marked Ω. In particular the immediate right binder in the terminal is not δ, even at r = 0. If any of the initial guard positions or any guard in either half remained a literal Ω on restoring f, the open calculation would get stuck there. It traverses the prefix, uses the left half and then the right one, with no need to inspect entries. Thus all these guards restore to f. Set f = I and contract the identity redexes. This proves the reverse implication.
+
+## 122. Deciding arity on the whole promise and singling out Curry
+
+**Algorithm.** Given a spelling X in W, find any Y and positive certificates (365) with Y I = X. Test for a guarded display at Y Ω. Give the indicated arity, with a separate outside value on failure. By (369) the result is independent of the witness and is precisely the unguarded arity of X if it has one. No evidence of a pointwise choice property is required in this algorithm.
+
+For the smaller promise V one can restrict the search to m = n = 1. Then the decision step is exactly [Rewired proofs §§1–3](rewired-proofs.md#1-the-test-and-the-obstruction). We give the changes needed for general positive periods. They also allow reading the width s and depth modulo s on the Ω side. Those two numbers are **not** claimed invariant under keeping just Y I.
+
+### 122.1 The positive-period version of the Ω test
+
+Suppose Ωᵐ X = X, m > 0. By cancellation every Ω-suffix encountered is again periodic with the same allowed m. Try each divisor s of m. The [open shape test](rewired-proofs.md#2-testing-the-next-call-without-deciding-divergence) uses only a reduction to an application of Ω with periodic right child. These are still available, by joining to Ωᵐ X and peeling one guard. Thus at each naked redex of the finite root list in that test one can ask for **s** successive Ω guards in each half before the variable-headed application. Ask one at a time using periodicity after installing the arguments already known. At a success continue with the next test under the removed guard. Each rejection is by one of the incompatible shapes there. The two last operands are tested in the order J then K of §121.2. A successful first half gives the arity from the number of arguments of d. Test all that many preliminary binders in the right half, without an a priori bound on arity. The [descent through one outer Ω](rewired-proofs.md#descent-into-the-operand) likewise works for the periodic suffix. This decides all depths up to any fixed bound.
+
+For clarity, use the following bound. Find finite paths
+
+    X →* U,         X →* Ωᵐ U,           U →* Z ←* Ω^(2m) U.
+
+Use ordered histories exactly as in [the old operand lemma](splitting-heads.md#getting-an-old-operand-edge). Let h be at least one and at least the largest contracted binder history size on U →* Z. Let M be the largest number of right edges on a syntax path among all terms within **2h contractions** of U. Then if a display exists one exists at U at depth
+
+    j ≤ m M.                                                             (371)
+
+Here is the check of the changes to [the width-one bound](rewired-proofs.md#3-the-depth-bound). Take a minimum j at U. Project U →* Z across that display using the ordered residual squares of the old operand lemma. Continue to a completed display if some preliminary supplies remain. The result has depth at least j+2m since 2m literal guards on the other arm leave a reduct of U. Opening A B produces s guards together and the r preliminary supplies produce none. So at least two openings occur since s ≤ m. In particular the first binder of A and the original right binder of B both have histories of size at most h. The first opening uses A's binder. The first preliminary supply, or the next opening at r = 0, uses the copy of B via insertion at the head d. This is exactly the bounded binder condition in the old operand lemma. Its projection shortening works unchanged. The two exposed binders remain until opening, and independent steps in entries or any of the s literal Ω terms do not change the terminal edge. We get a path through W′ within 2h steps of U and on to a display at depth j with terminal right edge intact from W′.
+
+Append the same path to both copies of U in the first comparison. Join the displays with the [additive labelling](gate-intervals.md#1-noncrossing-without-a-normal-form), completing preliminary supplies and opening both terminals at least once. On the path to the final right binder give unit width to the right edges through the first j+m guards, zero elsewhere. Each opening pulls all s guard widths from that round and the new terminal width back onto the old right edge, since the right half comes from the **last d**. The preliminary supplies leave that edge in place. The two terminal widths back at the chosen displays are m and zero. The intact old edge keeps that difference in W′. The other widths sum to j there, and their two copies give intervals shifted by m. By [noncrossing](splitting-heads.md#shifting-the-intervals) each has width at most m. There are at most M of them. This proves (371). The [width-one algorithm](rewired-proofs.md#3-the-depth-bound) is enough for all assertions below restricted to V.
+
+### 122.2 The single unguarded class at arity zero
+
+For s > 0 put
+
+    Δ_s(f) = λd.fˢ(d d),                 D_s(f) = Δ_s(f) Δ_s(f).
+
+With r = 0 the unguarded class is Ω itself. By (370), at (365),
+
+    Y I = Ω      iff      Y f = fʲ(D_s(f)) openly for some j ≥ 0, s | m.  (372)
+
+For the reverse implication reduce the identity guards. For the forward implication both halves after the first opening are literally Δ_s(f). The supplied free argument f is reached on the head calculation of Y f, hence the closed Y must expose a binder. Thus the equation can also be reabstracted to give equality of the closed programs. At any m, the guarded solution test reads s, and reads j modulo s from a display at Y Ω. Two programs with that same pair agree by unfolding. The programs of these shapes all pass (365) with m = n = s.
+
+At m = 1 the only such program up to β is **Curry's fixed point combinator** λf.D₁(f). In particular this program can be recognized in the set of **all pointwise fixed choices** just from the value at I. It can also be recognized on the wider program promise (365) by the guarded arity and width at Ω. The width check is necessary for this last assertion. D₂(f) gives the same Ω after erasure, while at Ω its displayed width is two. Turing's Θ gives a negative control even on the pointwise promise. With Θ = H H, H = λd f.f(d d f), the level-zero operands recurring in Θ I include I with unbounded lengths, since the calls d d f have arbitrarily many aliases of d. The level-zero operands at Ω are δ throughout. By survival and the distinct normal forms, Θ I ≠ Ω.
+
+## 123. Which labels extend to all values of choices?
+
+### 123.1 Reading a genuine state
+
+Suppose Y I has an unguarded display and fᵏ(Y f) = Y f for every closed f, k > 0. Use (370) with m = k and set l = k/s. Then
+
+    ∀ closed g,  ∃ n ≥ 0,   R_{B(g)}^(n+l)(ū(g)) = R_{B(g)}ⁿ(ū(g)).      (373)
+
+Indeed first take g a zero. Cancel the j initial g's. Compare C_{B(g)} with its l-step successor by unfolding l rounds and cancelling k copies of g. Rule (367) gives the required meeting after the same further number of steps. This proves the predicate at every zero. It is positive and β-invariant in g, using the **expressions** B(g),V̄(g,t̄,d),ū(g) in (370). The [waiting argument](zero-return.md#2-all-zero-arguments) gives (373) on all closed terms. This does not assert a bound on n, nor does it cancel any nonzero operator.
+
+At I remove the identity guards. For **any** other unguarded presentation C_E(ȳ) of Y I, (368) transfers the eventual l-return to that presentation, although the initial states need not meet at the same time. In particular every unguarded display of **a member of V** yields an actual fixed tuple of its displayed update. The tuple is unique modulo β given the class, since an orbit reaching two fixed tuples has reached the same one and the driver is determined up to β. To compute it, find a display after the positive arity decision, take the first state after opening and search for successive equal iterates. This uses existence of a genuine Y for termination. The program found in the search of §122 need only pass (365) and need not be genuine.
+
+For contrast the larger promise W does not suffice to guarantee an eventual fixed state. Use [C021](../research/claims/C021.md) with the only link Ω to Ω Ω, repeated forever. Concretely take list program and successor both I, start Ω and partner function K(Ω Ω). Let J be its classifier. Put
+
+    p(f) = ⟨J f,J Ω⟩,      E(t) = ⟨π₂ t,π₁ t⟩,
+    B(f) = λt d.f(d (E t) d),              Y f = B(f) p(f) B(f).
+
+At Ω and Ω Ω the two entries agree and both tests pass with exponent one. At I they are different by the kernel of J. Thus the state after erasure has period two. Y I is outside V by (373) yet belongs to V₂ by the two-step unfolding. The example does not assume any recognition of the kernel by a closed discriminator.
+
+### 123.2 Exact extension on the full identity-choice promise
+
+For any closed g put
+
+    B_g = λt d.d (g t) d,           T(g,x) = B_g x B_g.                  (374)
+
+Every (g,x) in P gives a member of V by inserting one guard f after the binders of B_g. The resulting state does not depend on the guarded driver. For all g,x one has
+
+    T(g,x) ∈ Vₖ      iff      ∃ n ≥ 0,    g^(n+k) x = gⁿ x.               (375)
+
+Use (373) for necessity, allowing a smaller divisor l. For sufficiency insert the same single guard and unroll, as in (347).
+
+Consider the partial computable bits total and β-invariant on P, restricted to the operators reaching a binder. They are **exactly the restrictions along T of the partial computable bits total and β-invariant on V**. This strengthens (355) from a union of specified images to all V, by changing the order of the arguments in the recursive call.
+
+To extend, return zero at outside and at all arities except one. At one use §123.1 to read B = λt d.d V(t,d) d and a fixed state u. Evaluate the given bit on
+
+    (λt.V(t,B), u).                                                        (376)
+
+This pair belongs to P and is determined up to β by (368). It has a binder operator. On (374) coming from P the pair is (λt.g t,x), giving the original answer if g reaches a binder. Conversely compose any bit on V with T. This gives a bit on **all** P, including zero operators and unsolvable answers. No η-shortening at an arbitrary g is used. As in [the Ω version](rewired-proofs.md#classifiers-on-varying-operators), being given a bit on S(F) for one F does not allow deciding B = B_F and defaulting elsewhere.
+
+For any fixed g, (374) identifies those classes with the **whole** set in V at driver B_g. Indeed (375) gives a fixed state after finitely many steps and (368) identifies its code with the original one. Different fixed states remain different. If S(g) is finite then g has to reach a binder. Otherwise B = λt d.g(d t d) gives an injection x ↦ B x B into S(g) by (367) at the zero g. For two answers a,b with b = Θ g at such a g, separation from all choice pairs on P is therefore equivalent to a bit on the whole V separating T(g,a) and T(g,b). A bit on V need only differ on those two. Its pullback is constant on all choice pairs by §113, so one can orient its outputs appropriately.
+
+### 123.3 Comparing the two tests on each genuine program
+
+When k = 1 in (373), the readouts at Ω and at I give the same label for **every** such bit on pairs, using (376) at I and [its guarded version](rewired-proofs.md#classifiers-on-varying-operators) at Ω. At outside or the other arities choose the same defaults and use (369). At arity one, s = 1 and (373) supplies the positive search on the entire free parameter g after closing it. Read the label of the fixed pair recovered there. It is total on all closed g and respects β, so precompleteness makes it constant. At Ω the initial guards in (370) cancel since Y Ω is fixed. At I they disappear. Thus it is precisely the desired comparison. No single exponent for the positive searches is needed.
+
+## 124. Exactly two answers from every pointwise choice, infinitely many in all
+
+Here is a control for using a bit at (374) to count solutions. The [question at the end of Bare seed](bare-seed.md#8-what-remains) about recognizing Curry from an arbitrary open fixedness proof has a positive answer using [the arity decision at Ω](rewired-proofs.md#1-the-test-and-the-obstruction). The specialization at I in §122 gives a second way to formulate the decision and also shows exactly where an identity test loses the width.
+
+Write D = λf.D₁(f) for Curry. There exists a closed operator C with the following properties.
+
+* As Y ranges over **all closed programs giving fixed points at every closed input**, the set of values Y C has exactly two classes. D alone up to β gives the first. Every other such program gives the second. This also covers all open M(f) = f M(f) by abstraction.
+* Even among all closed Y passing (365), C(Y C) has just these two values, with the same rule. In particular every Y passing (365) whose value at C is periodic under C gives one of the two values itself.
+* There is a closed injection of all closed β-classes into S(C) missing both. Its image and the first answer lie in a **single** closed family fixed at every closed argument. Thus equality to the first answer is undecidable on the entire fixed promise, even with a fixedness proof.
+
+For the first conclusion alone one can instead build the list below using just m = n = 1 and the width-one guarded decision. The single construction covering arbitrary positive periods uses §122.1. The assertion about periodic Y C does not assume that approaching a cycle without starting on it gives an actual solution.
+
+**Proof.** Enumerate all Y with certificates (365) which are not D. This is a positive list by §122, asking at Ω whether the arity is zero and the width is one. If so, (372) and s = 1 give D. Conversely D has exactly that display. Θ is an available negative example. For a single free f and M = f M the same test on λf.M decides M = D₁(f). This uses no hypothesis on copying in an initial proof. More directly for m = n = 1 lift the arity-zero display of Y Ω as in (369), where neither half has any entry in which a remaining parameter might hide.
+
+Use [the literal construction](bare-seed.md#6-exactly-two-answers-on-a-family-of-choices) with the following list. Use Scott indices tᵢ as there, successor and partner d = λu.t₀. Let Cₑ be the literal [C021](../research/claims/C021.md) classifier with list program e. Use a closed interpreter N with
+
+    N t₀ f = Θ f,
+    N t₁ f = M₀,
+    N tᵢ f = Yᵢ f            (i ≥ 2),                                   (377)
+
+openly. Here Yᵢ enumerates the negative cases above with defaults Θ by finite certificate checks. Use for M₀ the zero Ω (L I) from [Exception test §4](exception-test.md#4-both-conclusions-in-one-example), with L its independent constant-on-closed-inputs list. This one extra entry will allow the stronger omission assertion. For the interpreter use the application tree on S,K,f and bracket abstraction described in the literal construction. Now set
+
+    E = Θ(λe t.N t Cₑ),                       C = C_E.
+
+The internal Cₑ is a syntax template. Each list end E tᵢ or E(d tᵢ) reaches N at that index with exactly the same C, without passing an input to a quotation operator. The partners all compute Θ C.
+
+It is important to prove that the first answer is unlisted **before using any separation**. Write C = λx.J(x) with J the literal output abstraction. Take V′ = λv.J(v v) and X₀ = V′ V′. Thus X₀ → J(X₀) and D C = X₀. Use the [general descent and the pending-application lemma](bare-seed.md#5-detecting-a-meeting-before-the-first-layer). For clarity we verify their hypotheses with the larger list.
+
+1. Include the specializations T(C) of **all** productive open T(f) with T(f) ≠ D₁(f) in the descent set. They cannot reduce to a pair of reducts of V′ by the pending-application lemma. On reaching an abstraction each such specialization has a head path first through C(T′(C)) and then J(T′(C)), where T →* f T′. Thus the same exact abstraction endpoint is reached from J(T′(C)) by weak head factorization. The next T′ is productive and different from D₁(f), since f D₁(f) = D₁(f).
+2. Include the literal ends except at t₁. Along the initial interpreter path up to N t C, each earlier application has tᵢ or d tᵢ last. This has a head normal form, whereas no reduct of V′ has one. A head stop there cannot give a pending pair of reducts of V′. From N t C onward use step 1, since N t f is productive and different from D₁(f) by (377) and productivity is invariant under β. The same path to N also covers the required abstraction endpoints. An end at t₁ is already inequivalent to X₀ because M₀ is a zero and X₀ reaches a binder. No assertion of productivity is needed for it.
+
+These are the three hypotheses of that descent. At a smallest putative join with X₀ the pending case is excluded, and the abstraction case would give equal weights to the original X₀ and the next member of the set in the [list comparison](../formal/FrontierResearch/Links.lean#L140). Give weight one to the literal X₀ and zero to the other sources. Listed pairs preserve the weight by the pending exclusion or known inequivalence. Smaller joins between the relevant sources preserve it by minimality. Thus X₀ is unlisted and distinct from every listed case, in particular from Θ C.
+
+By the links, for every negative case of (377),
+
+    C(Y C) = C(Θ C) = Θ C.
+
+For Curry the corresponding value is X₀. Both values are fixed. A periodic Y C giving one of them after one step already equals that fixed value. The argument only uses productivity of the negative cases, **not** a fixedness assertion at C until this final step.
+
+Finally the listed value M₀ has a map v ↦ Ω (L v) satisfying [both requirements of Exception test §2](exception-test.md#2-a-family-through-an-unlisted-answer). It is constant on closed inputs and preserves need and equality reflection at a needed variable. Apply that result at the unlisted answer D C, excluding the listed classes. It gives the claimed family, the closed injection missing both selected answers and the undecidability result by [the halting test there](exception-test.md#what-can-be-decided-on-the-promise).
+
+Thus counting all open or pointwise choices, even with the indicated positive-period extensions, can give precisely the proposed finite count two at an operator with infinitely many more genuine solutions. The entire injection also evades all these choices. Every bit on P gives the choice label to the two selected solutions and, by the family through D C, to every injected solution. This gives non-choice inputs with the choice label even in this exact two-answer test. Neither the decision about a given choice program nor the test on its I value supplies a bit on all solution pairs separating its value at C. The case where two solutions exhaust all of S(F) remains open.
