@@ -1,5 +1,9 @@
 # A fixed-point test for every approval threshold
 
+**Correction.** [The original rotating targets fail](route-c-unanchored.md).
+A139 rules out finite count under separation. A single closed
+injection defeats the admission test in every effective proof order.
+
 [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7926814058) · [Problem](../research/problem.md) · [Finite controls](../experiments/route-c/prices.py)
 
 Ordinary argument in λβ, building on [two choice families](route-c-kits.md).
@@ -18,9 +22,9 @@ that codes any enumerable set of labels on the remaining levels.
 
 For [the full controller](#one-program-with-two-possible-outcomes)
 the count is k precisely when every test succeeds. Otherwise there is
-an explicit infinite tail of injections. The open problem for this
-construction is to force the tests to succeed. Neither the tests nor
-a past finite log decide that question.
+an explicit infinite tail of injections. The [new proof](route-c-unanchored.md)
+excludes the first alternative for this controller, using the
+mandatory tagged family independently of the threshold rows.
 
 ## Price the actual spelling
 

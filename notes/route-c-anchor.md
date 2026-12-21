@@ -1,5 +1,8 @@
 # One extra pair defeats admission in every proof order
 
+**Follow-up.** [The extra pair is unnecessary](route-c-unanchored.md).
+The argument below remains specific to the augmented operator.
+
 [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7927197528) · [Problem](../research/problem.md) · [Finite controls](../experiments/route-c/anchor.py)
 
 Add one pair Z — F Z to the [price construction](route-c-prices.md).
@@ -11,7 +14,7 @@ exhaustive proof order. The exact price test survives. We can even
 present the challenge with a globally injective operator.
 
 This is an ordinary λβ argument for the **augmented** construction.
-It leaves the original rotating-target promise open.
+The [original promise](route-c-unanchored.md) now has a separate refutation.
 
 ## A guaranteed answer before the search
 
@@ -198,5 +201,5 @@ the augmented one. The extra pair is the source of the early proof.
 [The script](../experiments/route-c/anchor.py) checks five open link
 joins, finite dispatcher paths including an erasing negative control,
 the two lift reductions and finite schedules. It cannot certify the
-unbounded descent. The remaining question is whether an equally early
-answer can be forced **without** adding a pair to the original list.
+unbounded descent. The [later argument](route-c-unanchored.md) forces an early answer
+without adding a pair to the original list.

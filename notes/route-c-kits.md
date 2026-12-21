@@ -1,5 +1,9 @@
 # Which delays can safely be ignored?
 
+**Correction.** [The original rotating targets fail](route-c-unanchored.md).
+A139 rules out finite count under separation. A single closed
+injection defeats the admission test in every effective proof order.
+
 [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7926381021) · [Controls](../experiments/route-c/kits.py) · [Problem](../research/problem.md)
 
 Ordinary λβ argument. In the [rotating construction](route-c-wheels.md)

@@ -1,5 +1,9 @@
 # One common tagged value and separate targets of different arities
 
+**Correction.** [The original rotating targets fail](route-c-unanchored.md).
+A139 rules out finite count under separation. A single closed
+injection defeats the admission test in every effective proof order.
+
 [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-7926073504) · [Problem](../research/problem.md) · [Checks](../experiments/route-c/wheels.py)
 
 Ordinary argument in λβ. The [tagged promise](route-c-priority.md)
@@ -8,7 +12,7 @@ one program of fixed points. Here **all** its closed outputs equal S
 before the first optional decision. We can still separate arbitrarily
 many other targets with no optional grants. With finitely many optional
 grants there is a closed injection of all closed classes into fixed
-classes outside S. The revised recognition problem remains open.
+classes outside S. The proposed recognizer below is impossible.
 
 ## Install the mandatory links
 
@@ -156,7 +160,7 @@ queries. It does not bound the time of a possible final grant in B.
 The argument actually only needs the earlier comparisons on
 branches where the query starts, even if other histories diverge.
 
-## Remaining test
+## Original test (now refuted)
 
 Use S,B₁,…,Bₖ₋₁ for [the one-disputed-grant test](route-c-promise.md#information-given-to-the-recognizer).
 Count only optional grants in its log. In B require a Bₙ = S among
@@ -169,5 +173,5 @@ classified and the count is k. This is only a sufficient condition.
 The [script](../experiments/route-c/wheels.py) checks rotations
 and delayed openings on a finite field fixture. The first test used
 too few inner contractions. Each rotation takes n, even under an
-earlier field. Nothing here rules out a different fixed family
-connecting the new targets or proves the required recognizer.
+earlier field. The [new argument](route-c-unanchored.md) supplies a different
+fixed family and rules out the recognizer.
