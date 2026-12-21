@@ -76,8 +76,11 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§205–207](#205-a-time-bound-from-one-collision-for-arbitrary-normal-tags) bound visible tree changes just by the final size. A further step bounds the last marked hit with two periodic classes.
 * [§§208–211](#208-testing-a-label-without-traversing-it) classify exact transitions at two hidden names. A single correction step can preserve every original count while returning both codes.
 * [§§212–215](#212-returning-both-hidden-codes-on-their-full-sets-of-states) give the exact open reduction forced by preserving both codes on all their representatives. It gives a closed injection into the original fixed classes.
+* [§§216–221](#216-every-bounded-part-can-pass-with-exactly-the-original-fixed-classes) give a specific third fixed class under an unbounded return test. Every bounded version can preserve the original count. Curry's fixed-point combinator can still hit a protected answer.
+* [§§222–223](#222-the-exact-possible-first-arrival-times) give the possible first correction times and a decision under coverage of one full fibre even with the output labels unspecified.
+* [§§224–227](#224-reading-hidden-labels-in-a-common-theory) drop the return map at observably different hidden names. They give the exact code kernel and return condition in a theory equating the fixed pair, including a control with infinitely many false positives in one new class.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-two auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-four auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -11286,3 +11289,534 @@ at the direct children. In particular the direct Pᵢ has m ≤ 1.
 Apply the same argument down the tree. At any reached P_l with l > i and value U^{l−i} W, ignore its first i pairs. Before the extra m binders, the resulting application to W has first operand W[m′] from its own Pᵢ child. By (611) it has 2(n−l+i)+1 leading binders, more than m. Hence the m wrappers on **this application** give the same term by β, by first exposing those binders. It belongs to E_a. Now (612) forces the corresponding equations for each child from i up to l−1. Every path to an occurrence of Pᵢ consists of strictly decreasing indices ending at i. This proves m ≤ 1 at every such occurrence. Repeating for all i proves 1 ⇒ 2.
 
 Two controls show the scope. H = U and H = L satisfy (609), and acting by U can change a representative immediately. For the other direction the program z ↦ z (λx y.z x y) α has (605) with s = 1 and h = 0, so has infinitely many fixed classes. But at W with p ≥ 2 and n > p+1 its output fails (612) since W[2] ≠ W. Thus (605) alone cannot replace (609) for preservation. In particular inserting those two binders and treating them as harmless η expansions would give a false implication in the original problem.
+
+## 216. Every bounded part can pass with exactly the original fixed classes
+
+The exact test leaves a gap for #152. Would it suffice to have **actual fixed representatives** in both fibres, even if they exhaust all solutions? Or can we verify preservation on enough of the fibres, knowing that only two classes have to be carried? Here is a control for both ideas. The bounds below limit neither the input size nor the lengths of any β proofs.
+
+Let F be arbitrary. Use one fixed selector q in §208, with R(q,x) precisely F x = x. It is also possible to accept every x. Write Y_x = M(q,x), N_x = N(q,x) for **all** raw x, not assuming fixedness. For F-fixed x write E_x for its fibre in (595) and
+
+    E_x[b] = { t closed : Uᵇ t = Y_x },             b ≥ 0.
+
+Take any b ≥ 0 and d ≥ 1. There are closed H, R_b, D_b with the following simultaneous properties.
+
+1. D_b(R_b(x)) = x, H(R_b(x)) = R_b(F x) and C_Ω(R_b(x)) = N_x on all closed x.
+2. On **every** closed input t, H^{d+1} t = R_b(F^{d+1}(D_b t)). Thus H has exactly the original periodic classes via R_b and D_b, with the original periods. In particular with two exhaustive names a,b′ it has exactly one fixed representative in each E_a,E_{b′} and no other fixed classes.
+3. For every F-fixed x and t in E_x[b], all of H t through Hᵈ t belong to E_x. In fact they first reach Y_x under U at exactly b+1 updates.
+4. At two different F-fixed a,b′ the next time d+1 identifies the results from Y_a and Y_{b′}. At input depth b+1 one can exchange the two codes in just one H step, even landing at actual fixed representatives.
+
+Thus the operators H in this construction can pass every bounded depth and duration separately. In particular any **finite** set of supplied representatives and required times is covered by one H. Under a hypothetical two-class exhaustion no H with that count could pass the full requirement by §212. The H in this section depends on the bounds.
+
+### 216.1 A representative storing data that U ignores
+
+Use Church projections πᵐⱼ at positions 1 through m and Church tuples of the indicated lengths. Use Booleans 1 and 0 which select the first and second operand respectively. Let c be a list of d flags, at first completely arbitrary. Define
+
+    B(x,w,c) = tuple(x,w,c₁,…,c_d),
+    ρ(x,w,c) = λl.l (λi j k h.C_κ(w)) I I I (λi j k h.B(x,w,c)),
+    A*(x,w,c) = λv.v A P I ρ(x,w,c) q,          ρ(x,w,c) κ = C_κ(w).      (613)
+
+The third field is I. The two traversals of (580) now have A*(x,w,c) as the state, with I at both third fields and ρ replacing the repeated variable. Therefore
+
+    U(A*(x,w,c)) = T_q(Ω (R′(α,q,C_κ(w)))).
+
+The final operand of ρ is ignored at κ. To read it put
+
+    default(z) = B(I,z κ,1,…,1),
+    read(z) = z π⁵₄ π⁵₅ I I (default(z)) I.
+
+Then read(A*(x,w,c)) = B(x,w,c) and read(Y_x) = default(Y_x) = B(I,W_x,1,…,1). In the second equation Y_x π⁵₄ = π⁵₄. Nothing claims that the name x can be extracted from Y_x.
+
+Let J(w) = R′(α,q,C_κ(w)) denote the word update locally. Thus U(T_q(Ω w)) = T_q(Ω (J(w))). Set
+
+    R_b(x) = Lᵇ(A*(x,Jᵇ(W_x),0,…,0)),
+    D_b(t) = π₁ of read(Uᵇ t).                                             (614)
+
+The first projection has arity d+2. The reader immediately proves D_b(R_b(x)) = x. Moreover
+
+    U^{b+1}(R_b(x)) = T_q(Ω (J^{b+1}(W_x))) = U^{b+1} Y_x.                 (615)
+
+Hence (488) proves the code identity even on unaccepted names. The C_κ in (613) matters. W_x itself equals C_κ(W_x) for all x. For an unaccepted x, J(W_x) has a different first letter and cannot equal C_κ(J(W_x)). Feeding w instead of C_κ(w) to R′ would already lose (615) at b = 1 for that x.
+
+
+### 216.2 The operator and all of its solutions
+
+On arbitrary t read x,w,c by projections of read(Uᵇ t). They need not be well-formed in any additional sense. Put
+
+    H(t) = Lᵇ(A*(F x, c₁ w (Jᵇ(W_{F x})), c₂,…,c_d,0)).                   (616)
+
+Thus D_b(H(t)) = F(D_b(t)) openly. The flags shift even when their incoming values are divergent terms. Reading a newly built A* projects the supplied fields without testing any of them. After d steps the flags are all Boolean 0, and step d+1 constructs (614) at the required first component. On (614) the same action is immediate, giving statements 1 and 2. A periodic point lies in the image by taking a multiple of its period at least d+1. The left inverse proves reflection on that image, without excluding unsolvables. The identical argument gives inverse bijections on complete backward histories.
+
+On input in E_x[b], the initial data are I,W_x and all flags 1. Up to step d the second component stays W_x and the first becomes Fʲ I at step j. Because J(W_x) = W_x this gives statement 3. At correction time b the third field is I, which cannot equal (p_x v) under v, so an earlier arrival was impossible. At step d+1 the common output on these inputs is R_b(F^{d+1} I). This loses at least one of the two codes by (615) and injectivity. Also
+
+    Lᵇ(A*(b′,W_a,0,…,0))  ↦  R_b(b′)
+
+under H for any two different fixed arguments a,b′. The source first reaches Y_a at time b+1. Reverse the names for the other direction. This proves statement 4. In particular the exchange of codes here does not contradict the no-exchange assertion in §210.1 on the two canonical inputs.
+
+With the same d,b the operator even has an exact closed transport of the action of F on **all** representatives R_b(x). The inverse D_b there does not descend to the codes. A second state with the same code can contain a different first component, as the exchange shows. This is the precise limitation of trying to lift an exhaustive set of solutions through just a chosen section.
+
+
+## 217. One whole fibre with no other marked transition
+
+The two different targets in §212 matter, even if the single code is preserved on **all** its input states. Use any a with (q,a) accepted and E_a defined by (595). Here F is an arbitrary operator, with no requirement that it fixes a. There is a closed H with the following simultaneous properties.
+
+* For every closed t, C_Ω(H t) = N_x holds just when t belongs to E_a and x = a. On a hit even U(H t) = Y_a. Thus E_a has exactly itself as inverse image, and no other N_x is attained.
+* All periodic points of H are in E_a. There is a closed bijection of them with all the periodic points of F, preserving and reflecting each positive period, including fixedness. Inputs outside E_a therefore never enter it, despite contributing no periodic point.
+
+For the proof use (613) with one flag always 0, and let d(t) be the first projection of read(t). Choose e listing E_a, possible by (595) and positive β proofs. Put
+
+    w(t) = C_{lₑ(t)}(W_a),
+    H t = A*(F(d(t)),w(t),0),            B(x) = A*(x,W_a,0).                (617)
+
+On comparing with N_x the states cannot be equal at time zero since the third fields differ. At time one one compares J(w(t)) and J(W_x). Any further common steps cancel. Thus equality of codes is equivalent to w(t) = W_x. By the one-cell equation and injectivity this is exactly x = a and lₑ(t) = κ. In particular every B(x) belongs to E_a, d(B(x)) = x and H B(x) = B(F x).
+
+For completeness d(H t) = F(d(t)) on all inputs. If Hᵐ t = t, put x = d(t). Then Fᵐ x = x. The terms t and B(x) are fixed points of the **same guarded operation** in a variable z,
+
+    z ↦ A*(x,w(Hᵐ⁻¹ z),0).
+
+For t use Fᵐ x = x. For B(x) use its periodic orbit in E_a. The dependence on z is entirely through the one ℒ application of (587), including the preprocessing by Hᵐ⁻¹. Joint contraction as in §186.1 therefore gives t = B(x). The left inverse proves the converse and the stated count.
+
+One could even require arbitrarily many **input** fibres to be recognized with the same single output. Replace E_a in the list by any c.e. saturated union of such fibres including E_a. The same proof gives just that inverse image and still exactly the original periodic classes. In particular full coverage of two input fibres with a common marked answer cannot substitute for preserving two different answers.
+
+
+## 218. A protected answer at just one diagonal input
+
+There is a direct test for a **specified third solution**, with no global assumption on representatives of the code. We explain the key step independently. Use S(t) of (571) for H and the joint lists used for (586). Say G is guarded when its dependence on the argument is through finitely many calls Jⱼ(g z) or ℒⱼ(g z) inside a fixed closed context, as in §186 with these joint lists. Composition on either side by closed operations preserves this property, as does substitution of several separately guarded inputs into a common closed operation. For the argument we only need equalities at all closed fillings.
+
+Use the following targets, for arbitrary closed x and fixed normal q as in (595),
+
+    p_x,      W_x,      Y_x.                                               (618)
+
+Even membership in the relation R is unnecessary in (618). For D any closed term, t any closed label and **one** hit
+
+    D(S(t)) = V,                          V a target in (618),
+
+there is a finite n such that
+
+    z ↦ D(Hⁿ z)    is guarded.                                               (619)
+
+An n and guarded expression can be found from a successful proof. All later powers work too. There is no assumption of a collision or of finite count. The point is to replace the exposed seeds wherever they are, including inside the opaque parts of the target.
+
+### 218.1 Accounting for every surviving seed
+
+Join the hit and on its left track just the initial Z(t,t) of (571). A root contraction of a tracked Z(s,u) tracks the new Z(u,u) exactly once. Contractions inside a half change only its label, since R′ and Q′ there are normal. Substitutions can copy or erase a tracked call. The marks of this one history are disjoint.
+
+From the joint term continue the target to a finite prefix of exposed cells and the two terminal halves, with all classifier subterms in the finished forms of §196.1. In detail the half defining W_x has one leading binder and body Ω (r r) applied to a letter. Any reduct has a finite prefix of cells and a terminal application of two reducts of the half, by tracking the terminal application as in §195.1. Each letter in the prefix is closed. Its classifier can be finished from the original application with closed argument by cofinality. In the half the pair with r r is the sole open initial payload, and we finish its inner J x separately. Track the seeds through the continuation too.
+
+Every tracked Z(s,u) now lies **inside a closed payload** of a finished classifier.
+
+* It is a closed application whose two halves each have three leading binders before a bound variable head. It cannot be Ω or its prefixes in a cell, or the terminal application of the one-binder halves. In the normal parts of the header there is no redex. The outside of a letter uses only bound spines and the α already checked.
+* In the [finished forests](finite-without-return.md#2-normal-generators) the generator redexes outside payloads contain the free local head letter. The generators f₀,g₀ themselves are normal. The whole classifier under its letter binder is an abstraction. The ordinary pair around r r has no other redex position outside J x. Thus even a seed with **nonnormal labels** cannot be at another site. Only the closed application at the root of the seed was used.
+
+Now take n larger than every generation reached, with generation zero initially. In the endpoint replace each tracked seed of generation j by
+
+    λp f.f (H^{n−1−j} z).
+
+The replay of §205.2 on this one colour gives D(Hⁿ z) openly. There is no second restoration to check. All changes were to closed payloads. Expand the affected forest nodes once as in [Contractive tails §1](contractive-tails.md#what-one-expansion-does), from the inside outward. The changing part of each payload becomes an argument to a joint classifier on a closed expression in z. Its application to the local forest letter stays outside this argument. At the one open initial pair only the **inner** J payloads have been altered, so the surrounding r is not captured in a changing argument. This is precisely (619).
+
+### 218.2 What a single guarded stage excludes
+
+For any two different labels a,b accepted at q, suppose
+
+    Uᵐ(S(t)) = Y_x                         for some x and m ≥ 0.             (620)
+
+Then there is a threshold n beyond which **no** common closed operation K can give, for d ≥ n,
+
+    Hᵈ(K(p_a)) in E_a,                     Hᵈ(K(p_b)) in E_b,                (621)
+
+even with the two outputs exchanged. K may depend on d. Neither input needs to be a state, and the times in the two memberships can be different and unbounded. Indeed take D = Uᵐ in (619). If (621) holds choose a common correction time j ≥ m. The closed operation
+
+    p ↦ Ω ((Uʲ(Hᵈ(K(p)))) κ)
+
+is guarded by (619), first preprocessing with H^{d−n} ∘ K and then postcomposing. It takes p_a,p_b to the two terms p_a,p_b in some order. This violates joint contraction. For detail the two evaluations of a guarded operation on p_a and p_b agree in the theory generated by equating all corresponding classifier calls on those two inputs. The indicated values would equate the inputs themselves in that theory, forcing them to be β-equal. This uses exactly the lists of §208 with the extra instructions of (586). Fixedness of the accepted targets allows the larger common j. A [temporary Lean test](../reviews/universal-dec20.md#targeted-lean-questions) checks this threshold argument under (619), composition and the indicated prohibition on fixing or exchanging two different values.
+
+## 219. A third answer from a pair of representatives
+
+Consequently, given H-fixed A,B with A in E_a and B in E_b, if (621) holds for arbitrarily large d then
+
+    S(t) ≠ A,B                for **every** closed t.                       (622)
+
+In fact no value of S can reach any of the marked states (620). Thus S(I) gives an explicit third H-fixed class, even if S were a constant family. This conclusion needs no preservation on other representatives of the codes. It includes a test at a single power in either direction when the resulting terms are already fixed. In particular it suffices to have **one** K with K(p_a) = A and K(p_b) = B. The decoder at those representatives can be the expression in §218.2 using a single sufficiently large j.
+
+Here is the form for the original problem, allowing different labels from the actual fixed arguments. Let F have two distinct fixed classes X,Y. Choose any distinct closed a,b and the corresponding fields p_a,p_b. Assume closed programs K,D with
+
+    K(p_a) = X,           K(p_b) = Y,
+    D(X) = p_a,           D(Y) = p_b.                                       (623)
+
+Then **S(I) at F** is a genuine third class. If any S(t) equalled X or Y, apply (619) to D. The operation p ↦ D(Fⁿ(K(p))) would be guarded while fixing p_a and p_b. This is impossible. The same proof allows K to return any two histories that hit X,Y at finite times and allows exchange at the output of D. The protected target test can also use W_x or Y_x followed by the corresponding reader. It is not necessary to recognize the term produced by K on other inputs.
+
+### 219.1 A one-sided test and the gap under exhaustion
+
+For clarity define Δ(X,Y) on closed terms as the theory generated by all equations between corresponding calls of the joint lists at X and Y, allowing arbitrary closed unary preprocessing and all tail levels. It is the theory of [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together) for the one-coordinate pair. It contains β. In particular it cannot equate X,Y themselves. For any proposed answer X and any closed D such that D(X) is a target of (618), the following implication is necessary for X to equal even one S(t),
+
+    D(X) = D(Y) in Δ(X,Y)                  for every F-fixed Y.             (624)
+
+Apply (619) at F and use Fⁿ X = X, Fⁿ Y = Y. This gives another sufficient condition for a third class. For each of X,Y separately find protected hits at that answer for which the equations in (624) would identify X and Y by a finite closed equational proof. The two lists of hits and proofs can differ. This is a sufficient positive test, without a requirement to decide nonmembership in Δ.
+
+At **exactly two** classes at least one of the proposed answers must pass (624) for every such test. The numerical inverse on the marked codes of §208.2 is not a K in (623). In particular one cannot take a = X, b = Y and solve just the upper line of (623) that way. Indeed x ↦ p_x uses x only through J x under the half binder, so z ↦ K(p_z) is guarded and could not fix both X and Y.
+
+The transfer of §216 tests the distinction even at actual fixed representatives. There D may read p_x from R_b(x) for every fixed x by taking b+1 updates, applying κ and prefixing Ω. But any K recovering two such representatives from p_x would make D_b ∘ K return the two raw names on their own fields, already impossible by the preceding argument. For a positive control take F the identity, X = p_a and Y = p_b, K = D = I. These are genuinely different solutions, and (622) in its direct version (623) produces a different one. Neither this control nor the proof asserts that all values of S are mutually different.
+
+Thus exact two-class exhaustion supplies a side on which every protected observation contracts. The outstanding step is to force enough such observations at **both** possible answers, or to force (621) unboundedly at actual F. Merely choosing a preferred representative for each code, even one commuting exactly with the operator at all raw names, is insufficient by §216.
+
+
+## 220. The role of one additional correction
+
+Here are sharp quantifiers for applying (622). Let H have fixed representatives A,B in E_a,E_b as in §219. Assume even just two nonempty subsets V_a,V_b of the respective fibres with the following properties.
+
+* There is one common closed K with K(p_i) in V_i for i = a,b.
+* Each H step from V_i can be followed by **zero or more further H steps** ending back in V_i. If using just this condition, require common return times for the two resulting orbits unboundedly often.
+
+Then (621) holds and S(I) is a third fixed class. The requirement concerns actual H steps. An update U is not one of these steps. In particular no condition about common times has to be checked if H itself maps each V_i into V_i, or if one fixed positive power does.
+
+For example, for any b₀ ≥ 0 take V_i = E_i[b₀] and K(p) = X(r,p). Thus **one depth bound per name suffices**, provided the output belongs to the **same bound** after the H step. There is no need for the given fixed representatives A,B to be within that bound. The statement even excludes coverage of all fixed points by any union of the accepted fibres. Indeed S(I) misses all of them by (620)–(621). This exclusion uses a particular genuine fixed term. By itself it is not the injection of §212.
+
+In contrast, §216 realizes **all** the tests Hʲ(E_i[b₀]) ⊆ E_i[b₀+1] for 1 ≤ j ≤ d, for every chosen b₀,d simultaneously on all accepted names, without changing any periodic count. It supplies actual fixed representatives of exactly the latter depth. The bound is increased by just one. In this example every H-fixed class, including S(I), is in the accepted region. No number d chosen independently of the program can replace unbounded times.
+
+### 220.1 A threshold under the two-class promise
+
+Given an H with the two fixed representatives and the promise they exhaust the fixed classes, search for m giving (620) at t = I. There is no need to identify the two answers by a closed discriminator. Run the two β searches Uᵐ(S(I)) = Y_a,Y_b for increasing m by dovetailing. One succeeds. Now the join and expansions in (619) give an n such that **every** d ≥ n fails (621) for **every** K. This is a uniform obstruction computable on the promise. Conversely, from unbounded successful tests, S(I) is already a witness against the promise. The cited search is not an algorithm for deciding whether the promise holds.
+
+For a control, H = I has the fixed representatives Y_a,Y_b and preserves the bound even at zero. Formula (620) fails for every t. The program of §217 has the full single-fibre property even when it comes from an F with arbitrarily many answers. All its fixed representatives then have that same code. The different codes of A,B are needed.
+
+
+## 221. Why the specified family matters
+
+Do not replace S in (619) by an arbitrary fixed-point combinator. There is a counterexample even to the conclusion that **every** computable invariant choice would miss the two solutions in (623). This differs from the original question on the update V and its missed **states at Ω**.
+
+Use any fixed a and the lists of §210. Put
+
+    F_a(w) = C_{c(α,ℒ(pair(w,J a)))}(w),
+    Curry = λf.(λv.f(v v)) (λv.f(v v)).
+
+Then Curry F_a = W_a, by contracting inside the two halves. Yet no positive power of F_a is guarded. For a direct check put
+
+    B = λv.F_a(F_a(v v)),                 T = B B.
+
+Then F_a² T = T and T ≠ W_a. Indeed these literal words have widths two and one respectively. Uniqueness uses the terminal comparison in §194.1. In a join the terminal applications must be at the same cell depth, since a half reaches an abstraction whereas a cell operator Ω t cannot. Under the half binders the widths disagree at the position of the final v v. Equivalently first expose the two applications of F_a in each B before comparing. If a positive power were guarded, apply it repeatedly to a common multiple of its exponent and two. The two periodic answers would be equal by joint contraction, impossible. This control uses the original (586). It shows that the distinction in (619) is already necessary.
+
+For the stronger check at (623) choose b distinct from a and redo the list construction with **one extra entry** in the block,
+
+    pair(W_b,J a).                                                         (625)
+
+Use the new literal programs throughout this check, including inside W_a and W_b. This is a positive instruction of exactly the kind in (578a). No other list in §§208–220 is changed. The new pair cannot affect (579a), since J a reaches a binder. Nor can it affect the comparison at pair(I,J y) in the free half, since W_b is a zero. Thus both width-one equations, separation of the two words, and the proof of (619) are unchanged for these programs. Now
+
+    F_a W_a = W_a,                       F_a W_b = W_b,
+    K(p) = p κ,                          D(w) = Ω w.
+
+These witness (623) with X = W_a, Y = W_b. So every S(t) at F_a differs from X,Y. But Curry F_a = X as before. In particular equality of a chosen answer to X is not excluded by (623) alone for even a closed uniform choice, much less an arbitrary procedure on names.
+
+There are infinitely many fixed classes in this control. A collision of (571) would force no visits at late times by §206, since every positive iterate on Ω has the bottom ordinary tree. But at each F_a step both operands at Ω stay permanently pending. Following the first at every layer reaches the terminal input at every finite depth. Thus (571) is injective here. This is no example of a two-class operator.
+
+
+## 222. The exact possible first arrival times
+
+A successful time test can dispense with the second input condition of §212. We first separate what timing alone can force from what still needs tests of the supplied arguments. Count a hit at t if
+
+    Uʲ(H t) = Y(q′,y) for some j ≥ 0 and some accepted (q′,y).              (626)
+
+Here Y(q′,y) means M(q′,y) of (580) at the **actual tag** q′. Allow all closed tags and names throughout (626). The first arrival time is the least such j. Any one hit is permanent with one answer. A miss does not have a first arrival.
+
+**Theorem.** For any closed H the set of its first arrival times on all closed inputs is empty, a singleton, two consecutive integers, or all integers from some m₀ onward. In the last case there are h,k with h = m₀ or m₀+1 and k ≥ 0 such that
+
+    Uʰ(H z) = z B₁(z) … Bₖ(z)                         openly,                (627)
+    Uʰ(H(λx₁ … xₖ.t)) = t                              for every t.
+
+The second equation also holds openly with fresh ignored x's. Conversely (627) forces the last case, provided there is at least one accepted label. Every accepted state then occurs as an answer with **each** first arrival time greater than h. A zero input can never give a hit in this case.
+
+Given any witness of (626) at time m, it is possible to decide between the bounded case with all hits by m+1 and the unbounded case. This algorithm requires neither minimality of m nor a proof that any other input misses.
+
+**Proof.** Inspect T z = Uᵐ(H z) as in §212.2 using the given filling. That argument up to the canonical formula uses only one filling which gives the A,P of (580) with the other three fields. In particular q′ need not be normal. Either a free head z occurs for T z or U(T z), or the first two fields have the required open forms and
+
+    U(T z) = T_{q(z)}(Ω (R′(α,q(z),w(z))))                                  (628)
+
+at open z. All these alternatives can be recognized by searching for the finite open reductions, using the specific traversal in the proof of (628). In the latter case the state is canonical and all subsequent updates keep the tag and are injective in the word. At any filling, a later equality to an accepted state therefore holds already at m+1. An earlier arrival persists to that time as well.
+
+In (627) the second equation follows by erasure. Insert Lⁿ Y(q′,y) for t with n ≥ 1. After h steps there are exactly n delays. No state with a remaining delay equals any accepted one, by the number of binders to the variable head. The first arrival at this input is h+n. A zero filling of z in (627) stays a zero at all later steps, precluding even an earlier hit. Thus the two outcomes are mutually exclusive.
+
+Now if there is any hit take one at the least first arrival time m₀. In the bounded case all times are m₀ or m₀+1. In the other case the given m₀ and all times starting at h+1 occur. If h = m₀+1, take t = Y(q′,y) in (627). This gives a hit by h but does not yet show first arrival **at** h. We check this boundary next.
+
+
+If h = m₀+1 in the proof, take T at m₀. A first free head z in the body just after the binder v with l operands gives k = l+1, the last operand being α. At z = λx₁ … xₖ.Y(q′,y) this makes T z have two leading binders before Y, so there is no hit at m₀. In the other possible case the first free head occurs in checking the normal A or P with its local variables rigid. Suppose this node has l operands. As in [§125.2](#1252-finding-the-tag-on-the-entire-promise), its actual visit appends the pending stack to those l operands. Hence k ≥ l. After the same filling, at the rigid node there are k−l extra binders followed by the whole Y(q′,y). This cannot give the required normal subterm. In fact Y has no normal form, from the occurrence of Ω W_y v as a permanent operand under v. All ancestors of the checked node in that open comparison are abstractions or rigid spines, so a disagreement cannot be erased there. This again rules out arrival at m₀. This proves first arrival at h, completing the time assertion. In fact in (627) with the least possible h, every accepted label occurs already at h. For h = m₀ this follows directly from minimality of m₀.
+
+### 222.1 Sharpness and a limit on the decision
+
+Take H(t) = Lʳ t for an arbitrary r. Its first times are all times from r onward. A constant Lʳ Y has just first time r when Y is accepted. A constant Ω has none. For the consecutive pair, fix an accepted (q,c) at one selector and any closed a. Use ρ of (613) with word W_c and arbitrary constant data. Take
+
+    H(t) = λv.v A P (p_a v) (t v ρ) q.                                      (629)
+
+At the first Boolean this is Y(q,a). At the second Boolean U produces Y(q,c) because ρ κ = C_κ(W_c) = W_c. Formula (628) holds at time one for every t. The second Boolean cannot give a marked state at time zero since ρ is closed and v is free in the comparison. A hit at time zero on **any** input requires acceptance of (q,a), by the third field at v and injectivity. Thus one is always a first arrival time and zero is another exactly on acceptance. Prefixing any number of L's shifts the two times.
+
+There is even one fixed choice of the lists for which, given a witness at time one, deciding whether **zero** is also possible is undecidable in both cases of the algorithm. Keep (q,c) accepted, and accept (q,aₙ) for the other distinct Church numerals aₙ exactly on a c.e. undecidable index set. Use c the numeral zero and aₙ the successor of n. In (629) the second Boolean gives the witness independently of the index. For the unbounded case use
+
+    H(t) = λv.v t P (p_{aₙ} v) v q.
+
+The same third field test works and t = A realizes the required tag at time zero if accepted. But U(H z) exposes z openly, since H z applied to itself puts z first with all remaining arguments. Use (627) with t = Y(q,c) to give a witness at time one. The entire computation of this input is independent of the undecidable test. This distinguishes the bounded-versus-unbounded decision from computing the least time.
+
+
+## 223. Covering one full fibre without specifying any answers
+
+Write E for the union of **all** the accepted fibres in (626). Fix just one accepted (q,a) at a selector of (595), with the instructions (586). Suppose
+
+    H(E_a) ⊆ E.                                                             (630)
+
+The tag and the name are both allowed to change, even as the input varies within E_a. Then exactly one of the following holds.
+
+* The first times in §222 are unbounded. Then H satisfies (609). In particular H preserves **every** accepted fibre one by one and has the closed injection (571) into actual fixed classes.
+* There is a common bound M on the first times on **all** closed inputs that hit. Then for every closed K with a hit H(K(p_i)) on at least one hidden field p_i, the operation
+
+      p ↦ Ω ((Uᴹ(H(K(p)))) κ)                                               (631)
+
+  is guarded on p. Increasing M is allowed. In particular no common K can attain two answers at p_b,p_c with the respective names b,c in either order, even at unrelated tags and with no requirement that b,c equal a.
+
+This is a decision between the alternatives on the promise (630), using just one search for a witness at Y_a followed by §222. The conclusion also applies with a single power of the proposed F for H, giving the injection for F in the first case by §214. No decision of (630) on arbitrary operators is claimed.
+
+**Proof.** In the first case apply (627). The inputs Lⁿ Y_a all have to hit, so k is even by the odd-operand argument at the end of §212.2. Put k = 2s. The inputs Z_n of (600) too must hit. At n > s use (627) and apply a further n−s updates exactly as in (601). The result is canonical at q, with word C_{lₑ(w)}(W_a). Any accepted arrival, even at an initially unspecified tag, must already hold here, by permanence or cancellation. The tag is q. Equality of this word to W_y = C_κ(W_y) forces W_a = W_y, hence y = a, and the required letter. Thus (602) follows without prescribing the answer. Use §§213.2–214 to get (605) and the injection.
+
+Likewise at each Lⁱ W of §215.2, membership in E suffices. The resulting word in (612) again has that same last W_a below its one cell. A hit forces the tag and the name, so it forces the full tuple test. This gives (609). The direction from (609) to preservation only needs eventual arrival at a fixed state with a binder, by (610).
+
+In the second case put D(x) = (Uᴹ(H x)) κ. At a hit on K(p_i) the value D(K(p_i)) is W_y for some y. Apply §202.2 to Ω (D(K(p))) in p. A projection p is impossible since the outer Ω remains. If the operation is not guarded, the proof gives
+
+    D(K(p)) = C_{l₁}(…C_{lⱼ}(p l)…).
+
+The argument of (597) now only needs the successful filling K(p_i). It gives a finite path of j or fewer cells in D(x) down to the free head x with some finite number of operands. Substitution of K(p) rules out any further cell at the last position. By (630), D(Lⁿ Y_a) is always some W_z. For sufficiently large n the same path leads to an abstraction instead of a cell, impossible. Hence (631) is guarded, which excludes fixing and exchanging two distinct fields. This argument also applies to every larger bound.
+
+### 223.1 The gap at a particular fixed representative
+
+In (630) it would be tempting, given an additional fixed B in E_b at b ≠ a, to require K(p_b) = B but to rely on (630) at **any** input K(p_a) in E_a. Even this one-sided lifting of an arbitrary representative is invalid. Here is a control with a reader and the exact fixed count of any F. The control concerns the proposed lift by itself. We do not assume (630) in constructing it.
+
+Let J′ be the normal application combinator in (571) and let Q be a closed normal program with Q J′ reducing to λx.Y_x, obtained by guarding every application with its fresh argument. Use
+
+    A₁ = λu p x v y m.p J′ x,           B(x) = λv.v A₁ Q x,
+    D(t) = t π³₃,                       H(t) = B(F(D t)).                     (632)
+
+Both A₁ and Q are normal. The two successive traversals give
+
+    U(B(x)) = A₁ A₁ Q x Q x α = Y_x,              D(B(x)) = x
+
+on **all** closed x. At accepted inputs B(x) belongs to E_x. Every periodic point is in the image of B and the left inverse gives precisely the periods and classes of F. In particular B(b) is fixed at F-fixed b.
+
+For distinct accepted a,b there is no closed K with
+
+    K(p_b) = B(b),                      K(p_a) in E_a.                      (633)
+
+To see this, track the zero p_b in a join of the first equation. Every reduct of B(b) is B(b′) with b′ a reduct of b. All closed occurrences of the tracked zero have to be inside b′ since the other fields are normal and the remaining applications have the local variable free. Replacing the tracked zeros with a variable as in §202.2 therefore gives openly K(p) = B(T(p)), with T(p_b) = b. The second requirement would give T(p_a) = a. Indeed U(B(T(p_a))) is Y_{T(p_a)}. A later arrival at Y_a cancels by injectivity of the canonical word updates even when T(p_a) itself is unaccepted. But x ↦ T(p_x) is guarded and could not fix both names. This proves (633) impossible, including at nonnormal b containing whole fields.
+
+The other direction of the lift really can work. At B = A*(b,W_b,0) use K(p) = A*(b,p κ,0) in (613). It takes p_b to B and p_a to a depth-one representative in E_a. Thus just the ability to store b and read it back does not decide the issue. The form of the rest of the representative matters.
+
+
+## 224. Reading hidden labels in a common theory
+
+The test (623) needed a closed map back from both hidden fields. For the two-class question we can **drop the map back** entirely when the two hidden labels differ observably. The argument will also apply on the states of the original update, with arbitrary correction times. It does not confuse numerical choice on a promise with a closed operation.
+
+A theory below means an equivalence on closed terms containing β and compatible with application in both positions. Such equivalences are preserved by any closed context, by abstraction. Write X ≡ Y in the theory of interest. For instance we can use agreement of ordinary Böhm trees, as in §205.1, or the least theory containing the one equation X = Y.
+
+Use the same lists as in (578a),(586), and use J specifically for the classifier with empty prescription. Start with **any** closed F and a closed observer D. Put X = S(t) at F and let Y be any closed F-fixed point. For one of the following rows suppose the two hits hold.
+
+| At X | At Y |
+| --- | --- |
+| D X = J a | D Y = J b |
+| D X = W_a | D Y = W_b |
+| D X = p_a | D Y = p_b |
+| Uᵐ(D X) = M(q,a) | Uʲ(D Y) = M(q′,b) |
+
+Only the last row requires acceptance, there at both labels, with q normal and times m,j arbitrary. In every row
+
+    X ≡ Y     implies     a ≡ b.                                             (634)
+
+In the last row the two tags are β-equal, and Y has already reached its target at time m, even when the proof given for j used a later time. These last two assertions do not require X ≡ Y.
+
+### 224.1 A common finite list of changing payloads
+
+Here are details of the implication. First take the row for J. Track the seed at X as in §218.1 and continue the successful hit to a finished J forest. Every surviving seed is inside a closed payload for the same reason as there. Take the cut at n above the largest generation used. **Before** the extra expansions used to prove guardedness, this gives
+
+    D(Fⁿ z) = a finished J forest with payloads P₁(z),…,P_l(z),               (635)
+
+under its original letter binder. Each P_i uses only z free. The syntax of the forest and the levels of every tail application are independent of z. In particular closed fillings leave a finished forest. At X and Y the left side gives the two original hits, by fixedness. This is a use of one diagonal hit, with no shared reduction of X and Y assumed.
+
+For a weight w on β-classes with values in an abelian group, [Reading a finished forest](finite-without-return.md#reading-a-finished-forest) assigns a sum of the payload weights, subtracting one constant for each tail application. Every weight on β-classes works here, since every link of J is β-trivial. Thus with the **same** finite correction c(w),
+
+    Σᵢ w(P_i(X)) = w(a) + c(w),          Σᵢ w(P_i(Y)) = w(b) + c(w).          (636)
+
+Take w to be the indicator of the ≡-class of a. Each summand is unchanged by X ≡ Y, proving (634). The same finite payloads work at every fixed Y giving a hit. It is not necessary to recognize any of the classes counted by the weight.
+
+### 224.2 Keeping the half open
+
+For the W row make the cut at a finished word as in §218.1. In particular its terminal application still has **two halves** headed by binders, each with a cell above r r. All cuts are strictly inside the closed payloads specified there. At either filling compare the resulting word with the required W. In a join the terminal applications occur at the same depth by §194.1. When any terminal is opened the new two halves descend from its **right** half. Thus the original right half, up to β, matches the right half of the required word in every case. This uses no agreement of the two modified halves. Under a fresh r cancel Ω, the cell applications and the bound head of the letter. The ℒ forest in this right half equals
+
+    ℒ(pair(r r,J a)) at X,                   ℒ(pair(r r,J b)) at Y.          (637)
+
+In that forest at either filling every payload is closed except the single
+
+    pair(r r,V(z))
+
+where V is the finished inner J forest of §196.1, with its own closed payloads allowed to change via z. The pair retains r in **every** reduct, so cannot be β-equal to a closed term.
+
+For precision, the forest score used in (636) applies also with r free, and with the ℒ links instead of the J links, for weights on open terms respecting β and the printed links. The proof in the cited section uses only reduction of payloads at the protected argument of the bound letter and the two generator expansions. Allow the payloads to have r free, renaming all local binders fresh for r. The old payload is moved exactly once. New endpoints are closed. The five- and three-step head blocks, their spine lengths, preservation on the two children of a tail application and cofinal development are unaffected. In particular the indicator of the open β-class of pair(r r,J a) gives zero at **every** endpoint of ℒ. Apply this weight to the first equality of (637). The unique possibly nonzero summand must be one, forcing V(X) = J a. At Y use the analogous weight for pair(r r,J b). This gives V(Y) = J b. Nothing here infers injectivity of ℒ on a closed block. The free r is essential to the argument.
+
+Now apply (636) to this **inner** J forest. This proves (634) for W. The p row follows by applying κ on the right, since p_a κ = W_a and likewise for b.
+
+For the last row one could use the W row at a common time by taking the larger time and applying κ. To see the sharper claims use the cut of §218.1 directly at Uᵐ(D X). At all closed fillings
+
+    Uᵐ(D(Fⁿ z)) = T_q(Ω (w(z)))                                              (638)
+
+for some closed word expression in z. Indeed the header, q and the application of the zero field to v are unchanged. Only the closed payloads changed. At Y this is already canonical at q. If the hit was earlier it persists. If it was later cancel canonical updates using tag preservation and injectivity in the word. In either case q = q′ and Uᵐ(D Y) = M(q,b). This proves the claimed sharpening.
+
+### 224.3 An actual third solution from observation in just one direction
+
+Let X,Y now be two different closed F-fixed points, **neither presumed diagonal**. Suppose a closed D gives the two hits in one row, requiring both tags normal in the last row. If a and b are different in any theory in which X and Y agree, then
+
+    S(t) ≠ X,Y   for every closed t.                                          (639)
+
+Indeed either identification would give (634), interchanging the columns if necessary. Thus **S(I) is a third F-fixed class**. In the last row different tags, or different **least** arrival times, also suffice to exclude at least one assignment. Different tags exclude both. For different least times the smaller one cannot belong to S. The other direction is not asserted from unequal times alone.
+
+In particular, suppose just that a,b have different ordinary Böhm trees, for example two different normal numerals. If X and Y have the same ordinary tree, (639) applies. If X and Y differ in their ordinary trees, [Paired feedback §5](paired-feedback.md#5-an-injection-from-a-failed-observation-or-time-test) gives the injection (571) by a finite differing view. Consequently **one of S(I), S(λx y.x), S(λx y.y) is a genuine third answer** without an extra hypothesis on the trees of X,Y. This is a finite list guarantee, not a decision which entry is new.
+
+More generally if a finite set of F-fixed classes exhausts the solutions and D marks every one in a single row, choose the actual S(I) among them. All these genuine solutions agree in ordinary trees by the same injection test. Every recovered label therefore has the same ordinary tree. At the states with normal tags they must also have one tag and the least first time at S(I) is maximal. This remains a restriction on observers, not a decision of finiteness.
+
+The real gap at two classes is now explicit. Distinguishing X,Y by enumerating β proofs on their two-name promise gives no closed D sending them even to the **hidden** J labels of two different numerals. If there are exactly two fixed classes, the theorem forbids such a D. Sending them to their own J labels always works, but gives no difference in any theory identifying X and Y. The construction (632) with R(q,x) the actual F-fixedness test also puts every fixed representative in a distinct missed fibre, with the original labels and the original count. Thus mere β-inequality of the hidden labels cannot presently replace the condition in (634).
+
+
+## 225. What happens when two fixed answers are identified
+
+We can go further, including when neither marked answer is diagonal. This part uses [Depth observations §§1–3](depth-observations.md#1-one-open-test). That work already gives a list kernel in a generated theory. What we need to check here is the **word terminal**, the **driver** of the update and the resulting fixedness test. In particular (488) is an assertion about β, which is not automatically an assertion in a larger theory.
+
+Let X,Y be any two closed fixed points of F. Let ≈ be the λ-theory generated by β and X = Y. We use open terms too. Equivalently take finite chains of β and replacements of one of these two closed terms by the other in either direction in a context. The same proof permits any collection of pairs of F-fixed terms as generators. Assume **one collision** of S of (571) on different closed β-classes, not necessarily normal.
+
+**Claim.** With the actual lists of (578a),(586), and V(t,d) = t t (d I I), we have the following on all closed inputs.
+
+    W_x ≈ W_y    iff    p_x ≈ p_y    iff    x ≈ y,                          (640)
+    C_Ω(s) ≈ C_Ω(t)    iff    Uⁱ s ≈ Uⁱ t for some i ≥ 0,                   (641)
+    M(q,x) ≈ M(r,y)    iff    N(q,x) ≈ N(r,y)
+                        iff    q ≈ r and x ≈ y.                             (642)
+
+Neither normality nor acceptance of the parameters is required. There is also an exact criterion for a return in this theory in §227.
+
+### 225.1 The test for an open display
+
+We detail the use of the earlier result. A test of open terms should be invariant under β, stable under substitutions of external variables, and satisfy two conditions.
+
+1. For fresh variables u,v, passing at T(a,v) and T(u,b) for closed a,b implies passing at T(u,v).
+2. In a passing expression with specified seeds Z(s,t) as in (571), the seed can be replaced by λp f.f (Fᵈ z) for all sufficiently large d, with z fresh. The labels can use external variables but no binder local to the insertion.
+
+Then if D(X) passes, so does D(Fⁿ z) for some n, openly at fresh z. D may be an open context. This is the proof of [Depth observations §1](depth-observations.md#1-one-open-test) with one ignored argument instead of five. We recall the application so as to account for the change.
+
+Use the two-colour join of §205 with p greater than the generations. Cut only the maximal marks of the union, with different variables u,v on the two sides. With v filled by the common diagonal answer, restoration differs from the full u cut only inside labels of whole seeds. For this test such changes are harmless. By condition 2 one successful occurrence permits the replacement with the diagonal value at any other label, since it is fixed. Conversely start with the other occurrence. Here Z(s,t) = λp′ f.f (S(t)) by β with a fresh p′. The same reasoning applies to open labels. Thus the mixed term on either axis passes precisely the tests of Fᵖ on the remaining input. Put X on that input. Cut the diagonal value on the other axis to Fᵏ z, using a common sufficiently large k. Since X = Fᵏ X, condition 1 on the two axes now gives success with both inputs Fᵏ u,Fᵏ v. Fill one by the diagonal fixed point and use its axis to obtain the required open test. These are agreements **on tests**. No open β identity of the two axes was presumed.
+
+It follows that the test passes throughout ≈ once it passes at one term. Moreover, at each contextual generating replacement there is a **common open display** of the test with the two specializations X,Y, by fixedness. This is how we compare changing fields below. The same conclusion holds at every generating pair if there are several.
+
+The following consequences of [Depth observations §§2–3](depth-observations.md#2-which-predicates-work) apply here.
+
+* Normal forms and Ω have only their own β-class in ≈. Rigid finite views, in particular a binder versus no binder and the arity of a variable display, agree. For finite views the two-variable projection is [Visible recursion §4](visible-recursion.md#4-moving-the-estimate-to-an-arbitrary-point). The cut is the one in §205.
+* The unapplied J is injective in ≈. The kernel of the unapplied ℒ is the **least equivalence** containing ≈ and the printed links, without closing those extra links under contexts. Use the actual five-step lists with variable-headed front program at a free index. This holds for open arguments.
+
+For the second use, the previous statement with seven-binder seeds also considered other tests. Here we need only the five-step forest with independent holes including the generator prints, as in the single-stage test there. The change to three binders has just one possible conflict. At the redex for the three-binder generator the **operand** has five leading binders, whereas both halves of a seed have three. At the five-binder generator the operator already excludes the match. All other outside applications are normal pieces, rigid spines or longer generator applications whose operator is not an abstraction. Hence a surviving seed must be in a hole. Cutting generations as in §218 gives condition 2. Condition 1 and the score argument of the cited proof are independent of seed arity. In particular we use its conclusion for **whole links**, not an assumption that injectivity of a restriction is preserved by adding equations. For J every printed link was β-trivial. For ℒ all nontrivial links join the block to I. The extra feedback links are β-trivial by [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together).
+
+### 225.2 Three more displays
+
+For ease of checking the use of condition 1 we give the complete outside shapes. Each square is an independent arbitrary term in its local scope. All exponents are nonnegative. Let B = B_Ω of (487), A(l) = λr.Ω (r r) l. The letter l may use r. In the last shape Ωⁿ means n successive prefix applications t ↦ Ω t.
+
+* For a specified k, take Ω □₁ … □ₖ with k successive operands.
+* Take a finite prefix of cells C_□ above A(□) A(□). Neither equality of the halves nor any condition on the prefix letters is imposed.
+* Take Ωⁿ ((λd.Ω (d □ d)) B).
+
+A display means reduction to the written shape. The only internal redexes of Ω and of the fixed B merely repeat Ω. In the word shape a terminal step adds one cell with the substituted letter, retaining two copies of the old right half. In the last shape put P(d) in the square. Opening once gives one more Ω above
+
+    B (P(B)) B   →   (λd.Ω (d (s s (d I I)) d)) B,        s = P(B),          (643)
+
+with d fresh for s. The intermediate application can also reduce its state. Every reduct therefore returns to the appropriate display, possibly further along, proving β-invariance. External substitution preserves the displayed forms. None of the outside redexes can be a seed, so the finite cut again works. This checks condition 2.
+
+For condition 1 use [mask union](masked-returns.md#2-a-certificate-permitting-independent-fillings). Here are details particular to these shapes. Start at the common T(a,b), recording two separate bits at the roots of the two groups of inserted copies. Substitution transfers a bit at a variable to the inserted root. Contraction transfers bits at the application and its binder to the resulting root. This is the union version of the [labelled diamond](#951-transporting-visits-around-a-square). Perform the successful reduction from T(a,v) with v filled by b. All v bits are confined to holes. Indeed a free v cannot occupy a required position of the display. On the other path all u bits are confined to holes. Join the two **decorated** paths and advance to a finished display. Each confinement persists. A letter can be moved into a prefix or copied under another half, but only inside a letter. In (643) a bit in P can be copied into s and the two copies are still inside the new hole. In the fixed spine each operand stays a separate operand. Reducing inside a hole cannot move its bits outside. The two sorts of terminal in (643) are different syntactically, so completing a pending application does not reclassify one of its fields as a prescribed part.
+
+At the common finished endpoint all bits of either colour are in holes. Replay with both groups free. A masked root can be represented by its fresh head with arbitrary arguments. An unmasked redex with unmasked binder can contract by substitution. If its binder is masked, the free head receives the argument and the result root is masked. Steps under a masked root need no replay. Thus the prescribed exterior is reached freely. An argument in a hole may now mention the local binder. This is why the definition allows it. This proves condition 1 for the three displays.
+
+
+## 226. Reading the three displays
+
+In the first display a very simple consequence is
+
+    Ω u₁ … uₖ ≈ Ω v₁ … v_l    iff    k = l and uᵢ ≈ vᵢ at each i.            (644)
+
+The arity test persists along the whole chain. Within an arity, any two β-equal displays agree on their arguments by confluence since the heads are inert. For a generating step use the common open display and substitute the related pair in each operand. Thus (644) holds even though no closed argument selector on Ω is given.
+
+For the second display the invariant, up to ≈, is the **letter of the terminal right half**, with r free. Indeed two displayed forms that are β-equal must have a join with the same number of exposed cells. At a first unequal depth the operator of a terminal application has a binder and the operator of a cell is Ω applied to an argument, impossible. Each opening retains the right half up to β. Thus at a β step the letters are equal up to β. At a generating step the two displays can be taken from a common open display as in §225.1, so the letters with r free are related by ≈. Allowing the left half to have a different letter is necessary for this argument.
+
+Apply this invariant to W_x ≈ W_y. Project the first of the four supplied arguments at the bound head of c. We obtain
+
+    ℒ(pair(r r,J x)) ≈ ℒ(pair(r r,J y)).                                  (645)
+
+No ≈-equivalent of either argument can be closed. Otherwise projecting the first component gives r r equivalent to a closed term. Substitute first a constant function returning I, then a constant function returning λx y.x. This contradicts preservation of the different normal forms. All printed links are closed. Thus in the least equivalence of §225.1 the initial ≈-class of the first argument cannot touch even one extra link. The arguments in (645) are related by ≈ itself. Project the second component and cancel J to obtain x ≈ y. Conversely W is a closed operation. Now use (644) or p_x κ = W_x for (640).
+
+### 226.1 The state after a partial supply
+
+In the driver display of §225.2 at prefix length n record
+
+    (n+1, P(B)).
+
+Compare records (i,s),(j,t) by requiring a common length l ≥ i,j with
+
+    U^{l−i} s ≈ U^{l−j} t.                                                 (646)
+
+This is an equivalence since agreement persists at every longer length. At a completed opening (643) the new record is (n+2,U(P(B))) up to β. The new state follows by substituting B for d, using B I I = Ω I. Other internal reductions preserve the record up to β. At a join of two displays advance a pending application by (643). The length at the common endpoint is unambiguous. A pending B s and the partial operator λd.Ω (d P d) both reach a binder, whereas another Ω prefix has operator Ω, with no binder. At a common partial terminal the two P(B) agree. Thus (646) is invariant at a β step. At a generating replacement a common open display supplies the same length and ≈-equal P(B). In particular (646) survives a whole chain, including different choices of lengths on intermediate terms.
+
+A [temporary Lean test](../reviews/universal-dec20.md#targeted-lean-questions) checks the timing argument (646) for arbitrary chains of openings and reverse openings on the quotient. The code C_Ω(s) supplies the display at n = 0 with P(d) = s s (d I I), hence the record (1,U s). Equality of two codes in ≈ gives the desired synchronous equality of iterates by (646). For the converse just open both codes the same number of times, using (487). This proves (641). More generally for e ≥ 0,
+
+    Ωᵉ C_Ω(t) ≈ C_Ω(t)    iff    U^{i+e} t ≈ Uⁱ t for some i ≥ 0.             (647)
+
+Indeed the two initial records are shifted by e. Conversely for the displayed iterate equality expose i openings on the prefixed side and i+e on the other.
+
+### 226.2 Applying this to the actual markers
+
+A canonical state T_q(Ω w) gives q at the last projection and Ω w κ at κ. By (644) its tag and its word are therefore recoverable up to ≈. An update preserves q and sends w to
+
+    J_q(w) = C_{b(α,q,C_κ(w))}(C_κ(w)),                                    (648)
+
+using b of (580). This J_q is the word update, not the list classifier J. It is injective in w up to ≈ at a common tag, by two uses of (644). Now (641) on two N codes gives equality up to ≈ of canonical states after a common number of steps. Recover the tags and cancel the word updates. The initial words give x ≈ y by (640). This proves the nontrivial direction of (642), since the operation giving a code from its state is closed. The others follow by congruence.
+
+## 227. Exactly which hidden answers become fixed in the larger theory
+
+Write R for the original c.e. acceptance relation of (578a). For every positive e and all closed q,x,
+
+    Ωᵉ N(q,x) ≈ N(q,x)
+      iff Uᵉ M(q,x) ≈ M(q,x)
+      iff there are r,y with R(r,y), q ≈ r and x ≈ y.                       (649)
+
+For this statement the only extra block entries besides (578a) are the triples (586), with the β-trivial feedback and identity pairs of the list construction.
+
+In fact (647) and cancellation of (648) give the first equivalence. If a positive number of word updates returns W_x in ≈, the last output cell must match W_x = C_κ(W_x). Comparing their tails and using (644) again makes the previous word W_x as well. The letter comparison therefore gives
+
+    ℒ(pair(q,W_x)) ≈ ℒ I.
+
+By the list kernel this means the ≈-class of the pair touches the one block, including I. A Church pair has one binder with a two-argument variable head. It cannot be equivalent to I, a triple or a word. And pair(W_y,J y) is impossible by projection since W_x has no binder and J y has one. These exclusions use the finite views of §225.1. Thus the class contains pair(r,W_y) with R(r,y). Projections and (640) give the right side of (649). Conversely use (642) and actual one-step fixedness at the accepted representative.
+
+The raw **β** criterion for N remains (581). The changed theory can create spurious positives for the given **spelling of a label**. They are exhausted exactly by the new equivalences on the parameters. It would be circular to apply the new criterion as a β proof.
+
+### 227.1 Consequences at two actual solutions
+
+Suppose X,Y are different F-fixed classes. Test the least theory ≈ generated by just X = Y. For **any** one closed D, if
+
+    D X = N(q,a),                    D Y = N(r,b),                          (650)
+
+then either (571) is a closed injection into S(F), or q ≈ r and a ≈ b. This includes outputs at the original codes of the missed states. It needs no acceptance or normalization assumption. The same test applies to M, W and p and can be iterated at any finite nesting of the injective operations. For states reaching accepted targets at unequal times, first apply the common larger number of U corrections. Their tags need not be normal. On accepted codes the equations in (650) may likewise start at arbitrary representatives of the same two fibres, using C_Ω in the observer.
+
+For example, if the two names are distinct normal forms or themselves W labels of distinct normal forms, the **injection** follows. More generally, unequal ordinary trees of the names suffice. Under a collision the two genuine fixed classes have equal ordinary trees by [Paired feedback §5](paired-feedback.md#5-an-injection-from-a-failed-observation-or-time-test). Tree equality is a λ-theory, so ≈ cannot identify different trees. If X and Y already agree in any λ-theory separating the hidden answers, that same argument uses that theory instead. Even one of these tests gives infinitely many actual F answers, without transferring fixedness from a corrected operator. This strengthens the finite list alternative in §224.3. The one-sided (634) and the specific exclusion (639) do not need a collision. A common time for the fourth row of §224 can be chosen by taking the larger time because both targets are accepted.
+
+As a check, the two names may be J I and J(λx y.x), which have identical ordinary trees. The new conclusion uses reflection also at the inner J. The **unapplied J** part is already implicit for the seven-binder family in [Depth observations §3](depth-observations.md#3-exact-kernels-through-generated-equations). What (640)–(649) add is the interpretation of the actual terminal word and the driver including its extra delay.
+
+### 227.2 A false positive and the missing inference
+
+For a first control set R to accept exactly (q,X) up to β. Then N(q,Y) misses in β by (581) but is fixed in ≈ by congruence with N(q,X). The following stronger control uses **actual fixedness** as R and a consistent theory.
+
+Start with any C having two distinct fixed classes a,b. Use Church pairs with projections π₁,π₂. Take an ordinary fixed-point combinator to obtain an open stream L(x) = pair(x,L(x)), and put
+
+    E(x) = pair(x,L(x)),            G(t) = E(C(π₁ t)).
+    X = E(a),                       Y = E(b).
+
+Every periodic point of G is in the image of E. Projection and E identify all of its periodic classes with those of C, preserving each period. Now generate ≈ by X = Y. It gives a ≈ b. In the stream L(a) replace just entry i, numbered from zero, by b, retaining L(a) after it. Call the closed result L_i and put t_i = pair(a,L_i). Then
+
+    t_i ≈ X,          G t_i = X,          t_i ≠ X,          t_i ≠ t_j for i ≠ j.
+
+Use finite projections to the differing entry for each β-inequality. Use R(q,t) given by G t = t at a single tag. The N(q,t_i) are now **infinitely many different β-classes**, none even β-periodic at Ω by (581). But all are fixed in ≈, in the one class of N(q,X).
+
+To meet the collision hypothesis concretely, take C of [Binary spellings §§1–5](binary-spellings.md#1-rate-on-a-periodic-class), with the unique rate-at-most-one periodic class and infinitely many fixed classes specified in [Depth observations §5](depth-observations.md#5-why-this-family-of-tests-can-miss-a-difference). Here C = π₁ ∘ (E ∘ C) openly, with G the reverse composite. The open rotation argument there applies to (571). One seed step gives its fixed template with a single recursive hole, and the same open comparison applies at all n installed layers in a bounded additional number of parallel rounds. Thus π₁(S(t)) always has C-rate at most one. Since G-fixed points are in the image of E, S is constant for G. The resulting ≈ is consistent by §225.1. Alternatively if a C with exactly two classes existed, G would have exactly two too and the same control and consistency would follow immediately from a collision by finiteness. In neither case is counting the additional spellings in ≈ evidence for another β-fixed solution.
+
+An ordinary numerical classifier on the two-name promise can emit different normal numerals. Even composing its outputs externally with the code construction does not give a closed D in (650). The implication still needed is to force an observation whose **parameters** remain different in the generated theory, or another independent route to an F-fixed class. Merely putting both current solutions into the missed part by x ↦ N(q,x) respects their equation on the parameters and cannot do this.
