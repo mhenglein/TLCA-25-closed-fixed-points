@@ -27,6 +27,13 @@ Any success contradicts the pins and fixedness, while pointwise
 existence and exhaustion force success. The example below rules out
 requiring uniformity as a way to capture this pointwise criterion.
 
+The choice of pins matters. The same diagonal works for any partial
+computable β-invariant classifier defined on all fixed terms and
+distinguishing a from b. Search for a fixedness proof and classifier
+answer instead of list membership, switching away from that answer.
+Thus the [isolated answer example](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2a0daa4e073276a6cf443b102d9da8e6663eb57b/notes/universal-dec20.md#841-one-periodic-state)
+also obstructs the pointwise condition for some pairs at infinite count.
+
 ## A list with finite tables
 
 Write = for β, ⟨u,v⟩ for λs.s u v and use nested pairs with normal
@@ -54,7 +61,11 @@ numerical recursion theorem on this text-producing algorithm. Queries
 compute syntax without running the displayed terms. No tests for
 inequality of inputs occur.
 
-The Ω head only reduces to itself, so J has the same kernel as L.
+Write δ = λx.x x. In (δ δ) U the outer application has an application
+as operator. Its left child contracts only to itself. By induction
+every reduct is Ω U′ with U →* U′. Thus the result is a zero, and
+any join of two such terms projects to a join of the arguments.
+Consequently J has the same kernel as L.
 In particular F Xᵢ = Xᵢ and Bₙ tᵢ = Xᵢ for n ≥ i. Equal inputs give
 equal names by taking a common n.
 
@@ -100,7 +111,9 @@ leaving new child labels untouched until the next wave. Also advance
 old child labels recursively and fully develop old table inputs.
 This extends a full parallel development since the generators are
 normal, old payloads move intact and Ω develops to itself. Hence as
-many waves as rounds on the Xᵢ arm suffice by cofinality.
+many waves as rounds on the Xᵢ arm suffice by cofinality. This is
+the length of a chosen forward path to a common reduct. Conversion
+alone does not give a path of length zero on that arm.
 
 Mark the supplied c on the Y path. Copies can reduce, disappear or
 duplicate, but cannot supply binders. Replacing the surviving copies
@@ -111,7 +124,9 @@ spines contain the local binder variable, the list itself is an
 abstraction and closed subterms of normal syntax are abstractions.
 Inside packets the normal tags and row numbers stay intact. The
 pair spines have bound heads. Thus marks inside a packet can only
-affect a table input or a child label.
+affect a table input or a child label. In particular we finish
+decoding before we change any marks. No pending decoder has to
+remain correct under an arbitrary change of input.
 
 Assume Y varies. Start at the root and maintain that the marked
 subtree with z filled by x equals Y(x) for every closed x. A mark
@@ -156,7 +171,8 @@ Since D(Ω,X₀) = X₀, constancy in the first input gives D(I,X₀) = X₀.
 Since X₀ itself is a zero, constancy in the second gives D(I,X₁) = X₀,
 contrary to H b = b and separation.
 
-**Controls.** The script checks packet graphs for all partitions
+**Controls.** Two β reducers check the wrapper on sample arguments.
+The script checks packet graphs for all partitions
 through five indices, including spurious self-consistent mergers if
 the strict price argument is omitted. Removing the row index gives
 one table for every input and defeats the finite test. The script

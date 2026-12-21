@@ -1,6 +1,24 @@
 """Finite controls for route-c-settlement.md. No decision procedure for beta."""
 from itertools import product
 
+import beta
+import reference
+
+
+def test_wrapper():
+    delta = beta.parse("λx.x x")
+    omega = delta, delta
+    identity = beta.parse("λx.x")
+    for steps in beta.steps, reference.steps:
+        for arg in (identity, omega, (identity, identity), ((identity, omega),)):
+            wrapped = omega, arg
+            expected = [((0,), wrapped)] + [
+                ((1,) + path, (omega, value)) for path, value in steps(arg)
+            ]
+            assert sorted(steps(wrapped)) == sorted(expected)
+        assert ((), (identity, identity)) in list(steps((delta, identity)))
+    print("wrapper paths agree in both reducers")
+
 
 def partitions(size):
     if size == 1:
@@ -101,6 +119,7 @@ def test_product():
 
 
 if __name__ == "__main__":
+    test_wrapper()
     test_graphs()
     test_cover()
     test_product()
