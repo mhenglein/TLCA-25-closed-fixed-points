@@ -55,8 +55,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§132–135](#132-missing-even-the-choices-computed-from-syntax-at-a-zero) give a zero fixed by itself which every invariant choice on names misses, even allowing eventual periods. Any finite list of procedures also fails together at one spelling. All bits on P give the choice label there.
 * [§§136–139](#136-two-different-recursive-calls-with-no-test-on-the-data) put all pairs inside that obstruction. One zero has a recognizable part of its row that reflects every positive return time. No invariant choice hits it, and all full-promise bits give it the choice label.
 * [§§140–143](#140-the-effect-of-supplying-two-arguments-separately) locate the separation threshold at two separately supplied arguments for these controls. One critical fixed state has no computable extension under the proposed modification, yet a different modification gives the choice label.
+* [§§144–147](#144-a-hit-forces-the-same-test-result-on-the-entire-finite-row) rule out even repeated use of that bit and its hidden states to separate a finite row by closed operations. A separating observation gives a closed injection into the original fixed classes. Two families with identical machine times test the distinction.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-nine auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -8131,3 +8132,161 @@ Indeed Lₚ s J has both arguments of p equal to Z after the two constant applic
 Now Dₚ s J = Z Z for all p,s. Thus r(s,Dₚ) = Z Z Z s = Z s, so Yₚ = Gₚ Yₚ. At I we recover exactly (V_L(Z),V_L(Z)). At p = λa b c d e.I the operator Gₚ becomes λx.I. This forces the choice label on P. Even the one-operand comparison (426)–(427) still works here. In (426) take the last component to be zₚ (r(Z,zₚ)) zₚ. At the special p* the result is independent of this intervening argument by (427). At I the two presented entries are V_L(Z), V_L(Z). The two-operand test of §140 gives separation on the larger presentation.
 
 Thus inability to move a specified genuine fixed point can occur at the **inner** equation without yielding a bit on the original pair. Conversely a bit made possible by two supplied operands need not descend to P. Neither observation proves that a finite nontrivial F has such a bit, or that it cannot. Finiteness has not supplied a way to present the two operands uniformly. [The local checks](../reviews/universal-dec20.md#local-tests) distinguish the explicit reductions from the general arguments.
+
+## 144. A hit forces the same test result on the entire finite row
+
+The extra operands of §140 let a procedure on names separate some genuine answers from **every** choice. Can one make it separate a proposed finite pair by computing all those inputs as closed terms, allowing separate computations of the prefix, the operands and the answer? Here is an obstruction even if the promise is guaranteed **only at the two tested inputs**. We also recover hidden data as closed operations on the source. This leaves the possibility of a classifier using other information from a proof of fixedness.
+
+Use the [seven-binder family and open test](depth-observations.md#1-one-open-test) for F. Write U(t) for that family of closed fixed points. Write D₁ for the intersection of the images of all positive powers of F on closed classes. Put D₂ = ⋂ᵢ Fⁱ(D₁). Every point with a complete backward history belongs to D₂, in particular every periodic point.
+
+**Theorem.** Suppose the map t ↦ U(t) fails to inject the closed β-classes. This includes finite fixed count. One p > 0 works in all the following comparisons. Take any two points in Fᵖ(D₁), any n ≥ 0 and any closed terms computing the n+2 separate entries of (417) from a point. Suppose the two resulting lists meet P[+,n], allowing **different** exponents. Then
+
+    (418) has the same truth value on both lists.
+    On hits the arity k also agrees.                                     (429)
+
+For n < 2 this concerns the property itself, with no claim of an algorithm for testing it. A difference in either assertion therefore gives a specific closed injection into the **actual** fixed classes of F. In particular one could use any two genuine solutions in an attempted exact two. Neither an off-promise failure nor the existence of a program taking texts to texts with different bits suffices.
+
+### 144.1 A shape that survives contraction
+
+We prove the following stronger implication for **any** closed observer H and any k. A k-tree here is a finite nonempty binary tree of applications. A leaf is
+
+    Aᵣ s₁ … sᵣ Aₖ,           0 ≤ r ≤ k,
+    Aᵢ = λt₁ … tᵢ d.d u₁ … uₖ d (d v₁ … vₖ d).                         (430)
+
+Use **independent** terms at the two halves and at all leaves. Only the displayed syntax is prescribed. Entries u,v,s are arbitrary in scope, with no restrictions on free parameters. In particular the first two lists can use d. Even at r = k the two halves need not be equal. Say a term gives a k-tree when it reduces to one.
+
+    If H X gives a k-tree for some X in Fᵖ(D₁), then H(Fᴺ z)
+    gives a k-tree with z free for every large N.                          (431)
+
+A contraction inside an entry leaves the form unchanged. Consuming a supply decreases r by one, changing only entries in the body. Opening at r = 0 gives two leaves with r = k. The two new heads and saved operands are the old final Aₖ, and the new entries include its installation for d. These cases are exhaustive. No tree is a binder. Thus every reduct is a tree and the property of giving one is β-invariant by confluence. It is stable under substitution of external variables. One can in addition open each of the finitely many original leaves once to arrange r = k everywhere.
+
+### 144.2 Two projections with different hidden parts
+
+We check perpendicularity as required in the [open test](depth-observations.md#1-one-open-test). Suppose T(a,y) and T(x,b) give k-trees with x,y distinct and fresh, a,b closed. Lift both paths to the open T(x,y). Join the two open reducts and push the masks forward to that join, as in [Recurrence](../formal/FrontierResearch/Recurrence.lean#L115). Thus the same raw term has two readings as literal k-trees. In the first one any subtree headed by x, with any number of operands, can have been replaced by an arbitrary term. The second one permits this at y instead. The visible positions are unchanged. For clarity, in the lift a step inside a replacement needs no open step. When the replaced part supplies a binder, extend the hidden spine by the next argument. A visible contraction respects the reading by substitution. On pushing forward a hidden spine still has the same head. The actual trees may have reduced further, covered by §144.1.
+
+Here is why the raw term is itself a k-tree. Follow the left application spine down to the first binder. Neither reading can hide a prefix there. Its free head would survive in the other reading, impossible on this spine of a tree. Peel the leading binders there and follow the body spine to its head. Again a hidden prefix in either reading would leave the other reading with a free head where it has to have a binder or the bound d. Thus the two readings give the **same** r from the r+1 binders at the bottom. They agree on which r arguments are loose supplies, which one is Aₖ and how many outer arguments are right subtrees. In the body of this bottom half the final d on the left, the right spine headed by d and its final d must likewise be visible. The same argument through the k+1 binders checks the entire required part of the saved Aₖ. No comparison was needed inside u,v,s. Repeat on the strictly smaller right subtrees along the original spine. This proves the assertion, including a tree of one leaf. Merely counting applications without finding the binder length would not locate the saved operand.
+
+Finally, in a literal k-tree **every** surviving mixed seed N(s,t) of the open test lies inside a loose entry. Such a seed is a redex whose operator after seven binders has a variable head with one operand. The only redexes outside entries have a half as operator and after its binders the head has k+2 operands. This excludes equality even at seven binders. Track the seeds in a witnessing reduction to a tree. Cutting each survivor of generation g to P(F^{j−g} z) as in that test only changes entries, and realizes the cut of the original seeds at all large j. This works for arbitrary old tags, including reducible tags under binders. This proves the cut condition. The cited open test gives (431), with the same p for every k and H. No bound on the sizes of the entries was used.
+
+### 144.3 Application to the bit
+
+Every filling of (430) is a zero by the contraction rules. On the rightmost path complete the r supplies of the last leaf. This gives a display (402) at its depth, with zero left siblings, and works on open syntax. Conversely a periodic answer with a display at a zero operator is a V call by (410), so gives a k-tree by confluence and §144.1. This converse needs the indicated hypotheses.
+
+The two values of B agree on reaching a binder by the same open test for the single binder view. Indeed this view passes perpendicularity by the first free head argument, and cutting a surviving seed cannot remove the outside binder. Thus on a hit both prefixes are zeros, so both products G are zeros. Use (431) with H computing Y, and fill the terminal by an N-step predecessor of the other input. Such predecessors exist since Fᵖ(D₁) is contained in D₁. This gives the same k and a display. Uniqueness at either answer follows by (405) and (404). This proves (429).
+
+The two active projections here impose no equality on **loose data**. To appreciate the difference, the same open test already gives eventual open constancy of H(Fᴺ z) when H X is Curry's or Turing's combinator of §131, or the arity-zero call of §143. Use [the exact answer test](depth-observations.md#2-which-predicates-work). The first two have cofinal stages λf.fʲ(D_f D_f) and λf.fʲ(E E f) respectively, j ≥ 0 in the first and j ≥ 1 in the second. In the second case use the compulsory E E contraction at each stage as in §134.1. These stages have no seven-binder seed. Neither does any arity-zero tree here. In particular if one of these terms is periodic, either U is injective or a power of F is openly constant, in which case there is exactly one periodic class. At positive arity (430) can contain every seed inside its entries. The exact answer test need not apply.
+
+## 145. What can be read from the source by a closed program
+
+Keep the failure of injection in §144. Fix a finite nonempty list of periodic points Xᵢ of F, with any positive periods. Suppose H Xᵢ = Yᵢ has a positive period mᵢ at a zero Gᵢ. These operators may be unrelated, and do not need to be computed by H. Require a display at just one i. Then one k works for all i and there are **closed** terms D,T₁,…,Tₖ such that at every i
+
+    Lᵢ = D Xᵢ,              t̄ᵢ = (T₁ Xᵢ,…,Tₖ Xᵢ),
+    V_{Lᵢ}(t̄ᵢ) = Yᵢ,         t̄ᵢ satisfies (410) at Gᵢ,mᵢ.               (432)
+
+Here D Xᵢ is understood up to β as the literal half supplied by the construction. One can also compute Gᵢ by the first left call in (410). In particular we can decode **both** entries of (412) from the original input whenever the promised results are in its displayed part. We can take the state in (411) even when F there, now a target operator, has no cancellation law. The conclusion concerns access to Xᵢ. It gives no closed projection from Yᵢ alone.
+
+Choose N in (431) divisible by all the source periods. Finish the last leaf on the right of the open tree as in §144.3. Let d be the number of right descents to this display. Write L(z) for the final saved half, v̄(z) for the right tuple in the first half with L(z) installed. The text for the right update r_z is read from L(z), installing that same half for its last variable. This produces finite expressions in z, with fresh local names. At Xᵢ the driver and tuple really do come from a display of Yᵢ. All the left siblings give zeros independently of z. By (405) and §138.1, for all sufficiently large j with j ≡ −(d+1) modulo mᵢ,
+
+    V_{L(Xᵢ)}( r_{Xᵢ}ʲ(v̄(Xᵢ)) ) = Yᵢ,
+    r_{Xᵢ}ʲ(v̄(Xᵢ)) is mᵢ-periodic.                                    (433)
+
+Take j+1+d divisible by all the mᵢ and j large enough for the finitely many thresholds. Abstract L and the coordinates of this j-fold update to obtain (432). Uniqueness by (404) and (410) shows independence of representatives at the specified points. Neither a decision of equality nor a closed way of computing N or j from z has been used. With the finite list and the promises given, witnesses can also be found externally by positive searches. For example search for a common N and the tree reduction, then for the equalities in (433) at admissible j. One only needs positive periods, not least periods.
+
+There are two useful extensions.
+
+* With a common bound on the source and target periods and **injective** r at every obtained driver, no bound on the number of points is needed. Use the two common multiples as above, with no waiting threshold in (433). Indeed rⁿ⁺ᵐ(v̄) = rⁿ(v̄) gives rᵐ(v̄) = v̄ by cancellation. It suffices to have injectivity after a common number of steps on the respective forward orbits. For (412), after one step the state is a pair with the same first coordinate thereafter. Injectivity of each operator in that coordinate suffices.
+* On a finite list of periodic inputs we can repeat this extraction. Even a procedure on names following the decisions (418), receiving the arity, recovering the driver and actual periodic tuple on hits, and applying arbitrary closed expressions to these results, cannot produce a differing bit or arity. Here each query must be promised at all listed inputs. Any branching must use only the bits and arities. A finite transcript on one input suffices. By induction the next queried expressions are realized by common closed terms on the list. Apply (429) and then (432) to continue. One may also branch on any specified finite weak head view by the [same view test](depth-observations.md#1-one-open-test). The programs realizing hidden terms can depend on the whole list. They need not realize the original algorithm outside it.
+
+This last distinction matters for a proposed exact two. An algorithm may use the **syntax** of the recovered tuple in some other way. In (411), coding each of the original solutions and then recovering its state just gives back that solution. Racing proofs against the exhaustive list at that stage is still a test on one fixed row. There is no assertion that every bit on P is a procedure of the stated form.
+
+## 146. A comparison with the same machine steps at every depth
+
+The following control separates what a closed observation can prove about F from what an arbitrary observation of a fixedness proof can do. It includes whole injections, divergent values in the data, and no timing difference on the paths below.
+
+For any closed R and any closed s take
+
+    L = λt h v d.d t h I d (d t h v d),
+    W = λt h v d.t t h I t (d t h v d),
+    Z = L L R I L,          Yₛ = L L R s L,          Xₛ = W L R s W.        (434)
+
+Direct reduction gives
+
+    Z = Z Z,             Yₛ = Z Yₛ,             Xₛ = Z Xₛ.                (435)
+
+Here Z is a zero by (403), so all terms in (435) are zeros. Yₛ has a display of arity three and its state (L,R,s) is fixed by the right update. The Xₛ have **no** display. In fact both s ↦ Yₛ and s ↦ Xₛ are injective on the entire closed β quotient, with disjoint images.
+
+### 146.1 Inspecting the right path
+
+At Y this follows from (404) with identity right update. To check X, follow its rightmost pending call. Before each last opening this is W L R s W with some of the first three arguments supplied, allowing reduction of operands and inside the remaining binders. The final W is unchanged since it is normal. Its copy on the left may already have L installed for t. In particular the expression t t h I t may already be doing work under binders. On completing the supplies and opening, that left expression has value Z and the new right operand is another pending call with the same data up to β. Indeed the right spine d t h v d under the last binder stays neutral until the opening. This proves the assertion inductively. No opened left child can consume its right sibling.
+
+Thus in any reduct one can follow all right edges with zero left children to exactly the pending call, whose immediate operator still reaches a binder. Equal X values give matching calls in a join. Complete their supplies at the common term and read the v entry of the neutral right spine. This yields equality of the two s values. A display (402) would also admit a join with this reduct description. After following the corresponding right edges its pending call has final operand a reduct of its saved driver, still of form (402). It cannot be W, whose first head is t instead of the last binder. These arguments include depth zero. They use neither a normal form of s nor a decision of the zero test.
+
+Now present **the same** Z by B = Z with n extra operands all equal to Z, using (435). At n ≥ 2 the full bit (418) separates all the Y from all the X. Thus (429) applies if a closed observer at any two periodic points of a proposed F gives one from each family, with arbitrary s on either side. This gives infinitely many F-fixed classes even though the X and Y values themselves were only known as outputs of the observer. As an additional example, observing Y at two states with distinct normal s also suffices by (432) and the finite normal views. Merely observing two different arbitrary s would leave the original question.
+
+### 146.2 No difference of times is needed
+
+Use the unshared machine of [Divergent cost §1](divergent-cost.md#1-the-machine-and-its-observations). Count a lookup once regardless of the binding index. At the root enter the whole term and stop immediately on pushing the first permanent operand. For a left descent continue into the operator, leaving that frame pending. For a right descent enter the stored operand with empty pending stack. At depth i starting with i = 0 the following is the entire next block, through the next permanent push.
+
+    four pushes, i lookups, four pops, one permanent push.               (436)
+
+Indeed the initial four arguments are supplied directly. In each of the two halves the right branch uses d, and on the left the head and the last saved operand both use d or both use t. The first operand is t in both branches. Thus at depth i the t and d bindings each take i−1 earlier variable lookups after looking up the current name, when i > 0. They lead to L or W. The four pops open that half. Neither R nor s is queried. Every new branch runs forever in the same way, so the claimed permanence is genuine. Through j such pushes the count is 9j+j(j−1)/2 for every path.
+
+In particular all event kinds, heights and matching intervals on these paths agree, including after descent. This statement forgets the **index** of a variable lookup. It does not identify the actual binding used. The same timing comparison works inside any common context with corresponding input positions. Before entry all exterior steps coincide. A marked closed input never pops an exterior frame and never returns to an exterior binding. Descending to an exterior frame resumes corresponding exterior calculations. Descending to an internal one uses (436). This proves the comparison after any finite number of descents.
+
+One can also require the full [C008](../research/claims/C008.md) restriction at these inputs. Take R = Ω U₀ with U₀ the [C007 universal generator](../research/claims/C007.md). In every reduct of any marked X or Y there is still a reduct of R in the h supply or in the right continuation. Follow the right path of §146.1, also for Y. The initial R cannot supply a binder. Under a tuple observer nonconstant on these inputs, on every tuple at least one whole marked input survives every reduction. Otherwise skipping internal steps at the zeros replays a common result on all tuples. Advance all surviving R marks from those inputs past any prescribed size along the last trail of U₀. The same right-path argument keeps at least one of the advanced marks in every further reduct. For an arbitrary representative of the output start by joining to such a marked reduct. This gives generation of every closed term and excludes recurrence by taking the size larger than that representative. Thus neither missing terms nor recurrence is the reason the comparison succeeds.
+
+### 146.3 Removing the two separately given operands
+
+Every bit on P gives the choice label throughout (435). In both halves put p in front of the two child expressions, forming p left right, and use the resulting Lₚ,Wₚ in **all** positions of (434). For every p, Zₚ,Yₚ,Xₚ are fixed by p Zₚ. At I recover (435). At λa b.I the operator is constant. Apply precompleteness as in §139. This also works for every Pₘ and P₊. On the zero restriction one can instead take p = λa.Ω at the other end. Then both modified halves agree with λt h v d.Ω (d t h v d) and the corresponding answers are values of ordinary choices at Ω by putting the supplied operator there instead. Use the waiting comparison as in §139.1.
+
+For one supplied argument use a different change. Replace the **last** argument of the left call by p d in L and p t in W. Leave the right call alone. Now all three terms with these new halves are fixed by Lₚ Lₚ R I (p Lₚ). Use (426)–(427) with k = 3, q̄ = (Lₚ,R,I), l(t,h,v) = (t,h,I), r the identity. The equalities in (426) for the changed L apply pointwise to this q̄. At I the split entries are Z,Z. At p* the supplied entries are arbitrary b,a′, independently of q̄. The same waiting comparison gives a choice label even on the zero restriction. On the full promise all choices have the same label since their inputs can be varied freely and there is a constant product where all agree.
+
+This uses no restriction on the other solutions at Z. Its total count is already infinite. In particular a closed recoding of two genuine solutions to opposite sides of (434) would force infinity at the **source** by §144. A procedure using a finite exhaustive list could recode the solutions that way on names without giving such closed terms.
+
+## 147. A separate check using charges on the paths
+
+The proof of (431) used a collision for a particular family. Here is an independent reason for the conclusion at periodic inputs. It tests a possible shortcut of using only pointwise disappearance of input queries. It also locates a failure forced at any operator keeping both kinds in (434) periodic. Equal visit counts **on the two points** would not reveal this failure.
+
+### 147.1 Path comparison starting at any stage
+
+Let a be periodic under a closed F. Write G for a positive power fixing a. For H a closed observer take
+
+    Tᵢ = H(Gⁱ a),               i ≥ 1.
+
+Mark only the terminal copy of a in this spelling. Suppose H a gives a k-tree. Use the paths of §146.2 with j ≥ 1 permanent pushes, left or right at each of the first j−1. They all exist by (430), confluence and [the permanent frame correspondence](divergent-cost.md#1-the-machine-and-its-observations). Let Cᵢ(w) count visits to marked syntax through the last specified push on path w. The condition needed is
+
+    for each i and R > 0 there is i′ ≥ i with
+    R Cᵢ′(w) ≤ Cᵢ(w) simultaneously on all these paths.                   (437)
+
+Under finite count this holds for an appropriate G, by [Paired inputs §§2–4](paired-inputs.md#3-the-graph-of-calls). To see the quantifiers, take first the block of that note, with matrix A and cost column c(a). Take G to be b such blocks, b a positive multiple of the period of a. A request reads one solvable node of the ordinary Böhm tree, including its leading binders. For each w record the finite row μ of input requests in the context H(Gⁱ [ ]). The query result of that note applies to this whole context since it ends in at least one block. It applies after descent and on infinite segments. A cut at a permanent push does not split a request. Internal pushes before the input's head form return. The operand pushes supplied at its head are all eventually consumed. In particular the selected push belongs to the exterior. After it, continuing into the operator just retains the older stack. On descent to the right we have the corresponding stored closure. These finite cuts do not require a decision of permanence.
+
+Replacing the terminal by Gˡ a does not change μ since the ordinary trees agree. Each complete request costs its local input visits, including aliases. Multiplication counts visits to the new terminal separately, by [the query decomposition](paired-inputs.md#3-the-graph-of-calls). Thus
+
+    Cᵢ(w) = μ c(a),              Cᵢ₊ₗ(w) = μ Aᵇˡ c(a) ≤ K 2⁻ᵇˡ Cᵢ(w).    (438)
+
+Here the exponent on A and the minus exponent on 2 both use b times l. The bound K is independent of the requested addresses by [the path estimate](paired-inputs.md#4-a-bound-on-paths-of-all-lengths). If the ordinary tree has no solvable nodes there are no requests. The important feature is that comparison can restart at **any i**, even after inspecting a reduct of that stage.
+
+### 147.2 Preserving the exact marked cost
+
+Initially give each marked node weight one and each other node zero. At a contraction copy the weights of the surviving syntax, including the internal weights in each copy of the argument. Add the weight of a substituted occurrence to the root of the copy replacing it. Add the weights of the contracted application and binder to the root of the result. There is no extra charge of one.
+
+Along each specified path the sum of the visited weights is exactly Cᵢ(w) even in the reduct. In the [visit comparison](pointed-tests.md#1-the-cost-of-an-observation) the contracted push and pop disappear immediately before entry into the body, and a deleted lookup immediately precedes entry into the corresponding argument copy. When the body is that lookup both charges go to the same entry. A permanent push cannot be one of the deleted steps. Pending closures correspond on descent. Thus the charges are exact through the chosen cut, also after any finite composition of steps.
+
+We need one other direction. Replace the original terminal by a free z. Along any chosen reduction of Tᵢ there is a reduct on this open side differing only under subtrees whose **root** currently has positive weight. Indeed this holds initially. If a step is below a disagreement, skip it. If at its root, the application weight passes to the result root, so it too may be skipped. If the consumed binder root was covered by a disagreement, the same holds by its binder weight. Otherwise perform the visible contraction. A covered piece of body may still be covered after substitution, even if the root was a replaced variable, because the charge then passes to the copy root. Covered argument pieces copy with their operands. This proves the assertion by induction without requiring that the open side can perform any of the skipped reductions.
+
+### 147.3 A gap between the possible growth rates
+
+For each i choose a reduction to a tree with r = k at every leaf, possible by §144.1 since Tᵢ = H a. Set Dᵢ(j) to the maximum of Cᵢ(w) over paths with j pushes. On this particular weighted tree it is at most Kᵢ j². More precisely
+
+* either Dᵢ(j) is bounded by a constant times j or 8 Dᵢ(j) ≥ j² for arbitrarily large j,
+* either Dᵢ(j) is bounded or 8 Dᵢ(j) ≥ j for arbitrarily large j.
+
+Here the **8** works for every chosen reduct. To verify this, the tree down to a leaf contributes bounded cost since it is finite. At the leaf the first half runs once. At all later openings the same saved half from that leaf runs. Each opening uses k+1 pushes for its call, k+1 binder pops, then one permanent push. At the initial opening the operator is literal. At a later opening after choosing a direction, the head lookup of d in that direction follows a chain of earlier **saved** d occurrences, finally reaching the original saved half. The new saved occurrence is suspended for the next lookup. No loose field is visited. The stack suffix on a left choice has no effect on these visits.
+
+If a saved d site in a repeating half has positive weight, reach that leaf and keep choosing its direction. Each such choice adds at least one to the charge of every subsequent chain after its first use, yielding the quadratic lower bound. Otherwise the chain costs are bounded by the new head lookup and possibly the saved site from the **first** half. A positive saved site there can be selected once and then contributes at every later lookup. Any positive ordinary recurring cost can be repeated by choosing the same direction in its leaf. These give the linear lower bound. With none of these costs, only bounded initial work remains. This proves both gaps. Every required position of (430) is visited on some path, including both saved sites, by allowing two more openings after selecting an arm.
+
+Apply (437) starting with any quadratic bound. Choose R greater than eight times its constant. At the new stage the first gap forces a linear bound. Restart there with R greater than eight times that new constant. The second gap gives a bounded stage. Restart once more with R above that bound. Integrality gives a single stage with **zero** visits to the terminal on **every** path. The arithmetic descent was [tested separately in temporary Lean](../reviews/universal-dec20.md#targeted-lean-questions), item 49.
+
+All required syntax in its chosen reduct therefore has weight zero. The open replay of §147.2 puts every possible difference in a loose field. This proves the open tree conclusion even assuming just (437), and it persists under further input unrolling. In particular any F and H mapping periodic a,b to the Y and X sides of (434) must violate (437) at a for **every** choice of returning block, by filling with a predecessor of b. The control (436) concerns a different comparison.
+
+Pointwise disappearance would not suffice. For example take a = λf.D_f D_f from §131, G = λu f.f (u f), H = λa.a δ with δ = λx.x x. Then G a = a. Here H a is the arity-zero call since D_δ reduces to λd.d d (d d). At each level the outer δ duplicates the next application, with its root push permanent. Thus every bounded path eventually avoids the terminal but at every stage a long enough path reaches it. For the last assertion, expose the i copies of the update first, with a still free. At each duplicated operand the only intervening work is applying the update and δ, with the supplied f passed through aliases. The path of i right choices then reaches the terminal to supply its binder. This example has infinite count by (431), or by the many fixed-point combinators. The abstract functions max(0,j−i) show the same issue with a linear gap. The uniform comparison of (437) is essential to this particular descent.
