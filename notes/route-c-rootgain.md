@@ -44,9 +44,9 @@ out at the **same entry**.
 
 ## Count only the periodic children identified with b
 
-First f(H x) = f(x). Injectivity reflects periodicity. On a cycle
-the predecessor is a forward iterate, and H b = b. Thus Γ-equivalence
-to b is preserved in both directions on that cycle.
+First f(H x) = f(x). The forward implication from f(x) = 1 uses
+congruence and H b = b. If f(H x) = 1 with period r > 0, cancellation
+gives Hʳ x = x. Apply H^(r−1) to H x Γ b to obtain x Γ b.
 
 Use the [open display and seed replacement](route-c-transmission.md#the-free-input-survives-a-change-of-the-other-argument)
 and the [one-level forest score](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/56a1d985df0756740835fca66ddaacda4a241881/notes/cross-readings.md#2-reading-a-finite-forest).
@@ -64,14 +64,30 @@ Install b at z in the first, y in the second. The roots are a and
 Hᵈ w. Corresponding siblings off the path are Γ-equivalent, since
 they differ only in those history fillings.
 
-At a node representing H t, add back the subtracted prints in the
-one-level score. As a **multiset of β-classes**, its children are t
-once plus the fixed list of offsets for that forest shape, counting
-multiplicity. Thus at depth j ≤ d the nodes along the path belong to
-im H^(d−j), by induction since every offset is periodic. In the first
-display every child encountered is periodic. At each level in either
-display the sum of f over children minus the sum over offsets equals
-f of the parent.
+For clarity, the selected occurrence need **not** stay the predecessor.
+At any displayed node equal in β to H t, write Uᵢ for the child payloads
+and Vⱼ for the prints subtracted at its offsets. These are closed after
+filling. On the literal H t the one-level score is [t]. Thus on this
+display the score theorem gives
+
+    ∑ᵢ [Uᵢ] − ∑ⱼ [Vⱼ] = [t].
+
+For each closed β-class q take its coefficient in this free abelian
+group. Rearrangement gives
+
+    #{i | Uᵢ = q} = 1{t = q} + #{j | Vⱼ = q}.
+
+This is multiset equality, with no assertion about order or origin.
+It applies separately at each filled node. No open-axis condition at
+a descendant is required. If a parent lies in im Hᵐ for m > 0, choose
+t in im H^(m−1). **Every** child belongs to im H^(m−1) because each
+print is periodic. Thus from either root one can follow the selected
+occurrences for d levels, even if a print takes the selected place.
+In the first display the root is periodic, so its predecessor and all
+its prints are periodic. Induction gives periodicity of every child
+encountered there. Summing the coefficient identity against f gives
+the sum over children minus the sum over offsets equal to f(t), which
+is f of the parent.
 
 An off-path sibling cannot increase its f value. If its new value
 counts, its old value is already periodic and Γ-equivalent to b.
