@@ -81,8 +81,10 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§224–227](#224-reading-hidden-labels-in-a-common-theory) drop the return map at observably different hidden names. They give the exact code kernel and return condition in a theory equating the fixed pair, including a control with infinitely many false positives in one new class.
 * [§§228–230](#228-all-genuine-periodic-terms-in-a-class-of-the-enlarged-theory) count every genuine periodic state and code in one class of the enlarged theory. The count there can be any c.e. quotient size, including exactly two. Numerical inversion of an additional injection can reveal a hidden distinction.
 * [§§231–233](#231-the-difficulty-of-naming-exactly-two-answers) give a halting lower bound with exactly two classes guaranteed. A single such instance escapes any given effective family of sound distinctions. Distinct genuine returns from it would give a third original solution.
+* [§§234–236](#234-identity-on-operators-with-a-prescribed-starting-term) decide identity given a repeated orbit on any **fixed** starting term. The dependence on that term cannot be uniform. They include one algorithm when some output lies in N of §115.
+* [§237](#237-a-sufficient-condition-needing-no-separation-of-the-returned-solutions) would force infinitely many classes using just one genuine starting solution per input. It gives a finite batch containing a new solution without advice about the proposed list. The hypothesis on the orbits remains open.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -12037,3 +12039,210 @@ More explicitly, given **any** c.e. list D of true inequalities, program n to ha
 For F = I the common identity on the states supplies (664), and the program on names in §233.1 exists. More generally a closed β-injection of all terms into genuine F answers suffices by composition. The implications thus apply on actual infinite examples. The **constant** return a always succeeds at fixedness yet supplies no distinction. With two given F solutions a,b one can assign a,b separately by positive proof search on any supplied two different exhaustive representatives. This is a numerical operation with those representatives as advice. It need not be a common closed operation. For the very pair constructed here **no** common closed operation makes this assignment, even after finite settlement and even when given the representatives as common extra arguments.
 
 The proof supplies an exact pair for the test, not the successful H in (664). A pair of periodic answers of period greater than one is insufficient. Neither the decision of §208.2 nor a computable bit chosen separately for this index supplies the missing fixedness and distinction. The unbounded question for F remains open in this argument.
+
+## 234. Identity on operators with a prescribed starting term
+
+[Further #152 test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7921348892). One possible use of the switch of §231 would replace identity wrappers in a genuine fixedness proof of F. Unlike §4, allow unequal positive numbers of wrappers on the two sides. There really are nontrivial operators G with G(G z) = G z openly. For instance D = λd x.d d (d d x) and G = D D satisfy this equation, and G z has an infinite weak head run. Could such operators include a β-invariant switch to the identity? The answer is negative even for one repeated orbit from a starting term with a binder reduct. Here we also treat starting terms with **no** binder, including Ω and all the unguarded codes of §121.
+
+Fix a closed starting term t. The two promises on a closed G are
+
+    Fix(t)       G t = t,
+    Rep(t)       G^{m+r} t = Gᵐ t for some m ≥ 0, r > 0.                    (666)
+
+In this section Fix(t) is a set of **operators**. The question is whether G = I in β. Equivalently G y = y at a fresh variable y, since the free result forces a binder on G. The same test with Gʳ in place of G works at any positive r. Indeed if G y has divergent weak head computation or exposes a binder, putting it on the outside cannot give the free y. A head y with k arguments gives y with rk arguments at the power, so k = 0. This argument uses no η law.
+
+**Claim.** Identity is decidable on Fix(t) if and only if it is decidable on Rep(t). More precisely the harder direction takes a single proof of repetition and makes finitely many queries on Fix(t), with proofs of the promises. Neither m,r nor a proof has to be part of the input. The reduction also works with oracle decisions. It is uniform given that t is a zero, or given a binder reduct of t.
+
+For t a zero the following problem has precisely the same strength. Given reductions t →* V and t →* W and a particular occurrence of the **closed** W in V, does the weak head machine enter this occurrence with empty stack? The positive time can be found by simulation on a yes. Arbitrary inactive positions do not qualify. This problem concerns the two **literal** reductions, with β-invariant tests used to solve it. We call it the entry question below.
+
+### 234.1 Preliminary cases
+
+For entry, replace just this occurrence by y, obtaining C(y). Then (λy.C(y)) t = t, and entry is equivalent to C(y) = y. In fact all steps to the first consultation are unchanged, and the number of pending arguments gives the arity at the free y. This proves one reduction. Conversely, for G t = t use a join t →* V ←* G t. Mark the input t on the second arm and transport the mark by copying and deletion. It cannot supply any binder since t is a zero. The result with all remaining marks replaced by y is a reduct of G y. Its reaching bare y amounts to entering one of the marked closed reducts of t with empty stack in V. No other marked term can have been entered first, since that term is a zero. This proves the equivalence on Fix(t).
+
+Given the repetition let H = λz.Gʳ z, X = Gᵐ t. Use the test E of [§114.1](#1141-a-total-test-on-proofs) at H X = X. If G = I then X = t. Thus for t outside N of §115, **every** proof gives the right answer. This covers a binder reduct, a permanent push and the nonrepeating example of §115.1. In particular identity is decidable among all operators with a repeated orbit on *some* input admitting a binder. Search for any such input, a binder and a repetition. This includes all operators idempotent on closed terms. The proof uses the starting value, not a binder test on the repeated value.
+
+The previous paragraph does not settle even t = Ω, which is in N by Curry's choice. For any zero we now compare the two tracks of the starting term inside a proof of (666).
+
+### 234.2 A bound with unequal positions at the cut
+
+We give the small change to [§114](#114-a-bound-including-the-identity-case) that is needed. Use the machine and cut lemma of §§15.1–2. In
+
+    B : X →* U,                  A : X →* R,                             (667)
+
+let U be a specified closed subterm of R entered with empty stack. Let B(i) be the length in X of the B expansion of the first i visits inside U. Let A(i) be the length of the A expansion through those i visits **including** the exterior up to entry. Thus B(0) = 0, and a = A(0) bounds the number of exterior visits. Let M ≥ 1 bound the length of each inverse word on **both** paths, including exterior positions. Both clocks increase in steps of 1 through M. The clocks and paths have the same letters in the notation, distinguished by a numerical argument.
+
+If a = 0 no bound is needed. If B(i) ≥ A(i) for some i > 0 use (342) directly. Here is another derivation that accounts explicitly for all the visits. Before the first such visit, say v+1, the prefix of v visits splits into d consecutive blocks for the d lexical edges to that visit inside U. A binder-body or operator edge contributes a single visit. An operand edge contributes the interval from the actual saving push through the lookup that entered that operand, including both ends. Indeed at a lookup we restore the path saved at its push. That path accounted for everything before the push. Appending the entire interval accounts for all visits on the abandoned path too.
+
+At the cut A(v) both projections have next inside visit v+1, even at equality B(v+1) = A(v+1). For a block of visits i+1 through j the two right intervals, if it is an operand, are [B(i+1),B(j)] and [A(i+1),A(j)]. Strict order of both endpoints and the cut lemma imply B(j) ≤ A(i+1). This holds for a single visit too. Hence
+
+    v−i ≤ A(v+1)−A(i+1) ≤ B(v+1)−B(j) ≤ M (v−j+1).
+    b₀ = 0,          b_{l+1} = M (b_l+1),
+    v ≤ b_d,         a ≤ (M−1)(b_d+1).                                     (668)
+
+Use the blocks in reverse order, then a+v+1 ≤ B(v+1). This is the first-meeting argument of §114. The difference in the next case is that there need not be **any** meeting.
+
+Suppose B(i) < A(i) throughout. At a cut τ in X suppose both projected next visits are inside U. Write n_B,n_A for the numbers of preceding visits **inside U**. Then
+
+    A(n_A) ≤ τ < B(n_B+1),            n_A ≤ n_B.
+
+Assume that the path to the earlier inside visit n_A+1 is an initial part of the path to the later visit n_B+1, **with the same actual references in U**. Suppose n_B−n_A ≤ s. Put v = n_A. The blocks to v+1 are now common to both paths even though they may stop at different visits. Thus B(j) ≤ A(i+1) still holds on each block. This time
+
+    v−i ≤ 1 + A(v)−A(i+1) ≤ 1 + M (v−j+s+1).
+    h₀ = 0,           h_{l+1} = 1 + M (h_l+s+1),
+    v ≤ h_d,          a ≤ M (h_d+s+1).                                    (669)
+
+For the second inequality use A(v) ≤ τ < B(n_B+1). This is a finite bound on the exterior as soon as the inside gap s is bounded. Both bounds can use maximum syntax depth of U in place of d. The cut may occur at a deletion, including a lookup in one path and a retained visit in the other. The [temporary Lean checks](../reviews/universal-dec20.md#targeted-lean-questions) verify the arithmetic of (668), (669) and (672) below given the ordered intervals and the clock bounds. They assume the required path comparisons.
+
+
+### 234.3 Using only questions about the original t
+
+Let t be a zero. Find a join
+
+    A : X →* R,              D : H X →* R,             X = Gᵐ t.             (670)
+
+Track the **whole X** on D as in §15.6. If it supplies a binder, X has a binder reduct. Thus G ≠ I since t has none. Otherwise we have an open computation H y →* T(y) with R obtained by filling the surviving slots with closed reducts U of X. These come with paths B as in (667).
+
+Independently mark the starting t in X on both sides, inside each surviving slot on the D side. Since t is a zero, its marks in each individual reading are disjoint, and every mark in R has an actual reduction to its contents from t. Query all cases of a D mark contained in an A mark, including coincident sites. For each yes compute the number of visits before entering that D mark starting at the containing A mark with empty stack. Let s be the largest answer in visits, or zero with no yes answers. This uses exactly the entry questions on t. These questions are valid **even if G is not the identity**.
+
+We claim that if G = I then T(y) reaches the bare y within a computable bound. Its head run selects one slot U. There are finitely many candidates, so take maxima of the bounds below. With no slot the answer is no.
+
+Indeed, assume G = I. First run the original X. It enters the indicated t with empty stack after τ visits since Gᵐ y = y. This is the cut to use in (667). On projection down any of the paths A and B the next visit there is entry to the corresponding surviving marked reduct of t. To check this statement, compress the whole marked input to a fresh variable. Each exterior reduction still works, each internal one is omitted. On the prefix before first entering a mark, projection retains exactly the visits retained on this variable computation before reaching its free variable. Lifting back, the next visit is the root of the residual mark. Deleted visits from the exterior need not survive up to this root, and there may be further deletions **inside** it. All visits after the cut are confined to the marked zero. Thus both next visits are at the indicated roots and both stacks are empty.
+
+In the run of R the D mark in question is reached **inside the selected U**. The A mark is also reached. Once either is entered, the computation stays inside it. Consequently the sites coincide or are nested, and the order of entry is from outer to inner. This conclusion concerns these actual visits, not all the syntactic marks.
+
+* If the A entry is before entry to U, the number of visits from the A entry to the D entry is at most s. Thus n_B ≤ s, where n_B counts visits inside U before the D mark. We have τ < B(n_B+1) ≤ M(s+1). The A expansion up to entry to U has length at most τ+Ms, since at most s projected visits are needed after reaching the A mark. Hence a ≤ M(2s+1).
+* Otherwise both next visits at the cut are inside U. If a = 0 or a first meeting occurs, use (668). With no meeting the A entry comes no later than the D entry inside U by the clock inequality above (669). The D entry lies in that closed A mark and is reached with empty stack. Its time from the A entry is at most s by the entry queries. Since the A mark is closed, no parent reference traced inside it leaves that mark. Thus its actual path is a prefix of the path to the D entry, not merely a prefix of the spelling. Apply (669).
+
+In both cases the number of projected visits strictly before entering the slot is at most a. Those are exactly the visits of T(y) before reaching y. Run T(y) to the largest of the bounds plus one visit and accept only at bare y. The preceding argument proves completeness. A success itself proves H y = y and hence G = I. This establishes the claim of §234. The argument does not require simulating an unbounded run on a no answer. It uses no numerical tests on starting terms other than t.
+
+
+## 235. Entry on the hidden states
+
+Here are positive tests even **inside N**, so the restriction in §234.1 on its own does not explain them.
+
+### 235.1 Recurrent terms
+
+For any fixed recurrent zero t the entry question is decidable. Recurrent means that every reduct returns to t by reduction. Given V,W as above, find a reduction V →* t by search, carrying the marked W. It is a zero, so it can be copied or erased but never supplies a binder. Entry in V is equivalent to entry with empty stack at one of the marked occurrences in the resulting t. Indeed use the same formal variable for all residuals, as in §234.1. In t there are finitely many positions. For each closed subterm occurrence store just the truth of reaching the free variable alone after replacing that one occurrence. This finite table suffices since the marked zeros cannot return control. The existence argument here is **nonuniform in t**. A supposedly effective method for deciding all entries in arbitrary terms is not being used.
+
+For Ω no table is needed. The only possible occurrence is the root, and the answer is always yes. In contrast at t = Θ I one may reduce to I (Θ I) and visit the indicated proper copy. Both starting terms are in N. If a family of fixed starts is given with explicit return procedures and entry tables the decision is uniform for those presentations.
+
+### 235.2 No recurrence or bounds on the hidden data
+
+The following argument is uniform and uses no entry table. Take first
+
+    D = λd x.d d (P x),          t = Z_P(u) = D D u,                        (670a)
+
+as in §115.1. The program P and the argument u are arbitrary closed terms. Then identity on Rep(t) is decidable uniformly in P,u, **without** a repetition promise on the P-orbit of u. This includes hidden states of arbitrarily long positive period.
+
+In the entry question advance V, tracking W, to a display
+
+    D₁ D₂ u′,                       Dᵢ = λd x.d d Vᵢ(x).
+
+This search terminates by §116.2, including with reductions under a pending binder. In detail the base display has closed drivers with the indicated body, and a pending layer is (λx.M) u with M of this grammar. An opening of the two drivers creates a pending layer, reducing inside the drivers affects only their last fields, and substitution after the pending application retains the grammar. Finish all existing pending layers. Here the local notation Vᵢ(x) permits any expression using x. It has no free d in (670a).
+
+At the finished display entry with empty stack is equivalent to a mark **at its root**. In fact the two drivers and their two-driver application can reach binders. Inside the drivers the computation visits only the two binders and the application skeleton with d as head, passing each new state unevaluated. No proper closed zero is entered, including on later rounds of the actual execution. A mark cannot come to cover one of these visited d occurrences by a larger closed zero in the driver. The containing recursive applications have d free and the remaining possible ancestors there are binders. The state operands are never entered. Apply the mark projection of §235.1 to the advance from V. This proves the claimed decision by §234.
+
+The same applies to the unguarded displays of (366) of **any arity** including zero. Equivalently start at
+
+    B u₁ … uₗ B,             B = λt₁ … tₗ d.d V₁ … Vₗ d.                  (671)
+
+The entries may use all the binders. Finish to the two-binder-term display (λd.d W₁ … Wₗ d) B′ of §121.1, with the displayed right driver possibly reduced in its fields. A step at that application exposes the right driver on the new state operands and a final copy of that driver. The preliminary supplies only substitute into fields. Finishing those supplies gives the display again. The only subterms demanded on the two sides are binders, the recursive spines with a free local d, and that d itself. No closed zero can be entered except at the whole root. No test on the correctness of a number, predicate or driver stored inside a Vᵢ is involved. In particular use the very same V(t,d) = t t (d I I) as in §208, with the guard erased. Each term B s B with B = λt d.d (t t (d I I)) d has the decision, even for an arbitrary closed state s.
+
+These decisions transfer to β-equal presentations of the starts by (666). One may search for a suitable display by positive proof when its existence is promised. For the **guarded** missed states of §208, the states reach a binder, and their Ω-codes have a permanent push. So the identity test applies to both of them by §234.1 independently of any clock comparison on their stored data. The erased case (671) is the one where that direct argument need not work.
+
+
+## 236. Every single starting class, including the missing case
+
+In fact (666) has a positive decision result for **every fixed closed t**. This quantifier is essential. The decision need not be available uniformly from the text of t. Here is the missing case of §234.1, with no shape or recurrence hypothesis on the term. In this section N means the c.e. set of §115, **not** the code function in (580).
+
+**Stronger statement inside N.** There is a uniform algorithm on terms V in N. Given any occurrence of a closed subterm W in V, it decides whether that occurrence is entered with empty stack. No proof that W = V or that W is a zero is required. Hence one can decide G = I on either of the following promises, without a witness in the input.
+
+* Some value G u belongs to N.
+* Some t in N has an eventually repeating orbit under G.
+
+The witnesses in these two assertions can be unrelated. No such restriction on **all** outputs is needed.
+
+### 236.1 A strict delay forever
+
+Given V in N, find the witness of §115. This search is effective since it is for finite joins and a no answer of the test E at a spelling of (I,V). We obtain a closed X = V and (667) with the following properties. These are precisely the conclusions used in the proof of §115.
+
+* The run of U is infinite. The indicated U in R is entered with empty stack after a nonempty exterior.
+* For **every** i ≥ 0 the clocks of §234.2 obey B(i) < A(i).
+
+Indeed the test on the open exterior would accept at once on an immediate tie. It would also accept if the clocks met or reversed, by the bound in §114. No separate decision of an infinite inequality is being assumed.
+
+These properties persist upon any finite reduction U →* J, carried out **inside that occurrence** on the A arm and appended to B on the other arm. The exterior visits are unchanged. For any prefix length i in J, take the length k of its expansion by the added path in U. The new comparison is just B(k) < A(k). Entry remains with empty stack. This argument uses the ordering for all i, not just a comparison at the first push.
+
+### 236.2 The two cuts at the same time
+
+Temporarily use the original U. Suppose an occurrence at depth d of a closed term is entered with empty stack, after n visits inside U. That term has no binder reduct, since the isolated computation is infinite. We claim
+
+    l₀ = 0,          l_{j+1} = a + M (l_j+1),           n ≤ l_d,               (671a)
+
+where a = A(0) and M is the inverse word bound in §234.2. The point is to go **forwards** along the path this time.
+
+At the single cut A(n) in the original run of X the projected next visit on A is entry to this occurrence. The B projection has already reached it, or is about to enter it. Indeed B(n) < A(n). That projected run cannot have left the closed term. There was no pending argument at entry, the run never displays, and every later lookup is internal. Thus the original path to that occurrence, with all its actual saving pushes and lookups, is still an initial part of the B path at the cut. In particular these are the **same visits in U** as on the A side, not just equal positions in two executions. Only the original times of their surviving visits in X need differ.
+
+Use the d blocks of §234.2. On each operand block i+1 through j both intervals occur at this common cut. Strict order and noncrossing again give B(j) ≤ A(i+1). The inequality holds on a one-visit block as well. Hence
+
+    j ≤ B(j) ≤ A(i+1) ≤ a + M (i+1).                                      (672)
+
+Now bound the right end of each successive block from its left end. This gives (671a), including n = 0 at the root. It works despite arbitrarily many earlier head steps and arbitrarily slow computation inside the closed term. A free reference escaping the occurrence could lose the path on B. The closedness hypothesis excludes that case.
+
+### 236.3 Arbitrary representatives and the two promises
+
+Join U and V to J. Carry the specified mark of V on the V arm. If a copy supplies a binder, W has a binder reduct and cannot have been entered at empty stack in the infinite run of V. Otherwise the mark propagates to finitely many copies, possibly none. With all these copies replaced by a single fresh variable the exterior reduction still works. Thus reaching the input occurrence with empty stack is equivalent to reaching one of the surviving copies in J with empty stack. More explicitly, on the variable reading this is reaching that variable alone. If a surviving closed copy has a binder, *none* can be entered at empty stack in J. Otherwise entry to any copy with a nonempty stack would prevent all further exterior visits. This verifies the equivalence even with duplication.
+
+Apply §236.1 to the path U →* J and use (671a) at the maximum depth of J with the new inverse word bound. This decides the test in V. All required paths were found before running the bounded part.
+
+If G u belongs to N, apply the test to the **literal** V = G u at its operand. Reaching it with no pending argument is precisely G y = y at fresh y. If some t in N satisfies (666), use §234.3 with the entry decision just obtained. Each premise can be searched for by proofs, so either promise and also their union suffice.
+
+Finally fix an arbitrary t. If it is outside N, use §234.1. If it is in N, use the second promise. This proves the claimed nonuniform result. A procedure working from t alone without this distinction would decide identity of every closed G, by taking t = Θ G. That is impossible by [precompleteness](marked-answers.md#2-what-a-classifier-can-see), since identity has a nonempty proper β-class. The same objection applies already to Fix(t).
+
+
+## 237. A sufficient condition needing no separation of the returned solutions
+
+Fix **any** closed F. Suppose all the following hold.
+
+1. For each closed input g a total numerical procedure gives a closed operator P_g. A fixed finite tuple of inputs is also allowed.
+2. There are two inputs c,d such that at **every spelling** of c the operator P_g is β-equal to I, and at every spelling of d it is not. Away from these classes no invariance is required.
+3. For each g there is at least one genuine F-fixed t with
+
+       P_g^{m+r} t = P_gᵐ t           for some m ≥ 0, r > 0.                 (673)
+
+Then S(F) is infinite. We do not require distinct answers, any fixed answer specified by the procedure, a common starting term, a bound on either exponent, or F-fixedness of the repeated value. The starting term must be **actually** F-fixed. In particular a sufficient test under exact two is that on each input **at least one** of the two proposed answers eventually repeats. Either answer can supply this and it need not return to itself.
+
+**Proof.** Were S(F) finite, fix its representatives in the argument. For each one hard-code the applicable identity procedure from §236. At any g search by β proofs for (673) at a member of this list. Apply its procedure. This gives a total numerical decision of P_g = I. Even without global invariance this is impossible. By [waiting](../research/approaches/A019.md#a-general-waiting-argument) run the decision on the constructed text itself. Return d when it says yes and c when it says no. Both answers are impossible. This is the step using finiteness. It does not assume that representatives or the right decisions can be extracted from F.
+
+The same argument for any proposed finite list gives an input at which **none** of those classes can supply (673). Under hypothesis 3, search for a witness there to obtain a new genuine F solution. The argument can also include among the forbidden alternatives that P_g has even one output in N, by the first promise of §236. This last assertion concerns all inputs to P_g, including ones unrelated to the proposed list.
+
+### 237.1 What would implement this test?
+
+A sufficient closed realization is P_g z = H g z with H c = I and H d ≠ I. A finite list of candidate terms on each input is allowed too, if all are identities at c, none is an identity at d, and at least one candidate has a witness of (673) at each input. In the proof just take the first proved repetition. A general numerical procedure with no uniform bound on the search for P_g is already covered by 1. One simple sufficient condition for 3 **under finite exhaustion** is that for every g the iterates of some F solution visit the F-fixed set infinitely often. Two of those visits then agree. An endomorphism of the fixed set is a special case, even if it is only promised at the finite candidate.
+
+For F = I take P_g = g and t = Θ g. As a control, P_g z = g z (F z) gives identity at K₀ and F at K₀ I. With F ≠ I this meets 1 and 2. But at g = Ω it is an injection with two inert arguments, and a return forces t itself to have an outer application with a zero operator. For instance no F solution for F = λx.I has such a return. Even with two or more F solutions use F x = λu.x u, which fixes all closed abstractions and has **only** answers reaching a binder. Thus having a second solution alone does not make this proposed family work.
+
+For a proposed replay of a fixedness proof, (673) would follow from even one comparison of two **different** powers of the same P_g on an original solution at the two ends of a surviving slot. It must be an actual comparison on that solution. It does not follow from equality of enclosing contexts without cancellation. If a family of identity changes were required to obey a power law openly as in §4, or just on a single prescribed label, §236 already precludes the switch. Varying the genuine solution freely is where the finiteness assumption enters. No construction here validates 3 for every F with two answers.
+
+### 237.2 A uniform stronger conclusion
+
+Under the unconditional hypotheses 1–3, membership in N on the genuine fixed solutions of F is complete for c.e. predicates by many-one reduction. In particular we need no advice about which proposed solutions belong to N in order to get a finite batch with a new one.
+
+Given a program n we construct tₙ effectively, with
+
+    F tₙ = tₙ,                  tₙ ∈ N    iff    n halts.                    (674)
+
+Use a wait g whose text is available to its own procedure. Produce P_g, then find a witness t,m,r of (673) with F t = t. This is a positive search by 3. Use a fixed deterministic ordering. On a given text the answer can be reproduced without making any further test. The answer t on this text will be tₙ. Apply E to a proof at H = λz.P_gʳ z and X = P_gᵐ t as in §234.
+
+* If E accepts, command d. This is impossible by (344) and the power test in §234.
+* Otherwise start two searches. If n halts, command c. On finding t in N, use the decision of §236 from (673) to ask whether P_g = I. Command d on yes and c on no. Resolve simultaneous successes in any fixed order, with just one command.
+
+The membership branch cannot issue a command, by the correctness of that decision and 2. Hence if n halts, g = c and the negative E proof is a witness of t in N, since H = I and X = t. If n does not halt, t cannot be in N, since otherwise the membership search and decision would finish. This proves (674). The first search terminates even on a permanent wait. It provides the genuine term independently of which command will occur. Only the numerical index self-reference is used, not quotation within F.
+
+### 237.3 Three actual candidates suffice against any proposed pair
+
+Given k proposed terms a₁,…,aₖ, even with repetitions, use (674) with k+1 program fixed points n₀,…,nₖ. Program nᵢ waits for evidence of membership in N on **i distinct slots** of the list. For i = 0 proceed immediately. Freeze those slots, resolving ties by index. Then halt just on a proof that t_{nᵢ} equals an entry outside the frozen slots. This is effective uniformly by (674) and the numerical recursion theorem.
+
+Take i to be the actual number of slots in N. The frozen slots for this program are exactly those in N. A hit would imply t_{nᵢ} is both in N by (674) and outside N by the proved match. Thus this program never halts. Its term is outside N by (674), so it cannot equal a frozen entry either. Consequently the k+1 computed F-fixed terms include one outside the entire list. They can all be supplied with fixedness proofs.
+
+For exactly two proposed answers this gives three candidates, with at least one genuine new class. If the count of their N memberships is known, the specified index already gives an individually new answer. This last construction needs 3 on **all** inputs, not merely an implication from a hypothetical finite count. A [temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) verifies the finite escape argument from the rule for the ranks and (674). It does not construct the numerical program fixed points.
