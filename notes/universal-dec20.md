@@ -62,8 +62,11 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§162–164](#162-a-missed-state-at-ω-with-a-normal-one-state-update) answer the state question in (473). Even a state with the same width, phase and projected letters as a choice can be missed by every computable invariant choice. Varying the update can still force the choice label on its code.
 * [§§165–167](#165-an-entire-recognized-fixed-set-at-ω) give a second normal update. At Ω a bit on the entire promise of fixed pairs recognizes an exact copy of any prescribed fixed set. Every choice misses it. A different word makes every coded answer a choice value.
 * [§§168–169](#168-exactly-two-and-eliminating-spurious-fixed-codes) give the two singleton bits at Ω under an exact two and reflect fixedness on raw inputs. A common closed test distinguishing two original solutions by region membership would produce infinitely many genuine solutions.
+* [§§170–172](#170-closing-the-marker-feedback-on-a-state) force extra solutions from one form of state feedback and constrain any operator fixing a missed code.
+* [§§173–176](#173-protecting-two-different-payloads-at-the-same-word) protect two payloads with the same word and tag. Any operator fixing both final codes is a power of Ω on an open input. Even before coding, fixing both states forces infinitely many fixed states.
+* [§§177–179](#177-two-names-supplied-in-advance) give two distinct names with individual singleton tests but no uniform extension to one more state. A uniform return to the original row would force a third genuine solution.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-two auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -8997,7 +9000,7 @@ Find by search
 
     X →* U,            X →* G′ U,            G →* G′,           U →* Z ←* G² U.
 
-These exist at a zero G by joining X to G X and using U = X. Use the history bound of [§133.1](#1331-bounding-the-depth) with m = 1. In detail let h ≥ 1 bound the sizes of contracted binder histories on U →* Z, counting nested brackets and their contents. Let b be the maximum right depth among terms reached from U by at most 2h individual contractions. Search through depth b **inclusive**, starting at U. At a current spelling T = X find a factored head prefix to P₀ Q₀ where P₀ reduces to a reduct of G and Q₀ = X. This exists by joining to G X and exact weak head factorization. Record every **whole** redex
+Join X to G X. Since G is a zero, its application survives and the common term is G′ U for some U reached from X. Thus U is β-equal to X, giving the last join. It need not be the literal original spelling. Use the history bound of [§133.1](#1331-bounding-the-depth) with m = 1. In detail let h ≥ 1 bound the sizes of contracted binder histories on U →* Z, counting nested brackets and their contents. Let b be the maximum right depth among terms reached from U by at most 2h individual contractions. Search through depth b **inclusive**, starting at U. At a current spelling T = X find a factored head prefix to P₀ Q₀ where P₀ reduces to a reduct of G and Q₀ = X. This exists by joining to G X and exact weak head factorization. Record every **whole** redex
 
     (λd.N) Q                                                              (491)
 
@@ -9146,3 +9149,380 @@ At u the first expression gives w₁. Every reduct of w₁ consists of cells wit
 The same proof works on a finite table. In particular one may ask finitely many adaptive questions of type (486), use recovered payloads in subsequent closed computations and branch on the answers. The queries must be promised where asked. Under a collision, induction along one finite transcript gives the same transcript everywhere on the table. This result is about branching on region membership. It does not cover arbitrary analyses of the **syntax** returned by the inverse.
 
 **Consequence for two classes.** If the exhaustive pair really exists, every such common program producing a pair in P on each input must either miss the chosen region twice or hit it twice. In the latter case its two payloads, if different, are genuine target solutions produced from the source by a common term. For T = F, even the identity gives distinct payloads by using J₁ directly. An external race on them then distinguishes the inputs, but that program has only been promised fixed inputs of this F. It does not answer arbitrary pairs in P. Conversely the universal code (499) is promised everywhere on P, but recovering its payload just restores the original question. No third fixed class of F follows from the count of marked answers at Ω.
+
+## 170. Closing the marker feedback on a state
+
+The last test restricted what a program could observe at two already known solutions. A different approach is to **make the feedback equation itself select just the marked state**. Here a single fixed state in the proposed form forces genuine additional solutions. In fact there are disjoint cycles of every positive length. No second successful test of the feedback is needed. The guard being observed is important in this result.
+
+Write α = Ω I, P z = [α]z using the cell notation of §162. In §§170–171 use P for this unary constructor. Let W be the class of terms w with
+
+    for every n ≥ 0 there is a closed t with w = Pⁿ t.
+
+Use β classes. W contains all solutions of positive powers of P, including the two words of (490). It also includes streams given only with arbitrary finite prefixes. Throughout this section the word tested by the program can have any spelling.
+
+### 170.1 How far a test can go
+
+Suppose L(w) = α for some w in W. Here L is any open expression in one input, with other terms fixed. Then
+
+    L(Pⁿ z) = α at a free z, for every sufficiently large n.               (500)
+
+If one has a reduction of L(w) to α in p parallel rounds, n = p+1 already suffices. Existence of the reduction follows from confluence since α has only stationary steps. The same works for Ω.
+
+Indeed w reduces to Pⁿ t′ for some t′. The cells cannot contract and the letters only stutter. Project the p rounds across that path in the input, by the [parallel rectangle](../formal/FrontierResearch/Directed/Budget.lean#L47). The result is a path of p rounds from L(Pⁿ t′) to α. Track the t′ installed in each of these prefixes. After i rounds every surviving copy is still inside at least n−i consecutive cells of the prefix. In a parallel round a cell can be opened only if already in operator position at the start of the round. The next one is an operand under a rigid binder and cannot open in that round. A substitution from outside the closed block can duplicate or erase it. Reduction underneath the block can act in the tail independently, with the remaining cells intact. This proves the assertion by induction, including arbitrary simultaneous inside steps. The last endpoint α has no such cell. Replace the tails by free z on this path, ignoring internal steps and replaying exterior ones. No marked tail could ever have been used as a binder. This proves (500), and in particular L has the same value throughout W.
+
+One can also use any target E whose reducts have a common finite bound c on consecutive P cells, if one has a p-round reduction to E. Take n > p+c and use the projected reduct of E. This statement concerns actual occurrences anywhere in a reduct, including inside operands and under binders. A bound on the leading prefix alone would be insufficient.
+
+### 170.2 Applying it to the update
+
+Use s(w) = sᵣ(w,x) from (489) with r interpreting T and x any closed parameter. No equation on x is assumed. Suppose a closed H has the following action on all w in W, with M any common closed program.
+
+    H(s(w)) = sᵣ([α,M w]w,T x).                                         (501)
+
+For instance take H(t) = U_{q(t)}(t) of (487) with an arbitrary closed q. Then M w = q(s(w)) I. More generally the letter may be computed from the word, state, its code or other terms built from w. The action is required only on the indicated inputs.
+
+If **one** s(w) with w in W is fixed by H, comparison gives T x = x and M w = α. The latter follows from the second letter of w. By (500) we now have on all W
+
+    H(s(u)) = s(P² u).                                                    (502)
+
+An eventually fixed input alone would not justify the premise. If an iterate leaves the displayed set of states, (501) imposes no condition there. One needs the actual fixed hit.
+
+By [Splitting heads §6](splitting-heads.md#6-what-no-choice-of-letters-can-remove) applied to P², for each m ≥ 1 there is a closed injection of all closed classes into disjoint cycles of least period m in W. Equations (489) and (502) and the projections of s give such an injection at H. In particular with m = 1 these are genuine H solutions. For the special feedback H(t) = U_{q(t)}(t) there is independently a head argument for infinitude by C002. The stronger point here is that the entire prescribed tag and payload survive, even if the feedback has only the restricted action (501). One cannot extract two states simply by requiring the distinguished repeated letter at a fixed point of this feedback.
+
+## 171. A return test on one word and one control
+
+There is a way to use (502) with a proposed return to the original F. Knowing the dynamics of the auxiliary states does not exclude collapse of their images.
+
+**Reading one word.** Suppose a closed L has L(w₁) = w₁. Then for some n ≥ 0 one of the following holds openly, with j ≥ 0 in the second case.
+
+    L(Pⁿ z) = w₁,                     L(Pⁿ z) = Pʲ z.                     (503)
+
+Use the displayed w₁ = D D. Follow a reduction to a common reduct Pᵈ w₁. Track all supplied copies of D D. A step at a marked copy either stutters in a letter, or opens D D to a cell and marks the terminal D D inside it. Exterior steps may erase or duplicate the calls. No marked root can provide a binder without first opening. At the endpoint the only possible surviving mark is the final D D itself, since neither the letters nor the two halves contain such an application. Give the initial calls generation zero and advance the generation on opening. Read a surviving generation h back as Pⁿ⁻ʰ z, choosing n larger than every generation used. This replays at each opening by construction. Thus the endpoint gives w₁ when there is no mark, and Pᵈ(Pⁿ⁻ʰ z) otherwise, as claimed.
+
+The first alternative is constant on W. The second acts on the periodic part of P as the shift by j−n, since P is invertible there, with inverse the second projection. In particular it fixes every P-fixed word. The alternatives are exclusive and decidable on this promise by seeking the two positive proofs. To rule out the first alternative it suffices to show L(u) ≠ w₁ at **one** u in W, for instance by a different known width. There is no need to test that L returns u.
+
+**Transfer.** Let D′,R′ be closed. Assume (501) with a single fixed hit as above and suppose
+
+    F(D′(s(u))) = D′(H(s(u)))       for u periodic under P,
+    R′(D′(s(w₁))) = w₁,            R′(D′(s(v))) ≠ w₁ for one v in W.       (504)
+
+Then the original F has closed injections into disjoint cycles of every least period, including its fixed classes. Indeed apply (503) to L(u) = R′(D′(s(u))). The second alternative holds. It is injective on the whole periodic part of P. Thus D′ composed with s reflects equality on that part, and the first line of (504) carries (502) point by point. The target period is exactly the P² period, and two cycles cannot meet. For just infinitude at period one the first line need only hold on P-fixed words.
+
+This transfer uses a readback from a **state**. Working instead with a zero code as the only input can prevent even the two tests of (504). Indeed J₁(x) is a zero distinct from Ω and α. If L(J₁(x)) = w₁, no copy of that zero can occur in any reduct Pᵈ w₁. Replaying a join shows L(z) = w₁ openly. This precludes the second test at any other code. It does not preclude the numerical inverse of (486).
+
+## 172. One hit at a zero code constrains the whole return map
+
+A closed program need not explicitly read the word. It might fix just the intended codes by acting on them directly. The following test concerns an arbitrary such program. It uses the [single-anchor argument](one-zero-anchor.md#2-a-single-anchor) with a stored argument. The extra issue here is what can survive inside the state.
+
+Keep the constructions (487)–(490) with r interpreting T, and x fixed by T. Let X = J₁(x). Suppose a closed G fixes X. Then at a **free** z at least one of the following holds.
+
+    G z = Ωᵏ z        for some k ≥ 0,
+    G z = Ωᵏ J₁(R z)  for some k ≥ 0 and a closed R with R X = x.          (505)
+
+The first line includes k = 0. No assertion identifying G by η is made. In the second line every G-fixed class that is Ω-fixed belongs to (486) for this r. Thus if G fixes X and **any** Ω-fixed answer outside that region it has the first action and in particular fixes **every** Ω-fixed answer. This includes the case where the second input is J₂(x), with the very same payload. This is stronger than saying that this G has infinite count.
+
+### 172.1 Proof
+
+Join G X to the literal code for X, completing any partial supplies on the code side. There is a reduction on the first side to a shape as in (482) with the driver of (487). Its W(B_Ω) is equal to sᵣ(w₁,x) by actual stationarity of the given state. Mark only X supplied to G. This is a closed zero. It differs from Ω and α by cancellation in X = Ω X, since neither of them is Ω-fixed. On the displayed path a mark may supply no binder. It cannot fit in a guard, a rigid variable spine or B_Ω. It may cover a whole suffix including the terminal. In this case restoring z gives exactly the first line of (505).
+
+Otherwise the marks can only be in the loose W of the left half. Restore z, open that half and install B_Ω. This gives G z = Ωᵏ C_Ω(A(z)) with A(X) = sᵣ(w₁,x). This includes the case of no remaining marks. Now join A(X) to this last state, marking X anew. At the endpoint the tag data and the other normal code are unchanged. The word only expands to Pᵈ w₁. Its only closed zero subterms are Ω and α. Outside the payload the other required parts are binders and rigid variable spines. Hence all surviving marks are inside the payload. This field was closed as a subterm on the state side of the join. Replacing closed marks there by z introduces no dependence on surrounding local names. Therefore A(z) = sᵣ(w₁,R z) openly with R X = x. This proves (505).
+
+For a second Ω-fixed Y fixed by G in the second alternative, cancel k applications to obtain Y = J₁(R Y). By (488) and (489) the forward orbit of R Y under T settles to a fixed y, with Y = J₁(y). Thus it really is in the indicated region. The first alternative cannot send every input to the second shape. At z = I an Ω-prefix ending in I cannot agree with an Ω-prefix ending in a code. Strip the common layers, and if necessary open the code further until the I would have to be a zero. The two alternatives are therefore exclusive. They can be distinguished under the stated promise by searching the positive proofs in (505).
+
+### 172.2 Two answers with the same word
+
+For a finite nonempty family xᵢ of T-fixed classes the following are equivalent.
+
+* There is a closed G fixing all J₁(xᵢ) whose action at a variable is not any Ωᵏ z.
+* There is a single closed R with R(J₁(xᵢ)) = xᵢ for all i.
+
+For necessity take the second line of (505) at the first input. As in §172.1 for each i the orbit Tⁿ(R(J₁(xᵢ))) settles to xᵢ, using uniqueness of the recovered fixed state. Replace R by Tᴺ after R at the maximum of these finitely many times. For sufficiency use G z = J₁(R z), which fixes the required inputs. Its action cannot be an Ω power by the same test at I.
+
+There is also an exact count test for the G supplied by (505), without any assumption that other solutions are Ω-fixed. Put A = λz.Ωᵏ J₁(z). The maps A and R induce inverse bijections of S(R ∘ A) and S(G), by the two fixed equations. If T is injective then R(J₁(xᵢ)) = xᵢ already by cancellation. If T is the identity operator then every value of A is Ω-fixed. Neither assertion requires that R ∘ A produce solutions of T on all inputs.
+
+Thus in the exact two case at T, selecting the two J₁ answers by a new operator with no other solutions would require a common closed inverse on the two codes. The numerical inverse provided by (486) is insufficient. Conversely a common closed inverse by itself makes G keep those two, with no bound on its other fixed classes. The count test leaves the equation R(A z) = z on **all** other closed z to be excluded.
+
+## 173. Protecting two different payloads at the same word
+
+The last obstacle in §172.2 was a possible common inverse on just two hidden payloads. We can choose the coding so that **no such inverse exists**. We obtain a further conclusion even about unrelated closed programs. The construction is at the same Ω and uses (487) for its outer update.
+
+**Theorem for review.** Given a closed F and a computably enumerable list of pairs of inequivalent closed classes, we can construct a closed map Z on raw terms, injective on S(F), with the following properties. Use ≠₀ for a pair in the list up to β, in either order. The list needs no completeness property. In particular we may use the single known inequality a ≠ b between solutions, or all different pairs from a given finite exhaustive list.
+
+1. The pairs (Ω,Z(x)) with F x = x form a recognized subset of the full fixed-pair promise of §15. There is a numerical inverse there, up to β. Every computable invariant choice misses all these answers. All of them use **the same** word w₁ and the same tag in (490).
+2. On tuples of Z values, even at arbitrary raw inputs, no closed program takes two values different by ≠₀.
+3. Suppose a closed n-argument program H, on two tuples of Z values at F solutions, has outputs Z(a), Z(b) with F a = a, F b = b and a ≠₀ b. Then at independent free variables
+
+       H z₁ … zₙ = Ωᵏ zᵢ         for one i and some k ≥ 0.                 (506)
+
+   In particular **every** closed operator fixing those two codes fixes all of S(Ω). This includes any operator having both as periodic points, even if originally promised different periods.
+
+At exact two this allows either singleton bit on P and arbitrary numerical tables on the two codes. Every nonconstant closed table with values in those codes must be a projection. No finite count for F is assumed in the theorem. Part 2 is useful also when trying to return to the original row. Part 3 says that trying to impose the two encoded answers themselves as an exact fixed set is impossible. We give the construction and proofs through §175.
+
+### 173.1 An inner code at a waiting zero
+
+Use the **original** Eᵣ(t) from (378) with a fixed tree for F, so Eᵣ(t) Eᵣ(t) = Eᵣ(F t). The notation in this section distinguishes the inner code X from the outer code O. Define for a closed p
+
+    Dₚ = λt d.p (d (t t) d),            Mₚ(t) = Dₚ t Dₚ,
+    Xₚ(x) = Mₚ(Eᵣ(x)).
+    Mₚ(t) = p(Mₚ(t t)),                Xₚ(x) = p(Xₚ(F x)).                (507)
+
+Choose p as the stage W₀ of [§134.1](#1341-program-and-permanence), with **no** additional operands, returning λz.I on a stop. Its program searches for a closed program L of any finite positive arity, two tuples of closed inputs of that arity and a listed pair c ≠₀ d with
+
+    L(Xₚ(u₁),…,Xₚ(uₙ)) = c,              L(Xₚ(v₁),…,Xₚ(vₙ)) = d.           (508)
+
+Here parentheses with commas denote curried application. These are positive searches on syntax using finite proofs. The stage program obtains its own finite text by [ordinary program self-reference](equivariant-numberings.md#1-setting). More explicitly, from a program index e compile W₀ testing bounded halting of e. A search program given e can print this finite term and enumerate (508) with it. Take an index with that halting behaviour on its own index. No source quotation inside an arbitrary λ-term is needed.
+
+If the search succeeds, p = λz.I. Every Xₚ(t) then equals I, including on raw t. Congruence would give c = d for a listed pair, impossible. Hence the search never succeeds. In particular no claimed inequality is inferred by a failed bounded computation. We have proved absence of (508) by the response it would force.
+
+### 173.2 The three features of p
+
+* It is a zero, with the stages Wⱼ cofinal among its reducts. Its class contains no application with a zero operator. Indeed such an application could not reach a stage, whose immediate operator has a binder reduct. Each stage has no proper closed zero. The only possible proper terms containing its one redex outside the normal parts are D D and D D P in the notation of §134. Both reach a binder. In particular p differs from Ω, which only stutters and cannot reach one of these stages.
+* If L diverges in open weak head evaluation and Lσ = p at any filling, then L = p openly. Join to a stage and lift as in §134.3. **Every nonempty mask** of a stage reaches a free head here. The two traversals of §134.2 demand all the data, the numeral and the handlers. The extra controller scans use both final parameter sites for the data and the numeral. The final site for passing the driver is used on continuing. To cover damage in the second copy of the driver, use the next activation, including its own continuation. Both continuations exist because there is no stop. Thus any first demanded masked position would give a free head, with any remaining arguments. There are no undemanded sites. The lift must therefore be an intact stage. The last conclusion would be unjustified for a wait that might stop on the very next activation.
+* For **all** closed s,t, with Δ(t) = t t,
+
+       Mₚ(s) = Mₚ(t)    iff    Δⁱ(s) = Δⁱ(t) for some i ≥ 0.             (509)
+
+  This is the proof of (488) with p as guard, using only permanence of a zero operator and its cancellation. Every copy of the guard may reduce independently. Exact stationarity of its syntax is unnecessary. Hence Xₚ(x) = Xₚ(y) iff Fⁱ x = Fⁱ y for some i ≥ 0. Also Mₚ(s) is p-fixed exactly when the Δ-orbit of s settles to a fixed point. At fixed x the inner Xₚ(x) is a zero different from p, because it reduces to an application with zero operator.
+
+In what follows abbreviate Xₚ by X. Fix a tree for the term p. Use **that** tree for the outer construction (487)–(490). Write
+
+    O(t) = J₁(t) with T = p,                       Z(x) = O(X(x)).        (510)
+
+Thus O maps the p-fixed classes injectively into the Ω-fixed classes. X maps the F-fixed classes injectively into the p-fixed classes. To prove part 2 simply precompose a proposed program with O in all slots of (508). The test was on *all* closed programs, so O can depend on p. We did not have to decide in advance which program would be applied.
+
+## 174. Recognizing the inner image
+
+To prove part 1, (486) first gives a decision on P for the whole O image of S(p), including a computable inverse. It remains to decide, on the **single** p-fixed row, which classes are X(x) with F x = x. The spelling of p is known. The following gives the details because p is now divergent without a stationary reduction.
+
+### 174.1 Locating the right driver
+
+Run the searches of §§166.1–166.3 with G = p and the input Y = p Y in place of X there. Search positively for the proposed image with a fixed payload. On negative inputs use the finite list and reject every candidate as before, with the changes below.
+
+For the depth bound use one-state displays with every displayed guard a closed term equal to p, the right half equal in shape to Dₚ with such a guard, and the left entry loose. They exist at every desired positive input by confluence. They are stable on completing pending supplies. Both the depth argument and the listing argument carry over. More precisely, the two extra applications on the p² arm persist. When stripping them their left subterms are closed and equal to p. The remaining term is a display reachable from the first U. Through the old operand argument a step at the given terminal is still the opening. Other steps inside the right half can change only its closed guard. Such changes do not affect either binder history. On the final right-binder path in the additive comparison the only new layer per opening still contributes one edge. The shifted intervals at the intact operand differ in start by one as before. In the list descent the final head prefix is found by comparison to p Y, using the zero left factor. Thus on a positive input the list includes a whole redex with
+
+    N →* p₁(d W₀(d) d),                  Q →* λt e.p₂(e (t t) e)
+
+where p₁,p₂ equal p. These targets suffice. We never search for **negative** membership of a guard in the class of p.
+
+Rules 1–3 of §166.2 use only that the guard cannot supply a binder and that the driver still has a binder after one supply. They give (493)–(494) at a candidate never rejected, with p in place of G. In particular the provisional L′ diverges openly and takes value p at the first filling. By §173.2 it equals p openly. This replaces the recovery of Ω from the marked letter. At a desired candidate these shapes and V′(t,e) = t t are forced as before, by joining the children separately and comparing variable spines. The settled state at such a candidate equals Eᵣ(x) by (509).
+
+### 174.2 Checking the inner update
+
+At the fixed pair (λt.V′(t,Q),s) of (494) now require answer **one** in §15. The reason is the single operand in t t. This forces s to have a binder and V′(t,e) to reach t with one operand T(t,e). Indeed the other possible variable e after filling gives either a binder or a zero. Require a head v with three operands under the first binder of s. Require T to give bare t openly. Both requests terminate by the same demands as (495), this time with no final m. Thus Q = Dₚ and s s = s. Apply §125.2 to (δ,s), requiring the original tag for F. This gives s = Eᵣ(x) with F x = x.
+
+Consequently any never-rejected candidate forces exactly the positive predicate. The guaranteed candidate on an actual positive input escapes every rejection. The same dovetailing gives a decision on all p-fixed spellings. Positive proof search supplies x uniquely up to β on this subset. This proves part 1, including the miss by restriction of the outer test. The negative test does not require an algorithm deciding that p never stops.
+
+## 175. Every nonconstant closed table is a projection
+
+### 175.1 Two inner hits
+
+Take a closed n-argument L. Suppose that at two tuples of inner answers X(uᵢ) and X(vᵢ), with all uᵢ,vᵢ F-fixed, the outputs are X(a), X(b) with a,b F-fixed and a ≠₀ b. Then
+
+    L z₁ … zₙ = pʰ zᵢ openly, for some h ≥ 0 and i.                        (511)
+
+Indeed mark the first tuple of zero inputs independently in a join to X(a). At the output open to a ready pair and advance all guard sites to stages. No mark can fit in a stage. Proper closed subterms there are binder-capable, and a whole stage would give X(uᵢ) = p. A mark on a whole suffix gives (511). Otherwise, as in §172.1, replay at independent variables and open the left half, giving
+
+    L(z) = pʰ Mₚ(A(z)),                     A(X(u)) = Eᵣ(a).
+
+Here z denotes the tuple, X(u) the tuple with components X(uᵢ). Lift a join to this last state in turn. Its fixed part is normal, with only the final closed payload loose. Thus for one closed n-argument R
+
+    L(z) = pʰ X(R(z)),                      R(X(u)) = a.
+
+At the second tuple cancel pʰ since X(b) is fixed. Now (509) gives Fⁿ′(R(X(v))) = b for some n′ ≥ 0. The very same power after R gives a at X(u). This is (508), impossible. This proof works also if one has used the same input class at several independently supplied positions.
+
+### 175.2 Two outer hits
+
+Suppose H has the two outputs in part 3 of §173. On the first tuple lift through the Ω guards exactly as in §172.1, with all entries marked separately. Each is a zero distinct from Ω and α. The sole surviving suffix case gives (506). Otherwise there is a closed n-argument R such that
+
+    H(z) = Ωᵏ O(R(z)),                      R(Z(u)) = X(a).
+
+The other output gives pᴺ(R(Z(v))) = X(b) for some N ≥ 0, by cancellation and (488) with T = p. Therefore the following program gives the two inner outputs of §175.1.
+
+    L(t) = pᴺ(R(O(t₁),…,O(tₙ))).
+
+By (511) it must equal pʰ tᵢ openly. This is impossible. In the proposed open equality every occurrence of tᵢ on the left comes from the marked O(tᵢ), which can never supply a binder. Join to the right, advancing p factors to stages. At least one mark must survive over the bare tᵢ there. This can only be the leaf tᵢ itself or an entire suffix ending there. The former cannot equal a term with a permanent Ω application. In the latter the left operator of the suffix is p up to β. As the marked term equals Ω applied to a term and both guards are zeros, comparison would force p = Ω. This proves (506). In particular we needed the **open** conclusion of (511), rather than a table calculation.
+
+### 175.3 Powers cannot evade the test
+
+If a closed unary G has Z(a) and Z(b) as periodic points, apply (506) to a common positive power m to get Gᵐ z = Ωᵏ z. In fact
+
+    G z = Ωʲ z openly,                       k = m j.                     (512)
+
+Here is a proof also tested in [temporary Lean](../reviews/universal-dec20.md#targeted-lean-questions). Put A = G z and B = Gᵐ⁻¹ z. No reduct of B is a binder. Substitution of G z for z would give a binder reduct of Gᵐ z, impossible by confluence with the stationary Ωᵏ z. Write d for complete development. For every i,
+
+    dⁱ(A[z := B]) = (dⁱ A)[z := dⁱ B]      literally, up to renaming.
+
+Indeed a substitution by terms that are not syntactically binders creates no new **immediate** redex. The one-round calculation follows by induction on the term, commuting substitutions at a contracted root. Iterate since each dⁱ B still cannot be a binder.
+
+Some left side is literally Ωᵏ z by confluence and cofinality of complete developments. For a literal U[z := V] = Ωᵏ z, with just this one free name, V must contain z. Thus the substitution site lies on the right branch ending at z and cannot occur in any Ω. It follows that U = Ωʲ z and V = Ωᵏ⁻ʲ z for some j ≤ k. Apply this to U = dⁱ A, then iterate G z →* Ωʲ z and compare the two stationary outcomes to prove (512).
+
+A positive eventual repetition **without** return to the original input would not justify this argument. For example the constant map with value I has immediate settlement from both inputs.
+
+### 175.4 Sharpness and the gap at the original operator
+
+At each arity all coordinate projections are available, as are constant tables. Every map x ↦ Ωʲ x fixes both codes and all of S(Ω), which already contains O(Xₚ(u)) at the marked fixed payloads. Independently S(Ω) is infinite, for instance by (490) at the identity donor. The same restriction applies to simultaneous equations on a tuple of codes whenever a given coordinate must take two listed different coded values. Its right side is a power of Ω on one coordinate. If this happens for every coordinate then **all constant tuples of Ω-fixed values** solve the simultaneous equations.
+
+For a proposed exact S(F) = {a,b} choose the list consisting of the one difference. Under this hypothesis **every closed program** sending the two coded inputs to genuine F-solutions takes the same value at both, by part 2. This only requires actual fixedness at the two tests. The numerical inverse on the recognized region gives a return taking different values. It cannot be implemented by a closed program even on those two inputs. Conversely if one can arrange a closed program giving two different genuine F-solutions on these two codes, at least one lies outside {a,b}. For a larger finite known list protect all its differences. Repeating a successful construction for each enlarged list would give unboundedly many classes. There is no assumption that one can decide which returned value was new.
+
+The obstruction arises even inside one tree and one word at Ω. Recovery of the old payload by numerical comparison is consistent with the very strong restriction (506) on closed operations. The two-class problem still needs a reason for actual F-solutions to admit the return, or another way of turning the numerical distinction into an extra fixed class of F.
+
+## 176. States before the final coding
+
+Use the construction of §173. Write S(t) = sᵣ(w₁,t) for the tree interpreting p, so O(t) = C_Ω(S(t)). Use S with a term argument here for this state constructor and write out the fixed-set conditions explicitly.
+
+### 176.1 Direct two-state test
+
+The obstruction already occurs at **states** of (473). Suppose H on two n-tuples of S(X(u)) at F-fixed u takes the values S(X(a)) and S(X(b)) with F a = a, F b = b and a ≠₀ b. Then at independent variables zᵢ
+
+    H(S(z₁),…,S(zₙ)) = S(pʰ zᵢ)       for some i and h ≥ 0.             (513)
+
+Indeed mark the X inputs at the first tuple and join to S(X(a)). Each is a p-fixed zero. It cannot equal Ω or Ω I, since a p-fixed value has a reduct with zero left factor p, whereas the two alternatives have respectively a binder and Ω as left factor. In the word w₁ the only closed zero subterms of reducts are Ω and Ω I. As in §172.1 this leaves only the last payload for surviving marks. Lift to get the same expression as (513) with S(R(z)) on the right, and R(X(u)) = X(a). At the other tuple the payload projection gives R(X(v)) = X(b). Apply (511) to R.
+
+Consequently any closed operator fixing the two states fixes **every** S(t) with p t = t. There are infinitely many such t. For example take Mₚ(Eₛ(y)) for s interpreting the identity and arbitrary closed y, using (509) and (379). Every S(t) here is fixed by the same U_Ω and is missed by every computable invariant choice by §165. If just a common power fixes both states the conclusion applies to that power. The argument for the stronger (512) was on the final zero codes.
+
+Equations (511) and (513) distinguish two possible inputs to a return program. At the states a common closed projection really can recover the inner X values. No program can recover both a and b from those values, by (508). At the final codes even recovery of both inner X values is impossible, by §175.2.
+
+### 176.2 Raw terms
+
+At all closed x,y, including zeros, the final map in (510) satisfies
+
+    Z(x) = Z(y)           iff   Fⁿ x = Fⁿ y for some n ≥ 0,
+    Ωᵐ Z(x) = Z(x)        iff   Fⁿ⁺ᵐ x = Fⁿ x for some n ≥ 0, m > 0.      (514)
+
+Indeed O(t) = Ω(O(p t)). Equality of O values means equality after a common power of p on the payloads. Since p is a zero it cancels, so O itself is injective. For the second line cancel Ωᵐ against the m-step opening, obtaining pᵐ X(x) = X(x). By (507) and cancellation of pᵐ this is equivalent to X(Fᵐ x) = X(x). Use (509) for both assertions. Thus raw inputs that settle late can still give fixed codes.
+
+One may instead apply the whole theorem to the C010 operator H of §168.1, then precompose with its lift l. Include in the protection list both the desired differences c ≠ d and the lifted differences l(c) ≠ l(d), valid by the first projection. This time Z(l(x)) is injective on **all** closed classes and is Ω-fixed exactly at F-fixed x by cancellation of H in (514). Coverage on the recognized region follows from uniqueness of the fixed lift. The two obstructions to closed programs still apply. The conclusion for higher periods concerns H at l(x) unless a further transport law is supplied.
+
+
+## 177. Two names supplied in advance
+
+Here is a stronger uniformity test for [Marked answers §3](marked-answers.md#3-uniform-failure-even-with-a-parameter-and-count-two-guaranteed) and §168. This time **two different exhaustive names for the marked set are supplied**, and each singleton admits a full-promise bit. There need be no uniform way to extend the elementary two-name comparison even to one additional fixed state of the same update at the same Ω.
+
+### 177.1 Statement
+
+Fix V in (487), the tag in (489) interpreting δ, and w₁. There are computable sequences of states Aₑ,Bₑ,Cₑ at this one tag and word. Write a star for their final C_Ω codes. For every integer program index e the following hold.
+
+1. All three are U_Ω-fixed. Their codes are Ω-fixed. Both the states and the codes are missed by the corresponding computable invariant choices. Aₑ ≠ Bₑ always. The designated set consists of **just these two** states, with both names supplied.
+2. Each individual pair (Ω,Aₑ*) and (Ω,Bₑ*) has a singleton bit on P. Each individual state Aₑ and Bₑ has a singleton bit on the U_Ω-fixed promise. In fact Cₑ has these properties too, whether it is one of the designated states or a third.
+3. No partial computable algorithm on (e,t) giving a β-invariant label on **all** U_Ω-fixed t for every e separates Aₑ and Bₑ for every e. No such algorithm separates the codes even on the Ω-fixed row. No such algorithm on P separates the corresponding pairs. The failure holds already if the algorithm must be defined and invariant only at the three named classes in each fibre. Labels may be natural numbers or anything with effective equality.
+4. Every closed operator with both designated codes as periodic points fixes the entire Ω-fixed row. More precisely it acts at a free variable as a power of Ω.
+
+This is unconditional. The Ω row itself is infinite. An algorithm required to separate on just the designated two states can of course race their two proofs. The failure in part 3 is about extension, even with no dependence on the spelling of the index required. There is also no uniform test for membership in the designated set on the three-state promise.
+
+### 177.2 Two independent stops
+
+Take any fixed F with two known distinct fixed answers a,b, each separately recognizable among fixed answers of F. Under exact two we could use the proposed F. For an unconditional example take F = δ, a = Eᵣ(I), b = Eₛ(I) from §125 with r the tree K I and s the tree I (K I). The two different trees both interpret to a constant with unique fixed class I. This proves recognition and distinctness by (379)–(380).
+
+For i = 0,1 construct pᵢ as in §173.1, with two reasons to stop. Its private stop occurs if the e-th partial machine at input e returns i. Interpret any output other than 0 as 1, so at most one private stop occurs. The common stop occurs on either side if a program as in (508) gives a and b on two tuples of **any** of the terms
+
+    Xᵢ(u) = X_{pᵢ}(u),        i = 0,1,        u arbitrary closed.
+
+The inputs can use either guard independently at each position. The same F tree is used for both. Compile the two tests with one self-reference. For example, from a program index d print the two stage terms testing d on arguments 0 and 1. A program with parameter d and input i races the i-th private event against the common search using both printed terms. Apply the parameterized program fixed point to d, leaving e as parameter. All of this is effective in e. The argument will not need to compare two guards that both run forever.
+
+A common stop would force both pᵢ = λz.I and all the compared terms equal to I. This contradicts a ≠ b. Hence the common search never succeeds. At a private stop all Xᵢ(u) equal I for that i. Otherwise pᵢ has all three properties of §173.2. In particular at least one of the two coordinates always retains the difference between a and b.
+
+Define
+
+    Tₑ(q) = ⟨p₀(L q),p₁(R q)⟩,              Qₑ(u,v) = ⟨X₀(u),X₁(v)⟩.
+    Sₑ(u,v) = sᵣ(w₁,E_{ρₑ}(Qₑ(u,v))),       ρₑ a tree for Tₑ,            (515)
+
+where r is the single outer tree for δ and E uses (378). Put Aₑ = Sₑ(a,a), Bₑ = Sₑ(b,b), Cₑ = Sₑ(a,b). Fixedness follows successively from (507), the projections, (378) and (489). Every equality between these states or their codes reflects equality of the two entries of Qₑ by (488) and projection. Besides part 1 we have the exact table
+
+| Computation at e | Coordinates still separating a,b | Cₑ |
+| --- | --- | --- |
+| returns 0 | second | Bₑ |
+| returns 1 | first | Aₑ |
+| diverges | both | different from both |
+
+### 177.3 Individual decisions and the failure of uniform extension
+
+For any **fixed e**, take the true case of the table. On P apply (486) for δ. At the recovered δ-fixed input test for ρₑ by §125. Its payload q is Tₑ-fixed, so is a pair of pᵢ-fixed inputs. At a stopped coordinate there is only I. At a continuing coordinate apply §174 for that pᵢ. On a hit use the given tests for a,b on the recovered F-fixed input. This decides each indicated singleton. At the states use C_Ω first, since (488) reflects equality there. This is a proof by cases **for each e**. In the nonhalting case the continuing search can include the other program. Only the stage properties of the actual nonstopping coordinate are used.
+
+Suppose a single algorithm gives different labels at Aₑ and Bₑ for every e. Program on input e to compare its labels at Cₑ and Aₑ, returning 0 if equal and 1 otherwise. Run at this program's own index. It must return a bit. The first two lines of the table both contradict its answer. The identical argument works at the codes and on P. Even equality on the displayed spellings alone would suffice if it respected the coincidences in the table. A membership test at Cₑ would decide halting on the diagonal.
+
+In particular no computably enumerable collection of algorithms **all total and invariant on the promise** jointly separates every such pair. Otherwise search for the first separation on the two supplied names and use that algorithm also on the third. This consequence would not hold just from having an enumeration of all partial programs, since a spurious separation by an invalid program would end the search.
+
+
+### 177.4 Keeping the obstruction to closed programs
+
+Suppose G fixes Aₑ* and Bₑ*. In (505) only the second alternative needs checking. There R gives back the two δ-fixed states E_{ρₑ}(Qₑ(a,a)) and E_{ρₑ}(Qₑ(b,b)) after some common finite power of δ, by §172.2. Project the last field and choose a continuing coordinate i. This gives a closed program on the two codes with values Xᵢ(a) and Xᵢ(b).
+
+Precompose it with their common code template in (515), replacing each **continuing** Xⱼ entry by a separate variable tⱼ. For a stopped coordinate put the literal I. Denote the resulting open expression by L(t). At the a and b fillings its two outputs are Xᵢ(a) and Xᵢ(b). Apply the proof of (511) to these two tuples. Each marked entry is a zero equal to an application with zero operator. It cannot fit anywhere in a stage of pᵢ, even if its own guard is different. The inner payload case would give both a and b by one program on such tuples, contradicting the common search. Thus L(t) = pᵢʰ tⱼ openly for some continuing j. But every occurrence of tⱼ on the left came through the final Ω code in (515). The last comparison of §175.2 again rules this out. This proves part 4 for fixed inputs. Apply (512) to a common positive power for the stated result.
+
+Using a common search matters. The separate exclusions in (508) would not by themselves exclude a program using both inputs together. No assumption on which nonstopping programs are β-equal is used.
+
+
+## 178. A return criterion with only one additional state
+
+The extension test has a converse useful at the source. It identifies exactly the strength of returning the third state without losing the two given classes. The construction uses the unconditional example in §177.2, independent of the **target** operator F below.
+
+Fix any closed F and a ≠ b with F a = a and F b = b. Write Pᵢ for the set of indices e with private event i in §177.2. The two sets are disjoint and computably enumerable. The following three conditions are equivalent.
+
+1. One partial computable procedure returns a genuine F-fixed term from each of Aₑ,Bₑ,Cₑ, given e and a name for the state. It is defined and respects β on just this promise for every e. It takes Aₑ to a and Bₑ to b. One may equivalently use the three final codes, or their pairs with Ω.
+2. There is a computable sequence zₑ of genuine F-fixed terms satisfying
+
+       e in P₀  implies  zₑ = b,              e in P₁  implies  zₑ = a.    (516)
+
+3. Given two indices for disjoint computably enumerable sets of **spellings**, the first containing every spelling of a and the second every spelling of b, a single effective procedure finds an F-fixed term **in neither set**. It need terminate only on the stated promise. No saturation of the extra parts of the sets is required.
+
+This is effective inseparability with the witness required to be F-fixed. Its conclusion includes a way to construct new solutions, which the bare failure of a Boolean test does not supply. We prove it here without a completeness assumption about the enumeration of any classifiers.
+
+### 178.1 Proof and consequences
+
+Condition 1 gives 2 at Cₑ by the table. Conversely output a,b,zₑ according to the first proof of equality with one of the three supplied terms. All successful answers agree up to β. This conversion works with any of the stated versions of the inputs.
+
+Given 2 and sets U,V as in 3, compute an index e for a program that on its own index searches for zₑ in the two sets. On entry in U return 0 and on entry in V return 1. This uses ordinary program self-reference and the algorithm for the sequence. Either event puts zₑ in the other set by (516), impossible. So zₑ works.
+
+Conversely, an ordinary race between the procedure and the events would be unsound. A result could come before a late event. For given e compile two enumerations U,V that start with all spellings of a,b respectively. Dovetail the procedure on their own indices with the simulation of e. **Only after a result y has been printed**, on event 0 put the single spelling y into U, and on event 1 put y into V. Remember an earlier event. If the procedure never prints, disjointness holds forever and the procedure must print. If it prints and the sets remain disjoint, the answer is F-fixed and outside both, so there was no event. If event 0 occurs, disjointness must therefore fail and y is a spelling of b. Event 1 likewise forces a. This proves 2. Take outputs to be codes in a total numbering of closed terms, using I at malformed codes, so the procedure has no syntactic failure on an off-promise computation.
+
+In fact from 3 we get a computable sequence of pairwise different genuine F-solutions starting with a,b. Keep the second set equal to the class of b. Put into the first set the β-closures of a and all further solutions already found. At each step disjointness holds and 3 returns a new solution. In particular already at the first step this would give a genuine third answer. We do not have to decide inequality of arbitrary F-solutions.
+
+A variant allows outputs only promised to **settle** to fixed points, perhaps with no common bound and no promise about their early values. Search for a fixed iterate. Use the conditions on the final values, also for invariance. A mere repetition of period larger than one has no such consequence.
+
+### 178.2 Why this really needs a uniform return
+
+For every single e there is such a numerical return, even on the whole state promise, by part 2 of §177. Use the individual bit of Bₑ and return b on a hit and a otherwise. The implementation uses one true case of the stopping table. Existence for each e separately does not imply condition 1. At a finite fixed set of F the external comparison with its representatives would work after a uniform return and contradict part 3 of §177. Nor can one require the return to be a closed term just on the two designated inputs and expect this from ordinary numerical recognition. Use §177.2 with the desired difference protected, or also put a,b on its common search list. The search forbids such a program even at one e. For the latter assertion about arbitrary a,b the new search also lists the original donor inequality and the same collapse proves its safety.
+
+There is a useful sufficient form involving **existence on divergent instances only**. Suppose a computably enumerable relation lists candidate returns (e,y), with these requirements.
+
+* On every e with neither event, at least one y is listed and each listed y reaches an F-fixed value.
+* At an event, every certified settled output in the list has the value specified by (516). There need be no output at all.
+
+Race all positive settlement checks with the two events, taking the event value immediately if first. This gives 2. Only the soundness implication is required on computations that stop. It concerns a return **already certified** even if the event comes later. For example, a c.e. list of partial procedures invariant on their defined inputs can use a certificate of the two endpoint values and all three settlements. If a third input later coincides with an endpoint, equality of those two settled values must follow. This is different from assuming that an arbitrarily indexed program will behave correctly because its first three outputs seem reasonable.
+
+
+## 179. Varying the endpoints and using only positive evidence
+
+There is a second test which does not require the two returned classes to be known, fixed across the inputs, or certifiably different. Here a uniform return is needed. The comparison with [Choice orbits §6](choice-orbits.md#6-when-the-alternatives-are-recognizable) concerns which part of the proof needs a positive certificate. We use only positive **equalities** in the diagonal command.
+
+### 179.1 Finite diagrams at one fixed update
+
+For a fixed m ≥ 2 choose any distinct bit strings v₁,…,vₘ of length d with v₁ all zero and v₂ all one. It suffices to take the least d with 2ᵈ ≥ m. Given a program e let its single possible event choose a position i, taking its answer on e modulo d if it halts. Make d coordinates as in §177.2, stopping **every coordinate except i** at that event. A common stop still checks for a pair of different protected outputs on arbitrary tuples from any of the coordinates. As before this stop cannot occur.
+
+Use Church d-tuples with their projections instead of pairs, and the same outside δ tree. Use Xⱼ(a) in coordinate j at a zero bit, Xⱼ(b) at a one bit, with the unconditional donor in §177.2. Denote the states by tₗ(e) and the two endpoints by t₁,t₂. The finite tuple version of (515) gives U_Ω-fixed states at the same outer tag and word, and Ω-fixed codes. If there is no event, all m are different. At event i,
+
+    tₗ = t₁ if vₗ(i) = 0,              tₗ = t₂ if vₗ(i) = 1.             (517)
+
+The endpoints are different in all cases. These assertions hold also for their final codes. The individual singleton bits and the restriction on a closed operator with two different designated periodic codes carry over verbatim. Indeed choose a coordinate where the two **actual** outputs differ. This is a continuing coordinate and the common search includes all the others.
+
+More generally, any computably enumerable equivalence relation on a **given finite list** can be realized exactly, uniformly in its enumeration. Take a coordinate for every cut of the list into two nonempty parts. Stop that coordinate on the first enumerated identification across the cut, using the same two payloads for the sides. Equal vertices agree in every surviving cut. Different classes are separated by a cut that survives, for example their separation by one whole class against its complement. If all classes coincide all coordinates may stop. The trivial list of one needs only a constant name. This assertion makes no uniform claim about which vertices are different.
+
+### 179.2 The diagonal
+
+Suppose, for this fixed m and a closed target F, a **single** algorithm on e supplies m closed terms yₗ, with the following properties. They need hold only for the chosen spellings at this e.
+
+* If the event never occurs, each yₗ eventually reaches an F-fixed point.
+* If event i occurs, then **whenever** all m terms have already been supplied and have F-fixed iterates, their settled values respect (517), and the two endpoint values are different.
+
+The first line includes supplying the terms. The algorithm may be partial on event inputs. “Already” here refers to a finite certificate, with no withdrawal on a later event. It suffices to require the second implication whenever the certificates exist. For example a return algorithm that respects equality and separates the endpoints everywhere meets these requirements. No distinctness at all was assumed in the first line.
+
+**Then F has at least m distinct closed fixed classes**, and m such terms can be computed given the algorithm. Program on its own index e to wait for all m outputs and their settlement proofs, yielding F-fixed zₗ. Wait next for any equality zₗ = zₖ at different indices. Return a position i where the two strings differ. This would give (517) and opposite endpoint values for those very terms, impossible. Therefore there is no event. The first line guarantees the outputs and proofs. The final wait never succeeds, so these m actual solutions are pairwise different.
+
+At m = 3 this forces a third F-fixed class even when **neither** endpoint image was specified and the extra state gets no prescribed action on a divergent instance. Unbounded m would rule out every nontrivial finite count. Uniformity across m is not needed for this implication. In fact one could require only k+1 such vertices for a proposed count k. For a fixed finite target list of k distinct solutions there is no algorithm as above if the list exhausts all solutions. The failed implication is existence of such an algorithm from the mere fact of two solutions.
+
+### 179.3 Sharp check on period
+
+If the first line gives just eventual repetition, and the second applies to entries into cycles and requires opposite endpoint **cycles** to be disjoint, the same search can test for intersection of two forward orbits after the repetition proofs arrive. It gives m disjoint cycles. It does not show that they consist of fixed points. With the second line as originally written even this inference is invalid. For instance the operator interchanging the two projections of a pair lets the algorithm print ⟨I,K⟩ in every slot. It always repeats and never settles, making that second implication vacuous.
+
+Thus there are two concrete ways of breaking the return rule. Numerical recognition of the individual marked states has the wrong uniformity. Positive period has the wrong fixedness guarantee. These examples do not use a finite nontrivial target.
+
+**Next test for #152.** At m = 3 can one use the actual fixed equations at a,b to meet just the first line of §179.2, with a proof of the second implication conditional on a supplied equality? The two-name race by itself blocks on the third state at a nonstopping index. A successful construction would have to provide settlement in precisely that case. No return at a general F, or proof of its impossibility, is claimed.
