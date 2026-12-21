@@ -131,6 +131,37 @@ def links():
 
 
 
+def sparse():
+    """Compare graph cycles with direct generation of rotated block words."""
+    cap, total, surviving = 12, 0, []
+    for r in range(5):
+        allowed = set()
+
+        def extend(w):
+            for j in range(1, 6):
+                v = w + "0" + "1"*(r+j) + "0"
+                if len(v) <= cap:
+                    allowed.update(v[t:]+v[:t] for t in range(len(v)))
+                    extend(v)
+        extend("")
+        # Nodes 0,1 are A,B. The next r delay cells precede the five C's.
+        n = r+7
+        edge = {"0": [1] + [None]*(1+r) + [0]*5,
+                "1": [None] + list(range(2, n)) + [None]}
+        for k in range(1, cap+1):
+            for bits in product("01", repeat=k):
+                current = list(range(n))
+                for b in bits:
+                    current = [edge[b][x] if x is not None else None for x in current]
+                domain = set(range(n))
+                for _ in range(n):
+                    domain = {current[x] for x in domain if current[x] is not None}
+                assert bool(domain) == ("".join(bits) in allowed)
+                total += 1
+        surviving.append(len(allowed))
+    return total, surviving
+
+
 def binary():
     # State 0 = A, 1 = B, j+1 = C_j.
     def path(source, word):
@@ -195,3 +226,4 @@ if __name__ == "__main__":
     print("clock pairs: aligned, failing, last-only errors", clocks())
     print("link diagrams and errors with shared tags", links())
     print("binary blocks checked by both reducers", binary())
+    print("word/padding tests and surviving words", sparse())

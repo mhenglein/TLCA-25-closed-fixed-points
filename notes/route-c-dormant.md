@@ -72,6 +72,23 @@ ones are too short. Ones alone also die. Extra positions have output
 I under zero. Thus even a chosen finite initial length of word tests
 can give only singleton answers on a universal pair.
 
+More precisely, outside cyclic rotations of concatenated blocks,
+**every word has a constant power**. In the repeated word an
+indefinitely surviving dependency would have to follow the specified
+cycle, moving through A infinitely often. Two consecutive zeros
+occur precisely across a block boundary on such a path. Hence
+that boundary repeats after one word length, giving a rotation
+parsed into complete blocks. Without survival all seven (or 7+r)
+coordinates are constant after finitely many repetitions. This
+argument follows dependence on the input, allowing Mⱼ of a constant
+to be a different constant. Among length m words, at most
+
+    m ∑_{1 ≤ h ≤ m/(r+3)} 5ʰ
+
+can therefore have more than one fixed point. For any ε > 0 choose
+r large enough and the bound is below (1+ε)ᵐ for all sufficiently
+large m. The full spectrum persists in this sparse family.
+
 ## A state update test
 
 Use s b = λh.h I b, τ b = b (λu v.v), so τ(s b) = b. Fix a closed
@@ -128,8 +145,10 @@ Use I for an empty tuple. The via key (j,i) is shared by just
 these two edges. Pairing and finite blocks can be coded by numerical
 addresses. At b = sᵐ n for fresh n,
 only j ≤ m can attach directly to a base input of J_b. For larger
-j the proposed state has an extra cell after removing m cells,
-whereas n is neutral.
+j apply τ exactly m times to the proposed equality. Its left
+side has an abstraction reduct from the remaining j−m cells, and
+its right side reduces to the free variable n, contradicting
+confluence.
 
 For installation, compile the two endpoint programs on numerical
 addresses to return the indicated syntax abstracted over b, then
@@ -141,8 +160,9 @@ recursion theorem. Only bounded syntax checks are needed at any
 address, with no test of normalization of a payload.
 
 **Why all base inputs are protected.** Suppose d = b and the two
-via tuples agree. The finite prefix tests and (1) give tᵢ,l(b) = sˡ b
-for every l. The two links give equality of the J terms in (2), hence
+via tuples agree. Their projections give tᵢ,l(b) = sˡ b for l ≤ k.
+Equation (1) gives the next step, then its shifted instances give
+all remaining steps. The two links give equality of the J terms in (2), hence
 Xᵢ b = Yᵢ b. The hypotheses persist at i+1,s b, since prefixing a
 state in the image of sʲ stays in that image and the remaining moves
 agree. Thus Xᵢ₊₁(s b) = Yᵢ₊₁(s b) as well. This argument uses the
@@ -170,24 +190,49 @@ give the printed equalities. For the converse use the
 [unfinished-join argument §2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2bc131d9373a716dadbb27160c5318b5f3fa0674/notes/ordered-links.md#2-actual-joins-including-unfinished-reductions).
 We need corresponding token joins **inside the given endpoint**.
 
-Specifically, factor at head stops recursively on that endpoint.
-The additional spine argument b simply raises the full stage and
-terminal arities to seven and five. Until the last two stage
-arguments are consumed the wrapper and tail stay separate and can
-be compared there. With just the tail pending compare it separately
-and open the two operator binders at the same fresh variable w.
-Their bodies have a front token and the old token in a child applied
-to w. Recurse on those bodies and graft the tail comparison at w,
-which occurs once as terminal. Completed steps use the unreduced
-state argument by head factorization. The state is never tested by
-the spine and can be evaluated inside each print independently.
-A nonempty tail has a stage as operator, which cannot reach a binder
-since complete head blocks repeat. Against it a terminal must
-complete its five steps, since its earlier application stops have
-operators with a binder reduct. Two terminals need no expansion.
-These are the same decreasing comparisons as in the link, keeping
-all local names fresh for the inputs. Thus the two expansions
-match token by token with actual subjoins. Counting tokens in each
+Decorate each source token occurrence separately, even at equal
+payloads. A forest at level l is one stage with a tail. A tail is a
+terminal, a fresh placeholder w, or a child forest at l+1 applied
+to another tail at l. Every front step prepends a child carrying
+the previous token. Each back step appends a child with a new token.
+For two forests or two tails at the same level with a common reduct,
+we claim there are expansions of the same shape using **each old
+token once**. Every matched token pair has a join at a subterm of
+that very reduct. Allow a common fresh placeholder at the tail end.
+
+Induct simultaneously on the size of the endpoint. Use
+[exact head factorization](../research/claims/C019.md) on both arms.
+The head steps precede all work in the spine arguments. Thus a print
+starts with the indicated state and index, allowing arbitrary later
+work in either. The spine never tests the state.
+
+* At two forest roots first record each whole block of seven head
+  steps as a front. The stops have the same number of remaining
+  arguments, since the head is then an abstraction and the remaining
+  work preserves the spine. With at least two left, the last two are
+  c y and the tail. Strip c for the token join, and recurse on the
+  tail subterm. The common binder name c is fresh for the payloads.
+* With only the tail left, recurse separately on the argument and
+  on the operator body opened at the same fresh w. Count one more
+  front on each side. Each body is a forest with the new front
+  token and a first child containing the previous token once,
+  followed by w. In the body comparison w can only match w and
+  stays a single final placeholder. Graft the matched tails there
+  at the level of expansion descriptions. No β substitution in
+  the common endpoint is needed. The two sets of subjoins are
+  disjoint and no payload contains w.
+* For tails two placeholders match directly and two terminals can
+  be left alone, since they carry no source tokens. A nonempty tail
+  stays an application with a forest operator that cannot reach a
+  binder, by the repeating head blocks. Against it a terminal must
+  complete its five steps, since its earlier stops have operators
+  admitting a binder reduct. Count the resulting back. Split the
+  application and recurse on its two proper parts. A placeholder
+  cannot meet either nonvariable shape.
+
+This proves existence of a matching. It asserts no uniqueness across
+factorizations. In particular copying within y never copies the
+wrapper as a token in this induction. Counting tokens in each
 link component and subtracting one for each expansion in its
 component recovers the original component. This gives the kernel
 used above, and also the old versus new test below.
@@ -273,5 +318,7 @@ Run `python3.12 -B experiments/route-c/dormant.py`. Two reducers
 check the normal letters, blocks, an SKK stack example, state
 headers and a literal link with stub programs. Finite maps test the
 prefix implication and show why checking only the final state can
-fail. Link diagrams test reuse of via keys. These controls do not
+fail. Link diagrams test reuse of via keys. A separate enumeration checks
+cycles against rotations for words up to length 12 and r = 0,…,4.
+These controls do not
 certify the self-referential program or the unbounded proof.
