@@ -83,9 +83,11 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§231–233](#231-the-difficulty-of-naming-exactly-two-answers) give a halting lower bound with exactly two classes guaranteed. A single such instance escapes any given effective family of sound distinctions. Distinct genuine returns from it would give a third original solution.
 * [§§234–236](#234-identity-on-operators-with-a-prescribed-starting-term) decide identity given a repeated orbit on any **fixed** starting term. The dependence on that term cannot be uniform. They include one algorithm when some output lies in N of §115.
 * [§237](#237-a-sufficient-condition-needing-no-separation-of-the-returned-solutions) would force infinitely many classes using just one genuine starting solution per input. It gives a finite batch containing a new solution without advice about the proposed list. The hypothesis on the orbits remains open.
-* [§§238–240](#238-two-visits-to-the-genuine-fixed-set-suffice) need only two visits to the genuine fixed set, possibly at different classes. A single prescribed value in the image of every map fails even for injections. The first example cannot cover a second value.
+* [§§238–240](#238-two-visits-to-the-genuine-fixed-set-suffice) need only two visits to the genuine fixed set, possibly at different classes. One common image value alone does not force infinitude even for injections. The first example cannot cover a second value.
+* [§§241–244](#241-exactly-two-genuine-solutions-in-every-negative-image) give a modified family carrying exactly two genuine answers in each negative image. A separate injection finds infinitely many other answers outside those images.
+* [§§245–246](#245-the-image-test-on-the-actual-missed-states-and-codes) distinguish the literal missed states from a closed recoding. Two injective operators realize the exact intersection. Every single composition preserving even one such answer has infinitely many fixed classes.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -12390,3 +12392,274 @@ Whenever both depths are positive, project field 0. This gives R at 0 on both si
 In particular the Gᵢ without events, i > 0, are pairwise different. Their images are infinite by injectivity. There is **no** total computable choice of positive index i(g) for this family that is β-invariant in its resulting operator and satisfies 2 of §237. At d the index would have no event. Its value would be forced on all spellings of d by (679), and forbidden on all spellings of c. Literal comparison with this one index would separate two entire β-classes, impossible by waiting. The very same conclusion holds if just the resulting **preimage W** is required to be invariant, by the distinctions in §239.4.
 
 This is why (677) addresses the switch of truth values and not a β-invariant operation-valued choice. For an arbitrary family of operators, (679) is a new condition, not a consequence of injectivity. The task left by the two-output version is to test the overlap of different images **without** access to the records in this implementation.
+
+## 241. Exactly two genuine solutions in every negative image
+
+[Two-output test for #152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7923026757). Can the obstruction in §240 be bypassed? If so, which actual solutions are lost? Here is an ordinary construction for review. We change the controller, keeping the return calculation but adding a closed operation J on the unknown input. The equality of the two proposed answers is a risk because J occurs in its own list. A strict comparison below handles this without assuming that two different label names denote different outputs.
+
+**Claim.** There is a closed F with two different genuine fixed terms t₀,t₁ and a computable sequence of closed maps Pₙ, n > 0, with these properties. Write im for image on all closed β-classes.
+
+1. Pₙ is injective, and Pₙ = I iff program n halts. Both t₀,t₁ are in every im Pₙ, with effective preimages.
+2. For every n without an event,
+
+       im Pₙ ∩ im F² = im Pₙ ∩ S(F) = {t₀,t₁}.                             (681)
+
+   Even if all positive periods at F are allowed in place of fixed points the intersection is unchanged.
+3. For any different positive i,j without events, im Pᵢ ∩ im Pⱼ = {t₀,t₁}.
+4. F has infinitely many further closed fixed classes. We give an explicit injection, all of whose values are missed by **each** nonidentity Pₙ.
+
+Thus even a pair of different F solutions common to all these images is possible for a numerical identity switch, with no identity decision even given the two preimages. For §237 use n searching g = c as in §239. The switch is on the truth of identity, not an assertion that the entire operator is invariant in g. This is **not** a finite example or a counterexample to (675). For this F one can prove infinitude directly, so the part about the images is an obstruction to that decision argument, not a disproof of an infinitude criterion. Neither the two designated terms nor any proposed lists are presumed to exhaust S(F).
+
+### 241.1 One extra field and a syntax restriction
+
+Use (678), including the gaps between squares and the reserved index 0. Put one further argument z in every record, so the record has fields mode, k, L, z. Pass z unchanged in both modes and in every term stored by A. It is never consulted. It will be instantiated by
+
+    Ω X,        δ = λx.x x,        Ω = δ δ.
+
+Here X is arbitrary. No β-normalization of X is used. Write T(X) for the initial S call and Wᵢ(X) for the initial R call at i on the canonical list, both with this field. Use the same convention on later lists and calls. In particular Wᵢ(X) = T(X) when i has an event.
+
+We require a specific implementation because a later argument concerns **all reducts**. In the controller alone, including all its arithmetic, list code, records and initial list builders, translate each binder λx.M to λu x.M′, u fresh and unused, and each application M N to (M′ I) N′, where I is a literal unmodified identity. Variables are unchanged. Supply the field z as an atomic variable and only then substitute Ω X without translation. All copies refer to the same external input X. Thus in particular no copy of the code for producing X is needed inside the arithmetic or the controller. One can use the padded controller with a free z throughout, including in the definitions of new records. If z is passed as a field read from the previous record, first project and normalize that field when writing a transfer (678). For definiteness take z free in the driver itself, so the literal new field on every transfer is z.
+
+The calculation (678) is unchanged because each simulated β-step takes the two contractions consuming I and then the argument. This also applies to the lazy evaluation of the new spines. In the weak head machine the push of an ordinary operand is followed by the extra push of I. Its dummy binder consumes I while the ordinary operand is still pending. All extra work therefore leaves the first-slot analysis of §239.4 valid. In a controller call the first saved operand is again the record. In the outer guard the first operand is now the translated identity. In both cases the later dummy push has positive slot level. The translated identity cannot equal a record, by opening the first two binders. Any two equal records yield equal fields by reading at fresh names. A list and its thunks still allow extraction at every legal position by supplying the additional identities. The projection of the last field is the literal **untranslated** value, up to β. No injectivity of translation on arbitrary untyped terms is assumed.
+
+Use T(X) on its actual start. For Wᵢ(X) we allow both the explicit start and the raw expression that first constructs the list up to i from a computed padded numeral and then makes this call. In particular choose the raw form by primitive recursion on the numeral, appending the successive R closures with the same free z. Its only inputs from outside the padded controller are the padded numerical program for i and the atomic field. Numerical computations in a raw start will always be padded translations of closed computations giving that numeral. Thus the raw start reduces to the numerical start in open z.
+
+### 241.2 Strict recovery of the held expression
+
+Every reduct of any of these T or W expressions has at least one surviving Ω X, with X possibly reduced. At every **common reduct** of any two of them with fields Ω X and Ω Y, some proper subterm is already a join of X and Y. This includes the raw starts, independent of the indices and event statuses.
+
+First take the driver with the field z free. It cannot have any reduct missing z. The proof of §239.4 gives arbitrarily long completed first-slot pushes with operand a record containing z. Use the R sequence in the no-event case and later S sequences in the other cases. Survival is valid with the name free. Alternatively, if one reduct lost z the values at any two different closed fillings would agree, contradicting the same long pushes and last-field projection. The raw starts have the same necessity by reduction to these calls.
+
+Mark z before filling. A filled copy cannot supply a binder, and an interior contraction just restores Ω or changes the argument X. Outside reductions lift to the free version, so at least one mark survives. To find the marks **in a common term**, use the following grammar outside them, with variable names chosen to avoid capture.
+
+    U ::= x  |  λu x.U  |  (U I) U  |  (λx.U) U  |  marked atom             (682)
+
+Here u is unused and I in the third alternative is literal. Contractions preserve the grammar. In the operator U I, consuming the dummy binder exposes λx.U directly in front of the second operand. A contraction of the last redex alternative uses closure under substitution. No marked atom can supply a binder. Contractions under binders preserve the unused dummy and the same shapes. In particular the left child of an application outside the marks cannot be the variable in a literal x x. This includes the intermediate U I itself, whose right child is I. No δ is made outside the marks. Take the **outermost subterms of the form Ω M**, excluding any under another such application, including inside its argument. These are precisely the marked Ω X′. No Ω can straddle the boundary of an atom since the atom is an application and both children needed for Ω are binders. These outermost application positions are intrinsic to the common term. Reading the right child at one such position gives the claimed smaller join, before any completion. A [temporary Lean test](../reviews/universal-dec20.md#targeted-lean-questions) verifies preservation and recovery in a slightly larger grammar given a surviving δ.
+
+We also need that the whole reduct is never the marked atom itself. Such an atom has a permanently pending argument, whereas every run after preparation here resumes full calls with empty stack arbitrarily often. Permanence is preserved under β by [the push correspondence](long-arguments.md#1-a-configuration-preserved-by-conversion), or just use the arbitrarily long first-slot records, absent on Ω X. This applies also at either raw start.
+
+## 242. The list carrying two labels
+
+Use two distinct normal anchors c₀ = λu v.u, c₁ = λu v.v. At level k = 2n+σ with σ in {0,1}, the two raw ends are
+
+    E(k) = a computation of cσ,
+    B(k,h) = the raw Wₙ(h h E(k)).                                         (683)
+
+The argument h h E(k) is not translated. It occurs **only** inside the atom Ω (h h E(k)) of §241. The notation means the expanded raw expression, prior to computing k. More precisely use padded Church indices, padded successor s and zero o. For the index term p use a padded program for floor(p/2) at the raw W start. For E(p) compute a padded parity selector on p, then supply I,c₀,I,c₁, in this order, to select the unpadded anchor. The latter calculation appears only as E(p) itself or inside the atom. These are finite programs. There is no quotation of h or its values.
+
+Inside the scope of h and a, take the following [list generators](finite-without-return.md#2-normal-generators). All occurrences of the printed expressions and of s(p) are syntactic insertions. The padding obligation applies to the controller and its numerical index, not to the list shell.
+
+    f₀ = λf g p v w.f f g p (a E(p)) ((f f g s(p) v (g f g s(p))) w)
+    g₀ = λf g p.(f f g s(p) (a B(p,h)) (g f g s(p))) (g f g p)
+    H  = λh x a.f₀ f₀ g₀ o (a x) (g₀ f₀ g₀ o),          J x = H H x.          (684)
+
+Use the literal H H x convention in all raw expressions. This is a finite definition by binding the generator argument h. After the two head steps on J x, every new B uses H for h. In particular comparisons with raw ends concern the literal J expression and the actual computed anchor, not an interpreter that happens to give an equivalent class.
+
+We claim the following exact kernel on closed terms. With Xσ = J cσ, put
+
+    Dσ = {cσ} ∪ {Wₙ(Xσ) | n ≥ 0}.                                         (685)
+
+The D's are sets of β-classes. Then D₀ and D₁ are disjoint, and J u = J v iff u = v or both inputs belong to the same Dσ.
+
+### 242.1 The actual list reductions
+
+With h already filled by H and a still free, use the index pₖ consisting of k **unevaluated** successors on o. Write
+
+    Aₖ(M,U) = f₀ f₀ g₀ pₖ (a M) U,        Cₖ = g₀ f₀ g₀ pₖ,
+    Lₖ(M) = Aₖ(M,Cₖ),                     Eₖ = E(pₖ),   Bₖ = B(pₖ,H).
+
+This L is unrelated to the controller lists. A stage is Aₖ(M,U). A tail at k is Cₖ, a bare pending name, or V U′ with a stage V at k+1 and a tail U′ at k. Payloads M are closed. The five and three head steps give exactly
+
+    Aₖ(M,U) →* Aₖ(Eₖ,L_{k+1}(M) U),          Cₖ →* L_{k+1}(Bₖ) Cₖ.          (686)
+
+At level k expand Lₖ(Bₖ) at its root and Lₖ(Eₖ) at its tail. The results agree. An equality one level down lifts one level by the same root expansion at both inputs. Thus J identifies the ends of every link, proving constancy on each Dσ. This uses no separation.
+
+Here is the comparison in the reverse direction, including the strict size information. Assign any integer to each **occurrence by its source** before reduction, requiring the same weight wₖ for the two prints Eₖ,Bₖ at level k. Copies from a complete block use this prescribed weight. There is no assumption yet of β-invariance. For a stage take the weight of the payload plus the tail score. For Cₖ or a bare name take zero. For V U′ in a tail at k take the sum of the two scores **minus wₖ**. Both expansions preserve the score.
+
+**Comparison.** If two stages at the same level with the same print weights have different scores, any common reduct contains a join of two source payloads of different weights. The join is a proper subterm. The sources include the prints at their actual unreduced indices. The same assertion holds for tails.
+
+Use induction on the size of the **given** common reduct, as in the [two positions comparison](fixed-traces.md#2-two-positions-inside-one-output). Here are details because completing the reduct could lose the strict bound. Use [weak head factorization](../formal/FrontierResearch/WeakHead.lean#L284) into a head prefix and a [restricted suffix](../formal/FrontierResearch/WeakHead.lean#L183) preserving the entire remaining left spine, with arbitrary reductions in its operands and under the leading binder. At a stage remove as many full blocks as occur in that prefix, keeping all raw indices. The remaining endpoint is an application whose operand comes from the current tail. On the operator side there are two cases.
+
+* After zero through three more head contractions the operator is an application with final argument a M. The suffix must reduce this argument to a M′, giving the payload join directly when both sides stop here. If the joined payload weights agree, a score discrepancy requires a tail discrepancy.
+* After four the operator is a binder whose body is Aₖ(Eₖ,L_{k+1}(M) w) for the fresh remaining w. Open the two binders at the same fresh name. The score of this body is wₖ + weight(M) − wₖ, exactly the contribution of the old payload. Thus a score discrepancy is in one of the two strictly smaller comparisons, on the bodies or on the tails.
+
+These stops are incompatible across the two cases, by the application and binder shapes. No restrictions are imposed on the original reductions under binders or inside generators. All old payloads in the resulting source descriptions are literal, before the suffix.
+
+A stage never admits a binder reduct by (686). Thus an item applied to a tail reduces separately in its two children. A bare tail can match only a bare tail. For Cₖ an unfinished block has an immediate operator with a binder reduct. A finished block gives an item with operator admitting no binder, followed by a tail. This distinction persists under the suffix by confluence. If both sides have unfinished Cₖ they have equal scores. Otherwise, when there is an item, compare the two children, expanding Cₖ by its full block wherever necessary. The subtracted wₖ is the same on both sides. All descents are into proper parts of the given common reduct. This proves the comparison.
+
+For a β-invariant weight on payloads respecting the links, the comparison implies equal scores at a join. It also gives the needed stronger statement without assuming invariance. In particular for two J inputs, before both initial head steps a common reduct at an application has a last operand joining the two inputs. After those steps it is a binder, and we apply the comparison under it.
+
+### 242.2 Separation without presuming it
+
+Suppose there is a join of J u and J v for some u = c₀ and v = c₁, where each equality means β-conversion to that respective anchor. Take a smallest common reduct over **all** such spellings u,v. The pre-binder case would identify the two normal anchors. Otherwise give u and all prints with even k weight zero. Give v and all odd prints weight one. This is a weight on sources, even if a future comparison might identify two differently assigned sources. The initial scores differ, giving a proper join of payloads of opposite weights.
+
+A payload is either convertible to its anchor or is a raw W print with the marker Ω (J Eₖ). Two opposite anchors cannot meet. A W print is a zero and cannot meet an anchor. For two W prints, §241.2 supplies a strictly smaller common reduct of J Eₖ and J Eₗ with opposite anchor classes. This contradicts the minimal choice, including the case of unevaluated numerical programs. Hence X₀ ≠ X₁. By the same recovery of a marker the two sets Dσ are disjoint.
+
+Now take any closed u,v. For the equivalence whose only nonsingleton blocks are (685), use the indicator of the block of u as weight. It respects β and each pair of prints. The comparison forbids a J equality unless v is in the same block as u. This proves the kernel, with no restriction on the other classes.
+
+We will also use a strict form for u,v **outside both D's**. Every common reduct of J u,J v has a proper subterm joining u and v. Before consuming the two arguments read the last operand. In the binder case give weight one to the left input and zero to the right input and to every print. The payload comparison gives a join of u with v or a print. The latter would list u, which is excluded.
+
+
+## 243. Exactly what reaches the two answers
+
+Define the closed operator and its two designated answers by
+
+    F x = T(J x),             tσ = T(Xσ),            Xσ = J cσ.             (687)
+
+A halting index in (685) puts tσ in Dσ, so F tσ = tσ. The two answers differ by §241.2 and §242.2. They are zeros without permanent pending arguments.
+
+For Pₙ y run the construction of Gₙ y in §239.2, now using the padded controller with the last field Ω (J y) throughout. The supplied occurrence at position n remains **bare y** in the list inside its thunk. It is not Ω (J y). All other canonical fields, rebuilt list entries and future calls use the held expression J y. Take the ordinary single outer abstraction over y. The implementation is computable in n. In particular Pₙ has no oracle for deciding whether the run will consult y.
+
+At a free y the proof of §239.3 applies unchanged. No calculation on the new field is required. Hence Pₙ = I precisely on an event of n. For all σ, n,
+
+    Pₙ(Wₙ(Xσ)) = tσ,                                                       (688)
+
+because J(Wₙ(Xσ)) = Xσ by the list link. After this substitution the restoration of Q from §239.2 uses the same fixed label throughout. This gives the prescribed preimages without a search for a future event. For n without an event the comparison of the n-th list fields on long first-slot S calls proves injection on all closed inputs, exactly as before. In the following comparisons every equality of record labels Ω X = Ω Y implies X = Y by cancellation of the zero operator Ω.
+
+### 243.1 The second image of F
+
+Fix n without an event and suppose Pₙ u = T(J v). A comparison at one sufficiently late matched S call gives
+
+    J u = J v,             u = Wₙ(J v).                                    (689)
+
+Indeed the first equality reads the record labels and the second the n-th fields at the same stage. The canonical field at n is Wₙ(J v), whatever the program v.
+
+Suppose now v belongs to im F. Then v has arbitrarily long S record pushes. The term u in (689) has only R calls at n. The distinction between their modes shows u ≠ v by survival. The kernel in §242 forces both into one Dσ. In particular T(J v) = tσ. This proves the upper bound in (681) on all of im F². Every positive-period class at F lies in im F², since one can take a multiple of the period at least two. The lower bound follows from (687)–(688).
+
+### 243.2 Two different negative images
+
+Let 0 < i < j have no events. If Pᵢ u = Pⱼ v the long S calls give a common label X = J u = J v. The layer comparison in §240.2 now has that **same** X on both sides. Formula (680) with this common extra field is unchanged. Therefore v = Wⱼ(X). The restoration of the lists gives Pⱼ v = T(X) even before knowing X is a designated label. Reading the i-th slot then gives u = Wᵢ(X). The two R modes never agree on long calls, so u ≠ v. As in (689) the exact kernel gives X = Xσ, proving the upper bound in claim 3 of §241. Again (688) gives both answers in the intersection.
+
+There is no forced transition between the two answers. In fact for n without an event the unique preimage of tσ is Wₙ(Xσ), which cannot itself be in im F by the R versus S comparison. Thus even if one supplies the same two target solutions on every input, the calculation (688) gives **no** edge (675) for such n. Nor could there be a longer positive path starting and ending at F solutions. The final hit must be tσ by (681). Its immediate predecessor must be Wₙ(Xσ), whereas every Pₙ output has arbitrarily long S record pushes. This witnesses the difference between the two uses of a pair of hits.
+
+## 244. The other fixed classes in the same example
+
+We must check whether the two classes of §243 exhaust the genuine fixed set. They do not. Use literal insertion as in §241, so that T(J x) is the padded starting call with every held field Ω (H H x), not a new uncontracted application of a program for T. Put
+
+    M = λd r.T(J(d d r)),        Z(q) = M M (Ω (Ω q))
+
+for any closed q. Then Z(q) →* T(J Z(q)) by two head steps. This is a genuine F answer. We prove that all these answers are outside both D's. We then prove the map q ↦ Z(q) injective.
+
+The second Ω in the tag matters. The inner Ω q cannot equal any J v because the latter reaches an outer binder. This holds whatever q is.
+
+### 244.1 A join with a designated label is impossible
+
+Suppose J Z(q) and J v, v = cσ, have a common reduct. Minimize its size over both σ and all such v, keeping q fixed. A stop at an application would give Z(q) = v, impossible since the first is a zero. Under the binder give the left input weight 2, the two types of print weights 0 and 1 according to their anchor, and the right input the anchor weight. The comparison in §242.1 produces two different source weights meeting at a proper subterm.
+
+If the two weights are 0 and 1, §242 already excludes the match. Hence Z(q) meets a print or v. Only a W print can meet a zero. Consider the actual smaller reduct where they meet. Before both head steps on Z(q), its last operand is Ω (Ω q) up to reduction in q. On the W side the entire reduct cannot be a marked atom. Thus an immediate right child of the form Ω (Ω q′) would itself have to be a marked atom by (682). Its argument would be a reduct of some J Eₖ, impossible by the inner Ω. After the two head steps, §241.2 reads a smaller join of J Z(q) and J Eₖ, contradicting minimality. These alternatives exhaust the reduction by weak head factorization through the first two steps. Consequently J Z(q) differs from both Xσ and Z(q) is unlisted.
+
+### 244.2 Separation on arbitrary data
+
+Take q,q′ as above with q ≠ q′. If Z(q),Z(q′) have a common reduct take a smallest one. Stops on both sides before the two head steps would identify the final operands, giving q = q′. One early stop is impossible by the same immediate-child test, now against a reduct of T(J Z(q′)) or T(J Z(q)). When both sides pass the two steps, §241.2 gives a smaller join of J Z(q) and J Z(q′). The strict outside comparison at the end of §242.2 gives a still smaller join of Z(q) and Z(q′), a contradiction.
+
+Thus u ↦ Z(u) is a closed β-injection into actual F solutions, since a common reduct of the two tags forces equality of the innermost arguments. They are all missed by every Pₙ without an event, by (681). This finishes the count of **all** solutions up to cardinality. There are countably infinitely many, with the displayed two the entire part in any negative image. The proof does not give a decision test on arbitrary input terms for being an F solution.
+
+## 245. The image test on the actual missed states and codes
+
+The distinction between two visits in §238 and two common targets in §241 matters for the original V in (487). On its **literal** marked answers a single target suffices for a decision, even without finite exhaustion. Thus there is a specific obstruction to transferring the new maps back from a recoding. We give both sides of this distinction.
+
+### 245.1 A direct decision
+
+There is a single algorithm deciding G = I on closed G with at least one of the following properties.
+
+* Some value of G reaches a binder.
+* Some value of G is β-equal to U V with U taken from a fixed c.e. set of closed zeros.
+
+Here a zero has no binder reduct. A single fixed U is allowed. No input containing a witness is required. In particular use U = Ω.
+
+Search for a witness to either condition. In the first case run G y at a fresh name y. Divergence would persist at the input with a binder result. Identity holds just when the result is bare y.
+
+In the second case take a join G u →* Z ←* U V. Thus Z is an application whose immediate operator is a zero. Mark the input u on the left. If a copy supplies a binder, return no. Indeed identity would imply u = U V, a zero. Otherwise retain marks on the remaining copies and answer yes precisely if a mark covers Z at its root. If it does, replacing the marks by y proves G y = y. Conversely, if G = I, all residual copies are zeros. Replacing them by y must give a term reducing to y. If the root was not marked, the first application would have to be removed by exposing a binder on its operator side. Substitution back would give a binder reduct of the original operator, impossible. It suffices here that the marks have not supplied a binder along the given proof. The test makes no decision of zerohood on arbitrary syntax.
+
+The same applies to a finite or c.e. list of such tests, or if a **positive power** of G has one of the indicated values. In the latter case the value is already in im G. For any one fixed starting value with a permanent pending argument this gives the image decision nonuniformly. At the first permanent push the stack was empty. Inlining closures there gives an application with a zero operator. One can fix that operator in the decision argument.
+
+Each state in (655) reaches a binder. Its code at Ω is Ω applied to a term by (487). Therefore **no** family 1–2 of §237 can, for each g, have even one such state or code somewhere in the image. The witness may vary over all labels and over all inputs. This includes attempts where other arbitrary values are also in the image. The same applies to varying witnesses in N by §236. The controller targets in §241 are in none of these cases. On the literal answers the decision is an obstruction to building the family, not a way to get the missing family.
+
+### 245.2 Changing the representation
+
+Here is a uniform counterpart in a new representation. In particular one can keep the ability to count exactly the genuine periodic answers in the region. Use any effective sequence Dₑ of c.e. β-saturated sets of closed terms, including empty ones. We construct a single closed injection Q, a single closed injective operator A and closed injective operators Aₑ and Pₑₙ, computable from their indices. On raw terms,
+
+    A Q(x) = Q(x),              Aₑ Q(x) = Q(x)    iff    x ∈ Dₑ.
+    im A ∩ im Aₑ = S(A) ∩ S(Aₑ) = {Q(x) | x ∈ Dₑ}.                         (690)
+
+The first equality on the first line holds for **all** x. Even replacing both fixed sets by all periodic points leaves the intersection unchanged. For n > 0,
+
+    Pₑₙ = I    iff    n halts.
+    n without an event   ⇒   im A ∩ im Pₑₙ = {Q(x) | x ∈ Dₑ}.              (691)
+
+Every Q(x) for x in Dₑ has a specified preimage under Pₑₙ for **all** n. Thus the same two target classes can suffice after recoding when they cannot on the original answers. The unqualified image-intersection property on its own has a precedent in [Contractive tails §5](contractive-tails.md#5-arbitrary-tags-under-a-zero-that-consumes-every-argument). Here the additional requirement is the numerical switch to identity and the location of the missed states.
+
+Use disjoint natural number keys, one key * for the whole universe, a key e for each set, and a key (e,n) for each switch. Write V_k for the allowed set at key k. It is the entire universe at *, and Dₑ at either key involving e. Assign to * and each ordinary e key the same known halting index h > 0. Assign index n to (e,n). Call this assigned index r(k). Use
+
+    c(x) = λa.a x,               d(k,u) = λa.a k̄ u.
+
+Replace the prints (683) by one link per enumerated (k,x) with x in V_k. The two ends now are
+
+    c(x),                  d(k,W_{r(k)}(J c(x))).                            (692)
+
+Use the same literal H H for J with the new prints in (684). This is not a request for a list depending on semantic equality of its own labels. At each level use finite enumeration data, with (*,I) on a failed certificate. The first end is a literal unary display c on the term computed by a [forward interpreter](../formal/FrontierResearch/Interpret.lean). The second is a literal binary display d on a computed key numeral and a raw W. In the latter use a padded calculation of the numerical index r(k), and in its marker put h′ h′ c(x) with h′ the generator argument ultimately filled by H. The x expression here is the same computation as at the first end. It need not obey the padding condition, since it is inside the marker. In particular a computed term x may be unsolvable and may contain δ. The external key and x programs do not need to be evaluated prior to printing.
+
+The new kernel has blocks
+
+    {c(x)} ∪ {d(k,W_{r(k)}(J c(x))) | x ∈ V_k},                           (693)
+
+one per closed class x, and equality elsewhere. Here and below a set indexed by x may have just one displayed type of end repeated. To see separation, minimize a join of J c(u) and J c(v) over **all** u ≠ v, including arbitrary unreduced computations. Such a join cannot precede the binder since the unary display is injective. Under the binder give each anchor and both ends of each print the indicator of its data being equal to u. This is a mathematical assignment, not a decision procedure. The comparison of §242.1 produces different weights meeting in a proper subterm. Two unary displays would identify the data. A unary and a binary display cannot match. Two binary displays give a proper join of the raw W terms by reading the second arguments at the bound head. Their matched outer markers give a smaller join of J c(u′) and J c(v′) at data of different weights, a contradiction. This proves separation for all data. The same comparison with the block indicators and realization of the links gives exactly (693). It follows in particular that J is injective on the d inputs **at any one key**, because r(k) has just one value there.
+
+Now take
+
+    X(x) = J c(x),              Q(x) = T(X(x)),
+    A z = T(J d(*,z)),           Aₑ z = T(J d(e,z)).
+
+For Pₑₙ use §243 with held label J d((e,n),y) on input y. Its n-th returned field is still the bare y. The identity and injection checks of §243 apply verbatim. Each displayed Q,A,Aₑ is injective by §241.2 and the kernel. Link (692) at a halting key proves each required fixedness. At key (e,n) the preimage of Q(x) on success is Wₙ(X(x)), by the substitution in (688). If two outputs at **different keys** agree, compare the long S calls. Their J labels agree. The two d inputs differ by their keys, hence must belong to a common block (693). At ordinary keys this already gives exactly Q(x). At a switch key with n without an event the input must be Wₙ(X(x)), so the same restoration applies. This proves (690)–(691), including all possible raw inputs. Every periodic point is in the image of its own operator, which proves the periodic assertion.
+
+Each Aₑ itself has infinitely many actual fixed classes even if Dₑ is empty. In §244 use Z(q) defined with T(J d(e,d′ d′ r)) in the body, d′ the self-application variable. To check this, suppose J d(e,Z(q)) meets J c(x), minimizing the common reduct over q fixed and x arbitrary. The two original displays have different arities. Assign the left input weight one and all others weight zero. A match with a binary print forces Z(q) to meet the raw W, impossible by the same doubled tag or a smaller join with J c(x′). Thus the inputs d(e,Z(q)) are unlisted. A comparison of two such Z's now forces a smaller join of the two J terms, then of their binary inputs, then of the Z terms by taking the last operands. The early-stop cases are unchanged. This gives another injection on raw data. A itself already has the whole range of Q fixed.
+
+### 245.3 Application to the one-state update
+
+Use for Dₑ the **state intersection** of (655), formed with the same (487) for all e. These sets are uniformly c.e. by (656) and the given lists. We may include the code intersections too using separate indices. No indices need be known to have exactly two answers. A label x here is the actual state or code, before the new closed injection Q.
+
+For an exact-two state index, one and the same pair Q(s),Q(t) now constitutes the **entire** common image in (690), and also in (691) at every n without an event. They are genuine solutions of A and Aₑ, even though neither operator has finite total count. Recovery of the old names on these images is effective by searching for a proof with Q, whose preimage is unique up to β. There is no assertion of a closed λ-inverse. The operation Pₑₙ can still depend on the input spelling in the switch, just as in §239.
+
+For a proposed pair a,b of different solutions at an arbitrary original operator H, use the index of §233 for that pair. Distinct **settled** H answers obtained from these two new common outputs by one closed operation would give a third genuine H class, by precomposing with Q. The same holds even when giving the operation the displayed preimages in (691) in additional positions, at any fixed finite list of n's. Indeed each is obtained from the state x by the closed map Wₙ(X(x)). One may use different choices of s,t in different slots of the two tuples. The terms and the indices are common to both evaluations. If exact exhaustion is assumed, all such returns must therefore agree. No occurrence of Q or of a preimage here gives a procedure that settles differently at H. The exact-two count remains confined to an intersection. The missed-choice assertion is about the original s,t in (655). It does not follow for Q(s),Q(t) as answers of A or Aₑ merely by their construction.
+
+
+## 246. Can a single composition enforce the intersection?
+
+For (690) there are two injection tests on exactly the desired pair. They agree on the pair, and every preimage of either answer at either operation is unique. The next test is to use these closed operations in one equation, possibly including the switches of (691). The following obstruction includes all finite compositions, not only alternating ones.
+
+Write B_k for an ordinary operator of §245.2, including A at *. A word is any finite composition of these B_k and the Pₑₙ. Let x be any closed input.
+
+**Claim.** If Q(x) is even periodic at the word, then every switch in it is I and every ordinary letter fixes Q(x). Conversely those conditions suffice. In this case the word has a closed injection of **all** β-classes into its fixed points, and if an ordinary letter occurs the injection can avoid the entire image of Q.
+
+Read a positive power ending at Q(x) backwards, starting with input Q(x) to the whole power. At an ordinary letter B_k, a hit B_k u = Q(x) gives J d(k,u) = J c(x). The two displays have different arities, so (693) gives x ∈ V_k and u = W_h(X(x)) = Q(x). At a switch Pₑₙ without an event the preimage would instead be Wₙ(X(x)), by the label comparison. This has only R calls, impossible after any earlier nonidentity letter or at the starting Q(x). Indeed all these possibilities have arbitrarily long S calls. Identity letters can simply be deleted. This proves the assertion about the letters.
+
+### 246.1 Strict comparison around a whole cycle
+
+It remains to check the count for a nonempty ordinary word k₁,…,k_m in exterior-to-interior order. If no letter remains, use identity directly. For a closed q take the same doubled tag as in §244. Use the calls
+
+    Z₁ = M M (Ω (Ω q)),            M = λd′ r.B_{k₁}(…B_{k_m}(d′ d′ r)…),
+    Z_i = B_{k_i}(…B_{k_m}(Z₁)…)       for 2 ≤ i ≤ m,        Z_{m+1} = Z₁.
+
+Every B in this formula is the literal body T(J d(k,u)) with its input inserted. In particular there is no extra application to u. Two head steps on Z₁ give the first such body. Write Y_i = J d(k_i,Z_{i+1}). Then Z_i = T(Y_i) for every i, and Z₁ is fixed by the word.
+
+No Y_i equals any X(x). Otherwise for this q take a smallest join across all indices i and all x. A pre-binder join would identify binary and unary displays. Under the binder give the left input weight one and everything else zero. As in §245.2, matching a binary print forces Z_{i+1} to meet a raw W. At the wrap to Z₁ an early stop is impossible by its double tag. In every case the held expressions give a **smaller** join of Y_{i+1} with X(x′) for some x′, reading the subscript cyclically. This proves the assertion. Consequently each d(k_i,Z_{i+1}) is unlisted and every Z_i lies outside im Q.
+
+Finally compare Z_i(q),Z_i(q′) for q ≠ q′ at the same index, minimizing a putative join across all indices. The only possible early stops are at i = 1. Two such stops would identify the tags and a single one is impossible by §244. In all other cases read the smaller Y_i join. Its strict outside comparison reads a join of d inputs, so a still smaller join of Z_{i+1}(q), Z_{i+1}(q′) results. This proves the injection by contradiction. In particular at the exact-two indices of §245.3 **arbitrary ordering and repetition** of the two operators cannot enforce the common solution set.
+
+The proof concerns the constructed maps and composition. It does not show that an arbitrary closed operator fixing these two names has infinitely many fixed points. In the application to (655), a stronger exclusion on the old names is already available by §229. The new obstacle here concerns the images after Q, where even the image decision of §245.1 can fail.
+
+### 246.2 A distinction between one fixed-point equation and two word tests
+
+For clarity one can classify **any finite set of equations** B_u z = B_v z on the same closed z, for words of ordinary letters, including the empty word acting by identity. This describes exactly where the extra restriction enters for this method. It concerns a fixed set of indices, not a decision of the sizes of their c.e. sets.
+
+Cancel the longest common prefix in each equation by injectivity. Drop empty identities. Collect the keys remaining anywhere after these cancellations.
+
+* If any remaining equation starts with two different keys, the entire solution set is Q of the intersection of V_k over the collected keys.
+* Otherwise the remaining equations say B_w z = z for nonempty words w. If two such words give different infinite repetitions as strings of keys, the same intersection formula holds.
+* In the remaining case there are countably infinitely many solutions, including when there are no conditions.
+
+Indeed on a disagreement of first letters, two different ordinary images can meet only at a Q(x) accepted by both keys, by (693). Reading backwards through the two suffixes as in §246 forces each letter to fix Q(x) and forces z itself to be Q(x). Then all other equations require acceptance at every remaining key by the same backwards argument. Conversely, all those acceptances suffice. For two different infinite repetitions, take powers of the words long enough to show their first disagreement. Any common fixed z satisfies the equality of those powers, giving z = Q(x). Applying the original fixed equations then tests **all** the letters, even those before the first disagreement.
+
+If the nonempty words have the same infinite repetition, they are powers of a single nonempty word. For example take the shortest positive shift preserving the infinite string. Subtracting a smaller shift from a larger preserving shift still preserves the string, so division shows that the shortest divides all lengths. Use its prefix of that length in §246.1. All its fixed points are common solutions. This includes an injection even when the intersection of the V_k is empty.
+
+In particular A z = Aₑ z by itself can have exactly two answers. Neither side is the free variable. A fixed-point equation with one of these words on the right always falls in the infinite case. Cancellation of two different keys, or insertion of an inverse at inputs outside an image, would change this conclusion without justification.
