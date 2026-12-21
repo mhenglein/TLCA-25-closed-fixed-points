@@ -50,8 +50,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§113–116](#113-what-a-separator-forces-at-one-spelling) impose a simultaneous agreement test even for choices made on raw syntax. They handle the first meeting of two readings with zero surplus and give an exact period criterion for a family that no classifier separates at the identity.
 * [§§117–120](#117-recovering-a-genuine-answer-from-one-choice-at-the-identity) use one successful choice at I from each input in a common Böhm tree. Allowing a different observer on every input still forces a computable sequence of distinct genuine answers under the two endpoint conditions. A classifier excludes all such returns simultaneously on one family with that very tree.
 * [§§121–124](#121-reading-the-number-of-stored-arguments-after-erasing-the-guards) extend the pair classifier to **all** choice values at I. A single operator has exactly two answers from every closed pointwise choice and a closed injection into the omitted fixed classes. Both selected answers and that injection have the same label on P.
+* [§§125–127](#125-recognizing-a-whole-fixed-row-inside-self-application) select all answers for each operator by one finite view among the idempotents. The decision covers all periodic pairs. Two codings preserve every return time but transfer different classifiers. A closed transfer hitting one tag on a finite row must use that tag on the entire promise.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -7303,3 +7304,134 @@ For Curry the corresponding value is X₀. Both values are fixed. A periodic Y C
 Finally the listed value M₀ has a map v ↦ Ω (L v) satisfying [both requirements of Exception test §2](exception-test.md#2-a-family-through-an-unlisted-answer). It is constant on closed inputs and preserves need and equality reflection at a needed variable. Apply that result at the unlisted answer D C, excluding the listed classes. It gives the claimed family, the closed injection missing both selected answers and the undecidability result by [the halting test there](exception-test.md#what-can-be-decided-on-the-promise).
 
 Thus counting all open or pointwise choices, even with the indicated positive-period extensions, can give precisely the proposed finite count two at an operator with infinitely many more genuine solutions. The entire injection also evades all these choices. Every bit on P gives the choice label to the two selected solutions and, by the family through D C, to every injected solution. This gives non-choice inputs with the choice label even in this exact two-answer test. Neither the decision about a given choice program nor the test on its I value supplies a bit on all solution pairs separating its value at C. The case where two solutions exhaust all of S(F) remains open.
+
+## 125. Recognizing a whole fixed row inside self-application
+
+The obstacle here is the one-sidedness of recoding. It is easy to turn solutions into idempotents, terms X with X X = X. For a bit one also needs to decide which successes came from the code, on **all** inputs to the new promise. Here the operator can be the single normal form δ = λz.z z. A single finite view, leaving just one operand untested, selects exactly the solutions of a prescribed operator. The selection itself is decidable even if **both** the operator and the solution can vary. The remaining problem will be transfer back to the original operator.
+
+Write Pₖ for closed pairs (G,X) with Gᵏ X = X, k > 0. Let P₊ be their union. Equalities of terms mean β throughout. An algorithm on a promise is partial computable on names, halts there and gives the same answer on all β-equal representatives there. No period proof or promise of a least period is supplied. In particular P₁ is P of §15.
+
+### 125.1 The program
+
+Use the [two traversals](return-components.md#1-a-return-that-reads-every-part-of-its-code) with C for the S combinator. Use closed SKI **trees** r with leaves C,K,I. Write Fᵣ for the interpretation by application. Every closed F occurs up to β by [bracket abstraction](../formal/FrontierResearch/Generator.lean#L52). Write data(r) for the normal Church tree λj s k i.t with forks j l h and leaves s,k,i. Let
+
+    I = λx.x,     J = λx y.x y,     C = λx y z.x z (y z),     K = λx y.x,
+    pad = C I I I (K I I)                     as a tree,
+    scan p = p J I I I,                       read p = p J C K I,
+    A = λa p b.p J I I I (p J C K I),
+    B(p,x) = λd.d A p x,                      M = λf p x.B(p,f x).
+
+In B the displayed d is fresh. Fix any tree h interpreting to M. Put
+
+    Pᵣ = data(pad (h r)),                     Eᵣ(x) = B(Pᵣ,x),
+    D₀ Y = Y (λa p z.p),                      D Y = Y (λa p z.z).
+
+D₀ and D retrieve the two operands. With a closed p and x we have
+
+    δ B(p,x) →* A A p x p x →* (scan p) (read p) p x.
+    δ Eᵣ(x) = Eᵣ(Fᵣ x).                                                   (378)
+
+Indeed scan on any such data returns I by induction on the tree. In the read traversal pad interprets to I and the remaining term to M Fᵣ. This gives (378) even for a zero Fᵣ or x, a closed term with no abstraction reduct. For **all** nonnegative n,m and all closed x,y,
+
+    δⁿ Eᵣ(x) = δᵐ Eₛ(y)   iff   r and s are the same tree
+                             and Fᵣⁿ x = Fᵣᵐ y.                          (379)
+
+Use (378), D₀, uniqueness of normal forms and D. In particular every period, least period and time of first entry into a cycle is preserved and reflected. There is even a closed reader of Fᵣ. Fold D₀ Y with leaf c interpreted as ⟨c,I⟩ and forks as ⟨(π₁ l)(π₁ h′),h′⟩ on results l,h′. Project right twice and then left. The right-right subtree was r. These are Church pairs and ordinary β projections. Nothing requires an η rule or access to the syntax of the interpreted operator.
+
+### 125.2 Finding the tag on the entire promise
+
+**Claim.** One algorithm on P₊ returns the tree r exactly at (δ,Eᵣ(x)), up to β, and an outside symbol elsewhere. At each k > 0 its r part on Pₖ is in bijection via D with S(λz.Fᵣᵏ z). Even on P₊ the part with this particular r is defined by the following single pair of [finite views](../research/claims/C004.md).
+
+    δ,                     λd.d A Pᵣ □.                                  (380)
+
+The hole may refer to d. It need not initially be a closed operand. The view assertion alone would only give a positive test. Here are the termination and rejection arguments.
+
+1. Search for any k > 0 witnessing the promise, by finite conversion proofs. Apply [§15](#156-the-algorithm-on-p) to (λz.Gᵏ z,X) and require answer k. This says exactly that X reaches a binder and G y with y fresh reaches the head y with **one** operand U(y). Indeed a binder or infinite weak head run at G y persists in the outermost call when substituting for y. A y head with j operands gives kj operands at the kth power, by substitution, including when j = 0. Now every Gⁱ X reaches a binder. Once an iterate were a zero, applying G would keep it a zero since a zero with any further operands is a zero. This contradicts the return to X.
+2. Write X →* λd.N. Look for weak head d with three operands L(d),P(d),Z(d) in N. Reject a binder or a different rigid display. Divergence is impossible, since G X = X U(X) reaches a binder. Next look for bare y at U(y), rejecting any other display. An infinite open run here would persist at U(X) with the three operands supplied by N. These checks prove G = δ. In detail G is closed, so must have exposed its own first binder on the way to the head y of G y. Reducing its body with y naming that bound variable gives y y. Merely knowing the action on closed arguments would not justify this step.
+3. Now the calculation, with the local name substituted capture-free, reaches
+
+       X X →* X L(X) P(X) Z(X)
+           →* L(X) L(L(X)) P(L(X)) Z(L(X)) P(X) Z(X).                    (381)
+
+   Require L(d) to show A and P(d) to show some Pᵣ, keeping d rigid. **Interleave** the requests for these two shapes in the demand order of (381). Reject at the first wrong weak head, including a wrong binder, rigid name or arity. Do not start by independently normalizing either operand.
+
+Here are details of that interleaving. A request is made on an open subexpression with the local binder names still rigid. Ask for the first binder or a variable spine. Save its body under a fresh name, or its operands, to check later. On a match the corresponding actual call has the same weak head prefix, with the saved substitutions and the pending stack appended. At a binder feed the next operand from the stack. At a variable push the displayed operands and continue at the corresponding substitution. Thus the invariant is just weak head evaluation with environments, with the **open** shape checked before taking the next binding. Repeated visits to the same node can reuse its open answer. If a requested open prefix ran forever it would run forever after those substitutions with that stack. There is a binder at the end of the actual weak head run by step 1. A mismatch can stop at once even when the substituted computation would repair it.
+
+* First check the three binders of L, then p with five operands. This enters P(L(X)) with four handlers and a continuation, still followed by P(X),Z(X). Check its four binders. Read a tree by requiring j with two operands or a bare s,k,i. Enforce the fixed part pad (h □) and take the remaining subtree as r. Demand the shapes of the supplied J and the three occurrences of I as they are used. At a fork with continuation w, J l h′ w reaches l h′ w. A leaf consumes the next operand by I. This is depth-first traversal with the unvisited right subtrees on the stack. Every visited subtree has a further operand. Even before knowing the tree finite, every matched fork and leaf takes actual steps before control can return. Infinitely many successful node requests would contradict the terminating run of (381). The pad includes a fork and all three leaf kinds, so every first handler is used.
+* Only now check the fifth operand of the displayed p of L. Require p with four operands. Its second traversal has the already checked tree and both final operands of (381) pending. At the start, pad forces the entire J,C,K,I supplied on **this** occasion. In particular C I I I gives I I (I I), then K I I supplies an identity used as an operator. The ignored argument of K is a leaf of the tree already checked. At C the open shape requires x with operands z and y z. Both operands, including the z of y z, are demanded in this prefix. The check finishes before evaluating the meaning of r.
+
+Every interior binder being examined has a pending argument when descent into its body is needed. The demands just listed include all of L and P, with their original local names. A successful finite check gives reductions to the two stated normal forms, by combining the saved open checks under binders and at rigid spines. Conversely when the desired forms exist, confluence and weak head factorization give precisely these matches, on any spelling. This proves termination of the search for (380), including rejection without a supplied r.
+
+### 125.3 Removing the possible dependence on d
+
+On (380) write X = λd.d A Pᵣ Z(d). Put z = Z(X). Calculation (381) forgets Z(L(X)) and gives δ X = Eᵣ(Fᵣ z). Thus
+
+    λd.d A Pᵣ Z(d) = X = δᵏ X = Eᵣ(Fᵣᵏ z).
+
+Compare the last operands under the fresh binder using confluence. This gives Z(d) = Fᵣᵏ z **openly**. Substituting X for d gives z = Fᵣᵏ z and X = Eᵣ(z). In the other direction every such input satisfies the promise and (380) by (378). This completes the claim. No step reduced an unspecified positive period to period one.
+
+Consequently the possible fixed counts in Q001 are exactly the counts of idempotents in the individual views (380), taking all trees r. These regions need not exhaust the idempotents. I is outside all of them. For any fixed r, infinitely many idempotents lie outside that region, already by another tree interpreting to I and (379). The full count of δ is infinite independently of Q001. Every recognized member on P has §15 answer one and is missed by every computable β-invariant choice of solution on closed operator names.
+
+Temporary Lean calculations checked (378) and comparison of arbitrary iterates at a common tree, with a particular bracket compiler. They did not check the algorithm, the demand argument or this count reduction. See [the author checks](../reviews/universal-dec20.md#targeted-lean-questions).
+
+## 126. Two codings of the same answers with different separation tests
+
+Fix one of the three domains P, Pₖ at a fixed positive k, or P₊. A row means just the permitted X at a particular operator. Keep the **same domain** in each assertion.
+
+### 126.1 A uniform coding of all pairs
+
+Use as in [§83](#83-all-pairs-recognized-inside-one-fixed-row)
+
+    U(t) = ⟨π₁ t, (π₁ t)(π₂ t)⟩.
+
+Fix a tree u for U. Write R(g,x) = Eᵤ(⟨g,x⟩). This is a closed injection on all pairs, including two zeros. For every n ≥ 0,
+
+    δⁿ R(g,x) = R(g,gⁿ x).                                               (382)
+
+Every periodic t for U is already a pair since U always produces one. Thus the u part of §125 is exactly the range on the corresponding promise. The projections of D retrieve the original pair, **including the original operator**.
+
+It follows that bits on the entire domain are exactly the restrictions along R of bits on the row of δ. One may even require the latter bits to be restrictions of bits on the entire domain, with value zero outside the u part. Indeed use §125, return zero on a miss and on a hit invoke the given algorithm on the two projections. Conversely evaluate the row test at R. Hence for a choice b = Θ F and any a in S(F), the original question on P has the following exact form.
+
+* Can one separate R(F,a) and R(F,b) among **all** closed idempotents by a computable β-invariant bit?
+
+A difference there separates (F,a) from every choice pair by [the waiting argument](marked-answers.md#2-what-a-classifier-can-see), after interchanging the bits if needed. The fact that R(F,a) itself misses the choices at δ cannot distinguish it from R(F,b).
+
+### 126.2 A literal coding for just F
+
+Fix instead one r with Fᵣ = F. **Every** bit on the row of F extends along x ↦ (δ,Eᵣ(x)) to the entire domain. Use the r part of §125 and D. If S(F) consists of exactly two distinct classes a,b, comparison against the two representatives by positive proof search terminates there. For P this gives two bits, each recognizing a **single** recoded pair on P, one for each representative. Both pairs miss all choices. This proof uses a fixed choice of r for the row. It supplies no β-invariant rule picking r as the operator varies.
+
+Indeed for any operator two different trees r and I r have the same interpretation and give different tags. Nor can one always pick *some* correct tree in a computable β-invariant way on P. Restrict to (g,Θ g) and compare the output tree with one fixed tree. The waiting argument forces the same tree for every g. Even choosing among the constant operators would give a contradiction.
+
+More precisely, for distinct a,b exhausting S(F) and b = Θ F, the bit sought on P exists iff there is a partial computable, β-invariant assignment of an idempotent to **every** idempotent with the two prescribed values
+
+    R(F,a) ↦ Eᵣ(a),                    R(F,b) ↦ Eᵣ(b).                    (383)
+
+For necessity first extend the bit through u, then output one of the two known idempotents according to that bit. For sufficiency compose with the singleton test through r. Nothing here makes the assignment a closed λ-term. One must check the target equation on all the other inputs even though their values were not prescribed.
+
+### 126.3 A countertest with an isolated point
+
+The difficulty in (383) persists even when a single solution is separated on its original row from **every** other periodic point. Take the F,a,S of [§84.1](#841-one-periodic-state). Here a and S are distinct fixed points and χ isolates a on the periodic row. At (δ,Eᵣ(a)) the literal coding therefore gives a singleton bit on P₊. But **no** bit on the row of idempotents separates R(F,a) and R(F,S). Otherwise composition in (382) gives a bit on P distinguishing (F,a) from (F,S), contrary to [the parameter comparison at the end of §83](#83-all-pairs-recognized-inside-one-fixed-row). The failure holds also on either larger domain by restriction. This rules out the map in (383) at these two inputs, even if its target may consist of arbitrary periodic points of δ. This example has infinitely many actual fixed classes. It also satisfies [the observation test of §85](#85-the-observation-restriction-still-holds-here).
+
+For comparison there are closed maps both ways on the **restricted** raw images. Take Y ↦ Eᵣ(π₂(D Y)) and Z ↦ R(F,D Z). On inputs R(F,x) and Eᵣ(x) respectively they give the required values and commute with the steps in (378) and (382), at every x. The first map need not send arbitrary idempotents to idempotents. For instance feed R(I,x) with x outside S(F). The distinction between these two domains survives even with a closed inverse on each image.
+
+### 126.4 Why one must retain the exponent
+
+There is no computable β-invariant test even on the row of δ in P₂ deciding membership in P. Choose a tree r implementing the swap t ↦ ⟨π₂ t,π₁ t⟩. Then Eᵣ(⟨v,w⟩) always returns after two steps, but is fixed iff v = w by (379). With w fixed and v arbitrary this would give a nonconstant bit on all closed names. Rotating n entries gives the same obstruction for each n > 1, by using v once and w everywhere else. When v differs from w the least period is n. Therefore the conclusion holds also on P₊. A supplied multiple of the least period is insufficient even when all inputs are selected by the very same finite view.
+
+## 127. A closed change of operator must commit to one tree
+
+Suppose closed programs L,W on two inputs send **all** of P into P. Suppose at a particular (F,a) the resulting pair is (δ,Eᵣ(v)), up to β. Assume just that every finite view of a is also a view of b = Θ F in every common closed context. In particular this holds if S(F) is finite, by [C004](../research/claims/C004.md) and preservation of tree equality by contexts, also [Uniform views §1](uniform-views.md#1-results).
+
+**Claim.** On the free variables g,x there is an open expression Z such that
+
+    L(g,x) = δ,                    W(g,x) = λd.d A Pᵣ Z(g,x,d).           (384)
+
+Thus T(g,x) = D(W(g,x)) is a closed program in its two inputs sending all P to S(Fᵣ), with W(g,x) = Eᵣ(T(g,x)) there. The input hypothesis also suffices if the given hit was itself on any choice pair.
+
+Indeed (380) is positive and finite, hence holds at the output for (F,b). On P this view at the output is decidable by §125. Compose with the given closed programs. The resulting bit must be the same at every choice pair, so (380) holds at the output for (Ω,Θ Ω). Both entries are zeros. Lift these two finite displays back to the open computation. At each node, an infinite weak head run would remain infinite at the zeros. A free g or x head with any operands would remain a zero. Thus all displayed binders, bound heads and arities were already present with g,x free. Repeat on the displayed operands, leaving the last hole alone. Since δ,A,Pᵣ are normal, this proves (384). On P, §125.3 removes the possible dependence on d and gives the asserted fixedness. The proof makes no claim about the last operand at unpromised inputs.
+
+In particular any closed endomorphism of idempotents as in (383) gives a closed T on P returning a,b at (F,a),(F,b) respectively. Take L = δ and apply the endomorphism to R(g,x). Conversely given such a T into S(F) the pair (δ,Eᵣ(T(g,x))) works on P, without an assertion about idempotents outside the R image. Closed postprocessing cannot succeed at just the desired tag by sending unrecognized valid pairs to arbitrary other regions. **Every** valid pair must land in the same region.
+
+When S(Fᵣ) is finite, [the raw input argument of #152 §13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e8dcad5f4cc9988c06d03c2f561ce0a09d11f919/notes/overnight-exhaustion-r2.md#13-a-closed-map-fails-already-on-two-raw-tests) applies to T. Its answers have identical finite views in every common closed context on **all raw pairs**. In particular an added demand T(F,I) = I and T(F,Ω) = Ω is impossible, even after composing T with a common closed observer. At two genuine solutions of a finite row, that contrast is already absent. For arbitrary numerical programs respecting β on the promise, propagation of the tag to the choices still holds if one choice hits it. Lifting the open display uses actual λ-terms.
+
+The missing implication is now specific. When a,b exhaust S(F), does this give a bit separating the two idempotents in the **same u part** of §126.1? Positive proof search in the r part solves the literal version exactly. Section 126.3 rules out deriving the transfer just from the single-row decision, injection, return times and the observation test. Neither (384) nor that example answers the question under finite exhaustion.
