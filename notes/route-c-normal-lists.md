@@ -47,9 +47,12 @@ The following are equivalent, even at open states.
 * Some tuple is active at z.
 * For every closed unary X, the tail links X s(z) to I.
 
-For the first implication, the print cannot be I by head shape.
-Project its first field to obtain R. Suppose no component of its
-tuple has a bound head. Such a component, applied to any operands,
+Prove the first implication in the stronger form needed below.
+A tail print equal to ⟨s(z),⟨W,Q⟩⟩ for **any** Q forces activity.
+It cannot be I by head shape. Project the first field of the
+template N on its parameter names and abstract them to obtain R.
+Suppose no component of its tuple has a bound head.
+Such a component, applied to any operands,
 cannot provide a new bound head. An unsolvable head keeps reducing
 without exposing a variable, even if initial binders are consumed.
 A free head stays free. Freshen all surrounding binders away from
@@ -61,9 +64,9 @@ the outer pair, inner pair and W, would already be possible in N.
 This contradicts finiteness of the normal term. A free head may
 have W as an argument, so mere infinitude of its tree would not work.
 
-In fact the tail may also include arbitrary effectively listed N on
-those tuples whose **open** head trees fail that one infinite pair
-path. This includes finite Böhm trees. Read each node by head
+In fact one can add any effectively listed templates N on the same
+tuples if the **open** head tree of each such N fails that one
+infinite pair path. This includes finite Böhm trees. Read each node by head
 reduction before substitution. At an unsolvable node substitution
 cannot help, since head reduction never demands a free variable.
 At a head normal form apply the preceding two cases and descend
@@ -74,9 +77,13 @@ Conversely, from item 1 build a neutral normal expression e headed
 by the corresponding parameter. Supply m arguments, choosing I except
 at i, where we choose λy₁…yₗ.I. After substitution e reduces to I.
 Take the expression X (R u₁ … uₖ) on parameter names u. Recursively
-replace each application P Q by e P′ Q′, freshening binders. This is
-normal because e has a variable head. After substitution it reduces
-to the original instantiated expression. This proves the third claim.
+replace each application P Q by e P′ Q′. Induct on the expression.
+Variables stay unchanged. At an abstraction freshen its binder away
+from the data and parameters, then use the induction under it.
+At an application both translated operands are normal and e has a
+variable head, so no redex is introduced. After substitution reduce
+the operands by induction and e to I, then I P to P. This recovers
+the instantiated application and proves the third claim.
 Finally take X = λw.B(w,I) to recover the first claim.
 
 ## Exact count and threshold
@@ -123,10 +130,14 @@ the next state is definable, each component either has a head normal
 form or reduces to λx₁…xₘ.Ω A₁ … Aₗ, allowing m,l = 0. Here
 Ω = (λx.x x)(λx.x x). Keep W only in the terminal probes Xₜ.
 
-Indeed projection still gives item 2. If item 1 fails, a matching
-normal N must supply the outer pair itself. Its second field must
-then supply J. A local head or an external head has a head normal
-form, whereas J does not. A parameter with the displayed Ω form,
+Suppose a tail print matches B(s(z),v) **before activity**.
+Projection gives item 2 for its tuple. Consequently no component
+of this tuple has a bound head. Every component with a head normal
+form therefore has a free head, which stays free after application.
+The remaining components have the stated Ω form. Neither kind can
+supply the outer pair, so N must supply it. In its second
+field a local binder head or a free head gives a head normal form,
+whereas J has none. A parameter with the displayed Ω form,
 even under lambdas and applied to other terms, retains a prefix of
 binders followed by Ω with some operands. Only one binder could
 match J. Open it. With positive operand count the operator just
