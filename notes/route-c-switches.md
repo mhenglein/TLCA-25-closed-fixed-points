@@ -30,9 +30,9 @@ least positive period. The claim includes a single equation with
 arbitrary closed preprocessing P and recovery at just two inputs.
 
 This tests an attempt to return to F by coupling auxiliary equations.
-Even if the two trials in (2) give actual F solutions, at the tagged
-solutions the recovered answers in every changed column miss A
-under every forward F iterate. Hence **any** one of those answers
+At **every** solution of (1), the recovered answers in the changed
+columns miss A under every forward F iterate. This holds throughout
+the whole product of the column images. Hence **any** one of those answers
 ever settling gives a new F solution outside A. If A is exhaustive
 then none settles. We do not force settlement.
 
@@ -125,17 +125,23 @@ Vector arguments below mean lists of separate arguments.
   results. For this slot use **only the changes in S** to choose
   α,β and p. Drop all other changed columns from the assignment
   before forming (5), since no supplied collision uses them.
-* Separately test any certificates Fᵐ(X(t,H)) = d and
-  Fⁿ(H(v)) = e for distinct d,e in A, with v a vector of arbitrary
-  certified F-fixed terms. No response law is required here.
+* Separately test any certificates Fᵐ(H(z)) = d, Fⁿ(H(v)) = e
+  for distinct d,e in A. The vⱼ are arbitrary certified F-fixed
+  terms. The zⱼ must have certificates zⱼ = Tᵢ₍ⱼ₎,ⱼ uⱼ with arbitrary
+  closed uⱼ. Here j are distinct and i(j) ≤ s. There is no response
+  law, no need to specify a system, and no tagged form required.
   On success return the finite lookup j̄ ↦ K vⱼ. At a first such
-  departure from ordinary returns, Tᵢⱼ is constant at vⱼ for each
-  indicated level and column, by earlier returns. Thus X(t,H) = H(v)
-  by one unfolding. Advancing to the larger exponent gives d = e,
-  impossible. In particular take H to include the reader in (2),
-  and choose v to be the one of a,b giving a different answer.
+  departure from ordinary returns, Tᵢ₍ⱼ₎,ⱼ is constant at vⱼ by earlier
+  returns. Consequently z = v in β on the original texts, even if
+  H and the uⱼ mention the waits. Advancing to the larger exponent
+  gives d = e, impossible. Taking H to include the reader in (2)
+  and v to be the one of a,b giving a different answer proves the
+  assertion for all solutions. Every periodic tuple also belongs to
+  the product of images, by taking a predecessor around its cycle.
 
-Invalid slots return ordinarily. Break ties in a fixed order. It
+Interleave the two slot types fairly, one per natural number.
+Each slot acts on its own certificate. It never waits for a preceding
+slot to finish. Invalid slots return ordinarily. Break ties in a fixed order. It
 remains to rule out a first permanent wait in the race.
 
 ## Why a loss at every changed column is impossible
@@ -173,25 +179,34 @@ with the following details.
    substitution. Such reductions replay independently in both
    copies. The same applies to Pⱼ. This proves the tracking
    assertion by induction even if h later uses the inputs many times.
-2. At an exact coincidence of boxes in the original endpoint the
-   indices j agree. One pending operand cannot coincide with a
+2. Call a position **shared** exactly when both paths have a box
+   at that same position in the original endpoint. Its indices j
+   agree. One pending operand cannot coincide with a
    closed one. Two pending operands identify the same r binder.
    Its parent tells whether c was consumed. If still under λc,
    the argument of that abstraction gives t = u. Otherwise the
-   middle operand gives N t = N u. Both are excluded. Thus a
-   coincidence supplies a strictly smaller common reduct of
+   middle operand gives N t = N u. This excludes pending overlaps.
+   Shared positions with two **closed** operands remain possible.
+   Each supplies a strictly smaller common reduct of
    X(N t,Pⱼ) and X(N u,Pⱼ). If j is changed the pair of next tags
    still never meets and this is one of the eligible comparisons
-   for j. Its minimum is strictly smaller than the current one.
+   for j. Writing mⱼ for the minimum of column j, we have
+   mⱼ ≤ size of that operand < mₗ. This rules out j = l, but a
+   different j with smaller minimum already has its program Dⱼ.
+   For an unchanged j we need no smaller program.
 3. For replacement, retain shared positions and the outermost of
    the remaining positions. A shared box cannot contain another
-   box of either side. At unshared outer positions advance inside
+   box of either side or be inside any box, since each individual
+   path has disjoint boxes. Leave those positions untouched.
+   At unshared outer positions advance inside
    the box to the cofinal stages applied to numerals above. A
    strictly inner opposite box retains its immediate application
    around it, hence cannot survive at the root or properly inside.
    Append the same steps on both paths. This changes no size test
-   from step 2. Thus all remaining boxes are disjoint positions,
-   some shared. Identical unmarked text is never selected.
+   from step 2. No step above a retained position is used. Hence
+   surviving positions are pairwise disjoint, with exactly the
+   original shared positions carrying both marks. Identical
+   unmarked text is never selected.
 
 Turn this last term into a program of two vectors Y,Z. In a box
 only on the first path put Yⱼ. In a box only on the second put Zⱼ.
@@ -231,8 +246,8 @@ distinct settled responses on the same tuples. Since all changed
 pairs agree, (3) holds for every such H whatever the order.
 
 In particular for N = I, every such H injects all labels on the
-same tuple family. Its outputs there **never settle** by the extra
-slots. Even a single settling output for any such H in the case
+same tuple family. Its outputs **never settle on the whole product
+of images** by the extra slots. Even a single settling output for any such H in the case
 of a proposed list with the two distinct responses already in A
 would give a genuine solution outside A. This last assertion needs
 no minimality or exhaustion.
