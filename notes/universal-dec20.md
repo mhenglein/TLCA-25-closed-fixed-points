@@ -86,8 +86,12 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§238–240](#238-two-visits-to-the-genuine-fixed-set-suffice) need only two visits to the genuine fixed set, possibly at different classes. One common image value alone does not force infinitude even for injections. The first example cannot cover a second value.
 * [§§241–244](#241-exactly-two-genuine-solutions-in-every-negative-image) give a modified family carrying exactly two genuine answers in each negative image. A separate injection finds infinitely many other answers outside those images.
 * [§§245–246](#245-the-image-test-on-the-actual-missed-states-and-codes) distinguish the literal missed states from a closed recoding. Two injective operators realize the exact intersection. Every single composition preserving even one such answer has infinitely many fixed classes.
+* [§§247–253](#247-an-arbitrary-operator-through-the-two-common-solutions) force a closed injection outside both recoded images if an arbitrary operator makes both answers periodic. With one added inner list, one such answer and any other periodic class suffice.
+* [§§254–258](#254-a-test-at-one-arbitrary-zero) allow a single hit at an arbitrary closed zero. They give a count for several classes of outputs, including separate tests on the fields of a high call.
+* [§§259–260](#259-independent-changes-using-the-missed-state-of-478) force changes in the first open layer using the missed state. The same label can give an actual answer at one site and a value outside the entire image at another, with unboundedly many distinct such values.
+* [§§261–263](#261-one-zero-with-arbitrarily-many-irrelevant-occurrences) count at a zero that generates every closed term. One input suffices to test a whole family of images with arbitrary final data. A periodic point outside gives an injection of genuine fixed classes outside as well.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy-one auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -12894,3 +12898,412 @@ Only the unary coordinates in (693) have changed. The new blocks are indexed by 
 As a control Q′ itself is guarded by G, hence has a unique periodic point. The operator z ↦ T(J d(*,z)) instead fixes **every** Q′(x), and the one-hit theorem locates a closed injection of additional fixed answers outside the whole displayed set. The bare z as a binary field does not qualify as a child of the stricter form. It would be invalid to conclude that this second operator was guarded just because it had all the guarded terms as hits.
 
 For any proposed pair at F this gives exact common-image instances with both answers, absolute failure of single-operator isolation there, and an effective inverse on the intersection. Even if F has exactly two classes, at neither kind of intersection is there a requirement for F itself to have a periodic member there. The result leaves precisely that transfer issue.
+
+## 254. A test at one arbitrary zero
+
+Here is a test directly on the original operator. It uses neither a recoding of the answers nor a return map. All equations are pure β unless a larger theory is displayed. A zero is a term with **no abstraction reduct**, including when there are free names. We use both free variables and closed zeros. A closed term is simple as in [Open stacks](open-stacks.md) if it has a recurrent representative or a representative missing some closed term from all its reducts. A recurrent term can reduce back to itself from each reduct.
+
+**Theorem.** Let F be closed and suppose F z is a zero at a fresh name. This is automatic if F has one zero fixed point. Choose any d ≥ 1 and **any closed zero** c. Test the single value
+
+    Fᵈ c.                                                                    (704)
+
+There is no requirement on preimages or the subsequent orbit of c.
+
+* If (704) is simple, either some positive power of F is β-constant with its input **free**, or (705) below injects all closed β-classes into the actual F-fixed classes.
+* If (704) passes either strict test of §253.1, then F has just one periodic class or the same injection exists. More generally the covering test of §255 suffices.
+* Section 258 allows separate tests at different zeros in the fields of a machine record. In particular we need no reader returning a variable or a fixed answer from the record.
+
+In either of the first two alternatives, if two distinct periodic classes are known, the first three outputs of the injection at distinct normal labels include a genuine answer outside them. This counts every closed input, with no solvability restriction on the operator or the answers. In the first bullet the two outcomes exclude each other. In the second the single periodic class is fixed by the fixed-point theorem. These are ordinary proofs.
+
+Compare the sufficiently late powers of [One power §1](one-power.md#1-what-every-late-iterate-at-a-zero-would-have-to-contain), the deep preimages of [Open stacks §3](open-stacks.md#the-point-test), and the change in a single layer for passive operators in [Passive recursion §5](passive-recursion.md#5-what-a-passive-recursion-would-still-have-to-do). Here d can be one. The argument will pass a restriction **up** the tree of powers from one layer, after testing it on just one zero. It will compare the two readings of *one* join even if their program labels overlap.
+
+### 254.1 Two choices of calls
+
+Use R′,Q′ from (571) with H = F. For a fixed normal e use the following small variation of [Open stacks §§1–2](open-stacks.md#1-the-terms). Put I = λx.x, B u = λk.k u with k fresh, D = λd k.k(d d), and take the normal W of [C007](../research/claims/C007.md). Use cores L,L′ of form Bʰ(D D), h ≥ 0, with B inlined. The initially identical cores can grow independently.
+
+    V(a,L) = λv j f.j (λr.f (v v I R′ Q′)) (j W W L a e)
+    P(a,L,b,L′) = V(a,L) V(b,L′) I
+    Sₑ(t) = P(t,D D,t,D D) R′ Q′.                                           (705)
+
+We use e = I unless specified. Write box(u) = λf.f u. The packet P includes its argument I. The new e is in a discarded operand, so the self-application followed by supplying I and clearing that operand gives
+
+    P(a,L,b,L′) →* box(P(b,L′,b,L′) R′ Q′) = box(Sₑ(b)).
+
+The equality uses the two fresh cores advanced to L′. Hence Sₑ(t) is fixed by F, also at open t. An alternative reduction exposes W W in the discarded operand. Thus every packet can generate every closed term. Its two cores can also be advanced beyond any prescribed finite size. Each further live successor gets two copies from the right half. No contraction of a core decreases its size.
+
+For the strict test alone we also get **the original S of (571)** as injection, using its Z as packet, box(u) = λp f.f u and final arguments t,R′,Q′. A mixed Z has value box(S(b)) with b its right label, since the argument substituted for p is discarded. This version does not use the core or the generator test for simple terms.
+
+A packet in a syntax tree is literal up to renaming. Labels a,b can be unequal, can contain arbitrary terms, and can refer to names from outside the site. They cannot use the private binders of a half. In particular packet counting is about occurrences, not β-classes of arbitrary subterms.
+
+### 254.2 Which changes to compare
+
+For either choice, mark disjoint packets in a finite term. Contractions in a label or core preserve the mark. On firing the self-application mark the new packet inside the result and raise its generation by one, starting at zero. In (705) the final I is part of the old packet until activation. Before then it cannot be consumed, since the self-application is still present. The successor contains its own literal I. Exterior steps transfer, copy, or erase marks by substitution. For the uses below the initial marked packets have no dependence on local surrounding binders. This remains true of the successors, so no mark can be substituted into another one's label by an exterior contraction.
+
+Give each original mark an index i. On a given finite path let hᵢ be at least every generation attained by its descendants. Reading a generation-j descendant by
+
+    box(F^(hᵢ−j) uᵢ)                                                         (706)
+
+preserves the interpreted term up to β. Indeed the new box applied to the decoding arguments adds back one F. Discarded syntax has no effect on that equality. Other steps use congruence and ordinary substitution. At an initial S call take h = p−1 and the result is Fᵖ u. This also applies when the marks are below binders. We always choose the u's independently of those binders.
+
+## 255. Passing a restriction up through a power
+
+Keep the inner empty-prescription list G of (703) and **all** its tails. For closed u,v use the theory
+
+    Δ(u,v) = Th{ Gₖ(h u) = Gₖ(h v) : k ≥ 0, h closed }.                     (707)
+
+It contains β and respects application and hence every closed context. By [Contractive tails §1](contractive-tails.md#1-contracting-all-the-lists-together), identification of u,v by this theory implies u = v in β. This is the only contraction property needed.
+
+In any term allow the selection of disjoint subterms which are literal finished G forests **under their own outer binder**, at arbitrary starting levels. Each payload may depend on external free variables but on no enclosing local binder, including that of the forest. In a closed term these subterms must in particular be closed. A term has a **cover** if every occurrence of the chosen kind of packet is wholly inside a raw payload of a selected forest. With no forests this requires absence of packets. Require only that the term admit covers **cofinally**, i.e. every reduct has some further reduct with a cover. This property is invariant by confluence. We can also require the empty selection throughout.
+
+The second bullet of §254 holds if (704) admits covers cofinally. The first bullet holds with the empty selection throughout. Two facts about a finished G forest will matter.
+
+1. Outside its raw payloads there is no closed zero. Indeed the stage and tail applications with generator heads contain the local letter free before the outer binder is restored, and the full forest has that binder. Internal generator and index syntax is normal. In particular any closed zero inside the forest lies in a payload.
+2. If corresponding payloads are h u and h v up to β, with h closed and allowed to vary by position, the two closed forests agree in Δ(u,v). Expand once at every old node from the descendants upwards. Each old payload m now lies in the standard next forest, of the form Gₖ₊₁(m) a up to β with a the local letter. Abstract the closed G calls, leaving their applications to a inside. The new prints are independent of m. This is the [one-expansion argument](contractive-tails.md#what-one-expansion-does).
+
+The strict forms of §253.1 give cofinal covers for both kinds of packets. Use the actual G forests at c-displays there. Cofinality follows from §248.1 with the change in §253.1. As in §249.2 the bare Z cannot lie elsewhere. For (705), the same three-binder halves are required at a self-application. Each contains the bound variable applied to itself in its first argument to j. In (682) a literal application of a variable to itself can only lie in an atom. This use of the variable bound in the half cannot cross into a closed atom. The stage and tail redexes have binder counts (5,5) or (3,5), and stutters (1,1). The recursive check stops at the raw payloads of G. In particular **only** the inner G forests need the joint property.
+
+### 255.1 Removing the test input
+
+If A(c) admits covers cofinally for a closed zero c, then A(z) does so at the free name z. Start at any reduct of A(z), fill z by c, and advance to a covered reduct. Lift this last reduction through the copies of c. A copy can reduce internally, but never supplies a binder. Thus we get an open reduct with a separately advanced closed zero at each remaining z on the filled side.
+
+Any literal packet on the open side is still a packet at that position on the filled side. The only possible free z in it is in a label. A selected forest containing such a packet cannot itself be inside a filled copy. By fact 1 any copies meeting it lie in its raw payloads. Removing those copies retains that forest and cannot introduce a dependence on any local letter. Keep just the needed forests. This proves the assertion, including when there are no selected forests.
+
+### 255.2 A packet crossing a substituted expression
+
+Suppose E(z) is a zero with **exactly** z free. Insert E(z), or different such terms, at some free sites of another expression under fresh binders. Any packet of the result either lies inside one insertion, misses all insertions, or meets them only inside its **labels**. For the last case the packet is rooted outside the insertions.
+
+Indeed an insertion in a packet cannot be rooted at an abstraction. It cannot be the self-application of the two halves, or that application supplied with I, since they reach binders. A subterm of a closed constant in the packet cannot use z. In a half, all remaining application prefixes outside the labels have at least one of the half's local variables free, as do the local variable leaves. An inserted expression cannot contain such a variable free. This proves the assertion. [Temporary Lean test 74](../reviews/universal-dec20.md#targeted-lean-questions) checks these exclusions on both syntaxes, leaving only the two labels unchecked.
+
+### 255.3 Closure under substitution
+
+Let A(z) and E(z) be terms in z admitting covers cofinally. Assume E is a zero and every reduct of E uses z. Then A(E(z)) admits covers cofinally.
+
+Take **any** reduct. By projection through the zero insertions it is an exterior reduct A′ with the remaining z sites filled individually by reducts of E. Advance the exterior to a covered reduct A″, replaying with the inserted terms still present. No exterior step needs work inside a copy. Advance each remaining copy to its own covered reduct. These are still zeros, each using z.
+
+Keep the selected exterior forests. All insertions in them are inside raw payloads. For insertions outside these forests add the selected inner forests. Every packet entirely inside an insertion is covered. For every other packet §255.2 allows restoring all insertions to free names while preserving the packet in A″. The restored labels may contain the variable, which is why the test includes open labels. The exterior cover puts the packet inside one raw payload, and filling back preserves that containment. This proves the claim with a finite disjoint selection.
+
+Consequently, if (704) admits covers cofinally, then either a power of F is constant openly or
+
+    Fᵖ z admits covers cofinally for every positive multiple p of d.           (708)
+
+Indeed all positive powers are zeros at free z. This follows by induction from F z by projection through zero arguments. The failure of an openly constant power says exactly that every such reduct needs z. Now use §255.1 and iterate §255.3. We needed neither a predecessor of c nor preservation of the test under **arbitrary** substitutions. In particular we did not assume that a guard stays unconsumed in every reduct.
+
+## 256. Comparing the edits inside the cover
+
+Assume no positive power is constant openly. Suppose two calls with different closed labels s,t give the same answer U. We derive a uniform conclusion for every closed input, with no hypothesis of finiteness. Only use (708) for the packet actually chosen. Write the two colours as 1,2.
+
+Take a finite join of the calls. Mark one initial packet on each path. The endpoint packets are disjoint **within** a colour. In the union opposite marks cannot coincide, as that would join the labels. A proper overlap puts the inner packet inside one of the two labels. The rest of a half has only variable-headed applications, closed normal pieces and, in (705), the growing core with its two-binder redex. The intermediate V V cannot be an entire (705) packet. None of these can hold an opposite packet outside a label.
+
+Fix p divisible by d and strictly greater than all generations. In the common endpoint make the full cut of colour 1 by (706) with h = p−1 and input x free. Call the result E₁(x). Thus E₁(x) = Fᵖ x openly. There remains one disjoint group of **maximal colour-2 sites of the original union**. Each is still a packet, with a possible change in its labels where it contained cuts of colour 1. Its right label is a term bᵢ(x), with only x possibly free. At x = U the packet represents box(U), since the cut inner calls are restored up to β. Indeed the right label bᵢ(U) is β-equal to t. Reverse the roles for E₂(y). Keep the original generation gᵢ on a maximal site.
+
+### 256.1 A common mixed term
+
+From each Eⱼ take a path to a covered reduct by (708). Track the surviving opposite sites as in §254.2. Choose **one k** for both paths, large enough that k+p−1−gᵢ covers every additional generation used on descendants of site i. No later comparisons are used to choose k. Put m = p+k.
+
+In the original common endpoint replace **just the maximal marks of the union** by
+
+    box(F^(m−1−gᵢ) x)    in colour 1,
+    box(F^(m−1−gᵢ) y)    in colour 2.
+
+Write K(x,y) for the result. For example K(x,y) is literally E₁(Fᵏ x) with its indicated colour-2 sites replaced by the second formula, up to renaming and spelling of iterates. All cuts inside these latter sites disappear. This is also the reversed construction from E₂(Fᵏ y).
+
+Here are two readings of the path from E₁, at its free input filled by Fᵏ x. Give the surviving colour-2 sites of origin i, after j additional generations, the values
+
+    box(Sₑ(bᵢ(Fᵏ x))),         box(F^(m−1−gᵢ−j) y),                           (709)
+
+using S instead for (571). The first reading is the actual packet up to β. Its right label is preserved up to β on succession. The second uses (706) with the original offset deducted. These read back to Fᵐ x and K(x,y), respectively. Both readings at the endpoint take place entirely in raw fields of the **same** selected forests. A surviving mark never depends on any enclosing local letter. Carry the paths before substituting for x, and then specialize. No demand to run the same normalizing strategy on the filled arguments is being made.
+
+With **no** selected forests, neither path retains any opposite site. Thus
+
+    Fᵐ x = K(x,y) = Fᵐ y                                                     (710)
+
+openly, a contradiction. This proves the empty-cover case.
+
+### 256.2 Only one input differs
+
+For general covers take arbitrary closed w. In the comparison from E₁ put x = U and y = w. The first entry in (709) represents box(U). The second differs from it only by evaluating a common unary operation at w instead of U, since F fixes U. Hence each changed raw payload is a common closed function at U,w. Apply fact 2 of §255 and then congruence in the surrounding context. This gives U = K(U,w) in Δ(U,w).
+
+Use the comparison from E₂ at **the very same** K(U,w). This time the second entry, on the colour-1 sites, represents box(U), but the first can be
+
+    box(Sₑ(bᵢ(Fᵏ w))).
+
+Here bᵢ is the right label on the reversed construction. This need not equal box(U) in β. At w = U it does, because the buried cuts then restore the original label s. So the two replacements still come from a single closed function at U,w. All the unmodified syntax, including any w outside those sites, can be held fixed as constants in each payload function. The same argument gives K(U,w) = Fᵐ w in Δ(U,w). Thus
+
+    for one m and every closed w,       Fᵐ w = U in Δ(U,w).                   (711)
+
+This use of the centre U matters. Direct open β-equalities for K with one argument restored are not justified when opposite marks nest.
+
+If w is periodic, apply enough further F's to have a multiple of its period. Then w = U in Δ(U,w), forcing w = U already in β. More generally any finite tuple of closed wᵢ which can be recovered from their mth iterates by closed operations also recovering the constant U tuple must itself be constant U. Use the tuple version of (707). Each individual Δ(U,wᵢ) lies in it by projection. A particular case is recovery after possibly different times ≥ m. This concerns actual closed operations, with no assumption that a list of representatives gives such operations.
+
+Equations (710) and (711) contradict the respective hypotheses of §254 when a second periodic class is present. If some power did lose the free name at the outset, every periodic point could be substituted in a sufficiently large multiple of that power and its period, yielding just one class. This completes the count proof.
+
+## 257. Tests without examining the paths of the labels
+
+For the nongenerating test join to a representative missing a closed term from all its reducts. No packet (705) can occur there since one could generate the missing term. For recurrence a size argument eliminates **tracked** packets, but gives no right to ignore newly made literal packets. We give the precise weaker requirement.
+
+### 257.1 Following only the supplied occurrences
+
+In §§255–256 it is enough to require that from each reduct, for **any finite disjoint set of packets indicated there**, a continuation puts all their surviving descendants in payloads of disjoint selected forests. Track occurrences as in §254.2. In this more flexible test take just packets with labels **independent of every local binder at their sites**. There is no condition on newly made, untracked packets. To avoid a local-name issue in §255.3, a packet whose label includes a substituted child can still be indicated in the exterior before insertion. Collapsing those children to the free letter introduces no dependence on local binders.
+
+For §255.1 indicate the same packets on filling the test name. Following the marked half syntax and lifting the reduction commute. Filled zeros can touch a packet only inside its labels, since the free name occurred only there. Upon a succession the new copy is still distinguished at its literal site. Erasing an inserted zero never erases an exterior packet by an internal contraction. The same proof as before removes the test name's filling.
+
+For §255.3 project the indicated packets not wholly inside a child. Advance on the outside using the tracking requirement and replay on the inserts. A packet carried in the exterior stays such a packet, up to steps inside its labels. Indicated packets inside children are copied, erased or transported with them. If inside a label of an indicated exterior packet they would not have been disjoint. Since no indicated exterior label depends on a local binder, such a nesting cannot start by substitution. At an exterior succession a child in a label can enter an unmarked operand, still containing no indicated inner packet.
+
+When advancing children **after** the exterior, an indicated exterior packet may now contain some of the children inside its labels. Advancing such children merely changes those labels. They have no indicated packets. Any child inside a selected forest lies in a raw payload. The forest and its coverage survive reduction inside such payloads. Thus the disjoint selection is legitimate, and we get (708) in this sense. In §256 the only needed packets are exactly the indicated opposite sites. This proves the tracking version.
+
+For a recurrent representative this gives the empty selection directly. Join the marked reduct to that representative, grow cores of the surviving marks and return. None can remain. This proves the first assertion of §254 using the indicated version. It would be insufficient to count literal redexes in a single non-cofinal representative.
+
+### 257.2 Arbitrarily many choices of the marker
+
+There is a useful sufficient test for the original literal version. For one c in (704), suppose cofinally we can bound the number of pairwise disjoint redexes by b, without any requirement on their size or arity. Take b+1 distinct normal e's. At any such small presentation there are at most b different kinds (705) present. Indeed choose the first core redex D D at each chosen occurrence. Distinct packets cannot share that redex. A proper nesting between the chosen kinds can occur only in a label, and the final e is a normal constant. Thus these core redexes are disjoint even for nested packets.
+
+At least one of the b+1 kinds is absent cofinally. Otherwise for each kind some reduct would contain it at every future reduct. A common continuation would then have all b+1 persistently. This contradicts the bound. So either some power is openly constant or at least one of the indicated closed programs is an injection. The identity of that program need not be decidable. In the presence of two periodic classes taking the first three labels at each of these b+1 programs suffices to include a third solution.
+
+
+## 258. One test per field of a high call
+
+Consider the deterministic weak head computation of Fᵈ z with z free. Use the record **just before** a contraction in the root segment,
+
+    (L(z), R₁(z), …, Rⱼ(z)),         L a binder,         j ≥ 1.               (712)
+
+The expression at that time is L R₁ … Rⱼ. Read the actual syntax including earlier substitutions, with outermost operands last. Count the [rank of the consumed binder](open-speed.md#2-transporting-a-supply-of-an-argument). All ranks start at zero. At an event of rank r, on the root of each substituted argument take the maximum of its old rank, that of the replaced variable and r+1. On the result root take the maximum with the old application rank and r+1. Other ranks are retained. The test only needs arbitrarily high ranks among the selected events.
+
+At each selected record, for **each** field A, including L, find some closed zero c for which A(c) is simple or passes a strict test. Both c and the reason it qualifies can vary even within the same record. Some fields may just be unguarded z, or may carry it in a calculation with no known reader. A closed constant field must itself pass one of the tests. Let F z be a zero as before.
+
+**Result.** With two different periodic classes at F, at least one of (705) at e = I and at e = λu v.u injects all closed classes into genuine fixed answers. If only simple fields are used, the conclusion holds unless a power is openly constant. This extends the [whole stack argument](long-arguments.md#5-a-test-on-the-entire-stack) in the zero case to fields checked at individually chosen zeros without predecessor hypotheses.
+
+For each event at most one of the two e's allows L to be β-equal to a half V of (705). The variable head j and the final argument e of the second j-spine under the three binders determine e by confluence. Thus one fixed e is excluded from L at arbitrarily high selected events. Use that one throughout.
+
+From any reduct of Fᵈ z with any prescribed disjoint packets as in §257.1, transfer one of these events through the reduction. Choose the rank larger than its length in parallel rounds. The proof of [projection](open-speed.md#2-transporting-a-supply-of-an-argument) applies to the finite prefix ending at the event, even when the head computation is infinite. In one round a selected head contraction is skipped. At an unskipped event the contraction on the projected side has the same arity with reduced components, and substitution preserves the residual parallel step. Skipped ranks are bounded by the chosen contractions, so the high event survives. In particular the target computation reaches a literal binder with the same exclusion on e, and the fields are individually β-equal to the original ones.
+
+Follow the indicated packets to that record. Each survivor lies in a single field. A packet crossing an application of this spine would have to be (L R₁) R₂ with L the excluded half. The shorter prefix would require L itself to be an application. Now the tracking test holds for each field separately, by §§255.1 and 257.1. Make these advances independently **without** taking the next head step. The disjoint union of the forests covers every surviving indicated packet. When all fields are simple no forests are needed. Apply §§255.3–256 with this tracking version.
+
+This proof makes no assumption that the assembled term after filling z has a simple representative. Checking only the saved operands would omit the work in the binder. Nor does an arbitrary infinite sequence of visits allow the rank step without a survival argument.
+
+## 259. Independent changes using the missed state of (478)
+
+There is more than an occurrence test on the first layer. Use **the actual S of (571)** in this section. Suppose F z is a zero, with distinct fixed classes U = S(I) and Y. Do not assume F injective. For closed normal pairwise distinct eᵢ use
+
+    s = sδ of (478),                 tᵢ = λk.k eᵢ s.                         (713)
+
+This s is the width-two state missed at Ω by every computable invariant choice for the fixed update (474). Assume for now S(tᵢ) = U on the selected finite list. Under finite count it holds at **all** i by the finite range argument of [A137](finite-sections.md#2-from-a-collision-to-an-argument-that-cannot-disappear). The choice miss itself implies no such equality.
+
+Choose any d ≥ 1 and set A(z) = Fᵈ z. We claim the following at **one layer A**, even at d = 1.
+
+* Some reduct R(z) of A(z) carries a finite group of sites per selected i, with disjoint sites both within and between groups. Each site is a literal Z of (571) whose two labels are reducts of tᵢ. In particular every label there contains the literal missed s. Replace just the ith group by boxes box(w) = λp f.f w and write the result as Cᵢ(z,w). Then
+
+      Cᵢ(z,U) = A(z) openly,             Cᵢ(U,Y) ≠ U in Δ(U,Y).                (714)
+
+  All the groups can be tracked through **every further reduct** with the same equations. Any other representative of A(z) can be advanced to this witness. On substitution of any closed zero for z they still have surviving sites at every subsequent stage. The unequal values in (714) are tested specifically at U,Y.
+* For **each single index** i there is also a finite family of changes of that index with an exact implication in every theory. Use all changes on the list, each separately, at the same R if desired. If a theory identifies U with every resulting value C(U,Y), it identifies U and Y. Conversely identification of U and Y gives all those equations. The changes for the same index in this second assertion need not be disjoint **between** tests.
+* More precisely, for one r a chain of length at most r from U to Y uses only simultaneous **forward** changes U → C(U,Y) in closed contexts. We do not require the intermediate terms to be F-fixed. In particular if Y is different from U, at least one of the tested one-layer changes is essential in the theory (707). This is the choice used in (714).
+
+### 259.1 Keeping one layer
+
+The half Dδ in (478) has just Ω stutters inside. Every reduct of s consists of a finite prefix of two-letter blocks [δ,Ω I] ending in the literal s. This follows by inspecting the prefixes, whose heads are bound variables, and opening just the final Dδ Dδ. None contains a Z. Indeed the only redexes are stutters and that terminal self-application, with halves having respectively one and two leading binders. The eᵢ are normal and the wrapper head is a bound variable. Hence no tᵢ reduct contains any Z. Distinct indices have no common label reduct, and neither can meet I.
+
+For one i take a join of S(I) and S(tᵢ), marking seeds as before. There is **no** nesting at the endpoint in either direction by these facts. Choose p = dr above the generations, positive. Cut the I side at depth p with free z as in §256. The result is β-equal to Aʳ(z). It still has the indicated tᵢ sites. At z = U replacing these by box(Y) gives Y. In fact the I cuts restore the original seeds up to β, and reading the tᵢ path with Y works by fixedness. Keeping the indicated sites unchanged gives U at z = U.
+
+Join to a reduct of Aʳ(z), carrying the tᵢ marks. At a succession the new box(Y) reading is still valid, since F Y = Y. Each surviving Z is closed and its two labels still reduce from tᵢ. Now project the reduct through the successive layers as in §255.3. Here no Z under consideration can even enclose a child, since the mark is closed and every child needs z. This last need follows by the distinct fixed points. Thus every indicated mark belongs to the background syntax of just one layer, outside its children. The bottom inputs z are leaves.
+
+This gives a finite tree of height r. At a node take the corresponding reduct of A(v) with its v sites furnished separately by the child values. Use U at bottom leaves. Call C(v,w) the same reduct with the common name v restored to the child sites and box(w) substituted at the indicated local marks. Then C(v,U) = A(v) openly. With w = Y throughout the tree the root gives Y. With w = U it gives U.
+
+First activate the root. Then activate all its children, then their children, continuing through the last layer. Before each step the affected subtrees still give U, and after the step they give **exactly** C(U,Y) at their respective nodes. All outer syntax is a common closed context of the simultaneously changed values. This proves the chain assertion, hence the statement on theories. In particular some one-layer change must move U outside its Δ(U,Y) class by (707). This is stronger than requiring the closed labels to occur somewhere in the syntax. It gives no inference from a change outside that class to fixedness of the changed value.
+
+### 259.2 On the same reduct and in the same record
+
+Join all the finitely many one-layer reducts openly. Follow the indicated marks from each history separately. Both readings are still correct by the preceding rule. A group needed for (714) cannot disappear. Different indices cannot meet or nest, by the calculation of the labels. For a common index we only need one group in (714). At any zero filling further reductions lift as in §255.1, so at least one such site per group must still occur. Closed marks have no free occurrences of the name being filled. The unchanged and changed readings in (714) cannot become equal after returning to the **designated** input U.
+
+There is also a restriction at **every sufficiently high record** (712) on the original trace, with a threshold depending on this finite list and the chosen paths to R. Project such a record through the path to R. Track all the groups from R to the projected event. A Z crossing the boundary of the fields must be the immediate redex L R₁. So at most one group meets a boundary. For each of the other indices, at least one field carries a change outside Δ(U,Y). Indeed doing all its local changes in their respective fields gives the changed assembled expression. If all affected fields agreed with their old values in Δ then so would the whole expression. The fields at the transferred event are reducts of the original fields. Thus each high record must permit **arbitrarily many** such simultaneous tests in the sense that any requested finite number works from some rank on, provided all the stated collisions hold. With bounded arity one field must accommodate unboundedly many, allowing the field and the record to vary.
+
+Only the two fixed answers used in the test are assumed distinct. At exactly two the changed values in (714) are either Y or outside the entire fixed set. A β-proof of fixedness would force Y, and a finite exhaustion test on promised solutions would then label it correctly. There is no reason in the proof for this promise to hold. The hidden occurrence of s is also not a choice function for its update.
+## 260. The same missed label gives both kinds of changes
+
+The last fixedness gap in §259 is real even on a common reduct with single sites and actual labels (713). Here is an unbounded control. Fix an integer l ≥ 2. There is one closed injection F with F z a zero and S(t) = U for **all** closed t. It has a closed injection X into further fixed classes. Choose **any** Y in that injection. For every finite list from (713), a single reduct of F z has disjoint single-site changes Cᵢⱼ as in (714), one for each label i and each 1 ≤ j ≤ l. They have values
+
+    Cᵢⱼ(U,Y) = Yⱼ,      Yₗ = Y,     Yⱼ ≠ U in Δ(U,Y) for every j.               (715)
+
+The l classes Yⱼ are distinct. For j < l they are **outside the entire image of F**, hence not even eventually periodic. Yet a closed operation fixing U recovers Y from each Yⱼ. So even recovery by such an operation together with (714) does not certify fixedness of the changed value. The control has infinitely many fixed classes. It makes no claim to refute an implication using their *finite* number.
+
+### 260.1 One block and the distinct images
+
+Use a fresh [normal-generator list](finite-without-return.md#2-normal-generators) J, **not** the list G in (707). Write cⱼ(u) = λr.r j̄ u with distinct normal numerals. Define
+
+    Hⱼ(u) = Ω (J cⱼ(u)),        P₀(u) = u,        Pⱼ(u) = Hⱼ(Pⱼ₋₁(u)),
+    F = λz.Pₗ(z),               bⱼ(t) = cⱼ(Pⱼ₋₁(S(t))).                       (716)
+
+Here J m in the syntax abbreviates the literal initial forest under its binder with payload m. Use (571) for this literal F. Print every ordered pair among the bⱼ(t) for all closed t, repeating each pair on every tail. Print **only** these, using a fixed such pair as default. These are instructions on finite texts of t, without any equality test. The self-reference and forward printing work as in [Fixed changes §1](fixed-changes.md#1-a-list-printing-tagged-calls). Given the template numeral the endpoint programs build the literal guarded list, the finite body F, then its guarded Q′ of (571) and the desired bⱼ(t). They compute data for the bracket abstraction of that last expression and decode. The guard on the variable index makes the bodies of the two generators normal even for divergent outputs. Recursion here computes syntax before instantiating the new program. No evaluation of the resulting S(t) is part of generating the data.
+
+By realization of the links all Pⱼ(S(t)), 1 ≤ j ≤ l, agree. At j = l these are S(t). Hence they all equal U, giving Hⱼ(U) = U at every j. The entire listed block thus consists exactly of the l β-classes cⱼ(U), which are distinct by the variable head. The [list kernel](finite-without-return.md#cofinal-finite-forests) and cancellation of the rigid Ω prefix give
+
+    Hⱼ(x) = Hₖ(y)   iff   (j = k and x = y) or (x = y = U)                  (717)
+
+for arbitrary closed x,y. In particular F is injective. Nothing here assumes Y exists.
+
+### 260.2 Supplying the other answers
+
+Here are details for the different terminal shape in the [moving tag proof](fixed-changes.md#moving-the-tag). Keep J′,Q′ from (571), independent of the list name J. Set
+
+    R″ = λz p.p (λq w.q J′ z),      Q(t) = λp.p Q′ t,
+    W(t) = λv y.y (v v R″ Q(t)),     X(t) = W(t) W(t) R″ Q(t).              (718)
+
+Then R″ z Q(t) reduces to F z without using t, and X(t) reduces to F(X(t)). Also W(a) W(b) R″ Q(c) = X(b). Indeed unfold the outer occurrence, then the mixed inner call once more, and use fixedness. For (571) the corresponding mixed call equals S(b) = U.
+
+Use cofinal presentations over terminals S or X. An Hⱼ layer consists of Ω applied to a finished J forest under its binder. Its old payload is cⱼ of its child. All newly supplied fields are cₖ of a child initially Pₖ₋₁(S(t)). Allow each S terminal to advance to a full Pₗ of another S terminal, also allowing internal tag reductions. The unique X terminal, when present, advances by full Pₗ blocks only and follows the old field throughout. Thus on its path from the root the word of indices is a whole number of repetitions of l,…,1. The other paths need not have that length.
+
+These forms are cofinal by the [full development argument](finite-without-return.md#cofinal-finite-forests). At old nodes do the development and finish the head blocks, normalizing the new indices and restoring prints to the literal bₖ(t). At each terminal develop the repeated copies of its tag identically and contract the seed. Finish decoding and expose Pₗ with the updated terminal in place. The other old redexes are Ω stutters. Generator pieces, indices, the heads of cⱼ and the code pieces outside the tags introduce no additional redexes. Each wave therefore extends a full development, also under the outer binders. This verifies cofinality without evaluating arbitrary tags.
+
+In these forms a whole closed W(a) W(b) with closed tags can occur only at the X seed or inside a terminal tag. The forest head redexes have their local letter free there. Stutters have one leading binder per half and the S seed has three. The W half has two before its variable head. Track the initial X seed, at an unfolding keeping the new W(b) W(b) one generation later in
+
+    W(a) W(b) → λy.y (W(b) W(b) R″ Q(a)).
+
+For a finite path take m at least the largest generation and read each surviving seed of generation g by λy.y (F^(m−g) z). The initial reading is F^(m+1) z and (718) respects this reading. As in §254.2 this applies after copying and erasing and when tags themselves contain seeds.
+
+If X(t) = U, advance a join to the U presentations. All surviving marks from X(t) are inside tags. Even arbitrary independent changes in those tags leave each S terminal equal to U. Every layer with all its children U evaluates to U. Indeed every new payload still agrees with its original print by (716), and the old child passes through its own Hⱼ. Thus F^(m+1) z = U for every closed z, impossible by injectivity. If X(t) = X(u), advance instead to the presentations of X(u). A match at the unique outer X seed gives t = u by comparing the two reductions of the tag. Otherwise use z = U. All altered tags at the X terminal still give some X(b) by the mixed calculation. Every new field restores as before, and the old path acts by whole blocks of F, fixing X(b). This gives U = X(b), already excluded. Hence X is a closed β-injection avoiding U.
+
+### 260.3 Single sites on the same path
+
+Let Yⱼ = Pⱼ(Y) for 1 ≤ j ≤ l. None is U by (717). Their outer H indices separate them, and (717) excludes any earlier Yⱼ from the entire Hₗ image. An injective map has only periodic points among its eventually periodic inputs, by cancelling the common prefix. Every periodic point is in its image. Finally Hₗ ∘ … ∘ Hⱼ₊₁ recovers Y while fixing U, with the empty composite allowed. Equation (707) therefore excludes Yⱼ = U even in Δ(U,Y).
+
+Work just in the **outer** list in Pₗ(z), with old payload cₗ(Pₗ₋₁(z)). Follow the old field by successive front expansions in (1) of [Normal generators](finite-without-return.md#2-normal-generators). For each pair (i,j), choose a different, successively larger level with front bⱼ(tᵢ) and back bₗ(I). Stop after the last of these front expansions. Use literal prints. Each selected **new** field contains its own S(tᵢ) and we replace just its seed Z by box(w). These sites are disjoint because each next expansion is in the old field. At w = U each change restores the original value openly. At z = U a single change gives exactly
+
+    Cᵢⱼ(U,w) = Pⱼ(F w)                                                        (719)
+
+for every closed w. In fact the modified S(tᵢ) evaluates to F w. Undo all later unmodified expansions. At the selected level the old payload is bₗ(I), up to β. The back expansion with this print gives precisely the same forest from an initial field cⱼ(Pⱼ₋₁(F w)). Undo the earlier fronts, now with that as the old payload. The surrounding Ω gives (719). Taking w = Y proves (715). No simultaneous evaluation of **several** edits is asserted.
+
+### 260.4 Several changes and the exact recovery test
+
+In the same reduct, keep z = U and replace r of the selected sites by boxes of **arbitrary** further fixed classes Z₁,…,Zᵣ different from U. The values may repeat. The outer forest then has exactly r fields outside the listed block, in their prescribed preorder. Indeed the changed fields are cⱼ(Pⱼ₋₁(Zₕ)) and (717) excludes each from the block. The ordinary [score](finite-without-return.md#reading-a-finished-forest) with weight one off the block and zero on it gives r. Each Ω-prefixed initial list has score at most one. For r ≥ 2 the value is outside the entire Ω-prefixed J image, hence again not eventually F-periodic. This applies even when **each** single change by itself returns a genuine fixed point. Compare [Fixed changes §2](fixed-changes.md#2-the-whole-fixed-set-at-the-repeated-answer).
+
+For a single site, a second independent check is possible. Suppose w is fixed by F. Then (719) at j < l is periodic exactly when w = U. If j = l it is always w. This distinction holds even when w has no abstraction reduct. A count on a promise of periodicity would exclude every bad single change at a nondefault w, but does not recognize which sites supply that promise.
+
+## 261. One zero with arbitrarily many irrelevant occurrences
+
+The example has a stronger use. Write K for a **new arbitrary closed operator**, with no assumed connection to (716). Keep U of §260.
+
+**Theorem.** If Kᵈ c = U for some positive d and any closed zero c, then either a power of K is constant on **all closed inputs**, or Sₑ of (705) for K, with e = I, injects all closed β-classes into the actual K-fixed classes. This includes any period of U under K. A second periodic class forces the injection. In particular Sₑ for the original F of §260 is injective even though its whole family (571) is constant.
+
+Section 262 treats X(t). It will give a restriction on arbitrary t and a count under a condition on t. For U we need a way to ignore arbitrary cuts inside printed calls. Simplicity does not account for this case.
+
+### 261.1 Constant on closed fillings
+
+Use §§254–256 with K in place of F. It suffices that Kᵈ z be a zero at free z. This follows at once if Kᵈ c is a zero, since an abstraction reduct would survive substitution. All uses of powers in §255.3 can be restricted to multiples of d. No assumption on the intermediate Kʲ z, 0 < j < d, enters the packet decoding.
+
+Here is an extra device in the covers of §255. A template has a finite closed syntax with disjoint holes, all for terms independent of enclosing local binders. It satisfies both conditions below.
+
+* All independent **closed** fillings give the same β-class.
+* In any closed filling, every proper subterm which is a closed zero lies inside a hole.
+
+The second condition can instead be imposed only at the closed presentation used in lifting through c. Use disjoint instances of such templates and of the earlier G forests, putting every packet wholly in one hole or a raw payload. The holes or payloads can use the free input on the open side. As in §255 their contents cannot use local binders. Allow an arbitrary family of templates meeting these tests, and arbitrary closed contexts around the instances.
+
+Here is the proof for the two conditions as stated. In §255.1 an instance needed for a packet of the open term cannot itself be inside an inserted copy, or coincide with one. Thus every copy inside the instance lies in a hole. Removing the copies preserves it with possibly open holes. In §255.3 subsequent insertions in the instance go only in those holes, so the proof by projection still applies. There is no need to test every new filling for the lifting condition there. This also justifies the indicated weakening for presentations obtained from the closed test alone.
+
+Finally use the two readings of §256.2 **after** the indicated specializations to closed terms. At any such instance the changes alter only the contents of holes, independently. The equality there is already β. Use (707) only at the remaining G forests. Thus (711) holds. If the covers only use templates, the proof gives, for some m,
+
+    Kᵐ w = V   in β for every closed w,                                      (720)
+
+where V is the common answer of a collision for the chosen family of calls for K. This need not be an open β-equality. No claim is made that an arbitrary closed equality survives freeing all occurrences of its input.
+
+### 261.2 Applying this to the prints
+
+For the specific U use its cofinal presentations in §260.2. Take as instances the whole S terminals, explicitly giving the two tags inside the halves and the third supplied argument **separate** holes,
+
+    Z(a,b) c′ R′ Q′.
+
+This uses (571) for **the old F**, not the K under test. By the mixed calculation and (716) the term always equals U at closed fillings. Outside the holes all proper closed subterms are normal or reach a binder. In particular Z(a,b), Z(a,b) c′ and Z(a,b) c′ R′ reduce to binders by (571). There is no subterm with a bound head which is a closed zero when considered at that position. This checks both requirements.
+
+Every packet (705) for K in these finite presentations is in one of the holes. Indeed among the old redexes the list stages have their local letter free there, and in any case the halves have counts (5,5) or (3,5) of initial binders. The stutter has (1,1). At a terminal seed the old half uses its third binder as head, whereas (705) uses the second. None can start the required packet. There is no other redex outside the holes. These presentations prove the theorem by §261.1. In particular the arity check alone at the terminal seed would have been insufficient.
+
+### 261.3 No simple representative
+
+At every such finished presentation the outer list can produce **any** closed term as a subterm by following the old field to a level printing a tag containing that term. Every reduct of U can reach a finished presentation. Thus there is no nongenerating representative. There is no recurrent one either. Count all H nodes in the outer forest only, including the default fields, with no deduction at a tail application. Between finished forms this count cannot decrease. Use [the same induction on the target](finite-without-return.md#reading-a-finished-forest) as for the score. A front or back expansion adds one node, and the separated shorter tail and child comparisons cannot lower their counts. In the G against G case both are zero. The outer Ω permits only a stutter. If a recurrent representative existed, every reduct of it could return to a single fixed finished presentation reachable from it. One further front expansion contradicts this inequality.
+
+## 262. Where the information must go at a moving tag
+
+Take X from (718). These are actual further fixed points of the previous control. Write K again for **any** closed operator. In particular consider a new operator proposed to fix exactly X at two distinct labels.
+
+### 262.1 A direct count at protected labels
+
+Use a fixed e in (705) for K. If t has cofinal covers as in §261.1 for those packets and Kᵈ c = X(t) with c a closed zero, then a second periodic class again forces that Sₑ for K is injective. This works at every t = G₀(v), with v completely arbitrary. It also works at **every** label (713) with the actual missed state sδ, even with no list G applied. Under the second periodic class assumption, at most two of the outputs on any three distinct normal labels of Sₑ can be the two specified periodic answers. This test on one of them suffices.
+
+To see this, use the same cofinal forms with the unique X terminal. Its own seed has halves with two initial binders. Any extra packet (705) must lie in an occurrence of the tag there. Advance each such tag independently to a covered reduct. This does not change the required exterior syntax, and the same closed occurrences of the three slots in the S terminals still work. These are disjoint choices at a finite stage. Every reduct admits such a continuation. A G₀ tag passes by the finished-forest property. For (713) all reducts are already free of (705) by the redex calculation of §259.1. Thus (711) applies in general and (720) applies in the (713) case. Unlike a count at U, a successful application here need not omit the X tag itself.
+
+### 262.2 An alternative even at an arbitrary label
+
+Suppose now that X(t) is periodic at K, with Kᵈ X(t) = X(t). Assume a second periodic class, and suppose Sₑ of (705) for K is **not** injective. Then there is a closed h such that
+
+    Kᵈ z = X(h z)   for every closed z,              h(X(t)) = t.            (721)
+
+One common h works for every label u with Kᵈ X(u) = X(u). In particular **every** periodic K-class belongs to the X image, even at periods not dividing d. Every K-fixed class has an inverse on this image by the same h. This is a closed operation under the stated assumptions, stronger than computing an inverse by searching for β-proofs on a promise. It is not a general inverse of X.
+
+Here is a proof. Mark the input zero X(t) in Kᵈ X(t), join to a cofinal presentation from §260.2 and lift through all surviving copies. On the open side each remaining occurrence is the variable z. The corresponding subterm in the presentation is a closed zero β-equal to X(t). At each Hⱼ layer it may be the whole layer, or lie inside a child. It cannot be the prefix Ω because X(t) reduces to Ω applied to an abstraction, retaining that argument. The forest applications outside fields contain their local letter free there. Inside cⱼ the head and the numeral exclude a closed zero outside the child. At a terminal S the only possible positions are inside a tag, since S gives U. At a terminal X the whole terminal is possible, as are positions in its tags. Proper call prefixes reduce to binders. No occurrence can cover a whole off-path layer, since every such layer equals U.
+
+Thus all copies off the old X path are inside S tags. Even when filled by completely arbitrary closed z, these give U at the S terminals and restore every off-path child and print, as in §260.2. Along the old path a whole layer hit or whole terminal hit leaves just the prefix of the path applied to z. This uses folding only with the original new fields restored up to β. There is at most one such hit by disjointness. The resulting operation sends U to U, so §261 applied to Kᵈ U = U contradicts the assumptions. The same count excludes all e in this argument since §261.2 works unchanged with any fixed normal e.
+
+In the remaining case only tags inside X can matter. Leave separate expressions a(z), b(z), c′(z) at the left half, right half and supplied tag. With h z = b(z) the terminal gives X(h z) by (718), and the entire old path applies full blocks of F, fixing that value. This proves (721), including h(X(t)) = t by injectivity of X. A periodic K-class has a d-step predecessor on its orbit, so belongs to the X image. For each Kᵈ-fixed class the formula gives its label at that class. In particular the right tag must actually contain at least one lifted input. Otherwise Kᵈ is constant on closed terms.
+
+### 262.3 What the alternative buys for two classes
+
+The argument gives an exact smaller equation when d = 1. In that case the closed operators K and h ∘ X have **the same entire fixed count**, with inverse bijections h and X on the respective rows. Indeed K z = z gives X(h z) = z and h(X v) = v gives K(X v) = X v. For general d this is a count for Kᵈ, which need not have the same count as K.
+
+If two specified labels t,u give distinct fixed points of K in the d = 1 case, either we already have the injection or h recovers both t,u and the new pair is fixed by h ∘ X. This allows successive removal of **any finite number** of such outer encodings. Each recovered pair is genuine at its new operator and an extra fixed point at any stage returns through the corresponding X's. For example, take any two distinct labels, at least one from (713), and wrap them in the same positive number of copies of X. A third solution of every operator fixing them follows, as does a closed injection into its fixed set. More generally the same statement holds if the final inner pair forces such an injection at every operator fixing it. Each use of (721) concerns existence for this one operator and one fixed pair, not a simultaneous decision of which branch to take.
+
+For unrestricted t,u nothing here prevents a closed h from satisfying the two required equations. The step preserves any hypothetical exact count, and says what would have to be proved to exclude it. It does not show that an arbitrary pair of fixed classes of a given F can be moved to one of these protected pairs and returned.
+
+## 263. A single input tests all levels of a finite prefix
+
+We can strengthen (721). Keep X,U,F from §260. Use the actual missed state sδ in (713). Take a finite composition P of the following unary operations, **starting on the outside with X**.
+
+    X,                   x ↦ λr.r a x,                                     (722)
+
+where each a is any fixed closed normal term, sδ, or one of the labels (713). Use the same P for every row of the test. It is injective by (718) and the variable heads. Its image can still contain arbitrarily complicated tags.
+
+**Theorem.** For any closed K and d ≥ 1 assume only a single hit
+
+    Kᵈ c = P(t),          c a closed zero different from Ω, Ω I and U.         (723)
+
+If there is a periodic K-class outside the image of P, then Sₑ for K is a closed β-injection into the genuine K-fixed classes **outside the entire P image**, for every fixed normal e. In particular any two periodic classes, one inside and one outside, give this count. In (723) the hit need not be periodic and the input need not have predecessors of any kind.
+
+Here is a sharper form. Unless Sₑ is injective, (723) forces
+
+    Kᵈ z = P(h z)   for every closed z with the same closed h.                (724)
+
+If just one Sₑ(b) is in the image of P, then (724) holds with d replaced by some m ≥ 1, **without** any collision, any assumption (723), or any exclusions on b. All periodic classes then lie in that image.
+
+### 263.1 Reading a single hit
+
+If any closed B satisfies B c = X(v) for the stated c, the lifting proof of §262.2 gives
+
+    B z = X(h z)     or     B z = Hₗ(…Hⱼ(z)…)                               (725)
+
+on every closed input, with one common choice. In the second case allow any finite prefix of repetitions of l,…,1, including the empty prefix. Indeed c cannot be the whole of any off-path child, an S terminal or any stutter, by the exclusions. A whole hit on the old path can now be at an arbitrary H layer, so keep the remaining prefix. Otherwise only the right tag survives as data. This proves (725) directly, without using any periodicity.
+
+At B c = λr.r a v the same lifting gives B z = λr.r a (h z) on all closed inputs. A surviving copy of c must be wholly inside v. No closed zero can occur in a normal a, and the only closed zero subterms in the indicated presentations of the other a's are Ω or Ω I, by the calculation in §259.1. In this lift we can insist on those presentations except for internal reduction by taking a join with the displayed form. The body with head r cannot itself be a closed occurrence.
+
+Starting at B = Kᵈ, repeat these steps inside the remaining operation. Each new equality holds at the **same** c. Finishing the prefix gives (724). In the exceptional second branch of (725), evaluate the original Kᵈ at **Ω**. Its result has a cofinal cover with just templates of §261.1. To see this first apply the remaining H word to Ω. Use finished layers, old child Ω at the bottom, with every additional field as in §260.2. All packets are in S tags. This property passes up through each already extracted operation of (722). At an X layer advance the three occurrences of the remaining argument independently as in §262.1. At a variable head use disjoint covers in the child, since the specified a's admit no packet. This establishes the test also for the empty H word. The whole value Kᵈ Ω is a zero because the original prefix starts with X, or the exception occurs at the first step and gives a word applied to Ω. Therefore §261.1 forces (720) or injectivity.
+
+In this exceptional branch Kᵈ itself is a composition of injections on **all** closed classes, by (717), (718) and the variable heads. Even an empty composition is injective. This excludes every constant power by taking a common positive multiple. Hence a collision really forces (724), already at the stated d. Every periodic K-class then belongs to the image by taking a d-step predecessor. This proves injectivity under the hypothesis of the theorem.
+
+### 263.2 Reading one member of the family
+
+Suppose Sₑ(b) = P(v). Advance to a cofinal presentation with the entire finite prefix visible. For X use §260.2 and advance each of the three occurrences of its right or left data independently to such presentations of the remaining prefix. In a variable head continue to the remaining prefix in its second field. Stop at unrestricted data. This construction is cofinal by finite induction using congruence and the individual advances. The old path through any X instance preserves a whole number of F blocks, and its S terminals have independent holes.
+
+Track the initial packet of Sₑ(b) on this finite path. Apply (706) with h = m−1 large enough and a fresh input. This reads Kᵐ z. At every X layer the packets can only be in the S tags, where changes disappear, or inside one of the three occurrences of the remaining argument. Arbitrary changes there give X at the changed **right** argument by (718). At each variable head the packets can occur only in the second field. Thus the same finite prefix P survives at every closed z. The remaining data at the selected positions are closed expressions in z. Abstracting z gives the single h of (724) at power m. The resulting equality is only asserted on closed inputs. A periodic point has an m-step predecessor, proving the exclusion claimed for Sₑ.
+
+### 263.3 Which prefix can be shared
+
+For the periodic-pair statement take c to be the periodic member inside the image. Every such class starts with X and differs from U by §260.2. It also differs from Ω and Ω I. The rigid Ω head preserves the argument count, and the argument of X after one unfolding is a list abstraction whose body has infinite weak head reduction. It cannot be I by [the forest head calculation](finite-without-return.md#reading-a-finished-forest). Thus (723) applies at a period of c.
+
+Here is an example where **neither** final payload has to be protected. Take arbitrary distinct closed normal eᵢ,eⱼ in (713), use tᵢ,tⱼ there, and take arbitrary closed a,b. At a common operator making the following two classes periodic,
+
+    X(λr.r tᵢ a),                X(λr.r tⱼ b),                             (726)
+
+Sₑ injects all closed classes into genuine solutions outside **both** displayed images as a,b vary. Apply the result twice with the same Sₑ. Membership in either image excludes the other by (718), the variable head and (713). The two tests work after any shared finite prefix from (722) as well. Unlike a test with the whole payload protected, the deciding field can have a divergent component and the unrestricted remaining field can contain arbitrarily many calls.
+
+Conversely, if K has finite nontrivial fixed count, then for **each** P in (722) all its periodic points are inside or all are outside. A positive hit (723) forces the first alternative and (724) at that exact d. For example, take all P = Xⁿ. If just one K-fixed point is in the image at every depth, then for every n ≥ 1 we have closed hₙ with
+
+    K z = Xⁿ(hₙ z),          hₙ z = X(hₙ₊₁ z)     on all closed inputs.       (727)
+
+Use the fixed input in (723) with d = 1 and cancel Xⁿ by injectivity. There is also a computable sequence of suitable closed terms under this promise given the fixed representative. At each depth find the preimage by positive proof search. To construct (725), search for a finite path from B c to a cofinal presentation of X(v), then lift those reductions. The right tag is an explicit term on the free input and the unused whole-path alternative has been excluded. The path search can enumerate the full waves from §260.2, or finite presentations with their unfolding certificates. The number of lifts per depth is finite and their current target labels are supplied by the known positive hit. No decision of absence is needed.
+
+This last consequence is about an intersection of images, as in [Complete orbits](complete-orbits.md). A single X tag need not itself have an X predecessor. No infinite path is inferred from that single occurrence. Nor does agreement at every finite prefix give β-equality of two infinite histories.
