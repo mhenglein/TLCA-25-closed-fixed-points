@@ -59,10 +59,19 @@ every column return the operator
 
 These injections have pairwise disjoint images, also disjoint from
 im H since the second field of H is a classifier abstraction. The
-normal numerals differ, and Ω only repeats itself. All previous
-instructions follow (1). Thus on a first hit expand to n and cancel
-the common prefix of H's and P's. The two next letters have disjoint
-images, contradicting the certificate, even if x,y mention the maps.
+normal numerals differ, and Ω only repeats itself. On a first hit
+let U′,W′ be the expansions to n with P as the final letters in
+place of the level-n ones. All three comparisons below are on
+unchanged texts in the same β theory.
+
+    U′ x = U x = W y = W′ y.
+
+The middle proof is the certificate itself. The outside proofs follow
+by congruence from (1) at earlier levels and the actual reductions
+V(n,j) →* Pⱼ at this hit (up to β). Neither x nor y is edited, even
+if it contains the same program, its index or the entire search.
+Cancel the common prefix of H's and P's. The two next letters have
+disjoint images, a contradiction.
 
 With no hit, the test proves the assertion for every persistent split.
 In particular hʳ vⱼ versus vⱼ for r > 0 excludes **every** periodic
@@ -137,9 +146,21 @@ has last operand a reduct of t. Indeed the weak head binder has a pair
 as body. By weak head factorization any binder reached by the operator
 is a reduct of that binder. Its body remains an abstraction even under
 internal reductions. Consuming t therefore exposes a binder for good.
-Any abstraction reduct comes from the displayed pair by the same
-factorization. In a join of two such pairs the common receiver head
-retains both fields, giving a proper join of the right fields.
+For the binder case, write A(t) for t if the head letter is H and
+for V(i+1,j)(V(i+1,j) t) if it is V(i,j). If a common reduct N of
+two applications of that letter is an abstraction, weak head
+factorization at the **whole applications** gives
+
+    H°[A(t)] →* N ←* H°[A(u)].
+
+These sources are the literal first exposed binders. The receiver
+head stays a variable. Thus N = λp.p L R with J°(A(t)) →* R ←*
+J°(A(u)). The closed fields remain closed under reduction. If the
+two literal A inputs differ and the first is nonperiodic, extraction
+gives A(t) →* Z ←* A(u) with |Z| < |R| < |N|, counting syntax nodes.
+The argument needs the entire literal inputs only at the **start**
+of the two paths. Inside the fields their reductions may copy or
+erase data freely.
 
 Suppose some mixed word U identifies x ≠ y. Minimize the number of
 nodes of a common reduct of U x and U y over **all** such words and
@@ -183,12 +204,16 @@ has exact period m even for divergent x, and two different x's give
 disjoint rotations. Hence Q on these tuples gives the asserted closed
 injection. U moves backwards one place because Q(t) = U(Q(R t)).
 
-Finally expand U,W to one level. A common fixed point would be in
-the images of UW and WU. If these strings differ, their lengths and
-letter counts agree, so both remainders after the common prefix
-contain a v. This is a persistent split. Otherwise the words are
-powers of one string, by cancelling the shorter commuting prefix
-repeatedly. For powers l,k of that string the common fixed set is
+Finally expand U,W to one level. For a common fixed x we have
+(UW) x = x = (WU) x. Compare **UW against WU**, not U against W.
+These strings have identical letter counts. If they differ, both
+remainders after removing the common prefix must contain a v.
+Otherwise equal counts force two identical pure h remainders.
+A difference therefore gives a persistent split, contradicting
+the displayed equality. Hence UW and WU are identical strings.
+If |U| ≤ |W| write W = U D and cancel U to get U D = D U.
+Repeating with the shorter pair gives powers of a common string.
+For powers l,k of that string the common fixed set is
 exactly its fixed set at exponent gcd(l,k), by the period of each
 point. This also applies to comparing any positive powers of U,W.
 In particular if powers commute then the original nonempty strings
