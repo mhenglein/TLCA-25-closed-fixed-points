@@ -51,8 +51,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§117–120](#117-recovering-a-genuine-answer-from-one-choice-at-the-identity) use one successful choice at I from each input in a common Böhm tree. Allowing a different observer on every input still forces a computable sequence of distinct genuine answers under the two endpoint conditions. A classifier excludes all such returns simultaneously on one family with that very tree.
 * [§§121–124](#121-reading-the-number-of-stored-arguments-after-erasing-the-guards) extend the pair classifier to **all** choice values at I. A single operator has exactly two answers from every closed pointwise choice and a closed injection into the omitted fixed classes. Both selected answers and that injection have the same label on P.
 * [§§125–127](#125-recognizing-a-whole-fixed-row-inside-self-application) select all answers for each operator by one finite view among the idempotents. The decision covers all periodic pairs. Two codings preserve every return time but transfer different classifiers. A closed transfer hitting one tag on a finite row must use that tag on the entire promise.
+* [§§128–131](#128-two-assignments-for-closed-operations-on-idempotents) strengthen the code test to an open identity. Two divergent tests force a closed update to keep its supplied answer or use the same specified default at every operator. An algorithm on syntax can violate this conclusion.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-three auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty-five auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -7435,3 +7436,155 @@ In particular any closed endomorphism of idempotents as in (383) gives a closed 
 When S(Fᵣ) is finite, [the raw input argument of #152 §13](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e8dcad5f4cc9988c06d03c2f561ce0a09d11f919/notes/overnight-exhaustion-r2.md#13-a-closed-map-fails-already-on-two-raw-tests) applies to T. Its answers have identical finite views in every common closed context on **all raw pairs**. In particular an added demand T(F,I) = I and T(F,Ω) = Ω is impossible, even after composing T with a common closed observer. At two genuine solutions of a finite row, that contrast is already absent. For arbitrary numerical programs respecting β on the promise, propagation of the tag to the choices still holds if one choice hits it. Lifting the open display uses actual λ-terms.
 
 The missing implication is now specific. When a,b exhaust S(F), does this give a bit separating the two idempotents in the **same u part** of §126.1? Positive proof search in the r part solves the literal version exactly. Section 126.3 rules out deriving the transfer just from the single-row decision, injection, return times and the observation test. Neither (384) nor that example answers the question under finite exhaustion.
+
+## 128. Two assignments for closed operations on idempotents
+
+The obstruction in §127 used a full-promise bit to move between the choices. To test whether a closed transfer could work on just two selected idempotents without extending to the rest of the u part, we can remove that dependence. Here there are just two test tuples. The order is important. Choose the tests independently of the proposed program and before knowing the prescribed values.
+
+### 128.1 Removing a delay at a zero
+
+For closed X write δ X = X X. If X is a zero, then for each m > 0 and arbitrary closed a,
+
+    δᵐ(X a) = X a   iff   δᵐ X = X and a = X.                            (385)
+
+Indeed δᵐ⁻¹(X a) is still a zero. On both sides of the proposed equality the outer application persists. Comparing its two children gives δᵐ⁻¹(X a) = X = a, which also proves the equivalence. Moreover δ is injective on zeros by the same comparison. Thus any delay before the m-return can be removed there.
+
+Consequently if X is a zero and X A₁ … Aₖ ever repeats under δ then X is periodic, each Aᵢ equals δⁱ⁻¹ X, and the whole term equals δᵏ X. Iterate (385) from the outside in. In particular if X X = X all these terms equal X. This argument concerns self-application. Iterating the operator X on a separate input is a different equation.
+
+### 128.2 The tests
+
+Take any n ≥ 1. Use two tuples of n distinct tags each, all 2n pairwise different closed normal forms, such as different lengths of constant abstractions around I. Set
+
+    L = λt d.d t d (d t d),       B(q) = λd.d q d (d q d),
+    Z(q) = L q L,                 Z(q) → B(q) L → Z(q) Z(q).
+
+Use Z(q) at the position of tag q, giving tuples v,w. Every reduct of Z(q) is a finite nonempty binary application tree whose leaves are the two displayed calls L q L and B(q) L. Indeed these leaves contain no other redexes and a tree never exposes an abstraction. Every closed zero subterm of such a reduct is itself a whole subtree, hence equal to Z(q). Inside the two leaves the only nonnormal proper subterm is a partial application reaching a binder. The tags are recovered uniquely, by comparing a common reduct. The terminal left child reaches a binder while the left child at a fork cannot. At a terminal both spellings retain the normal q.
+
+Let H be any λ-expression with only the n indicated free variables z. Suppose
+
+    H(v) and H(w) both eventually repeat under δ.                         (386)
+
+**If H reaches an open head zᵢ with any number of operands, it is openly equal to a binary application tree of zᵢ alone.** In particular on every tuple of idempotents it is the ith projection. It is already independent of the other entries on all raw tuples.
+
+For at v, (385) gives H(v) = vᵢ. Join the two terms. Mark the n substituted zeros throughout the reduction from H(v), skipping internal steps. No mark can supply an exterior binder. Lifting back gives an open reduct of H with the surviving positions of the marks replaced by their original variables. At the common reduct these positions are whole subtrees by the preceding grammar. Only the ith kind can occur. Thus H is openly equal to an application tree with leaves zᵢ and possibly literal vᵢ, since each remaining literal terminal equals vᵢ.
+
+At w the same head test gives H(w) = wᵢ. Any literal vᵢ in that tree persists under every reduction after this filling, because the operators above it are zeros. No reduct of wᵢ contains such a zero. This rules out all literal leaves. The open lifting here is also the [zero substitution property](../formal/FrontierResearch/OpenLabels/Fill.lean#L141).
+
+A useful variant starts with H(v) = vᵢ rather than the open head. The first lifting is unchanged. At w a mixed tree in vᵢ and wᵢ cannot eventually repeat. By (385) each operand on the left spine would equal the leftmost leaf. The same persistence of the other tag excludes a mixed operand. Hence this variant gives either the stated tree or the constant vᵢ openly. One assignment alone allows zᵢ vᵢ. This term fails the second test. A bare input variable gives the projection alternative.
+
+### 128.3 The exact form when a code is reached
+
+Now assume positive returns **without delay** in (386), allowing different periods. Suppose at just one **raw** tuple H has the view λd.d A Pᵣ □ of §125. There are only two alternatives.
+
+1. H is openly a tree of a single variable as in §128.2.
+2. For an open T with just the original input names we have
+
+       H(z) = Eᵣ(T(z))    openly,           T(z) = D(H(z)).               (387)
+
+In the second case every tuple, promised or otherwise, uses the same exact constructor. At any tuple where H has period m under δ, T has period m under Fᵣ, with exactly the same possible m by (379). The statement does **not** impose any period at an untested tuple.
+
+An infinite open weak head computation is impossible by the raw hit. An open input head gives case 1. Otherwise H exposes a binder openly, so H(v) has a binder too. It is periodic, and the calculation of δ(H(v)) must reach a binder as in §125.2. Run the open header checks there on H(z) with the n names also rigid. Every request through the two traversals must already give the desired shape openly. Indeed the raw hit agrees with that shape by confluence. An infinite open prefix or a zᵢ head at the next requested position would instead diverge at v with the actual pending arguments, since vᵢ is a zero. This contradicts the same demand calculation as in (381). Thus openly
+
+    H(z) = λd.d A Pᵣ N(z,d).
+
+At v, §125.3 makes N(v,d) equal to a **closed** term. Choose a common reduct, which therefore lacks free d. Lift its path from N(v,d) through the zero fillings. The marked terms are closed, and replacing them by the input variables does not reintroduce d. This gives an open reduct of N(z,d) free of d. This is (387) after applying D. In fact in the binder alternative only v needs the return test.
+
+The same erasure improves **(384)**. At (Ω,Θ Ω) the last operand there is already independent of the local d up to β. Both inputs are zeros. Hence W(g,x) = Eᵣ(T(g,x)) holds with g,x free, although fixedness is still required only on P.
+
+For the special tag u in §126.1, T(v) in (387) must itself be a Church pair, since U always produces one. The positive pair display lifts to T(z) openly by the same zero test. Apply the last erasure argument to each of its two operands. Thus in this case even H(z) = R(J(z),K(z)) holds openly for some J,K, with the two original components obtained by projection. No assumption that every raw output of either component satisfies an equation is justified.
+
+In particular suppose a closed endomorphism of the idempotents realizes (383), choosing r different from u. A tree of one variable cannot change a single idempotent. So it has form (387) and T sends **all** idempotents into S(F), returning a and b at R(F,a) and R(F,b). Conversely such a closed T suffices by (378). If S(F) is finite, the possible responses of this T on the idempotents are finite. The raw erasure and the two-test argument do not show that all its responses are equal.
+
+## 129. A single diagonal value determines whether a closed update is the identity
+
+Here is a test directly on P from [#152 §1](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e8dcad5f4cc9988c06d03c2f561ce0a09d11f919/notes/overnight-exhaustion-r2.md#1-an-update-on-independently-supplied-equations). A rule Q takes n ≥ 1 independently valid pairs (gⱼ,xⱼ), and must give a **gᵢ-fixed** answer at a specified coordinate i. Suppose Q is a closed λ-program. The issue is whether a rule which keeps a specified supplied answer may still change a different one. We can test this on two divergent examples without assuming a finite count.
+
+Fix any one Z = Z(q) of §128.2. Let Δ have (Z,Z) everywhere. For Γ replace the ith entry only by
+
+    (Ω,C),             C = V V,          V = λd.Ω(d d).
+
+Thus C → Ω C, so both tuples are genuine. In fact we need only that Q(Γ) eventually repeats under **application of Ω**. Under this one hypothesis,
+
+    Q(Δ) = Z    iff    Q(g₁,x₁,…,gₙ,xₙ) = gᵢʲ xᵢ openly for some j ≥ 0.     (388)
+
+In particular a closed rule on all independently supplied equations keeps the diagonal answer Z iff it keeps the supplied local answer on **every** valid tuple. This even identifies the possible formulas on raw inputs. For a closed pointwise choice, which ignores all the xⱼ, the left side is impossible. The exponent in (388) is not the period of the test.
+
+**Proof.** Lift a join at Δ as in §128.2. This time all variables were filled with the same zero. The open expression thus reduces up to β to an application tree with leaves among the 2n variables and the literal Z. At Γ the leaf classes are Ω,C,Z. All are zeros. Only gᵢ gives Ω and only xᵢ gives C. No application of two of these trees can equal Ω since its operator is a zero whereas the left child of Ω is a binder.
+
+Cancel the delay by injectivity of Ω. If a tree L R satisfies Ωᵐ(L R) = L R with m > 0, compare the last applications. This gives L = Ω and R = Ωᵐ⁻¹(L R), so Ωᵐ R = R too. The left child must be the single leaf gᵢ. Descend on the right. The final leaf cannot be Ω by the same binder comparison. It cannot be Z, since Z = Z Z and comparison with Ωᵐ Z would give Z = Ω. Thus it is xᵢ, as claimed. Conversely each displayed iterate returns Z on Δ. The Γ test alone admits Curry's choice ignoring the supplied answer. The Δ test alone admits a constant Z.
+
+Even with a promise only of eventual repetitions under the respective operators on Γ and Δ, (388) is **decidable on programs**. Freeze all other coordinates at (Z,Z) and apply [Uniform tuples §1](uniform-tuples.md#1-detecting-finite-exits-on-closed-tests) to f,x at (Ω,C) and (Z,Z). These meet its hypotheses since C = Ω C and Z is a zero different from Ω. A finite exit fʲ x gives Z at Δ. Conversely (388) would give just this exit on the specialization, so a productive outcome excludes the hit. No identity test on arbitrary unpromised programs is used.
+
+There is a version when one operator g is supplied only once together with several g-fixed answers. Use Δ with all entries Z and Γ with g = Ω and all supplied answers C. The identical argument forces gʲ xₗ for **one** of the supplied answers. No distinctness assumption is available in this version. Unlike a mere return test on the two tuples, the single specified hit rules out every productive case of the earlier dichotomy.
+
+## 130. What a separating bit would do on the two tests
+
+Every bit ℓ on P gives (Z,Z) the choice value. In detail vary p through all closed terms in
+
+    Lₚ = λt d.p (d t d) (d t d),      Xₚ = Lₚ q Lₚ,         Gₚ = p Xₚ.
+
+Then Xₚ = p Xₚ Xₚ. At p = I the pair is (Z,Z), including Gₚ itself and not just its action. At p = λu v.I it is the solution of a constant operator. Apply the waiting argument. Hence (Z,Z) is missed by every closed pointwise choice by (388), yet is **inseparable** from the choices by every bit on P. Both coordinates had to be allowed to vary in this argument.
+
+Normalize a bit on P to zero at the choices and suppose it takes value one at (F,a). Put b = Θ F. On names the rule
+
+    Q(g,x) = x when ℓ(g,x) = 0,          Q(g,x) = Θ g otherwise           (389)
+
+is partial computable, invariant on P and always gives a genuine g-fixed answer there. It keeps Z on Δ, passes Γ and changes a to b. Thus **no closed program can meet even those three requirements**. They only ask for one output at Δ, eventual repetition at Γ and a change at (F,a). This applies after arbitrary closed preprocessing and postprocessing if the three requirements are on the actual final answer. The same impossibility holds with several inputs and just one changed answer anywhere on Pⁿ.
+
+The incompatibility is already nonvacuous by taking the positive test of §15 at (δ,I). Here Θ δ is a zero by its repeated self-application unfolding, whereas I is normal. The Γ answer of (389) is C, since (Ω,C) comes from Curry's choice. This is an actual example of (389) with no such closed implementation.
+
+For **exactly two** classes {a,b} with b = Θ F, one can equivalently ask for the following closed program Q on inputs g,x, **dropping the diagonal hit at Z**. Require just two output classes on P, Q(F,a) ≠ Q(F,b), and no fixedness condition at the varying g. Indeed the two prescribed outputs can be read there by positive equality search. Conversely a bit gives such a Q by the [partition argument of #152 §14](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/e8dcad5f4cc9988c06d03c2f561ce0a09d11f919/notes/overnight-exhaustion-r2.md#14-a-collision-after-observation-including-on-unpromised-inputs), using the two c.e. saturated blocks of Church pairs. The output names in that construction are **not prescribed**. Equation (388) excludes using them to implement the switch (389) by any common closed program. It does not exclude the two-valued Q itself. In particular the distinction does not rely on the answers having distinguishable finite views, and does not turn positive proof search into a λ-case distinction.
+
+Thus the extra hypothetical bit supplies a specific numerical action that no closed term can copy, even at three tests. To refute the bit by this route one would need a new consequence of finite exhaustion forcing those tests for a closed program. The unconditional example shows why just realizing its two labels does not do so.
+
+## 131. Neither of the two usual defaults can implement the other switch
+
+Keep Δ,Γ and the hypothesis on Γ from §129. Write
+
+    D_g = λd.g(d d),       C(g) = D_g D_g,
+    E = λd f.f(d d f),     Θ = E E.
+
+For either Y(g) = C(g) or Y(g) = Θ g there is an additional implication
+
+    Q(Δ) = Y(Z)     ⇒     Q(g₁,x₁,…,gₙ,xₙ) = Y(gᵢ) openly.               (390)
+
+In particular a closed program choosing **on every valid tuple** among the supplied local answer, Curry's answer and Turing's answer must always use the same option. It suffices to restrict the options at Δ alone and ask for the eventual repetition at Γ. No bound is placed on uses of the other inputs. The two formulas in (390) refer to the actual terms above.
+
+### 131.1 The two shapes
+
+First observe Y(Z) ≠ Z by (388) applied to Y ignoring x. Its open conclusion is impossible, since the displayed neutral gᵢʲ xᵢ retains xᵢ in every reduct. For both defaults, all reducts of Y(Z) have some number of outer applications of reducts of Z to a terminal of the following form. Each Z′ may be a different reduct of Z.
+
+* For Curry the terminal is (λd.Z′(d d))(λd.Z″(d d)). Internal reductions can change the two zeros, and contracting the root adds one outer application and copies the second half.
+* For Turing it is H Z′ with H a reduct of E E. Each H is E E itself or λf.fᵏ(H′ f), k ≥ 1, with H′ another such reduct. This grammar follows by induction on reduction. Opening E E creates one such binder with k = 1. Reducing under that binder can change the inner H′ or contract its application to f, concatenating the two lists of f occurrences. No closed zero lies inside H. Indeed E is normal, E E reaches a binder, and each further application on f outside the smaller closed term has a free f when viewed alone. Firing the terminal application to Z′ adds the indicated k applications to another such terminal.
+
+Since the operators of the outer applications are zeros, these descriptions include arbitrary reductions under binders and in the unexamined parts. An occurrence of a closed subterm equal to Z must lie within one of the written Z′ sites. A whole suffix including the terminal equals Y(Z), distinct from Z. The additional subterms in the bodies of the Curry halves either contain free d or are within Z′.
+
+### 131.2 The second substitution
+
+Join Q(Δ) to the appropriate shape. All surviving input marks in that reduct must be in the indicated Z′ sites. By §128.2 they occupy whole subtrees there. Lifting to open inputs thus gives the same shape with each Z′ replaced by an application tree on the input names and literal Z. There may initially be different trees at different sites.
+
+At Γ every tree is a zero and can equal Ω only when it is the single leaf gᵢ. As in (388), cancel any delay. In an Ω-periodic application with zero operator, the operator equals Ω and the operand is again Ω-periodic. Remove each outer application this way. At a Curry terminal with the new operators P,Q′, opening once gives
+
+    P ((λd.Q′(d d))(λd.Q′(d d))).
+
+Remove P by the same comparison and open once again to remove Q′. At a Turing terminal H P use H = Θ and Θ P = P(Θ P), which removes P. This forces **every** written tree to be the single gᵢ leaf. Back on free inputs this proves (390), since extra iterations of gᵢ on either default are absorbed openly.
+
+The three cases are disjoint at Δ. Indeed equality of the two defaults there would give C(g) = Θ g openly by (390). In a proposed open join strip the common unary g prefixes in §131.1. A terminal on only one side cannot still have rigid g as its operator. At two terminals the right children would be a binder and the bare g, impossible.
+
+For a bit as in §130, (390) rules out the reverse numerical action too. Returning Θ g at zero and the supplied answer at one gives Θ Z on Δ, passes Γ and returns a at (F,a). Even allowing a general closed program on both raw inputs, these three requirements are incompatible. With Curry the same proof works since ℓ(F,a) differs from the choice value, so a cannot be C(F).
+
+### 131.3 What this says about the recoding
+
+Take **any** closed H on one input. If it fixes R(Z,Z) and R(Ω,C) then for some j ≥ 0
+
+    H(R(g,x)) = R(g,gʲ x)   with g,x free.                               (391)
+
+No assumption about H at any other argument is required. Indeed the display of the outer code and the pair in its payload lifts from (Z,Z), with both inputs zeros. Erase the possible dependencies on the two local names as in §128.3. Thus H(R(g,x)) = R(L(g,x),W(g,x)) openly. The first component is a tree of g,x,Z at the first test and must equal Ω at the second, so it is g openly. Apply (388) to W. The same argument works if the first output is R(Z,Y(Z)) and the second R(Ω,Y(Ω)) for Y of (390), giving R(g,Y(g)) openly. This also works when applying H to R(g,x) is replaced by a two-input closed program. Hence the numerical operations of §§130–131 on the uniform codes cannot simply be made closed, even with arbitrary behavior on all idempotents outside the uniform codes.
+
+### 131.4 A control with an unused argument
+
+The menu cannot be extended to an arbitrary given choice in place of Y in (390). Put
+
+    A_g = λs d.g(d s d),           P(g,x) = A_g x A_g,          Y(g) = P(g,g).
+
+Then P(g,x) →* g P(g,x) openly and P(Z,Z) = Y(Z). At Γ, however, P(Ω,C) differs from P(Ω,Ω). More generally P(Ω,t) reflects t. Each reduct has some number of outer Ω applications on A_Ω t′ A_Ω or (λd.Ω(d t′ d)) A_Ω with t′ a reduct of t. This follows one contraction at a time including the stationary Ω steps. At a terminal the operator reaches a binder, so a common reduct must match the two prefix lengths. Compare the stored t′ in the terminals. Thus the unused argument changes the result even on valid inputs. This example supplies no nontrivial finite count and no decision at a proposed finite F.
