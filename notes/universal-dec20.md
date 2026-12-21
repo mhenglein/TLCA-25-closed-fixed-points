@@ -83,8 +83,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§231–233](#231-the-difficulty-of-naming-exactly-two-answers) give a halting lower bound with exactly two classes guaranteed. A single such instance escapes any given effective family of sound distinctions. Distinct genuine returns from it would give a third original solution.
 * [§§234–236](#234-identity-on-operators-with-a-prescribed-starting-term) decide identity given a repeated orbit on any **fixed** starting term. The dependence on that term cannot be uniform. They include one algorithm when some output lies in N of §115.
 * [§237](#237-a-sufficient-condition-needing-no-separation-of-the-returned-solutions) would force infinitely many classes using just one genuine starting solution per input. It gives a finite batch containing a new solution without advice about the proposed list. The hypothesis on the orbits remains open.
+* [§§238–240](#238-two-visits-to-the-genuine-fixed-set-suffice) need only two visits to the genuine fixed set, possibly at different classes. A single prescribed value in the image of every map fails even for injections. The first example cannot cover a second value.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, sixty-eight auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, seventy auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -12246,3 +12247,146 @@ Given k proposed terms a₁,…,aₖ, even with repetitions, use (674) with k+1 
 Take i to be the actual number of slots in N. The frozen slots for this program are exactly those in N. A hit would imply t_{nᵢ} is both in N by (674) and outside N by the proved match. Thus this program never halts. Its term is outside N by (674), so it cannot equal a frozen entry either. Consequently the k+1 computed F-fixed terms include one outside the entire list. They can all be supplied with fixedness proofs.
 
 For exactly two proposed answers this gives three candidates, with at least one genuine new class. If the count of their N memberships is known, the specified index already gives an individually new answer. This last construction needs 3 on **all** inputs, not merely an implication from a hypothetical finite count. A [temporary Lean check](../reviews/universal-dec20.md#targeted-lean-questions) verifies the finite escape argument from the rule for the ranks and (674). It does not construct the numerical program fixed points.
+
+## 238. Two visits to the genuine fixed set suffice
+
+[Single-hit test for #152](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7922333116). The gap in (673) is to produce a repeat on an actual solution. One can instead use **one step between solutions**, even when neither solution has any further visit. Section 239 tests a further weakening.
+
+Keep 1 and 2 of §237. In place of 3 suppose for every g there exist closed u,v and r > 0 with
+
+    F u = u,             F v = v,             P_gʳ u = v.                 (675)
+
+Then S(F) is infinite. We can also allow (673) or (675) as alternatives on each input. A finite list of proposed P's as in §237.1 still works. Two visits at different times of any orbit to the genuine fixed set are equivalent to (675). The start of this orbit need not solve F.
+
+Indeed suppose a **fixed finite list** covers both ends of a transition for every input. Search for a transition on the list by positive proofs. If the two labels differ then P_g cannot be the identity. If they agree apply §236 at u. The equivalence table can be fixed in the argument and no uniform recovery of it is required. This would give a total identity decision, contradicting the same wait as in §237. For a disjunction run both searches. The proof does not distinguish any two classes by a closed operation. In particular with two alleged answers a,b the transitions a to b and b to a are both usable, along with either self-transition. No computable rule for choosing the direction in advance is needed.
+
+We can even include as alternatives a positive proof that some value lies in N or a transition on an auxiliary fixed finite list. These use the first decision of §236 or the same finite table, respectively. If (675) holds only under a hypothetical exact count, the argument is a contradiction to that count. It gives no unconditional witness search in that case.
+
+### 238.1 Effective candidates when (675) holds unconditionally
+
+Take k **distinct** proposed classes and assume 1, 2 and (675) unconditionally. There is a uniform calculation of k+1 pairs of genuine answers including at least one pair with an end off the list. One can use the same algorithm with repetitions if given the equivalence table, by removing duplicates. No advice about N is needed.
+
+For guess i = 0,…,k let g wait on a program with its own text. Compute P_g and find (675) by a positive search. Report u,v for this guess, independently of any later command. Wait for i slots of the list in N and freeze them, as in §237.3. Seek a match of **both** ends with list entries.
+
+* On different indices command c. This disagrees with the different endpoints.
+* On the same frozen index use §236 to decide identity and command the opposite, d on yes and c on no.
+* On the same unfrozen index run E on the proof at H = λz.P_gʳ z and u. Command d on yes and c on no.
+
+For the actual count of slots in N the unfrozen indices are outside N. The last decision is therefore correct too, by §234.1. Thus on this guess there can be no match of both ends. The other guesses need only supply genuine pairs. In particular for two distinct proposals six individual terms suffice. This does not claim the many-one assertion (674) with only (675). If equality is decidable **on the promise of two F solutions**, then (674) does follow. In §237.2 find u,v first. On inequality command c, which is impossible by (675) and 2. On equality use E at H = λz.P_gʳ z and u and carry out the two searches there with t = u.
+
+### 238.2 When the parameter is supplied inside λβ
+
+One must distinguish the numerical freedom in 1 from a closed formula. Suppose P_g = H g for one closed H. Then even requiring just
+
+    for every closed g some value P_g u is F-fixed                          (676)
+
+together with 2 forces **every closed term to be F-fixed**. In the open weak head run of H p y, divergent computation or an exposed binder would persist at c. A head y would have to be bare, forcing identity also at d. Thus the head is p with some finite number l of arguments, possibly zero. For any closed x put the l-argument constant returning x for p. Now every output is x and (676) proves the claim. With several parameters specialize all but one along a path from c to d where the identity status changes. This argument also applies if the actual P_g is merely β-equal to H g at each input. Consequently a single closed formula meeting even the one-hit test cannot be expected for a general infinite example. For a numerical family the situation changes.
+
+## 239. A single prescribed value in the image does not suffice
+
+There is a fixed closed t and a total computable sequence of closed Gₙ,Wₙ such that
+
+    Gₙ Wₙ = t for all n,                Gₙ = I    iff    n halts.          (677)
+
+Use a numbering with index 0 reserved for a known permanently running program. Every other index is available for an ordinary enumeration of programs on empty input. One can give the conversion in the first equation effectively. In fact Gₙ y either returns bare y or runs forever without consulting y on the weak head path. All the Gₙ are injective on the whole closed β-algebra. Thus identity on injective operators having t in the image is many-one complete for c.e. predicates even with a preimage and proof supplied. Contrast §236 for a repeated orbit **starting** at t.
+
+For (676) take F = λz.t. Its whole fixed set is the singleton t, including when arbitrary unsolvable inputs are allowed. Given g, let n index a search for a proof g = c. Set P_g = Gₙ. This gives 1 and 2, for any d different from c, and (676) with the very same output t on every input. **The truth of identity is invariant** on every β-class. We do not assert that the operators themselves are invariant on the negative side. This example does not have a second F solution. It refutes the proposed extension from two visits to one for numerical families without an extra hypothesis.
+
+### 239.1 A closed controller
+
+Arrange at most one event e(k) per stage k. It is either absent or an index i < k. Each index occurs at most once and exactly when the corresponding program halts. For example give program i with a first halt after z steps the stage
+
+    k = (1 + (i+z)(i+z+1)/2 + i)².
+
+The event at k is determined by finite bounded tests. In all equations below L is a list of k **terms**. The indexing starts at zero. Write L[i] for one field and use
+
+    A(k,L) = L ++ [R(k,k,L)]
+
+to append just one field. Use two modes of a recursive program.
+
+    S(k,L)   →*  L[i]                  if e(k) = i,
+             →*  S(k+1,A(k,L))         if e(k) is absent.
+    R(i,k,L) →*  S(k+1,A(k,L))         if e(k) = i,
+             →*  R(i,k+1,A(k,L))       otherwise.                         (678)
+
+The last line includes events at other indices. The mode R replays the construction of the list up to its own event and **skips** this event before resuming the main mode. The appended term is always R(k,k,L), independent of the mode or earlier events.
+
+These equations mean ordinary β-reductions in open data, not a quotation operation. Use a single self-application D D on a record p = λf.f mode k L. Encode mode by zero for S and i+1 for R at i. Use a full call d d p inside the definition D = λd p.(T d p) I, with a new record each time, including in the field constructed by A. The expression T d p, evaluated with the argument I pending, returns a thunk λz.answer, z fresh. It selects by mode, k and i using the bounded test above, with K₀ and K₀ I for branch selection. Use a list with empty case λa b.a and cons λa b.b (λz.head) tail. In the lookup case return the selected thunk directly. Use recursion on the length for append and on the desired index for lookup. These programs traverse the spine alone. All numerical functions are primitive recursive, implementable for example by Church iteration on a tuple. For the displayed reductions normalize the new numerals and list spines while leaving every field untouched. For weak head evaluation each conditional selects its branch before any recursive call in it is needed. A lookup returns its field alone, with no pending argument. Other branches resume with a full call. Delaying the preparation of a list spine terminates whenever queried, by finite induction on its construction. This realizes (678) with no weak head tests on the fields except actual returns. In particular a run of infinitely many such transfers with no external return has no weak head result. Each transfer costs a positive number of head steps.
+
+Put
+
+    L₀ = [],       L_{k+1} = A(k,Lₖ),        Wᵢ = R(i,i,Lᵢ),     t = S(0,[]).
+
+For every k the term t reduces to S(k,Lₖ). At an event i at stage k the return is Wᵢ. From stage i up to k−1 its R run has no event of its own. It rebuilds exactly the same successive lists, reaching R(i,k,Lₖ), then S(k+1,L_{k+1}). No event is repeated in the forward schedule. In particular Wᵢ = t when i halts. If i never halts its own run is infinite. The canonical run of t is infinite too, with no permanently pending argument, by the transfers above.
+
+### 239.2 Preparing one free variable through all earlier returns
+
+It would be wrong merely to replace Wₙ in L_{n+1} by y. An earlier index may still have an event and its saved list could rebuild Wₙ, losing y. The following **finite** expansion prevents precisely this loss. Let B be the indices i < n that have no event at any stage through n inclusive. Define lists of length n+1.
+
+    Q₀(y)   = Lₙ ++ [y].
+    Q_{j+1}(y)[n] = y.
+    Q_{j+1}(y)[i] = R(i,n+1,Qⱼ(y))     for i in B,
+                  = Wᵢ                 for i < n outside B.
+
+Set b = |B| and Gₙ = λy.S(n+1,Q_b(y)). No future event was queried. These lists are finite expressions, which may have many copies of y.
+
+On substitution of Wₙ every Qⱼ becomes β-equal to L_{n+1}. This is clear at zero. For i in B we have the actual reduction Wᵢ →* R(i,n+1,L_{n+1}), **even when i will never halt**. Apply induction and congruence in each field. This proves Gₙ Wₙ = t including n = 0. No form of extensional equality of infinite data is used.
+
+### 239.3 What happens at a free variable
+
+At stage k ≥ n+1 follow the S run until the event of n, if any. Maintain the following description. If j of the b possible earlier events have already occurred since stage n+1, the list is Q_{b−j}(y) extended from length n+1 to k by A at each successive index.
+
+* No event just extends the list.
+* An event i > n returns R(i,i,L') with the prefix L' of length i. It rebuilds the same extension to k, because i has no earlier event. It then continues at k+1 with the same base list.
+* An event i < n belongs to B and has not been used. Thus b−j > 0. Its field restarts R at n+1 with Q_{b−j−1}(y). The extension rebuilt up to and including k is the one required for j+1.
+* The event n returns y alone.
+
+Every replay in the first three cases finishes in finite time. This proves (677), including divergence without entering y when n never halts. Resets to an earlier list do not require any unbounded priority argument. There are at most b resets of the third kind and each simulated stage advances to its successor. At the last available earlier event one still has a layer to spend.
+
+### 239.4 Location relative to the choice test
+
+The one t lies **outside N** by (677) and the uniform image decision in §236. We give more detail to verify the claimed injectivity and see exactly which Wᵢ equal t. This also supplies a check independent of §236.
+
+Consider the pushes at level zero in the specified implementation. Every full call D D p pushes the record p in the first slot, with the recursive calls using d d. The only other operand at this level is I, from the body of D. The thunk guard is important. It leaves all numerical tests, list computations and retrievals at positive level. When I is popped the selected code is either a full call or direct entry to the stored field. Entering by a lookup can add visits but does not insert other pushes at level zero. After inlining environments all record operands are β-equal to their specified finite record. Distinct indices k or modes cannot give equal records, by projections. None equals I, by reading the body at a fresh variable. Equality of records recovers the full lists including the individual fields, by projection, lookup and application to I.
+
+The first-slot push of a recursive call d d p includes the whole chain of lookups of its left d. Each ordinary recursive call passes d itself to the next copy of D. So the last of l consecutive such calls has a push of length at least l. This requires the ordinary machine without path compression. There are arbitrarily long strings of S calls on t. Every nonsquare stage has no event. Between consecutive squares these strings grow without bound. The same long S strings occur on Gₙ x for n without an event and every closed x by §239.3. On Wₙ for such n all the calls after entry are in mode R at n, with unbounded lengths.
+
+By [survival of long pushes](long-arguments.md#1-a-configuration-preserved-by-conversion), β-equality carries sufficiently long pushes to pushes at the same level with the same inlined operand up to β. There is no R call at n on t if n has no event. This proves Wₙ ≠ t in that case, and the same comparison distinguishes different W's with no event. Also the long S records on t cannot repeat since their stage is unique, giving another proof of exclusion from N by §115.
+
+For n with no event compare Gₙ x = Gₙ x′ on long S pushes beyond all the finitely many events at indices below n. Each matches the **same stage** on the other side. The n-th fields of those lists are x and x′. This proves injectivity even on raw zeros. At a positive event Gₙ = I already. Thus in (677) the preimage is unique up to β. In particular
+
+    Gₙ t = t     iff    Wₙ = t     iff    Gₙ = I     iff    n halts.
+
+There is no uniform decision on all n from §236, which on the negative side has neither the given repetition promise nor a known value in N.
+
+## 240. The intersection test on two different answers
+
+The next question for (676) is whether one could require the same map to reach **both** alleged F answers, with arbitrary preimages. For the maps of §239 there is a sharp obstruction. For all **positive indices** i ≠ j without events,
+
+    image(Gᵢ) ∩ image(Gⱼ) = {t}                                           (679)
+
+on closed β-classes. The reserved index 0 has no event and is used in the proof. Thus this same construction cannot refute a two-output test. More generally even two unspecified **different** F solutions in every image would force infinite count for this family, by applying (679) to infinitely many no-event indices. This statement concerns this particular family only.
+
+### 240.1 Comparing lists at different stages
+
+For a list L of length k let ext(L,m), m ≥ k, be its extension to length m by the rule A in (678). For any index h with no event,
+
+    R(h,k,L) = R(h,m,M)    iff    ext(L,m) = M.                            (680)
+
+Use the implication only at k ≤ m. The converse follows by running R. For necessity compare sufficiently long first-slot R records as in §239.4, at a common stage at least m. Their lists agree. Reading the first m fields proves the equality. This works for arbitrary closed contents with no inspection or decidable equality of those contents. Throughout, “lists agree” can be read field by field by the projections, and conversely by congruence.
+
+Write Qⁱ for the construction of §239.2 at index i and let aᵢ count the indices below i with no event ever. At late stages on Gᵢ x with no event at i, the main list is precisely the extension of Qⁱ_{aᵢ}(x). Indeed the finite events below i have all happened, and the number of unspent layers in §239.3 is aᵢ. We use this number **in the proof only**. Building Gᵢ did not require computing it.
+
+### 240.2 Removing one earlier layer at a time
+
+Let 0 < i < j have no events. Then 1 ≤ aᵢ < aⱼ. Suppose Gᵢ x = Gⱼ y. Compare long S records after the last of the events below j. The stages must match, hence the first j+1 fields give
+
+    ext(Qⁱ_{aᵢ}(x), j+1) = Qʲ_{aⱼ}(y).
+
+Whenever both depths are positive, project field 0. This gives R at 0 on both sides, with starts i+1 and j+1 and the depths reduced by one. Use (680) with h = 0 to obtain the displayed equality at these reduced depths. After aᵢ repetitions the left depth is zero and the right depth remains positive. Now field 0 on the left is W₀, and on the right it is R(0,j+1,Qʲ_{aⱼ−aᵢ−1}(y)). By (680) from k = 0 the latter list is L_{j+1}. Reading its last field gives y = Wⱼ. This proves (679) by (677), and injectivity also gives x = Wᵢ. The proof uses a literal earlier field and does not infer a β-join merely from two identical infinite runs.
+
+### 240.3 Why the distinction about invariance matters
+
+In particular the Gᵢ without events, i > 0, are pairwise different. Their images are infinite by injectivity. There is **no** total computable choice of positive index i(g) for this family that is β-invariant in its resulting operator and satisfies 2 of §237. At d the index would have no event. Its value would be forced on all spellings of d by (679), and forbidden on all spellings of c. Literal comparison with this one index would separate two entire β-classes, impossible by waiting. The very same conclusion holds if just the resulting **preimage W** is required to be invariant, by the distinctions in §239.4.
+
+This is why (677) addresses the switch of truth values and not a β-invariant operation-valued choice. For an arbitrary family of operators, (679) is a new condition, not a consequence of injectivity. The task left by the two-output version is to test the overlap of different images **without** access to the records in this implementation.
