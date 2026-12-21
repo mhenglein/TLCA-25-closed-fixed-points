@@ -95,11 +95,48 @@ Minimize node count of the common reduct over these comparisons,
 allowing new tags that never meet, and allowing identity instead of
 either observer. Keep the same W,N,d,e,a,b. Mark **only W in the
 first half** B_d of each call, and likewise on the other side.
-No mark can supply an abstraction. Every surviving operator mark
-still has its immediate argument, since their application cannot
-contract. Steps outside a mark replay with an arbitrary new operator,
-skipping internal steps. This includes copying and erasing under
-binders, by capture-free substitution.
+
+**Tracking one side.** Give the indicated W a box. A step inside
+a box changes only its closed contents, always a reduct of W.
+In any other redex copy boxes by ordinary substitution, including
+zero copies for a discarded argument. A redex cannot use a box
+as its lambda since W has no abstraction reduct. Unboxed occurrences
+are never selected, even if they have identical text. Replacing all
+boxes by a fresh y therefore replays the path, skipping the internal
+steps. Indeed for an outside contraction replacement commutes with
+P[v:=Q] by induction on P. At a box both sides give y since the
+contents are closed and v is fresh for y. At v both sides give the
+modified Q, and the application and fresh binder cases are recursive.
+This argument needs no closure of the expression to which W is
+applied. See also [the open replay argument](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4f9aaa943be0457a0506cbb8a127c3870ead2dc8/notes/separated-products.md#1-a-test-with-more-than-two-calls).
+
+For each surviving box maintain the following data independently.
+Primes indicate arbitrary reducts. Bound names are kept fresh.
+
+    enclosing pending application           operand immediately after box
+    ((λc.λr.P) t′) B_d′                    r V r,   N c →* V
+    (λr.P) B_d′                            r V r,   N t →* V
+    none required                          any reduct of B_d (N t) B_d
+
+In the first two rows the box is inside P, and r and any c in the
+operand refer to exactly those indicated binders. This holds initially.
+For the induction, the application of the box to the operand cannot
+contract. A step inside the operand preserves its row by reduction.
+In the first two rows its head r cannot change by such a step.
+A redex strictly inside P but around the application can copy it
+or erase it. No substitution by such a redex changes the operand,
+whose only possible free names are the displayed outer binders.
+A step in t′ or B_d′ on the pending spine keeps the same row.
+An exterior redex around the pending application may copy or erase
+that entire closed application. Its two binders remain paired
+with their arguments until consumed, since no other redex crosses
+the spine. Consuming c substitutes t′ in V, giving a reduct of N t
+by substitution into the path N c →* V followed by reduction of t.
+Consuming r then gives B_d′ V B_d′, a reduct of B_d (N t) B_d.
+From then on the boxed call is closed, so every enclosing substitution
+leaves each surviving copy unchanged. Steps disjoint from a copy
+need no update. This covers arbitrary reductions in the F copies
+and in the observer, with no bound on how many boxes survive.
 
 There must be a coincidence of opposite marks at this very endpoint.
 Otherwise advance all outermost marks in the overlay to clean stages.
@@ -139,10 +176,6 @@ been consumed along this particular copy.
   common reduct for the two next tags with identity observers.
   The next tags still never meet, contradicting minimality.
 
-The parent assertions concern the actual two applications already
-present at B_d t B_d. Before a binder is consumed its own application
-can only move as a unit or reduce internally. Extra binders inside
-the body do not change which binder a surviving occurrence denotes.
 The choice of argument order keeps r at the head until the last
 substitution. This proves that the presumed permanent wait cannot
 occur, giving (1) and (4). The forward implication of (3) follows
