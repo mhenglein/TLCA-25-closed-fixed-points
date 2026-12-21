@@ -58,6 +58,7 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§144–147](#144-a-hit-forces-the-same-test-result-on-the-entire-finite-row) rule out even repeated use of that bit and its hidden states to separate a finite row by closed operations. A separating observation gives a closed injection into the original fixed classes. Two families with identical machine times test the distinction.
 * [§§148–153](#148-deciding-the-count-from-a-recurrent-return-at-zeros) decide the count at every filling from one recurrent periodic answer at a tuple of zeros. A failed erasure test gives a closed injection at the original operator even through a reversal on closed inputs.
 * [§§154–158](#154-one-orbit-that-every-successful-reversal-would-have-to-separate) replace the directed return by a condition on a recurrent partial pattern. They exclude every reversal of this kind for the single list under its field facts. At periodic zeros the size of the pattern bounds the required depth independently of the observer.
+* [§§159–161](#159-deciding-the-alternative-for-a-partial-pattern) decide the partial-pattern alternative by two finite graphs. One protected application per block excludes every such presentation unless a power is constant. Even changing all stored states with the driver can leave every coded solution a choice value.
 
 See the [author checks](../reviews/universal-dec20.md) for bounded experiments, fifty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
@@ -8656,7 +8657,7 @@ Keep H(p), the closed zero tuple w and the conventions of §§148–149. Write J
 
 We may take Y closed. The inequalities and conversions here are those of §149. No directed return of Y or recurrence of Y is assumed. The second test asks for an actual reduct without holes. Equivalently one can require Y ⊑ H(w)ᵃ K with Y pure, since a pure reading cannot omit any position. An ordinary periodic point is a **consequence**. Apply H(w)ᵃ to K ⊑ H(w)ᵐ K to get Y ⊑ H(w)ᵐ Y, hence ordinary β-equality by purity.
 
-**Conclusion.** Either H(p) has an openly constant positive power or the closed family (446), with s ≥ |K|, injects all closed β-classes into the actual fixed classes at every specialization and at each F related by (441). In the constant case each such F has a constant power on all closed inputs. This is a sufficient criterion. We do not infer the decision algorithm or height bound of §149 from (462).
+**Conclusion.** Either H(p) has an openly constant positive power or the closed family (446), with s ≥ |K|, injects all closed β-classes into the actual fixed classes at every specialization and at each F related by (441). In the constant case each such F has a constant power on all closed inputs. This is a sufficient criterion. The proof here does not give a decision algorithm. [§159](#159-deciding-the-alternative-for-a-partial-pattern) supplies a separate decision and bound.
 
 ### 158.1 Moving the active leaf
 
@@ -8696,3 +8697,107 @@ The following controls check (462) itself.
 When F has no constant power on closed inputs, (462) gives (456) with X replaced by the possibly nonperiodic t of (463). A single success on that orbit would give (452) and then (465). In addition O(R(Fᵇ t)) holds at **every** multiple b of dm by (464). If some power of F has outputs agreeing in (455), compare t and u = L Zₗ after a sufficiently large multiple of dm. This is a contradiction. Thus (457) and the negative conclusion for the original list in §155 apply even with (462) in place of (439).
 
 The resulting obstruction concerns one strategy for Q001. In particular it uses no equality between the two proposed solutions. A change of approach is needed for that candidate. These proofs do not rule out a classifier using the whole β-proof in a way that cannot be expressed by the recurrent tests.
+
+## 159. Deciding the alternative for a partial pattern
+
+The bound [by intersection of pure readings](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7909796985) leaves a difficulty. Success there asks whether a term has a pure reduct. The pure output in (462) need not be recurrent. Instead we test agreement **at K**, before asking for purity. We use the [synchronized triangle](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7909749341) from the directed case. Here the two aligned readings at the end of one block need not even have the same conversion class.
+
+Assume (462). Put B = λz.Jᵐ z with J as there. Let h count binders and variable occurrences in K, excluding ⊥. Take two paths
+
+    B K →* V with K ≤ V,                  K ⇒ d(K) →* K.                 (466)
+
+The first comparison is literal after compression. Both paths exist by recurrence and §149.1. We can search for them under the promise. On literal prunings Q ≤ K let
+
+    D(Q) = K ∧ V_Q,                       C(Q) = endpoint on Q,          (467)
+
+where V_Q is the projection along the first path starting from B Q, and C projects the second path. Both preserve order, K and binary meets. In particular D(⊥), D²(⊥), … increase and stabilize by h as in §149.2. The intersection with K matters. In general V_Q need not be a pruning of K.
+
+**Decision.** Under (462),
+
+    H(p) has an openly constant positive power
+                       iff   Cʰ(Dʰ(⊥)) = K literally.                    (468)
+
+If yes, let j be the first index from 0 to h with Cʰ(Dʲ(⊥)) = K. For the least openly constant exponent e we have
+
+    m(j−1) < e ≤ a + mj.                                                 (469)
+
+If no, the injection of §158 applies, including through (441). No test of the zero tuple, of (441) or of arbitrary returns is contained in (468). In particular we need no way to recognize recurrence from a negative search.
+
+### 159.1 Reading two paths together
+
+Use pairs of a raw ambient term W and a compressed pruning A of it. Follow the raw parallel steps of §149.1 with the projected steps on A. One can serialize each parallel step from children to root. The full paired step has target (d(W), compressed d(A)). Every parallel result can take one paired parallel step to this prescribed target.
+
+Here are details of the triangle used from the linked review. Projected parallel steps respect simultaneous substitution of an argument step into a body step. For a retained site of the substituted variable use the argument step. For a cut site project that step on ⊥. Induct through the body derivation, renaming at binders, and at a contracted binder use the usual interchange of capture-free substitutions. A lower application that vanishes on substitution has a missing left head. That head cannot be restored by developing inside the substituted argument. In more detail the loss at an otherwise retained application requires its operator spine to start with the substituted variable and its substituted lower argument to be ⊥. This spine cannot have a β-redex involving that variable in the body step. Its substituted head still projects to ⊥ at the target. An already missing reading stays missing. These checks let one compress before or after substitution in this rule.
+
+Now induct on the first parallel step. For a skipped redex develop the residual children and contract it. If the lower site is visible at a β-redex then its binder is visible too. For a fired β-redex apply the substitution rule to the two child triangles. For a fired ⊥ redex the lower root was missing throughout. A non-redex application can retain its root. With a missing lower root the ordinary triangle suffices. This proves the paired triangle, including when a whole spine is lost.
+
+Consequently any path of full paired steps with arbitrary finite continuations is cofinal by the strip argument in §149.1. If A equals the compression of W, this agreement persists on every continuation. Thus if **some** path from (K,Q) reaches agreement, repeated traversals of the second path in (466) do too. We give a bound for these traversals in §160.
+
+### 159.2 Carrying the intersection across blocks
+
+For every r ≥ 0 there is a path from Bʳ K with two readings at its endpoint. One is literally K. The other, say U, is the projection from Bʳ ⊥. They satisfy
+
+    K ∧ U = Dʳ(⊥).                                                       (470)
+
+At zero take the empty path. Put the path for r under one B. The two readings are now B K and B U with intersection B(Dʳ(⊥)). Lift the first path of (466) on the B K reading to this ambient term. Its endpoint V has K as a pruning, so choose that K as the next first reading. Intersecting with the transferred U reading now gives K ∧ V_{Dʳ(⊥)}. Indeed we can first intersect with V by K ≤ V, then project the old intersection by §149.1. This proves (470). It permits copying, cutting whole spines and a different ambient endpoint at every stage.
+
+Suppose e is openly constant and mr ≥ e. There is a pure reduction of H(p)^{mr} y to a term free of y by confluence. Substitute ⊥ for the parameters, keeping the spelling raw. Insert the actual K for y upstairs and ⊥ downstairs. After unfolding the r outer B binders as needed, replay this one open reduction on both readings. Projection gives agreement since no input survives. Equivalently project each open step after substitution as in §159.1, allowing compression of lost spines only downstairs. Thus agreement is reachable from (Bʳ K, Bʳ ⊥).
+
+Use the paired diamond to continue the particular path (470) to agreement with its lower reading. Along this continuation project the selected K too. Its intersection with U must end equal to the projection of K, by preservation of meets. Nested projection therefore gives a path from (K,Dʳ(⊥)) to agreement. By §159.1 and §160,
+
+    mr ≥ e     implies     Cʰ(Dʳ(⊥)) = K.                                (471)
+
+Take r arbitrarily large for the forward half of (468), and for (469) use r = j−1 if j > 0.
+
+Conversely, any j giving the test equality yields K ≃ Dʲ(⊥) by projection. By (470) this gives K ⊑ Bʲ ⊥. Now (465) gives the openly constant exponent a + mj. If j = 0 then K = ⊥ since C preserves the completely missing reading. Purity in (462) then requires a > 0. This covers the empty pattern too. The implication from a successful test to an exponent uses purity only at the last step. The argument for (471) does not use it at all.
+
+## 160. A cycle test with h positions
+
+There is no need to list the prunings in §159. Use as vertices the h binder and variable positions of K. Let M(Q) be the vertices missing in Q ≤ K. These determine Q since each retained application has a retained head on its left spine. For a vertex i let Qᵢ be K cut just there and compressed. This is the largest pruning missing i. Then Q is the meet of Qᵢ for all i in M(Q), with empty meet K. Indeed each cut preserves Q, and together they lose all its missing vertices.
+
+For either T = C or T = D draw an edge i → k just when k is missing in T(Qᵢ). By meet preservation and T(K) = K,
+
+    M(T(Q)) = { k | some i in M(Q) has edge i → k for T }.              (472)
+
+This uses h path projections for each graph. If any C iterate of Q reaches K, the h-th one does. Indeed any walk of length h starting at a missing vertex contains a cycle, so walks of every length start in M(Q). This proves the bound used in (471). At h = 0 there is only one pruning.
+
+A negative test in (468) now has a checkable witness. Start on a D cycle, follow zero or more D edges, then zero or more C edges to a C cycle. Indeed a walk of h edges of each kind in that order contains these cycles. Conversely one may start anywhere on the first cycle, choosing the start to reach the change of graph in exactly h steps after shortening the connecting D segment to a simple path. Continue indefinitely after the C segment. This proves equivalence. There is no requirement that the two cycles share a vertex.
+
+For an example take K = ⟨⊥,I⟩ and B x = ⟨I,π₂ x⟩ as in §158.2. Use the normal pair as the upper endpoint and the empty complete loop. Cutting the binder of the second field loses it again under D and C. Changing π₂ x to I leaves the upper endpoint unchanged but removes that D cycle. In both tests the upper endpoint strictly extends K.
+
+Even the first successful j of (469) may depend on doing the C test. Write T = λv u.v v I and take triples
+
+    K = ⟨⊥,T T I,I⟩,               B x = ⟨I,T T (π₃ x),I⟩.
+
+Use m = a = 1 with no parameters, H = B. Expose the triple by performing the projection without advancing T T. This leaves T T ⊥ in D(⊥), strictly less than T T I. The full development of K followed by the remaining contraction gives K, restoring the missing slot on that reading too. Here j = 1, and B y is already openly constant since T T ignores that operand. These tests use positions in a common spelling. An abstract comparison of the two upper outputs alone would miss the difference.
+
+For the other end of the interval take K = ⟨I,⊥⟩ and B x = ⟨I,π₁ x⟩, again with m = a = 1. We still have j = 1, but B y has a normal form mentioning y and B² y reduces to ⟨I,I⟩. Thus both allowed exponents for this triple of numbers occur.
+
+**Application to two classes.** If the hypotheses of (462) and the closed laws (441) are supplied, a finite count forces the positive test. All closed inputs then have the same image under F^{d(a+mj+1)}. A second fixed class rules this out, forcing the negative test and the injection into actual F solutions. No classifier, equality decision, or choice of labels on a finite row is required. The closed laws are used only on the indicated closed terms. This gives no way to supply such a presentation at an arbitrary F. In particular §158.3 excludes it on the original list under its field facts. The general classifier extension and the count in Q001 remain open.
+
+A next test for a different approach is whether a **computable** bit on all fixed pairs can vary on two inputs in a single row that agree in (455) in all contexts. This asks for a full-promise algorithm using more than the recurrent observations of that input. The zero controls in §157 give rows to avoid. A positive control would still need a separate argument to reach a finite row.
+
+## 161. One protected application per block and a classifier control
+
+For the classifier question it suffices to hide the input once **per block**. Suppose for some b > 0, Fᵇ y has an open reduct in which each y is strictly below at least one application permanently protected as in §155.1. The application may depend on the occurrence. For a pattern of size s, take n > s. In F^{bn} y nest n copies of this block, without reducing any newly exposed redex. The resulting term has n protected applications on every surviving path to y. Substitution does not change the required protection.
+
+The argument of §155.1 thus gives (455) on the image of F^{bn} for this K and **every** E. All periodic solutions have preimages at that depth, even with no common period. They agree on all tests. By (457) and §158.3 the data (462), (441) exist for such F exactly when some power is constant on closed inputs. In applying the contradiction of §158.3, first fix its one K and then take a multiple of dm above bn. This avoids any uniform bound over all K. Thus allowing a classifier to choose its next observer and recurrent pattern from previous answers still cannot separate two solutions in this row, provided its only access to the solution is through those answers. A classifier on syntax may do more.
+
+For example this applies to **every zero operator** F, taking b = 1. Its application cannot contract, and equality of F u and F v forces equality of the operands by confluence. Thus no power is constant, and no such presentation exists. This includes Ω with its infinitely many fixed answers. Unlike §157 there need be no agreement with ⊥. For example Ω ⊥ itself is recurrent and reads every Ω-fixed answer.
+
+Here is a check on extending a fixed-row bit to the full promise P. Use an arbitrary closed G and the [one-state coding at Ω](rewired-proofs.md#4-all-fixed-classes-within-an-arity), changing the update to store a copy of the actual driver. Put
+
+    V(t,d) = ⟨G(π₁ t),d⟩,
+    B(g) = λt d.g (d V(t,d) d),            U_g(t) = V(t,B(g)).            (473)
+
+At any closed g the fixed states of U_g are exactly ⟨x,B(g)⟩ for G x = x, since applying U_g once produces a pair. This holds even for unsolvable x. At Ω the cited code equality therefore embeds exactly this fixed row at the specified driver. There is no single state working unchanged at all g. Its second projection would have to equal both B(Ω) and B(λu.I), which differ under the two binders by their heads.
+
+Nevertheless **every** one of those coded answers at Ω is a choice value, including any hypothetical second fixed class of G. For each fixed x separately take
+
+    Yₓ(g) = B(g) ⟨x,B(g)⟩ B(g).
+
+Unfold twice to get g(Yₓ(g)) by the open state identity. This uses the given x and does not compute x from G. Under a two-class promise at G the two coded values are distinct by the equality test of the cited argument. One can tell them apart with their two names on that subpromise. Every computable invariant bit on P gives both the choice label. Thus even a dependence of **all** the fixed states on the driver need not help. This conclusion about coded answers cannot be read backwards as a conclusion about (G,x).
+
+The update V(t,d) = d t (λa b.t) gives a useful boundary case. Substituting B(g) gives g t, since the last supplied binder ignores the updated state. Thus even this one-state question includes asking for an invariant choice of fixed points of g itself with a prescribed value at Ω. The identity holds by ordinary β with a free g.
+
+A concrete next test at Ω is a one-state update V(t,d) for which a fixed state at Ω cannot be obtained by **any** total computable β-invariant choice of fixed states for U_g on closed g. A separating bit on P at that code would imply this failure, since applying such a choice to (473) with the proposed V would yield a total invariant choice on operator names. Failure alone would not give the bit, as the different zero control of §139 shows. This restriction on the test at Ω makes no assumption that the original operator for a finite row is a zero.
