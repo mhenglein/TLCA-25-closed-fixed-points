@@ -48,8 +48,9 @@ Exploratory draft. The target is [Q001](../research/problem.md). For any closed 
 * [§§103–106](#103-comparing-different-shifts-without-cancelling-an-operator) compare shifts for the same program, force a common prime if the count is finite and give an exact transfer between power promises. A rotation preserving the entire count excludes all bounded differences at once.
 * [§§107–112](#107-what-a-comparison-on-one-history-says-openly) recover an open equation from a single comparison across levels, give disjoint copies with the exact same time pattern, and distinguish a uniform period from individual entry times. A counterexample needs exactly two input occurrences at every power, even after changing closed presentations.
 * [§§113–116](#113-what-a-separator-forces-at-one-spelling) impose a simultaneous agreement test even for choices made on raw syntax. They handle the first meeting of two readings with zero surplus and give an exact period criterion for a family that no classifier separates at the identity.
+* [§§117–120](#117-recovering-a-genuine-answer-from-one-choice-at-the-identity) use one successful choice at I from each input in a common Böhm tree. Allowing a different observer on every input still forces a computable sequence of distinct genuine answers under the two endpoint conditions. A classifier excludes all such returns simultaneously on one family with that very tree.
 
-See the [author checks](../reviews/universal-dec20.md) for bounded experiments, thirty-nine auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
+See the [author checks](../reviews/universal-dec20.md) for bounded experiments, forty auxiliary Lean calculations and the scope of the arguments. The results on λ-terms are ordinary proofs for review.
 
 ## Route
 
@@ -6826,7 +6827,7 @@ There is an immediate application to the **whole** classifier problem. Given an 
 
 ### 115.1 An exact class test for a family with an unused state
 
-For any closed R,p put
+Use Q_R of [Open invariants §1](open-invariants.md#1-two-exact-invariants), writing Z to avoid the other uses of Q here. For any closed R,p put
 
     D = λd t.d d (R t),           Z_R(p) = D D p.                            (346)
 
@@ -6904,3 +6905,208 @@ Take the two projections T and U, and R = λt.t U T. At p = T the hidden state h
 The proof by counting marks concerns closed programs. In §115, for an algorithm on raw texts, there is no single open calculation carrying marked dispatches through all substitutions. That argument gives eventual repetition of the state on this family. I do not infer the period divisibility for an invariant numerical procedure. Nor is the absence of an ordinary choice at Z_R(T) a classifier. Varying the second component at I remains a whole family of **genuine** answers.
 
 The two-class gap is now precise for this test. To contradict (339) it suffices to force a disagreement at the projected root of §113.1, or force any completion carrying a on **every spelling** of the chosen input. To actually obtain another fixed class from two, exclusion of this separating bit still needs a separate implication. Failure of an eventual return at a frozen block, an agreement only after projection to a proper period, and a procedure requiring a proof of its input's equality to F do not give such a completion.
+
+## 117. Recovering a genuine answer from one choice at the identity
+
+The gap in §116 is that the identity itself gives **every** input as a fixed point. To get a test on the original solutions, allow a closed program to print an arbitrary value of a choice at I. We will require the output to have a specified form at just two points. Elsewhere it can use entirely different representations. The question is whether even one input can defeat all such programs. We will get this obstruction in the case of identical Böhm trees. We still need a reason an input in that tree should have a successful return.
+
+Write Vₖ, for k > 0, for the set of closed classes Y I where Y is closed and fᵏ(Y f) = Y f at **every closed** f. Put V = V₁. Each Vₖ is included in N by §115. We do not require a procedure recognizing Vₖ or a witness Y in any of the tests below.
+
+Use the second invariant of [Open invariants §1](open-invariants.md#1-two-exact-invariants). For a closed normal term c put
+
+    A = λq.q (λr s.r s),          R = A c,
+    D = λd a t.d d a (a c t),     P_c(x) = D D A x.                        (351)
+
+Any chosen R is possible up to β. Replace each application u v of R recursively by j u′ v′ for one fresh j and abstract j. Multiple normal spellings of the code for the same operator are allowed. The spelling c forms part of P_c.
+
+Recall that every reduct continues to a literal P_c(x′) with x′ = Rⁱ x for some i ≥ 0. A turn opening D D, consuming A and x and developing inside x gives cofinal stages by the [parallel argument](open-invariants.md#1-two-exact-invariants). In particular
+
+    P_c(x) = P_e(y)    iff    c and e coincide and Rⁱ x = Rʲ y for some i,j.  (352)
+
+Here and below coincidence of normal forms allows α. One can read the code across a conversion by [survival of a long push](long-arguments.md#1-a-configuration-preserved-by-conversion). In round i, counting from zero, the three pushes at levels zero, one and two have respective lengths i+6, i+4 and i+2. The last one has operator and operand both D after inlining. A sufficiently late such push survives on the other side at that same level, so the normal drivers coincide. The oldest pending argument is the state on each side, giving the meeting. Unfolding proves the converse.
+
+**Exact test.**
+
+    P_c(x) ∈ Vₖ     iff     R^(m+k) x = Rᵐ x for some m ≥ 0.              (353)
+
+Also P_c(x) belongs to N iff the orbit of x eventually repeats. For sufficiency use
+
+    D_f = λd a t.f (d d a (a c t)),          Y f = D_f D_f A x.
+
+One application of f is printed per step. As in (347), a k-return after m steps suffices even at the initial value. At I the identity redex under each driver disappears.
+
+For necessity in N use the level-zero pushes in §115. For Vₖ repeat §116.1 and take the common reduct there forward to a literal (351). At each surviving level-zero push the left and right children, and hence the state, agree up to β with their originals. The analogue of (350) is unchanged. Between successive level-zero pushes the new run has two more pushes, i lookups of d and three binders. At i ≥ 2 the first lookup uses the operator d in the second driver. The following i−2 use its operand d. The last uses the operand d in the first driver. The variable a is only saved, never dispatched. The fixed extra positions can change the constant in (350). The same nonnegative affine count and the pairs at distance k force a positive return gap dividing k. This gives (353).
+
+For k = 1, given only a spelling of P_c(x) in V, positive search finds the **unique** normal c and the **unique class** u with
+
+    R u = u,                     P_c(x) = P_c(u).                       (354)
+
+Search for a normal code, closed u and proofs of both equations. Use (353) for termination and (352) for uniqueness. The recovered operator is A c itself. This procedure works on names. It makes no claim of a closed decoder.
+
+### 117.1 Precisely which bits on solutions are recovered?
+
+On the union of the images (351) intersected with V we can therefore use any classifier ℓ on the full promise P by reading ℓ(A c,u). This needs no assumption about fixed counts. A classifier only on S(R) suffices if the operator is fixed in advance. Reading an arbitrary classifier on that union in the reverse direction using the syntactic code c of g could distinguish β-equivalent spellings of g.
+
+For an exact converse use the union of the images (346) intersected with V. By (348) every member is Z_g(u) for some fixed u of g. The [change of operator calculation](open-invariants.md#1-two-exact-invariants) and §115.1 give, on such representatives,
+
+    Z_g(u) = Z_h(v)    iff    λx.g x = λx.h x and u = v.                 (355)
+
+Thus a bit on P, restricted to operators admitting a binder, extends by searching for g,u and reading ℓ(λx.g x,u). Conversely pull back any bit on this union along Z. It gives a bit on all of P. For operators exposing a binder one recovers the original label by β under λx. This identifies exactly the possible restrictions to that subdomain. Use no η-step at operators without a binder. The new bit there sees only the applied operator.
+
+Every computable bit total and β-invariant on P is constant on (I,x) by §115. Consequently even extending the bit of (355) to that row would preclude a separation. The bit constructed here only has to run on the indicated subset. Merely knowing the outputs there are genuine values of choices does not supply this extension.
+
+## 118. What a finite part of the input forces
+
+A finite display of a closed term t specifies finitely many head normal forms in its ordinary Böhm tree, with their ancestors. At each node give the leading binders, head variable including its binder and exact number of arguments. Leave all unqueried subtrees as holes. The root itself may be a hole. We never require a negative observation of divergence. By [the finite query calculation](hidden-changes.md#1-what-a-normal-target-can-inspect), one template T(w) describes the display. At each hole take the appropriate projection of w and apply it to the local bound variables. Fillings are closed tuples of abstractions over those variables. The construction also works at an empty list of holes. If a display is extended, write the new template as T(J(w)) up to open β, with J a closed map supplying the finitely many refined hole bodies. This includes filling a hole by an unchanged hole.
+
+### 118.1 Getting an open output from a single input
+
+Suppose H(t) = P_c(x). Assume that for **some** finite display T of t the weak head run of H(T(w)) with w free diverges, never dispatching w. Then for a finite extension T′ and an expression C we have
+
+    H(T′(z)) = P_c(C(z))             with z free.                        (356)
+
+Fill the first display for t. Transfer a sufficiently long level-two push from P_c(x) to this spelling of H(t) as in §117. At that push in the open computation read the two children and both pending arguments by inlining finite environments. The calculation up to that push is common to all fillings since w has not been queried. It gives an open reduction to
+
+    E₁(w) E₂(w) E₃(w) E₄(w).
+
+At the given filling the first three entries reduce respectively to D, D, A by normality and confluence. Keep a finite extension sufficient for those three normalizations, with its holes still free. Indeed the given tuple of hole bodies was obtained by abstracting the original children over their local names. Queries of their head forms are exactly finite refinements inside those children, with the abstracted names again available as local names. This is the [normal target argument](solution-streams.md#2-a-finite-observation-that-fixes-an-entire-output) applied separately to the three entries. Retain the fourth as the expression C. It need not normalize. This proves (356). Once found, (356) persists under any finite extension by substitution, including when the new parameter feeds multiple old holes.
+
+For example if H(y) is in N for all closed y, the empty display works for the hypothesis. At a free variable the run cannot expose a binder. It cannot ask for the variable, since filling by Ω I gives a permanent push. Here Ω = (λu.u u)(λu.u u). This also works if one knows just H(Ω I) ∈ N. Both conclusions use the absence of permanent frames proved in §115.
+
+### 118.2 A consequence for all-input returns
+
+Let H(y) ∈ V for every closed y. Require just H(t) = P_c(x) at one closed t. If S(R) is finite, there is a finite display of t on **all** of whose fillings H has the single class H(t). Indeed use (356). On every filling (354) recovers a fixed point, up to β, and one can give it a label by comparison with the finite list. This is total and invariant on the unrestricted parameter z, hence constant by [precompleteness](marked-answers.md#2-what-a-classifier-can-see). Now use (352). With only a classifier on S(R) its label is constant. There is no requirement of one choice Y for all the different y. There is no conclusion about equality to H(t) with the holes free.
+
+In particular an unsolvable t gives constancy on the whole domain in the finite case. If t is periodic for G and S(G) is finite, the [depth theorem](visible-recursion.md#1-two-tests-for-infinity) places every sufficiently late image of G in the display, by the finitely many positive queries. Thus here one hit fixes H on the whole image of a power.
+
+The conclusion can be local. Put R = K I, where K u = λv.u. Use c(y) = λj.j (λv.K I) y and put H(y) = P_{c(y)}(I) by the literal expression (351), also for nonnormal c(y). Each A c(y) reduces to R. The construction of Y after (353) still proves H(y) ∈ V. At I and λx.x x the codes are normal and different, so the two outputs differ by (352) despite the singleton S(R). Conversely take R = I with a fixed normal code. H(y) = P_c(y) takes every input into V and is injective, including on the unsolvables. Dropping finiteness matters.
+
+## 119. A single test in the whole common Böhm tree
+
+We remove the assumption about all inputs made in §118.2. The problem is that H may read its input to unbounded depth. A finite observation preserving just its three normal fields then has no evident starting point. A simultaneous wait will force a finite observation **only at successes in N**.
+
+Let a,b be closed terms with the same ordinary Böhm tree. Fix any computably enumerable list of conditions of the following kind. Give a positive test Q on m closed terms and an m-tuple d of entries from a,b at which Q is false. Positive means computably enumerable on syntax and invariant under β in its arguments. The algorithms need not decide the falsity at d. One can use any finite m ≥ 1, varying with the condition.
+
+There is a total computable map u ↦ z(u) on closed texts, respecting β, with three properties.
+
+1. Every z(u) has the ordinary Böhm tree of a.
+2. For each listed condition,
+
+       Q(z(u₁),…,z(uₘ))    implies    uᵢ = uⱼ for some i,j with dᵢ ≠ dⱼ.  (357)
+
+   In particular a one-input test is always false there.
+3. For any closed H of arity m ≥ 1, any normal code c and any tuple d from a,b, if
+
+       H(d) = P_c(x),                 H(z(u₁),…,z(uₘ)) ∈ N,             (358)
+
+   then on a single finite display T of a, for **independent** wᵢ and one expression C,
+
+       H(T(w₁),…,T(wₘ)) = P_c(C(w₁,…,wₘ))              openly.          (359)
+
+   This T is realized at each z(u) and at a,b up to β. Labels uᵢ need not be distinct. No search for a proof of universality of H is used. The test in (358) concerns just one input tuple in each premise.
+
+Use literal choices of endpoint indices in (357). In the nontrivial applications a ≠ b. If the two classes coincide, all the z can simply be that class for (357), but doing so may fail (359). Instead treat the two indices as identical throughout when a = b, choosing one representative nonuniformly.
+
+### 119.1 Construction
+
+Use the [waiting programs with specified failure](binder-return.md#a-waiting-program-with-a-specified-failure-path). A closed slot s(r,i) reads the finite schedule through stage i for the name r, returning the closed term specified there up to β. On permanent wait it is a zero. We actually use
+
+    w(r,i) = s(r,i) I.
+
+To return V command s to return K V. On a permanent wait w has an extra **permanent push**, even if no other arguments are supplied. The numerical recursion theorem supplies the actual texts at all indices. Testing a certificate about those texts does not run a slot.
+
+Start with the empty display T₀(t) = t. Let z(u) be w(u,0). At each successful stage enlarge the current finite display Tᵢ to another one Tᵢ₊₁ with
+
+    Tᵢ₊₁(t) = Tᵢ(Jᵢ(t))
+
+openly, keeping finite witnesses as in §118. In every enlargement also include the next bounded batch of observed nodes of a. Expose these by fair head computations starting at the root, visiting arguments under the fresh local names. There is no time limit on achieving a specified observed finite display at b. Every such display from a is witnessed there too by equality of the trees. Combining displays uses the union of their queries. Any extension selected by proofs below must be a witnessed display, never a guess about a divergent subtree.
+
+At stage i merge labels for β-proofs seen through stage i, always retaining the least name. Merge only a finite set, leaving other names as singletons. Write rᵢ(u) for the representative after those merges. The ordinary command for w(u,i) is
+
+    Jᵢ(w(rᵢ(u),i+1)).
+
+All computations at that stage are shared and finite except possibly the search specified below. On reaching stage i the preceding commands ensure
+
+    z(u) = Tᵢ(w(rᵢ₋₁(u),i))                                             (360)
+
+with r₋₁(u) = u. This needs no assumption on the current wait. Even on a permanent wait (360) holds.
+
+Schedule the following two tests fairly, one finite certificate per stage. Failed certificate checks leave only the ordinary command. Certificates are checked by bounded computations on literal texts, including the enumeration of the condition. The two tests each have a different reason why they cannot prevent progress.
+
+* Given a certified instance on the left of (357), check whether different assigned endpoints have already merged. If so do nothing extra. Otherwise **stop the schedule** and at this stage supply the hole tuples for the indicated endpoints to their respective groups. Supply a default tuple for each other group. All fillings are finite closed texts obtained by head calculation at the endpoints. By (360) the tested terms are now the assigned tuple d up to β. That contradicts the positive test. Thus this stop never occurs. This reasoning does not assume that any two currently separate groups will remain unequal.
+* Given a certified instance of (358), require a finite extension of Tᵢ and an open proof (359) there before releasing **any** command at stage i. Search by enumeration of observed finite extensions, expressions and conversions. The certificate for N includes a spelling and a negative E result as in §115. The search for (359) itself makes no use of a negative test.
+
+Suppose a first such search waits forever. All w(r,i) are then zeros with a permanent push. Run H(Tᵢ(y₁),…,Tᵢ(yₘ)) at fresh independent names. It cannot display a binder by the first premise of (358) and the actual fillings d. If it asks for a name, filling as in (360) enters that permanently waiting w. Its own push of I is never popped, even when two entries use the same wait. By §115 this contradicts the other premise of (358). The open run therefore diverges without asking for a name. Apply §118.1 to the tuple, taking the union of the required finite queries on all the copies of the common tree. This gives exactly the finite proof sought. It remains valid on including the next bounded batch of observations. Hence no first failure is possible.
+
+All commands are ordinary. Equal input names eventually merge and (360) gives equal outputs by finite unfolding. Every instance in (357) requires a merger as asserted. Every proof of (358) can be scheduled, with an open proof found as required. All positive observations of a hold at every output. To see that **no extra** head form appears, consider a first missing node of a. A finite prefix of equations (360) alone would not establish absence there. We justify it next.
+
+### 119.2 Keeping exactly the tree
+
+Interleave a third type of stage from the start. For any certified positive finite head display at z(u), wait until that same display has been witnessed at a. If this is the first failed search, (360) fills each remaining hole by a projection from an application of a zero, possibly applied further to local names. It is unsolvable, even with the local names free. Thus the ordinary Böhm tree of (360) is exactly the finite display Tᵢ with bottom at all the holes. Every certified node there has already been witnessed at a. This again contradicts failure. The proof of §119.1 with this third test therefore gives assertion 1 as well. It makes no inference from having all finite *positive* observations of a to having no others.
+
+Both this and the second test need a computable enumeration of successful observations. Divergence itself is never certified by a search. Nor is the given common tree assumed decidable. All required term production and finite syntactic tests are computable with the two original texts as constants.
+
+**Independent route for Vₖ.** In place of N the argument works with any computably enumerable β-invariant set of zeros with no permanent push. To cover every Vₖ it suffices to enumerate values Y I for closed Y passing the two positive [repetition tests](closed-choices.md#2-why-the-tests-can-be-repeated) at Ω and Ω Ω, allowing any positive periods, and close under β. The calculation there supplies successive visits to a free f, each with just one operand. At I every segment leading to this dispatch is finite. The dispatch pops the last frame and continues in the operand with empty stack. This repeats forever. These properties persist under β by [replay](divergent-cost.md#1-the-machine-and-its-observations). Thus the use of (359) for Vₖ does not need the clock bound (342) or the identification of N in §117. It still needs the exact test (353) to infer a return of the correct period.
+
+A [temporary Lean test](../reviews/universal-dec20.md#targeted-lean-questions) verified the exclusion of a binder or an application with zero operator in **every** convertible spelling, given the repeated weak head paths to I with one operand and continuation at that operand. It does not supply the paths or verify the construction of z.
+
+The same construction works for a fixed finite number of anchors of the same tree. The arity m and the observers may all vary **after** z is constructed. In particular, with a ≠ b we can put equality of two inputs on the list for (a,b). Then z induces an injection of all closed β-classes. It is a procedure on names. We have not compiled it into one closed λ-term.
+
+## 120. What forces a third fixed answer
+
+Here are two forms of the result. Neither assumes an algorithm giving V-membership. We keep a,b with the same ordinary Böhm tree as in §119. The source terms need not be solutions of the target operator.
+
+### 120.1 A common omission for classified outputs
+
+Fix a partial computable classifier ℓ total and β-invariant on P. There is one map z as above working simultaneously for all choices of m,H,c and all tuples d,e of the anchors. Put R = A c and require
+
+    H(d) = P_c(p),       H(e) = P_c(q),       R p = p,      R q = q,
+    ℓ(R,p) ≠ ℓ(R,q).                                                     (361)
+
+Then for every tuple U = (z(u₁),…,z(uₘ)) with uᵢ = uⱼ implying both dᵢ = dⱼ and eᵢ = eⱼ,
+
+    H(U) ∉ V.                                                             (362)
+
+For a single R one can instead take a classifier on S(R) alone and allow all c with A c = R. This includes the classifier from a **finite exhaustive list**, by racing conversions to its members. The list is not turned into a test at other operators.
+
+To prove this, enumerate H,c,d,p and proofs at d as in (361), omitting e,q. With assigned tuple d list the test
+
+    ∃ v,     H(U) = P_c(v),      R v = v,      ℓ(R,v) ≠ ℓ(R,p).
+
+This is positive, and false at d by (352). In the single-operator version include the proof A c = R. If H(U) is in V, it is in N, so (359) applies. Thus H(U) is in this very image and (354) supplies v. The consistency of the endpoint assignments for equal labels makes (357) give the label at d and likewise at e, a contradiction. There is no restriction on the tuple U for constant d and constant e, in particular for a unary observer.
+
+There is an exact dichotomy. Either H(U) is outside N, in which case it misses every Vₖ, or
+
+    { k > 0 | H(U) ∈ Vₖ } = { d, 2d, 3d, … }       for some integer d ≥ 2.  (362a)
+
+Indeed apply (359) from the N hit. By §117 the state eventually repeats. Take its least positive eventual period d. Past the maximum of two entry times the difference of two unequal positive periods is again a period up to sign, so (353) gives the claimed set. By (362) we have d > 1. In particular choices with a set of exponents of gcd one cannot give the same H(U), even with no requirement that they agree elsewhere.
+
+One endpoint with a known code is enough to propagate the representation. If H(d) = P_c(p) and H(U) ∈ N, (359) puts the outputs at **every** tuple with this tree into the P_c image, including H(e). Thus under finiteness of S(R) we can weaken the two endpoint requirements to H(d) in the P_c image and distinct H(d),H(e) in V. On a proposed N hit, (354) recovers two different fixed classes. The simultaneous exclusion and dichotomy above then apply.
+
+### 120.2 Infinitely many actual fixed answers without a classifier
+
+Fix one closed R and two distinct R-fixed classes p,q. Suppose
+
+> For every t with the common ordinary Böhm tree of a,b, there are closed H and normal c with A c = R, H(a) = P_c(p), H(b) = P_c(q) and H(t) ∈ V.        (363)
+
+Then there is a **computable sequence of pairwise distinct R-fixed classes**. Even H and c can vary with t. There is no restriction on the action of H on other inputs or on which choice gives H(t).
+
+In §119 use the following one positive test on two inputs l,r, assigning a,b. Search for H,K,c,e,v with A c = A e = R, c,e normal and
+
+    H(a) = P_c(p),        K(b) = P_e(q),        R v = v,
+    H(l) = P_c(v),        K(r) = P_e(v).
+
+At a,b this would force p = v = q, by (352) on each side separately. Hence a success at z(u),z(w) implies u = w. These conditions are existential searches, including the two closed observers. For each u, (363) gives a witness H at z(u). By (358)–(359) at a it is a coded value, and (354) then supplies a fixed v. So the following positive search terminates on every u. Find H,c,v with
+
+    A c = R,        H(a) = P_c(p),         H(b) = P_c(q),
+    R v = v,        H(z(u)) = P_c(v).                                    (364)
+
+Every answer at one input differs from every answer at a β-unequal input. Use the Church numerals to obtain the sequence. In particular among the first three answers at least one lies outside {p,q}. The searches do not necessarily identify which one, and the selected v need not respect β as a function of u when H may vary. If H,c are fixed throughout (363), (352) makes (364) unique for those H,c and yields a computable β-respecting injection.
+
+The proof actually gives a dichotomy for the particular z constructed using R,p,q. Either one of its values defeats **all** the proposed choices of H,c in (363), or the sequence is obtained. The second conclusion only needs (363) on these z values. An eventual success at any time with H replaced by H ∘ Gⁿ suffices if G fixes a,b. Neither the time, nor H, nor c has to be common. A successful return need never occur again.
+
+### 120.3 Application to the two-class question
+
+Take a,b two proposed solutions of F, and p = a, q = b, R = F. Different ordinary trees already imply infinity by [the depth theorem](visible-recursion.md#1-two-tests-for-infinity). In the hard case (363) would give infinitely many solutions too. Under exact exhaustion, §120.1 at the single F instead gives an entire family of inputs in that very tree which fail the test simultaneously. If there is a separating bit on P, its one family applies across all operators and all separated outputs in (361). These two uses of a classifier have different domains.
+
+Taking H = P_c alone asks for eventual fixedness of the input under F by (353). Taking H arbitrary in (363) permits a distinct observer for every input and only asks for a choice value at I. In particular one need not first exhibit a decoder at the unknown input. On the other hand, a period-two state in §116.3 still only gives a V₂ witness here. The identity fixes that answer, just as it fixes every closed term. Neither fact witnesses V. Conversely R = I and H = P_c for its normal code give (363) for any two distinct anchors of one tree with p = a, q = b. In this control (364) recovers precisely z(u). The two-class argument still needs a reason for a success on each test input. No coverage statement of this kind follows in this proof from a list of the actual solutions.
