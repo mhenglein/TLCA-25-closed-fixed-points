@@ -39,6 +39,7 @@
 - [Late intervals](notes/resolution/late-intervals.md) shrink forwards. One contraction in a recursive function can lose arbitrarily many at arbitrarily late positions. The [degree bound](notes/resolution/split-degree.md) on lost groups fails for projected steps.
 
 - The [clean path bound](notes/resolution/closed-sources.md) excludes bounded registers for an inspecting counter. [Exposure meetings](notes/resolution/crossing-exposures.md) are necessary at arbitrarily late cuts and can occur at every cut.
+- [History readings](notes/resolution/history-orbits.md) bound an inspecting counter under one-way determination. Actual intersections can have arbitrarily large middle rank between two zero ranks.
 - [Parameter rates](notes/resolution/parameter-rate.md) rule out charging a stationary specialization afresh on each unfolding. A moving normal parameter can cost every solution the same unbounded rate.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
