@@ -24,6 +24,9 @@
 - Attainable sizes `1` and `aleph_0` are verified; any `F` with a closed `beta`-normal fixed point falls under the published normal-point case ([research/problem.md](research/problem.md)).
 - **Killed canyon (do not extend further without a global closure):** `A118-A145` slot-return / tagged-call micro-variants generated 143 approaches, 29 mini-papers, and a 690-line log with only 3 computational experiments and no global closure.
 
+- A repeated comparison can realize every finite word of result and operand transmissions inside one datum. A missing word anywhere cannot prove separation. See [history test](notes/resolution/history-test.md).
+- [Fresh frame test](notes/resolution/fresh-scopes.md) gives one proof traversing arbitrarily many fresh binders and then doing arbitrarily much linked work in the compulsory output.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
