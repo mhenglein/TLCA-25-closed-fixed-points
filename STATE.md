@@ -27,6 +27,8 @@
 - A repeated comparison can realize every finite word of result and operand transmissions inside one datum. A missing word anywhere cannot prove separation. See [history test](notes/resolution/history-test.md).
 - [Fresh frame test](notes/resolution/fresh-scopes.md) gives one proof traversing arbitrarily many fresh binders and then doing arbitrarily much linked work in the compulsory output.
 
+- [Open axes](notes/resolution/open-axis-check.md) at one centre do not justify moving the centre. [Open beta stages](notes/resolution/beta-stages.md) already give all conversion at a finite stage.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
