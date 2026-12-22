@@ -28,6 +28,7 @@
 - [Fresh frame test](notes/resolution/fresh-scopes.md) gives one proof traversing arbitrarily many fresh binders and then doing arbitrarily much linked work in the compulsory output.
 
 - [Open axes](notes/resolution/open-axis-check.md) at one centre do not justify moving the centre. [Open beta stages](notes/resolution/beta-stages.md) already give all conversion at a finite stage.
+- [Stopping on merger](notes/resolution/stopping-test.md) leaves a special entry costing the whole delay. [A synchronized counter](notes/resolution/whole-input.md) bounds one comparison, yet one repeated proof advances it without bound.
 
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
