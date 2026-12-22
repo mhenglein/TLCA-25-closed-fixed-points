@@ -32,6 +32,8 @@
 
 - [Checked index](notes/resolution/checked-index.md) has absolute pulse times. Blocking a test in every prefix of approvals [leaves an injection](notes/resolution/charge-obstruction.md) even with no rate bound.
 
+- [Pulse origins](notes/resolution/pulse-origins.md) are rigid through one parallel development. Two serial steps allow every index at the second pulse.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
