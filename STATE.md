@@ -38,6 +38,7 @@
 
 - [Late intervals](notes/resolution/late-intervals.md) shrink forwards. One contraction in a recursive function can lose arbitrarily many at arbitrarily late positions. The [degree bound](notes/resolution/split-degree.md) on lost groups fails for projected steps.
 
+- The [clean path bound](notes/resolution/closed-sources.md) excludes bounded registers for an inspecting counter. [Exposure meetings](notes/resolution/crossing-exposures.md) are necessary at arbitrarily late cuts and can occur at every cut.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
