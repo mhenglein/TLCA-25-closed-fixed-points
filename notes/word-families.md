@@ -17,7 +17,7 @@ Four derived word processes through size 14 had no argument at every level. [der
 - **Theorem A4 (§2).** For every n, the tree of words of A4 at level n is finite. So Fⁿ w has a normal form for every n, and Lemma O gives A4 infinitely many closed fixed classes. The six families are the runs of K Dk, falling and rising, the staircases, the runs of Gk, the letters Dk_a and the empty word.
 - **Theorems L1 and L2 (§3, §4).** For n ≥ 3, the trees are exactly the n + 8 and n + 11 words listed. So Fⁿ w has a normal form for every n. Neither has NEED, so Lemma O gives them no classes.
 - **The order.** In L2, every edge between family words falls in the multiset order Gk < Gv < Dv < Dk. That answers the next question of [letter-multisets §8](letter-multisets.md#8-implications-and-next-question). In A4 and L1, some edges put letters in. Their ranks use where the letters sit: the level where a run of Dk meets a run of Gk.
-- **The count.** Of the 704 derived processes with NEED through size 14, 693 are now closed at every level. Of all 1,034, 1,016 are. 17 have a word that reaches itself or grows past 1,000 letters. One is open: λx y z.y (λu.y) (x (x (λu.z))), with NEED (§5). All 70 passing processes of [passing-processes](passing-processes.md) are closed at every level.
+- **The count.** Of the 704 derived processes with NEED through size 14, 693 are now closed at every level. Of all 1,034, 1,016 are. 17 have a word that reaches itself or grows past 1,000 letters. One is open: λx y z.y (λu.y) (x (x (λu.z))), with NEED (§5). All 70 passing processes of [passing-processes](passing-processes.md) are closed at every level. *(22 December 2026, #179: [last-process](last-process.md) closes it at every level with a weight on words. So 694 of the 704 with NEED, and 1,017 of the 1,034, are closed at every level, and none is open.)*
 
 ## 1. The reading
 
@@ -285,6 +285,8 @@ Each Dk_k takes one word and pushes two, so the stack grows along a word. A late
 
 From n = 6 on, the ratio of each tree to the one before is 2.9, 4.6, 6.6 and 8.6. It grows by about 2 at each step, so no short list of families is in sight. A scratch run at n = 10 finds 290,968 words, a ratio of 10.4, still with no word that reaches itself. It uses about 1 GB.
 
+*(22 December 2026, #179: [last-process](last-process.md) shows that the tree is finite for every n. A map drops the letter K, and a weight that depends on the letters after each letter falls along every edge.)*
+
 ## 6. Validation
 
 `python3 -B experiments/small-census/wordfamilies.py` prints `6 of 6 checks PASS`, in about a second.
@@ -307,7 +309,7 @@ The clean-clone run is recorded in the result comment on #178. It covers this sc
 
 - **The families of A4 (scratch).** The scratch check of the six families passed on its first run. It covered the children, the rank, and the words reached for n ≤ 15. No lemma needed repair.
 - **A typing of §5 in System F (by hand, inconclusive).** With w of type ∀α.α, F w and F² w have types in which y takes the type ∀X. X → μ → ρ. That type lets y take λu.y. The same scheme fails for F³ w. There, the argument G₂ (λu.z) has a type whose first argument is not a bare variable, so it cannot take the type ∀X. X → … that y needs. Other schemes are not tried.
-- **Not tried.** A rank for §5 that is not a simplification order, and families with more than two parameters.
+- **Not tried.** A rank for §5 that is not a simplification order, and families with more than two parameters. *(22 December 2026: [last-process](last-process.md) gives such a rank for §5, a weight that depends on the letters after each letter.)*
 
 ## 8. Limits
 
@@ -321,11 +323,11 @@ The clean-clone run is recorded in the result comment on #178. It covers this sc
 ## 9. Implications and next question
 
 - **What #178 asked.** The next question of [derived-corpus §9](derived-corpus.md#9-implications-and-next-question) has a yes answer. The words reached from the root of A4 have a description with n as a parameter, and the tree is finite for every n. The same holds for the two that #177 leaves.
-- **The count.** Through size 14, 693 of the 704 derived processes with NEED are closed at every level. So Lemma O gives each of them infinitely many closed fixed classes. #171 already settles them all, so this is a second route. Of the 1,034 derived processes, 1,016 are closed at every level. 17 have a word that reaches itself or grows past 1,000 letters for some n ≤ 5, and one is open.
+- **The count.** Through size 14, 693 of the 704 derived processes with NEED are closed at every level. So Lemma O gives each of them infinitely many closed fixed classes. #171 already settles them all, so this is a second route. Of the 1,034 derived processes, 1,016 are closed at every level. 17 have a word that reaches itself or grows past 1,000 letters for some n ≤ 5, and one is open. *(22 December 2026: with [last-process](last-process.md), 694 of the 704 and 1,017 of the 1,034, and none is open.)*
 - **Families and orders.** An order on letters cannot see where the letters sit. The ranks here can: the level where a run of Dk meets a run of Gk. A list of families needs the words reached to have short forms, so it suits trees that grow slowly. A4's grow quadratically, and those of L1 and L2 linearly.
-- **What it leaves.** One derived process through size 14 has no argument at every level: λx y z.y (λu.y) (x (x (λu.z))), with NEED. Its trees grow too fast for a short list of families.
+- **What it leaves.** One derived process through size 14 has no argument at every level: λx y z.y (λu.y) (x (x (λu.z))), with NEED. Its trees grow too fast for a short list of families. *(22 December 2026: [last-process](last-process.md) closes it with a weight instead.)*
 
-**Next question:** is the tree of words of λx y z.y (λu.y) (x (x (λu.z))) finite for every n? It is for n ≤ 9, with 2, 5, 10, 16, 37, 108, 493, 3,239 and 27,934 words.
+**Next question:** is the tree of words of λx y z.y (λu.y) (x (x (λu.z))) finite for every n? It is for n ≤ 9, with 2, 5, 10, 16, 37, 108, 493, 3,239 and 27,934 words. *(22 December 2026: yes, for every n, by [last-process §5](last-process.md#5-the-theorem).)*
 
 ## Commands
 

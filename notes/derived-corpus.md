@@ -30,7 +30,7 @@
   - the 4 chain processes of [passing-processes](passing-processes.md);
   - 1 by the chain of §4.
 
-  Of the other 12, 10 have a word that reaches itself or grows past 1,000 letters. The last 2 are open: λx y z.y y (λu.x (x (λv.z))) and λx y z.y (λu.y) (x (x (λu.z))). *(Later that day, #178: [word-families](word-families.md) closes the first by families of words. So 693 of the 704 are closed at every level, and λx y z.y (λu.y) (x (x (λu.z))) is the one left open.)*
+  Of the other 12, 10 have a word that reaches itself or grows past 1,000 letters. The last 2 are open: λx y z.y y (λu.x (x (λv.z))) and λx y z.y (λu.y) (x (x (λu.z))). *(Later that day, #178: [word-families](word-families.md) closes the first by families of words. So 693 of the 704 are closed at every level, and λx y z.y (λu.y) (x (x (λu.z))) is the one left open.)* *(22 December 2026, #179: [last-process](last-process.md) closes that one too. So 694 of the 704 are closed at every level, and none is open.)*
 
 ## 1. Lemma H
 
@@ -123,6 +123,8 @@ Such a child keeps every letter of its parent, in order, and has more. So no ord
 
 *(Later that day, #178: [word-families](word-families.md) lists the words reached in the first of the two, and in both that #177 leaves, by families with the levels as parameters. That closes all three at every level. The second of the two stays open.)*
 
+*(22 December 2026, #179: [last-process](last-process.md) closes the second as well, with a weight that depends on the letters after each letter. There the edge Dk1 Dk2 Dk1 Dk0 → Dk1 Dk0 K Gk1 Dk2 Dk1 Dk0 above goes from rank (2, 9) to (2, 8).)*
+
 ## 6. Validation
 
 `python3 -B experiments/small-census/wordcorpus.py` prints `5 of 5 checks PASS`, in about three minutes on a loaded machine.
@@ -159,9 +161,9 @@ The clean-clone run is recorded in the result comment on #178. It covers this sc
 ## 9. Implications and next question
 
 - **What #178 asked.** H1 holds. With case (iv), the conditions close 82 of the 85, and they refuse all 17 whose trees are infinite or unknown. H2 holds, in both of its forms. Of the 3 refused with NEED, one has a tree with an explicit description (§4). The other two need an order that is not a simplification order (§5).
-- **The count.** Of the 704 derived processes with NEED through size 14, 692 are closed at every level, so Lemma O gives each of them infinitely many closed fixed classes. #171 already settles them all, so this is a second route. *(Later that day: 693, with [word-families](word-families.md).)*
+- **The count.** Of the 704 derived processes with NEED through size 14, 692 are closed at every level, so Lemma O gives each of them infinitely many closed fixed classes. #171 already settles them all, so this is a second route. *(Later that day: 693, with [word-families](word-families.md).)* *(22 December 2026: 694, with [last-process](last-process.md).)*
 - **Beyond the corpus.** The conditions read the rules and the root words only. So they apply at any size, to any operator that `wordproc.py` derives. Lemma H needs no invariants, so it applies where the invariants do not close.
-- **What it leaves.** Four derived processes have no argument at every level: the two of §5, both with NEED, and the two of #177, without NEED. *(Later that day: [word-families](word-families.md) closes three of the four, and leaves λx y z.y (λu.y) (x (x (λu.z))).)*
+- **What it leaves.** Four derived processes have no argument at every level: the two of §5, both with NEED, and the two of #177, without NEED. *(Later that day: [word-families](word-families.md) closes three of the four, and leaves λx y z.y (λu.y) (x (x (λu.z))).)* *(22 December 2026: [last-process](last-process.md) closes the fourth.)*
 
 **Next question:** is there a description of the words reached from the root of λx y z.y y (λu.x (x (λv.z))), with n as a parameter, that shows the tree is finite for every n? Its trees grow by 3, 5, 7, 9, 12, 15, 18 and 21 words for n = 2 to 9. *(Later that day: yes, by [word-families §2](word-families.md#2-a4).)*
 
