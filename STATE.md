@@ -36,7 +36,7 @@
 
 - [Signed counts](notes/resolution/signed-tests.md) fail at a recursive insertion. A separating additive bit would need infinitely many effects within spellings of a single projection.
 
-- [Late intervals](notes/resolution/late-intervals.md) shrink forwards. One contraction in a recursive function can lose arbitrarily many at arbitrarily late positions.
+- [Late intervals](notes/resolution/late-intervals.md) shrink forwards. One contraction in a recursive function can lose arbitrarily many at arbitrarily late positions. The [degree bound](notes/resolution/split-degree.md) on lost groups fails for projected steps.
 
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
