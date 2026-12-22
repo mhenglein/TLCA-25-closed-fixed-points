@@ -59143,6 +59143,86 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.ZAddress.infiniteI",
+      "module": "FrontierResearch.ZAddress",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ZAddress.appliedI",
+      "module": "FrontierResearch.ZAddress",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ZAddress.exampleInfinite",
+      "module": "FrontierResearch.ZAddress",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ZAddress.exampleOutsideC009",
+      "module": "FrontierResearch.ZAddress",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ZAddress.protectedInjective",
+      "module": "FrontierResearch.ZAddress",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Relay.infiniteR",
+      "module": "FrontierResearch.Relay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Relay.loopRelays",
+      "module": "FrontierResearch.Relay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Relay.relayInfinite",
+      "module": "FrontierResearch.Relay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Relay.relayOutsideC009",
+      "module": "FrontierResearch.Relay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Relay.relayOutsideZAddress",
+      "module": "FrontierResearch.Relay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
