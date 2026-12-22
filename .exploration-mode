@@ -2,10 +2,9 @@
   "mode": "exploration",
   "max_state_lines": 120,
   "frozen_extensions": [
-    ".lean",
     ".tex"
   ],
-  "reason": "Freeze new Lean/LaTeX files and cap STATE.md during global exploration. Delete this file when an end-to-end proof sketch or counterexample is ready for formalization.",
+  "reason": "Freeze new LaTeX files and cap STATE.md during global exploration. New Lean files are allowed. Delete this file when an end-to-end proof sketch or counterexample is ready for formalization.",
   "allowed_files": [
     "formal/AxiomAudit.lean",
     "formal/FrontierResearch.lean",

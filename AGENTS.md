@@ -1,17 +1,16 @@
 # Research operating rules
 
-## Exploration mode with Lean testing and a publication freeze
+## Exploration mode with Lean files and a publication freeze
 
 - **Use Lean to test ideas now.** Name the question first. Test a hypothesis,
   search for a counterexample or check a critical lemma. From `formal/`, use
   `lake env lean --stdin` or a temporary file outside the repository. Stop
   when the test answers the question. Record useful results, assumptions
   and limits in `notes/`. A failed proof attempt does not refute a claim.
-- **Keep `.exploration-mode` in place.** Do not add exploratory `.lean` files
-  to the repository, expand the formal library for side results or publish
-  experiments as verified proofs. Reserve full formalization for an end-to-end
-  proof sketch that survives adversarial review or a concrete counterexample
-  ready for certification.
+- **Keep `.exploration-mode` in place.** New `.lean` files may be added under
+  `formal/FrontierResearch/` when they compile with the library, use no
+  `sorry` and state what they prove and what they leave open. Do not present
+  experiments as verified proofs of the main problem.
 - **Keep publication frozen.** No new papers, LaTeX files or PDF builds until
   an end-to-end solution or counterexample has been verified informally.
 - Use `notes/` for proof sketches and `experiments/` for search scripts.

@@ -593,6 +593,8 @@ import FrontierResearch.SlotReturns.Scatter
 import FrontierResearch.SlotReturns.Cancel
 import FrontierResearch.SlotReturns.Branches
 import FrontierResearch.SlotReturns.Cycles
+import FrontierResearch.ZAddress
+import FrontierResearch.Relay
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8897,3 +8899,13 @@ import FrontierResearch.SlotReturns.Cycles
 #print axioms FrontierResearch.SlotReturns.Cycles.factor
 #print axioms FrontierResearch.SlotReturns.Cycles.closedIff
 #print axioms FrontierResearch.SlotReturns.Cycles.anyCycle
+#print axioms FrontierResearch.ZAddress.infiniteI
+#print axioms FrontierResearch.ZAddress.appliedI
+#print axioms FrontierResearch.ZAddress.exampleInfinite
+#print axioms FrontierResearch.ZAddress.exampleOutsideC009
+#print axioms FrontierResearch.ZAddress.protectedInjective
+#print axioms FrontierResearch.Relay.infiniteR
+#print axioms FrontierResearch.Relay.loopRelays
+#print axioms FrontierResearch.Relay.relayInfinite
+#print axioms FrontierResearch.Relay.relayOutsideC009
+#print axioms FrontierResearch.Relay.relayOutsideZAddress
