@@ -34,6 +34,8 @@
 
 - [Pulse origins](notes/resolution/pulse-origins.md) are rigid through one parallel development. Two serial steps allow every index at the second pulse.
 
+- [Signed counts](notes/resolution/signed-tests.md) fail at a recursive insertion. A separating additive bit would need infinitely many effects within spellings of a single projection.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
