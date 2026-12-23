@@ -47,6 +47,7 @@
 - The [first live child](notes/resolution/first-child.md) cannot be late twice in succession. A delayed call requires many copies in one binder, but no uniform capacity bound follows from the stack tests.
 - [Counter words](notes/resolution/counter-words.md) force uniformly cheap uses in every sufficiently long block if all paths must enable a link. One chosen path alone allows unbounded cost even at every step.
 - [Changing observers](notes/resolution/moving-observers.md) can charge an increasing price at every level even for the identity. Subtract the cost of changing observations before inferring any separation.
+- [Storing both x and F x](notes/resolution/diagonal-prices.md) can halve the cost even at a single exactly synchronized release for an injective F. The comparison alone cannot pay for strict joint descent.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
