@@ -121,6 +121,8 @@ With [front-counts §4](front-counts.md#4-the-count), Lemma Z on the front closu
 
 These 24 are 8 of case (i), 8 of case (ii), 3 of case (iii), [L2](word-families.md#4-l2) and 4 unbounded processes. In each, on some short word, a letter drops a taken word that is not empty and lies behind the word it builds on. A reading that covers them must let a letter take several entries from the front of the stack. The front closure would then track counts on the first J entries, and the chains of Lemma E would pass over letters or merge: hypothesis H2 of #185.
 
+*(23 December 2026, #186: no such reading is needed. [whole-stack](whole-stack.md) shows that every letter of the 48 takes the whole stack. For these 24, read each letter as one that takes only its first word. The children of a word are then its first children in that one-word process, or those of its suffix after the last letter that clears the stack (Lemma Y). Lemma Z on the front closure of the one-word process accepts the 20 closed ones and refuses the 4 unbounded ones. The 24 that build on two taken words build no rule word on the rest, so Theorem M (i) closes them without a check.)*
+
 ## 6. Validation
 
 `python3 -B experiments/small-census/severalwords.py` prints `10 of 10 checks PASS` in about 11 seconds. With `--levels 2 --length 4 --reach 8 --words 5000 --sample 20000` it prints the same in about 38 seconds.
@@ -165,13 +167,15 @@ The mutants, on words with levels ≤ 2:
 
 - **What #185 asked.**
   - H1 holds for the 221 that reduce. In P′, Lemma N of normal-folds replaces a folded letter x′/m that pushes nothing, with the i(x) K's in front of it, by i(x) + 1 + m − n′(x) K's, where n′(x) counts the rule words of x′. That is j(x) + m − n(x) K's, as H1 says, unless x needs Lemma Q. With Lemma J and Corollary N, the normal form commutes with the reading.
-  - H2 is not needed for the 221, where every letter of P′ takes only the front entry. It is what the 48 of §5 need, and it stays open.
+  - H2 is not needed for the 221, where every letter of P′ takes only the front entry. It is what the 48 of §5 need, and it stays open. *(23 December 2026, #186: the 48 do not need it either, by [whole-stack](whole-stack.md).)*
   - H3 holds in part: the check accepts 211 of the 262 closed processes, the 210 that Theorem M closes and L1.
   - H4 holds for the 3 unbounded processes that reduce. The other 4 do not reduce.
 - **Letters that take no word are no obstacle.** All 76 such processes reduce and are accepted.
 - **One check from the rules.** With front-counts, the check now accepts 369 of the 438 head-X processes: 158 one-word and 211 others. It refuses all 13 unbounded processes that it reads. The closed head-X processes that it does not accept are the 44 closed ones among the 48 of §5, the 5 of case (iii), the two closed by Lemma S, and λx y z.y (λu v.y) (x (x z)).
 
 **Next question:** can the front closure track counts on the first J entries of the stack, so that a letter that takes j words reads its entries directly, and Lemma Z covers the 48 processes of §5?
+
+*(23 December 2026, #186: answered without counts on several entries. [whole-stack](whole-stack.md) covers the 24 that build on an earlier word by Lemma Y and the check on a one-word process. The 24 that build on two taken words need no check. With it, the check accepts 389 of the 438 head-X processes and refuses all 17 unbounded ones.)*
 
 ## Commands
 

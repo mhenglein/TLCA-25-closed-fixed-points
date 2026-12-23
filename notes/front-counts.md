@@ -209,6 +209,8 @@ The clean-clone run is recorded in the result comment on #184. It covers this sc
 
 *(23 December 2026, #185: in part. [several-words](several-words.md) reduces 221 of the 269 to one-word head-X processes, with K's before the letters at level ≥ 1. On the front closure of the reduced processes, Lemma Z accepts 211: 210 that Theorem M closes, and L1. It refuses the 3 unbounded processes among the 221. In the other 48, a letter builds on two taken words, or drops a word that is not empty.)*
 
+*(23 December 2026, #186: [whole-stack](whole-stack.md) covers the 24 of these 48 that build on an earlier word, reading each letter as one that takes only its first word (Lemma Y). Lemma Z on the front closure of that one-word process accepts their 20 closed ones, L2 among them, and refuses their 4 unbounded ones. The 24 that build on two taken words build no rule word on the rest, so Theorem M (i) closes them without a check.)*
+
 ## Commands
 
 ```sh
