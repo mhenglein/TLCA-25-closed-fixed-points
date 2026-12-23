@@ -263,7 +263,7 @@ The two Lemma D mutants fail on words with levels ≤ 2 and length ≤ 4.
 
 `wholestack.py`, `severalwords.py`, `frontcounts.py`, `normalfold.py`, `lookahead.py` and `wordcorpus.py` are unchanged.
 
-The clean-clone run is recorded on [#187](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/187).
+From a clean clone of 69660c3, both runs print `9 of 9 checks PASS`, in 142 and 374 seconds with up to four runs at a time, and each matches the run above line for line. `--process` prints the verdicts of §3. The scripts that `refinedcheck.py` loads, and the other scripts of small-census, still print all their checks PASS. `scripts/reproduce.py` reports `PASS`, with the formal step `NOT_RUN`, since Lean is not installed. The checkout has no changes before or after. The clean-clone run of this note's final commit is recorded on [#187](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/187).
 
 ## 7. Failed and inconclusive attempts
 
