@@ -203,8 +203,11 @@ The clean-clone run is recorded in the result comment on #184. It covers this sc
 - **The closure to use.** The front closure is never larger than the closure of normal-folds, and it is as cheap to compute. Any extension of the check should start from it.
 - **What does not change.** Nothing changes in the count, and #171 settles every operator through size 14 in any case.
 - **The rest of the corpus.** The conditions of Theorem M close 1,006 of the 1,034 derived processes from their rules, and refuse 28 ([derived-corpus](derived-corpus.md)): the 17 unbounded ones and 11 closed by separate arguments. 7 of the 11 are one-word head-X processes, and Lemma Z on the front closure accepts 6 of them. The other 4 are head-X processes in which every letter other than K takes two words. With Theorem M, a check that also accepts those 4 would close every closed derived process through size 14 from its rules, except λx y z.y (λu v.y) (x (x z)).
+  *(23 December 2026, #185: [several-words](several-words.md) reduces three of the 4 to one-word processes, and Lemma Z on the front closure accepts L1 = λx y z u.y y (x (x (λv.z))). It refuses the two closed by Lemma S. L2 = λx y z u.y (λv.y) (x (x z)) does not reduce.)*
 
 **Next question:** do the normal reading, the front closure and the look-ahead weight extend to the 269 head-X processes in which some letter takes no word or several words, so that one check from the rules accepts their 262 closed ones and refuses their 7 unbounded ones?
+
+*(23 December 2026, #185: in part. [several-words](several-words.md) reduces 221 of the 269 to one-word head-X processes, with K's before the letters at level ≥ 1. On the front closure of the reduced processes, Lemma Z accepts 211: 210 that Theorem M closes, and L1. It refuses the 3 unbounded processes among the 221. In the other 48, a letter builds on two taken words, or drops a word that is not empty.)*
 
 ## Commands
 
