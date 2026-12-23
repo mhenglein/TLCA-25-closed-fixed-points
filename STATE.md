@@ -43,6 +43,7 @@
 - [Parameter rates](notes/resolution/parameter-rate.md) rule out charging a stationary specialization afresh on each unfolding. A moving normal parameter can cost every solution the same unbounded rate.
 - A [fixed visible counter](notes/resolution/stationary-slot.md) can stay put or advance at either of two distinct solutions. Deleting a first operand at a free letter reflects both parallel budgets.
 - [Idle spans](notes/resolution/idle-spans.md) force diverging gaps between head steps for one horizontal contraction per cut. Binary runs allow sparse progress under the resulting rank constraints.
+- [Neutral operands](notes/resolution/neutral-returns.md) give an effective bound at width one even on sparse clock payments. Width two can alternate indefinitely without inspection. Freeze individual strip tests pending a route through unrestricted changes of approval.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
