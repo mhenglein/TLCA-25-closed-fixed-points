@@ -12,7 +12,7 @@
 - **Lemma Y (§2).** In 24 of the 48, every letter builds only on its first taken word or on the rest. Let P₁ be the one-word process with the same rule words, in which every letter takes only its first word.
   - (a) Unless a word has the *factor* of the lemma, the children of the word in P are its first children in P₁, in order. The factor is a letter, before the first stop, that is followed by as many K's as it has rule words and then by a letter at level ≥ 1.
   - (b) The letter of a factor clears the stack of P. So the children in P of a word are those of its suffix after the last factor, and by (a) they are the first children of that suffix in P₁.
-- **Corollary Y (§3).** If Lemma Z accepts the front closure of P₁, then the rank of P₁ falls along every edge of every tree of P, so every tree of P is finite.
+- **Corollary Y (§3).** If Lemma Z accepts the front closure of P₁, then the rank of Theorem L, with the weights of P₁, falls along every edge of every tree of P. So every tree of P is finite.
 - **The count (§4).** Lemma Z on the front closure of P₁ accepts the 20 closed processes among these 24 and refuses the 4 unbounded ones. The 20 are:
   - 8 of case (i), 8 of case (ii) and 3 of case (iii) of [Theorem M](letter-multisets.md#2-theorem-m);
   - [L2](word-families.md#4-l2) = λx y z u.y (λv.y) (x (x z)).
@@ -49,10 +49,10 @@ Let P₁ have the same letters and rule words, with every letter taking one word
 
 So if W has the factor, let R be its suffix that begins with the letter after the last factor. Then the children of W in P are those of R, and they are the first children of R in P₁.
 
-*Proof.* (a) Read W in P and in P₁ side by side. Up to the first stop, two things hold before each letter:
+*Proof.* (a) Read W in P and in P₁ side by side, up to the first stop. Two things hold:
 
-- the stack of P is a prefix of the stack of P₁;
-- the stack of P is empty before a letter other than K only if no such letter has been read, and then the stack of P₁ is empty too.
+- before each letter, the stack of P is a prefix of the stack of P₁;
+- before each letter at level ≥ 1, the stack of P is empty only if no letter other than K has been read yet, and then the stack of P₁ is empty too.
 
 Both hold at the start, where both stacks are empty. Then:
 
@@ -71,7 +71,7 @@ At the first stop, the children are the rest after the stop followed by the stac
 
 For the last part, let x be the letter of the last factor. Then W = U x K^m R as in (b): U holds no stop, since x lies before the first stop. A factor of R would lie before the first stop of R, which is that of W, and after x. There is none, since the factor at x is the last. So (a) applies to R. ∎
 
-**Examples.** In λx y z u.y z (x (x z)), Dv and Gv take 2 words. Each pushes two words built on its first word: the word itself, then Dv₋₁ in front of it.
+**Examples.** In λx y z u.y z (x (x z)), Dv and Gv take 2 words. Each pushes two words built on its first word: the word itself, and the word with Dv one level lower in front of it.
 
 - **Why (a) gives only the first children.** Read Dv₁ Dv₁. In P the first Dv₁ pushes ε and Dv₀. The second takes both, builds on ε, and pushes ε and Dv₀ again. The children are ε and Dv₀. In P₁ the second Dv₁ takes only ε, so the old Dv₀ stays on the stack, and the children are ε, Dv₀ and Dv₀. The extra child comes last. This is the obstacle of [several-words §5](several-words.md#5-the-other-48).
 - **Why (b) is needed.** Read Dv₁ Dv₁ K K Dv₁. In P the two K's clear the stack, so the children are those of Dv₁: ε and Dv₀. In P₁ the stack before the last Dv₁ still holds the old Dv₀. The last Dv₁ takes it and builds on it, so the children are Dv₀ and Dv₀ Dv₀.
@@ -80,18 +80,16 @@ For the last part, let x be the letter of the last factor. Then W = U x K^m R as
 
 **Corollary Y.** Let P be as in §2, and suppose Lemma Z accepts the front closure of P₁, taken with the roots of P. Then every tree of P is finite.
 
-*Proof.* P₁ is a one-word process in which every head is X. Its steps are those of P, which are all −1 or 0. Lemma Z gives (S), (NT) and (SC) on its front closure. Let 𝓡 be the set of normal words over the letters of the closure, as in [front-counts §1](front-counts.md#1-front-entries-and-lemma-g).
+*Proof.* P₁ is a one-word process in which every head is X, with the steps of P. Let 𝓡 be the set of normal words whose letters at level ≥ 1 lie in the front closure of P₁, as in [front-counts §1](front-counts.md#1-front-entries-and-lemma-g). Lemma Z checks (S), (NT) and (SC) on the closure. So by Lemma Z on the front closure and [Theorem G](front-counts.md#2-the-check-on-the-front-closure), the rank of [Theorem L](look-ahead-weights.md#4-theorem-l) falls along every edge of the normal tree of P₁ from a word of 𝓡. By Lemma G, 𝓡 holds the normal word of every root of P.
 
-- By Lemma G, 𝓡 holds the normal forms of the roots of P.
-- By [Theorem G](front-counts.md#2-the-check-on-the-front-closure) and the corollary there, the rank of [Theorem L](look-ahead-weights.md#4-theorem-l) falls along every edge of the normal tree of every word of 𝓡.
+For a word W, let V(W) be the normal word of nf(W), as in [normal-folds §1](normal-folds.md#1-lemma-n), and let ρ(W) be the rank of V(W). By induction down a tree of P, we show two things for every word W that the tree reaches: V(W) lies in 𝓡, and ρ(C) < ρ(W) for each child C of W in P.
 
-For a word W, let ρ(W) be the rank of its normal form. By induction down a tree of P, we show two things for every word W that the tree reaches: the normal form of W lies in 𝓡, and ρ(C) < ρ(W) for each child C of W in P.
+Let W be such a word, with V(W) in 𝓡. Let W′ be the suffix R of Lemma Y if W has the factor, and W itself if not. When W′ is W, the first three points below are clear.
 
-Let W be such a word, with its normal form in 𝓡. Let W′ be the suffix R of Lemma Y if W has the factor, and W itself if not. Then:
-
-- **W′ lies in 𝓡.** The normal form is computed from right to left ([normal-folds §1](normal-folds.md#1-lemma-n)), and W′ is empty or begins with a letter other than K. So the letters of the normal form of W′ are the last letters of the normal form of W. Suffixes of words of 𝓡 lie in 𝓡.
-- **ρ(W′) ≤ ρ(W).** Each letter of a suffix is followed by the same letters in the suffix as in the word, so it has the same weight. The top level of a suffix is at most that of the word.
-- **The children fall below W′.** By Lemma Y, the children of W in P are first children of W′ in P₁. By [Corollary N](normal-folds.md#1-lemma-n), their normal forms are children of the normal form of W′ in the normal tree. So they lie in 𝓡 by Lemma G, and ρ(C) < ρ(W′) by Theorem G.
+- **V(W′) is a suffix of V(W).** Write W = U x K^m W′ as in Lemma Y, and nf(W′) = (c, V(W′)). Reductions inside a suffix are reductions of the whole word. So W reduces to U x K^(m+c) followed by the letters of V(W′) with their K's. x lies before the first stop, so its level is at least 1, and m + c ≥ n(x). So x K^(m+c) reduces to K's, which go to the left, and every later reduction also lies to the left of V(W′). Normal forms are unique, so V(W′) is a suffix of V(W).
+- **V(W′) lies in 𝓡.** A suffix of a normal word is normal, and it has no other letters.
+- **ρ(W′) ≤ ρ(W).** The weight of a letter depends only on the letters after it, so each letter of V(W′) weighs the same there as in V(W). The top level of a suffix is at most that of the word.
+- **The children fall below W′.** By Lemma Y, the children of W in P are first children of W′ in P₁. By [Lemma N](normal-folds.md#1-lemma-n), their normal words are children of V(W′) in the normal reading of P₁. So they lie in 𝓡 by Lemma G, and their ranks are below ρ(W′) by Theorem G.
 
 So ρ(C) < ρ(W′) ≤ ρ(W). The ranks are pairs of natural numbers, compared from the first, so every path down a tree of P is finite. Each word has finitely many children, so by König's lemma every tree of P is finite. ∎
 
@@ -118,7 +116,7 @@ P₁ is not derived from an operator. Corollary Y uses only the rules of P₁, i
 
 ## 5. The 24 that build on two taken words
 
-None of the 24 builds a rule word on the rest, and all 24 are case (i) of Theorem M. The proof of Theorem M reads the stack of word-processes §1 directly, for letters that take any number of words. Under (i), every word on the stack is a string of rule words followed by a fresh empty word. So every child other than the rest after the first stop lies below the word in the multiset order of [letter-multisets §1](letter-multisets.md#1-the-order), and so does that rest. No reduction is needed.
+None of the 24 builds a rule word on the rest, and all 24 are case (i) of Theorem M. The proof of Theorem M reads letters that take any number of words directly. Under (i), every word on the stack is a string of rule words followed by a fresh empty word. So every child other than the rest after the first stop lies below the word in the multiset order of [letter-multisets §1](letter-multisets.md#1-the-order), and so does that rest. No reduction is needed.
 
 Say that a taken word beyond the first H is *padding*. It is always empty, since the stack holds at most H entries. Leaving out the padding words, the taken words that these letters build on are:
 
@@ -152,15 +150,21 @@ The mutants:
 - P₁ with the rule words on the taken word built on the rest fails in all 24, first at Dv₁ Dv₀.
 - Lemma Y fails in all 76 processes where P₁ is defined and some letter can take fewer words than the stack holds, first λx y.y (x (x y)) at Dv₁ Dv₁.
 
-The three mutants of Lemma Y fail on words with levels ≤ 2 and length ≤ 5. In the trees of the roots, no word reached has the factor. So (b) is needed for the proof but is not used on any word reached for n ≤ 8.
+The mutants fail on words with levels ≤ 2 and length ≤ 5, except the cut at the first factor, which needs two factors. In the trees of the roots, no word reached has the factor. So (b) is needed for the proof, but no word reached for n ≤ 8 uses it.
 
-`severalwords.py`, `frontcounts.py`, `normalfold.py`, `lookahead.py` and `wordcorpus.py` are unchanged. The clean-clone run is recorded on #186.
+`severalwords.py`, `frontcounts.py`, `normalfold.py`, `lookahead.py` and `wordcorpus.py` are unchanged.
+
+From a clean clone of 93ea79d, both runs print `8 of 8 checks PASS`, in 11 and 27 seconds, and the larger run matches the one above line for line. The scripts that `wholestack.py` loads, and the other scripts of small-census, still print all their checks PASS. `scripts/reproduce.py` reports `PASS`, with the formal step `NOT_RUN`, since Lean is not installed. The checkout has no changes before or after. The clean-clone run of this note's final commit is recorded on #186.
 
 ## 7. Failed and inconclusive attempts
 
-- **A condition in place of the cut.** The claim proposed to keep the factor out of the words reached, by a condition (NP) on the front closure of P₁: each letter at level ≥ 1 of a rule word that the closure builds is followed by fewer K's than it has rule words, counting the K's of the entry it is built on. (NP) holds in 23 of the 24. It fails in λx y z u.y (λv.z) (x (x z)), of case (i), whose closure takes every count, so that Dk₋₁ built on an entry with one K pushes nothing. Lemma Y (b) needs no such condition. `--process` still prints (NP).
+- **A condition in place of the cut.** The claim proposed to keep the factor out of the words reached, by a condition (NP) on the front closure of P₁: each letter at level ≥ 1 of a rule word that the closure builds is followed by fewer K's than it has rule words, counting the K's of the entry it is built on. (NP) holds in 23 of the 24. It fails in λx y z u.y (λv.z) (x (x z)), of case (i), whose closure takes every count. There Dk has one rule word, Dk one level lower, built on the taken word. Built on an entry with one K, it puts Dk in front of that K, and Dk/1 pushes nothing. Lemma Y (b) needs no such condition. `--process` still prints (NP).
 - **The rule words on the rest.** Building the rule words on the taken word on the rest instead fails at once (the mutant `rest`).
 - **Counts on two entries.** H1 to H3 of #186 were not tried, since §5 shows that the corpus does not need them.
+- **Two gaps in the first version of this note** (commit 93ea79d), repaired here.
+  - In §2 the second point of the proof of (a) was stated before every letter other than K. It can fail before the first stop, and the proof uses it only before letters at level ≥ 1.
+  - In §3 the normal word of W′ was said to be a suffix of that of W, because the normal form is computed from the right. That passed over the K's pending in front of W′, which join the K's of x. §3 now reduces x K^(m+c) explicitly.
+  - Neither repair changes a statement or a count.
 
 ## 8. Limits
 
