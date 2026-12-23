@@ -262,9 +262,9 @@ The clean-clone run is recorded in the result comment on #182. It covers this sc
   - **A second route.** It covers six processes that Theorem W″ (three of them), the chain, the families of words and the weight of #179 close.
   - **What it does not change.** Nothing changes in the count, and #171 settles every operator through size 14 in any case.
 - **Uniform checks.** Theorem M orders letters. Lemma Z ranks words by their letters in context, and finds a ranking of the recursion from the rules. Both are mechanical, so both can run on derived processes beyond size 14 without new arguments.
-- **What blocks the rest.** In 79 processes a folded letter pushes nothing. Such a letter acts like a K with a level: it takes the front entry and then more. Entries below the front are then taken, so a word that a letter pushed under another can later have letters built on it. Lemma E would need to charge those prefixes as well.
+- **What blocks the rest.** In 79 processes a folded letter pushes nothing. Such a letter acts like a K with a level: it takes the front entry and then more. Entries below the front are then taken, so a word that a letter pushed under another can later have letters built on it. Lemma E would need to charge those prefixes as well. *(23 December 2026, #183: it need not. Such a letter acts like a run of K's, and [normal-folds](normal-folds.md) replaces it by them, so that every letter pushes a word.)*
 
-**Next question:** can Lemma E and the weight of Theorem L be extended to folded letters that push nothing, with a check from the rules like Lemma Z, so that one check covers all 169 one-word head-X processes?
+**Next question:** can Lemma E and the weight of Theorem L be extended to folded letters that push nothing, with a check from the rules like Lemma Z, so that one check covers all 169 one-word head-X processes? *(23 December 2026, #183: yes for 166 of the 169. [normal-folds](normal-folds.md) replaces each folded letter that pushes nothing by the K's that it acts as. On that normal form, Lemma Z accepts 156 of the 169 and refuses all 10 unbounded ones. In two of the three closed processes that it refuses, a word has an infinite tree, so no weight of this kind exists for them. λx y z.y (λu v.y) (x (x z)) stays open.)*
 
 ## Commands
 
