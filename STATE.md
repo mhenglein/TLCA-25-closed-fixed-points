@@ -52,6 +52,7 @@
 - [Compatible orders and partial tables](notes/resolution/partial-tables.md) leave a separation inside one Böhm class. A distinguishing finite table at closed fixed points already forces infinitude by C006.
 - [Controller delays](notes/resolution/controller-answers.md) have the same exact minimum at every fixed class of the tested printer. A finite count requires unbounded literal prices within a single class.
 - [Waiting for a choice](notes/resolution/default-histories.md) requires infinitely many default components. The zero-only promise already gives full coverage. A111 requires a prior realization at each imposed loop.
+- [Positive products](notes/resolution/positive-products.md) allow coherent roots and prescribed divisibilities inside intermediate levels. A cycle of squaring already violates finite feasibility. The same product orders occur on names with only two idempotents.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
