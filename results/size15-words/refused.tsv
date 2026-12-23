@@ -1,0 +1,92 @@
+# The 90 derived word processes of size 15 that Theorem M refuses (#188, size15words.py).
+# Columns: operator, NEED, Theorem M, unbounded (cycle or long, n <= 5), reading, Lemma V, Lemma S or I.
+λx y z u v w.y y (x (x z))	need not shown	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u v w.y (x (x u)) y	need not shown	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
+λx y z u v.y y (λw.x (x v))	need	refused (argument K)	-	reduced	accepts	-
+λx y z u v.y y (λw.x (x u))	need	refused (argument K)	-	reduced	accepts	-
+λx y z u v.y y (λw.x (x z))	need not shown	refused (argument K)	cycle	P1	refuses: size-change test fails	-
+λx y z u v.y y (x (x (λw.z)))	need not shown	refused (reuse)	-	reduced	accepts	-
+λx y z u v.y (λw.y) (x (x z))	need not shown	refused (reuse)	-	P1	accepts	-
+λx y z u v.y (x (x u)) (λw.y)	need	refused (reuse)	-	reduced	accepts	-
+λx y z u v.y (λw.x (x v)) y	need	refused (argument K)	-	reduced	accepts	-
+λx y z u v.y (λw.x (x u)) y	need not shown	refused (argument K)	cycle	reduced	refuses: size-change test fails	-
+λx y z u v.y (λw.x (x z)) y	need not shown	refused (argument K)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y (λv w.x (x u))	need	refused (argument K)	-	reduced	accepts	-
+λx y z u.y y (λv w.x (x z))	need not shown	refused (argument K)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y (λv.x (x (λw.z)))	need not shown	refused (argument K)	-	reduced	accepts	-
+λx y z u.y y (x (x (λv w.z)))	need not shown	refused (argument K)	-	reduced	accepts	-
+λx y z u.y (λv.y) (λv.x (x u))	need	refused (argument K)	-	reduced	accepts	-
+λx y z u.y (λv.y) (λv.x (x z))	need not shown	refused (argument K)	-	P1	accepts	-
+λx y z u.y (λv.y) (x (x (λv.z)))	need	refused (rest K)	-	reduced	accepts	-
+λx y z u.y (λv w.y) (x (x z))	need	refused (rest K)	-	P1	accepts	-
+λx y z u.y u y (x (x u))	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
+λx y z u.y u y (x (x z))	need	refused (reuse)	-	two taken words	-	Lemma S
+λx y z u.y z y (x (x u))	need	refused (reuse)	cycle	two taken words	-	-
+λx y z u.y y u (x (x z))	need	refused (reuse)	cycle	two taken words	-	-
+λx y z u.y y z (x (x u))	need	refused (reuse)	-	two taken words	-	Lemma S
+λx y z u.y y z (x (x z))	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y y (x (x u))	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
+λx y z u.y y y (x (x z))	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y (x (x u)) (λv w.y)	need	refused (rest K)	-	reduced	accepts	-
+λx y z u.y (λv.x (x u)) (λv.y)	need	refused (argument K)	-	reduced	accepts	-
+λx y z u.y (λv.x (x z)) (λv.y)	need	refused (argument K)	-	P1	accepts	-
+λx y z u.y (λv w.x (x u)) y	need not shown	refused (argument K)	cycle	reduced	refuses: size-change test fails	-
+λx y z u.y (λv w.x (x z)) y	need	refused (argument K)	-	P1	accepts	-
+λx y z u.y u (x (x u)) y	need	refused (reuse)	-	reduced	accepts	-
+λx y z u.y u (x (x z)) y	need	refused (reuse)	-	two taken words	-	Lemma S
+λx y z u.y z (x (x u)) y	need	refused (reuse)	-	two taken words	-	Lemma I
+λx y z u.y z (x (x z)) y	need	refused (reuse)	-	P1	accepts	-
+λx y z u.y y (x (x u)) z	need	refused (reuse)	-	two taken words	-	Lemma I
+λx y z u.y y (x (x u)) y	need	refused (reuse)	-	reduced	accepts	-
+λx y z u.y y (x (x z)) u	need	refused (reuse)	cycle	two taken words	-	-
+λx y z u.y y (x (x z)) z	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y (x (x z)) y	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y (x (x u)) u y	need	refused (reuse)	-	reduced	accepts	-
+λx y z u.y (x (x u)) z y	need	refused (reuse)	-	two taken words	-	Lemma S
+λx y z u.y (x (x u)) y u	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
+λx y z u.y (x (x u)) y z	need	refused (reuse)	cycle	two taken words	-	-
+λx y z u.y (x (x u)) y y	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
+λx y z u.y (x (x z)) u y	need	refused (reuse)	-	two taken words	-	Lemma I
+λx y z u.y (x (x z)) z y	need	refused (reuse)	-	P1	accepts	-
+λx y z u.y (x (x z)) y u	need	refused (reuse)	-	two taken words	-	Lemma I
+λx y z u.y (x (x z)) y y	need	refused (reuse)	-	P1	accepts	-
+λx y z.y y (λu v w.x (x z))	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y (λu v.x (x (λw.z)))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y y (λu.x (x (λv w.z)))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y y (x (x (λu v w.z)))	need not shown	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.y) (λu v.x (x z))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.y) (λu.x (x (λv.z)))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.y) (x (x (λu v.z)))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu v.y) (λu.x (x z))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu v.y) (x (x (λu.z)))	need	refused (rest K)	-	one-word	accepts	-
+λx y z.y z y (λu.x (x z))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y z y (x (x (λu.z)))	need	refused (reuse)	-	one-word	accepts	-
+λx y z.y y z (λu.x (x z))	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y z (x (x (λu.z)))	need	refused (reuse)	long	one-word	refuses: (NT') fails	-
+λx y z.y y y (λu.x (x z))	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y y (x (x (λu.z)))	need	refused (reuse)	-	one-word	accepts	-
+λx y z.y (λu v w.y) (x (x z))	need	refused (rest K)	-	one-word	accepts	-
+λx y z.y y (λu.z) (x (x z))	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y (λu.y) (x (x z))	need	refused (reuse)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y (λu.z) y (x (x z))	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.y) z (x (x z))	need	refused (reuse)	long	one-word	refuses: (NT') fails	-
+λx y z.y (λu.y) y (x (x z))	need	refused (reuse)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y (λu.x (x z)) (λu v.y)	need	refused (argument K)	long	one-word	refuses: size-change test fails	-
+λx y z.y (λu v.x (x z)) (λu.y)	need	refused (argument K)	long	one-word	refuses: size-change test fails	-
+λx y z.y y (x (x z)) (λu.z)	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y (x (x z)) (λu.y)	need	refused (reuse)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y (x (x z)) y (λu.z)	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu v w.x (x z)) y	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y z (λu.x (x z)) y	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y y (λu.x (x z)) z	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y (λu.x (x z)) y	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y y (x (x (λu.z))) z	need	refused (reuse)	-	one-word	accepts	-
+λx y z.y y (x (x (λu.z))) y	need	refused (reuse)	-	one-word	accepts	-
+λx y z.y (λu.z) (x (x z)) y	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.y) (x (x z)) z	need	refused (reuse)	-	one-word	accepts	-
+λx y z.y (λu.y) (x (x z)) y	need	refused (reuse)	-	one-word	accepts	-
+λx y z.y (x (x z)) (λu.z) y	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.x (x z)) z y	need	refused (argument K)	-	one-word	accepts	-
+λx y z.y (λu.x (x z)) y z	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y (λu.x (x z)) y y	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
+λx y z.y (x (x (λu.z))) y z	need	refused (reuse)	-	one-word	accepts	-

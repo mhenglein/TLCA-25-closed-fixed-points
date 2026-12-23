@@ -307,6 +307,8 @@ From a clean clone of 69660c3, both runs print `9 of 9 checks PASS`, in 142 and 
 
 **Next question:** what do these checks give beyond size 14? Derive the word processes of the normal operators of size 15 with a nested call x (x S), as [word-processes §4](word-processes.md#4-corpus) does through size 14. Then run Theorem M and Lemma V on them: does every process that the runs do not find unbounded pass one of the two checks?
 
+*(24 December 2026, #188: no. At size 15 they leave 8 of the 2,126 derived processes, in which a letter builds letters both on a taken word and on the rest. Lemma S closes 4 of them, and Lemma I of [size-15-words](size-15-words.md) the other 4.)*
+
 ## Commands
 
 ```sh
