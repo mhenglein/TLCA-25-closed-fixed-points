@@ -50,6 +50,7 @@
 - [Storing both x and F x](notes/resolution/diagonal-prices.md) can halve the cost even at a single exactly synchronized release for an injective F. The comparison alone cannot pay for strict joint descent.
 - [One change at every invariant label](notes/resolution/essential-labels.md) can erase the input at one shift, yet all the corresponding fixed points stay distinct. Varying labels alone cannot prevent these changes.
 - [Compatible orders and partial tables](notes/resolution/partial-tables.md) leave a separation inside one Böhm class. A distinguishing finite table at closed fixed points already forces infinitude by C006.
+- [Controller delays](notes/resolution/controller-answers.md) have the same exact minimum at every fixed class of the tested printer. A finite count requires unbounded literal prices within a single class.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
