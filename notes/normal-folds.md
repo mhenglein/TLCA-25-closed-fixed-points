@@ -96,6 +96,8 @@ A normal letter x/m has m < n(x), so a process has at most Σ n(x) normal letter
 - **Rule words.** It adds the letters of the normal forms of the rule words left to each letter, built by a letter at level 1 or 2.
   - In all 169 processes, every step of a rule word or a root is −1 or 0 (`scope`). So a letter at level 1 builds its letters at step −1 as stops, and a letter at level ≥ 2 builds no stop. All levels ≥ 2 give the same normal forms.
   - A rule word on the rest gets the m K's of its letter. One on the taken word gets every count that an entry can carry.
+
+    *(23 December 2026, #184: a letter only ever takes the front entry, so a rule word on the taken word needs only the counts that front entries carry. [front-counts](front-counts.md) restricts the closure to them. Its letters lie within these, and in 19 processes they or the counts are fewer.)*
 - **Counts.** The counts start at 0 and grow by the K's in front of the new entries.
 
 **Saturation.** A count p of pending K's changes the letters of a normal form only by turning letters into K's. Suppose the rule word has letters x₁ … x_r and p ≥ n(x₁) + … + n(x_r). Then every letter after its last stop is replaced, because the carry stays at least as large as the n of the next letter. Over the 169 processes, the largest such sum is 10. So from 11 pending K's on, the letters of every normal form stay the same, and only the count in front still grows. When the counts reach 60, the script takes every count from 0 to 60, which gives every normal form that any count gives.
@@ -190,6 +192,8 @@ So C = Dv_1 Dv_1 K Gv_1 K K Dv_2 is a child of W. In C, the first Dv_1 pushes K 
 - **The roots never reach these words.** A word reached with this normal form would have an infinite tree, but Theorem M closes both processes. The script checks that the trees of the roots for n ≤ 6 hold no word with this normal form, exploring each tree whole.
 - **What a check for them needs.** These words do not have their K's first, and Theorem M (iii) ranks only words whose K's come first ([letter-multisets §2](letter-multisets.md#2-theorem-m)). So a check for these two processes needs an invariant of the words reached.
 
+  *(23 December 2026, #184: the front closure of [front-counts](front-counts.md) is such an invariant, computed from the rules. In both processes its letters are Dv and Gv alone, every front count is 0, and Lemma Z accepts both.)*
+
 ## 6. Validation
 
 Each check reports PASS or FAIL. None is SKIPPED or NOT RUN.
@@ -266,6 +270,8 @@ The clean-clone run is recorded in the result comment on #183. It covers this sc
 - **Ranks on the words reached.** Theorem M (iii) and §5 point the same way. In some processes, only the words reached can be ranked, and a check that ranks every word must miss them.
 
 **Next question:** can Lemma Z be restricted to the letters and fronts of words in an invariant set that is closed under children and holds the roots, such as the words whose K's come first, so that it accepts the two processes of §5?
+
+*(23 December 2026, #184: yes. [front-counts](front-counts.md) restricts the closure to the counts on front entries. Lemma Z on that closure accepts 158 of the 169, the two processes of §5 included, and still refuses all 10 unbounded ones. λx y z.y (λu v.y) (x (x z)) is the only closed one that it refuses.)*
 
 ## Commands
 
