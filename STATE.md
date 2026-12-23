@@ -45,6 +45,7 @@
 - [Idle spans](notes/resolution/idle-spans.md) force diverging gaps between head steps for one horizontal contraction per cut. Binary runs allow sparse progress under the resulting rank constraints.
 - [Neutral operands](notes/resolution/neutral-returns.md) give an effective bound at width one even on sparse clock payments. Width two can alternate indefinitely without inspection. Freeze individual strip tests pending a route through unrestricted changes of approval.
 - The [first live child](notes/resolution/first-child.md) cannot be late twice in succession. A delayed call requires many copies in one binder, but no uniform capacity bound follows from the stack tests.
+- [Counter words](notes/resolution/counter-words.md) force uniformly cheap uses in every sufficiently long block if all paths must enable a link. One chosen path alone allows unbounded cost even at every step.
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
