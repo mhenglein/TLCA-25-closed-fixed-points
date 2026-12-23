@@ -160,6 +160,7 @@ The mutants, on words with levels ≤ 2:
 - The brute force is bounded. The general claims rest on the proofs of Lemmas J and Q and on the earlier notes.
 - §3 argues that the earlier results read rule words only through `put`, and does not re-prove them line by line for level-dependent K's.
 - The check refuses the 5 of case (iii) and the two closed by Lemma S, which Theorem M and Lemma S close by other means.
+  *(23 December 2026, #187: [refined-check](refined-check.md) accepts all 7, with Lemma V on the pair closure of the reduced process.)*
 - The 48 of §5 are not covered.
 - No operator is newly settled.
 

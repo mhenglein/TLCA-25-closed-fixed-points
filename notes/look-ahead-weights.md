@@ -244,6 +244,7 @@ The clean-clone run is recorded in the result comment on #182. It covers this sc
   - The first cycle check also counted a call past the cap as a cycle. It now counts only a call that the recursion is already making. It still finds one in each of the 8.
 - **Not tried.** Two extensions were not tried:
   - States that record the second letter of s, which λx y z.y (λu v.y) (x (x z)) would need.
+    *(23 December 2026, #187: tried in [refined-check](refined-check.md). With states that record the first two letters of s, and pairs of adjacent letters in place of the front closure, Lemma V accepts λx y z.y (λu v.y) (x (x z)) and the other 7 closed head-X processes that Lemma Z refuses.)*
   - Any treatment of letters that push nothing.
 
 ## 9. Limits

@@ -188,6 +188,8 @@ From a clean clone of 93ea79d, both runs print `8 of 8 checks PASS`, in 11 and 2
 
 **Next question:** can Lemma Z be refined so that the check accepts the 8 closed head-X processes that it refuses: the 5 reduced processes of case (iii), the two closed by Lemma S, and λx y z.y (λu v.y) (x (x z))?
 
+*(23 December 2026, #187: yes, by [refined-check](refined-check.md). Lemma V uses pairs of adjacent letters and states with two letters of the front. It accepts all 397 closed head-X processes that it reads, and refuses the 17 unbounded ones.)*
+
 ## Commands
 
 ```sh

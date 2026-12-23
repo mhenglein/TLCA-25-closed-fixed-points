@@ -180,6 +180,7 @@ The clean-clone run is recorded in the result comment on #184. It covers this sc
 - **Not tried.**
   - States that record the second letter of the front, for λx y z.y (λu v.y) (x (x z)). The front closure does not change its letters or counts, so it needs a change to (NT) or (SC) instead.
   - A finer invariant than the front closure, such as the pairs of adjacent letters. In λx y z.y (λu v.y) (x (x z)), every letter and every front count of the closure occurs in a word reached from the roots for n ≤ 6 (`reached`). So no invariant on letters and counts alone can make Lemma Z accept it, but a finer one might restrict its fronts.
+  *(23 December 2026, #187: both tried in [refined-check](refined-check.md). The pair closure is the invariant of pairs of adjacent letters (Lemma D). λx y z.y (λu v.y) (x (x z)) needs the states with two letters of the front as well. Five reduced processes need the pairs, since the weight of Theorem L does not exist on their front closure.)*
 
 ## 7. Limits
 
