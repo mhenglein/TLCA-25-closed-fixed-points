@@ -8,11 +8,13 @@
   "theorem_m_refuses": 90,
   "unbounded": 35,
   "lemma_v_accepts_of_refused": 47,
+  "p1_by_lemma_y": 36,
+  "p1_by_lemma_y_prime": 21,
   "lemma_s": 4,
   "lemma_i": 4,
   "need": 1474,
   "need_and_closed": 1446,
   "listing_lines": 2126,
-  "listing_sha256": "4a3c6eaef99c67e2fdeb91d4091e48d62c15f76bb7221237e5000bd428dcc1fb",
+  "listing_sha256": "547a27089e3b98614693e4cc56fedfe4100bcc44fa80bbfc444781f9ae602e7c",
   "columns": "operator, NEED, Theorem M, unbounded, reading, Lemma V, Lemma S or I"
 }

@@ -10,8 +10,18 @@ close every derived process of size 15 that the runs do not find unbounded.
 notes/size-15-words.md answers no. In 8 processes a letter builds on two
 taken words and on the rest, a shape that Theorem M refuses and that no
 reading of Lemma V covers. Lemma S closes 4 of them, and a family of words,
-Lemma I, closes the other 4. The script imports refinedcheck.py, and through
-it the scripts that it loads, all unchanged.
+Lemma I, closes the other 4. The P1 reading of whole-stack rests on Lemma Y,
+whose letters take the whole stack. In 21 processes some letter pushes more
+words than it takes, and Lemma Y' takes its place. The script imports
+refinedcheck.py, and through it the scripts that it loads, all unchanged.
+
+Lemma Y'. Let P be a head-X process in which every letter builds rule
+words only on its first taken word or on the rest, no rule word holds a K,
+and every letter other than K takes at least one word and pushes at least
+one. Let P1 be the process of Lemma Y, in which every letter takes one word.
+Then for every word without K, the children in P form a subsequence of the
+children in P1. So every tree of P lies in the tree of P1 with the same
+root, every edge of it is an edge of P1, and Lemma V on P1 closes P.
 
 Lemma I. In each of the four processes of FAMILY, the children of the words
 ε, Dv_k^m and Gv_k Dv_k^m are, as multisets: for k >= 1 and m >= 1, those of
@@ -33,16 +43,24 @@ Checks of the default run, each PASS or FAIL; exit 1 if one fails:
             unbounded, 31 by a word that reaches itself and 4 by a word that
             grows past 1,000 letters, for some n <= 5
   readings  the 832 head-X processes: 293 one-word, 386 reduced by Lemma J
-            or Q, 57 read as P1 by Lemma Y, and 96 with a letter that builds
-            on two taken words: in 78 no such letter builds on the rest
+            or Q, 36 read as P1 by Lemma Y, 21 as P1 by Lemma Y', and 96
+            with a letter that builds on two taken words: in 78 no such
+            letter builds on the rest
             (Theorem M (i) accepts them), in 6 they push their taken words
             bare (Theorem M (ii) accepts them), and in 12 such a letter
             builds letters on a taken word and on the rest (Theorem M
             refuses them)
+  lemmaY'   Lemma Y' in the 21: for n <= 6 the children of every word
+            reached in P form a subsequence of its children in P1; Theorem M
+            refuses 3 of them that the runs do not find unbounded, and Lemma
+            S closes one of the 3; mutant: Lemma Y (a), the first children
+            of P1 in order, fails on a word reached in 14 of the 21, the
+            other 2 of the 3 among them
   lemmaV    Lemma V on the pair closure, d = 2, accepts all 705 read
             processes that the runs do not find unbounded, the 47 among them
-            that Theorem M refuses included, and refuses the 31 unbounded
-            ones that it reads
+            that Theorem M refuses included (24 one-word, 15 reduced, 5 P1
+            by Lemma Y and 3 by Lemma Y'), and refuses the 31 unbounded ones
+            that it reads
   left      the 8 processes that neither check closes are the 12 of the
             last kind less the 4 unbounded ones; Lemma S (the invariants of
             wordproc.py) closes 4 at every level, the 4 of FAMILY are the
@@ -124,6 +142,39 @@ def headx(proc):
     return all(proc.tpl[kd][1] == 'X' for kd in proc.tpl)
 
 
+def builds_no_k(tpl):
+    return all(kd != 'K' for x, (s, hd, rules) in tpl.items() if x != 'K'
+               for letters, b in rules for kd, _ in letters)
+
+
+def pushes_one(tpl):
+    return all(rules for x, (s, hd, rules) in tpl.items() if x != 'K')
+
+
+def takes_one(tpl):
+    return all(s >= 1 for x, (s, hd, rules) in tpl.items() if x != 'K')
+
+
+def lemma_y(tpl):
+    """The hypotheses of Lemma Y (whole-stack §2) other than head X: rule
+    words built on the first taken word or the rest, no letter pushing more
+    words than it takes, and every letter taking the whole stack."""
+    return WS.one_word(tpl) is not None and WS.whole(tpl)
+
+
+def lemma_y_prime(tpl):
+    """The hypotheses of Lemma Y' other than head X: rule words built on the
+    first taken word or the rest, no K in a rule word, and every letter other
+    than K taking at least one word and pushing at least one."""
+    return (WS.one_word(tpl) is not None and builds_no_k(tpl) and takes_one(tpl)
+            and pushes_one(tpl))
+
+
+def subsequence(a, b):
+    it = iter(b)
+    return all(any(x == y for y in it) for x in a)
+
+
 class Row:
     """One derived process: Theorem M, the unbounded runs, the reading and
     Lemma V, Lemma S and Lemma I where they apply, and NEED."""
@@ -152,10 +203,13 @@ class Row:
                 phi = (lambda Ws, i=ins, a=Rd.always: [SW.phi(W, i, a) for W in Ws])
                 self.src, Nd = 'reduced', Rd
                 roots, rootsof = phi(NF.root_words(proc)), (lambda n, p=proc, f=phi: f(p.roots(n)))
-            elif WS.one_word(proc.tpl):
+            elif lemma_y(proc.tpl) or lemma_y_prime(proc.tpl):
                 ws = WS.Row(op, F, proc, lab)
-                self.src, Nd, roots = 'P1', ws.fr, ws.roots
+                self.src = 'P1' if lemma_y(proc.tpl) else "P1'"
+                Nd, roots = ws.fr, ws.roots
                 rootsof = (lambda n, p=proc: list(p.roots(n)))
+            elif WS.one_word(proc.tpl):
+                self.src = "P1 outside Lemmas Y and Y'"
             else:
                 self.src, self.why = 'two taken words', why
         else:
@@ -312,14 +366,56 @@ def check_readings(rows):
     by = collections.Counter(r.src for r in hx)
     two = [r for r in hx if r.src == 'two taken words']
     shape = collections.Counter((two_words(r.proc), r.V.case if r.accepted_m else 'refused') for r in two)
-    ok = (len(hx) == 832 and by == {'one-word': 293, 'reduced': 386, 'P1': 57, 'two taken words': 96}
+    ok = (len(hx) == 832 and by == {'one-word': 293, 'reduced': 386, 'P1': 36, "P1'": 21, 'two taken words': 96}
           and shape == {('no rest', 'i'): 78, ('bare', 'ii'): 6, ('both', 'refused'): 12})
+    py = by["P1'"]
     report('readings', ok, f'{len(hx)} head-X processes: {by["one-word"]} one-word, {by["reduced"]} reduced by '
-           f'Lemma J or Q, {by["P1"]} read as P1 by Lemma Y, and {by["two taken words"]} with a letter that '
+           f'Lemma J or Q, {by["P1"]} read as P1 by Lemma Y, {py} as P1 by Lemma Y\' since some letter pushes more '
+           f'words than it takes, and {by["two taken words"]} with a letter that '
            f'builds on two taken words; in {shape["no rest", "i"]} no such letter builds on the rest, and Theorem '
            f'M accepts them by (i); in {shape["bare", "ii"]} they push their taken words bare, and it accepts them '
            f'by (ii); in the other {shape["both", "refused"]} such a letter builds letters on a taken word and on '
            f'the rest, and it refuses them')
+
+
+def check_lemma_y_prime(rows, R=6, cap=5_000):
+    """Lemma Y' on the words reached in the processes that it reads, and
+    the mutant: Lemma Y (a) for them."""
+    procs = [r for r in rows if r.src == "P1'"]
+    words, fails, y_failed = 0, [], []
+    for r in procs:
+        proc = r.proc
+        p1 = WP.Process(proc.ys, proc.root, WS.one_word(proc.tpl))
+        first = None
+        for n in range(1, R + 1):
+            seen, todo = set(), list(proc.roots(n))
+            while todo and len(seen) < cap:
+                W = todo.pop()
+                if W in seen:
+                    continue
+                seen.add(W)
+                a, b = proc.children(W)[1], p1.children(W)[1]
+                if not subsequence(a, b):
+                    fails.append(f'{r.op}: {WP.fmt(W)}')
+                if first is None and list(a) != list(b[:len(a)]):
+                    first = W
+                todo.extend(a)
+            words += len(seen)
+        if first is not None:
+            y_failed.append(r.op)
+    refused = [r for r in procs if not r.accepted_m and not r.unb]
+    s_closed = [r.op for r in refused if WP.run_operator(r.F)[0].get('invariants', '').startswith('closed at all')]
+    only = [r.op for r in refused if r.op not in s_closed]
+    ok = (len(procs) == 21 and all(lemma_y_prime(r.proc.tpl) and not lemma_y(r.proc.tpl) for r in procs)
+          and not fails and len(refused) == 3 and len(s_closed) == 1 and len(y_failed) == 14
+          and set(only) <= set(y_failed))
+    report("lemmaY'", ok, f"Lemma Y' in the {len(procs)} processes that it reads: for n <= {R} the children of each "
+           f"of the {words:,} words reached in P (at most {cap:,} per tree) form a subsequence of their children in "
+           f"P1; Theorem M refuses {len(refused)} of them that the runs do not find unbounded, and Lemma S closes "
+           f"{len(s_closed)} of those ({'; '.join(s_closed)}); mutant: Lemma Y (a), the first children of P1 in order, "
+           f"fails on a word reached in {len(y_failed)} of the {len(procs)}, among them "
+           f"{sum(op in y_failed for op in only)} of the {len(only)} others ({'; '.join(only)})"
+           + ('; fails: ' + '; '.join(fails[:3]) if fails else ''))
 
 
 def two_words(proc):
@@ -342,12 +438,15 @@ def check_lemma_v(rows):
     good = [r for r in read if not r.unb]
     bad = [r for r in read if r.unb]
     refused_m = [r for r in good if not r.accepted_m]
+    src = collections.Counter(r.src for r in refused_m)
     ok = (all(r.accepted_v for r in good) and not any(r.accepted_v for r in bad)
-          and len(good) == 705 and len(refused_m) == 47 and len(bad) == 31)
+          and len(good) == 705 and len(refused_m) == 47 and len(bad) == 31
+          and src == {'one-word': 24, 'reduced': 15, 'P1': 5, "P1'": 3})
     most = max(r.rc.v[1] for r in good)
     report('lemmaV', ok, f'Lemma V on the pair closure, d = 2, accepts {sum(r.accepted_v for r in good)} of the '
            f'{len(good)} read processes that the runs do not find unbounded, the {len(refused_m)} among them that '
-           f'Theorem M refuses included, with at most {most:,} graphs; it refuses '
+           f'Theorem M refuses included (' + ', '.join(f'{v} {k}' for k, v in sorted(src.items()))
+           + f'), with at most {most:,} graphs; it refuses '
            f'{sum(not r.accepted_v for r in bad)} of the {len(bad)} unbounded ones that it reads')
 
 
@@ -473,6 +572,8 @@ def summary(totals, rows):
         'theorem_m_refuses': sum(not r.accepted_m for r in rows),
         'unbounded': sum(bool(r.unb) for r in rows),
         'lemma_v_accepts_of_refused': sum(r.accepted_v and not r.accepted_m for r in rows),
+        'p1_by_lemma_y': sum(r.src == 'P1' for r in rows),
+        'p1_by_lemma_y_prime': sum(r.src == "P1'" for r in rows),
         'lemma_s': sum(bool(r.lemma_s) for r in rows),
         'lemma_i': sum(bool(r.family) and not r.accepted_m for r in rows),
         'need': sum(r.need for r in rows),
@@ -527,6 +628,7 @@ def main():
     check_count(totals, rows)
     check_theorem(rows)
     check_readings(rows)
+    check_lemma_y_prime(rows)
     check_lemma_v(rows)
     check_left(rows)
     check_family(rows)

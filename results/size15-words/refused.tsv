@@ -24,9 +24,9 @@
 λx y z u.y z y (x (x u))	need	refused (reuse)	cycle	two taken words	-	-
 λx y z u.y y u (x (x z))	need	refused (reuse)	cycle	two taken words	-	-
 λx y z u.y y z (x (x u))	need	refused (reuse)	-	two taken words	-	Lemma S
-λx y z u.y y z (x (x z))	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y z (x (x z))	need	refused (reuse)	cycle	P1'	refuses: size-change test fails	-
 λx y z u.y y y (x (x u))	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
-λx y z u.y y y (x (x z))	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y y (x (x z))	need	refused (reuse)	cycle	P1'	refuses: size-change test fails	-
 λx y z u.y (x (x u)) (λv w.y)	need	refused (rest K)	-	reduced	accepts	-
 λx y z u.y (λv.x (x u)) (λv.y)	need	refused (argument K)	-	reduced	accepts	-
 λx y z u.y (λv.x (x z)) (λv.y)	need	refused (argument K)	-	P1	accepts	-
@@ -35,21 +35,21 @@
 λx y z u.y u (x (x u)) y	need	refused (reuse)	-	reduced	accepts	-
 λx y z u.y u (x (x z)) y	need	refused (reuse)	-	two taken words	-	Lemma S
 λx y z u.y z (x (x u)) y	need	refused (reuse)	-	two taken words	-	Lemma I
-λx y z u.y z (x (x z)) y	need	refused (reuse)	-	P1	accepts	-
+λx y z u.y z (x (x z)) y	need	refused (reuse)	-	P1'	accepts	-
 λx y z u.y y (x (x u)) z	need	refused (reuse)	-	two taken words	-	Lemma I
 λx y z u.y y (x (x u)) y	need	refused (reuse)	-	reduced	accepts	-
 λx y z u.y y (x (x z)) u	need	refused (reuse)	cycle	two taken words	-	-
-λx y z u.y y (x (x z)) z	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
-λx y z u.y y (x (x z)) y	need	refused (reuse)	cycle	P1	refuses: size-change test fails	-
+λx y z u.y y (x (x z)) z	need	refused (reuse)	cycle	P1'	refuses: size-change test fails	-
+λx y z u.y y (x (x z)) y	need	refused (reuse)	cycle	P1'	refuses: size-change test fails	-
 λx y z u.y (x (x u)) u y	need	refused (reuse)	-	reduced	accepts	-
 λx y z u.y (x (x u)) z y	need	refused (reuse)	-	two taken words	-	Lemma S
 λx y z u.y (x (x u)) y u	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
 λx y z u.y (x (x u)) y z	need	refused (reuse)	cycle	two taken words	-	-
 λx y z u.y (x (x u)) y y	need	refused (reuse)	cycle	reduced	refuses: size-change test fails	-
 λx y z u.y (x (x z)) u y	need	refused (reuse)	-	two taken words	-	Lemma I
-λx y z u.y (x (x z)) z y	need	refused (reuse)	-	P1	accepts	-
+λx y z u.y (x (x z)) z y	need	refused (reuse)	-	P1'	accepts	-
 λx y z u.y (x (x z)) y u	need	refused (reuse)	-	two taken words	-	Lemma I
-λx y z u.y (x (x z)) y y	need	refused (reuse)	-	P1	accepts	-
+λx y z u.y (x (x z)) y y	need	refused (reuse)	-	P1'	accepts	-
 λx y z.y y (λu v w.x (x z))	need	refused (argument K)	cycle	one-word	refuses: size-change test fails	-
 λx y z.y y (λu v.x (x (λw.z)))	need	refused (argument K)	-	one-word	accepts	-
 λx y z.y y (λu.x (x (λv w.z)))	need	refused (argument K)	-	one-word	accepts	-

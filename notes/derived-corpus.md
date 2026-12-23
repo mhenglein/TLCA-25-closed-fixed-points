@@ -17,7 +17,7 @@
 
   Each of them is closed at every level, so Fⁿ w has a normal form for every n. 685 of them have NEED, so Lemma O gives them infinitely many closed fixed classes.
 
-  *(24 December 2026, #188: at size 15 the conditions accept 2,036 of the 2,126 derived processes. With Lemma V, Lemma S and Lemma I of [size-15-words](size-15-words.md), every one that the runs do not find unbounded is closed, and 1,446 of those have NEED.)*
+  *(24 December 2026, #188: at size 15 the conditions accept 2,036 of the 2,126 derived processes. With Lemma V, Lemma S, and Lemmas I and Y′ of [size-15-words](size-15-words.md), every one that the runs do not find unbounded is closed, and 1,446 of those have NEED.)*
 - **Falsification.** For 17 of the 1,034, the tree for some n ≤ 5 has a word that reaches itself or grows past 1,000 letters. The conditions refuse all 17. No process that they accept has such a word for n ≤ 8.
 - **The 85 (§3).** For 85 of the 1,034 the invariants of Lemma S do not close, and no note had an argument at every level for any of them. The conditions close 82:
   - 19 by (ii), 4 of them with NEED;
