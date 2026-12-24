@@ -61,7 +61,10 @@ can remove many allocations. No duplication is required of
 these particular steps. They need not be the step found by
 the copy test. Applied to the free-label term in
 [the power argument](cover-test.md#4-testing-the-free-label),
-failure of a necessary test gives a cover. We do not exclude
+failure of a necessary test under the inert collision gives
+a cover of that term. Passage to an open power also uses
+the collision at distinct normal labels in that argument.
+Finite total count would give both collisions. We do not exclude
 all the indicated configurations, or count after a cover.
 
 **Route.** Follow the occurrence at a late stop back through
@@ -123,6 +126,18 @@ use between these two births is the one at c. For a fixed
 pair, every intervening birth that only uses a constant
 selection has made it before the late use of c. Thus there
 is a literal operand edge of c on this lexical path.
+
+More precisely the visit **just after** x(c) is a lexical
+ancestor of x(b), allowing equality. Trace the b reference
+inside the saved argument of c. If it required entering a
+further saved reference already present there, that enclosing
+reference would have been installed after the b reference
+and before c was pushed. Its entry would be selected between
+x(c) and x(b), giving the excluded intermediate interval.
+A later copying of part of the argument takes the occurrence
+back to the same entry when followed to its allocating push.
+Thus this is the actual activation of c, even if the argument
+is entered many times.
 
 **One-step rule.** Record the pair of addresses
 
@@ -215,11 +230,12 @@ including any choices at stops. Every operator descent adds
 one and each lambda body descent subtracts one down to zero.
 A stop choosing an operator at empty stack would **not**
 push. In that case the literal calculation keeping the push
-is an upper bound after the first empty stack. Before that
-first zero the calculation is exact. Consequently the path
-starting at height one also reaches zero and ends positive,
-by monotonicity up to the first zero of the actual walk and
-agreement there, followed by the upper bound. An operand
+is an upper bound after the first empty stack. At the actual
+entry height the calculation is exact up to the first zero.
+Started at one, it is at most the actual height until that
+zero by monotonicity, agrees there and bounds the actual
+height above thereafter. It too reaches zero and finishes
+positive. An operand
 edge is the separate alternative in the test. This proves
 the stronger condition and in particular rules out every
 string of lambdas ending in a variable.
@@ -240,7 +256,11 @@ k successive p and k successive q projections are paired
 by hᵏ, with all intermediate moves defined. In particular
 this applies to the actual original paths followed in the
 indicated directions from S. We are not choosing fresh
-unrelated joins at successive stages.
+unrelated joins at successive stages. For example start with
+the paths e and g of [the walk construction](walk-words.md#2-two-comparisons-with-the-same-property).
+Continue e by the residual e/g on S = G(Q), reaching L(Q).
+Continue g by g/e on S = E(P), reaching L(P). The two copies
+of S are identical. Here e/g means e after g.
 
 Consider a birth segment with a B row of at least k+1 members.
 Number the m groups touching its B births from zero in their
@@ -278,7 +298,8 @@ It does not require the birth segments to be consecutive.
 
 ## 5. If one path misses the stronger test
 
-Orient h from that path. By §3 every sufficiently late group
+Call the path missing the stronger link p and the other q.
+Orient h from p to q. By §3 every sufficiently late group
 retains its first member on this path. Number **all** groups
 from zero. There is now a strictly increasing map g on a tail
 of the natural numbers, sending a group to the group matched
@@ -384,6 +405,17 @@ or power arguments. The SHA-256 digests follow.
 
     1a91b551779a55895dbd742366c71b3628b95afd553fcc802c1ec3682595063a
     78891675a62c5e7d74a983f9c5fb15f54900021d138e1980e664e9f58c60c847
+
+[Independent tests at 5817256](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8048478166)
+checked the two height calculations and the equivalence in
+§4 under the residual intersection hypothesis. They also
+included 657 splits under a separate substitution calculation
+and 150,510 segment powers on two through seven births.
+Taking powers of the **groups alone** would be unsound.
+For instance number four births from zero in groups 0,1,1,2
+and take the arrows 0→2 and 1→3 on births. The group arrows
+compose once but no birth has two moves. This is an order
+example. The proof uses a row of actual bindings.
 
 **Next question.** Can a single finite comparison realize
 the tail in §5 with arbitrarily many births in one segment?
