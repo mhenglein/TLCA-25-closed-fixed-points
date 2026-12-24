@@ -43,7 +43,7 @@ The [stopped tests](notes/resolution/integration/stopped.md) give the detailed o
 - [Returning to the same finite table](notes/resolution/changing-probe.md) fails for every stride in a two-sided example.
 - [Translations by units](notes/resolution/word-stabilizers.md) on the specified words force a stationary power if those words cover all fixed points.
 
-### Earlier controls from the [captured arguments branch](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/4d8dfb7a09ed3217d6fbc879752a9e76ae6bd5e8)
+### Earlier stopped arguments from the [captured arguments branch](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/4d8dfb7a09ed3217d6fbc879752a9e76ae6bd5e8)
 
 - [Six stopped arguments](notes/resolution/integration/historical.md#six-stopped-arguments) cover open axes, waiting, positions, one-sided costs, literal spellings and shared prints.
 
