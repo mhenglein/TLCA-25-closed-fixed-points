@@ -59,7 +59,8 @@ def histories(term, steps, counts):
             counts["push marks"] += 1
         if e.kind == "show":
             assert set(stops[e.time]) == set(chosen.items())
-        counts["visits"] += 1
+        counts["replay events"] += 1
+        counts["direct visits"] += int(e.kind != "show")
     # Propagate the specified first lookup all the way through each
     # possible read path. Reachability uses the actual stack at x.
     paths = {p: set() for p in groups}
@@ -134,13 +135,26 @@ def rotated(k, counts):
                         assert t <= p(z)
                     y, u, v = z, v, u
                     counts["alternating edges"] += 1
+                    counts["direct edges"] += int(ev[t].kind != "show")
                 counts["starts"] += 1
+                counts["direct starts"] += int(ev[t].kind != "show")
     counts["ordered pairs"] += k * (k - 1)
+
+
+def nested_reference():
+    # The use of b stamps the reference to a and its child. Saving
+    # before the b use is insufficient to exclude both selections.
+    t = app(lam("a", app(lam("b", "b"), "a")), rotation(2))
+    events, gs, at, marks = histories(t, 3, Counter())
+    assert events[4].label == "b" and events[5].label == "a"
+    assert gs[0][1] == 1 and events[5].source == 0 and not at[4]
+    assert 6 in gs and marks[6] == {4, 5}
 
 
 def main():
     if not __debug__:
         raise RuntimeError("run with assertions enabled")
+    nested_reference()
     counts = Counter()
     for k in range(2, 9):
         rotated(k, counts)
@@ -154,8 +168,9 @@ def main():
         for n in (1, 2, 4, 6):
             histories(t, n, counts)
     assert counts["read paths"] > counts["indirect"]
-    for key in ("visits", "push marks", "retained", "read paths", "indirect",
-                "ordered pairs", "starts", "alternating edges"):
+    for key in ("replay events", "direct visits", "push marks", "retained",
+                "read paths", "indirect", "ordered pairs", "starts",
+                "alternating edges", "direct starts", "direct edges"):
         assert counts[key]
         print(key, counts[key])
 

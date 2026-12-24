@@ -199,13 +199,22 @@ a trace. It does not license contracting the indicated applications
 in the term.
 
 **All selections for a retained visit belong to G.** Suppose not
-and take the latest offending lookup x for that visit t. There is
-an outside interval with p(o(y)) < x < y < t. If y is selected for t
-then t came from the operand saved before x, so x could not select it.
+and take the latest offending lookup x for that visit t. Apply
+(1) at x for a later R push. Since x is outside G, the second
+bullet above gives a y in O with p(o(y)) < x < l(o(y)) < y.
+Also y < t since x < t and t is retained. The frame for y was
+**still pending** at x, so (1) at x for t and S(x,t) exclude S(y,t).
 At y some pending frame therefore has a later selected use k for t.
 It cannot be in Γ, since its owner is outside R. And k cannot be in O,
 since its owner was pending at y and the two outside selections would
 conflict on late R pushes. This contradicts the choice of x.
+
+**Correction to [the first draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a0cd8902261cb8ae11fbb0c4167474663cc89a48/notes/resolution/binding-choices.md#4-which-intervals-can-be-skipped).**
+That argument used only p(o(y)) < x < y at the crucial step.
+Consider (λa.(λb.b) a) T with T the rotation in §9. The b lookup x
+stamps the installed reference to a and its child. The subsequent
+a lookup y and x both select the first push of T. Here l(o(y))
+is before x. The stronger witness above is needed.
 
 Two different minimal choices have only finitely many common R pushes
 by (3). They also have **only finitely many common retained visits**.
@@ -435,13 +444,21 @@ on the choice argument alone. It supplies no uncovered collision.
 Run `python3.12 -IB experiments/resolution/binding_choices.py`
 from the repository root with assertions enabled. The
 [script](../../experiments/resolution/binding_choices.py) checks (1)
-against (2) at 7,856 visits and against literal substitution at
+against (2) at 7,597 visits and against literal substitution at
 2,510 application nodes, including applications leading to displays.
+The earlier replay routine also emits a separate show on f after
+each of 259 display applications. We check all 7,856 replay events
+but omit these duplicate observations from the direct visit count.
 On the inheritance test 235,784 selections persist, and 805,794
 require a read path, including a direct control. For k from 2 to 8
 it tests all 168 ordered pairs of distinct choices in the rotating
-examples. It checks 5,530 starts and 17,094 alternating edges,
-including repetitions across starts. These are bounded checks.
+examples. It checks 5,082 starts and 15,666 alternating edges with
+direct stops, or 5,530 starts and 17,094 edges counting the extra
+shows. Counts include repetitions across starts. A separate control
+checks both selected lookups in the §4 correction. An independent
+review replayed the 7,597 direct visits by tracing addresses and
+tested the rotation through 6k segments for k from 2 to 9, 11 and 13.
+These are bounded checks.
 
 The [two external Lean inputs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8045127749)
 run separately from formal/ at the stated base with
@@ -460,6 +477,12 @@ and Quot.sound.
   properties in §4 and separation of the retained sets on the
   interval. Its colour structure supplies the local pending-frame
   implication.
+
+The [review extension](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8045438770)
+appended to the first input checks the corrected selection argument
+in §4 under the local hypotheses. The combined input has SHA-256
+`a55b56b324ec56d558e3ba529fca3109036c4063a2c63a919c60fc4d545e7e14`.
+The same command at a0cd890 gives PASS with the same axiom list.
 
 The derivation of the machine rules, the minimal choices, the
 action of h, the consequences of that action and the unbounded
