@@ -249,7 +249,10 @@ We use two observations.
   taking a child. Entering a saved operand uses the earlier
   push for this same argument, with exactly its saved
   environment. If the push was outside N the entered operand
-  in N can only be N itself. Opening a lambda at a stop or
+  in N can only be N itself. Even at a lookup of a binding
+  that is not good this gives a witness for the next visit.
+  No equality across such a lookup is assumed.
+  Opening a lambda at a stop or
   passing a pop that is not good takes a body and projects
   its parameter to `*`. At a good pop use the induction
   hypothesis at the **earlier push** and the first observation.
@@ -337,6 +340,54 @@ Classical.choice and Quot.sound. The SHA-256 digests in that order follow.
 
     a111f9f55f5a15e0d7b6b5fefc82d0bb60251baa1a67d0fa2b9ad0e4896cacd2
     a7adf3bc6862bdf72e0c717fb42a5a784ceeaee6e62bb6d70c39b26a2c10a224
+
+## 6. Two checks from independent review
+
+Both [reviews at b9bf90a](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8047507480)
+passed. Here are two additional examples included in the
+script above. Write let for an applied lambda.
+
+**There can be no spare letter.** Use
+
+    let B = λb k.f (b k) in
+    let A = λa.B a in
+    let z = A I in z (z I).
+
+Contract the bindings for A, a and z in order. Or contract
+B, b and z. Both paths give
+
+    let C = λx k.f (x k) in (C I) ((C I) I).
+
+Choose the operand at each f. The two visits to x in the
+result have different units. Each lifts to the read of b
+by the first path and of a by the second. In both segments
+the earlier unit has length six and starts at offset one
+from zero. The later one starts at offset seven. Thus §2
+really can use the entire available interval. Some other
+ordinary visits are fixed in this example.
+
+**Positions alone would be insufficient.** Put
+
+    N = λd.d (λa.a I) y
+    T = (λy.(λz.z I) N) (λs.λt.t).
+
+The push at a I, the lookup of a and the resulting visit to
+y are all in N. The supplying push and pop for a are also
+in N. But that push waits through a visit to the identity
+outside N. Indeed N itself is normal and y is only an operand.
+This is the reason for requiring the whole support in §4.
+
+The independent checks included 35 transfers through pairs of
+paths, 18,935 checks of pruning an interval tree and a return to
+an earlier activation of one binder. The linked comment gives
+the two additional Lean inputs. At b9bf90a with the command in
+§5 these checked existence of a mixed row and recursive support
+from the local rules, and the substitution and lifting arguments
+for the projection. Their stated dependencies use at most
+propext, Classical.choice and Quot.sound. The hashes follow.
+
+    e6d0802b678abf742d7a283efa599a6354c03c4d333e04b9be1d0ad41f5af5fd
+    2b85e07bc42393cad6da2f21ef805c3cca53f4d280129cacacb64623012ea6a4
 
 **Next question.** Can the two paths keep supplying such
 external calls from earlier segments at unbounded depths?

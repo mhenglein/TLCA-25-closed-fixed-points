@@ -13,7 +13,7 @@ from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from walk_words import (Limit, binder, blocks, contract, expand, kind, positions,
+from walk_words import (Limit, binder, blocks, contract, expand, kind, path, positions,
                         random_term, redexes, run)
 
 
@@ -309,6 +309,69 @@ def controls():
     assert c["strict subwait"]
 
 
+def two_paths():
+    """Check the exact boundary in the independent review example."""
+    counts = Counter()
+
+    def bind(v, body):
+        return ((body,), v)
+
+    s = bind(Y, bind(((1, 0),), bind((0, I), (0, (0, I)))))
+    p, q = path(s, ["00", "001", "00"]), path(s, ["", "10", "00"])
+    t = p[-1][2]
+    assert t == q[-1][2] == bind(Y, ((0, I), ((0, I), I)))
+    final = run(t, choices=["1", "1"])
+
+    def origins(script):
+        h, orig = final, list(range(len(final)))
+        for src, r, _ in reversed(script):
+            h = one_step(src, r, h, counts)
+            kept = [k for k, e in enumerate(h) if e.address != r and
+                    (e.owner < 0 or h[e.owner].address != r)]
+            orig = [kept[k] for k in orig]
+        return h, orig
+
+    old, early = origins(p)
+    other, late = origins(q)
+    assert old == other
+    w, cuts = expand(old)
+    a, _ = units(old)
+    b, _ = units(final)
+    short, long = [], []
+    for pos in [i for i, e in enumerate(final) if e.address == "10010"]:
+        i, j = early[pos], late[pos]
+        k = next(m for m in reversed(range(i)) if old[m].action == "s")
+        assert k + 2 == i < j == i + 1 and len(a[i]) == 6
+        short.append(a[i])
+        long.append(b[pos])
+    assert len(short) == 2 and short[0] == short[1] and long[0] != long[1]
+    assert w[cuts[0]:cuts[0] + 8] == w[cuts[1]:cuts[1] + 8]
+    assert w[cuts[0] + 1:cuts[0] + 7] == list(short[0])
+    assert any(early[i] == late[i] for i, e in enumerate(final) if e.action == "a")
+    print("two paths", "offsets 1 and 7", "unit length", len(short[0]))
+
+
+def weak_condition():
+    """A pending call with all its own visits inside N does not suffice.
+    The supply of a goes through a lambda outside N."""
+    n = (((0, ((0, I),)), 1),)
+    t = (((((0, I),), n),), ((0,),))
+    h = run(t, choices=[])
+    u = dict(positions(t))
+    root = "001"
+    assert u[root] == n and not redexes(n)
+    assert head_use(open_operand(u, root), "@0") == -1
+    i = next(i for i, e in enumerate(h) if e.address == root + "0010")
+    assert [e.action for e in h[i:i + 3]] == ["a", "x", "x"]
+    assert all(e.address.startswith(root) for e in h[i:i + 3])
+    assert binder(u, h[i + 2].address) == "0"
+    owner = h[i + 1].owner
+    _, pops = units(h)
+    assert h[owner].address.startswith(root) and h[pops[owner]].address.startswith(root)
+    assert any(not e.address.startswith(root) for e in h[owner:pops[owner] + 1])
+    print("weaker premise", "external support needed")
+
+
 def families():
     """Generate an occurrence of y under a varying number of binders,
     with I detours on the operator path and around the whole argument."""
@@ -365,6 +428,8 @@ def main():
     if not __debug__:
         raise SystemExit("assertions required")
     controls()
+    two_paths()
+    weak_condition()
     families()
     random_paths()
 
