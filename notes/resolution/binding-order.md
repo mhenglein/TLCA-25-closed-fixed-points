@@ -227,7 +227,9 @@ mark if this occurrence came from its saved operand through the
 substitution at the pop. Use the actual lookup u that entered
 this copy. These are the [selected transfers](../threaded-arguments.md#2-the-selected-lookup).
 A later replacement at a variable does not inherit the marks of
-that variable.
+that variable. For example, in (λx.x (f f)) (λd.d) the lookup
+of x supplies the identity, but the selected transfer to the
+stop at f f uses d alone.
 
 For clarity, one can trace the occurrence backwards through
 the computation with environments inlined. Through a pop, an
@@ -252,7 +254,14 @@ the following two facts.
    their selected lookups for a surviving target restricts
    precisely to the surviving bundles. For a single step,
    inlining the contracted parameter removes its own
-   references on the path to the node. In an inserted copy
+   references on the path to the node. Equivalently keep a stack of references
+   on that path while running backwards. At a lookup with the
+   mark in the operator add its binding and use. At its pop
+   follow the matching reference back into its argument and
+   jump to its push. Filtering the stack omits a deleted lookup
+   and a deleted pop skips only its adjacent push. At a retained
+   pop the decision to make that jump and its endpoints therefore
+   agree. In an inserted copy
    every surviving older reference goes back into the same
    saved operand at the corresponding lookup. In the body
    the references of the other parameters are unchanged.
@@ -322,7 +331,10 @@ would have jumped to its supplying push in this tree.
 
 This gives an allocation in the third case on this level.
 At level k it comes from a row in B of size at least k+1,
-by §2. As k was arbitrary this proves unboundedness.
+by §2. As k was arbitrary this proves unboundedness. The tree implication
+is one way. For example in (λa.(λb.b) a) (f f) both a and b
+transfer the permanent application. Its lexical path through
+the saved operand of the first push alone already reaches it.
 
 Finally a binding used infinitely often cannot be looked up at
 height zero. Its saved environment predates the push. Without
@@ -427,9 +439,24 @@ left in the variant. Each transferred call uses d d in place
 of D D. In the next segment the operator d consults the entire
 earlier sequence for **this call alone**, and saves the other
 d for the following segment. So each group has the stated
-read pattern. Its different members cannot reach one another
-by §1's edges, since none of their lookups occurs in their
-birth segment and the initial push-pop intervals are disjoint.
+read pattern. Between a d push and its pop there is
+either no event, for a literal D D, or only lookups of earlier
+incarnations of d. Every immediate predecessor therefore has its
+pop in a strictly earlier segment. Since pop times increase along
+paths, no other d of this segment can reach it.
+
+**Repair.** The [first version](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a06f0feab43aee150fc3150b8f9140412536dc61/notes/resolution/binding-order.md#L430-L432)
+appealed just to disjoint waits and no reads of the two bindings
+in their birth segment. An indirect path can survive both tests.
+For example, with I = λw.w, use
+
+    (λa c d.c (f f) a d) I (λb u v.f (u b)) I.
+
+The waits for a and b are disjoint at height two. Their only
+reads follow the first stop. But a → c → b since c is pending
+at the push of a and the lookup of c occurs during b's wait.
+The argument in §1 and the two earlier applications in §§3-4
+use the full path relation throughout.
 
 None of these d values supplies the actual f. The f occurrences
 come from Z. The z bindings form two alternating sequences
@@ -463,8 +490,9 @@ f, including in combination with the bindings of earlier stages.
 Within a stage they use distinct pending arguments. A function
 λy.a y first pops its incoming argument, then pushes the variable
 y for the next call. The a bindings of this stage form an
-antichain. No lookup of one occurs before the last of them has
-popped, and their push-pop intervals are disjoint.
+antichain. Their pushes are at height zero, so neither a push
+nor its pop can be inside another wait. No lookup of one occurs
+before the last of them has popped.
 
 But the pushes at height three are precisely the self-arguments
 in r r. The countdown and the Scott number constructors require
@@ -482,12 +510,27 @@ The [script](../../experiments/resolution/binding_order.py)
 compares the unshared environment machine with literal
 substitution marking the nodes of the whole value on each read.
 It checks the three runs through segment 9 and both projections
-in 48 finite comparisons, including the carrying lists. It also
-checks the dependency conclusion for 1,431 differing earlier
-lookup selections in the stage example against stop 9. Bounds
-on those examples are proved above where stated. The program
-does not decide unboundedness and is not a test of arbitrary
-residual grids.
+in 48 finite comparisons, including the carrying lists. It records
+the free f after a final push. Its incoming marks here are those
+of the literal application at the permanent stop.
+
+All 1,431 unequal earlier selections in the stage run against
+stop 9 were selected only for the birth. Here is a control for
+the other direction identified during review. Use
+
+    W = λk.f k,   J = λi.a (i i),   T = λb.(λa.J J) b,
+    (λg.g T) (λv.v W)
+
+with J written inside the binder for a. The first read of g
+carries the stop but not the push binding a. The latter is
+carried by a read of v. The path from g to the binding of b
+passes through v. There is no direct edge. The self-application again uses a and b
+at every later stop. The script checks the different selections,
+the indirect path and the earlier counterexample.
+
+Only the arguments above extend these particular examples to all
+sizes. The program cannot decide unboundedness or check arbitrary
+infinite residual grids.
 
 The open issue is whether one finite program with **one** pair
 of reductions can maintain the infinite nested family with no

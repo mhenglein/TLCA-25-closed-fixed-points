@@ -156,7 +156,7 @@ def checked(term, n):
 
 
 def compare_births(varying, gs, direct, births, later):
-    """Check both directions of the mark comparison in the stage example."""
+    """Allow either orientation of an unequal selected lookup."""
     changes = 0
     for f in varying:
         assert dict(later)[f] > f
@@ -187,6 +187,11 @@ def observe(term, n, mode):
         assert len(ps) == size and incomparable(ps, direct)
         assert all(ev[p].height == (0 if is_stage else 2) for p in ps)
         if not is_stage:
+            for p in ps:
+                for u in range(p + 1, gs[p][1]):
+                    earlier = ev[u].source
+                    assert ev[u].kind == "use" and ev[earlier].time < t
+                    assert ev[gs[earlier][1]].label == "d"
             assert not any(ev[gs[p][1]].label == "d" for p, _ in marks[t])
         if not ps:
             continue
@@ -266,9 +271,45 @@ def comparison(size, depth):
     return len(h)
 
 
+def indirect_controls():
+    # Earlier uses than the marked birth can occur on either side.
+    # After the first stop the self-application again selects a and b.
+    w = lam("k", app("f", "k"))
+    j = lam("i", app("a", app("i", "i")))
+    t = lam("b", app(lam("a", app(j, j)), "b"))
+    term = app(lam("g", app("g", t)), lam("v", app("v", w)))
+    ev, marks, gs, direct, _, births = checked(term, 6)
+    p = by_role(ev, gs, "a", 0)[0]
+    b = by_role(ev, gs, "b", 0)[0]
+    g = by_role(ev, gs, "g", 0)[0]
+    v = by_role(ev, gs, "v", 0)[0]
+    assert p == 8 and births[p] == ((v, 6),)
+    assert (g, 3) in marks[0] and (g, 3) not in births[p]
+    assert (v, 6) not in marks[0]
+    assert b not in direct[g] and v in direct[g] and b in direct[v]
+    assert 3 < 6 < gs[b][1] < p
+    for m in marks:
+        assert dict(m)[b] > dict(m)[p] > p
+    assert compare_births([b, p], gs, direct, births, marks[-1]) >= 2
+
+    # Disjoint push/pop intervals and no reads in the birth segment
+    # do not suffice. The intervening c gives a -> c -> b.
+    ident = lam("w", "w")
+    term = app(lam("a c d", app("c", app("f", "f"), "a", "d")),
+               ident, lam("b u v", app("f", app("u", "b"))), ident)
+    ev, _, gs, direct, _, _ = checked(term, 1)
+    a, c, b = [by_role(ev, gs, name, 0)[0] for name in ("a", "c", "b")]
+    assert (a, gs[a][1], b, gs[b][1]) == (2, 3, 8, 10)
+    assert all(len(gs[p]) == 3 and ev[gs[p][2]].time == 1 for p in (a, b))
+    assert b not in direct[a] and c in direct[a] and b in direct[c]
+    assert not incomparable([a, b], direct)
+    print("two indirect paths, both orientations checked")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("replay needs assertions")
+    indirect_controls()
     for name, program in (("one", cells()), ("both", cells(True)), ("stages", stages())):
         observe(program, 9, name)
     edges = [comparison(k, n) for k in range(1, 13) for n in (0, 1, 4, 9)]
