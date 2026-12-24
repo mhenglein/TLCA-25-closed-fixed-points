@@ -149,19 +149,23 @@ def compare(k, n):
     counts, depths = path_test(events, groups, rank, spine)
     assert counts[0] == k
     assert max(rank[p] for p in spine) >= rows
-    return rows, len(shift), counts, depths
+    shows = sum(events[i].kind == "show" for i in shift)
+    assert shows == n + 1
+    return rows, len(shift) - shows, shows, counts, depths
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("run with assertions")
     assert stages() == extended(0)
-    totals = [0, 0]
+    totals = [0, 0, 0]
     for k in (1, 2, 3, 5, 8):
         for n in (1, 2, 4, 6):
-            rows, matches, counts, depths = compare(k, n)
+            rows, matches, shows, counts, depths = compare(k, n)
             totals[0] += rows
             totals[1] += matches
+            totals[2] += shows
         print("wrappers", k, "stage", n, "longest rank-zero block", counts[0],
-              "original depth", depths[0], "final depth", depths[-1])
-    print("20 comparisons, rows", totals[0], "matches", totals[1])
+              "instrumented depths", depths[0], "to", depths[-1])
+    print("20 comparisons, rows", totals[0], "visits", totals[1],
+          "extra shows", totals[2])

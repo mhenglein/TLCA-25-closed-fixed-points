@@ -2,7 +2,7 @@
 
 24 December 2026. Main 46bd8f3. [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8042447828)
 and [external test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8042753390).
-Ordinary argument for review.
+Reviewed ordinary argument.
 
 ## Question and route
 
@@ -100,7 +100,15 @@ even when there are more operand edges on the path.
 
 The same fact holds for consecutive immediate nestings on the
 path to one fixed target. The argument does not infer a raw
-reference to every enclosing transfer.
+reference to every enclosing transfer. For example take Y to be
+an application of free variables and run
+
+    (λs.(λb.s b) Y) (λa.(λc.c) a).
+
+The selected transfers to Y for b, a and c nest in that order.
+The operand of c refers directly to a. It lies in the code
+supplied by s, outside the body binding b. Skipping a would
+make the scope assertion false.
 
 ## 2. Change the tree, keeping the visits
 
@@ -183,9 +191,10 @@ in either direction. They give 2m+1 vertex-disjoint paths of
 s reads each. The vertices at each position occupy consecutive
 places in one row. Distinct positions belong to different
 rows by the antichain property. None of the participating
-vertices is fixed. The endpoints all belong to B in one
-segment, although the other endpoints need not belong to the
-original block.
+vertices is fixed. All terminal vertices hʲ(b)
+belong to B in b's segment. Only b has to lie in the stated
+block. The earlier vertices supplying the paths need not be
+in B.
 
 In particular it is not enough to build large moving groups
 once, or even to arrange large groups at rare places in B.
@@ -237,17 +246,25 @@ The [script](../../experiments/resolution/binding_suppliers.py)
 compares marked substitution with the environment calculation,
 computes the ranks from pending stacks and independently from
 the contents of each wait, and checks the tree changes by
-explicit words. It compares both reductions against a fresh run
-at the smaller size. With k = 1, 2, 3, 5, 8 through stages
+explicit words. It compares the predicted surviving events of both
+reductions against a fresh run at the smaller size. With k = 1, 2, 3, 5, 8 through stages
 1, 2, 4, 6 it checks 20 comparisons, 175 groups including
-singletons, and 14,736 matched visits. These are finite checks.
+singletons, and 14,651 matched visits. The instrumented run
+also keeps 85 extra events for the heads f, one per display.
+They subdivide edges or add a final leaf, so depths in the log
+may exceed depths in the walk stopping at the application.
+Independent checks repeated all 20 cases at the literal stops
+and tested the actual beta paths in 87 cases. These are
+finite checks.
 
 The [Lean input](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8042753390)
 proves the ancestry and height steps and the final bound under
 the scope, wait and lexical link hypotheses. It uses an
 infinite sequence of visit indices, with parent i for visit
 i+1 except at lookups. It does not derive the hypotheses from
-lambda syntax or prove the counting claim.
+lambda syntax or prove the counting claim. Two [review inputs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8043063485)
+test the lexical link under the environment and selection
+rules, and the translations under the comparison hypotheses.
 
 The next question is whether a single pair of reductions can
 provide the translated paths of §3 without fixed bindings
