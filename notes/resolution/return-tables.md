@@ -220,3 +220,7 @@ And a list occurrence specified by origin still requires its own
 projection argument. The next test is whether allowing a family
 of patterns and passing only selected observations around it
 can remove all conflicting copies.
+
+**Follow-up.** [Return machines](return-machines.md) shows that the
+sufficient tests here cannot hold universally. A two-sided example
+fails periodicity for a single fixed finite observation.

@@ -263,3 +263,7 @@ Quot.sound. Wildcards, the reading, finite-state argument, pruning
 and application are ordinary arguments only. Next test cyclic
 patterns for a two-sided join where the charges inside the join
 never stop changing.
+
+**Follow-up.** [A returning term can run a tape machine](return-machines.md)
+gives an explicit counterexample to extending (1) to arbitrary
+two-sided joins, even with bounded directed moves on the outputs.

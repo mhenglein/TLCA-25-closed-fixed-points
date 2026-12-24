@@ -303,3 +303,10 @@ slot for arbitrary reducts. Stop the local terminal argument here.
 Resumption needs a global bound or a way of avoiding it. Is a first
 short comparison with K on this residual sequence controlled by
 the original finite square?
+
+**Follow-up.** [Return machines §6](return-machines.md#6-projecting-one-comparison)
+answers the last question in the negative for general approved
+squares. The implication from an approach to a particular ancestor
+in (8) and the restriction on minimizing trials in (3) still stand.
+The construction there does not establish that either applies to
+its simulated runs.

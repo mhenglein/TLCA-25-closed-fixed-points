@@ -246,3 +246,7 @@ report is required. [Q001](../../research/questions/Q001.md) remains
 open. Can the repeated comparisons in a minimizing trial be followed
 by finite register substitutions, or can they produce genuinely
 unbounded computation at the advancing position?
+
+**Follow-up.** [Return machines §6](return-machines.md#6-projecting-one-comparison)
+realizes unbounded computation in an actual projected key sequence.
+The extra minimizing hypothesis remains open.
