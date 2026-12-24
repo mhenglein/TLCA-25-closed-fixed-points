@@ -41,6 +41,7 @@ The [stopped tests](notes/resolution/integration/stopped.md) give the detailed o
 - [Two proofs](notes/resolution/universal-loops.md) separate all positive words on the marked pieces. The corresponding changes can still preserve the closed value.
 - [Changing observers](notes/resolution/moving-observers.md) can charge an increasing price even for the identity. Accounting must subtract the cost of the new observation.
 - [Returning to the same finite table](notes/resolution/changing-probe.md) fails for every stride in a two-sided example.
+- [Retaining the control](notes/resolution/retained-key.md) bounds one comparison with an ancestor of P. Repeating the argument still charges for every intervening change of the key.
 - [Translations by units](notes/resolution/word-stabilizers.md) on the specified words force a stationary power if those words cover all fixed points.
 
 ### Earlier stopped arguments from the [captured arguments branch](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/4d8dfb7a09ed3217d6fbc879752a9e76ae6bd5e8)

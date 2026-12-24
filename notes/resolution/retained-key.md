@@ -20,6 +20,11 @@ The goal is separation from the default, then the
 for all finite sizes. This note proves coverage away from the key and
 two necessary conditions for a merger. **It does not prove separation.**
 
+The linked list generators, ordered projection, sparse dispatch and
+tester are [archived premises](integration/historical.md) at dce106a.
+They lie outside main at 8918e3c. The new comparison uses those
+results as stated. It does not reverify their full proofs.
+
 ## 1. The terms
 
 Use I = λx.x, δ = λx.x x, o = δ δ and ⟨x,y⟩ = λh.h x y. A zero is a
@@ -77,11 +82,13 @@ Enumerate scripts i ≥ 1 including literal closed cᵢ,uᵢ and paths
     uᵢ ⇒(pᵢ) Nᵢ ⇐(qᵢ) F_{cᵢ}(uᵢ).
 
 Here pᵢ and qᵢ are the two budgets. Reject malformed scripts.
-Choose any total computable thresholds on valid scripts satisfying
+For definiteness choose total computable thresholds on valid scripts satisfying
 
     sᵢ ≥ i + 2pᵢ + qᵢ + 1,           Wᵢ > pᵢ + qᵢ.
 
-Approve if
+The stronger choice of Wᵢ puts the whole written price below the
+threshold in (3). Positivity alone suffices to exclude a minimizing
+default in §2. Approve if
 j(cᵢ,K) > sᵢ. This is a finite test, since from fixed terms every
 bounded number of parallel rounds has finite, effectively enumerable
 outcomes. For each approval put exactly this instruction into L at
@@ -162,8 +169,9 @@ the remaining rounds to the very same endpoint o d′ V′ into head
 steps and restricted rounds by [Budget.factor](../../formal/FrontierResearch/Directed/Budget.lean).
 No stop before Z(B) can be used. Up to the consumption of the final I
 the immediate operator still has a binder reduct. During the decoder
-supplies the same holds up to the consumption of u. All later head
-steps act only in I δ δ. Thus the raw Vᴵ field reaches V′ with at most
+supplies the same holds up to the consumption of u. At Z(B) itself
+the head I has four operands, while δ in o d′ V′ has three. All
+later head steps act only in I δ δ. Thus the raw Vᴵ field reaches V′ with at most
 p−3 rounds. Its one-round path to V(K,P) adds at most one round on
 the opposite side by the parallel rectangle. We obtain a join for
 V(K,P), V(d,y) of total price at most p+q−2. Apply (1).
@@ -238,7 +246,7 @@ PASS in Lean 4.33.1. The axiom reports for NeutralPrint.rootTest and
 NeutralPrint.keyOnly list propext and Quot.sound. These check (5)
 under the carrier rigidity, zero head and decoder hypotheses, including
 an arbitrary extra field and the closure of tails for the full join.
-The instantiation, (1)–(3), (6) and the coverage proof are ordinary
+The instantiation, (1)–(3), (6)–(8) and the coverage proof are ordinary
 arguments. No new formal library declaration is claimed.
 
 ## 4. A recurrence on actual terms
@@ -280,9 +288,10 @@ If Y →* P and Y ⇒ʳ Z ⇐ᵗ uₙ then, as in (6),
 In particular a late approach to such an ancestor at bounded price
 forces a late short join for the monotone sequence of actual
 parameters. Combining (8) with k₀ ⇒(nq) kₙ loses nq rounds. There is
-no reason from (7) alone to drop them. For the thresholds in §1,
-(6) already rules out reaching this situation for n q + r + t ≤ i/2
-when u = uᵢ. Larger computable windows can be included in the test.
+no reason from (7) alone to drop them. In fact (8) and c ⇒ᑫ k₀
+give j(c,K) ≤ q + nq + 2p + 2r + t + 1. Thus on script i we must
+have nq + 2r + t > i by §1. Larger computable windows can be
+included in the test.
 
 The unproved step is to force an approach covered by (4) or (8)
 **within a computable window**, or to bound the price of getting
@@ -290,5 +299,7 @@ from c to the relevant kₙ independently of n. A comparison with P
 can unfold P instead of reducing to P. The last operand remaining a
 tail does not identify which old position was chosen in two different
 proofs. In particular (3) and (7) do not license a global choice of
-slot for arbitrary reducts. Is a first short comparison with K on
-this residual sequence controlled by the original finite square?
+slot for arbitrary reducts. Stop the local terminal argument here.
+Resumption needs a global bound or a way of avoiding it. Is a first
+short comparison with K on this residual sequence controlled by
+the original finite square?
