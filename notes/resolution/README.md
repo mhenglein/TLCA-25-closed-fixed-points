@@ -17,6 +17,7 @@ one equation**, including terms with no head normal form.
 | Question | Current result in the working notes | What remains |
 | --- | --- | --- |
 | Can a finite list of fixed-point choices settle the count? | [One operator](canonical-spectrum.md) can have any prescribed positive finite number of answers even on the whole tested class of choices. The constructed operator has infinitely many fixed classes. [Two tests](paired-spectrum.md) restrict the answers of a common program further. | Prove coverage for one operator or produce more solutions outside the chosen class. |
+| Can the input stay visible in every open power after two labelled calls coincide? | [A single such equality](persistent-cuts.md) then forces arbitrarily many distinct saved arguments to be read across a common cut in one of two orders. | Can a single pair of reductions support such groups at every scale? |
 | Can one detect when a power hides every input under unsolvable terms? | Under the stated collision, [one free label](cover-test.md) tests all positive powers. A finite Böhm tree at that collision suffices. | Prove the test succeeds in the unrestricted case, or exploit the surviving uncovered trace. |
 | Does passing to a power introduce spurious solutions? | The proposed [overlap construction](overlapping-guards.md), [under binders](guards-under-binders.md) and [through applications](consuming-binders.md), tracks consecutive shifts. Its two maps would preserve least periods. | See the [independent review](integration/guard-review.md). The count for the resulting system remains open. |
 | Can algebraic actions give a finite example? | [Invertible words](invertible-words.md) implement groups. [The test on arbitrary inputs](word-stabilizers.md) rules out a class of translations under a coverage hypothesis. [Guarded equations](lifting-word-equations.md) isolate a remaining case. | Control all fixed points, including words outside the intended group. |
@@ -93,6 +94,7 @@ track competing approaches.
 ## Guarded occurrences, observations and powers
 
 - [A single labelled term tests every power](cover-test.md)
+- [Which saved arguments must be read after a common cut?](persistent-cuts.md)
 - [Removing a power with no ordered reading](overlapping-guards.md)
 - [Allowing a protected term to use its enclosing binders](guards-under-binders.md)
 - [A marked occurrence can supply the lambda](consuming-binders.md)
