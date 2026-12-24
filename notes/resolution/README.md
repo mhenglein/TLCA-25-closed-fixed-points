@@ -20,6 +20,7 @@ one equation**, including terms with no head normal form.
 | Can the input stay visible in every open power after two labelled calls coincide? | [A single such equality](persistent-cuts.md) then forces arbitrarily many distinct saved arguments to be read across a common cut in one of two orders. | Can a single pair of reductions support such groups at every scale? |
 | What if even a hidden input escapes every finite root-active covering? | [One comparison at two inert inputs](binding-order.md) must move arbitrarily many independent bindings carrying the same later occurrence on one infinite walk. | Can these movements persist with no fixed binding to control them? |
 | Can separate finite computations supply all the reads? | [Deep paths recur with bounded gaps](binding-suppliers.md) at each fixed depth. The comparison must also move arbitrarily many disjoint copies of a whole [infinitely branching tree of reads](binding-trees.md). | Can two finite reductions move such a tree with no fixed binding on the walk? |
+| Can the moving trees have unrelated targets? | [The matching acts on the minimal choices](binding-choices.md). A preserved choice forces common targets across the copies. A changed choice forces alternating reads across every late stop. Both tests apply on a nontrivial finite orbit. | Can a single pair of finite reductions meet the applicable tests for every choice? |
 | Can one detect when a power hides every input under unsolvable terms? | Under the stated collision, [one free label](cover-test.md) tests all positive powers. A finite Böhm tree at that collision suffices. | Prove the test succeeds in the unrestricted case, or exploit the surviving uncovered trace. |
 | Does passing to a power introduce spurious solutions? | The proposed [overlap construction](overlapping-guards.md), [under binders](guards-under-binders.md) and [through applications](consuming-binders.md), tracks consecutive shifts. Its two maps would preserve least periods. | See the [independent review](integration/guard-review.md). The count for the resulting system remains open. |
 | Can algebraic actions give a finite example? | [Invertible words](invertible-words.md) implement groups. [The test on arbitrary inputs](word-stabilizers.md) rules out a class of translations under a coverage hypothesis. [Guarded equations](lifting-word-equations.md) isolate a remaining case. | Control all fixed points, including words outside the intended group. |
@@ -100,6 +101,7 @@ track competing approaches.
 - [Which bindings must carry the very same later occurrence?](binding-order.md)
 - [Which bindings can supply long runs?](binding-suppliers.md)
 - [Why must one comparison move an infinite tree of reads?](binding-trees.md)
+- [Which infinite trees can one comparison move?](binding-choices.md)
 - [Removing a power with no ordered reading](overlapping-guards.md)
 - [Allowing a protected term to use its enclosing binders](guards-under-binders.md)
 - [A marked occurrence can supply the lambda](consuming-binders.md)

@@ -28,8 +28,8 @@ we have the following tests.
   sufficiently late stop of the walk a transfer of G spans that stop.
   Its read depth can be required to exceed any fixed bound. For a
   finite orbit of length greater than one the two tests both apply.
-  Then arbitrarily many such transfers of G must nest over each
-  sufficiently late stop.
+  Then for every m ≥ 1, each stop beyond a cutoff depending on m
+  must have at least 2m+1 such transfers of G nested over it.
 
 The transfers spanning a stop need not supply that stop. They save an
 argument before it and use that argument afterwards. The restriction
@@ -307,6 +307,11 @@ of the two scripts and is at least one. Use the 2m+1 moves jⁱ for
 members of C. Every finite subset of their union therefore carries
 one and the same sufficiently late f, with uses tending to infinity.
 The targets are pushes. We do not require them to be stops.
+Only the branching vertices and their connecting paths are used
+here. The extra leaves in B in [the earlier construction](binding-trees.md#4-return-to-the-original-marks)
+are justified for G ⊆ G₀, where G₀ comes from the original stops.
+One can start with such a minimal G by that construction. We do
+not assume this inclusion for an arbitrary translated choice.
 
 ## 7. A read between every two different choices
 
@@ -380,14 +385,18 @@ the earlier push since it is an outside carrier of the earlier
 choice, whereas that push is in its R.
 
 If hⁿA = A for n positive, still with hA ≠ A, then hⁿB = B too.
-At a late stop take an A interval as above and move by hⁿ repeatedly
-in both directions any prescribed finite number of times. The
-intervals are distinct by nonfixedness. They all span this stop,
-so by §4 they nest. More generally, for **every** late visit the
-combined number of spanning A and B intervals tends to infinity.
-Indeed move a sufficiently late tail of the entire ray by these
-powers. Each copy covers all sufficiently late visits and the copies
-are pairwise disjoint as sets of bindings. At a retained visit of A
+Put j = hⁿ and fix m ≥ 1. Beyond a cutoff depending on m, **each**
+stop has an A interval as above deep enough to move by jⁱ for
+−m ≤ i ≤ m.
+These 2m+1 A intervals are distinct by nonfixedness. They all span
+that stop, so by §4 they nest.
+
+For the same m, every visit beyond a possibly larger cutoff is
+spanned by at least 2m+1 intervals in A and B combined. Indeed move
+a sufficiently late tail of the same ray by these powers. Each
+copy covers all visits after its own start. Take the latest of
+these finitely many starts. The copies are pairwise disjoint as
+sets of bindings. At a retained visit of A
 all these intervals must be B intervals and hence nested, and
 conversely. This latter argument works for any two different choices
 preserved by one positive power.
@@ -483,6 +492,16 @@ appended to the first input checks the corrected selection argument
 in §4 under the local hypotheses. The combined input has SHA-256
 `a55b56b324ec56d558e3ba529fca3109036c4063a2c63a919c60fc4d545e7e14`.
 The same command at a0cd890 gives PASS with the same axiom list.
+
+A [second independent review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8045953051)
+obtained the same 5,082 starts and 15,666 edges by literal
+substitution on the same window. It also checked the corrected
+§4 argument and the §6 recurrence at the first push, assuming the
+local selection, interval and transport properties. Its external
+Lean input has SHA-256
+`cded371b0afaa2f4b25425af9abc46998364813cf012f5c127fa220ef3d6eb75`.
+The same command at dafecaa gives PASS. The §6 test uses propext
+and Quot.sound, the §4 test also uses Classical.choice.
 
 The derivation of the machine rules, the minimal choices, the
 action of h, the consequences of that action and the unbounded
