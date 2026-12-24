@@ -90,6 +90,39 @@ This test is on the one term with no observer around it. Compare
 [repeated uses of one binding](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/matched-calls.md),
 a different constraint on paths to a free variable in iterates.
 
+**Relation to the stronger tests under finite count.** The point
+of the claim is the *single collision* of this bare family and
+the chains from one fixed comparison. The conclusion about w
+under finite count alone substantially overlaps [Threaded
+arguments §1](../threaded-arguments.md#1-precise-test), which uses
+further collisions and obtains large nested sets of single-use
+bindings. Here is the transfer, using that ordinary theorem.
+
+Take a common reduct of X and U(a), marking remaining calls with
+ages j as in §5. Let d bound their ages. Unfold them all n more
+times as F applied to the next call. If no successful observation
+enters any remaining call, replacing these by F^(d−j) Ω gives
+BT(V) = BT(F^(d+n) Ω) by §5. Visibility at every power excludes
+this. Take an observation entering one, and keep unfolding
+remaining calls until this observation enters none. A round which
+encounters a call strictly shortens this finite trace, by §2.
+Unfolding at the entered site preserves entry into its replacement
+with the exterior unchanged. Thus we can use the earlier theorem
+on an activation at level n in the ordinary unrolling, with the
+original marked sites as holes. The administrative unrolling visits
+just expose F with its next argument. The desired push, pop and
+lookup events are those of the corresponding finite realization.
+
+Use the last selected pop in that theorem as cut and discard its
+bundle. The other pops have equal heights and their single lookups
+have equal heights in reverse order, all within the same interval.
+After the lookup of the oldest selected binding, the entered
+closure and the stack underneath predate the selected bindings.
+No further use is possible. Thus the remaining signatures here
+agree. Lift the events to X by §2. This explains the overlap,
+without using the earlier theorem to prove the single-collision
+claim.
+
 ## 2. What one reduction removes
 
 For any finite successful observation a β step removes exactly
@@ -124,23 +157,39 @@ particular lookup. No visit can come from an erased copy. In the
 body, substitution preserves the root and the corresponding visit.
 Outside the other root there is no change to its visit. Developing
 all these residuals therefore removes just the union of the two
-deletions. These identifications of the remaining visits agree
-on both sides by their order. Tile the elementary calculation along
-the paths, using complete developments of surviving copies. One
-may serialize a development in the calculation. Equivalently, on
-visits each residual deletes the original deleted set restricted
-to what has survived the crossing. This gives the intersection
-rule by composition.
+deletions.
+
+For a square of finite developments, distinguish selected roots
+by marks on their application nodes. A mark records one side or
+both. Carry it on each copy under substitution and delete it on
+contracting its root. The preceding one-step check preserves, at
+each surviving visit, exactly the marks on that visited application.
+This includes nested marks inside an operand copied by a different
+marked contraction. Under a complete development of one color,
+precisely its initially marked visits disappear with their bundles.
+After both colors, in either order, precisely the union disappears.
+This proves the claim on a square even when some copies are entered
+many times or never. Tiling such squares along the paths restricts
+each deletion to the events retained by the crossing path, giving
+the asserted intersection.
 
 ## 3. Repeating the comparison
 
 Choose a common reduct S of X, U(a), U(b). The reductions from
-the two calls lift to reductions at the free label t. Indeed the
-normal labels cannot reduce internally or act as operators. In
-P(t) P(t) the root is the only redex. On firing, the new recursive
-argument is another such call. The other written labels are carried
-in the supplies to D, which discards them. These statements also
-follow by tracking [the successor in the bare call](nested-guards.md#2-a-source-of-changes-in-each-late-image).
+the two calls lift to reductions at the free label t.
+Before an opening the normal halves cannot reduce internally.
+The initial spine goes through
+
+    P(t) D Q t U(t) → D D Q t (D D) Q t U(t).
+
+The next recursive call stays intact until its own opening. The
+other two labels are arguments to be discarded. The first P(t)
+above always has D waiting, and even reducing Q I under remaining
+unused binders leaves the pending discards intact. The D D in the
+unused argument cannot affect them. Exterior steps can copy or
+erase protected expressions. Thus labels never act as operators,
+and normal labels allow the very same redex addresses to be
+replayed with t free. See also the [protection calculation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/changing-arguments.md#L103-L109).
 Take a common reduct T(t) of the two lifted endpoints. This gives
 two paths from S
 
@@ -320,6 +369,27 @@ following examples at n = 1, 2, 4, 8, 16, 32.
   are allocated at empty stack before f and each read once at
   empty stack after f. So even this finite program has unbounded
   width. This is not a collision example.
+
+**Even infinite width on every representative is insufficient.**
+In the countdown write
+
+    Q₀ = λq n a.n (f a) (λm.q q m a).
+
+In the selected computation denote the n+1 alias pushes by Aᵢ
+and the self-argument pushes by Sᵢ, starting at i = 0. Each Aᵢ
+is pending across Sᵢ and its pop. Between Sᵢ₊₁ and its pop there
+is a lookup of the binding from Sᵢ, at the head q in q q. A
+single β step removes only bundles whose pushes and pops are
+already consecutive before the step. Thus while Sᵢ is present
+with its lookup the step cannot remove Sᵢ₊₁. In L steps every
+Sᵢ for i ≥ L survives by induction, with its Aᵢ. The display of
+f is fixed. At least n+1−L of the crossing bundles therefore
+persist in the projected observation.
+
+Close the example under λg f z, obtaining X₀, and use the constant
+operator λu.X₀. It has exactly one fixed class. Every reduct of
+X₀ has infinite width by the preceding calculation at arbitrarily
+large n, and every representative does by confluence and §2.
 
 The test does not handle an input invisible at all sufficiently
 late powers. Even with visibility, a large list is only a
