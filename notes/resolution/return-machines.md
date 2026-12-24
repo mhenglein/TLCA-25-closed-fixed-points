@@ -3,7 +3,7 @@
 24 December 2026. [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8037820941)
 and [stronger test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8038080627).
 Base b851be777f441a79c71ee44ff7f5545763dc8b7c. Ordinary argument, with
-two limited checks in §7. The two-coordinate example, the use of actual
+limited checks in §7. The two-coordinate example, the use of actual
 moving configurations and the projection test were developed in joint
 work with the parallel investigation of fixed point generators.
 
@@ -245,9 +245,11 @@ failure of ultimate periodicity in a single finite algebra.
 
 The question at the end of [Retained key](retained-key.md) concerns
 the keys kₙ of a specific iteration of residuals. Here is why the
-same obstruction occurs there. In this section P still denotes the
-tree projection. Write P₀ for the special last argument of that
-note. Take its fixed literal template
+same obstruction occurs there. P still denotes the tree projection,
+L the interpreter, and the Bᵢ the machine branches. Write P₀ for
+the special term called P in Retained key. Here D will be a key
+template, independent of the name of the decoder inside P₀. Take
+the fixed literal template of Retained key
 
     F_c(z) = o c V(c,z) P₀.
 
@@ -270,9 +272,11 @@ giving budgets p,q. These are computable for the whole instance.
 ### Following the old argument
 
 Write a/b for the residual of a across b in a common-source
-rectangle. Use the usual β residuals. Keep disjoint roots, cancel
-coincident ones, carry a root in the body through substitution,
-and carry a root in the argument to all uses of the bound variable.
+rectangle. Use the usual β residuals. Keep roots outside the
+contracted redex, including enclosing ones. Cancel coincident
+roots, carry a root in the body through substitution, and carry a
+root in the argument to all uses of the bound variable, possibly
+none.
 Develop surviving copies in their own original round. Set
 
     V₀ = X₀,   V₁ = W,   d₀ = ℓ,   p₀ = ρ
@@ -307,7 +311,13 @@ ordinary terms substitutes L L j̄, or I respectively. Call ordinary
 configuration as a marked move to the next inert configuration,
 doing nothing at H. It abbreviates exactly the given finite path
 on expansion. All other parts, including words, are ordinary
-lambda syntax.
+lambda syntax. A mixed path expands administrative steps and
+whole marked moves. Steps on disjoint occurrences can interleave
+by round. Grouped at their own occurrences, the steps implementing
+moves must still be complete runs of (1). In particular, expanding
+the halted marker to I can create a redex, as in D(m) = m m.
+Such a newly created redex is not a residual of any written step.
+It is never contracted in these projections.
 
 The following projection fact is needed. Across an administrative
 path, a path of administrative steps and whole marked moves still
@@ -339,8 +349,11 @@ These checks tile strips and then rectangles. Copies in disjoint
 places may be interleaved by round, or grouped by occurrence in
 checking the strip. The checks apply also under binders. In
 particular no computational step inside L has silently been
-counted as administrative. Initially ℓ is administrative followed
-by marked moves in separate fields, and ρ is administrative.
+counted as administrative. The ℓ of §4 starts with administrative
+steps followed by marked moves in separate fields, and ρ is
+administrative. The proof uses only a mixed ℓ and an administrative
+ρ with the indicated sources and common endpoint. It also works
+with their administrative steps grouped into parallel developments.
 Consequently by (5) all pᵢ are administrative and all dᵢ are made
 of the indicated mixed work. The projected query paths up to their
 Boxes are administrative too.
@@ -355,8 +368,10 @@ concrete inert configuration, the only such changes are whole
 moves on that configuration. Each again gives a Box of a concrete
 inert configuration, administratively normal. This proves by
 induction and confluence that the projected path has *already*
-reached the required Box. There is no inference of syntactic
-equality from mere β equality of the expanded markers.
+reached the required Box. The two normal forms in the inert
+syntax agree regardless of how many whole moves took place at
+the marker. There is no inference of syntactic equality from
+mere β equality of the expanded markers.
 
 Expanding and supplying the receiver therefore gives, literally,
 
@@ -370,15 +385,20 @@ of (4), without reading a new proof of fixedness at each step.
 For I and identity D the same decision argument as in §5 applies.
 For the target K of Retained key use its stipulated closed tester
 for equality to I. In the notation of [Nested lists §2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/nested-lists.md#2-changing-parameters-simultaneously)
-take D(m) = E(m,I), using E there for the tester and leaving the
-application in place, so
+write E₀ for its closed tester, distinct from the reading
+operation E of §5. Take D(m) = E₀(m,I), leaving the application
+in place, so
 D(m) =β K exactly when m =β I. This part uses that archived
 tester premise. Choose once a finite witness of price h for
-D(I) =β K by enumeration. At a halt (6) gives j(kᵢ,K) ≤ h.
-On a nonhalt c is not β-equal to K. An algorithm giving any
-computable bound on j(c,K) conditional on such a hit now decides
-halting by finite enumeration on both sides. A window and enlarged
-radius also suffice by c ⇒ᑫ k₀ ⇒ᑫ ... ⇒ᑫ kᵢ.
+D(I) =β K by enumeration. This h depends only on E₀ and K.
+At a halt (6) gives j(kᵢ,K) ≤ h. On a nonhalt c is not β-equal
+to K. Thus no total computable function of the whole script
+bounds j(c,K) on every script for which some n has j(kₙ,K) ≤ h.
+It would decide halting by finite enumeration on both sides.
+Here c is literally k₀. As in the second assertion of §1, a
+computable window W and enlarged radius R would give the
+forbidden bound qW + R, by k₀ ⇒ᑫ ... ⇒ᑫ kₙ and the rectangle
+inequality.
 
 This still works if a proposed algorithm is required to succeed
 only for approved scripts. Construct the actual script and an
@@ -436,3 +456,10 @@ every intermediate tile was interrupted for memory use. A longer
 projection run was also interrupted. Neither is counted as a pass.
 The experiment uses identity D. The general tape simulation,
 tester, listing program and minimizing condition are outside it.
+
+An [independent review of §6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8044373535)
+checked the normal form inference in Lean and tested 138 squares,
+including altered schedules and templates using the marker as
+an operator. Each run covered at most six successive squares.
+Only the normal form inference among these projection steps has
+been checked in Lean. The argument for arbitrary runs is ordinary.
