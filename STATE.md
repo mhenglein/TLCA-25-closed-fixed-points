@@ -54,6 +54,8 @@
 - [Waiting for a choice](notes/resolution/default-histories.md) requires infinitely many default components. The zero-only promise already gives full coverage. A111 requires a prior realization at each imposed loop.
 - [Positive products](notes/resolution/positive-products.md) allow coherent roots and prescribed divisibilities inside intermediate levels. A cycle of squaring already violates finite feasibility. The same product orders occur on names with only two idempotents.
 - [Matching all reading tables](notes/resolution/changing-probe.md) fails for every comparison and stride even with two head steps per return. A deeper probe distinguishes each pair of times.
+- [Proof groups](notes/resolution/universal-loops.md) can contain every closed action inside one invisible tag. Two proofs distinguish all positive words even with visible changes. This alone gives no new fixed class.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
