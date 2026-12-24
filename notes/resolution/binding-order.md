@@ -1,7 +1,7 @@
 # Which bindings carry the same later occurrence?
 
-24 December 2026. Starting point 37f2000. Ordinary proofs proposed
-for review. [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8040832814)
+24 December 2026. Starting point 37f2000. Reviewed ordinary arguments
+with [scoped checks below](#checks-and-remaining-question). [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8040832814)
 and [test at an inert input](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8041457220).
 Only finite terms and ordinary beta reduction are used. Infinite
 walks below are sequences of separate finite observations.
@@ -148,8 +148,10 @@ At each level neighboring terms are P and Q fillings of a common
 open reduct. The redex addresses agree, including after copying
 a filling. Its only internal redex remains a stutter. A
 projection binder inside a filling cannot be supplied with an
-argument there. If stutters occur in a later lifting, omit them
-at the free name.
+argument there. Keep stutters in the actual closed schedules.
+Even a step with literally the same result consumes the marked
+redex. Omit it only when lifting the schedule to the open term
+with the free name.
 
 Here are the trace details for the modified stops.
 
@@ -187,22 +189,26 @@ Here are the trace details for the modified stops.
   loop, and every nonconstant row loses one member. All these
   assertions on infinite walks concern consistent finite prefixes.
 
-**Choosing the walk.** Maintain at each segment an open inlined
-focus R(t) at the common projected pointer. It starts as L(t),
-is uncovered and satisfies R(P) =β R(Q). Uncoveredness persists
-under reduction. The focus is not root-active or it would cover
-itself. Nor can it reduce to t, since P and Q are distinct with
-only stuttering reductions. Thus the finite first-display
-calculation is available. It cannot require entering a filling.
+**Choosing the walk.** Maintain an inlined source closure C and
+an uncovered open focus R(t) at the common projected pointer,
+with C →* R(P) and C →* R(Q). Initially these are S and L(t).
+In particular R(P) =β R(Q). Uncoveredness persists under
+reduction. The focus is not root-active or it would cover itself.
+Nor can it reduce to t, since P and Q are distinct with only
+stuttering reductions. Thus R has a finite first-display
+calculation. It cannot require entering a filling.
 At a head t with operands a permanent application already stops
 the run. In the zero test, filling t with P or Q cannot create
 a lambda that was unavailable before, by lifting away stutters.
 The two projected calculations therefore agree with the open
 one up to the stop.
 
-Take the earliest empty-stack loop push if there is one, otherwise
-the display. A variable display is impossible by uncoveredness
-and the preceding exclusion of t. At a lambda its body is
+Since C reduces to a filling with a display, C also has a
+display. First project the entire provisional segment to that
+display. Then truncate at the earliest empty-stack loop push if
+there is one. Otherwise use the display. A variable display is
+impossible by uncoveredness and the preceding exclusion of t.
+At a lambda its body is
 uncovered. At either sort of application at least one child is
 uncovered, since two covering reductions combine without firing
 the application. Choose such a child on both sides. At a lambda
@@ -524,9 +530,16 @@ the other direction identified during review. Use
 with J written inside the binder for a. The first read of g
 carries the stop but not the push binding a. The latter is
 carried by a read of v. The path from g to the binding of b
-passes through v. There is no direct edge. The self-application again uses a and b
-at every later stop. The script checks the different selections,
+passes through v. There is no direct edge. The self-application
+again uses a and b at every later stop. The script checks the
+different selections,
 the indirect path and the earlier counterexample.
+
+Two [independent Lean tests](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8042314384)
+check the lifting and first display, and the argument of §4
+under its machine hypotheses. Independent finite replays checked
+9,848 development squares, 72 repeated grids and 37,050 pairs of
+marked targets. These are checks on parts of the argument.
 
 Only the arguments above extend these particular examples to all
 sizes. The program cannot decide unboundedness or check arbitrary

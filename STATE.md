@@ -13,7 +13,7 @@
 [Research guide](notes/resolution/README.md) · [Infinitude](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Finite constructions](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150) · [Coordination](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/140)
 
 - **Open.** Known total counts are one and countably infinite. [Arbitrary finite counts on fixed-point choices](notes/resolution/canonical-spectrum.md) still allow infinitely many other solutions. [Two tests on a common program](notes/resolution/paired-spectrum.md) do not settle one equation.
-- **Infinitude.** If the input stays visible in the Böhm tree of every power, test [which saved arguments cross a cut](notes/resolution/persistent-cuts.md). Otherwise check [the free label](notes/resolution/cover-test.md) for a finite covering by unsolvables. When covered, [transfer to unsolvable systems](notes/resolution/consuming-binders.md) and count all their solutions.
+- **Infinitude.** If the input stays visible, test [which saved arguments cross a cut](notes/resolution/persistent-cuts.md). Even for a hidden input, failure of [the root-active cover test](notes/resolution/cover-test.md) forces [one comparison to move arbitrarily many bindings carrying the same occurrence](notes/resolution/binding-order.md). With a cover, [transfer to unsolvable systems](notes/resolution/consuming-binders.md) and count all their solutions.
 - **Finite constructions.** Test [closed guarded equations](notes/resolution/lifting-word-equations.md) for extra solutions and settle the [two-sided return bound](notes/resolution/return-tables.md) beyond finite reading tables.
 
 ## Global routes & load-bearing bottlenecks
