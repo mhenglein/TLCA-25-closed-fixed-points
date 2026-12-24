@@ -119,7 +119,9 @@ since some members of R might have no reads back to R.
    same sufficiently late stop although k's owner was
    pending at y.
 2. There is no R pop in (p(o(y)), y] for y in O. First
-   consider a B pop in this interval. At a sufficiently late
+   consider a B pop in this interval. Its owner is different
+   from o(y), which has a constant selected use instead. At a
+   sufficiently late
    chosen stop the B lookup is after y and both transfers
    are selected. This requires the B pop to precede the
    other push by [nesting](binding-order.md#3-infinitely-many-transfers-of-the-same-occurrences),
@@ -223,9 +225,11 @@ Using order we have
 
     p(o(z)) < uᵢ ≤ hᵐ(z) < … < h(z) < z.
 
-The selected interval to z spans all these other selected
-uses. By nesting their owners are pushed in reverse order
-to their uses, so **their births move right**. The m+1
+Since p(o(z)) < h(z) < z, nesting gives
+p(o(z)) < p(o(h(z))). Here the two owners are distinct
+because only one use per owner is selected for t. Strict
+increase of h on pushes propagates this inequality through
+the m moves, so **their births move right**. The m+1
 births are in one block I of opposite direction, necessarily
 strictly before J. This proves the earlier-supplier assertion.
 It alone gives no uniform number of moves preserved when
@@ -238,6 +242,14 @@ nontrivial rows move left wherever h applies, by
 [backwards paths §5](backwards-paths.md#5-if-one-path-misses-the-stronger-test).
 They belong to R. This is the only use of the shift in
 the existence argument.
+
+To put **both** blocks past any fixed cutoff, first choose m
+at least as large as the desired row length and greater than
+the total number of pushes in all blocks meeting the prefix.
+There are only finitely many of them. Now choose a leftward
+B row above the threshold for this m. Its earlier supplier
+block has at least m+1 births and so also lies beyond the
+cutoff. Moving just J out with m fixed would not suffice.
 
 ## 4. A finite list across a pop
 
@@ -323,9 +335,10 @@ Write g for the increasing partial map from kept groups on
 this side to their matched groups on the other. The pair
 in the hypothesis gives a group i with i < g(i), via a
 push in I and a selected use in J. Let r be the last kept
-index. All groups strictly between i and r keep their first
-member. Otherwise its deletion would contradict the surviving
-member in r, by the preceding calculation. Thus
+index. Every group s with i < s ≤ r keeps its first member.
+Otherwise its deletion would leave a later survivor in r,
+in the same group when s = r, contradicting the preceding
+calculation. Thus
 
     g(s) ≥ s + g(i) − i > s      for i ≤ s ≤ r.
 
@@ -427,6 +440,31 @@ SHA-256 digests are
     393d6ccf84d628c95a96adc20eb1e0f0ae4fe4370841bad366ef2c119f5965aa
     391b01c6ca1527d1f7b6d721386a9773c6b6dac6609d2020688e51f0d3061656
     57da60819e5a8e0b9b1c189f6636defa4fd32ac0b1de9a8541f19b055f5350af
+
+Two [independent reviews](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8049263064)
+at efa36ed checked the selection argument and the one-use
+bound. The link gives separate Lean tests for transfer and
+restoration in the selection recursion and for a strict
+intermediate height drop. A useful finite control from the
+second review is to bind these definitions in order
+
+    b₀ = λv₀ e₀. f v₀
+    b₁ = λv₁ e₁. b₀ v₁ e₁
+    b₂ = λv₂. b₁ v₂
+    b₃ = b₂
+    body = b₃ W E.
+
+A binding b = N in M abbreviates (λb.M) N. Use fresh free
+f, W, E. Contract the binders b₃,b₂,v₂,b₁,v₁,e₁ on p
+and b₀,v₀,e₀,b₁,v₁,b₂ on q. Both give the same term up to
+bound names. For this control take the read ancestors of
+the v frames, including those frames, as R. With t the pop
+of v₀, the selected uses of the b bindings in birth order
+are 19,14,11,10 from time zero. Their outermost R frames
+are v₀,v₁,v₂,v₂. The image of b₀ is b₃ but d is b₂.
+Between 11 and 14 the true bottom e₁ stays pending and
+the height drops to one. This tests the group distinction
+and the choice of d with finite sinks in place of B.
 
 **Next question.** Can the short one-use calls at these
 changes of direction coexist with unbounded repeated reads
