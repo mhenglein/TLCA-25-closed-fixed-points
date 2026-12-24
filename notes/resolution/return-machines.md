@@ -40,8 +40,8 @@ eₙ reduces to eₙ₊₁ within r ordinary contractions at every n.
   the first bound rW + R by the parallel rectangle inequality.
 * The same obstruction applies to the actual residual sequence of
   [Retained key (7)](retained-key.md#4-a-recurrence-on-actual-terms),
-  including its fixed tester target K and decidable approval test,
-  with a fixed finite hit radius at K. See §6 for the precise scope.
+  including its decidable approval test. For its target K use the
+  archived tester premise of §6 and a fixed finite hit radius at K.
 
 For the last statement the computation must come from **one written
 comparison**, with no new choices of paths at later times. This is
@@ -128,7 +128,8 @@ following deterministic weak head prefixes, even at free w,v.
 
 Supply four arguments to L, s to the control, two to B, k+1 to
 the word, and at most one more to the chosen branch. At H use zero
-steps. Thus r = s+k+12 suffices. No suffix is inspected during (1).
+steps. For other controls these paths take s+k+7 steps at ε and
+s+k+8 at a letter. Take r = s+k+8. No suffix is inspected during (1).
 If the run never reaches H, the initial C has an infinite weak head
 computation, making strictly positive progress on every step. By
 weak head factorization it cannot reduce to I, hence cannot equal I
@@ -426,9 +427,12 @@ terms. It checks both the key and the whole remaining expression.
 On the two-letter table the word 01 has budgets 168 and 91,
 12 readings and four squares. For 100 these are 176 and 91,
 eight readings and three squares, including a move to I. The
-doubling test has budgets 121 and 58, 22 readings and six squares.
+two-control doubling test has budgets 121 and 58, 22 readings and
+six squares. A separate test uses the single running control of §5.
+Among the first 40 readings the finite observation of an empty first
+word succeeds exactly at 1, 4, 9, 18 and 35 (starting at zero).
 All passed under Python 3.12.5. The first implementation storing
 every intermediate tile was interrupted for memory use. A longer
 projection run was also interrupted. Neither is counted as a pass.
-These tests do not instantiate a general tape simulation, the
-listing program or the minimizing condition.
+The experiment uses identity D. The general tape simulation,
+tester, listing program and minimizing condition are outside it.

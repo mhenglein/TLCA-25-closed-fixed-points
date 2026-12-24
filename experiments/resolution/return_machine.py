@@ -200,13 +200,19 @@ def residual(a, b):
         for t in targets:
             assert t not in out
             out[t] = bound
+    disjoint(out)
     return out
 
 
-def develop(x, ps):
+def disjoint(ps):
+    """Stop even on an overlapping intermediate round in a rectangle."""
     ordered = sorted(ps)
     for p, q in zip(ordered, ordered[1:]):
         assert q[:len(p)] != p
+
+
+def develop(x, ps):
+    disjoint(ps)
     for p in ps:
         x = step(x, p)
     return x
@@ -400,12 +406,17 @@ class Machine:
         b = under((2,), left)
         assert follow(u, a) == receive(self.marker(*config), follow(u, b))
         visited = []
-        cost = len(self.rows) + len(self.alphabet) + 12
+        cost = len(self.rows) + len(self.alphabet) + 8
         for n in range(steps):
             visited.append(config[0])
             m = self.marker(*config)
             nxt = self.advance(*config)
-            prefix(m, lambda z: z == self.marker(*nxt), cost)
+            # Take the specified number of steps even on a self-loop.
+            shown = m
+            length = 0 if config[0] == self.halt else cost - int(not config[1])
+            for _ in range(length):
+                shown = step(shown, head(shown))
+            assert shown == self.marker(*nxt)
 
             # No receiver or marker reduction after reaching a binder.
             pair, _ = prefix(app(reader, reader, x), lambda z: nodes[z][0] == "l")
@@ -431,6 +442,21 @@ class Machine:
         print(f"input {w0}, {squares} squares, budgets {len(a)}, {len(b)}, controls {visited}")
 
 
+def doubling_bits(n):
+    """Observe a fixed finite piece of each raw output for the §5 table."""
+    one = Machine([(0, (0, (0, 0))), (1, (1, ()))])
+    reader = one.driver(0, (0,), pack)
+    u = app(reader, reader, one.x0)
+    hits = []
+    for i in range(n):
+        pair, _ = prefix(u, lambda z: nodes[z][0] == "l")
+        marker, u = get(pair, (1, 1, 2)), get(pair, (1, 2))
+        # In L L q w v, descend to the body under both binders of w.
+        if nodes[get(marker, (1, 2, 1, 1))][0] == "v":
+            hits.append(i)
+    return hits
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("use Python without -O")
@@ -449,3 +475,6 @@ if __name__ == "__main__":
         (2, (2, ())),
     ])
     growing.check((0,), 22, 6)
+    hits = doubling_bits(40)
+    assert hits == [1, 4, 9, 18, 35]
+    print(f"empty first word at {hits} in 40 observations")
