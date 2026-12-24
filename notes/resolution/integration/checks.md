@@ -28,8 +28,8 @@ remains open.
   equations](../lifting-word-equations.md) §§3–5.
 * The [independent review of growing marks](guard-review.md)
   records a failed stronger equality, a Lean check and three small
-  finite tests. It covers the unsolvable case at the level of
-  ordinary arguments, subject to the stated scope.
+  finite tests. The reviewer found no counterexample in the
+  unsolvable case within the stated scope.
 * Some notes refer to consultations. These were working reports by
   parallel AI research agents, with the mathematical arguments under
   consideration recorded in the notes. The original reports and the

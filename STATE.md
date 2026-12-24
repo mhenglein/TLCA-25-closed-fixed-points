@@ -38,10 +38,10 @@
 The [stopped tests](notes/resolution/integration/stopped.md) give the detailed obstructions. These are exploratory findings. Reopen a route only with a way past its stated obstacle.
 
 - Finite observations of a chosen family cannot bound the full count. [One operator can realize the whole restricted spectrum](notes/resolution/canonical-spectrum.md) while retaining infinitely many other solutions.
-- [Repeated proof actions](notes/resolution/universal-loops.md) can generate every positive word inside one invisible tag without yielding different fixed points.
+- [Two proofs](notes/resolution/universal-loops.md) separate all positive words on the marked pieces. The corresponding changes can still preserve the closed value.
 - [Changing observers](notes/resolution/moving-observers.md) can charge an increasing price even for the identity. Accounting must subtract the cost of the new observation.
 - [Returning to the same finite table](notes/resolution/changing-probe.md) fails for every stride in a two-sided example.
-- [Translations by units](notes/resolution/word-stabilizers.md) with full word coverage force a stationary power.
+- [Translations by units](notes/resolution/word-stabilizers.md) on the specified words force a stationary power if those words cover all fixed points.
 
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)

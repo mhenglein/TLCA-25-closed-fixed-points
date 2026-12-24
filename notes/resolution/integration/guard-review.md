@@ -49,9 +49,9 @@ the extra unsolvability hypothesis in the application.
 
 The review found no counterexample to this pointwise argument or to
 the [cover equivalence](../cover-test.md) under its collision
-hypothesis. This is an ordinary proof assessment. The correspondence
-between arbitrary residual paths and the required matching exterior
-schedules is among the obligations outside the Lean test.
+hypothesis. The ordinary review also checked how the projection of
+internal work yields matching exterior schedules. The Lean test
+assumes those schedules and does not establish that correspondence.
 
 ## Independent finite check
 

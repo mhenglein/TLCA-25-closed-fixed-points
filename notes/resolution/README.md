@@ -138,7 +138,7 @@ track competing approaches.
 - [Charging a diagonal in a proof about a swap](diagonal-prices.md)
 - [Late intervals in one conversion to a displayed route](late-intervals.md)
 - [The first split of a lost interval](split-degree.md)
-- [A decoder that rules out finite count](ranked-paths.md)
+- [A decoder that rules out finite count](ranked-paths.md) (requires a common closed decoder)
 - [How often could one comparison move the inspecting clock?](idle-spans.md)
 - [One-sided readings of a free depth](directed-depth.md)
 - [Recovering depth at a free input](free-depth.md)
