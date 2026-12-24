@@ -143,3 +143,7 @@ its first short join, or the possibility of recognizing the old
 list position. Can the disagreements that
 prevent a lift always be put in subtrees with no future demand
 below their roots, or can one be forced to go deeper indefinitely?
+
+**Follow-up.** [Return machines §§1–5](return-machines.md) shows that
+even one fixed reading can fail periodicity, and that no computable
+bound on its first short join works in general.

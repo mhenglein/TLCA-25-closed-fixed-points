@@ -14,7 +14,7 @@
 
 - **Open.** Known total counts are one and countably infinite. [Arbitrary finite counts on fixed-point choices](notes/resolution/canonical-spectrum.md) still allow infinitely many other solutions. [Two tests on a common program](notes/resolution/paired-spectrum.md) do not settle one equation.
 - **Infinitude.** If the label escapes a [root-active cover](notes/resolution/cover-test.md), one comparison must [move bindings carrying the same occurrence](notes/resolution/binding-order.md). [Deep chains of reads](notes/resolution/binding-suppliers.md) must recur with bounded gaps at each fixed depth. With a cover, [transfer to unsolvable systems](notes/resolution/consuming-binders.md) and count all their solutions.
-- **Finite constructions.** Test [closed guarded equations](notes/resolution/lifting-word-equations.md) for extra solutions and settle the [two-sided return bound](notes/resolution/return-tables.md) beyond finite reading tables.
+- **Finite constructions.** Test [closed guarded equations](notes/resolution/lifting-word-equations.md) for extra solutions and use the [minimizing comparison](notes/resolution/retained-key.md#2-a-forced-comparison) to separate the two proposed solutions or prove they merge.
 
 ## Global routes & load-bearing bottlenecks
 
@@ -34,6 +34,8 @@
 ## Killed canyons
 
 - **Do not extend without a global closure.** `A118-A145` slot-return / tagged-call micro-variants generated 143 approaches, 29 mini-papers, and a 690-line log with only 3 computational experiments and no global closure.
+
+- A [two-sided return](notes/resolution/return-machines.md) can run an arbitrary tape machine. No computable function of the projected proof alone bounds the initial price conditional on a later short join.
 
 The [stopped tests](notes/resolution/integration/stopped.md) give the detailed obstructions. These are exploratory findings. Reopen a route only with a way past its stated obstacle.
 

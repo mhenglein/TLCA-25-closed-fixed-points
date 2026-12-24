@@ -23,7 +23,7 @@ one equation**, including terms with no head normal form.
 | Can one detect when a power hides every input under unsolvable terms? | Under the stated collision, [one free label](cover-test.md) tests all positive powers. A finite Böhm tree at that collision suffices. | Prove the test succeeds in the unrestricted case, or exploit the surviving uncovered trace. |
 | Does passing to a power introduce spurious solutions? | The proposed [overlap construction](overlapping-guards.md), [under binders](guards-under-binders.md) and [through applications](consuming-binders.md), tracks consecutive shifts. Its two maps would preserve least periods. | See the [independent review](integration/guard-review.md). The count for the resulting system remains open. |
 | Can algebraic actions give a finite example? | [Invertible words](invertible-words.md) implement groups. [The test on arbitrary inputs](word-stabilizers.md) rules out a class of translations under a coverage hypothesis. [Guarded equations](lifting-word-equations.md) isolate a remaining case. | Control all fixed points, including words outside the intended group. |
-| Can a short comparison be forced early? | [One-way returns](return-readers.md) admit a finite calculation. [A two-sided criterion](return-tables.md) is sufficient, and [a changing probe](changing-probe.md) defeats a proposed extension. | Treat arbitrary two-sided comparisons or find an explicit violation of the desired bound. |
+| Can a short comparison be forced early? | [One-way returns](return-readers.md) admit a finite calculation. [Two-sided returns can simulate a tape machine](return-machines.md), even along the projected keys of one proof. | Use the comparison with the specific fixed point and the minimizing condition, or bypass the bound. |
 | Can one find a third solution between two known solutions? | [Intermediate sets](path-retracts.md) avoid a prescribed finite list and are preserved by F. A retraction onto the whole set is obstructed. | Obtain a fixed point in such a set. Preservation by itself gives no fixed point. |
 
 ## Scope and dependencies
@@ -135,6 +135,7 @@ track competing approaches.
 
 ## Reading a return and measuring a comparison
 
+- [A returning term can run a tape machine](return-machines.md)
 - [Late comparisons along a repeated head computation](return-readers.md)
 - [Passing a finite reading through a two-sided join](return-tables.md)
 - [A fixed comparison can distinguish every return time](changing-probe.md)
