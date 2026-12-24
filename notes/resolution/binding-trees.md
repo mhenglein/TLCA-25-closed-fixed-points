@@ -7,10 +7,10 @@ Ordinary argument in finite untyped lambda calculus.
 
 ## What this rules out
 
-[Long chains](binding-suppliers.md) could in principle be provided
-by separate finite computations of increasing depth. This note
-rules out even a well-founded tree of such computations. Here is
-the stronger obstruction to
+[Long chains](binding-suppliers.md) could in principle come from
+separate finite computations of increasing depth. We show that
+the graph supplying these chains must itself contain infinite
+paths. Here is the stronger obstruction to
 [escaping a cover](binding-order.md#2-one-walk-with-no-fixed-bundles).
 
 Use only **reads** as edges. There is an edge a → b at x if x is
@@ -261,9 +261,15 @@ since C ⊆ E. Thus M(u) has arbitrarily deep members,
 necessarily unbounded in push order. Choose targets there
 of increasing push order and depth at least i, then thin
 as before and use the resulting C. For any fixed j, all
-sufficiently late target pushes now admit hʲ. The two
-projected walks preserve selections at matching surviving
-push nodes, by the same backwards transfer rule as for stops.
+sufficiently late target pushes now admit hʲ.
+The [backwards transfer rule, fact 2](binding-order.md#3-infinitely-many-transfers-of-the-same-occurrences)
+applies to a surviving push as a target. Trace the application node
+just before the push. Inlining and deleting references on the way
+back only uses survival of this node. The two projections agree
+there since no ordinary push on this infinite walk is internal to
+a filling. Its outer application is permanent. Descending to Ω
+would lose the first display, and descending to either projection
+would terminate at a neutral after the two lambdas.
 Hence in each translated tree every finite set of branching
 vertices carries the corresponding sufficiently late translated
 targets. There is no assertion that the targets of the
@@ -307,9 +313,34 @@ It checks inheritance, finishing, the diagonal lower bound,
 minimality and existence of a family E with arbitrarily
 late paths into E and to the M of the starting sequence.
 It assumes the finite switch, uniqueness, concatenation
-and unboundedness of M. The machine proofs, thinning for
-simultaneous nesting, embedding and translations are ordinary
-arguments.
+and unboundedness of M.
+
+The [additional independent Lean test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8044766366)
+extends that input. From formal/ at 7cb7a56, the same command
+reports PASS with the same printed axiom lists. SHA-256
+`50717b67a058160ea9fc40a909730130c426ea6ec1b8d5558e0b42a536bd1537`.
+Under the four assumptions, `sectionThree` checks expansion into
+C itself and stability under further thinning. It gives simultaneous
+late selections for each finite list. For bindings outside C it
+requires only eventual boundedness. The constant or absent
+alternative in §3 uses ordinary thinning.
+
+For `route4`, which finishes paths into C back to B, number
+pushes and stops together in time order. Lookups retain their
+separate order. No lookup has a stop as owner, so the intermediate
+owner in the switch is still a push. The suffix proof in §2 works
+for any escaping mixture of these targets. Equivalently, one can
+start the original test with a sequence of pushes in B and use
+the ordinary argument in §4 to connect back to the stops.
+Neither test formalizes the machine, the embedding or translations.
+
+Two independent reviews of [eb877b9](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/eb877b9229731f909b262f923dbfc26057336796)
+accepted the argument. One checked 3,282 cuts and 33 pairs of
+reduction paths. A separate finite check found 1,735,814 changes
+of selection satisfying the switch. In a separate set of controls
+a direct edge failed in 574,103 of 1,726,244 changes. These are
+bounded review checks outside the repository. The command above
+for `binding_trees.py` reproduces the project's finite examples.
 
 The remaining question is whether two fixed finite reductions
 can move every binding of such an infinite tree, including
