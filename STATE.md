@@ -56,6 +56,8 @@
 - [Matching all reading tables](notes/resolution/changing-probe.md) fails for every comparison and stride even with two head steps per return. A deeper probe distinguishes each pair of times.
 - [Proof groups](notes/resolution/universal-loops.md) can contain every closed action inside one invisible tag. Two proofs distinguish all positive words even with visible changes. This alone gives no new fixed class.
 
+- [Word dynamics](notes/resolution/word-stabilizers.md) with full fixed-point coverage and unit translations force a stationary power. Reading arbitrary stabilizers by a first factor fails because P admits every group prefix.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)
