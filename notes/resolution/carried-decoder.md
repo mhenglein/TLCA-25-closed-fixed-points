@@ -1,7 +1,7 @@
 # Which copy pays for a back expansion?
 
 24 December 2026. [Question and first test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8035277618).
-Base ab4f0c0. In the
+Started at ab4f0c0 and committed over 8918e3c. In the
 [exceptional row construction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/level-proof.md)
 a cheap proof can use a print at a terminal which disappears in the
 other proof. A [modified first back](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/first-back.md)
@@ -149,17 +149,17 @@ Hence C(N) ⇒ʲ C(A) by congruence. A parallel rectangle supplies
 L ⇒ʲ R and C(A) ⇒ʲ R. Project C(A) ↠ₕ Z over this last path.
 We have R ↠ₕ S and Z ⇒ʲ S. Pad with idle rounds to k.
 
-**One initial prefix suffices.** Suppose Z ⇒ʲ P. There are L′ and W
+**One initial prefix suffices.** Suppose Z ⇒ᵈ P. There are L′ and W
 such that
 
-    U ↠ₕ L′ ⇒ᵏ⁺ʲ W ⇐ᵏ P.                                          (2)
+    U ↠ₕ L′ ⇒ᵏ⁺ᵈ W ⇐ᵏ P.                                          (2)
 
 To see this, commute L ⇒ᵏ R ↠ₕ S in (1) into a head prefix followed
 by k rounds to the very same S. For one round, use
 [weak head factorization and postponement](../../formal/FrontierResearch/WeakHead.lean)
 to split off its head prefix and move the remaining inside step past
 the subsequent head path. For k rounds start with the last. Finally use
-a rectangle on Z ⇒ᵏ S and Z ⇒ʲ P. The result is (2).
+a rectangle on Z ⇒ᵏ S and Z ⇒ᵈ P. The result is (2).
 
 ## Reading an address-zero packet
 
@@ -175,16 +175,24 @@ Let P be the one-node forest B₁(Q) with
 where packets are right-nested Church pairs, K and p are closed, and
 R₁ denotes the level-one call in the exceptional row construction.
 Only the tag and the second field matter for this argument. Take
-a fixed decoder as above with Z ⇒ʲ P. The forest P is a zero, even
+a fixed decoder as above with Z ⇒ᵈ P. The forest P is a zero, even
 though it can make arbitrarily many front expansions.
 
-Suppose T →* G and T ⇒ᵏ U V as in (2), where U is a finished
-positive-address forest at address one. Among its current tokens let
-one packet be ⟨t₀,c,Y⟩. The packet may be deep inside U. Then c and K
-have a join with respective budgets k+j and k.
+Suppose **T →* G** and T ⇒ᵏ U V with U a zero and V a tail, as in
+the emission bound. Assume U is a finished forest at address one.
+This means the source form of the ordered projection below, using
+the positive-address generators. Each node has all its arguments,
+with the prescribed literal index and a wrapper a M. Its tail is a
+finite sequence of finished children at the next address ending at
+the literal terminal for the current address. No pending exterior
+blocks are allowed in U. One current M, possibly deep inside U, is
+a literal right-nested pair ⟨t,c,Y⟩ with t =β t₀. Then it is the
+only token with this tag and c and K have a join with respective
+budgets k+d and k.
 
 Indeed, use the [ordered expansion projection](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/ordered-links.md#2-actual-joins-including-unfinished-reductions)
-on (2). It explicitly permits a weak head prefix before the charged
+on (2). This premise is in the archived dce106a history, outside
+the main branch at 8918e3c. It permits a weak head prefix before the charged
 rounds, allows children in the starting forest and tracks each existing
 token through unfinished contractions. The selected token of U must
 face the original token of P. A new print on that side cannot match
@@ -195,10 +203,39 @@ preserves the budgets again. This gives the assertion at the second
 field. If the starting second field is already a reduct of c reached
 in e rounds, add e on that side.
 
+Each old token is matched once, so two such tags would both require
+the same single original token of P. There is also a computable bound
+on the free prefix in this application. Let m be the largest size of
+any k-round reduct of P. Each complete front on the root spine of U
+adds one token. All of these tokens have disjoint representatives in
+the common target by the projection, so there are at most m such
+fronts. The head prefix has length at most 5m+4 for the five-supply
+generator. This counts sequential head steps in that prefix only.
+
 Thus a trial which depends on hiding K *just in the first emitting
 copy* must still pay for the comparison with K in the above situation.
 The argument did not require a separate alignment of every node of
 the K program. Neither arm of (2) alone gives the conclusion.
+
+### Why conversion does not suffice
+
+Take K = I in this local assertion. Form U by changing just the K
+in the second field of Q in P to the left-associated application of
+d+2 copies of I. Put T = U G. Then T =β G because U =β P =β H and
+G → H G. We have T ⇒⁰ U G. Nevertheless the changed field needs
+d+1 rounds to meet I, since only its leftmost pair can contract in
+each round. In fact T cannot reduce to G as U is a zero.
+
+Even a literal trailing G need not come from the intended selector.
+With binders fresh for an arbitrary U, take
+
+    m = λi l d j r s t u.U,          A′ = λx.x m x D I (x x).
+
+Then A′ A reduces to U G. The computation A m A D I reaches
+m M m D I (m m) A D I and m returns U. The selector in the emitting
+copy is executed, although that copy's D and I were dispensable
+with the original selector. This is another reason to check the
+forward reduction hypothesis on the source itself.
 
 ## Checks and boundaries
 
@@ -220,7 +257,11 @@ separation.
 The test uses a changed address-zero terminal. It does not establish
 the same bound for the older literal first-back program. It requires a
 display of U V on the charged side and a reduction to G on the other
-side. There is still a global issue. When a comparison is passed down
+side. An unfinished child or a decoding intermediate is not yet a
+finished forest. The argument does not provide an address-zero
+projection for arbitrary competing terminals. For a different use
+of retention with just one list, see [the key comparison](retained-key.md).
+There is still a global issue. When a comparison is passed down
 a long chain of recursive packets before reaching this situation, one
 needs either a computable bound on the depth or a price bound that
 does not grow with it. An implementation must also handle the literal
