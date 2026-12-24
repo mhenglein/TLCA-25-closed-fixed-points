@@ -65,8 +65,7 @@ the uncertainty at the choice of a particular bound occurrence.
 
 ## 2. Two comparisons with the same property
 
-Use [the walk without fixed bundles](binding-order.md#2-one-walk-with-no-fixed-bundles)
-and [unbounded rows](binding-order.md#3-infinitely-many-transfers-of-the-same-occurrences).
+Use [the walk without fixed bundles](binding-order.md#2-one-walk-with-no-fixed-bundles).
 A segment begins with an empty stack, goes through zero or more
 ordinary visits and includes one final stop. A stop can be a
 display or the early inspection of a matched application. It has
@@ -89,10 +88,27 @@ each target stop are the **same source visit**. The two lifts
 of each ordinary target visit are **different source visits**.
 
 For the outgoing paths take S as source and the common open
-join L at the two fillings as target. These are exactly the
-properties just cited. A row is in one segment and projection
-only shortens a nonconstant row by one. In particular lengths
-are unbounded on both sides.
+join L at the two fillings as target. The lift and link
+properties follow directly from the walk construction.
+
+**Long segments recur with bounded gaps at every fixed threshold.**
+Here is a short argument using the repeated comparison in that
+construction. On each new level the ordinary visits correspond
+to matched edges at the previous level. An ordinary visit matched
+to itself would lift to one matched to itself on the old level.
+A segment with m > 0 ordinary visits therefore projects to
+strictly fewer. Otherwise both paths would retain all m and the
+increasing matching would fix them all. A segment with no ordinary
+visits stays that way.
+
+Fix d ≥ 0. After d projections every segment starting with at
+most d ordinary visits has only its stop left. Consecutive
+such segments give a literal descent in the finite term on
+that level. Each choice takes a direct child and no lookup
+intervenes. Hence there are at most D+1 of them consecutively,
+where D is the depth in edges of that term. The same proof starts
+at any level. In particular it applies at S and at the next
+level, which are the two targets needed below.
 
 For the original paths lift them to e and g from H(t), ending
 at E(t) and G(t), with E(P) and G(Q) both S. Internal filling
@@ -114,21 +130,32 @@ use of **these** paths.
   On moving one edge across a path, a survivor of that edge
   survives the moved path just when its origin survives the
   old path, by induction over the squares. Iterating over the
-  other path gives the assertion for the rectangle.
+  other path gives the assertion for the rectangle. Both
+  increasing lifts enumerate the same ordered intersection, so
+  they agree at every bottom index. In particular two visits
+  on the intermediate sides have the same H origin if and
+  only if a single bottom visit projects back to both.
 * Apply this first to the provisional run to the next display.
-  At an early inspection the two equal S positions project to
-  the same bottom visit. By the square they come from the very
-  same H position. Truncate there and choose the same child.
+  At an early inspection the two copies of the same chronological
+  S visit project to the same bottom visit by the loop condition.
+  Thus they come from the very same H visit. Truncate there and
+  choose the same child.
   Its closure and older links still project, so the argument
   repeats at every later segment. The same applies at an
-  ordinary display. One may run this rectangle on the open
-  term. The projected walk does not enter a filling. A visit
-  to a bare free t would survive as such, and a head t with
-  arguments already has a permanent outer application. The
-  first such deliberate entry cannot be lost under projection.
-  Equivalently lift the walk from L(t). At each chosen visit
-  the retained children project separately. The surviving runs
-  at E and G are the given S run at the respective fillings.
+  ordinary display.
+* More explicitly, induct from the previously chosen open
+  closures. The H closure reduces along both sides to the focus
+  at L, so it too has a first display. An empty-stack visit to
+  free t would survive to L as that variable display, excluded
+  by equality at the two inert fillings. With arguments the
+  permanent application stops first. The same argument applies
+  to E and G. At each choice the retained children project
+  separately. Thus none of these walks enters a filling. The
+  surviving runs at E and G give the same run of S at their
+  respective fillings. Use the actual filled paths with internal
+  stutters omitted for the original word maps. It suffices that
+  the two binder maps agree **on visited variables**. Inside
+  the unvisited projections K₀ and K₁ the binder maps differ.
 
 Now if the two lifts of an ordinary S visit to H coincided,
 it would survive both sides and its images would match to
@@ -182,8 +209,9 @@ is known. Indeed one can maintain the current environment
 symbolically, giving the starting free references unknown
 values and recording each local binding and its saved
 environment. After a jump to an older operand one can reset
-that environment to unknown older values. It cannot contain a
-newer allocation. For a lookup of an earlier binding the
+the environment to unknown older values, keeping the pending
+stack. The older environment cannot contain a newer allocation.
+For a lookup of an earlier binding the
 incoming edge 1 is still known. This is the one case where
 the first-address test is needed.
 
@@ -365,16 +393,43 @@ letters. Hence the lengths would be bounded, contrary to §2.
 Even the longer encoding still has at least one letter for
 each ordinary visit. This proves both tests.
 
-More precisely, call a decision ambiguous if the shorter
-side's known symbol leaves several distinct candidate addresses
-at that test. For each k, in **each** version some segment must
-have more than k ambiguous decisions. Otherwise the first
-letter and the list of the chosen addresses at those decisions
-determine the whole word, again finitely many possibilities.
-This counts visits in the chosen encoding. The backwards
-traversal can revisit one occurrence many times. Neither
-assertion implies unboundedly many distinct redex positions.
-It is also unnecessary that every candidate be realizable.
+**Actual alternatives.** Use only the words that occur on this
+one walk. Call a nonempty prefix of a segment a branch if there
+is a second segment with this prefix but a different next letter.
+It cannot happen that one word stops there and the other
+continues. The two next letters at a branch have the same first
+symbol on the shorter side. Thus the two actual continuations
+witness the collision, at an old operand in §3 or at two
+occurrences of one variable in §5. In a composite map take the
+first step going back at which the two positions coincide.
+It is a duplication of the specified kind.
+
+Fix k. In either encoding the words with at most k branches
+are a finite set. The first letter and the list of choices at
+the branches determine the word, since the first difference
+between two words with the same initial letter would be at a
+branch. This is a counting argument, with no decision procedure
+for which prefixes actually occur.
+
+Consequently, beyond a single bound on ordinary length, **each**
+segment has more than k branches in **both** readings. Such
+segments recur with bounded gaps by §2. One can even fix a pair
+of responsible steps and have arbitrarily many branches of
+each kind witnessed by that pair in the same segment. Choose
+a most frequent step for each reading on each of a sequence of
+segments with counts tending to infinity. Some pair recurs
+infinitely often, and there are only finitely many steps.
+
+The count is of positions in the respective encodings. In the
+backwards traversal one occurrence can be visited many times.
+There is no assertion that the same competing segment witnesses
+two different branches, or that the two steps are identical.
+
+For the original and the outgoing comparisons at once, use the
+same segment indices. The second target is a projection of the
+first, so sufficiently many visits on the second suffice for
+both. This also gives a fixed choice of four steps along a
+subsequence, two per comparison, allowing coincidences.
 
 ## 7. Checks and limits
 
@@ -418,6 +473,25 @@ It proves uniqueness from a first letter assuming the word
 equation, the two anchoring rules, the adjacency test and the
 local test for possible next letters. The machine and reduction
 arguments establishing those hypotheses are ordinary arguments.
+
+An [independent review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8046693912)
+provided the shorter length proof in §2. The source-first replay
+gave 1,404 completed random rectangles and 60 controls. Nine
+cases were incomplete. The review's separate Lean test checks the
+ordered intersection property and pasting under the stated
+deletion assumptions. Its SHA-256 is
+`ea11d4cedd36071159b56c0feae29970cd4d09476142277b0dd589dcee9c6839`. The command above at ef96b7b
+gives PASS with at most propext and Quot.sound.
+
+The [test of actual branches](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8046759747)
+checks injectivity of the branching code for an arbitrary
+prefix-free language and the recurrence of long segments under
+the shrinkage and finite-depth conditions. SHA-256
+`b1abdaf3849c3063eed436589c4716764c6dfa3678a56cad1f8fb29ff228c102`.
+The same Lean command at ef96b7b gives PASS with at most
+propext, Classical.choice and Quot.sound. For the code one can
+include the empty prefix among the possible branches, or fix
+the first letter and apply the test to the resulting tails.
 
 **Remaining question.** Can a single comparison keep both
 types of ambiguity alive? In particular does the freedom at
