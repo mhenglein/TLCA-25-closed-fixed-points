@@ -1,0 +1,60 @@
+# The derived operators of #188 that TAG-N and the audit both leave (#189).
+# Columns: operator, word route (Lemma O, unbounded or -), NEED by need.py, NEED by paths14, TAG-N reason, audit.
+λx y z u v.y v (x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y u (x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y z (x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y y (x (x (λw.z)))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y y (x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (λw.v) (x (x u))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (λw.z) (x (x u))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (λw.y) (x (x u))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (λw.y) (x (x z))	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (x (x z)) (λw.v)	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (x (x z)) (λw.u)	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (x (x z)) (λw.y)	-	no	no	need not shown	UNKNOWN -
+λx y z u v.y (x (x (λw.y))) z	-	no	no	need not shown	UNKNOWN -
+λx y z u.y u (λv.x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y z (λv.x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y y (λv.x (x (λw.z)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y y (λv.x (x (λw.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv.v) (x (x (λv.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv.u) (x (x (λv.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv.z) (x (x (λv.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv.y) (λv.x (x z))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv.y) (x (x (λv.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv w.z) (x (x u))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv w.y) (x (x u))	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (x (x z)) (λv w.u)	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (x (x z)) (λv w.y)	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (x (x (λv.y))) (λv.z)	-	no	no	need not shown	UNKNOWN -
+λx y z u.y (λv.x (x (λw.y))) z	-	no	no	need not shown	UNKNOWN -
+λx y z.y z (λu.x (x (λv w.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z.y y (λu.x (x (λv w.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z.y (λu.u) (x (x (λu v.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z.y (λu.z) (x (x (λu v.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z.y (λu.y) (x (x (λu v.y)))	-	no	no	need not shown	UNKNOWN -
+λx y z.y (x (x (λu.y))) (λu v.z)	-	no	no	need not shown	UNKNOWN -
+λx y z.y (λu.x (x (λv.y))) (λu.z)	-	no	no	need not shown	UNKNOWN -
+λx y z.y z (x (x (λu.y))) y	-	no	no	need not shown	UNKNOWN -
+λx y z.y y (x (x (λu.z))) z	Lemma O	yes	yes	flow: Ω may stand as an operator	UNKNOWN -
+λx y z.y y (x (x (λu.y))) y	-	no	no	need not shown	UNKNOWN -
+λx y z.y (λu.y) (x (x z)) z	Lemma O	yes	yes	flow: Ω may stand as an operator	UNKNOWN -
+λx y z.y (λu.y) (x (x z)) y	Lemma O	yes	yes	flow: Ω may stand as an operator	UNKNOWN -
+λx y z.y (x (x (λu.z))) y z	Lemma O	yes	yes	flow: Ω may stand as an operator	UNKNOWN -
+λx y z.y (x (x (λu.y))) z z	-	no	no	need not shown	UNKNOWN -
+λx y z.y (x (x (λu.y))) z y	-	no	no	need not shown	UNKNOWN -
+λx y z.y (x (x (λu.y))) y z	-	no	no	need not shown	UNKNOWN -
+λx y.y y (λz.x (x (λu v w.y)))	-	no	no	need not shown	UNKNOWN -
+λx y.y (λz.y) (x (x (λz u v.y)))	-	no	no	need not shown	UNKNOWN -
+λx y.y (x (x (λz.y))) (λz u v.y)	-	no	no	need not shown	UNKNOWN -
+λx y.y (λz.x (x (λu.y))) (λz u.y)	-	no	no	need not shown	UNKNOWN -
+λx y.y (λz u.x (x (λv.y))) (λz.y)	-	no	no	need not shown	UNKNOWN -
+λx y.y y (x (x (λz.y))) (λz.y)	-	no	no	need not shown	UNKNOWN -
+λx y.y (x (x (λz.y))) y (λz.y)	-	no	no	need not shown	UNKNOWN -
+λx y.y (λz u v.x (x (λw.y))) y	-	no	no	need not shown	UNKNOWN -
+λx y.y y (λz.x (x (λu.y))) y	-	no	no	need not shown	UNKNOWN -
+λx y.y y (x (x (λz u.y))) y	-	no	no	need not shown	UNKNOWN -
+λx y.y (λz.y) (x (x (λz.y))) y	-	no	no	need not shown	UNKNOWN -
+λx y.y (x (x (λz.y))) (λz.y) y	-	no	no	need not shown	UNKNOWN -
+λx y.y (λz.x (x (λu.y))) y y	-	no	no	need not shown	UNKNOWN -
+λx y.y (x (x (λz u.y))) y y	-	no	no	need not shown	UNKNOWN -

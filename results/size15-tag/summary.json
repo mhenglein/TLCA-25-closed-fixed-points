@@ -1,0 +1,129 @@
+{
+  "issue": 189,
+  "size": 15,
+  "control14": {
+    "normal_terms": 563907,
+    "tables_matched": 66,
+    "tag_n": 399224,
+    "pairs": {
+      "-/INF": 14970,
+      "-/ONE": 148029,
+      "-/UNKNOWN": 1684,
+      "TAG-N/INF": 389386,
+      "TAG-N/UNKNOWN": 9838
+    },
+    "joint": {
+      "INF": 414194,
+      "ONE": 148029,
+      "UNKNOWN": 1684
+    },
+    "flow_refusals": 197,
+    "flow": {
+      "UNKNOWN/INF": 33,
+      "UNKNOWN/ONE": 30,
+      "UNKNOWN/UNKNOWN": 9,
+      "yes/INF": 38,
+      "yes/UNKNOWN": 87
+    }
+  },
+  "sample": {
+    "seed": 189,
+    "terms": 20000,
+    "of": 2369982,
+    "indices_sha256": "482c69dbe8bf54c3c19ad924cb8cbc7bdc4246f6ea879535b95ccbbaf55f5bf4",
+    "pairs": {
+      "-/INF": 640,
+      "-/ONE": 5032,
+      "-/UNKNOWN": 75,
+      "TAG-N/INF": 13836,
+      "TAG-N/UNKNOWN": 417
+    },
+    "joint": {
+      "INF": 14893,
+      "ONE": 5032,
+      "UNKNOWN": 75
+    },
+    "unknown": 75,
+    "wilson95": [
+      0.002993,
+      0.004698
+    ],
+    "flow_refusals": 12,
+    "flow": {
+      "UNKNOWN/INF": 2,
+      "UNKNOWN/ONE": 1,
+      "UNKNOWN/UNKNOWN": 1,
+      "yes/INF": 2,
+      "yes/UNKNOWN": 6
+    }
+  },
+  "derived": {
+    "operators": 2126,
+    "listing_sha256": "547a27089e3b98614693e4cc56fedfe4100bcc44fa80bbfc444781f9ae602e7c",
+    "conflicts": 0,
+    "by_word_route": {
+      "Lemma O": {
+        "operators": 1446,
+        "tag_n": 1442,
+        "audit": {
+          "INF": 1246,
+          "UNKNOWN": 200
+        },
+        "joint": {
+          "INF": 1442,
+          "UNKNOWN": 4
+        },
+        "flow_refusals": 4
+      },
+      "unbounded": {
+        "operators": 35,
+        "tag_n": 28,
+        "audit": {
+          "INF": 26,
+          "UNKNOWN": 9
+        },
+        "joint": {
+          "INF": 35
+        },
+        "flow_refusals": 0
+      },
+      "-": {
+        "operators": 645,
+        "tag_n": 0,
+        "audit": {
+          "INF": 296,
+          "ONE": 295,
+          "UNKNOWN": 54
+        },
+        "joint": {
+          "INF": 296,
+          "ONE": 295,
+          "UNKNOWN": 54
+        },
+        "flow_refusals": 3
+      }
+    },
+    "need": {
+      "need.py no/paths14 no": 652,
+      "need.py yes/paths14 yes": 1474
+    },
+    "unbounded_left": 0
+  },
+  "timing (machine-dependent, not compared)": {
+    "sample": {
+      "cpu_ms_per_term": {
+        "TAG-N": 0.502,
+        "audit": 0.047,
+        "both": 0.548,
+        "median": 0.27,
+        "p99": 4.3,
+        "max": 507.1
+      },
+      "extrapolated_core_hours": 0.361
+    },
+    "control14_cpu_seconds": {
+      "TAG-N": 224.9,
+      "audit": 17.5
+    }
+  }
+}

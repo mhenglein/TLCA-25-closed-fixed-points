@@ -312,6 +312,8 @@ From a clean clone of 6df9b94, the first version, the default run printed `9 of 
 
 **Next question:** what do the first routes of the size-14 census cost and leave at size 15? The census of [#171](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/171) tests the normal terms first by [TAG-N](tag-need.md), then by the syntax and simple tests of the operator audit. Run both on a random sample of the normal terms of size 15, and on the 2,126 operators of §1. Do they conflict with the 1,446 verdicts of §6, and which verdict do they give the 35 operators whose process the runs find unbounded? Conditionally on #171, a closed operator with more than one but finitely many fixed classes has size at least 15. By [tag-need §4](tag-need.md#4-finite-counts), such an operator has need. So the operators of size 15 with need that no route settles are where to look for one.
 
+*Forward note, 24 December 2026 ([#189](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/189)).* [size-15-tag](size-15-tag.md) runs TAG-N and the audit on all normal terms of size 15. They agree with the 1,446 verdicts of §6, and they settle all 35 operators whose process the runs find unbounded. The flow check refuses four of the 1,446, and only Lemma O settles those four. With the word route, 10,481 of the 2,369,982 normal terms of size 15 stay UNKNOWN. By Lemma F and Theorem TAG-N, only 1,293 of them can be counterexamples: the flow refusals that no test settles.
+
 ## Commands
 
 ```bash

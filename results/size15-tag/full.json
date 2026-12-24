@@ -1,0 +1,54 @@
+{
+  "issue": 189,
+  "size": 15,
+  "normal_terms": 2369982,
+  "tag_n": 1675428,
+  "pairs": {
+    "-/INF": 79277,
+    "-/ONE": 604792,
+    "-/UNKNOWN": 10485,
+    "TAG-N/INF": 1625850,
+    "TAG-N/UNKNOWN": 49578
+  },
+  "joint": {
+    "INF": 1754705,
+    "ONE": 604792,
+    "UNKNOWN": 10485
+  },
+  "flow_refusals": 2196,
+  "flow": {
+    "UNKNOWN/INF": 152,
+    "UNKNOWN/ONE": 202,
+    "UNKNOWN/UNKNOWN": 242,
+    "yes/INF": 545,
+    "yes/UNKNOWN": 1055
+  },
+  "normal_tsv_sha256": "efa3475a068e4ca25371727b8a226ee80019fb98493469478c8be0c98eb85e9d",
+  "flow_tsv_sha256": "743f65a668421e2d42c71120f8c1355e5d8f8680c512d566c441231bd6d1cd20",
+  "shards_sha256": "6fcd2ff1b8cfeb571660a9ca19b3f7ddc99dbf3a2890b55fde2f33b3612f4596",
+  "unknown_sha256": "7a0231cf0ac44a8fdf991d8336e1570bcf8cd9ddc1582a534ec91469d3ae73bd",
+  "audit_reasons": {
+    "-": 60063,
+    "arguments": 269928,
+    "constant": 563907,
+    "erase2": 36899,
+    "erase3": 3478,
+    "erase4": 508,
+    "head": 864213,
+    "safe": 570986
+  },
+  "flow_left_by_audit": 1297,
+  "flow_left_with_need": 1055,
+  "flow_left_lemma_o": 4,
+  "unknown_lemma_o": 4,
+  "sample_agrees": true,
+  "derived_agrees": true,
+  "timing (machine-dependent, not compared)": {
+    "cpu_hours": {
+      "TAG-N": 0.324,
+      "audit": 0.026
+    },
+    "wall_seconds": 452,
+    "jobs": 4
+  }
+}
