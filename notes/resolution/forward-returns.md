@@ -162,6 +162,29 @@ loop using one arm out and the other back would have to
 escape this proposed factorization. The argument does not
 show such candidates exist.
 
+### Calls outside the previous descendants
+
+Two consequences made explicit following the independent review.
+First, a point moved to a neighboring gap above is selected at
+an actual site **outside the descendants of every earlier site**
+of ΔʲS. Indeed the local loop and its inverse send the piece
+of the chosen site off the union of all those earlier pieces by
+[the two-arm construction](call-histories.md#3-moving-marks-and-leaving-others-alone).
+An image selected in a descendant at stage j+d would belong to
+that union, which is impossible. Distinct selected points there
+require distinct sites by §1. So at least |O_j(S)|+1 such sites
+are needed every d rounds as soon as the set is nonempty.
+
+Second, at T = U if no Fⁿ Ω has the Böhm tree of V, the root
+cut itself qualifies in [the order proof §2](first-query-order.md#2-one-place-to-cut).
+Starting at j = 0 with one selected point, (1) and (2) give at
+least 2^(m+1)−1 literal sites in Δ^(md) U for every m ≥ 0,
+under finite count. This counts even calls assembled inside F.
+There is no uniform bound here on d across different tags. For
+other T the use of §2 assumes a complete history as in the
+corrected proof, or a cut already satisfying its last-failure
+condition. No arbitrary single predecessor is used.
+
 ## 4. Check and limit
 
 Temporary FiniteCutSites.lean outside the repository, SHA-256

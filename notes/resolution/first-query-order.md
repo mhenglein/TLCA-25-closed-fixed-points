@@ -138,7 +138,9 @@ give, for some p ≥ 1 and a binary program B, open equations
 
     B(x,V) = Fᵖ x = B(V,x).                                              (3)
 
-Choose one X with Fᵖ X = Y. The presentations H(B(X,U))
+Choose X at position p on the backward history of Y. Thus
+Fᵖ X = Y and for each k there is Xₖ with X = Fᵏ Xₖ.
+The presentations H(B(X,U))
 and H(B(U,X)) both equal T. Select in each just the indicated
 U, with age zero. If pᵢ is missed by H(F^(p+k) Ω), then it is
 missed by
@@ -147,8 +149,9 @@ missed by
 
 since restoring the second Ω to V gives the failed test.
 At least one of H(B(X,Fᵏ Ω)), H(B(Fᵏ Ω,X)) also misses pᵢ.
-Otherwise compute the path with two fresh variables at the
-terminal holes. If a hole is encountered first as a head,
+Otherwise compute the path on H(B(Fᵏ z₁,Fᵏ z₂)) with fresh
+variables. Both successes occur at instances, using Xₖ in
+one hole and Ω in the other. If a hole is first as a head,
 the successful instance leaving that hole Ω is impossible.
 If there is no such encounter, the open path succeeds,
 since a divergence or a wrong rigid display persists in
@@ -158,10 +161,16 @@ of a path, with earlier binders left fresh.
 
 Choose a single side failing at unbounded k. In its presentation
 the selected piece satisfies (2) by taking the *last* failure
-for each chosen observation. Transport to T if desired. All
-that was needed of Y was one p-step predecessor. In the case
+for each chosen observation. Transport to T if desired. In the case
 T = U where (2) holds for the root one can simply use that
 root throughout.
+
+**[Correction after review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8025976801).**
+[The original §2](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/a85c0fcca2db6c43879ec816b27bdac041be7168/notes/resolution/first-query-order.md#2-one-place-to-cut)
+claimed one p-step predecessor alone sufficed. This omitted the
+preimages Xₖ of that same predecessor in the two-hole test. The
+stated complete-history hypothesis of §1 supplies them all.
+No weaker version is used below or in the forward-return argument.
 
 ## 3. Comparing overlapping cuts
 
