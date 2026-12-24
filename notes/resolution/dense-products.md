@@ -272,7 +272,7 @@ It checked positivity and the exact recurrence for the coefficients,
 and clipping of shifted indices. It did not check the iteration on
 syntax, the earlier comparison or the metric proof.
 
-A separate Python 3.12 finite check used external gridcheck.py,
+A separate Python 3.12 finite check used [gridcheck.py](../../experiments/resolution/gridcheck.py),
 SHA-256 bd1ca87a435a03c84dc1efcdd6e4a27ef3492c8a0f2b089ae55b19f7ac3ebcc3.
 For n=1 through 5 expand each of the 158 coarse positions
 directly by (4) and compare the entire array of internal and

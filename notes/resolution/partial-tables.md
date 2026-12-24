@@ -244,7 +244,7 @@ of universal generation above are additional checks after the
 consultation.
 
 On draft 1f7427f the exploratory search used Python 3.12.5
-on external sel_search.py, SHA-256
+on [sel_search.py](../../experiments/resolution/sel_search.py), SHA-256
 3dd5bddbde1a10f567e78503eb0b798cdbb9de837cd453729a56b7d0e0db8be1.
 Enumerate binary total tables of orders 2 then 3 lexicographically
 in row order, rejecting repeated rows. Require representatives

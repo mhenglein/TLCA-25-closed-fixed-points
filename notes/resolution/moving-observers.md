@@ -2,7 +2,7 @@
 
 23 December 2026. #150. Base 3c32337. Work over all finite untyped
 terms modulo beta. The aim is to use the increasing prices from
-[Fixed endpoint](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/4d8dfb7a09ed3217d6fbc879752a9e76ae6bd5e8/notes/fixed-endpoint.md)
+[Fixed endpoint](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/fixed-endpoint.md)
 even when one closed fixed point must keep using the protected action.
 Consider changing the observer itself on every use, for example by
 testing a solution on distinct numerals. Allow a new representation of
