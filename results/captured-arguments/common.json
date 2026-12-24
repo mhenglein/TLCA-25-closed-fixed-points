@@ -1,0 +1,58 @@
+{
+  "assembler": {
+    "anchors": 16,
+    "max_steps": 193,
+    "stacks": 96
+  },
+  "delay": {
+    "first_binders": 54,
+    "paid_spines": 126,
+    "rotations": 54
+  },
+  "graph": {
+    "by_size": [
+      {
+        "acyclic": 20,
+        "admissible": 27,
+        "cyclic": 5,
+        "multiple_markings": 2,
+        "paid_edges": 9,
+        "systems": 25
+      },
+      {
+        "acyclic": 816,
+        "admissible": 1530,
+        "cyclic": 480,
+        "multiple_markings": 222,
+        "paid_edges": 858,
+        "systems": 1296
+      },
+      {
+        "acyclic": 58510,
+        "admissible": 151453,
+        "cyclic": 59139,
+        "multiple_markings": 30096,
+        "paid_edges": 108825,
+        "systems": 117649
+      }
+    ],
+    "edges": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "ranks": {
+      "peel": 3815,
+      "terminal": 104
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "levels": [
+    {
+      "choices": 1,
+      "extra": 0,
+      "n": 0
+    },
+    {
+      "choices": 2,
+      "extra": 0,
+      "n": 1
+    },
+    {
+      "choices": 4,
+      "extra": 0,
+      "n": 2
+    },
+    {
+      "choices": 8,
+      "extra": 0,
+      "n": 3
+    },
+    {
+      "choices": 16,
+      "extra": 0,
+      "n": 4
+    },
+    {
+      "choices": 32,
+      "extra": 0,
+      "n": 5
+    },
+    {
+      "choices": 1,
+      "extra": 3,
+      "n": 0
+    },
+    {
+      "choices": 2,
+      "extra": 3,
+      "n": 1
+    },
+    {
+      "choices": 4,
+      "extra": 3,
+      "n": 2
+    },
+    {
+      "choices": 8,
+      "extra": 3,
+      "n": 3
+    },
+    {
+      "choices": 16,
+      "extra": 3,
+      "n": 4
+    },
+    {
+      "choices": 32,
+      "extra": 3,
+      "n": 5
+    },
+    {
+      "choices": 1,
+      "extra": 9,
+      "n": 0
+    },
+    {
+      "choices": 2,
+      "extra": 9,
+      "n": 1
+    },
+    {
+      "choices": 4,
+      "extra": 9,
+      "n": 2
+    },
+    {
+      "choices": 8,
+      "extra": 9,
+      "n": 3
+    },
+    {
+      "choices": 16,
+      "extra": 9,
+      "n": 4
+    },
+    {
+      "choices": 32,
+      "extra": 9,
+      "n": 5
+    }
+  ],
+  "residuals": {
+    "cases": 360,
+    "copied_open_results": 14,
+    "dead_occurrences": 28,
+    "distinct_round_targets_summed": 3720,
+    "live_under_binder": 46,
+    "missing_names_after_contraction_summed": 28,
+    "phases": 30,
+    "selections": 3720,
+    "wrappers": 12
+  },
+  "unary": {
+    "edges_from_there": 17513,
+    "links": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "swap_states_avoiding_rightmost": 54,
+    "through_eight": 5298,
+    "through_seven": 1451
+  }
+}

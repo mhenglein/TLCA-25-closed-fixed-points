@@ -1,0 +1,43 @@
+{
+  "binary": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "decoder": {
+    "altered": 293,
+    "endpoints": 324,
+    "replacements": 387,
+    "returned": 648
+  },
+  "development": {
+    "exact_again_with_surviving_input": 30,
+    "histories": 2016,
+    "nonliteral": 1008,
+    "spines_seen": 2652
+  },
+  "drivers": {
+    "codes": 4,
+    "nonnormal_prefixes": 4556,
+    "pending_forms": 748
+  },
+  "garbage": {
+    "generating_copies": 140,
+    "maximum": 3,
+    "moves": 1580,
+    "states": 296,
+    "with_copies": 58
+  },
+  "heads": {
+    "edges": 86,
+    "proper": {
+      "bare_site": 108,
+      "binder": 1714,
+      "rigid": 3524
+    },
+    "states": 54
+  }
+}

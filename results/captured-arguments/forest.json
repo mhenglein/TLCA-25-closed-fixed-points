@@ -1,0 +1,78 @@
+{
+  "branches": [
+    {
+      "branches": 3,
+      "depth": 2,
+      "leaves": 4
+    },
+    {
+      "branches": 15,
+      "depth": 4,
+      "leaves": 16
+    },
+    {
+      "branches": 65535,
+      "depth": 16,
+      "leaves": 65536
+    }
+  ],
+  "lists": 1023,
+  "machine": {
+    "depth": 16,
+    "initial": 0,
+    "leaves": 65536,
+    "peak": 7,
+    "pops": 717049,
+    "rank": 6,
+    "visits": 2536126
+  },
+  "nested": {
+    "branches": 15,
+    "depth": 4,
+    "leaves": 16
+  },
+  "speed": [
+    [
+      0,
+      15,
+      18
+    ],
+    [
+      1,
+      26,
+      40
+    ],
+    [
+      2,
+      48,
+      172
+    ],
+    [
+      3,
+      92,
+      2812
+    ],
+    [
+      4,
+      180,
+      720892
+    ]
+  ],
+  "two_ticks": [
+    [
+      0,
+      2,
+      356
+    ],
+    [
+      1,
+      4,
+      620
+    ],
+    [
+      2,
+      16,
+      1442060
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+# Review of expensive starts and periodic labels
+
+18 December 2026 · [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-7825435448) · [Result](../notes/slow-arguments.md) · branch `codex/tlca25-captured-arguments-20261217` in the commit containing this review after [092febf3](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/092febf3548d150c9358666bd006c8f00ba34cf5/notes/carried-arguments.md), main base b93cc680.
+
+## Question and answer
+
+When one class can supply arbitrarily many disjoint groups, can their common source still exclude repetition at large delays? Yes under the state hypotheses, for a finite list of sources covering one member of every relevant reading. The price argument itself needs only the inequality at one positive depth and one child in every complete finite tree tested at the relevant orbit. In the other direction, repetition forces arbitrarily costly new spellings in a **single forward history**, with the earlier literal sites held. The example shows that even an exponential number of genuine disjoint choices may be consistent with one source and injection of all periods.
+
+There is no bound on arbitrary programs producing new sources in these results. A solver for unrestricted TLCA 25 would also have to remove the restrictions on state and use of the inputs.
+
+## Tests against the proof
+
+* **Recovering a different history backwards.** At a coincident position the proof already has two forward paths at the generic state. Undoing the word substitution recovers equal endpoints of these paths. It never contracts the original common reduct to either generic term. This distinction addresses an independent review question about the earlier fixed-label descent. Added the two paths explicitly to [Carried §6](../notes/carried-arguments.md#6-from-an-open-bound-to-a-closed-injection), and made its separate R-graph and J-tree propagation explicit. Applying the reasoning to an arbitrary variable specialized by an arbitrary filling would fail. In particular there is no backwards lifting through the five-step projection example.
+* **Testing only words of the form u s.** The previous Lean experiment deliberately tested that special case. This one checks arbitrary state words with a syntactic incomparability hypothesis. It also proves strict size decrease, even though a weak inequality at the subterm already sufficed with a proper position in the larger term. Comparable words would allow a variable case on one side to equal an application case on the other.
+* **Advancing the target.** Taking costs to an original target before preparing it is unsafe. The comparison would then have to end in a smaller cone. In §2 choose costs to the actual prepared S, but measure from the old generic terms **before** their advancement. Postponement starts at R. The next stage uses the new endpoint T₀, which need not be in S's cone. The price argument has finished before the postponement.
+* **Copying a term whose internal work has already taken place.** An old position can be duplicated, and on a dropped copy later work may require the lambda produced by that internal work. Holding every copy permanently would prevent that step. The record proof replays the debt separately on dropped copies. It also handles an ordinary step using only the other side of an application. Checking which sites survive is a premise of the recorded path and is justified by the live application argument for the specified openings.
+* **Applying a dead original.** The projections in the last part of §4 use the stronger restriction on every occurrence. The proof for the whole target in §2 prunes before a crossing. The stronger open conclusion was not inferred merely from a join between two spellings. Such a join can advance the very sites whose lower costs are meant to be preserved.
+* **Several cycles and a shorter output cycle.** Testing only one fixed class would allow the price drop on the next edge to be charged to the wrong cone. The certificates and their targets in §3 use the actual predecessor in the periodic output orbit. At the start the output period can divide the input period. Cancellation at periodic classes, the descent for the iterated labels and then reflection give exact periods, in that order. Independent review flagged this distinction.
+* **Applying h under the r binder.** Reducing h r in advance can expose a lambda or remove r entirely. The label being compared before the last two rows is the separate operand on the outer spine. Once past it the replay is by substituting the actual operand reduct throughout the earlier path. At release a price can use any representative of the next class. The smaller-join proof uses the stronger actual paths from the original next labels.
+* **One-sided cost.** Independent review proposed making the target take arbitrarily many steps by starting the child far ahead. This succeeds against a bound on both arms. For a fixed target reached in two rounds from a source Z, every descendant of Z reaches a reduct of the target in at most two rounds on the descendant side, by the rectangle. The work demanded on the target side is free. More generally the calculation of (9) starts afresh at the generic child as a whole term. The propagation is to some further reduct in the cone of S. There is no need to place this result into a previous context or make all the paid children converge simultaneously.
+* **An infinite family with no maximum.** The bounded count argument in the earlier proof used a maximal family. The proofs of (4) and (9) minimize over priced terms in nonempty target cones and use no maximum of groups. The example in §5 has no finite maximum even at one class.
+* **Partial head calculations.** One cannot dismiss an H or G fragment merely because it admits a binder. At every stage a proper fragment surrounding an exposed field uses c free. At the unique enclosing λc the exact count of initial binders differs from that of a periodic input at v. Within the field the fresh binder on its own first layer excludes all smaller sites. This uses the prepared R₂ and works even before finishing a wave.
+* **A single linear slot can move.** Counting w syntactically at the starting term is insufficient. The cofinal developments preserve w and the free outer c survives. Alternative readings require actual open equations after restoring the distinguished input. The two expansions give these equations directly at the same endpoint. No argument identifies β-classes by observation alone.
+
+## Reproduction
+
+From the repository root use
+
+```sh
+set -e -o pipefail
+python3.12 -B experiments/captured-arguments/slow_check.py | diff -u results/captured-arguments/slow.json -
+cd formal
+LEAN_NUM_THREADS=2 lake build FrontierResearch.JoinCost.Expose FrontierResearch.OpenLabels.Fill
+python3.12 -B ../experiments/captured-arguments/slow_lean.py | LEAN_NUM_THREADS=1 lake env lean --stdin
+```
+
+[Lean 4.33.1 experiment](../experiments/captured-arguments/slow_lean.py) with the definitions and proofs of [Carried](../experiments/captured-arguments/carried_lean.py) on stdin. The 15 new dependency prints use at most propext, Classical.choice and Quot.sound.
+
+* `Words.fullDecode` uses a lifted subterm relation under option binders. If a variable image equalled the filled image of a larger application, following a state occurrence would give a proper inclusion of one word in another. `Words.fullMeet` pulls the two specialized paths, recovers the words and endpoints, and decreases size strictly under explicit need, rigidity, size and incomparability hypotheses.
+* `Cycles.inject` uses actual periodic cancellation from [Injective](../formal/FrontierResearch/Injective.lean) and the two-path meeting to prove conditional descent. It assumes the equal-label or shared-position alternative on arbitrary joins, and need. `Cycles.reverse`, `image` and `samePeriods` test the implication from the open recurrence on closed inputs, congruence and reflection. These statements do not assume an equality test for labels.
+* `Replay.supplied` checks that reducing a body and its operand independently gives an actual forward path after substitution. `Replay.replay` acts on syntax with shared or separately indexed positions. It checks arbitrary exterior reductions, renumbering copies with independent further work, and dropping any subset by simultaneous substitution, including below binders. It assumes a record path of these shapes. It does not extract the record from the semantic live-position tests.
+* `Price.moves`, `minimum`, `weighted` and `againstOld` check propagation after a single-round hypothesis, the existence of a minimizing price and both comparisons on actual terms. The generation of certificates and the geometric alternatives in the driver proof remain ordinary mathematics. This is not a verification of the complete theorem or TLCA 25.
+
+[Python 3.12.5 experiment](../experiments/captured-arguments/slow_check.py) and [trace](../results/captured-arguments/slow.json), reusing the nameless term operations in [Background](../experiments/captured-arguments/background_check.py), [Sites](../experiments/captured-arguments/sites_check.py), [Zero tests](../experiments/captured-arguments/zeros_check.py), [Refined](../experiments/captured-arguments/refined_check.py) and [Carried](../experiments/captured-arguments/carried_check.py).
+
+* All 447 terms through seven nodes with free s only and at least one use of s. Four more complicated words give 1,788 distinct images and 2,740 parallel targets. Test decoding, strict size and commutation with parallel reduction.
+* For p=1,…,4 use p-branch selectors with payload I or I Ω and rotation by one branch, for every phase and k=0,2. This tests 40 defining equations on two state updates, with an extra dead application. Exhaust to depth two (cap 5,000 per case), then two developments under r without supplying it, and three sampled paths per case using seed 181226. Inspect recursively at the two live children. Each sampled path takes at most 11 steps and stops after inspecting a term larger than 4,500 nodes. Label probes have a 300-step cap. The trace has 2,700 starting cases and 1,313 sampled steps. This is a finite test of the selector family. The joint arithmetic implementation in §3 is an ordinary construction.
+* Replay two withheld steps on just one of three copies under a binder. That copy then supplies a binder before erasure, with the other two literally held. They can subsequently catch up.
+* Check the two head equations, six symbolic wave sizes and the 8,172 skeleton terms and 20,905 edges through seven contractions (cap 10,000). Check the occurrence of w, the head step and the c boundary for the prepared input fields. Test three rotating equations at k=2 with a divergent payload. Exhaust the two choices at each level on the designated path through depths zero to six, with the same endpoint for each choice at a fixed depth. The others at that level still branch. This tests up to 64 disjoint positions with their individual open readings. It does not search all occurrences of all possible β-equivalent terms.
+
+SHA-256 hashes follow.
+
+```text
+1baf0f68b860e034ac82591eb622ffef80f445a5c40bf100bcd897bb88b8c28b  slow_check.py
+1c2f672a947a51e015c7328fbc3e5b561ff29b72960f4403e7b809d4014f5e78  slow_lean.py
+2a1ef89e53dbda181c091c5395ef47db460a1769b922b25648afbb2bde1b0e77  slow.json
+```

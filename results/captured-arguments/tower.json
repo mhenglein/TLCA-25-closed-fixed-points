@@ -1,0 +1,51 @@
+{
+  "explicit_openings": 4,
+  "rounds": [
+    {
+      "height": 5,
+      "pops": 21,
+      "rank": 7,
+      "relays": 1,
+      "round": 0,
+      "visits": 56
+    },
+    {
+      "height": 6,
+      "pops": 38,
+      "rank": 12,
+      "relays": 2,
+      "round": 1,
+      "visits": 120
+    },
+    {
+      "height": 6,
+      "pops": 72,
+      "rank": 17,
+      "relays": 4,
+      "round": 2,
+      "visits": 241
+    },
+    {
+      "height": 6,
+      "pops": 276,
+      "rank": 22,
+      "relays": 16,
+      "round": 3,
+      "visits": 1002
+    },
+    {
+      "height": 6,
+      "pops": 1114116,
+      "rank": 27,
+      "relays": 65536,
+      "round": 4,
+      "visits": 5636107
+    }
+  ],
+  "stored": [
+    1,
+    2,
+    4,
+    16
+  ]
+}

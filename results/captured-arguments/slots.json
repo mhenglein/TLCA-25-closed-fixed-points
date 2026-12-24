@@ -1,0 +1,64 @@
+{
+  "loop": {
+    "reversed_visit_trace_equal": true,
+    "rounds": 29,
+    "samples": [
+      {
+        "last_i": 0,
+        "p_length": 38,
+        "peak": 9,
+        "q_length": 40,
+        "stage": 0
+      },
+      {
+        "last_i": 3,
+        "p_length": 110,
+        "peak": 9,
+        "q_length": 112,
+        "stage": 1
+      },
+      {
+        "last_i": 8,
+        "p_length": 2116,
+        "peak": 9,
+        "q_length": 2118,
+        "stage": 2
+      },
+      {
+        "last_i": 14,
+        "p_length": 131168,
+        "peak": 9,
+        "q_length": 131170,
+        "stage": 3
+      }
+    ],
+    "separate_inlined_peaks": [
+      [
+        6,
+        11
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        16,
+        21
+      ],
+      [
+        32,
+        37
+      ],
+      [
+        50,
+        55
+      ]
+    ],
+    "visits": 268468
+  },
+  "pulses": {
+    "equal_tag_traces": 88,
+    "measured_pulses": 528,
+    "tree_shapes": 22
+  }
+}

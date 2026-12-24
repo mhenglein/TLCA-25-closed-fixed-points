@@ -1,0 +1,116 @@
+{
+  "cases": {
+    "both": {
+      "copied_labels": 108,
+      "distinct_round_targets_summed": 22212,
+      "edges": 142,
+      "erased_labels": 15,
+      "multiplicities": [
+        1,
+        2,
+        3
+      ],
+      "open_terms": 50,
+      "phases_checked": 66,
+      "reflexive": 1134,
+      "terms_tested": 1134
+    },
+    "copy": {
+      "copied_labels": 9,
+      "distinct_round_targets_summed": 1152,
+      "edges": 28,
+      "erased_labels": 0,
+      "multiplicities": [
+        1,
+        2
+      ],
+      "open_terms": 14,
+      "phases_checked": 66,
+      "reflexive": 162,
+      "terms_tested": 162
+    },
+    "discard": {
+      "copied_labels": 15,
+      "distinct_round_targets_summed": 2664,
+      "edges": 38,
+      "erased_labels": 3,
+      "multiplicities": [
+        1,
+        2
+      ],
+      "open_terms": 18,
+      "phases_checked": 66,
+      "reflexive": 270,
+      "terms_tested": 270
+    },
+    "nested": {
+      "copied_labels": 9,
+      "distinct_round_targets_summed": 1152,
+      "edges": 28,
+      "erased_labels": 0,
+      "multiplicities": [
+        1,
+        2
+      ],
+      "open_terms": 14,
+      "phases_checked": 66,
+      "reflexive": 162,
+      "terms_tested": 162
+    },
+    "single": {
+      "copied_labels": 0,
+      "distinct_round_targets_summed": 234,
+      "edges": 8,
+      "erased_labels": 0,
+      "multiplicities": [
+        1
+      ],
+      "open_terms": 6,
+      "phases_checked": 66,
+      "reflexive": 54,
+      "terms_tested": 54
+    },
+    "two": {
+      "copied_labels": 3,
+      "distinct_round_targets_summed": 504,
+      "edges": 8,
+      "erased_labels": 0,
+      "multiplicities": [
+        1,
+        2
+      ],
+      "open_terms": 6,
+      "phases_checked": 66,
+      "reflexive": 90,
+      "terms_tested": 90
+    },
+    "under_binder": {
+      "copied_labels": 3,
+      "distinct_round_targets_summed": 504,
+      "edges": 8,
+      "erased_labels": 0,
+      "multiplicities": [
+        1,
+        2
+      ],
+      "open_terms": 6,
+      "phases_checked": 66,
+      "reflexive": 90,
+      "terms_tested": 90
+    }
+  },
+  "controls": {
+    "nested_word_lengths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "transparent_contractions": 9
+  }
+}

@@ -43,6 +43,15 @@ The [stopped tests](notes/resolution/integration/stopped.md) give the detailed o
 - [Returning to the same finite table](notes/resolution/changing-probe.md) fails for every stride in a two-sided example.
 - [Translations by units](notes/resolution/word-stabilizers.md) on the specified words force a stationary power if those words cover all fixed points.
 
+### Earlier controls from the [captured arguments branch](https://github.com/mhenglein/TLCA-25-closed-fixed-points/tree/4d8dfb7a09ed3217d6fbc879752a9e76ae6bd5e8)
+
+- [Open axes](notes/astra-dec21/stopped.md#1-two-open-axes-without-leastness) with a fixed base alone allow a visible variable in every iterate. The least-tree condition matters.
+- [Waiting for a certificate](notes/astra-dec21/stopped.md#2-a-default-for-an-undecided-event) leaves fixedness unproved when the wait never ends.
+- [Positions in the scheme printer](notes/astra-dec21/stopped.md#3-position-matching-for-the-scheme-printer) cannot use (755) with repeated backs and targets among the prints.
+- [One-sided comparison costs](notes/astra-dec21/stopped.md#4-paying-for-only-one-side-of-a-meeting) leave the other duration in the required upper bound.
+- [Decoder spelling tests](notes/astra-dec21/stopped.md#5-spelling-models-and-common-reducts) miss common reducts. The model search gave no separating interpretation.
+- [Crossing a shared print](notes/astra-dec21/stopped.md#6-eliminating-a-shared-print) by confluence alone gives no strict size or duration descent.
+
 ## Archive
 - Full historical log (690 lines): [notes/2026-12-14-state-archive.md](notes/2026-12-14-state-archive.md)
 - Registry index: [research/INDEX.md](research/INDEX.md)

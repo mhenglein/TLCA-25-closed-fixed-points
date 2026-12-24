@@ -1,0 +1,245 @@
+{
+  "blocks": [
+    {
+      "b": 2,
+      "distinct": 1,
+      "height_overhead": 2,
+      "level": 0,
+      "pending": [
+        1
+      ],
+      "recipient_rank": 5,
+      "visits": 162
+    },
+    {
+      "b": 2,
+      "distinct": 5,
+      "height_overhead": 2,
+      "level": 1,
+      "pending": [
+        3,
+        1
+      ],
+      "recipient_rank": 6,
+      "visits": 757
+    },
+    {
+      "b": 2,
+      "distinct": 21,
+      "height_overhead": 2,
+      "level": 2,
+      "pending": [
+        7,
+        3,
+        1
+      ],
+      "recipient_rank": 7,
+      "visits": 3049
+    },
+    {
+      "b": 2,
+      "distinct": 85,
+      "height_overhead": 2,
+      "level": 3,
+      "pending": [
+        15,
+        7,
+        3,
+        1
+      ],
+      "recipient_rank": 8,
+      "visits": 12120
+    },
+    {
+      "b": 2,
+      "distinct": 341,
+      "height_overhead": 2,
+      "level": 4,
+      "pending": [
+        31,
+        15,
+        7,
+        3,
+        1
+      ],
+      "recipient_rank": 9,
+      "visits": 48298
+    },
+    {
+      "b": 2,
+      "distinct": 1365,
+      "height_overhead": 2,
+      "level": 5,
+      "pending": [
+        63,
+        31,
+        15,
+        7,
+        3,
+        1
+      ],
+      "recipient_rank": 10,
+      "visits": 192895
+    },
+    {
+      "b": 3,
+      "distinct": 1,
+      "height_overhead": 2,
+      "level": 0,
+      "pending": [
+        1
+      ],
+      "recipient_rank": 5,
+      "visits": 162
+    },
+    {
+      "b": 3,
+      "distinct": 7,
+      "height_overhead": 2,
+      "level": 1,
+      "pending": [
+        4,
+        1
+      ],
+      "recipient_rank": 6,
+      "visits": 927
+    },
+    {
+      "b": 3,
+      "distinct": 43,
+      "height_overhead": 2,
+      "level": 2,
+      "pending": [
+        13,
+        4,
+        1
+      ],
+      "recipient_rank": 7,
+      "visits": 5243
+    },
+    {
+      "b": 3,
+      "distinct": 259,
+      "height_overhead": 2,
+      "level": 3,
+      "pending": [
+        40,
+        13,
+        4,
+        1
+      ],
+      "recipient_rank": 8,
+      "visits": 30842
+    },
+    {
+      "b": 3,
+      "distinct": 1555,
+      "height_overhead": 2,
+      "level": 4,
+      "pending": [
+        121,
+        40,
+        13,
+        4,
+        1
+      ],
+      "recipient_rank": 9,
+      "visits": 184116
+    },
+    {
+      "b": 4,
+      "distinct": 1,
+      "height_overhead": 2,
+      "level": 0,
+      "pending": [
+        1
+      ],
+      "recipient_rank": 5,
+      "visits": 162
+    },
+    {
+      "b": 4,
+      "distinct": 9,
+      "height_overhead": 2,
+      "level": 1,
+      "pending": [
+        5,
+        1
+      ],
+      "recipient_rank": 6,
+      "visits": 1097
+    },
+    {
+      "b": 4,
+      "distinct": 73,
+      "height_overhead": 2,
+      "level": 2,
+      "pending": [
+        21,
+        5,
+        1
+      ],
+      "recipient_rank": 7,
+      "visits": 8117
+    },
+    {
+      "b": 4,
+      "distinct": 585,
+      "height_overhead": 2,
+      "level": 3,
+      "pending": [
+        85,
+        21,
+        5,
+        1
+      ],
+      "recipient_rank": 8,
+      "visits": 63780
+    }
+  ],
+  "clearing": {
+    "sizes": [
+      15009,
+      15286,
+      5407
+    ],
+    "unfolding": 18
+  },
+  "five_step": [
+    {
+      "cells": 4,
+      "end": 41,
+      "incoming": [
+        20,
+        29
+      ],
+      "rank": 3
+    },
+    {
+      "cells": 9,
+      "end": 221,
+      "incoming": [
+        110,
+        134
+      ],
+      "rank": 8
+    },
+    {
+      "cells": 32,
+      "end": 2981,
+      "incoming": [
+        1490,
+        1583
+      ],
+      "rank": 31
+    }
+  ],
+  "histories": {
+    "correspondences": 2097,
+    "heads": 6111,
+    "lost": 235,
+    "reductions": 1483,
+    "retained": 140,
+    "terms": 2417
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "consulted": [
+    {
+      "fixed_visits": 27,
+      "j": 0,
+      "peak": 1,
+      "rank_width": 1,
+      "spine_pops": 1
+    },
+    {
+      "fixed_visits": 84,
+      "j": 1,
+      "peak": 2,
+      "rank_width": 1,
+      "spine_pops": 2
+    },
+    {
+      "fixed_visits": 317,
+      "j": 3,
+      "peak": 4,
+      "rank_width": 1,
+      "spine_pops": 4
+    },
+    {
+      "fixed_visits": 1399,
+      "j": 7,
+      "peak": 8,
+      "rank_width": 1,
+      "spine_pops": 8
+    },
+    {
+      "fixed_visits": 7147,
+      "j": 15,
+      "peak": 16,
+      "rank_width": 1,
+      "spine_pops": 16
+    }
+  ],
+  "five": [
+    {
+      "common_recipient": 41,
+      "first": 20,
+      "k": 4,
+      "rank": 3,
+      "second": 29
+    },
+    {
+      "common_recipient": 173,
+      "first": 86,
+      "k": 8,
+      "rank": 7,
+      "second": 107
+    },
+    {
+      "common_recipient": 725,
+      "first": 362,
+      "k": 16,
+      "rank": 15,
+      "second": 407
+    },
+    {
+      "common_recipient": 2981,
+      "first": 1490,
+      "k": 32,
+      "rank": 31,
+      "second": 1583
+    }
+  ],
+  "gate": [
+    {
+      "base": 2,
+      "depth": 7,
+      "hidden": false,
+      "max_per_rank": 64,
+      "recipient_ranks": [
+        13,
+        14
+      ],
+      "triples_per_block": 127,
+      "visits": 66856
+    },
+    {
+      "base": 2,
+      "depth": 7,
+      "hidden": true,
+      "max_per_rank": 64,
+      "recipient_ranks": [
+        13,
+        14
+      ],
+      "triples_per_block": 127,
+      "visits": 66856
+    },
+    {
+      "base": 3,
+      "depth": 5,
+      "hidden": false,
+      "max_per_rank": 81,
+      "recipient_ranks": [
+        11,
+        12
+      ],
+      "triples_per_block": 121,
+      "visits": 46705
+    },
+    {
+      "base": 3,
+      "depth": 5,
+      "hidden": true,
+      "max_per_rank": 81,
+      "recipient_ranks": [
+        11,
+        12
+      ],
+      "triples_per_block": 121,
+      "visits": 46705
+    },
+    {
+      "base": 4,
+      "depth": 4,
+      "hidden": false,
+      "max_per_rank": 64,
+      "recipient_ranks": [
+        10,
+        11
+      ],
+      "triples_per_block": 85,
+      "visits": 30256
+    },
+    {
+      "base": 4,
+      "depth": 4,
+      "hidden": true,
+      "max_per_rank": 64,
+      "recipient_ranks": [
+        10,
+        11
+      ],
+      "triples_per_block": 85,
+      "visits": 30256
+    }
+  ]
+}

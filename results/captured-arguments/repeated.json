@@ -1,0 +1,22 @@
+{
+  "edits": {
+    "assignments": 90,
+    "back": 90,
+    "decoded": 446,
+    "front": 356,
+    "printer_steps": 7809,
+    "tables": 26
+  },
+  "masks": {
+    "demanded": 75478,
+    "full_visits": 9,
+    "guards": 51,
+    "unchecked_syntax": 69472,
+    "unguarded_failures": 9
+  },
+  "operands": {
+    "distinct_hidden": 2,
+    "first_binders": 7,
+    "longest_decoder": 317
+  }
+}

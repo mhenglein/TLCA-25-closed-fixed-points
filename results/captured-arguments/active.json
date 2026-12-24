@@ -1,0 +1,50 @@
+{
+  "calls": {
+    "branch_cost": 5,
+    "chooser_cost": 3,
+    "two_state_costs": [
+      4,
+      4
+    ]
+  },
+  "erasure": {
+    "assignments": 370,
+    "patterns": 13,
+    "simultaneous": 201,
+    "some_but_not_all": 122,
+    "uses_local_binder": 18
+  },
+  "iteration": [
+    [
+      10,
+      10,
+      20
+    ],
+    [
+      10,
+      0,
+      20
+    ],
+    [
+      0,
+      10,
+      20
+    ]
+  ],
+  "observation": {
+    "proper_spines": 227,
+    "shifted_ticks": 525
+  },
+  "openings": {
+    "all_states": 51,
+    "applied_dead": 33,
+    "dead_sites": 45,
+    "failures_without_pruning": 130,
+    "first_rounds": 306,
+    "inputs": 12,
+    "live_descendants": 94,
+    "live_sites": 75,
+    "mixed": 28,
+    "targets_summed": 1112
+  }
+}
