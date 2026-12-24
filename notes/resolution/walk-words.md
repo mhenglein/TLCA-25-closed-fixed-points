@@ -26,10 +26,12 @@ together, must do both of the following.
 
 Here and below duplication means a contraction (λx.M) N with
 at least two free occurrences of x in M at the time. The
-operand is N. The two requirements can be witnessed by
-different contractions. Ignore internal stutters of the two
-fillings when counting these witnesses. There is also a test on
-the actual uses in §6.
+operand is N. The two arguments below allow different
+contractions. A [further argument](copied-arguments.md)
+gives a single contraction with both properties and an
+actual use of the outside variable by the copied operand.
+Ignore internal stutters of the two fillings when counting
+these witnesses. There is also a test on the actual uses in §6.
 
 In particular, reductions duplicating only closed arguments
 suffice to imply a cover, however often an argument is copied.
@@ -496,5 +498,5 @@ the first letter and apply the test to the resulting tails.
 **Remaining question.** Can a single comparison keep both
 types of ambiguity alive? In particular does the freedom at
 a negative variable survive the restrictions imposed by the
-history of the operand that was entered? Neither test here
-resolves that case.
+history of the operand that was entered? The [whole replay test](copied-arguments.md)
+restricts this freedom further. The general case is open.
