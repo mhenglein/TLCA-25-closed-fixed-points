@@ -23,6 +23,7 @@ one equation**, including terms with no head normal form.
 | Can the moving trees have unrelated targets? | [The matching acts on the minimal choices](binding-choices.md). A preserved choice forces common targets across the copies. A changed choice forces alternating reads across every late stop. Both tests apply on a nontrivial finite orbit. | Can a single pair of finite reductions meet the applicable tests for every choice? |
 | What has to happen inside the two reductions? | Each path meets [separate requirements on the body and argument](opposite-blocks.md). At least one path must [meet both at one copying step](earliest-call.md). | Is that same combination necessary on each path? |
 | Which copies must actually be used? | The [first different address](first-choice.md) can arise through [two different calls](between.md). Choosing the [earliest different use](earliest-call.md#2-a-finite-comparison-at-two-cuts) forces a single call supplying both copies. For any n, every sufficiently late eligible mark needs n such witnesses from different earlier segments. | Can two fixed reductions sustain the repeated choices with the same earlier calls against every later mark of a subsequence? |
+| Can we prescribe the reduction before finding the two paths? | With an uncovered collision, [every block of k full rounds](prescribed.md) needs a repeated call, where k is the larger original number of parallel rounds. The bound holds at every offset. | Can we force arbitrarily long gaps between such calls? |
 | Can one detect when a power hides every input under unsolvable terms? | Under the stated collision, [one free label](cover-test.md) tests all positive powers. A finite Böhm tree at that collision suffices. | Prove the test succeeds in the unrestricted case, or exploit the surviving uncovered trace. |
 | Does passing to a power introduce spurious solutions? | The proposed [overlap construction](overlapping-guards.md), [under binders](guards-under-binders.md) and [through applications](consuming-binders.md), tracks consecutive shifts. Its two maps would preserve least periods. | See the [independent review](integration/guard-review.md). The count for the resulting system remains open. |
 | Can algebraic actions give a finite example? | [Invertible words](invertible-words.md) implement groups. [The test on arbitrary inputs](word-stabilizers.md) rules out a class of translations under a coverage hypothesis. [Guarded equations](lifting-word-equations.md) isolate a remaining case. | Control all fixed points, including words outside the intended group. |
@@ -111,6 +112,7 @@ track competing approaches.
 - [Where do two visits first choose different copies?](first-choice.md)
 - [When do two uses come from one actual call?](earliest-call.md)
 - [Which input is used between two calls?](between.md)
+- [Testing a single prescribed reduction and bounding the gaps](prescribed.md)
 - [Removing a power with no ordered reading](overlapping-guards.md)
 - [Allowing a protected term to use its enclosing binders](guards-under-binders.md)
 - [A marked occurrence can supply the lambda](consuming-binders.md)
