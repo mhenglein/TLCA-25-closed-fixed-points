@@ -254,6 +254,13 @@ def check_family(d, n, m, count):
     test_fronts(src, dst, left, right, count)
     for i, e in enumerate(dst.ev):
         assert (left[i] == right[i]) == (e.action == "s")
+    if (d, n, m) == (1, 1, 2):
+        # Replacing just the source mark by a later push fails.
+        assert fronts(src)[0] == fronts(dst)[0] == 0 and left[0] == 2
+        assert not src.selected[0] and not dst.selected[0]
+        assert src.ev[7].action == "a" and 7 not in left
+        assert {x for x in src.selected[7].values()
+                if src.pending[x] and x in left} == {5}
     choices = defaultdict(set)
     for i, j in dst.equal_pairs():
         if dst.ev[i].action != "s" or dst.ev[j].action != "s":

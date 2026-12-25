@@ -115,20 +115,43 @@ one owner. No extra case where one word just ends is needed.
 ## 3. Shortening a chain
 
 Follow one script first, without requiring the marks to survive.
-Keep the entries whose bindings survive. At every stage two
-consecutive remaining entries d, e still have both uses of d
-in the operand of e. Indeed in each reading e is an immediate
-child of d at the start. In the record for the **lookup of d**
-itself, project the path from its pop to this variable. Removed
-operand entries splice their children into that path. This is
-the [single-step path calculation](backwards-paths.md), or
-follows by tracing the copies introduced at the removed variable
-positions. The relative list starts at the same surviving pop.
-For instance if the pop itself moves into a copy, the path
-inside that copy acquires no extra outer entry. Hence the next
-surviving child on the chain is still on the path. This reasoning
-only needs the two lookups of d to survive, irrespective of the
-original marks.
+Keep the entries whose bindings survive. We give the projection
+argument for arbitrary nested entries, including when a pop moves
+into a copy.
+
+Let F(i) be the forest just before visit i with the actual pushes
+and lookup times as identifiers. Set the raw labels aside. At a
+continuing step other than a lookup the forest stays unchanged.
+At a lookup x supplied by b the paths in §2 give
+
+    F(x)   = F(l(b)) ++ C
+    F(x+1) = F(p(b)) ++ [node(b,x,C)].
+
+Here ++ joins lists. C records just the path from the pop to x.
+Its entries have pushes after the pop. The earlier prefix has
+pushes before the pop. These formulas also give the forward
+[selection rule](binding-choices.md#1-keeping-the-positions-of-variables)
+on forgetting nesting.
+
+For one reduction, align the walks by standing still at each
+deleted action and keep the original identifiers. The new
+forest at any aligned cut is obtained by removing the brackets
+of each deleted node, leaving its children in order. Prove this
+by induction on the old time. At a retained lookup, cancel
+the projected prefix for the pop from the projected list at x.
+This identifies the new children as exactly the projection
+of C. Apply the second equation at the retained push. At a
+deleted lookup the original push and pop were adjacent, so
+F(p(b)) = F(l(b)). Removing the brackets of its node in the
+second equation gives the projected first list again. The
+other actions preserve the lists.
+
+Iterate. For consecutive remaining entries d,e on the original
+chain, e is an immediate child of d in both projected records.
+In particular both surviving uses of d are inside the operand
+of e. This holds even after losing the original marks. Use the
+relative list C at **each lookup of d** itself, which persists
+and has just been shown to project independently of the marks.
 
 Two adjacent entries cannot both disappear at one step. If d
 is contracted at r, its pop is at r0 and the next push e lies
@@ -218,8 +241,10 @@ on X and Y. Both exist by lifting a B birth. Neither projection
 has to identify the two marks. Yet the list of Γ selections
 at the Y mark is exactly the restriction of the X list through
 either projection. Indeed there are no Γ visits in the segment
-before either mark since the stack started empty. Thus the
-cutoffs in the recursion agree on corresponding Γ visits.
+before either mark since the stack started empty. For x in Γ,
+the cutoff x < t says precisely that the segment of x is
+strictly earlier than j. The two cutoffs therefore agree on
+corresponding Γ visits.
 For a surviving x the matching of successor lookups y is exact,
 since all its pending frames survive with all their uses.
 Apply backwards induction.
@@ -258,8 +283,9 @@ uses of m with the same label acquire different labels along
 the script retaining m at this choice. Each is in Γ. On either
 reading n's use is before m's, by nesting. The two corresponding
 uses are in the same segment. Their stacks match slot by slot
-and have distinct bottoms since each bottom push moves. When
-we reach the first step separating the two labels of m, the
+and have distinct bottoms since each bottom push moves. The
+R frame witnessing membership in Γ need not be the bottom.
+When we reach the first step separating the two labels of m, the
 uses and their pending frames still survive.
 
 ## 5. How many different decisions?
@@ -362,6 +388,32 @@ properties. The machine argument is informal. Input SHA-256
 
     ed9165201d41e03753e4b2df40f33e3b0f576dffa64076c3531ffdbea7613c67
     faaa886ca201b0778e49043a3d208cb4f7dfa97b6db4b34d12d25badc3369d6e
+
+Two [independent reviews](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8064005293)
+at bc8adfe checked the projection and the marks. The link gives
+the two further Lean inputs for the forest update and the
+restricted recursion. An independent named-term test included
+731 cases losing both marks and 78 proper prefixes. A separate
+test with marked substitutions checked 2,192 pairs in 31 finite
+families, 1,783 losing both marks on both paths. It checked the
+relevant selections and survival directly, without assuming
+the full colour agreement. The tests include pending arguments
+outside R below an R frame.
+
+Two small cautions concern the choice of marks.
+
+* In (λb.b b) (λk.f k) choose the operand at the first f
+  application and open the displayed lambda. At the two f
+  applications the b uses have heights one and zero. This
+  is why §3 alone cannot give the two positive readings.
+* At a later R push in the same segment a new Γ lookup can
+  intervene. Take one group, n = 1, m = 2, using all frames
+  in this finite test. Bind b₀ = λk.f k, b₁ = λv.b₀ v and
+  run b₁ (f (b₁ v)) with v free. On the first path the target
+  push at 0 lifts to 2. The original and projected first pushes
+  at 0 both have empty selections. If we replace only the
+  original mark by the push at 7, lookup 5 is now selected,
+  has a pending frame and survives the path.
 
 **Next question.** Can arbitrarily many distinctions of §5
 involve one and the same activated redex on both readings,
