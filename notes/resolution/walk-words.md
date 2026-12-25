@@ -271,7 +271,7 @@ empty wait, giving exactly the three letters above. For a
 surviving binding the old word from its push up to and
 including its pop is recovered by the positive push origin
 alone followed by expansion of the wait and of the pop.
-Indeed in the forward projection every extra visit *after*
+In the block decomposition of §3 each extra visit *after*
 the push through the pop belongs to the block of a later
 visit in that interval. Extra visits *before* the push
 do not belong to it. Invert this calculation and replace
@@ -302,8 +302,10 @@ is ordinary. Either side of a turn also works. A regular
 negative is never immediately followed by a regular positive.
 Indeed forward units start positive and end positive or at
 a turn. Inside the lookup unit use induction on the wait.
-The forbidden adjacency is preserved by inv. Consequently
-no nonempty proper prefix can tie. The final stop is a
+The forbidden adjacency is preserved by inv. No stop can lie
+in a wait. Thus an anchor at a proper internal cut is ordinary,
+even inside a replay from an earlier segment. Its lifts differ
+by §2. Hence no nonempty proper prefix can tie. The final stop is a
 positive letter with the same lift, so the lengths tie at
 the end.
 
@@ -380,6 +382,9 @@ smaller. The next letter v must satisfy
     first(p(v)) = the letter of q(u) at index |p(u)|,
 
 starting at index zero. If q is shorter interchange the maps.
+The shorter side can switch within one segment, so each test
+uses injectivity of both maps. Absence of the corresponding
+duplication on both paths gives this by composition.
 In the forward version this determines the address of an old
 operand whenever the relevant map is injective on operand
 positions. In the backwards version it determines the only
@@ -494,6 +499,20 @@ The same Lean command at ef96b7b gives PASS with at most
 propext, Classical.choice and Quot.sound. For the code one can
 include the empty prefix among the possible branches, or fix
 the first letter and apply the test to the resulting tails.
+
+The [independent review of §§4-6](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8065333664)
+tested 12,324 single steps, including 1,836 open duplications.
+Its Lean input checks the adjacency rule under inversion of
+nested waits. SHA-256
+`60b86f093d349496179bf800c3cf939ee6af5157672b8a4d6213a837a63d3916`.
+The command above at 8d638fa and 0b5d5f3 gives PASS with at most
+propext and Quot.sound. Loop-free tests with ordinary visits
+comprised 12 identity chains and 12 family comparisons. In the
+latter the closed variant resolved 21 two-candidate decisions
+by first letters and the open variant had 21 collisions.
+These are local choices. All 325 observed actual branches
+were at ties at loops. The 993 loop-free random pairs had no
+ordinary visits and give no evidence for the harder case.
 
 **Remaining question.** Can a single comparison keep both
 types of ambiguity alive? In particular does the freedom at
