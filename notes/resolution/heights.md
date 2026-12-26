@@ -624,7 +624,9 @@ same open exterior developed t times and ΔᵗP substituted.
 By (7) and composition in (8) this gives
 a(Δᵗy) ≤ a(y) + ceil(t/8). Now apply `price` with n+1 = Nᵢ+2.
 Neither (9) nor the saturation time excludes a very costly
-first comparison.
+first comparison. The [cost test](minimum-test.md) excludes a
+short left arm at a minimizer and explains why delayed keys alone
+do not answer the question.
 
 From the root run
 `python3.12 experiments/resolution/heights.py` (Python 3.12.5,
