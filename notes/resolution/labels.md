@@ -821,8 +821,10 @@ force a matching entry by the same descent. There is no
 Q₁ entry. Consequently the V₁(t) distinguish all closed
 label classes and are disjoint from all V₀(s). This gives
 infinitely many solutions outside the enumerated family.
-The exhaustive table in §1 also lists all these other
-fixed terms, so this is a different example.
+In the exhaustive installation of §1, rebuild Q₁ with
+that installation's own F. Each resulting call is fixed
+and therefore appears in its table by certificate coverage.
+These rebuilt calls all belong to its one closed fixed class.
 
 ### Evidence for §§8–10
 

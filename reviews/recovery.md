@@ -93,6 +93,11 @@ with just one decoder in the table, a changed reading forces
 a matching entry at a strictly smaller index than the depth.
 The second normal decoder is absent at every such index. This
 control and the exhaustive table are distinct installations.
+A reader of the [combined draft](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/6790b431d596ad72c694a6c788de3007a455e0d2)
+caught an ambiguity in this comparison. The final paragraph
+of §10 now rebuilds the alternative decoder using the F of
+the exhaustive installation before applying its coverage
+theorem. Moving the old literal terms across would be invalid.
 
 ## What the effective test uses
 
