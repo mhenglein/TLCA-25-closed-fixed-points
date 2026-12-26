@@ -52,6 +52,37 @@ and the descending equations still recover the surviving bits.
 No lower bound on the number of survivors of one contraction
 is required.
 
+## Review of the combined proof
+
+A separate reader recorded a verdict on [309c4b0](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/309c4b06edf2a81e2188dc51ea9b68f262c769af)
+before reading the four checks or the new experiment. The reader
+found no gap in either ordinary implication under the cited walk
+and transfer results. The short summary now spells out both
+hypotheses on the labels. Syntactically different labels with the
+same β class would give no information. For F = I no positive
+power has a cover.
+
+The reader tested projection independently by climbing lexical
+ancestry on finite prefixes. There were 111 literal steps and
+7,363 cuts. Of 889 deleted events, 614 had a nonempty surviving
+selection. All 1,661 suffix-boundary tests passed. One negative
+control starts from ((λx.x) I) z with I = λx.x. Deleting the
+outer push, pop and lookup while its push is pending at the
+inner lookup changes the surviving selection at the last cut
+from empty to the inner lookup. This is why the proof uses the
+condition on pending slots in addition to deleting entire bundles.
+
+An accompanying Lean check (`DeletedCut.agree`) derives agreement
+at a cut from the two equations, forward dependencies and the
+transport of the truncated rows of surviving lookups. The input
+does not suppose survival of the event at the cut. It does assume
+row transport. The local runs used Python 3.12.5 with assertions
+and the Lean command below. Their SHA-256 digests are
+`ae9965a5a19ba6a4bf7edd8489187e5d212052edc817ed5b46ea1bd12ba3c30f`
+for lexical.py and
+`766ea58e44d547839c1e34e57bc15b627c081dba4ea570287f7ab48542cafc41`
+for Projection.lean. These two extra reviewer inputs are local.
+
 ## Literal controls
 
 From the repository root with Python 3.12.5 and assertions enabled,
