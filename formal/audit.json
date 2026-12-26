@@ -59377,6 +59377,206 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.rotate",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row01.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row02.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row03.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row04.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row05.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row07.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row08.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row09.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row10.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row13.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row14.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row15.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row18.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row19.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row21.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row22.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row24.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row26.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row28.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row29.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row32.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row38.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row39.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Pairs.Row47.result",
+      "module": "FrontierResearch.Size15Audit.Pairs",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

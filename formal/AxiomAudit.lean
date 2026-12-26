@@ -597,6 +597,7 @@ import FrontierResearch.ZAddress
 import FrontierResearch.Relay
 import FrontierResearch.Size15Audit.Single
 import FrontierResearch.Size13Audit.Cycles
+import FrontierResearch.Size15Audit.Pairs
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8930,3 +8931,28 @@ import FrontierResearch.Size13Audit.Cycles
 #print axioms FrontierResearch.Size15Audit.Single.Row16.result
 #print axioms FrontierResearch.Size13Audit.Cycles.infinite
 #print axioms FrontierResearch.Size13Audit.Cycles.answer
+#print axioms FrontierResearch.Size15Audit.Pairs.rotate
+#print axioms FrontierResearch.Size15Audit.Pairs.Row01.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row02.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row03.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row04.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row05.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row07.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row08.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row09.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row10.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row13.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row14.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row15.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row18.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row19.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row21.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row22.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row24.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row26.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row28.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row29.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row32.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row38.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row39.result
+#print axioms FrontierResearch.Size15Audit.Pairs.Row47.result

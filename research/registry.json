@@ -4218,6 +4218,31 @@
       ]
     },
     {
+      "id": "C035",
+      "title": "Rotating two calls proves infinitude for 24 size-15 terms",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "unassigned",
+      "next_step": "Can a different factorization or a second rotation settle a remaining two-call term?",
+      "depends_on": [
+        "C002",
+        "C023",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Size15Audit/Pairs.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "notes/resolution/pairs-test.md",
+        "experiments/size15-transfer/pairs.py",
+        "results/size15-transfer/pairs.tsv",
+        "results/size15-transfer/two-calls.tsv"
+      ],
+      "reviews": [
+        "reviews/C035.md"
+      ]
+    },
+    {
       "id": "E001",
       "title": "Finite controls on marked occurrences",
       "status": "completed",

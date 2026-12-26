@@ -15,7 +15,7 @@ one equation**, including terms with no head normal form.
 ## Where to start
 
 Use the [December 26 issue map](integration/dec26.md) for priorities, the
-[16 size-15 proofs](../../research/claims/C033.md), the [three size-13
+[16 single-use](../../research/claims/C033.md) and [24 two-call](../../research/claims/C035.md) size-15 proofs, the [three size-13
 proofs](../../research/claims/C034.md) and the scope of the census checks.
 
 | Question | Current result in the working notes | What remains |

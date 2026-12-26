@@ -716,6 +716,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can recurrence after rotation certify further repeated calls?
 
+- [C035: Rotating two calls proves infinitude for 24 size-15 terms](../research/claims/C035.md) (established)
+  - Owner: unassigned
+  - Next: Can a different factorization or a second rotation settle a remaining two-call term?
+
 ## Experiments
 
 - [E001: Finite controls on marked occurrences](../experiments/records/E001.md) (completed)
