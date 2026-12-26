@@ -12,10 +12,10 @@ in its history on the left and thirteen on the right. [Section 4](#4-why-the-con
 gives the comparison.
 
 What happens if we insist that the order of the prices survives
-*every* continuation? Under the three assumptions below, **each key
-has countably infinitely many closed fixed classes**. A single
-binder suffices for the obstruction. Its history can record the
-order and nesting of every result and argument transfer. The
+*every* continuation? **Each key whose β class satisfies the three
+assumptions below has countably infinitely many closed fixed classes.**
+A single binder suffices for the obstruction. Its history can record
+the order and nesting of every result and argument transfer. The
 construction places that binder in the right half of a literal P.
 
 This is an ordinary proof for a class of modified admission and
@@ -133,9 +133,9 @@ order j≥1 is the designated M in the jth P. Follow P at its own
 far right if that P opens. Indeed its sole initial step yields H P
 with H a zero. Every reduct either is P or has a uniquely
 readable right chain, ending in P. An application of a zero to
-another such tail cannot be P since B is an abstraction. Only the roots of the two new
-B copies receive added prefixes. Both contain the same M history
-as the original right B. Thus the price, even its full history,
+another such tail cannot be P since B is an abstraction. Only the roots
+of the two new B copies receive added prefixes. Both contain the same
+M history as the original right B. Thus the price, even its full history,
 at an exposed observation is determined on every further reduct.
 This uses the rightmost copy, independently of any wrapper choice.
 

@@ -55,6 +55,24 @@ pending operator grammar in [Hidden state](../notes/resolution/hidden-state.md).
 The review checked their use. It did not independently implement a
 self-referential enumeration.
 
+## Why delivery must increase the price
+
+A fresh reader of [the combined revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/613b0d1a1c235b6ad5ce6e80e1432aa36266c939)
+accepted the conditional argument and found an omission in the guide.
+The summaries now specify all three assumptions. To see the issue, set
+every price to zero and keep only the finite key exclusion in the
+[exhaustive list](../notes/resolution/heights.md#2-one-link-per-trial).
+Deletion and the weak comparison on all continuations hold.
+
+Choose c inequivalent to K. At least one of the two Church projections
+works because their normal forms differ. Every closed fixed point at c
+has a finite comparison by confluence. Its key passes every finite test
+for absence of a join to K, so the two list expansions identify the
+point with b(c). This gives exactly one class. The default's own
+one-step unfolding is an eligible proof. Inside the delivered default,
+choose the terminal P in its second half. Its price is still zero, in
+violation of the strict delivery condition.
+
 ## Finite controls
 
 From the repository root with Python 3.12.5 and assertions enabled,
@@ -84,6 +102,18 @@ rightmost openings, postponed supplies, a reset with extra entries
 and all 723 patterns on three sources. There is no random seed or
 unbounded search in either control.
 
+The [continuation control](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8100249829)
+from the second review uses a different calculation. For each
+surviving address it finds the source position before a contraction,
+taking account of the variable's binder. Reducing under the pending
+binder and reducing one exposed field at a time give identical
+histories at all addresses for (e,r,n) equal to (1,1,1), (1,3,2),
+(2,2,1) and (2,3,3). Here r is the number of fields and n the
+initial observation order. In the last case the comparison covers
+85,824 positions. The control also checks the boundary exception
+when supplying a binder. Save the Python block as continuation.py
+in the same directory and run `python3.12 -IB "$D/continuation.py"`.
+
 ## Lean scope
 
 Save the two Lean blocks from the linked comment verbatim with their
@@ -103,11 +133,12 @@ reported dependencies are subsets of propext, Classical.choice
 and Quot.sound. These checks do not formalize the lambda calculus
 proof of the recurrence, the pending grammar or the full count.
 
-All three external inputs were downloaded again and replayed.
+All four external inputs were downloaded again and replayed.
 SHA-256 digests are for the complete blocks, with LF endings.
 
 ```text
 eba3da09b865adaf9b6f43a2b8c01ba9f69986babf4933ebd5a5ef6f536f44d5  Forest.lean
 a82a2528b957744c6409461fd06414eef1d127c13a88e944b56c894d4bdc6ca2  Audit.lean
 d153227f46466d772c1da7b00e18926455b72c68beef1a15ef5a06c74500e5cc  endpoint.py
+08d0dab476eae0a4ef5ccf1dd8218f4bd95d91c1ce2b1e57c1662f17b762b2d7  continuation.py
 ```

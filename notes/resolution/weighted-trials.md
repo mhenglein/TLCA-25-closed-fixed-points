@@ -12,9 +12,10 @@ default at K for **every** left budget. The comparison and delivery
 already prevent the required coverage. [A hidden state](hidden-state.md)
 gives infinitely many closed fixed classes at **every** key of
 this modified program. A comparison restricted to one marked
-binder still gives [infinite rows](ordered-histories.md) under the
-ordered history and continuation assumptions. Thus the rule
-supplies no finite count above one. Neither conclusion transfers to unrestricted approvals.
+binder still gives [infinite rows](ordered-histories.md) under all
+three price assumptions, including a strict increase on delivery.
+Thus the rule supplies no finite count above one. Neither conclusion
+transfers to unrestricted approvals.
 
 These are ordinary proofs in pure β, conditional on the specified
 single-list construction and its occurrence and reduction lemmas.
