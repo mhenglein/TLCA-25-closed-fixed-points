@@ -15,6 +15,11 @@ This is an ordinary argument. The [Lean inputs](https://github.com/mhenglein/TLC
 check individual steps. The conclusion still permits a merger with a
 slower minimizing trial. It gives no new total fixed-point count.
 
+**Different test, 26 December.** Adding [pointwise dominance](weighted-trials.md)
+and extra free wrappers gives separation with no left-round restriction.
+The [resulting program](hidden-state.md) loses coverage even away
+from K. The question about longer proofs here remains open.
+
 ## 1. An enumeration and a prediction
 
 Take the [single list](heights.md#2-one-link-per-trial) with the

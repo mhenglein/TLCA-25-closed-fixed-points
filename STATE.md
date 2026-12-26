@@ -14,7 +14,7 @@
 
 - **Open.** Known total counts are one and countably infinite. [Arbitrary finite counts on fixed-point choices](notes/resolution/canonical-spectrum.md) still allow infinitely many other solutions. [Two tests on a common program](notes/resolution/paired-spectrum.md) do not settle one equation.
 - **Infinitude.** A collision at β-inequivalent closed labels of [the call U](notes/resolution/root-cover.md) forces a positive power covered by root-active subterms. Without a cover, one closed map injects all closed β classes into the fixed points. The [walk proof](notes/resolution/nonfixed-walk.md) counts paths through actual selected uses. With a cover, [transfer under binders](notes/resolution/guards-under-binders.md) preserves all closed fixed classes. The count inside the system remains open. [Review and scope](reviews/root-cover.md).
-- **Finite constructions.** [An eight-round trial](notes/resolution/payments.md) passes and merges the intended answers in a complete list. Eight is sharp under the [field argument](notes/resolution/heights.md). A fixed enumeration of primitive recursive descriptions also allows merger. [Polynomial padding](notes/resolution/padded-minimum.md) of literal proofs excludes every minimum through eight left rounds under the list assumptions, retaining off-key coverage. [Review](reviews/padded-minimum.md) · [Earlier bound](notes/resolution/minimum-test.md) · [Exceptional row criterion](research/claims/C027.md).
+- **Finite constructions.** [An eight-round trial](notes/resolution/payments.md) passes and merges the intended answers in a complete list. Eight is sharp under the [field argument](notes/resolution/heights.md). A fixed enumeration of primitive recursive descriptions also allows merger. [Polynomial padding](notes/resolution/padded-minimum.md) of literal proofs excludes every minimum through eight left rounds under the list assumptions, retaining off-key coverage. [Node weights](notes/resolution/weighted-trials.md) separate at all budgets but lose coverage. [Review](reviews/padded-minimum.md) · [Earlier bound](notes/resolution/minimum-test.md) · [Exceptional row criterion](research/claims/C027.md).
 - **Small operators.** [Sixteen size-15 terms](research/claims/C033.md), [24 two-call terms](research/claims/C035.md) and [three size-13 terms](research/claims/C034.md) are infinite. A single rotation settled 24 of 50 two-call terms. 26 remain for other tests. [Issue map and dated evidence](notes/resolution/integration/dec26.md).
 
 ## Global routes and bottlenecks
@@ -32,6 +32,7 @@
 
 - **Do not extend without a global closure.** `A118-A145` slot-return / tagged-call micro-variants generated 143 approaches, 29 mini-papers, and a 690-line log with only 3 computational experiments and no global closure.
 
+- The [weighted list](notes/resolution/hidden-state.md) has infinitely many solutions at every key, even when the data that separate them stay hidden in the recursion.
 - A [two-sided return](notes/resolution/return-machines.md) can run an arbitrary tape machine. No computable function of the projected proof alone bounds the initial price conditional on a later short join.
 
 The [stopped tests](notes/resolution/integration/stopped.md) give the detailed obstructions. These are exploratory findings. Reopen a route only with a way past its stated obstacle.
