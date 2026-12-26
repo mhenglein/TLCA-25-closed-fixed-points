@@ -6,6 +6,8 @@ and [test at an inert input](https://github.com/mhenglein/TLCA-25-closed-fixed-p
 Only finite terms and ordinary beta reduction are used. Infinite
 walks below are sequences of separate finite observations.
 
+**Update, 26 December 2026.** The [walk theorem](nonfixed-walk.md) rules out the walk in §2 by counting paths on groups of actual uses. See the [collision argument](root-cover.md#2-from-a-collision-to-two-projections) for arbitrary unequal zeros.
+
 ## Question and route
 
 Take any expression H(t), possibly with other free names, and put

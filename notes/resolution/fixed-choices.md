@@ -5,6 +5,8 @@
 [Finite checks](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8092692056) ·
 [Review and reproduction](../../reviews/fixed-choices.md).
 
+**Update, 26 December 2026.** The [walk theorem](nonfixed-walk.md) rules out the assumed nonfixed comparison. It uses all ordinary visits and does not require the minimal-choice theorem here. The resulting [count under a cover](root-cover.md#6-the-remaining-count) remains open.
+
 ## 1. What changes
 
 In the walk of [binding order §2](binding-order.md#2-one-walk-with-no-fixed-bundles)

@@ -7,6 +7,8 @@ reduction chosen without knowing either of the paths witnessing
 a collision. We still have to exclude such copying to obtain a
 cover by this method. A cover itself leaves a counting problem.
 
+**Update, 26 December 2026.** A different argument [rules out the walk](nonfixed-walk.md) that would be needed for an uncovered collision. The tests below remain conditional and the [covered control](rounds-test.md) still applies. See [the remaining count](root-cover.md#6-the-remaining-count).
+
 ## 1. Statement
 
 Write P and Q for Ω applied to the two binary projections, where

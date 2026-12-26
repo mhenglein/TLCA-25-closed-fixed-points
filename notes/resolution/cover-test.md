@@ -3,6 +3,8 @@
 24 December 2026. [Question on #149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8032630703).
 Draft base 948bef5. Pure beta on finite terms.
 
+**Update, 26 December 2026.** The [collision argument](root-cover.md) forces a root-active cover of a positive power for any unequal closed labels of this U. It also handles nested calls, using only two observations where the open equations in §3 may fail.
+
 ## Question and route
 
 Can the [finite cover required for the transfer](guards-under-binders.md)
