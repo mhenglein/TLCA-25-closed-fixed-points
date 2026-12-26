@@ -286,8 +286,14 @@ Use recursive sorts
     F = F → G → N → Y → T → T
     G = F → G → N → T.
 
-These are labels for this untyped syntax. We use no normalization
-or type inference result. Regard indices and wrappers as abstract
+These are labels for this untyped syntax. Use also the
+[application rule added on review](../../reviews/heights.md#the-application-of-a-child-to-a-tail).
+Two terms of sort T can form an application of sort T.
+No exterior abstraction has sort T. This allows the completed
+child in f₀ to take z, and the one in g₀ to take the terminal.
+It does not assign arbitrary abstractions a recursive function
+type. We use no normalization or type inference result.
+Regard indices and wrappers as abstract
 base expressions. In particular S(t) is a constructor on indices,
 and the only free data that a raw atom may take from an exterior
 binder are indices. Give f₀ and g₀ the sorts F and G. The two
@@ -310,7 +316,12 @@ places it once, and contraction in any other argument can copy
 or discard no free linear variable. This tracks the old W exactly
 once. Substituting its actual wrapper has no effect on the exterior
 redexes, and its payload can be reduced only internally.
-This works also with a free hole z in [c,z].
+This works also with a free hole z in [c,z]. In the additional
+T application split the linear names between the two parts.
+The operator retains T under internal work and hence cannot
+expose an abstraction. These facts follow together by induction
+on the reduction step, using the substitution argument above
+at ordinary supplies. The two parts can only reduce independently.
 
 For an index expression with pending parameters, maintain the
 following invariant. On filling those parameters by arbitrary

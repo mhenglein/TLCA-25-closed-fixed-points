@@ -19,6 +19,8 @@
 
 ## Global routes and bottlenecks
 
+- **Recovery.** At [one fixed decoder](notes/resolution/labels.md#9-there-is-no-effective-choice-of-expensive-labels), unbounded computably enumerable lower bounds from the canonical call would force infinitely many classes. A [singleton](notes/resolution/distance.md) can have unbounded costs with no effective choice of expensive labels. [Changing selectors](notes/resolution/reverse.md) evades this test. [Review](reviews/recovery.md).
+
 1. **Finite count (#150).** Prove separation or merger at the exceptional key. Check that the coverage argument still includes all closed solutions off that key. Do not edit the program to raise the delay after learning the join.
 2. **Infinitude (#149).** For one fixed collision, test for a full block without even a syntactically eligible supplier. A [covered control](notes/resolution/rounds-test.md) has syntactic hits forever without supplying the binder. Any proposed cycle needs an actual reduction and binding history. Handle the covered case separately.
 3. **Independent tests (#151).** Reopen a parked construction only with a specific falsifier or a way around its recorded obstruction. Check inherited census lemmas before scaling out. See [the next tests](notes/resolution/integration/dec26.md#the-next-decisive-tests).

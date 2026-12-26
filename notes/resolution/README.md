@@ -37,6 +37,15 @@ proofs](../../research/claims/C034.md) and the scope of the census checks.
 
 ## Scope and dependencies
 
+The [recovery review](../../reviews/recovery.md) compares four
+orders of quantifiers. [One fixed class](distance.md) realizes
+every recovery depth. The least [number of fresh applications](shift.md)
+needed for a uniform bound can be any natural number. With
+[variable selectors](reverse.md) expensive targets can be
+chosen effectively. With [one decoder](labels.md#9-there-is-no-effective-choice-of-expensive-labels)
+an effective choice from the canonical call would instead
+force infinitely many fixed classes.
+
 The [stopped tests](integration/stopped.md) summarize proposals that
 left an obstruction in place. The free-label test above replaces an
 unbounded search over powers by a question about a single recursive
