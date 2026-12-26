@@ -131,3 +131,19 @@ independent replay. No universal controller was executed.
 The actual history transfer, protection of the chosen positions,
 noncrossing and installation are ordinary arguments. The first
 unresolved case is a change to a print with a longer left proof.
+
+## Combined review
+
+An independent reading of all seven changes at
+[d85f2f8](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/d85f2f8b638250019efe4a7011e4b886815bd226)
+found no blocking gap under the stated single-list premises. Section 5
+now spells out the continuation from Dⱼ used in that reading.
+The reviewer reran all three Lean inputs and the direct control.
+A separate positional calculation also compared the short, long and
+prescribed paths on the ninth-round control. With zero and two
+extra tail openings the full weight maps agreed at 759 and 761
+positive sites respectively. Before repair the extra unit joined
+the preceding interval. At the repaired cut it stayed on the last
+edge, leaving equal internal prefixes of total width two. This
+additional check was private. It tests the cut on a finite example
+and supplies no bound for the remaining longer proofs.

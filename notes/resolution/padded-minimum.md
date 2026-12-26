@@ -368,6 +368,16 @@ step erases to equality, any other step to the corresponding reduction
 by substitution. The old operand persists under this erasure. Finish
 the remaining guards and any pending t,u around the selected child.
 
+More precisely, let Dⱼ be the weighted result of the first j
+prescribed splits from x. In each comparison maintain a continuation
+from Dⱼ to the current corner. Inside the deepest prescribed old
+operand this is a path from uⱼ to a reading of remaining depth l ≤ h.
+Start the short comparison at D₀ with B₀ and the reading of U.
+Start the long one at D₁ with the same reading inside its first
+field. The two copies of U need not carry equal weights.
+Project Aⱼ across the restricted path and complete the bottom as
+above. This gives a continuation from Dⱼ₊₁.
+
 At the first field the chosen pair child can now read at depth at
 most l ≤ h ≤ L−2. If its position were a print on the prescribed
 side it would have height at least L−1. It is that side's old
