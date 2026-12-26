@@ -19,6 +19,9 @@ test, no numerical bound on the trial and no assumed separation of
 any two points. It works for any selection of the indicated approvals
 with the same prices and deliveries. It does not apply to
 [the original approvals](padded-minimum.md).
+[Ordered histories](ordered-histories.md) extends the obstruction
+to certain prices on a single binder of a literal P, including marks
+first created after the submitted endpoint.
 
 ## 1. A state whose later binders cost more
 

@@ -32,7 +32,7 @@
 
 - **Do not extend without a global closure.** `A118-A145` slot-return / tagged-call micro-variants generated 143 approaches, 29 mini-papers, and a 690-line log with only 3 computational experiments and no global closure.
 
-- The [weighted list](notes/resolution/hidden-state.md) has infinitely many solutions at every key, even when the data that separate them stay hidden in the recursion.
+- The [weighted list](notes/resolution/hidden-state.md) has infinite rows. [Ordered histories at one binder](notes/resolution/ordered-histories.md) have the same obstruction under deletion and continuation hypotheses.
 - A [two-sided return](notes/resolution/return-machines.md) can run an arbitrary tape machine. No computable function of the projected proof alone bounds the initial price conditional on a later short join.
 
 The [stopped tests](notes/resolution/integration/stopped.md) give the detailed obstructions. These are exploratory findings. Reopen a route only with a way past its stated obstacle.
