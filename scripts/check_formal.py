@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
 TOOLCHAIN = "v4.33.1"
 AUDIT = FORMAL / "audit.json"
+BUILD_BATCH_SIZE = 64
 
 
 def run(command: list[str], *, cwd: Path) -> str:
@@ -98,8 +99,11 @@ def main() -> int:
         names.append(name)
         modules.add(module)
 
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
+    # Keep the default build above and every explicit target. Let Lake
+    # schedule shared dependencies once per bounded argument list.
+    targets = [f"+{module}" for module in sorted(modules)]
+    for offset in range(0, len(targets), BUILD_BATCH_SIZE):
+        run(["lake", "build", *targets[offset:offset + BUILD_BATCH_SIZE]], cwd=FORMAL)
 
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:

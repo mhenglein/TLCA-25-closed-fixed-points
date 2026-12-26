@@ -47,8 +47,9 @@ elif len(args) == 3 and args[:2] == ["env", "leanchecker"]:
     pass
 elif args == ["build"]:
     pass
-elif len(args) == 2 and args[0] == "build" and args[1].startswith("+"):
-    pass
+elif len(args) >= 2 and args[0] == "build" and all(arg.startswith("+") for arg in args[1:]):
+    if os.environ.get("FAKE_LAKE_MODE") == "fail-target" and "+FrontierResearch" in args:
+        raise SystemExit(9)
 else:
     print("unexpected fake lake command", args, file=sys.stderr)
     raise SystemExit(8)
@@ -141,6 +142,31 @@ class FormalCheckTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("runtime Lean version mismatch", result.stdout)
 
+    def test_failure_in_partial_final_batch_stops_before_audit(self) -> None:
+        with self.fixture(lake_mode="fail-target") as (root, environment):
+            # FrontierResearch sorts after these 64 targets and fails in batch two.
+            inventory_path = root / "formal" / "audit.json"
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+            extra = [f"Extra{i:02}" for i in range(64)]
+            for module in extra:
+                (root / "formal" / f"{module}.lean").touch()
+                inventory["declarations"].append({
+                    "name": f"{module}.smoke", "module": module, "allowed_axioms": [],
+                })
+            inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
+            log = root / "lake.log"
+            environment["FAKE_LAKE_LOG"] = str(log)
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("command failed (9): lake build +FrontierResearch", result.stdout)
+            commands = log.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(commands, [
+                "env lean --version", "build",
+                "build " + " ".join(f"+{module}" for module in extra),
+                "build +FrontierResearch",
+            ])
+            self.assertNotIn("formal checks: PASS", result.stdout)
+
     def test_rejects_build_command_failure(self) -> None:
         with self.fixture(lake_mode="fail-build") as (root, environment):
             result = self.run_check(root, environment)
@@ -174,8 +200,8 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             commands = log.read_text(encoding="utf-8")
-            self.assertIn("build +FrontierResearch", commands)
-            self.assertIn("build +ExtraModule", commands)
+            builds = [line.split() for line in commands.splitlines() if line.startswith("build")]
+            self.assertEqual(builds, [["build"], ["build", "+ExtraModule", "+FrontierResearch"]])
             self.assertIn("env leanchecker FrontierResearch", commands)
             self.assertIn("env leanchecker ExtraModule", commands)
 
