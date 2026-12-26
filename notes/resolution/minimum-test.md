@@ -2,7 +2,12 @@
 
 26 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8089756447) · [Single-list calculation](heights.md) · Base `3ea8e0391e570ffb65d716e5a41b263edd00b3f3`
 
-**Open.** We tested whether fixedness already pays for comparison of the key with K. Short certificates can coexist with arbitrarily long comparisons. Under the proposed height argument, however, **no certificate with at most four rounds on its left arm can minimize**. The second observation rules out the simplest use of the first.
+**Update.** [The sharp test](payments.md) raises the bound to eight rounds
+for every finite minimum under the field argument, including at zero delay.
+An eight-round trial can pass in the same list that prints it. Whether a
+list charging for literal text separates the two answers remains open.
+
+**Earlier test.** We tested whether fixedness already pays for comparison of the key with K. Short certificates can coexist with arbitrarily long comparisons. Under the proposed height argument, however, **no certificate with at most four rounds on its left arm can minimize**. The second observation rules out the simplest use of the first.
 
 ## 1. Independent costs
 

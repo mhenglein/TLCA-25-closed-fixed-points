@@ -11,8 +11,10 @@ establish a finite count greater than one.
 specific list. The argument uses the self-referential print construction,
 the free projection and occurrence invariant of §§3–4, and the fresh
 packet argument in §6. The [review](../../reviews/heights.md) distinguishes
-them from the smaller Lean checks. Neither merger nor separation has
-been proved. The additional tester is needed to deduce finite counts.
+them from the smaller Lean checks. The [eight-round trial](payments.md)
+now proves merger for some complete schedules. It leaves the case
+of an enumeration charging for literal text open. The additional
+tester is needed to deduce finite counts from separation.
 
 ## 1. The question and the bound
 
@@ -525,9 +527,12 @@ the one-unit recurrence by (6), or by (5) alone if e is
 infinite. Heights at rounds one through eight are one.
 They are at most one by (4) and monotonicity, and the first
 step H P cannot return to P because H is a zero. This proves
-(7). In particular a join with p parallel rounds on the P
-side forces L ≤ ceil(p/8), since the joined term reduces to
-Δ^p P and has height L.
+(7). In particular a join of P with b(K), or with any
+spelling of height L in the merged class, forces L ≤ ceil(p/8)
+when the P side takes p parallel rounds. The joined term has
+height L by monotonicity and the ceiling, and reduces to Δ^p P.
+The height of the other endpoint matters. P joins itself in
+zero rounds.
 
 ## 7. A single program versus a change of program
 
@@ -585,7 +590,9 @@ the finite preparation of these normal templates. The question
 left for this installation is whether a certified input at an
 eligible key can attain the finite minimum in (1). The bound
 on time to saturation applies after assuming the merger and
-does not decide that question.
+does not decide that question. [The later comparison](payments.md)
+gives such a minimizer for some fixed schedules and explains
+which part of the proof depends on the enumeration.
 
 ## 8. Scope of the checks
 
