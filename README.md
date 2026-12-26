@@ -2,7 +2,23 @@
 
 **Open.** How many closed solutions of `F X =β X` can a closed λ-term F have, counting each β-equivalence class once? The possible counts include **one** and **countably infinite**. Constants have one. The identity fixes every closed term. Every F has a solution and finite syntax gives a countable upper bound. **Can any finite number above one occur?** [Original question](https://tlca.di.unito.it/opltlca/problem25.pdf) · [Exact definitions](research/problem.md) · [Endpoint proof](research/claims/C001.md)
 
-[A cycle test for returns](research/approaches/A145.md) gives a new restriction under the specified classifier and data hypotheses. If each tested input has only finitely many possible return values, no nontrivial selector cycle can occur. The general count remains open.
+## Current work · 26 December 2026
+
+[Research board](STATE.md) · [Guide to the arguments](notes/resolution/README.md) · [Issue map and archive](notes/resolution/integration/dec26.md) · [Claim registry](research/INDEX.md) · [Coordination](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/140)
+
+| Direction | Result and next question |
+| --- | --- |
+| [Finite example](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150) | [Single-list comparison](notes/resolution/heights.md). If the two proposed answers merge, a trial must attain a particular minimum. Can that trial pass the key test in the **same program**? Separation together with the exceptional tester and coverage away from its key would give [every positive finite count](research/claims/C027.md). This remains conditional. |
+| [Infinitude](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) | Under the collision hypotheses, a missing root-active cover forces [a repeated copying call in every block of k full rounds](notes/resolution/prescribed.md). Can we force a longer gap? Even with a cover we still need to count all solutions. |
+| [Small operators](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/153) | Lean proves infinitude for [16 size-15 terms](research/claims/C033.md) and [three size-13 terms](research/claims/C034.md). These are explicit operators. The census filters and their completeness are separate questions. |
+
+Counting only the outputs of fixed-point combinators can [miss infinitely many solutions](notes/resolution/canonical-spectrum.md). Even [two tests of one program](notes/resolution/paired-spectrum.md) leave a gap to one equation on every closed input.
+
+For reproduction see the [focused checks](notes/resolution/integration/dec26.md#recheck-the-additions) and [formal checks](#check-the-proof). The [exploration rules](AGENTS.md) allow checked Lean work and keep new publications and PDF builds on hold.
+
+## Earlier results and working papers
+
+[A cycle test for returns](research/approaches/A145.md) gives a restriction under the specified classifier and data hypotheses. If each tested input has only finitely many possible return values, no nontrivial selector cycle can occur. The general count remains open.
 
 If the total is finite and greater than one, [every representative of every fixed class must expose exact copies of arbitrary closed terms](research/approaches/A144.md) in the specified developments. [The slot test](research/approaches/A142.md) relates collisions to erasure. These necessary conditions leave the total count open.
 
@@ -137,7 +153,9 @@ For F = λx.x x and D = λu p.(u u p)(u u p), the term D D P reduces to (D D P)(
 
 </details>
 
-### Build the papers
+### Archived build instructions
+
+The commands below document past builds. The [publication freeze](AGENTS.md) is in effect.
 
 Use Tectonic 0.17.0 from the repository root. Each source also gives the command for a standalone build. The first build may download standard packages. Build the main article with
 

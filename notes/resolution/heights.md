@@ -7,6 +7,13 @@ for a variant of [the retained key](retained-key.md). It
 includes all closed solutions under pure β. It does not
 establish a finite count greater than one.
 
+**Status on 26 December.** This is a conditional calculation for a
+specific list. The argument uses the self-referential print construction,
+the free projection and occurrence invariant of §§3–4, and the fresh
+packet argument in §6. The [review](../../reviews/heights.md) distinguishes
+them from the smaller Lean checks. Neither merger nor separation has
+been proved. The additional tester is needed to deduce finite counts.
+
 ## 1. The question and the bound
 
 Suppose a proposed construction identifies its two intended
@@ -124,14 +131,27 @@ call of the checking program. Fix the two indices together,
 using a side bit if desired. This gives total code producers.
 The programs in §3 take their text from those indices.
 
-**Coverage.** From (2) the lists at the two ends of any
-link are β-equal. Take the same front steps down to its
-level. At that node, one front on the back input and one
-back on the front input give the same displayed term after
-delivery. Now xᵢ is fixed by its certificate, so xᵢ =β vᵢ.
-Both vᵢ and b(cᵢ) are fixed. Equality of their lists therefore
-gives vᵢ =β b(cᵢ). This did not require a classification
-of fixed points. For **every** c not β-equal to K, each closed
+**Coverage.** Write l = [cᵢ,vᵢ] and r = [cᵢ,b(cᵢ)]. Start from
+List(l) and List(r). After i identical front expansions along the
+old token, we compare Jᵢ(l) and Jᵢ(r) in the same context. Expand
+the Gᵢ tail once on the l side and the front once on the r side.
+After delivery both terms have the same subterm in that context,
+
+    Aᵢ(l, Jᵢ₊₁(r) Gᵢ).
+
+This proves List(l) =β List(r) **by construction**. The certificate
+fixes xᵢ under F_{cᵢ}, hence every indicated iterate, including vᵢ,
+is β-equal to xᵢ and fixed. The default is fixed by unfolding R.
+By congruence with the same key and the same terminal P,
+
+    vᵢ =β F_{cᵢ}(vᵢ) = Ω cᵢ List(l) P
+        =β Ω cᵢ List(r) P = F_{cᵢ}(b(cᵢ)) =β b(cᵢ).
+
+There is no cancellation of List or projection from an arbitrary
+join. The threshold is used only to reject short key comparisons.
+No bound on the cost of the displayed conversions is needed here.
+
+For **every** c not β-equal to K, each closed
 fixed x has a certificate by confluence, and the negative
 test cannot reject it. It follows that b(c) gives the unique
 fixed class there. Agreement on all finite observations would
@@ -239,7 +259,10 @@ Consider an occurrence a [d,y] for **closed** d,y. There are
 only two possibilities.
 
 * It is the original wrapper. Then c →* d and x →* y.
-* It is a print. Some approved literal packet [cᵢ,w] on
+* It is a print. After filling pending parameters, the particular
+  raw term tracked at this occurrence **reduces forward to [d,y]**.
+  From that same raw term there is a free delivery. Some approved
+  literal packet [cᵢ,w] on
   either side of (3) and [d,y] have a common reduct. The
   path **from [d,y]** can be taken free, also on the
   second component.
@@ -402,7 +425,9 @@ We still need the exact upper bound for the default.
 
 ## 6. A fresh packet after arbitrary work
 
-Assume L finite and choose a minimizing vᵢ as above. We prove
+By cofinality and the approved-link calculation in §2, finite e
+already implies b(K) =β P. We now use that merger to bound
+heights after arbitrary prior work. Assume L finite and choose a minimizing vᵢ as above. We prove
 that **every** y =β P reaches C[vᵢ] for some open field C.
 Freshness here means literal arrival of vᵢ, with no work in
 that copy. We need not preserve an earlier reading of y.
@@ -611,4 +636,4 @@ control that develops P one round too early. The eighth term
 has 36,172 syntax nodes. These tests cover neither a full
 self-interpreter nor the quantification over closed inputs.
 
-Independent review of the combined argument is pending.
+See the [independent review and response](../../reviews/heights.md) for the scope of the calculation.

@@ -8,25 +8,20 @@
 - **NO** (`|S(F)| in {1, aleph_0}`): prove that whenever a closed `F` has two `beta`-inequivalent closed fixed points `X !=_beta Y`, `F` has infinitely many closed fixed points.
 - **YES** (some finite `k >= 2`): exhibit one closed `F` and prove `|S(F)| = k` (hard part: proving an upper bound ruling out *all* other closed fixed points!).
 
-## Current work · 25 December
+## Current work · 26 December 2026
 
 [Research guide](notes/resolution/README.md) · [Infinitude](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149) · [Finite constructions](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150) · [Coordination](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/140)
 
 - **Open.** Known total counts are one and countably infinite. [Arbitrary finite counts on fixed-point choices](notes/resolution/canonical-spectrum.md) still allow infinitely many other solutions. [Two tests on a common program](notes/resolution/paired-spectrum.md) do not settle one equation.
 - **Infinitude.** If the label escapes a [root-active cover](notes/resolution/cover-test.md) despite the inert collision, the comparison must [move entire trees of reads](notes/resolution/binding-trees.md). [Every block of k full rounds](notes/resolution/prescribed.md) contains a contraction where [one call supplies two different copies](notes/resolution/earliest-call.md) repeatedly. Here k is the length of the longer collision path in parallel rounds. Can a choice of reduction force longer gaps? With a cover, [transfer to unsolvable systems](notes/resolution/consuming-binders.md) and count all their solutions.
-- **Finite constructions.** Test [closed guarded equations](notes/resolution/lifting-word-equations.md) for extra solutions and use the [minimizing comparison](notes/resolution/retained-key.md#2-a-forced-comparison) to separate the two proposed solutions or prove they merge.
+- **Finite constructions.** [Single-list comparison](notes/resolution/heights.md). Can a minimizing trial pass the finite rejection test for this very list? Keep the installed term fixed. A later saturation deadline gives no bound on the initial height. See also [the retained key](notes/resolution/retained-key.md) and [the exceptional row criterion](research/claims/C027.md).
+- **Small operators.** [Sixteen size-15 terms](research/claims/C033.md) and [three size-13 terms](research/claims/C034.md) are infinite. Check transfer through two calls using a common decoder. [Issue map and dated evidence](notes/resolution/integration/dec26.md).
 
-## Global routes & load-bearing bottlenecks
+## Global routes and bottlenecks
 
-1. **Route A (NO — Uniform third/infinite fixed-point generator from `X !=_beta Y`):**
-   - Given closed `F` and closed `X !=_beta Y` with `F X =_beta X` and `F Y =_beta Y` (neither having a normal form, by the published normal-point result), construct a third (or infinite family of) `beta`-inequivalent closed fixed points using global `lambda-beta` machinery: Bohm trees / Levy-Longo trees, Visser/Statman topology, separability, double fixed-point combinators, or diagonalization over `X` and `Y`.
-   - **Bottleneck:** Bypass the case where `X` and `Y` are unsolvable / share the same Bohm tree (where classical Bohm separability fails), using pure `beta`-convertibility structure (e.g. outer head reduction / Church-Rosser / standardization).
-2. **Route B (YES — Candidate finite-fixed-point combinator search & synthesis):**
-   - Search (`experiments/`) for a closed combinator `F` (e.g., self-interpreting / Gödel-numbered / error-trapping / finite-Bohm-tree combinator) whose fixed-point equation collapses every closed `X =_beta F X` into exactly 2 `beta`-classes.
-   - **Bottleneck:** Defeating standard fixed-point combinators (`Y F`, `Theta F`, Turing/Klop variants) and preventing `F` from admitting infinitely many unsolvable or tagged fixed points.
-3. **Route C (Clean-room strategist & adversarial falsification):**
-   - Fresh-context strategy pass reading only `research/problem.md` + this board (hiding `A001-A145`) to propose global semantic/syntactic invariants, paired with fast Python/lambda-evaluator scripts testing candidate constructions against `Y`/`Theta`/diagonal generators.
-   - **Bottleneck:** Kill weak constructions or false intermediate lemmas in minutes.
+1. **Finite count (#150).** Prove separation or merger at the exceptional key. Check that the coverage argument still includes all closed solutions off that key. Do not edit the program to raise the delay after learning the join.
+2. **Infinitude (#149).** For one fixed collision, test for a full block without even a syntactically eligible supplier. If none is found, any proposed cycle needs an actual reduction and binding history. Handle the covered case separately.
+3. **Independent tests (#151).** Reopen a parked construction only with a specific falsifier or a way around its recorded obstruction. Check inherited census lemmas before scaling out. See [the next tests](notes/resolution/integration/dec26.md#the-next-decisive-tests).
 
 ## Established cases
 - Attainable sizes `1` and `aleph_0` are verified; any `F` with a closed `beta`-normal fixed point falls under the published normal-point case ([research/problem.md](research/problem.md)).
