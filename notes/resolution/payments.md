@@ -19,6 +19,8 @@ This answers two questions about [the single list](heights.md).
   of the example. There are also complete enumerations where
   the particular witnesses below are always rejected. We do
   not know whether one of these separates the answers.
+  [Charging for the written proof](padded-minimum.md) rules out
+  every minimum through eight left rounds in one such enumeration.
 
 The merger uses the approved link alone. No clock lower bound or
 height formula is needed for it. It is not a classification of
@@ -420,7 +422,11 @@ omitting the majorant hypothesis.
 The [review](../../reviews/payments.md) records which parts
 are checked in Lean and which are ordinary arguments.
 
-**Open.** For a complete enumeration charging for literal
+**Follow-up.** [The two binder histories](padded-minimum.md#3-two-histories-paid-by-the-written-arm)
+give a polynomial index requirement for the entire case p ≤ 8.
+They leave open the first switch to a print when p > 8.
+
+**Original question.** For a complete enumeration charging for literal
 text, can a short written certificate hide a long key
 comparison in repeated computation, while attaining the
 minimum? Charging the number of fields displayed in (9)

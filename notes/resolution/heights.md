@@ -12,8 +12,9 @@ specific list. The argument uses the self-referential print construction,
 the free projection and occurrence invariant of §§3–4, and the fresh
 packet argument in §6. The [review](../../reviews/heights.md) distinguishes
 them from the smaller Lean checks. The [eight-round trial](payments.md)
-now proves merger for some complete schedules. It leaves the case
-of an enumeration charging for literal text open. The additional
+now proves merger for some complete schedules. [Polynomial padding](padded-minimum.md)
+of literal records excludes every minimum through eight left rounds
+under the stated assumptions. Longer proofs remain open. The additional
 tester is needed to deduce finite counts from separation.
 
 ## 1. The question and the bound
