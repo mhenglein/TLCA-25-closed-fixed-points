@@ -44,9 +44,12 @@ matter.
   descriptions and a complete literal enumeration can
   both list the same proofs. Only the former guarantees
   a suitable index by running the description on its
-  own index. With literal padding the rejection may occur
-  by equality. Neither result implies that every
-  computable enumeration has been decided.
+  own index. The [combined review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/b1655d6cfc6c327d0adeb102259963bc6112532a)
+  caught a distinction here. Under literal padding the
+  displayed key cost is at most i, strictly below
+  i+2p+q+1. Rejection by equality occurs in the separate
+  index-one control without that padding. The general
+  question for computable enumerations remains open.
 
 The growth argument can be read without arithmetic on
 infinity. Given a reading at h, seven left steps or fewer
@@ -119,3 +122,57 @@ templates. It does not execute the self-referential enumeration.
 exploit hidden computations in an arbitrary minimizing
 certificate. Counting the explicitly nested fields in
 these examples does not suffice.
+
+## Combined check on the installed controller
+
+The following input joins the hypotheses at a single K,
+controller pair C and enumeration tail. It checks all four
+conclusions together, including both directions of the
+height test. The controller computations, coverage of the
+enumeration and field split are explicit premises.
+
+After building the [list inputs](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8092061540)
+in their stated order, keep the same external `LEAN_PATH`
+and pipe this block from `formal/` to
+`LEAN_NUM_THREADS=1 lake env lean -DwarningAsError=true -j1 --stdin`.
+Lean 4.33.1 passed with only propext and Quot.sound.
+
+```lean
+import Listing
+/- Does the same installed controller yield the link, exact minimum, exact default height
+   including exclusion of 0 and 1, and all off-key rows, given its computations and split?
+   Can rejection be by equality when a literal key costs no more than its index? -/
+namespace PaymentReview
+open FrontierResearch FrontierResearch.T ClockReview ClockReview.Rungs Referee Referee.Real
+set_option autoImplicit false
+variable (K : Closed) (C : Bool → Closed)
+local notation "W0" => sheet (setup C)
+theorem installedCheck (lamK : ∃ v, K = lam v) (tail : Nat → Trial)
+    (onto : ∀ a, ∃ i, tail i = a)
+    (prints : ∀ i, let a := install K W0 tail i
+                   accept K W0 i a → computed K C i a (delay i))
+    (split : splitField K W0 (install K W0 tail) delay (basePt K W0)) :
+    Beta (P K (openList K W0)) (basePt K W0 K) ∧
+    (∀ n, see K W0 (basePt K W0 K) n ↔ 3 ≤ n) ∧
+    eligible K W0 0 (install K W0 tail 0) ∧
+    see K W0 (install K W0 tail 0).x 1 ∧
+    (∀ i r, eligible K W0 i (install K W0 tail i) →
+      see K W0 (install K W0 tail i).x r → delay i + r ≤ 1 → i = 0 ∧ r = 1) ∧
+    (∀ c x, ¬ Beta c K → Beta (literal K W0 c x) x → Beta x (basePt K W0 c)) := by
+  obtain ⟨ok,one,_,unique,_⟩ := atZero K W0 lamK tail
+  obtain ⟨e,hi⟩ := computedMerger K C lamK tail (prints 0 ok.1)
+  have lo := trialLower K (setup C) lamK tail split
+  refine ⟨e,?_,ok,one,unique,computedOffKey K C tail onto prints⟩
+  intro n
+  constructor
+  · intro hn
+    by_cases h : 3 ≤ n
+    · exact h
+    · exact False.elim (lo (upCan K (openList K W0) hn (by omega)))
+  · exact upCan K (openList K W0) hi
+theorem paddedStrict (j i p q : Nat) (bound : j ≤ i) :
+    j < i + 2*p + q + 1 := by omega
+#print axioms PaymentReview.installedCheck
+#print axioms PaymentReview.paddedStrict
+end PaymentReview
+```
