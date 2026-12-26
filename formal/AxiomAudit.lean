@@ -595,6 +595,8 @@ import FrontierResearch.SlotReturns.Branches
 import FrontierResearch.SlotReturns.Cycles
 import FrontierResearch.ZAddress
 import FrontierResearch.Relay
+import FrontierResearch.Size15Audit.Single
+import FrontierResearch.Size13Audit.Cycles
 
 #print axioms FrontierResearch.renRen
 #print axioms FrontierResearch.subRen
@@ -8909,3 +8911,22 @@ import FrontierResearch.Relay
 #print axioms FrontierResearch.Relay.relayInfinite
 #print axioms FrontierResearch.Relay.relayOutsideC009
 #print axioms FrontierResearch.Relay.relayOutsideZAddress
+#print axioms FrontierResearch.Size15Audit.Single.transport
+#print axioms FrontierResearch.Size15Audit.Single.Row01.result
+#print axioms FrontierResearch.Size15Audit.Single.Row02.result
+#print axioms FrontierResearch.Size15Audit.Single.Row03.result
+#print axioms FrontierResearch.Size15Audit.Single.Row04.result
+#print axioms FrontierResearch.Size15Audit.Single.Row05.result
+#print axioms FrontierResearch.Size15Audit.Single.Row06.result
+#print axioms FrontierResearch.Size15Audit.Single.Row07.result
+#print axioms FrontierResearch.Size15Audit.Single.Row08.result
+#print axioms FrontierResearch.Size15Audit.Single.Row09.result
+#print axioms FrontierResearch.Size15Audit.Single.Row10.result
+#print axioms FrontierResearch.Size15Audit.Single.Row11.result
+#print axioms FrontierResearch.Size15Audit.Single.Row12.result
+#print axioms FrontierResearch.Size15Audit.Single.Row13.result
+#print axioms FrontierResearch.Size15Audit.Single.Row14.result
+#print axioms FrontierResearch.Size15Audit.Single.Row15.result
+#print axioms FrontierResearch.Size15Audit.Single.Row16.result
+#print axioms FrontierResearch.Size13Audit.Cycles.infinite
+#print axioms FrontierResearch.Size13Audit.Cycles.answer

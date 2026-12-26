@@ -1,0 +1,17 @@
+row	prefix	NEED	F	G(t)	power	rule
+1	LLA0AA0L1A1LA00	yes	λx y.y (y (λz.y) (x (λz.z z)))	t t (t t)	1	C002
+2	LLA0AA1LA00A0L1	yes	λx y.y (x (λz.z z) (y (λz.y)))	t δ (t δ)	1	C002
+3	LLA0AA1LA00LA11	yes	λx y.y (x (λz.z z) (λz.y y))	t E (t E)	1	C002
+4	LLAA00A1LA0A1L1	UNKNOWN	λx y.y y (x (λz.z (y (λu.z))))	Ω t	2	C009
+5	LLAA00AA1LA00L1	UNKNOWN	λx y.y y (x (λz.z z) (λz.y))	Ω t L	2	C009
+6	LLAA0A0L1A1LA00	UNKNOWN	λx y.y (y (λz.y)) (x (λz.z z))	Ω t	1	C009
+7	LLAA0A1LA00A0L1	yes	λx y.y (x (λz.z z)) (y (λz.y))	t t δ	1	C002
+8	LLAA0A1LA00LA11	yes	λx y.y (x (λz.z z)) (λz.y y)	t t E	1	C002
+9	LLAA0L1A0A1LA00	yes	λx y.y (λz.y) (y (x (λz.z z)))	t t (t t)	1	C002
+10	LLAA0L1AA1LA000	yes	λx y.y (λz.y) (x (λz.z z) y)	t δ (t δ)	1	C002
+11	LLAA0LA11A1LA00	UNKNOWN	λx y.y (λz.y y) (x (λz.z z))	Ω t	1	C009
+12	LLAAA000A1LLA00	yes	λx y.y y y (x (λz u.u u))	t t	1	C002
+13	LLAAA00A1LA00L1	UNKNOWN	λx y.y y (x (λz.z z)) (λz.y)	Ω t L	1	C009
+14	LLAAA00L1A1LA00	UNKNOWN	λx y.y y (λz.y) (x (λz.z z))	Ω L t	1	C009
+15	LLAAA0L10A1LA00	UNKNOWN	λx y.y (λz.y) y (x (λz.z z))	Ω t	1	C009
+16	LLAAA0L1A1LA000	yes	λx y.y (λz.y) (x (λz.z z)) y	t t δ	1	C002

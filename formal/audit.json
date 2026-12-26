@@ -59223,6 +59223,160 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.transport",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row01.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row02.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row03.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row04.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row05.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row06.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row07.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row08.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row09.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row10.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row11.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row12.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row13.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row14.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row15.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size15Audit.Single.Row16.result",
+      "module": "FrontierResearch.Size15Audit.Single",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size13Audit.Cycles.infinite",
+      "module": "FrontierResearch.Size13Audit.Cycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Size13Audit.Cycles.answer",
+      "module": "FrontierResearch.Size13Audit.Cycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

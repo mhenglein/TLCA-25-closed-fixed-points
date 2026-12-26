@@ -4177,6 +4177,47 @@
       ]
     },
     {
+      "id": "C033",
+      "title": "Sixteen size-15 operators have infinitely many closed fixed points",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "unassigned",
+      "next_step": "Can one transfer an infinite family through two unary calls with a common decoder?",
+      "depends_on": [
+        "C002",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Size15Audit/Single.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "experiments/size15-transfer/check.py",
+        "results/size15-transfer/full-flow.tsv",
+        "results/size15-transfer/cases.tsv",
+        "results/size15-transfer/two-calls.tsv"
+      ],
+      "reviews": [
+        "reviews/C033.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Three size-13 cycles have infinitely many closed fixed points",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "unassigned",
+      "next_step": "Can recurrence after rotation certify further repeated calls?",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Size13Audit/Cycles.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/C034.md"
+      ]
+    },
+    {
       "id": "E001",
       "title": "Finite controls on marked occurrences",
       "status": "completed",

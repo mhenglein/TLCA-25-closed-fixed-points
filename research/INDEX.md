@@ -708,6 +708,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the separation under a binder survive some closed test when F has two fixed classes?
 
+- [C033: Sixteen size-15 operators have infinitely many closed fixed points](../research/claims/C033.md) (established)
+  - Owner: unassigned
+  - Next: Can one transfer an infinite family through two unary calls with a common decoder?
+
+- [C034: Three size-13 cycles have infinitely many closed fixed points](../research/claims/C034.md) (established)
+  - Owner: unassigned
+  - Next: Can recurrence after rotation certify further repeated calls?
+
 ## Experiments
 
 - [E001: Finite controls on marked occurrences](../experiments/records/E001.md) (completed)
