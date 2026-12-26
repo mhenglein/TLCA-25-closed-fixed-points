@@ -9,10 +9,14 @@ of a segment grew out of the parallel research on walks.
 ## The question and the result
 
 In [the read tree](binding-trees.md), an infinite walk gives a minimal
-set G of lookups. The choice need not be unique. Two problems remain
-in using the tree. Corresponding branching vertices on different copies
-may have different targets. Moving a tree can also change the entire
-choice G. Can both freedoms be used at once?
+set G of lookups. The choice need not be unique. The original
+question was whether moving the tree could also change the entire
+choice G and leave different copies with unrelated targets.
+
+**Update, 26 December.** [The original matching fixes every
+minimal choice](fixed-choices.md). Thus §6 applies with exponent one
+to every G. The second alternative below and the corresponding tests
+in §§7 and 8 are retained to show what the earlier argument allowed.
 
 Use the walk of [binding order §2](binding-order.md#2-one-walk-with-no-fixed-bundles)
 under collision at the inert inputs and failure of a root-active cover.
@@ -33,10 +37,10 @@ we have the following tests.
 
 The transfers spanning a stop need not supply that stop. They save an
 argument before it and use that argument afterwards. The restriction
-is on one fixed pair of reductions. We do not exclude either case.
-Doing so for every minimal choice would give the
-[power cover](cover-test.md#4-testing-the-free-label) in this setting.
-The count after that cover is a separate question.
+is on one fixed pair of reductions. After the update only the first
+case remains. Excluding that configuration for every minimal choice
+would give the [power cover](cover-test.md#4-testing-the-free-label)
+in this setting. The count after that cover is a separate question.
 
 ## 1. Keeping the positions of variables
 
@@ -505,6 +509,6 @@ and Quot.sound, the §4 test also uses Classical.choice.
 
 The derivation of the machine rules, the minimal choices, the
 action of h, the consequences of that action and the unbounded
-rotation calculation use ordinary arguments. The unresolved
+rotation calculation use ordinary arguments. The remaining
 question is whether a single pair of finite reductions can meet
-the two tests in §§6 and 8 wherever each applies.
+the §6 test with exponent one for every minimal choice.
