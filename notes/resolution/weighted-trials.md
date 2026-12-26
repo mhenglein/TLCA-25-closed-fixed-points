@@ -6,9 +6,10 @@
 
 In the [original padded enumeration](padded-minimum.md) the argument
 excludes a minimizing trial with at most eight left rounds. Here we
-change what the list accepts. The new rule separates the protected
-answer P from the default at K for **every** left budget. It also
-prevents the required coverage. [A hidden state](hidden-state.md)
+change what the list accepts. With the finite key test of §5, the
+pointwise comparison and charged delivery separate P from the
+default at K for **every** left budget. The comparison and delivery
+already prevent the required coverage. [A hidden state](hidden-state.md)
 gives infinitely many closed fixed classes at **every** key of
 this modified program. Thus the rule supplies no finite count above
 one. Neither conclusion transfers to unrestricted approvals.
@@ -99,6 +100,11 @@ nor the test of §5 invokes any printed program. All operations
 on the proposed paths terminate, with no bound on their input
 lengths. No decision procedure for open β equality is assumed.
 
+**Why keep the key test?** Omit it and approve every trial satisfying
+(1) and (2). Take c = K, x = P and all weights zero. Open P to
+F_K(P) on the left and do nothing on the right. Every right weight
+is zero, so (2) holds. The link (3) then gives P =β b(K).
+
 ## 2. A price retained through arbitrarily many openings
 
 Fix a key class [c]β. An exterior E[z] can be **any open
@@ -141,7 +147,7 @@ of a reading, first form the weighted rectangle.
 ## 3. Exclusion of prints at a minimum
 
 The following part works also at other keys with the terminal
-and order convention of [Hidden state §2](hidden-state.md#2-pending-applications).
+and order convention of [Hidden state §§2–3](hidden-state.md#2-pending-applications).
 It uses these properties.
 
 1. The terminal cannot be an exposed field or an intact default

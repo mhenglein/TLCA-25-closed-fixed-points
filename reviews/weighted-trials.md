@@ -57,6 +57,27 @@ state proof. Both supported the conclusions under the stated
 premises. No claim of independent verification of every
 archived list lemma is made.
 
+A third reader first checked the two combined arguments at
+[fb85848](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/fb85848ef78b678e7ec5228d3afe72c95c68a8c0)
+without consulting the reviews. This check supported the proofs,
+including the weaker interior test for the obstruction, subject
+to the earlier list results. It caught an ambiguity about the key
+test in the introduction. At c = K, x = P with zero weights,
+the canonical opening passes the comparison against the idle
+right arm. The reader also checked the corrected statements
+and that example. The exact count on each row uses all positive
+speeds for a lower bound and finite syntax for an upper bound.
+It does not classify the remaining representatives on that row.
+
+[An independent check with named variables](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8097830649)
+used the actual controller with a single inert field and a
+reducible key. In all nine combinations of speeds 1, 2, 3
+and field counts 1, 2, 4, exposing fields before or after
+supply gave identical weighted terms. After the shift, the
+second through sixth observations agreed. The first changed
+in every case, for example from 406 to 648 at speed one.
+The finite control does not check the list grammar.
+
 ## Direct controls
 
 From the repository root with Python 3.12.5 and assertions,

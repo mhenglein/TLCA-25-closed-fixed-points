@@ -16,7 +16,8 @@ check individual steps. The conclusion still permits a merger with a
 slower minimizing trial. It gives no new total fixed-point count.
 
 **Different test, 26 December.** Adding [pointwise dominance](weighted-trials.md)
-and extra free wrappers gives separation with no left-round restriction.
+and extra free wrappers, with the finite key test of that note,
+gives separation with no left-round restriction.
 The [resulting program](hidden-state.md) loses coverage even away
 from K. The question about longer proofs here remains open.
 

@@ -17,9 +17,9 @@ of literal records excludes every minimum through eight left rounds
 under the stated assumptions. Longer proofs remain open. The additional
 tester is needed to deduce finite counts from separation.
 
-[Comparing node weights](weighted-trials.md) changes the admissions and
-the delivery. It separates the two intended answers but the modified
-rows are [all infinite](hidden-state.md).
+[Node weights and a finite key test](weighted-trials.md) change the
+admissions and the delivery. The intended answers stay distinct.
+The modified rows are [all infinite](hidden-state.md).
 
 ## 1. The question and the bound
 

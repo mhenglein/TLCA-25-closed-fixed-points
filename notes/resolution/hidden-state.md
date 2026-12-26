@@ -5,9 +5,10 @@
 [Checks](../../reviews/weighted-trials.md)
 
 Suppose two proposed solutions must stay different at K, and the
-default should be the only answer elsewhere. Comparing the weights
-at every node of the submitted join does keep those two different.
-Here is why it fails the second requirement **at every other key**.
+default should be the only answer elsewhere. The pointwise weight
+comparison together with the finite key test keeps P and b(K)
+distinct. The comparison and the specified deliveries alone
+already prevent uniqueness **at every other key**.
 The growing data in the example never appear in the visible key.
 In fact even the row at K has countably infinitely many solutions.
 
