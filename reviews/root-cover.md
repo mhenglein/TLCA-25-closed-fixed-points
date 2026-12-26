@@ -77,7 +77,11 @@ at a cut from the two equations, forward dependencies and the
 transport of the truncated rows of surviving lookups. The input
 does not suppose survival of the event at the cut. It does assume
 row transport. The local runs used Python 3.12.5 with assertions
-and the Lean command below. Their SHA-256 digests are
+and, from formal/ with the review input on stdin,
+
+    LEAN_NUM_THREADS=1 lake env lean -DwarningAsError=true -j1 --stdin
+
+The input SHA-256 digests are
 `ae9965a5a19ba6a4bf7edd8489187e5d212052edc817ed5b46ea1bd12ba3c30f`
 for lexical.py and
 `766ea58e44d547839c1e34e57bc15b627c081dba4ea570287f7ab48542cafc41`
