@@ -41,6 +41,12 @@ alone does not reserve files. A quiet branch or missing assignee does not releas
 
 ## Choosing and handing off work
 
+- On resuming a parallel investigation or before another variant, check the
+  latest comments on the relevant issue and compare the closest result with
+  your own. Does it discharge a hypothesis, supply a counterexample or use a
+  different assumption? If the answer changes your next test, say how in the
+  [existing handoff](CONTRIBUTING.md#compare-overlapping-results). Keep
+  independent reviews blind until the first verdict when requested.
 - Count all closed fixed points modulo β. For a finite example, prove both
   separation and coverage of every closed solution. For an infinitude proof,
   include solutions that agree on every finite observation. Distinguish a
