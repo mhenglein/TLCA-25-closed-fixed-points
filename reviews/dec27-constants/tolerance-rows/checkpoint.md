@@ -1,0 +1,2 @@
+# R2 | tolerance rows
+Can nine tolerances each give four steps between the prescribed classes while their ordered product misses that pair? Check the stronger countable version. Reconstruct the relation and its closed-term proof rules, trace both orientations and diagonal use under one application, challenge waiting and reply sorting across a β peak, and test the sorting implication in Lean. Check whether fixed endpoints containing marks or infinitely many choices invalidate the finite argument. Stop at this claim.

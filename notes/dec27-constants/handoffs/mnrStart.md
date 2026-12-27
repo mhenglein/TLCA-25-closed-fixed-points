@@ -1,0 +1,8 @@
+### S26-2040/C0 · Where the intermediate terms can occur in an actual product
+
+[Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`. [Map](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/140) · [Two colours](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/dce106aa6728b43870783176c4d4f3ebb250bf59/notes/product-paths.md#1-a-comparison-with-two-colours) · [Shifts](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2d6fe3160a8816a06a16f183d0a870122a509a89/notes/resolution/shift-products.md). For a hypothetical associative monoid retract with zero z ≠ unit e and product p a zero at free inputs, can an intermediate point always be taken from actual splits of one reduct of p(x,e), just by filling copies of x with z and e? Can several tests force such a split to be idempotent and contradict the proposed two-idempotent example? Existing antichains concern probe values. Existing paths do not constrain which actual occurrences give an intermediate value.
+
+First test the two readings for one tolerance midpoint and the exact positions of any unequal copies. Then try joint constraints and stress-test a proposed idempotence inference. Require an implication for the whole retract or identify where the inference fails. Stop at a result, a decisive obstruction or five failed variants, with a Lean stdin check on the critical step. Private C0/monoid only. No branch or tracked paths. Exclude other work including E27, census, shared files, coordination records, publication and integration.
+
+
+[Issue #149](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8120274336)
