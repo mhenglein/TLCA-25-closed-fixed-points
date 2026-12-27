@@ -1,0 +1,12 @@
+'FrontierResearch.Readings27.even' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.blind' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.exceptional' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.crossed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.escapes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.accepted' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.test' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.oneReader' does not depend on any axioms
+'FrontierResearch.Readings27.fixedIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.stateMany' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.forced' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Readings27.allDepths' depends on axioms: [propext, Quot.sound]
