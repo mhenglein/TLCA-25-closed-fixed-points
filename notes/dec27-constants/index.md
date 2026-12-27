@@ -2,7 +2,9 @@
 
 [Overview and replay](README.md) · [SHA-256 catalog](catalog.tsv)
 
-Each link names the original file. Historical logs include empty outputs and a failed first proof.
+The [follow-up proof](parameter-cut.md) and [Lean source](ParameterCut.md) have a separate [replay](../../experiments/dec27-constants/check_cut.py).
+
+Each link below names the original file. Historical logs include empty outputs and a failed first proof.
 
 ## handoffs
 
