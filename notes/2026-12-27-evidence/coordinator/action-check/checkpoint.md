@@ -1,0 +1,8 @@
+# C0 action-check · independent checkpoint · 27 December 2026
+Pinned 2d6fe3160a8816a06a16f183d0a870122a509a89. Scalar input ab7d1adc409daa5463a84434aab6795c6fa3f2d736e5e3284f5c9cc02a8f63e6, §§41.1–41.4 only, plus necessary definitions.
+
+Question. Do actual inverse comparisons and changes of active filling act on the least-height selectable atoms with derived length ≤ h, and are at most w coordinates in the chosen orbit dependent on the input? Route. Check transport of a marked late push with its specified deterministic legs, prune early contacts at each valuation, align child preparations by actual residual comparisons, cancel inverse paths at fixed addresses, then check whether the resulting fixed whole position is the same atom and whether nesting gives the claimed finite support.
+
+First falsifier. At height two, take separately prepared children at the same outer index, with different internal advances or different old copies under the reverse comparison. Try to make conjugation fail or make all late inner ordinals unusable. Do not compare mere beta values. No review of subsequent orbit bounds, earlier infinitude or parallel investigations. Ordinary argument first.
+
+Ordinary verdict recorded. Narrow control question. At height two, with arbitrary inner displacements depending on the outer row and with distinct preparation offsets, do inverse comparisons evaluated at the translated row yield a trivial commutator of two zero-outer-shift words? Test the algebra only, including a control against negating the displacement at the wrong row. Existence and transport of marked comparisons are ordinary obligations.

@@ -1,0 +1,5 @@
+# Altering a fixedness proof
+
+S26-2040/C0, 27 December 2026, #149/8111568419. Base 2d6fe3160a8816a06a16f183d0a870122a509a89. Local analysis only. Distinguish the existing passive application and abstraction labels in painted-inputs from actual modification of a lambda term. Compare B1's bare-variable limitation at §18.1 and the full-count requirement of C005.
+
+Start with an actual join of a closed solution to its image. Identify contractions and corresponding surviving syntax. A component disjoint from the operator admits a different convention for passing parameters on both sides. Look for an infinite family by charging a compulsory recurring call of a noncanonical solution. The goal would require that a suitable change be available whenever the set is not a singleton and that arbitrary common reducts do not lose the distinction. Attack both assertions, first with a singleton and a literal application phase, then with the least number of classes needed to refute any stronger inference. Count modulo beta without eta. Use a scoped Lean check at the proof-transformation step. Stop at a decisive answer or after five failed approaches to a single obstruction.

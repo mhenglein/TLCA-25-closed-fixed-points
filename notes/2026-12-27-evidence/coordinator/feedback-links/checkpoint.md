@@ -1,0 +1,4 @@
+# Scope
+Test one argument on the prescribed nested tester and schedule. First falsifier: at the literal slow input and an arbitrary key, trace whether the finite proposal exists off K without the program deciding K membership. Then check old versus raw outcomes including aliases, both selectors, literal program self-reference and P versus default. Accept abstract alias-price and feedback deductions only under their stated premises. No replay or review of that abstract proof. Preserve prior evidence and release to C0.
+
+Narrow Lean question before stdin: for arbitrary closed D,t inserted literally, does one unroll produce exactly H_t P_t and does the tagged stream admit the [P_t,S(t)] join even for divergent t? Are the two normal halves at δ and I inequivalent for the same rigid D? No Bridge replay or abstract lemma audit.

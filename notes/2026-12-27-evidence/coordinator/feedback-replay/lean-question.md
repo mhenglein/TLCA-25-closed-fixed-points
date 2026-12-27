@@ -1,0 +1,1 @@
+Does the supplied bridge prove protected identity recovery and the feedback count on arbitrary closed tags with finite avoidance on zero tags? Can the exact four-disjunct variant yield the two permissive hypotheses using stock at equivalent keys and the single slow class at K? Read the actual quantifiers, definitions and axioms.

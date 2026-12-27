@@ -1,0 +1,11 @@
+# Only two literal parameters and a fixed key classifier
+
+S26-2040/C0, 27 December 2026, #150/8113131265. Private working notes. Base 2d6fe3160a8816a06a16f183d0a870122a509a89. All finite pure lambda terms, beta only. No off-key row ownership on the original list.
+
+## Overlap and limit
+
+The earlier menu/phase2 default merger with a description schedule is important. Its ladder keeps x at a coupled fixed point by varying *the spelling of the parameter* u, and its diagonal outputs accept every [w,w]. In menu/phase3 §1 a changed P decodes to a moving key, exposing that risk in one trial. In §3 the output can target a nondefault. In the static ruling of menu/temporal §2, independent u supplies a first necessary key print at its parameter. None of those witnesses works verbatim if u in each trial is literally one of two specified closed words P,B and the key test has only their three designated pairs and fixed projections of a specified form. Earlier fixed tests for the ordinary independent-key schedule do not control the old copy of x in q. Here the two proposed rows alone must meet C027. No need to collapse all solutions at an independently supplied key. Start with one unchanged retained P. No fresh threshold chosen after a merger. First falsifier is a proof in which only x carries the alias. Stop after a falsifier or proof on a specific step, or five unsuccessful variants.
+
+## Route
+
+Specify a two-list controller and test the coverage without using separation. Move all uses of the current approval on the key side to fixed outputs independent of the approval list. Compare the key's old packet at an actual join with K. If it hits a fixed P, force payment on a computably bounded or stable arm. If it hits a default projection, use the direct V(K,B) shape instead. Test the ability to pump a slow key from the x argument alone via a uniform-power ladder or a closed state. If separation holds, apply C027 counting all closed classes, and independently review every implementation premise before relying on such a conclusion. If a cost inference fails preserve a literal failed witness and check precisely which schedules it affects. Controlled finite computations never show that a class is absent.

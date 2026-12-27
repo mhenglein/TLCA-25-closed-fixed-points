@@ -1,0 +1,1 @@
+Does the supplied factorization retain an inner path to the exact endpoint at the stated left budget? Does the separate Locks file derive the charged test with one common substitution and reflection, avoidance, infinitude and both directed bounds, and exactly what is left as data? Read signatures and axioms against the pinned compiled library, one stdin call per file.

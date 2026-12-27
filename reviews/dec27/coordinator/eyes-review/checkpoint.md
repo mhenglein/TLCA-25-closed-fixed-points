@@ -1,0 +1,4 @@
+Sun Dec 27 05:27:00 UTC 2026
+# R1 eyes-review checkpoint
+
+Check the two implications of tests.md. Does a finite nonsingleton total count give 2^floor((n−1)/p) actual reducts in every open cone indistinguishable until irreversible separation, with the same closed descendant filling and arbitrary h? Does one b-fold collision of U_a give b^(-d) in every cone for n ≥ p(d+a+1), for local readers and the qualified global ones? Route: check fixed zero existence and depth hypotheses, powers and cofinal transport, common filling, marked choices and prefix visibility, conditional isolation after one branch, summation and the singleton case. First falsifier: a reader uses sibling observations or the common closed tree to decode a later choice before entering a copy. Remove any reliance on a fixed word, independence after conditioning, normal labels or uniformity of laws across n.

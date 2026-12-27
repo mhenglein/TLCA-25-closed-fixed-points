@@ -1,0 +1,1 @@
+Does the supplied two-fillings proof cover new binder names with arbitrary real arguments and only variable shadows? What is assumed for the terminal and interrupted cases? Does the classifier obstruction transfer to beta-equivalent tester keys and a target beta-equal to the three-field Omega application, even at exactly four additional arguments?

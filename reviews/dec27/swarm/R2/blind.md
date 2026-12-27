@@ -1,0 +1,9 @@
+# R2 blind first verdict, S26-2040
+
+Base 779e9762f19ac47d5ebc4315a6453ad8c396325a, input 5bab2f71d6094904e03e88f90afc905dd554d1167532b0bb79676d4fa4ddb31f. I have used the extract and public pinned controls, no private verdict or author coverage text.
+
+No outside witness. Bounded hunt UNKNOWN. Stronger conditional result for every closed u,z, with no A/Y separation premise: Q u z =β z iff (u =β A and z =β A) or z =β Y. If the key c=q u z were off K, the literal join certificate would be admitted and its front and back linked, giving z =β b(c). That makes the tester positive. At K use the reverse tester implication, tracing the unique old closed six-argument wrapper against a K print, then project its six arguments. Y in the u slot gives just Y even on merger. This requires actual deliveries, preservation of the old wrapper and control of the origin of closed raw wrappers. No discrepancy apparent on reading the constructor. This is not a formal verification of it.
+
+Tests at u=A,Y: (1) hidden-state speeds e=1,2, (2) diagonal m-argument recursion for m=2,3, (3) removing or adding one terminal argument and using the recursive call as terminal. The first two give actual fixed points by tying c =β q u (X c). Each uniform selector must give Y at K by tying at u=Y first, so all those ties collapse. A terminal count different from three after Ω cannot be fixed, and a terminal equal to the recursive call forces the point equal to P if fixed. No syntax census.
+
+Control: the same tie transfers the weighted speed separation at each key to infinitely many fixed points for every final parameter in that modified installation. Equality of tied outputs forces equality of keys by q-congruence. C022 excludes relying on canonical choices. Private stdin proves the abstract transfer and coverage under explicit hypotheses. It says nothing about A ≠β Y. First gap for a count of two remains separation.

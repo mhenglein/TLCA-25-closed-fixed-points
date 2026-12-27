@@ -1,0 +1,1 @@
+Does the supplied derivation type-check transfer from G X₀ to X₀ in every repeated-use context with no protection on the X₀ path? Does exclude include the threshold, and exactly what exterior and rigidity does it assume? Read back the definitions and the actual theorem types.

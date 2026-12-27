@@ -1,0 +1,928 @@
+# Protected.lean
+
+Historical Lean input for coordinator/stream-feedback. See [scope and replay](../../../README.md#lean-inputs). This may be a fragment or a failed attempt.
+
+```lean
+import FrontierResearch.UniformViews.Expose
+
+/- Does specializing both halves to the same normal form force the
+   selector to demand a supplied input? Check the demand inference on
+   finite terms and the normal-form lifting used for interrupted packets.
+   This does not formalize the numeric installation or solve TLCA 25. -/
+namespace Access
+open FrontierResearch FrontierResearch.T FrontierResearch.Factor
+open FrontierResearch.UniformViews FrontierResearch.WeakHead
+open FrontierResearch.Probes
+open FrontierResearch.UniformViews.Spine
+set_option autoImplicit false
+local infixl:70 " •ₐ " => T.app
+variable {A C E : Type} {m n t u p k : T A} {x : A} {i j : Nat}
+variable {X Y P B : Closed}
+
+open FrontierResearch.BohmSeed
+
+/-- No open substitution and finite stack can produce a free head. -/
+structure Dark (m : T A) : Prop where
+  run : ∀ {C : Type} (s : A → T C) {v w : T C} {j : Nat} {y : C},
+    Stack (sub s m) j v → Red v w → BohmView.Head y w → False
+
+theorem travel {v : T A} (a : Stack m i t) (e : Red v m) :
+    ∃ p, Stack v i p ∧ Red p t := by
+  induction a with
+  | nil => exact ⟨_,.nil,e⟩
+  | push _ ih =>
+    obtain ⟨_,l,r⟩ := ih
+    exact ⟨_,.push l,r.app .refl⟩
+
+theorem Dark.after (d : Dark m) (e : Red m n) : Dark n := by
+  constructor
+  intro C s v w j y a r h
+  obtain ⟨_,b,k⟩ := travel a (subRed s e)
+  exact d.run s b (k.trans r) h
+
+theorem Dark.fill (d : Dark m) (s : A → T C) : Dark (sub s m) := by
+  constructor
+  intro D t v w j y a r h
+  rw [subSub] at a
+  exact d.run _ a r h
+
+theorem Dark.rename (d : Dark m) (s : A → C) : Dark (ren s m) := by
+  rw [renAsSub]
+  exact d.fill _
+
+theorem extendStack (a : Stack (m •ₐ n) i t) : Stack m (i+1) t := by
+  induction a with
+  | nil => exact .push .nil
+  | push _ ih => exact .push ih
+
+theorem Dark.more (d : Dark m) (n : T A) : Dark (m •ₐ n) := by
+  constructor
+  intro C s v w j y a r h
+  exact d.run s (extendStack a) r h
+
+theorem Dark.openLam {b : T (Option A)} (d : Dark (lam b)) : Dark b := by
+  have g : Dark (ren some (lam b) •ₐ var (none : Option A)) := (d.rename some).more _
+  have f : Red (ren some (lam b) •ₐ var (none : Option A)) b := by
+    have e : sub (plug (var (none : Option A))) (ren (Option.map some) b) = b := by
+      rw [subRen]
+      have h : (fun x : Option A => plug (var (none : Option A)) (Option.map some x)) = var := by
+        funext x; cases x <;> rfl
+      rw [h,subId]
+    exact .step WeakHead.Head.root.par (by rw [e]; exact .refl)
+  exact g.after f
+
+theorem Dark.noHead (d : Dark m) (h : BohmView.Head x m) : False := by
+  have f : Stack (sub var m) 0 m := by rw [subId]; exact .nil
+  exact d.run var f .refl h
+
+theorem nhead (h : normal m = true) (e : absHead m = false) :
+    ∃ x, BohmView.Head x m := by
+  induction m with
+  | var => exact ⟨_,.var⟩
+  | lam => contradiction
+  | app _ _ ih _ =>
+    obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp h).1
+    obtain ⟨x,g⟩ := ih b (by simpa using a)
+    exact ⟨x,.app g⟩
+
+theorem Dark.noNormal (d : Dark m) (h : normal m = true) : False := by
+  induction m with
+  | var => exact d.noHead .var
+  | lam _ ih => exact ih d.openLam h
+  | app =>
+    obtain ⟨_,b⟩ := nhead h rfl
+    exact d.noHead b
+
+inductive Shadow : {A : Type} → T A → T A → Prop where
+  | hide {A : Type} {m n : T A} : Dark m → Shadow m n
+  | atom {A : Type} (x : A) : Shadow (var x) (var x)
+  | ap {A : Type} {m n a b : T A} : Shadow m n → Shadow a b → Shadow (m •ₐ a) (n •ₐ b)
+  | abs {A : Type} {m n : T (Option A)} : Shadow m n → Shadow (lam m) (lam n)
+
+theorem Shadow.rename (h : Shadow m n) (s : A → C) : Shadow (ren s m) (ren s n) := by
+  induction h generalizing C with
+  | hide d => exact .hide (d.rename _)
+  | atom => exact .atom _
+  | ap _ _ l r => exact .ap (l _) (r _)
+  | abs _ ih => exact .abs (ih _)
+
+theorem Shadow.fill (h : Shadow m n) {s t : A → T C} (w : ∀ i, Shadow (s i) (t i)) :
+    Shadow (sub s m) (sub t n) := by
+  induction h generalizing C with
+  | hide d => exact .hide (d.fill _)
+  | atom x => exact w x
+  | ap _ _ l r => exact .ap (l w) (r w)
+  | abs _ ih =>
+    apply Shadow.abs
+    apply ih
+    rintro (_|a)
+    · exact .atom _
+    · exact (w a).rename _
+
+theorem Shadow.same (t : T A) : Shadow t t := by
+  induction t with
+  | var => exact .atom _
+  | app _ _ l r => exact .ap l r
+  | lam _ ih => exact .abs ih
+
+theorem Shadow.follow (r : Par m p) (e : Shadow m n) :
+    ∃ q, Par n q ∧ Shadow p q := by
+  induction r with
+  | var x => exact ⟨_,.refl _,e⟩
+  | lam r ih =>
+    cases e with
+    | hide d => exact ⟨_,.refl _,.hide (d.after (.step (.lam r) .refl))⟩
+    | abs a =>
+      obtain ⟨_,b,c⟩ := ih a
+      exact ⟨_,.lam b,.abs c⟩
+  | app l r il ir =>
+    cases e with
+    | hide d => exact ⟨_,.refl _,.hide (d.after (.step (.app l r) .refl))⟩
+    | ap a b =>
+      obtain ⟨_,s,t⟩ := il a
+      obtain ⟨_,z,f⟩ := ir b
+      exact ⟨_,.app s z,.ap t f⟩
+  | root l r il ir =>
+    cases e with
+    | hide d => exact ⟨_,.refl _,.hide (d.after (.step (.root l r) .refl))⟩
+    | ap g b =>
+      cases g with
+      | hide d => exact ⟨_,.refl _,.hide ((d.more _).after (.step (.root l r) .refl))⟩
+      | abs u =>
+        obtain ⟨_,s,t⟩ := il u
+        obtain ⟨_,z,f⟩ := ir b
+        refine ⟨_,.root s z, t.fill ?_⟩
+        rintro (_|x)
+        · exact f
+        · exact .atom _
+
+theorem Shadow.finish (e : Shadow m n) (h : normal m = true) : n = m := by
+  induction e with
+  | hide d => exact (d.noNormal h).elim
+  | atom => rfl
+  | ap _ _ l r =>
+    obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp h
+    rw [l (Bool.and_eq_true_iff.mp a).2,r b]
+  | abs _ ih => rw [ih h]
+
+theorem Shadow.liftNF (e : Shadow m n) (r : Red m p) (h : normal p = true) : Red n p := by
+  induction r generalizing n with
+  | refl => rw [e.finish h]; exact .refl
+  | step a _ ih =>
+    obtain ⟨_,b,g⟩ := e.follow a
+    exact .step b (ih g h)
+
+theorem generic {b : T (Option A)} (d : Dark m)
+    (r : Red (sub (plug m) b) p) (h : normal p = true) (t : T A) :
+    Red (sub (plug t) b) p := by
+  apply Shadow.liftNF _ r h
+  apply (Shadow.same b).fill
+  rintro (_|x)
+  · exact .hide d
+  · exact .atom _
+
+#print axioms generic
+
+/-- No reachable binder or variable head. The property is insensitive to
+    arbitrarily inefficient reductions beneath a redex. -/
+structure Still (m : T A) : Prop where
+  bare : ∀ {w : T A} {x : A}, Red m w → BohmView.Head x w → False
+  cold : ∀ {b : T (Option A)}, Red m (lam b) → False
+
+theorem Still.next (h : Still m) (r : Red m n) : Still n :=
+  ⟨fun g f => h.bare (r.trans g) f, fun g => h.cold (r.trans g)⟩
+
+theorem Still.more (h : Still m) (u : T A) : Still (m •ₐ u) := by
+  suffices z : ∀ {a w : T A}, Still a → Red (a •ₐ u) w →
+      ∃ l r, w = l •ₐ r ∧ Still l by
+    constructor
+    · intro w x e d
+      obtain ⟨_,_,rfl,l⟩ := z h e
+      cases d with | app g => exact l.bare .refl g
+    · intro b e
+      obtain ⟨_,_,f,_⟩ := z h e
+      cases f
+  intro a w b e
+  generalize eq : a •ₐ u = t at e
+  induction e generalizing a u with
+  | refl => exact ⟨_,_,eq.symm,b⟩
+  | step q _ ih =>
+    rw [← eq] at q
+    cases q with
+    | root => exact (b.cold .refl).elim
+    | app j _ => exact ih _ (b.next (.step j .refl)) rfl
+
+theorem headOfStack (a : Stack (var x) i m) : BohmView.Head x m := by
+  induction a with
+  | nil => exact .var
+  | push _ ih => exact .app ih
+
+theorem Still.path (h : Still m) {s : A → T C} {w : T C} (r : Path (sub s m) w) :
+    ∃ t, Still t ∧ sub s t = w := by
+  generalize e : sub s m = v at r
+  induction r generalizing m with
+  | refl => exact ⟨_,h,e⟩
+  | step u _ ih =>
+    rw [← e] at u
+    rcases Expose.pull u with ⟨_,_,j⟩ | ⟨_,q,o⟩
+    · exact (h.bare .refl (headOfStack j)).elim
+    · exact ih (h.next (.step q.par .refl)) o
+
+theorem belowBack (h : Below m n) (v : BohmView.Head x n) : BohmView.Head x m := by
+  induction h with
+  | var => exact v
+  | lam => cases v
+  | app _ _ ih => cases v with | app a => exact .app (ih a)
+
+theorem subHead {s : A → T C} {y : C} (h : BohmView.Head y (sub s m)) :
+    ∃ x, BohmView.Head x m := by
+  induction m with
+  | var => exact ⟨_,.var⟩
+  | lam => cases h
+  | app _ _ ih _ =>
+    cases h with
+    | app a =>
+      obtain ⟨_,v⟩ := ih a
+      exact ⟨_,.app v⟩
+
+theorem Still.fill (h : Still m) (s : A → T C) : Still (sub s m) := by
+  constructor
+  · intro w x e d
+    obtain ⟨_,a,f⟩ := factor e
+    obtain ⟨_,g,rfl⟩ := h.path a
+    obtain ⟨_,u⟩ := subHead (belowBack f d)
+    exact g.bare .refl u
+  · intro b e
+    obtain ⟨_,a,f⟩ := factor e
+    cases f
+    rcases Expose.projection a ⟨_,rfl⟩ with ⟨_,_,_,j,d⟩ | ⟨_,v⟩
+    · exact h.bare j (headOfStack d)
+    · exact h.cold v
+
+theorem Still.dark (h : Still m) : Dark m := by
+  constructor
+  intro C s v w j y a r e
+  have g : Still v := by
+    clear r e
+    induction a with
+    | nil => exact h.fill _
+    | push _ ih => exact ih.more _
+  exact g.bare r e
+
+theorem unstack (a : Stack m (i+1) t) :
+    ∃ x, Stack (m •ₐ x) i t := by
+  induction i generalizing t with
+  | zero =>
+    cases a with | push u => cases u; exact ⟨_,.nil⟩
+  | succ _ ih =>
+    cases a with
+    | push u =>
+      obtain ⟨_,g⟩ := ih u
+      exact ⟨_,.push g⟩
+
+theorem Dark.dropFresh (d : Dark (ren some m •ₐ var (none : Option A))) : Dark m := by
+  constructor
+  intro C s v w j y a r h
+  have z (x : T C) : Dark (sub s m •ₐ x) := by
+    let l : Option A → T C := fun e => Option.casesOn e x s
+    have g := d.fill l
+    rw [sub,subRen,sub] at g
+    exact g
+  cases j with
+  | zero =>
+    cases a
+    exact ((z w).after (r.app .refl)).noHead (.app h)
+  | succ i =>
+    obtain ⟨x,g⟩ := unstack a
+    have l := z x
+    rw [← subId (sub s m •ₐ x)] at g
+    exact l.run var g r h
+
+theorem rebase (a : Stack m i t) (e : Beta n m) :
+    ∃ p, Stack n i p ∧ Beta p t := by
+  induction a with
+  | nil => exact ⟨_,.nil,e⟩
+  | push _ ih =>
+    obtain ⟨_,l,r⟩ := ih
+    exact ⟨_,.push l,r.app .refl⟩
+
+theorem betaSub (s : A → T C) (e : Beta m n) : Beta (sub s m) (sub s n) := by
+  obtain ⟨_,l,r⟩ := churchRosser.mp e
+  exact churchRosser.mpr ⟨_,subRed s l,subRed s r⟩
+
+theorem Dark.change (d : Dark m) (e : Beta m n) : Dark n := by
+  constructor
+  intro C s v w j y a r h
+  obtain ⟨_,k,g⟩ := rebase a (betaSub s e)
+  obtain ⟨_,u,f⟩ := churchRosser.mp (g.trans r.sound)
+  exact d.run s k u (headRed h f)
+
+def Gives (X P : Closed) := ∃ i t, Stack X i t ∧ Beta t P
+
+theorem Gives.back (e : Gives Y P) (r : Beta X Y) : Gives X P := by
+  obtain ⟨_,_,a,b⟩ := e
+  obtain ⟨_,d,f⟩ := rebase a r
+  exact ⟨_,_,d,f.trans b⟩
+
+theorem Gives.cut (a : Stack X i Y) (e : Gives Y P) : Gives X P := by
+  induction a with
+  | nil => exact e
+  | push _ ih =>
+    obtain ⟨_,_,h,v⟩ := e
+    exact ih ⟨_,_,extendStack h,v⟩
+
+theorem toStack (h : BohmView.Head x m) (s : A → T C) :
+    ∃ i, Stack (s x) i (sub s m) := by
+  induction h with
+  | var => exact ⟨_,.nil⟩
+  | app _ ih =>
+    obtain ⟨_,w⟩ := ih
+    exact ⟨_,.push w⟩
+
+theorem Dark.liftLam {b : T (Option A)} (d : Dark b) : Dark (lam b) := by
+  constructor
+  intro C s v w j y a r h
+  cases j with
+  | zero =>
+    cases a
+    obtain ⟨_,g,f⟩ := factor r
+    cases g with
+    | refl => cases f; cases h
+    | step e _ => cases e
+  | succ i =>
+    obtain ⟨x,g⟩ := unstack a
+    have q := (d.fill (up s)).fill (plug x)
+    have l : Dark (sub s (lam b) •ₐ x) :=
+      q.change (Red.step WeakHead.Head.root.par .refl).sound.symm
+    rw [← subId (sub s (lam b) •ₐ x)] at g
+    exact l.run var g r h
+
+/-- Two fillings. At the second, leave every newly opened binder as a
+    free name. Any demand for that name would contradict darkness.
+    The first filling instead receives the actual remaining stack. -/
+theorem demandAux {s : A → Closed} {z : A → T C}
+    (cold : ¬ Shows P) (miss : ∀ x, (¬ Gives (s x) P) ∨ ∃ w, z x = var w)
+    (shadow : Dark (sub z m)) (stk : Stack (sub s m) i X) (eq : Beta X P) :
+    Dark m := by
+  induction i generalizing A C m X with
+  | zero =>
+    cases stk
+    apply Still.dark
+    constructor
+    · intro w x r h
+      rcases miss x with l | ⟨_,e⟩
+      · obtain ⟨_,a⟩ := toStack h s
+        exact l ⟨_,_,a,(subRed s r).sound.symm.trans eq⟩
+      · exact (shadow.after (subRed z r)).noHead (h.subst _ e)
+    · intro b r
+      exact cold (transfer eq ⟨_,subRed s r⟩)
+  | succ i ih =>
+    by_cases q : ∃ b, Red m (lam b)
+    · obtain ⟨b,r⟩ := q
+      obtain ⟨_,a,e⟩ := rebase stk (subRed s r).sound.symm
+      obtain ⟨x,g⟩ := unstack a
+      let f : Option A → Closed := fun w => Option.casesOn w x s
+      have u : Beta (sub f b) (sub s (lam b) •ₐ x) := by
+        have h : sub (plug x) (sub (up s) b) = sub f b := by
+          rw [subSub]
+          have k : (fun t => sub (plug x) (up s t)) = f := by
+            funext t
+            cases t with
+            | none => rfl
+            | some y =>
+              rw [up,subRen]
+              change sub var (s y) = s y
+              rw [subId]
+          rw [k]
+        rw [← h]
+        exact (Red.step WeakHead.Head.root.par .refl).sound.symm
+      obtain ⟨_,k,p⟩ := rebase g u
+      have new : ∀ t, (¬ Gives (f t) P) ∨ ∃ w, up z t = var w := by
+        rintro (_|t)
+        · exact .inr ⟨none,rfl⟩
+        · rcases miss t with a | ⟨w,d⟩
+          · exact .inl a
+          · exact .inr ⟨some w,by rw [up,d]; rfl⟩
+      have ans := ih new (shadow.after (subRed z r)).openLam k (p.trans (e.trans eq))
+      exact ans.liftLam.change r.sound.symm
+    · apply Still.dark
+      constructor
+      · intro w x r h
+        rcases miss x with l | ⟨_,e⟩
+        · obtain ⟨_,a⟩ := toStack h s
+          exact l (Gives.cut a ((show Gives (sub s m) P from ⟨_,_,stk,eq⟩).back (subRed s r).sound.symm))
+        · exact (shadow.after (subRed z r)).noHead (h.subst _ e)
+      · exact fun g => q ⟨_,g⟩
+
+theorem demand {s : A → Closed} (cold : ¬ Shows P)
+    (miss : ∀ x, ¬ Gives (s x) P) (shadow : Dark (sub s m))
+    (ok : Gives (sub s m) P) : Dark m := by
+  obtain ⟨_,_,k,e⟩ := ok
+  exact demandAux cold (s := s) (z := s) (fun x => .inl (miss x)) shadow k e
+
+theorem single {S : Closed} (cold : ¬ Shows P) (d : Dark (S •ₐ X))
+    (ok : Gives (S •ₐ X) P) (miss : ¬ Gives X P) : Dark S := by
+  apply Dark.dropFresh
+  let f : Option Empty → Closed := plug X
+  have e : sub f (ren some S •ₐ var none) = S •ₐ X := by
+    rw [sub,subRen]
+    change sub var S •ₐ X = _
+    rw [subId]
+  apply demand (s := f) cold
+  · rintro (_|t)
+    · exact miss
+    · cases t
+  · rw [e]; exact d
+  · rw [e]; exact ok
+
+theorem both {S : Closed} (cold : ¬ Shows P) (d : Dark (S •ₐ X •ₐ Y))
+    (ok : Gives (S •ₐ X •ₐ Y) P) (a : ¬ Gives X P) (b : ¬ Gives Y P) :
+    Dark S :=
+  single cold (single cold d ok b) (Gives.cut (.push .nil) ok) a
+
+#print axioms Dark.dropFresh
+#print axioms Still.dark
+#print axioms demandAux
+#print axioms both
+
+abbrev Body := T (Option Empty)
+
+theorem betaNF (e : Beta n p) (h : normal p = true) : Red n p := by
+  obtain ⟨_,l,r⟩ := churchRosser.mp e
+  rwa [Rigid.eq (normalRigid h) r] at l
+
+theorem genericOpen {b : Body} {S : Closed} (d : Dark S)
+    (e : Beta (sub (plug S) b) B) (h : normal B = true) :
+    Red b (ren some B) := by
+  have g : Shadow (ren some (sub (plug S) b)) b := by
+    rw [renSub]
+    suffices Shadow (sub (fun x => ren some (plug S x)) b) (sub var b) by
+      rwa [subId] at this
+    apply (Shadow.same b).fill
+    rintro (_|x)
+    · exact .hide (d.rename _)
+    · cases x
+  have f : Red (ren some (sub (plug S) b)) (ren some B) :=
+    (betaNF e h).map (fun h => h.rename some)
+  exact g.liftNF f (by rwa [normalRen])
+
+theorem zeroDark (cold : ¬ Shows P) : Dark P :=
+  Still.dark ⟨(by intro w x; cases x), fun r => cold ⟨_,r⟩⟩
+
+/-- After closing the other exterior names, the two halves cannot have
+    normal form B at a dark value of the remaining head variable. -/
+theorem halves {L N v : Body} {S : Closed} (h : normal B = true)
+    (cold : ¬ Shows (B •ₐ B)) (a : Beta (sub (plug S) L) B)
+    (b : Beta (sub (plug S) N) B) (see : Red (L •ₐ N) v)
+    (z : BohmView.Head none v) : ¬ Dark S := by
+  intro d
+  have w : Dark (L •ₐ N) :=
+    ((zeroDark cold).rename some).change
+      ((genericOpen d a h).app (genericOpen d b h)).sound.symm
+  exact (w.after see).noHead z
+
+/-- S applied to the exposed arguments of any charged prefix equals P.
+    The ordinary application to the open packet has zero, one or two such
+    arguments. The selector itself may be any closed term. -/
+theorem terminal {L N v : Body} {S : Closed} (h : normal B = true)
+    (cold : ¬ Shows (B •ₐ B)) (a : Beta (sub (plug S) L) B)
+    (b : Beta (sub (plug S) N) B) (see : Red (L •ₐ N) v)
+    (z : BohmView.Head none v)
+    (args : (Beta S (B •ₐ B)) ∨
+      (∃ X, Beta (S •ₐ X) (B •ₐ B) ∧ ¬ Gives X (B •ₐ B)) ∨
+      (∃ X Y, Beta (S •ₐ X •ₐ Y) (B •ₐ B) ∧ ¬ Gives X (B •ₐ B) ∧ ¬ Gives Y (B •ₐ B))) :
+    False := by
+  apply halves h cold a b see z
+  rcases args with e | ⟨X,e,m⟩ | ⟨X,Y,e,m,n⟩
+  · exact (zeroDark cold).change e.symm
+  · exact single cold ((zeroDark cold).change e.symm) ⟨_,_,.nil,e⟩ m
+  · exact both cold ((zeroDark cold).change e.symm) ⟨_,_,.nil,e⟩ m n
+
+/-- A nonempty proper partial application of B to its standard arguments
+    has a dark result at the special selector but a free head at the
+    open selector. This cannot happen by using only normal arguments
+    at the special selector when neither visible field supplies P. -/
+inductive NormalArgs (S : Closed) : Body → Prop where
+  | start (x : Closed) : NormalArgs S (ren some x)
+  | more {r t : Body} {p : Closed} : NormalArgs S r →
+      Beta (sub (plug S) t) p → normal p = true → NormalArgs S (r •ₐ t)
+
+theorem NormalArgs.lift {S : Closed} {t : Body} (a : NormalArgs S t) (d : Dark S) :
+    Beta t (ren some (sub (plug S) t)) := by
+  induction a with
+  | start x =>
+    rw [subRen]
+    change Beta (ren some x) (ren some (sub var x))
+    rw [subId]
+    exact .refl
+  | more _ e h ih =>
+    have u := genericOpen d e h
+    have v := betaNF e h
+    exact .app ih (u.sound.trans (v.map (fun h => h.rename some)).sound.symm)
+
+theorem interrupted {S : Closed} {t v : Body}
+    (cold : ¬ Shows P) (a : ¬ Gives X P) (b : ¬ Gives Y P)
+    (reach : Gives (S •ₐ X •ₐ Y) P) (r : NormalArgs S t)
+    (seen : Red t v) (f : BohmView.Head none v)
+    (silent : Dark (sub (plug S) t)) (e : Beta (S •ₐ X •ₐ Y) (sub (plug S) t)) :
+    False := by
+  have d := both cold (silent.change e.symm) reach a b
+  have g : Dark t := (silent.rename some).change (r.lift d).symm
+  exact (g.after seen).noHead f
+
+end Access
+
+namespace PaidMarker
+open FrontierResearch FrontierResearch.T
+set_option autoImplicit false
+
+structure Mark where
+  op : Closed
+  arg : Closed
+
+variable {A B : Type} {k : Mark} {m n p q : T A} {i j : Nat}
+
+def Safe (k : Mark) (m n : T A) : Prop :=
+  ∀ s : A → Closed, Beta (sub s m) k.op → Beta (sub s n) k.arg → False
+
+theorem Safe.renaming (e : Safe k m n) (r : A → B) :
+    Safe k (ren r m) (ren r n) := by
+  intro s l a
+  rw [subRen] at l a
+  exact e _ l a
+
+theorem Safe.inst (e : Safe k m n) (r : A → T B) :
+    Safe k (sub r m) (sub r n) := by
+  intro s l a
+  rw [subSub] at l a
+  exact e _ l a
+
+theorem Safe.advance (e : Safe k m n) (u : Par m p) (v : Par n q) :
+    Safe k p q := by
+  intro s l a
+  exact e s ((u.subst (fun x => Par.refl (s x))).sound.trans l)
+    ((v.subst (fun x => Par.refl (s x))).sound.trans a)
+
+inductive Free (k : Mark) : {A : Type} → T A → T A → Prop where
+  | var {A : Type} (x : A) : Free k (var x) (var x)
+  | lam {A : Type} {m p : T (Option A)} : Free k m p → Free k (lam m) (lam p)
+  | app {A : Type} {m p n q : T A} : Free k m p → Free k n q → Free k (app m n) (app p q)
+  | root {A : Type} {m p : T (Option A)} {n q : T A} :
+      Safe k (lam m) n → Free k m p → Free k n q →
+      Free k (app (lam m) n) (sub (plug q) p)
+
+theorem Free.plain (h : Free k m n) : Par m n := by
+  induction h with
+  | var => exact .var _
+  | app _ _ l r => exact .app l r
+  | lam _ b => exact .lam b
+  | root _ _ _ l r => exact .root l r
+
+theorem Free.rename (h : Free k m n) (r : A → B) : Free k (ren r m) (ren r n) := by
+  induction h generalizing B with
+  | var => exact .var _
+  | app _ _ l t => exact .app (l _) (t _)
+  | lam _ b => exact .lam (b _)
+  | root e _ _ l t =>
+    rw [contractRen]
+    exact .root (e.renaming r) (l _) (t _)
+
+theorem upFree {s t : A → T B} (h : ∀ x, Free k (s x) (t x)) :
+    ∀ x, Free k (up s x) (up t x)
+  | none => .var _
+  | some x => (h x).rename some
+
+theorem Free.subst (h : Free k m n) {s t : A → T B} (hs : ∀ x, Free k (s x) (t x)) :
+    Free k (sub s m) (sub t n) := by
+  induction h generalizing B with
+  | var => exact hs _
+  | app _ _ l r => exact .app (l hs) (r hs)
+  | lam _ b => exact .lam (b (upFree hs))
+  | root e _ _ l r =>
+    rw [contractSub]
+    exact .root (e.inst _) (l (upFree hs)) (r hs)
+
+theorem Free.contract {a b : T (Option A)} (h : Free k a b) (l : Free k m n) :
+    Free k (sub (plug m) a) (sub (plug n) b) := by
+  apply h.subst
+  intro x
+  cases x with
+  | none => exact l
+  | some => exact .var _
+
+theorem Free.join (h : Free k m n) (a : Par m p) : ∃ q, Par n q ∧ Free k p q := by
+  induction h with
+  | var => cases a; exact ⟨_, .var _, .var _⟩
+  | lam _ ih =>
+    cases a with
+    | lam b =>
+      obtain ⟨_, l, r⟩ := ih b
+      exact ⟨_, .lam l, .lam r⟩
+  | app hleft _ il ir =>
+    cases a with
+    | app a b =>
+      obtain ⟨_, l, l'⟩ := il a
+      obtain ⟨_, r, r'⟩ := ir b
+      exact ⟨_, .app l r, .app l' r'⟩
+    | root a b =>
+      cases hleft
+      obtain ⟨_, l, l'⟩ := il (.lam a)
+      obtain ⟨_, r, r'⟩ := ir b
+      cases l' with
+      | lam u =>
+        cases l with
+        | lam v => exact ⟨_, .root v r, u.contract r'⟩
+  | root e _ _ il ir =>
+    cases a with
+    | app a b =>
+      cases a with
+      | lam u =>
+        obtain ⟨_, l, l'⟩ := il u
+        obtain ⟨_, r, r'⟩ := ir b
+        exact ⟨_, l.contract r, .root (e.advance (.lam u) b) l' r'⟩
+    | root a b =>
+      obtain ⟨_, l, l'⟩ := il a
+      obtain ⟨_, r, r'⟩ := ir b
+      exact ⟨_, l.contract r, l'.contract r'⟩
+
+theorem Free.strip (h : Free k m n) (a : Red m p) : ∃ q, Red n q ∧ Free k p q := by
+  induction a generalizing n with
+  | refl => exact ⟨_,.refl,h⟩
+  | step a _ ih =>
+    obtain ⟨_, b, c⟩ := h.join a
+    obtain ⟨_, u, v⟩ := ih c
+    exact ⟨_,.step b u,v⟩
+
+inductive Path (k : Mark) : Nat → T A → T A → Prop where
+  | done {m : T A} : Path k 0 m m
+  | zero {i : Nat} {m n p : T A} : Free k m n → Path k i n p → Path k i m p
+  | pay {i : Nat} {m n p : T A} : Par m n → Path k i n p → Path k (i+1) m p
+
+theorem Path.red (h : Path k i m n) : Red m n := by
+  induction h with
+  | done => exact .refl
+  | zero a _ b => exact .step a.plain b
+  | pay a _ b => exact .step a b
+
+theorem Path.add (h : Path k i m n) (w : Path k j n p) : Path k (i+j) m p := by
+  induction h with
+  | done => simpa using w
+  | zero a _ ih => exact .zero a (ih w)
+  | pay a _ ih => rw [Nat.succ_add]; exact .pay a (ih w)
+
+theorem Path.rectangle (h : Path k i m n) (w : Red m p) :
+    ∃ q, Path k i p q ∧ Red n q := by
+  induction h generalizing p with
+  | done => exact ⟨_,.done,w⟩
+  | zero a _ ih =>
+    obtain ⟨_, u, v⟩ := a.strip w
+    obtain ⟨_, s, t⟩ := ih u
+    exact ⟨_,.zero v s,t⟩
+  | pay a _ ih =>
+    obtain ⟨_, u, v⟩ := w.strip a
+    obtain ⟨_, s, t⟩ := ih v
+    exact ⟨_,.pay u s,t⟩
+
+def Meet (k : Mark) (i : Nat) (m n : T A) := ∃ q, Path k i m q ∧ Red n q
+
+theorem Meet.sound (h : Meet k i m n) : Beta m n := by
+  obtain ⟨_,a,b⟩ := h
+  exact a.red.sound.trans b.sound.symm
+
+theorem complete (h : Beta m n) : ∃ i, Meet k i m n := by
+  obtain ⟨t,a,b⟩ := churchRosser.mp h
+  suffices ∃ i, Path k i m t by
+    obtain ⟨_, s⟩ := this
+    exact ⟨_,t,s,b⟩
+  clear b h
+  induction a with
+  | refl => exact ⟨_,.done⟩
+  | step r _ ih =>
+    obtain ⟨_,p⟩ := ih
+    exact ⟨_,.pay r p⟩
+
+theorem Meet.left (h : Meet k i m n) (e : Red m p) : Meet k i p n := by
+  obtain ⟨_,a,b⟩ := h
+  obtain ⟨_,s,t⟩ := a.rectangle e
+  exact ⟨_,s,b.trans t⟩
+
+theorem Meet.triangle (h : Meet k i m n) (w : Meet k j n p) :
+    Meet k (i+j) m p := by
+  obtain ⟨_,a,b⟩ := h
+  obtain ⟨_,u,v⟩ := w
+  obtain ⟨_,s,t⟩ := u.rectangle b
+  exact ⟨_,a.add s,v.trans t⟩
+
+theorem Meet.right (h : Meet k i m n) (w : Path k 0 n p) :
+    Meet k i m p := by
+  simpa only [Nat.add_zero] using h.triangle (show Meet k 0 n p from ⟨_,w,.refl⟩)
+
+theorem priced (e : Red m n) : ∃ i, Path k i m n := by
+  induction e with
+  | refl => exact ⟨_,.done⟩
+  | step r _ ih =>
+    obtain ⟨_,w⟩ := ih
+    exact ⟨_,.pay r w⟩
+
+theorem Free.self (k : Mark) (m : T A) : Free k m m := by
+  induction m with
+  | var => exact .var _
+  | app _ _ l r => exact .app l r
+  | lam _ b => exact .lam b
+
+theorem Path.inst (h : Path k i m n) (s : A → T B) :
+    Path k i (sub s m) (sub s n) := by
+  induction h with
+  | done => exact .done
+  | zero a _ w => exact .zero (a.subst (fun x => Free.self k (s x))) w
+  | pay a _ w => exact .pay (a.subst (fun x => Par.refl (s x))) w
+
+theorem unscope (h : Meet k i (ren some m) (ren some n)) : Meet k i m n := by
+  obtain ⟨_,a,b⟩ := h
+  have x := a.inst (plug n)
+  obtain ⟨_,j⟩ := priced (k:=k) b
+  have y := j.inst (plug n)
+  rw [cancel] at x y
+  exact ⟨_,x,y.red⟩
+
+abbrev O := T (Option Empty)
+def z : O := var none
+def out (x : O) := app z x
+
+local infixl:70 " ⬝ " => T.app
+def pk (m n : T A) := lam (var none ⬝ ren some m ⬝ ren some n)
+theorem binder {t : T (Option A)} (g : Path k i (lam t) q) :
+    ∃ a, q = lam a ∧ Path k i t a := by
+  generalize e : lam t = z at g
+  induction g generalizing t with
+  | done => exact ⟨_,e.symm,.done⟩
+  | zero a _ ih =>
+    cases e
+    cases a with
+    | lam j =>
+      obtain ⟨_,l,b⟩ := ih rfl
+      exact ⟨_,l,.zero j b⟩
+  | pay a _ ih =>
+    cases e
+    cases a with
+    | lam j =>
+      obtain ⟨_,l,b⟩ := ih rfl
+      exact ⟨_,l,.pay j b⟩
+
+theorem two {x u z : O} (h : Path k i (out x ⬝ u) z) :
+    ∃ y w, z = out y ⬝ w ∧ Path k i x y ∧ Path k i u w := by
+  generalize e : out x ⬝ u = t at h
+  induction h generalizing x u with
+  | done => exact ⟨_,_,e.symm,.done,.done⟩
+  | zero a _ ih =>
+    subst_vars
+    cases a with
+    | app f g =>
+      cases f with
+      | app d j =>
+        cases d
+        obtain ⟨_,_,w,q,r⟩ := ih rfl
+        exact ⟨_,_,w,.zero j q,.zero g r⟩
+  | pay a _ ih =>
+    subst_vars
+    cases a with
+    | app f g =>
+      cases f with
+      | app d j =>
+        cases d
+        obtain ⟨_,_,w,q,r⟩ := ih rfl
+        exact ⟨_,_,w,.pay j q,.pay g r⟩
+
+variable {b c d x y t u : Closed}
+
+theorem packet (h : Meet k i (pk c x) (pk d y)) : Meet k i c d ∧ Meet k i x y := by
+  obtain ⟨_,a,r⟩ := h
+  obtain ⟨_,q⟩ := priced (k := k) r
+  obtain ⟨_,rfl,l⟩ := binder a
+  obtain ⟨_,e,r⟩ := binder q
+  cases e
+  obtain ⟨_,_,rfl,m,v⟩ := two l
+  obtain ⟨_,_,f,n,w⟩ := two r
+  obtain ⟨g,i⟩ := T.app.inj f
+  cases i
+  cases (T.app.inj g).2
+  exact ⟨(unscope (show Meet k _ _ _ from ⟨_,m,n.red⟩)),unscope ⟨_,v,w.red⟩⟩
+
+theorem notI (h : Beta (pk c x) ident) : False := by
+  obtain ⟨_,a,r⟩ := churchRosser.mp h
+  rw [Rigid.eq (rigidLam (rigidSpine none 0)) r] at a
+  obtain ⟨_,l⟩ := priced (k := ⟨c,c⟩) a
+  obtain ⟨_,e,s⟩ := binder l
+  cases e
+  obtain ⟨_,_,e,_⟩ := two s
+  cases e
+
+
+
+end PaidMarker
+
+namespace PaidMarker.Alias
+open FrontierResearch FrontierResearch.T FrontierResearch.Factor
+open FrontierResearch.UniformViews.Spine
+local infixl:70 " ⬝ " => T.app
+set_option autoImplicit false
+variable {A : Type} {m n t u : T A} {B : Closed} {i : Nat} {k : Mark}
+
+def Atom (t : T A) := ∀ a b, t ≠ a ⬝ b
+
+theorem appTo (h : Red (m ⬝ n) t) (e : Atom t) : ∃ b, Red m (lam b) := by
+  generalize eq : m ⬝ n = p at h
+  induction h generalizing m n with
+  | refl => exact (e _ _ eq.symm).elim
+  | step a _ ih =>
+    cases eq
+    cases a with
+    | root => exact ⟨_,.refl⟩
+    | app f g =>
+      obtain ⟨_,r⟩ := ih e rfl
+      exact ⟨_,.step f r⟩
+
+theorem must (a : Stack m (i+1) u) (h : Red u t) (e : Atom t) :
+    ∃ b, Red m (lam b) := by
+  induction i generalizing u t with
+  | zero =>
+    cases a with
+    | push p => cases p; exact appTo h e
+  | succ i ih =>
+    cases a with
+    | push p =>
+      obtain ⟨_,r⟩ := appTo h e
+      exact ih p r (by intro _ _ f; cases f)
+
+theorem charge (cold : ¬ Shows (B ⬝ B))
+    (a : Stack m (i+1) u) (h : Red u t) (e : Atom t)
+    (s : A → Closed) (bill : Beta (sub s m) (B ⬝ B)) : False := by
+  obtain ⟨_,r⟩ := must a h e
+  apply cold
+  exact transfer ((Access.betaSub s r.sound).symm.trans bill) ⟨_,.refl⟩
+
+def SafeSpine (k : Mark) (m : T A) :=
+  ∀ L N i, Stack (L ⬝ N) i m → Safe k L N
+
+theorem headOK (h : WeakHead.Head m n) (e : SafeSpine k m) : Free k m n := by
+  induction h with
+  | root => exact .root (e _ _ _ .nil) (.self _ _) (.self _ _)
+  | left _ ih => exact .app (ih (fun l a i s => e l a (i+1) (.push s))) (.self _ _)
+
+theorem stripHead (p : WeakHead.Path m t)
+    (s : ∀ u, Red u t → SafeSpine k u) : Path k 0 m t := by
+  induction p with
+  | refl => exact .done
+  | step g r ih =>
+    exact .zero (headOK g (s _ (.step g.par r.red))) (ih s)
+
+theorem closed (cold : ¬ Shows (B ⬝ B)) {X : Closed} {b : T (Option Empty)}
+    (p : WeakHead.Path X (lam b)) : Path ⟨B,B⟩ 0 X (lam b) := by
+  apply stripHead p
+  intro u r L N i a s l w
+  cases i with
+  | succ => exact charge cold a r (by intro _ _ f; cases f) s (.app l w)
+  | zero =>
+    cases a
+    exact cold (transfer ((Access.betaSub s r.sound).symm.trans (.app l w)) ⟨_,.refl⟩)
+
+theorem body (h : normal B = true) (cold : ¬ Shows (B ⬝ B))
+    {X : T (Option Empty)} (r : Red X (var none)) :
+    Path ⟨B,B⟩ 0 X (var none) := by
+  obtain ⟨_,p,z⟩ := WeakHead.factor r
+  cases z
+  apply stripHead p
+  intro u f L N i a s l w
+  cases i with
+  | succ => exact charge cold a f (by intro _ _ e; cases e) s (.app l w)
+  | zero =>
+    cases a
+    have q : s = plug (s none) := by
+      funext x
+      cases x with
+      | none => rfl
+      | some x => cases x
+    have bill : Beta (s none) (B ⬝ B) :=
+      (Access.betaSub s f.sound).symm.trans (.app l w)
+    exact Access.terminal (S := s none) h cold (q ▸ l) (q ▸ w) f .var (.inl bill)
+
+theorem close {p q : T (Option A)} (a : Path k 0 p q) :
+    Path k 0 (lam p) (lam q) := by
+  generalize e : 0 = i at a
+  induction a with
+  | done => exact .done
+  | pay => cases e
+  | zero a _ ih => exact .zero (.lam a) (ih e)
+
+theorem aliasZero (h : normal B = true) (cold : ¬ Shows (B ⬝ B))
+    {X : Closed} (e : Beta X ident) : Path ⟨B,B⟩ 0 X ident := by
+  obtain ⟨_,r,a⟩ := churchRosser.mp e
+  rw [Rigid.eq (rigidLam (rigidSpine none 0)) a] at r
+  obtain ⟨_,p,z⟩ := WeakHead.factor r
+  cases z with
+  | lam k => exact (closed cold p).add (close (body h cold k))
+
+#print axioms aliasZero
+end PaidMarker.Alias
+
+```

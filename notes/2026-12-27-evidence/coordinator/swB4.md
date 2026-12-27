@@ -1,0 +1,11 @@
+### S26-2040/C0-B4 · A comparison with certified open parameters
+
+[Previous obstruction](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/2d6fe3160a8816a06a16f183d0a870122a509a89/notes/resolution/ordered-histories.md) · [review cycle](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8106682886) · [Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`.
+
+**Question.** In the single weighted list, retain the finite key exclusion, the same deliveries and the pointwise comparison except inside designated closed subterms of U. Replacing those subterms by fresh parameters must have a finite open proof of arbitrarily many enclosing fields, via a finite system of open unfoldings with parameter updates. No exception elsewhere. In particular the trial need not compare marks later produced inside a pending argument satisfying the open test. This changes hypothesis 2 of ordered histories. The separate parameter and generator question uses a different operator.
+
+**First tests.** Try to move a deficient node into the observed binder of an uninterrupted old reading, including uses as an operator before the observed state. Check the original hidden-state example, then a state needed to generate a right operand or a controller on the way. A positive result needs separation at K and coverage at every inequivalent key on this one rule. An explicit outside family with proof of inequivalence or a precise failure in the transfer is also decisive. Failure of one certificate alone is inconclusive.
+
+C0 takes preservation of the observation. A separate read-only falsifier takes coverage and an independent reviewer takes the transfer through the grid. Three disjoint local scratch areas, no branch or repository path. Exclude all other owner claims, shared records, census, CI, formal sources, integration and publication. Use direct controls and targeted Lean stdin on the pinned tree. Stop on a decisive result or five inconclusive variants overall, giving the obstruction at release.
+
+[Original issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8106807185)

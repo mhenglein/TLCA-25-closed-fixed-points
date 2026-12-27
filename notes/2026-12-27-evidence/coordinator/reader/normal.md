@@ -1,0 +1,43 @@
+# Adaptive readers can inspect the whole current prefix
+
+27 December 2026. S26-2040/C0. Ordinary proof. Base 2d6fe3160a8816a06a16f183d0a870122a509a89. Standard beta on finite trees under binders. Number edges from the root, including lambdas. Print bound occurrences as de Bruijn indices. A zero is a term with no abstraction reduct.
+
+## 1. Game and conclusion
+
+Fix closed G with G z a zero at a free variable z. Suppose, **for a necessary condition**, that G has a finite number of closed fixed classes greater than one. There is an integer p≥1 and a closed fixed zero A for the following result. For any n≥1, any expression E convertible to G^n z, and any function h from natural numbers to natural numbers, put
+
+    d = floor((n−1)/p),             N = 2^d.
+
+There are N actual reducts of E on which any one reader as follows succeeds on at most one entry, counting with multiplicity. For each of these expressions the reader initially receives **the same entire closed tree**, the same exact closed filler, G and n. It may even be told the full list and all the possible hidden groups. It is not told which group is open. At depth j it may inspect the entire actual open tree through depth h(j), as well as the current node. It can remember all previous information, use arbitrary computation and arbitrary fixed side information common to the entries. At an application it commits to one child, at a binder it enters the body. Stopping at the free z is success. It cannot change a choice once made. Equivalently require a fixed upper bound on the depth of any address inspected in the open tree at step j, known before the family of reducts is constructed. The bound can increase arbitrarily fast with j. A strategy may read far outside the chosen branch.
+
+Each expression has free z and no other free name. Filling all z sites by the exact given filler recovers the closed tree literally. The filler is a reduct of A, as far down a desired cone of A as specified beforehand. The construction permits the starting expression E and h to depend on n. Reduce E to an actual reduct of G^n z first if necessary. Under the finite nonunique hypothesis the N entries are pairwise distinct, since their nonempty sets of free z positions are disjoint.
+
+Consequently any fixed law of reader choices has infimum success probability at most 1/N. This necessary condition alone does not address a singleton preserving the open input. Section 4 gives a sufficient criterion that includes that possibility. The law can be a mixture of rules, even with no common h, if their individual finite bounds are random variables. Given ε>0 choose a deterministic h with chance at most ε/2^(j+1) of violating its bound at j. Truncate the exceptions and then let ε tend to zero in the estimate of the infimum. This last assertion is for a law chosen before the actual hidden instance, not a random bound based on the received filled tree.
+
+## 2. Inputs from the earlier work
+
+No power loses its argument, by substituting the two different solutions. Each G^k z is a zero as substitution of zeros cannot cross their boundary. By C002 there is no variable head reduct of G z under the finite count hypothesis. Thus G z has no weak head normal form. By notes/finite-sites.md §4, in **every** cone of G z and for every finite D, one can make every free z deeper than D, even counting only application edges. Otherwise the bounded-depth infinitude test would apply. Only this one-application case of that result is needed here. The same property holds in every cone of G^k z for k≥1. Project a reduction through the innermost G z sites and advance each surviving site independently. An open reduct of G z inserted under a binder has none of the local names. For other beta presentations use confluence.
+
+Use two distinct closed normal labels with equal U values, which exist by the finite count. Use the Q and U of notes/resolution/root-cover.md. These two calls, including their successors, are zeros, by cutting at a hypothetical abstraction as in the fixed-word proof. Let A be a common representative. By the disjoint-history calculation in notes/background-calls.md §1 there is an open M(x,y) with
+
+    M(x,A) =β G^p x,      M(A,x) =β G^p x.
+
+The two marked families in the common endpoint have no nesting, since their labels and all other proper subterms are normal. In particular M(A,A) =β A. We make no such two-equation inference by editing arbitrary nonnormal labels.
+
+## 3. Force an early choice, then hide the input
+
+Iterate M in a full binary tree of depth d with N different variables at its logical leaves. Each variable may occur many times after copying, but keep the name of its logical leaf. Replace the selected variable by G^k z with k=n−dp≥1, all others by A. This gives G^n z up to open beta in each of the N readings. This time put the spare power at the bottom, not the top. That choice provides an input to bury **after** aligning the exteriors.
+
+Join each reading to E. Project the steps on the initial template arm through the inserted zeros. By finite confluence bring the N exteriors to a common open H and replay these reductions on the actual readings, carrying the separate fillings. This is the alignment calculation of notes/zero-tests.md §1 or RouteTest.align. Every H site belongs to one logical leaf i. In reading i its filling is some reduct B(z) of G^k z. In each other reading it is a reduct of A. All steps to this point give actual reducts of E. There is no z in H itself. No logical leaf can have lost all its sites.
+
+Let a be the maximum depth of any site in H. Take D larger than a and every h(j) for 0≤j≤a. At one particular site join the inactive closed fillings, the specialization B(A), and a prescribed descendant of A. This works since B(A)=βA. Project the B(A) arm back to B(z), using A zero. This leaves an open B'(z) with each z restored by a possibly different reduct of A to give the closed join. Now advance B'(z) until every z is below depth D. Replay this on the closed side at the independent restored copies. Both give actual continuations. Repeat independently at every site. Join all the remaining closed fillers at z positions, across all sites, and the prescribed descendant of A to a single literal C. Advance just the closed copies to C.
+
+In the resulting closed tree, reading i opens precisely the sites of C just produced for i, to the free letter z. For each reading its own sites are open and its other fillings follow the closed continuations. These are actual reducts of E because each continuation is within one of the previously disjoint fillings. If N=1 one can use B(A) alone on the closed side together with a chosen descendant of A. Occurrences of C from other sources can be ignored.
+
+The N open trees now agree through depth D. Every reader makes the same choices until reaching a site of H, or stopping without success. From the first site all successful paths are in the one reading owning the site. Inspecting all other sites afterwards cannot alter that commitment. There is no timing claim. Advance as far as necessary for a particular h.
+
+## 4. Sufficient condition without assuming two solutions in advance
+
+If some power loses its argument the probability cannot stay positive on every reduct after a chosen prefix. Otherwise, when G z has no weak head normal form, failure of the arbitrarily-deep property in §2 already implies infinitude by finite sites. The proof of §§2–3 then needs only a collision on the normal U labels. If there is none, those labels give infinitely many solutions. This also handles a putative singleton with nonconstant open powers. With G z variable-headed use the published variable-head case C002 directly. Thus for G z a zero, subexponential positive success as in §1 for readers **without additional closed input** implies infinitely many closed fixed classes, with no second solution assumed. Use laws and prefix bounds on the open terms alone for this sufficient criterion. If the reader expects the filled tree, require the same lower bound for all the admissible filled instances, including the ones constructed in §3.
+
+Both N=1 and k=1 are allowed. A bound h may be different at every exponent. The argument does not grant h depending on an unbounded inspection of the particular instance. In particular the reader cannot first ask for its size and then examine the whole open expression. The distinction from notes/zero-tests.md is that the reader sees growing portions of the actual open input, not just the filled tree. Those observations can by themselves locate free z in some operators where no single fixed word works.

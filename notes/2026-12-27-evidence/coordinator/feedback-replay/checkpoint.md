@@ -1,0 +1,2 @@
+# Feedback audit
+Does a bound only at K force infinitely many feedback keys for the stated selectors? First test whether a β-alias of I can hide a compulsory charged step under its binder. Check head access and stream recovery against arbitrary raw tags. Then check the price descent at K, the slow witness at its actual key, closure and avoidance for both feedback operators including zero inputs. Read back Bridge and run bounded controls. List and installation properties remain hypotheses.

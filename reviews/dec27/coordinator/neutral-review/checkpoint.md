@@ -1,0 +1,2 @@
+# Neutral command audit
+Does a charged redex on the weak head route to v [c,X] or h c X force c or X to supply P on a finite closed stack, and are both excluded at the indicated actual keys? First try v ignoring everything and returning P, or calling the same packet at multiple selectors. Keep the final operand unsupplied and test the open fifth-argument obstruction. Check two fillings, pre/post-binder paths, tester arities and row hypotheses. Then check Lean declarations and finite controls separately. No coverage inference.

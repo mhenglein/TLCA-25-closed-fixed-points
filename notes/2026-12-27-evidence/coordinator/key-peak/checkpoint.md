@@ -1,0 +1,2 @@
+# Key crossing review
+Can one arbitrary source join both crossed normalizable keys below n+1 on the two key arms? First try a common reduct-source at level zero with a reducible, initially unsupplied argument. Check factorization at both partial spines, paid induction under binders, costs matched in parallel, and a literal upper schedule. Replay the assigned Lean and Python controls. No list transfer or counting work.

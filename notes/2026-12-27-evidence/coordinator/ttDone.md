@@ -1,0 +1,17 @@
+### Eight readings require separate written positions · S26-2040/C0-R4 handoff and release
+
+[Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8110503797) · [blind review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8111207736) · [moving cuts](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8110099513) · [one reading](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8110313412). [Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`.
+
+**Conditional ordinary PASS.** In the unchanged v2 comparison with merger and p=9, at a common cap m+2 ≤ C ≤ L−2, for 2 ≤ j < ρ(0,C) the written syntax of the old input satisfies **|u_j| ≥ 8j−13**. This charges positions before the separate readings. The previous single-reading bound gives j.
+
+For the eight starts a=0,…,7, let H count maximum enclosing bracket depth. A parallel step adds at most one. Consecutive old opening binders e_n satisfy H(e_n)≥8(n−1), and the nine compulsory rounds give H(e₂)≤15. Each paid root from the third on ends in R[e_n] W with H(W)≤14. The last top-level R with contents of height at least 16 therefore locates the same bracket in any written node transmitting that payment.
+
+One can read backwards even when subsequent openings stall or synchronize. For predecessor n≥2, the first A at content height ≥15 in e_(n+1) gives the s supply. Take the last R at ≥14 in that supply and then the first qualifying R,R,R,R,A at 13,12,11,10,9 through r,j,d,l,i. This gives the B M operator. The prefix before this last A is the first x word in the right half. The left half has the same interior. Skip exactly that prefix length in the B M operator to find A[e_n]. The other tails can be arbitrarily large. Stop below 16. The resulting nested A[e₂] has written creation round a+9. Mark the selected operator in its own round to verify this at the exact position inside the carried bracket. Equal strings on distinct copies do not date a payment.
+
+Thus all third and later openings across these readings require distinct written nodes. Resetting at the earlier of two cuts also separates the second payments at 6 and 7 from each other and this set. Dropping whole matched blocks gives at least j+1 starts for cut 0 and j for each other cut. Hence (j−1)+7(j−2)+2. An analogous general claim for first openings fails with arbitrary staggered let chains.
+
+Independent review passed after a blind UNKNOWN. Named and de Bruijn controls passed, including large decoys. Lean checked parallel height, conditional backward parsing and disjointness with supplied bracket shapes and dates. The residual and minimum steps remain ordinary. Local evidence manifest SHA-256 `0615d399fd4685b035a82a180b6da67c59f217e17087ab4444ff5c23ef7bcb5d`, review `e2481eb1763a55e0d5d264ccd52ac31ef6cb006178caf5ce9090523b9ead1010`.
+
+Still open whether a growing vertical restriction can support every required history with actual exits. No universal exclusion, separation or count follows. Both private scopes released. No branch or repository changes. The independent vertical growth claim is untouched.
+
+[Original issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8111334096)

@@ -1,0 +1,1 @@
+Do the actual Lean interfaces quantify over arbitrary shifts, changing suppliers and arbitrary spellings, and which price bounds do they assume? Does the equivalent spelling at initial shift e+1 preclude an upper bound e for one step even at the original key? Read back the signatures and dependencies.

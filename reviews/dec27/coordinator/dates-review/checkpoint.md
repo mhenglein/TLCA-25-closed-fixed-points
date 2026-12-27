@@ -1,0 +1,3 @@
+# R4 dates-review | 27 December 2026
+
+Can one endpoint host transmit top-level paid start marks for two of the specified eight readings, especially if one earlier history occurs inside another? Reconstruct the invariant from the ordered residual rules, attacking first the case of one copied host at two different times. Check the real B,D dependencies, arbitrary intervening work and the passage to the capped count in u_j before evaluation. Record a blind assessment before opening any supplied proof or controls. Then check their claims and a negative control independently. Do not infer minimization or global separation from a finite test.

@@ -1,0 +1,2 @@
+# Shifted stream review
+Can a shifted stream in the shared terminal force a slope larger than any uniform left bound on the stock, including all switches and equivalent spellings? Try projecting the nth coordinate while performing early work under the generator and charging the right advance. Check stack lengths, two supplies, transfer to fixed terminal, restart after every switch, shifts and directed slope comparisons. Audit Lean and finite controls separately. Treat list, tester and installation facts solely as hypotheses.

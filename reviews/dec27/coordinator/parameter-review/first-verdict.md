@@ -1,0 +1,6 @@
+Sun Dec 27 08:03:51 UTC 2026
+# Blind first verdict
+
+Local PASS for a surviving occurrence of a neutral insertion. Each visible z T_c sits under a rigid free head and cannot itself fire or produce a lambda under substitution for other variables. Parallel exterior work can copy or erase the entire occurrence. Reflecting an observed first child at a surviving z therefore gives a reduct of T_c at no greater local budget. Unconditional persistence fails already at (λu.I)(z T_c), and a second substitution z := z T_b changes the first operand in z T_c to T_b. Neither test alone refutes a marked invariant. The off-key step seems plausible only if the two displayed links are literal on the same installed programs and the closed versus open correspondence uses actual abstraction outputs.
+
+PENDING on merger at every computable padding. A script chosen after observing its own threshold would not suffice without uniform timing or a self-index construction. PENDING on arbitrary reset trees. Two closed examples do not alone imply an identity with arbitrary neutral data. Need a reason that the closed probes force a common head choice with a uniform finite reduction or an actual restriction on all leaf values. No report, private Lean inputs or peer conclusions consulted.

@@ -1,0 +1,4 @@
+Sun Dec 27 04:34:04 UTC 2026
+# C0/power-review | Blind checkpoint
+
+For closed G with normal closed Q and Q I →* G, does one form power or the stated cofinal call avoidance force erasure or β-injectivity of λs.U(s) for all closed terms? Also check the weaker normal-pair conclusion. Route: cut each history separately above its largest age, locate the opposite calls in the cut expression, lift reductions through both readings, test nesting and boundary overlap, then deduce open erasure or separate actual solutions. Check whether a positive form power gives an adequate obstacle to literal calls and whether arbitrary closed payloads can hide them. First falsifier: place one call inside an opposite tag under a binder, reduce after a cut creates a new application, and see if cleaning one arm can erase the other's trace without erasing z. Remove any implicit nonnesting or normality assumption. Only the statement and pinned inputs consulted so far.

@@ -1,0 +1,7 @@
+# Control correction and review
+
+27 December 2026. C0 on 2d6fe3160a8816a06a16f183d0a870122a509a89. Supersedes only the first printed label in controls.py and controls.log. The reviewed inputs are retained intact with their SHA256. The text of the theorem and report is unchanged.
+
+R4 found the original 32 reductions correctly stop at P as described in §5, one operator-only step after the last whole contraction. Hence the print label calling P a last-whole endpoint there is wrong. The actual last whole step ends at (I B) B. The reviewer's separate clip_check.py stops the original calculation at that exact term and rejects the extra step. I replayed both sets of checks and added clip.py (run python3.12 -B clip.py here) with the innermost wrapper changed to λz.B z. Now P itself is the literal clip endpoint. All 32 of these clips and the 32 controls missing the final outer supply pass their expected comparisons.
+
+Both manifests of R4 and the original SHA256 verified. R4 confirmed the ordinary bound at the old marker under the stated assumptions, and separately checked in Lean a counterexample to the free-finish requirement. In [P,P] →* [P,Hⁿ P] marking the first coordinate costs at most c(P)+2, whereas reaching the full endpoint costs at least n on the second coordinate. The extra theorem and the corrected clips are in the separate target-replay folder. All review paths released. No code change to the live installation.

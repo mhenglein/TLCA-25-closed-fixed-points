@@ -1,0 +1,13 @@
+# Minimum disagreement costs at many depth limits
+
+Question. Can a single low competing reading mask every minimum along the right restrictions? First try an idle right path, then test whether the same chosen opening can be paid by the same unduplicated selection at many depths. Route: vary the cap on all x readings with a first visible disagreement. The reviewed one-field deferral gives the first one. Use the actual matched prefix to get strictly earlier disagreements as the cap increases. Bound by the real index many more distinct levels than tuples of nine written selections. Use their mutually different positions to show disjoint copies of a selected source redex are required simultaneously. Try to break that last implication with a shared external supplier or erased copy. A growth bound on those actual duplications would obstruct separation failure. It is not assumed. Check arithmetic in Lean and test the marked recombination argument independently. A finite example still needs full separation and coverage. No new gate.
+
+## Narrower exclusion test after the stationary review
+For the earliest visible S, is the actual cost paid inside u_j visible as j distinct last large R brackets? If two can share a host word, try making the right B body-root cost arbitrarily large. Check the exact r and s supplies and earlier labels, then the numerical exclusion for a stationary projected input. This is the q=0 part of the minimizing question. Verify suffix decoding, distinct-host count and window size in Lean. Keep the two independent reviews separate. A positive result still allows growing nonstationary inputs.
+
+## Provenance check
+Does concatenation or fan duplication let the marked heavy R lack a host? Model one fresh letter at a time. At each subsequent step no new directly marked top-level R can occur, since the letter is already enclosed. Check the word closure under arbitrary concatenation, letter insertion without direct mark, duplication and erasure. Prove the origin required in Marker.size. Include the separate cumulative list-growth implication in the same input.
+
+## Operational closure after the independent review
+
+Can ordinary reduction under a lambda, insertion or a crossing projection manufacture a marked top-level R after the written firing already enclosed the fresh letter? Use de Bruijn beta, track the top-level letter bit and projected R words on all nodes. Check preservation under arbitrary lift, substitution, prefixes and contextual beta, for the same fixed host list. Model actual charges as free parameters for new R tokens. This is the intermediate delivery to Origin.count, leaving residual commutation and the application-specific protected boundaries ordinary.

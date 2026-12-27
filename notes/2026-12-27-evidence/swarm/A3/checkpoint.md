@@ -1,0 +1,8 @@
+# A3 · S26-2040 · #149 · private checkpoint
+Base 779e9762f19ac47d5ebc4315a6453ad8c396325a. LA checkpoint SHA256 9afe4d3b49fc0337ead091dcedc66678abc93a30f542c36fbeb3c195bb5c645b.
+
+Question. Given v =β λy.G(v,y), G root-active openly in v,y with no other free names, can finite total count ≥2 descend to one binder-free open root-active body?
+Route. Work at fresh y, test reabstraction on every solution by β, track reuse under copied calls and changing arguments, then test closing y. It suffices to send every target solution into the source with finite fibres, hitting two source classes. A uniform one-binder step preserving the remaining prefix would iterate by prefix length.
+First falsification. Check the erasure-counts pair against every closed probe and test a shared y in both branches. Remove the premise that closed tests recover open differences, or exhibit the precise obstruction. No η, no chosen-family upper bound. Stop at decisive evidence or five failed attempts.
+
+First assessment before other verdicts. The printed erasure-counts body exposes a permanent W application, so does not by itself refute the restricted test. Try T = (λx a.x x a)(λx a.x x a) and a nonconstant closed-input-constant idempotent A absorbing T from simultaneous-idempotents §1. Then E = T ∘ A is idempotent. Test E(v((v y)(v y))) by subidempotents V with V Δ V = V for Δ = λx.x x, checking E Δ E needs y. Lean question. Does every reduct of T w retain a reduct of w as last argument with operator reducible to an abstraction? This is the root-activity and retention risk in the adaptation. Only a narrow scratch check.

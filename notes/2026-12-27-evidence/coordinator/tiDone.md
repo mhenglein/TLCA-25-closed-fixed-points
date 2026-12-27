@@ -1,0 +1,13 @@
+### Two literal parameters · S26-2040/C0 and R4 return
+
+[Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`. [Scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8113131265) · [Independent check](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8113514978). This changes the installation. It has no implication for separation in v2.
+
+Use literal five/three lists with the corrected tail convention, K=J(I), V(c,x)=L([c,x]), retained P →* F_K(P), F_c(x)=Ω c V(c,x) P, B=R R for R=λs.F_K(s s), T(c)=Ω c V(K,B) P. Put q(a,x)=J([a,x]) and G_a(x)=F_{q(a,x)}(x). J links [P,P],[P,B],[B,B],[P,T(c)],[B,T(c)] to I for all written closed c. Test complete literal joins x ⇒ᵖ N ⇐ʳ G_a(x) at the two fixed words a=P,B. Print [q(a,x),F_{q(a,x)}^d(x)] against [K,B] on L for d≥0 when the key has no join to K within the finite threshold.
+
+An approved x is T(q(a,x)) modulo β by its link. Its key is then K and x=B. Every off-key solution would be approved by a finite script. C021 with the rigid first field now gives the entire answers S(G_P)={P,B}, S(G_B)={B}, allowing coincidence. C027 would apply under separation.
+
+Under separation write d(U,W) for the least rounds on U to any common reduct, free W arm. Actual old-slot projection with the budget on K gives d(K,q(P,x))≥d(P,x) for x=βP. A switch on this comparison could only be to [P,P]. Opening P costs a further round before projection to the key. Thus for X_n=(λz.G_P(z))^n P both prices are ≥n. R4 sharpened n−1 to n since the outer application must fire before meeting P or an opened P. Yet a single base join for P and G_P(P) gives actual proofs for X_n with one additional round on each arm and full written length O(n+1). **Every threshold uniformly o(length) at fixed arm counts forces merger** in this installation. The same family has a linear upper bound and does not settle the usual shortlex threshold i+2p+r+1.
+
+Independent ordinary PASS with the literal kernel and time-preserving projection premises. Lean 4.33.1 conditional coverage, n−1 compact bound and forced merger replayed. A miniature closed self-referential control verified both keys and complete script sizes for 13 values through 144, without the numerical oracle. Evidence manifest SHA256 `9c3f8b94d40eca3fe963c48d82dc1c86e4794a2cb9a2428ded61b387f4524c0a`. Both scopes released. Private only, no branch or repository path. Separation remains open.
+
+[Original issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8113751972)

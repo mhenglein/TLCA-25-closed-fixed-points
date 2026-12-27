@@ -1,0 +1,375 @@
+# certified-grid.lean
+
+Historical Lean input for hourly/20261227-0728/central. See [scope and replay](../../../../README.md#lean-inputs). This may be a fragment or a failed attempt.
+
+```lean
+import FrontierResearch
+namespace Link
+open FrontierResearch
+-- The first coordinate binds ordinary variables. The second binds local marks.
+-- Each box carries its event number, a live flag, and references to exterior boxes.
+inductive D : Type → Type → Type 1 where
+  | var {A B : Type} : A → D A B
+  | lam {A B : Type} : D (Option A) B → D A B
+  | app {A B : Type} : D A B → D A B → D A B
+  | tag {A B : Type} : B → D A B → D A B
+  | box {A B : Type} : Nat → Bool → List B → D A (Option B) → D A B
+open D
+variable {A B C E H K : Type}
+
+def drop {A B : Type} : D A B → T A
+  | var i => T.var i
+  | lam t => T.lam (drop t)
+  | app t u => T.app (drop t) (drop u)
+  | tag _ t | box _ _ _ t => drop t
+
+def rn {A B C E : Type} (f : A → C) (g : B → E) : D A B → D C E
+  | var i => var (f i)
+  | lam t => lam (rn (Option.map f) g t)
+  | app t u => app (rn f g t) (rn f g u)
+  | tag i t => tag (g i) (rn f g t)
+  | box j v l t => box j v (l.map g) (rn f (Option.map g) t)
+
+def inc (f : A → D C E) : Option A → D (Option C) E
+  | none => var none
+  | some i => rn some id (f i)
+def wk (f : A → D C E) (i : A) := rn id some (f i)
+
+def ps {A B C E : Type} (f : A → D C E) (g : B → E) : D A B → D C E
+  | var i => f i
+  | lam t => lam (ps (inc f) g t)
+  | app t u => app (ps f g t) (ps f g u)
+  | tag i t => tag (g i) (ps f g t)
+  | box j v l t => box j v (l.map g) (ps (wk f) (Option.map g) t)
+
+def give (u : D A B) : Option A → D A B
+  | none => u
+  | some i => var i
+
+theorem rn_rn (x : D A B) (f : A → C) (g : B → E) (k : C → H) (h : E → K) :
+    rn k h (rn f g x) = rn (k ∘ f) (h ∘ g) x := by
+  induction x generalizing C E H K with
+  | var => rfl
+  | tag _ _ ih => simp only [rn,ih,Function.comp_apply]
+  | app _ _ l r => simp only [rn,l,r]
+  | lam _ ih =>
+    simp only [rn,ih]
+    congr 2
+    funext i;cases i <;> rfl
+  | box _ _ _ _ ih =>
+    simp only [rn,ih,List.map_map]
+    congr 2
+    funext i;cases i <;> rfl
+
+theorem ps_rn (x : D A B) (f : A → C) (g : B → E) (k : C → D H K) (h : E → K) :
+    ps k h (rn f g x) = ps (k ∘ f) (h ∘ g) x := by
+  induction x generalizing C E H K with
+  | var => rfl
+  | tag _ _ ih => simp only [rn,ps,ih,Function.comp_apply]
+  | app _ _ l r => simp only [rn,ps,l,r]
+  | lam _ ih =>
+    simp only [rn,ps,ih]
+    congr 2
+    funext i;cases i <;> rfl
+  | box _ _ _ _ ih =>
+    simp only [rn,ps,ih,List.map_map]
+    congr 2
+    funext i;cases i <;> rfl
+
+theorem rn_ps (x : D A B) (f : A → D C E) (g : B → E) (k : C → H) (h : E → K) :
+    rn k h (ps f g x) = ps (rn k h ∘ f) (h ∘ g) x := by
+  induction x generalizing C E H K with
+  | var => rfl
+  | tag _ _ ih => simp only [rn,ps,ih,Function.comp_apply]
+  | app _ _ l r => simp only [rn,ps,l,r]
+  | lam _ ih =>
+    simp only [rn,ps,ih]
+    congr 2
+    funext i;cases i with
+    | none => rfl
+    | some => simp only [Function.comp_apply,inc,rn_rn];rfl
+  | box _ _ _ _ ih =>
+    simp only [rn,ps,ih,List.map_map]
+    congr 2
+    · funext i;simp only [Function.comp_apply,wk,rn_rn];rfl
+    · funext i;cases i <;> rfl
+
+theorem ps_ps (x : D A B) (f : A → D C E) (g : B → E) (k : C → D H K) (h : E → K) :
+    ps k h (ps f g x) = ps (ps k h ∘ f) (h ∘ g) x := by
+  induction x generalizing C E H K with
+  | var => rfl
+  | tag _ _ ih => simp only [ps,ih,Function.comp_apply]
+  | app _ _ l r => simp only [ps,l,r]
+  | lam _ ih =>
+    simp only [ps,ih]
+    congr 2
+    funext i;cases i with
+    | none => rfl
+    | some => simp only [Function.comp_apply,inc,ps_rn,rn_ps];rfl
+  | box _ _ _ _ ih =>
+    simp only [ps,ih,List.map_map]
+    congr 2
+    · funext i;simp only [Function.comp_apply,wk,ps_rn,rn_ps];rfl
+    · funext i;cases i <;> rfl
+
+theorem oid : (Option.map id : Option A → Option A) = id := by
+  funext i;cases i <;> rfl
+
+theorem pid (x : D A B) : ps var id x = x := by
+  induction x with
+  | var => rfl
+  | tag _ _ ih => simp [ps,ih]
+  | app _ _ l r => simp [ps,l,r]
+  | @lam A B _ ih =>
+    have e : inc (var (A:=A) (B:=B)) = var := by funext i;cases i <;> rfl
+    simp [ps,e,ih]
+  | @box A B _ _ _ _ ih =>
+    have e : wk (var (A:=A) (B:=B)) = var := by rfl
+    simp only [ps,e,oid,ih,List.map_id]
+
+theorem subst (z : D (Option A) B) (u : D A B) (f : A → D C E) (g : B → E) :
+    ps f g (ps (give u) id z) = ps (give (ps f g u)) id (ps (inc f) g z) := by
+  rw [ps_ps,ps_ps]
+  congr 1
+  funext i; cases i with
+  | none => rfl
+  | some i =>
+    simp only [Function.comp_apply,inc,give,ps_rn]
+    exact (pid (f i)).symm
+
+theorem rename (z : D (Option A) B) (u : D A B) (f : A → C) (g : B → E) :
+    rn f g (ps (give u) id z) = ps (give (rn f g u)) id (rn (Option.map f) g z) := by
+  rw [rn_ps,ps_rn]
+  congr 1
+  funext i; cases i <;> rfl
+
+theorem dropRn (x : D A B) (f : A → C) (g : B → E) :
+    drop (rn f g x) = ren f (drop x) := by
+  induction x generalizing C E <;> simp only [rn,drop,ren, *]
+
+theorem trivialRen (x : T A) : ren id x = x := by
+  induction x <;> simp [ren, *]
+
+theorem dropPs (x : D A B) (f : A → D C E) (g : B → E) :
+    drop (ps f g x) = sub (drop ∘ f) (drop x) := by
+  induction x generalizing C E with
+  | var => rfl
+  | tag _ _ ih => exact ih _ _
+  | app _ _ l r => simp only [ps,drop,sub,l,r]
+  | lam _ ih =>
+    simp only [ps,drop,sub,ih]
+    congr 2
+    funext a
+    cases a with
+    | none => rfl
+    | some a => simp only [Function.comp_apply,inc,dropRn];rfl
+  | box _ _ _ _ ih =>
+    simp only [ps,drop,ih]
+    congr 1
+    funext a
+    simp only [Function.comp_apply,wk,dropRn,trivialRen]
+
+inductive Hit : {A B : Type} → D A B → D A B → D A B → Prop
+ | fire {A B : Type} (b : D (Option A) B) (n : D A B) :
+     Hit (lam b) n (ps (give n) id b)
+ | relay {A B : Type} {m n o : D A B} (b : B) : Hit m (tag b n) o →
+     Hit (tag b m) n (tag b o)
+ | cross {A B : Type} {m o : D A (Option B)} {n : D A B}
+     (i : Nat) (live : Bool) (ref : List B) : Hit m (rn id some n) o →
+     Hit (box i live ref m) n (box i false ref o)
+
+variable {m n o u v x y : D A B}
+theorem Hit.plain (s : Hit m n o) :
+    ∃ b, drop m = T.lam b ∧ drop o = sub (plug (drop n)) b := by
+  induction s with
+  | fire b a =>
+    refine ⟨_,rfl,?_⟩
+    rw [dropPs]
+    congr 1
+    funext i;cases i <;> rfl
+  | relay _ _ ih => exact ih
+  | cross _ _ _ _ ih => simpa only [drop,dropRn,trivialRen] using ih
+
+theorem Hit.det (s : Hit m n o) (t : Hit m n u) : o=u := by
+  induction s with
+  | fire => cases t;rfl
+  | relay _ _ ih =>
+    cases t with
+    | relay _ h => rw [ih h]
+  | cross _ _ _ _ ih =>
+    cases t with
+    | cross _ _ _ h => rw [ih h]
+
+theorem Hit.rename (s : Hit m n o) (f : A → C) (g : B → E) :
+    Hit (rn f g m) (rn f g n) (rn f g o) := by
+  induction s generalizing C E with
+  | fire => rw [Link.rename];exact .fire ..
+  | relay _ _ ih => exact .relay _ (ih _ _)
+  | cross _ _ _ _ ih =>
+    simp only [rn]
+    apply Hit.cross
+    rw [rn_rn]
+    specialize ih f (Option.map g)
+    rw [rn_rn] at ih
+    exact ih
+
+theorem Hit.subst (s : Hit m n o) (f : A → D C E) (g : B → E) :
+    Hit (ps f g m) (ps f g n) (ps f g o) := by
+  induction s generalizing C E with
+  | fire => rw [Link.subst];exact .fire ..
+  | relay _ _ ih => exact .relay _ (ih _ _)
+  | cross _ _ _ _ ih =>
+    simp only [ps]
+    apply Hit.cross
+    rw [rn_ps]
+    specialize ih (wk f) (Option.map g)
+    rw [ps_rn] at ih
+    exact ih
+
+inductive Step : {A B : Type} → D A B → D A B → Prop
+ | atom {A B : Type} (a : A) : Step (var a : D A B) (var a)
+ | under {A B : Type} {f g : D (Option A) B} : Step f g → Step (lam f) (lam g)
+ | pair {A B : Type} {f g x y : D A B} : Step f g → Step x y → Step (app f x) (app g y)
+ | use {A B : Type} {f g : D A B} (b : B) : Step f g → Step (tag b f) (tag b g)
+ | region {A B : Type} {f g : D A (Option B)} (i : Nat) (l : Bool) (r : List B) :
+     Step f g → Step (box i l r f) (box i l r g)
+ | root {A B : Type} {f g x y a t : D A B} : Hit f x a → Step f g → Step x y → Hit g y t →
+     Step (app f x) t
+
+theorem Step.refl (m : D A B) : Step m m := by
+  induction m with
+  | var => exact .atom _
+  | lam _ ih => exact .under ih
+  | app _ _ l r => exact .pair l r
+  | tag _ _ ih => exact .use _ ih
+  | box _ _ _ _ ih => exact .region _ _ _ ih
+
+theorem Step.plain (s : Step m n) : Par (drop m) (drop n) := by
+  induction s with
+  | atom => exact .var _
+  | under _ ih => exact .lam ih
+  | pair _ _ l r => exact .app l r
+  | use _ _ ih | region _ _ _ _ ih => exact ih
+  | root a _ _ b l r =>
+    obtain ⟨w,ew,_⟩ := a.plain
+    obtain ⟨z,ez,o⟩ := b.plain
+    rw [ew,ez] at l
+    cases l with
+    | lam h => rw [drop,ew,o]; exact .root h r
+
+theorem Step.renamed (s : Step m n) (f : A → C) (g : B → E) :
+    Step (rn f g m) (rn f g n) := by
+  induction s generalizing C E with
+  | atom => exact .atom _
+  | under _ ih => exact .under (ih _ _)
+  | pair _ _ l r => exact .pair (l _ _) (r _ _)
+  | use _ _ ih => exact .use _ (ih _ _)
+  | region _ _ _ _ ih => exact .region _ _ _ (ih _ _)
+  | root a _ _ b l r => exact .root (a.rename f g) (l _ _) (r _ _) (b.rename f g)
+
+theorem Step.supplied (s : Step m n) {f k : A → D C E} (g : B → E)
+    (e : ∀ i, Step (f i) (k i)) : Step (ps f g m) (ps k g n) := by
+  induction s generalizing C E with
+  | atom => exact e _
+  | under _ ih =>
+    apply Step.under
+    apply ih
+    intro i;cases i with
+    | none => exact .atom _
+    | some i => exact (e i).renamed some id
+  | pair _ _ l r => exact .pair (l g e) (r g e)
+  | use _ _ ih => exact .use _ (ih g e)
+  | region _ _ _ _ ih =>
+    apply Step.region
+    apply ih
+    exact fun i => (e i).renamed id some
+  | root a _ _ b l r => exact .root (a.subst f g) (l g e) (r g e) (b.subst k g)
+
+theorem Hit.more (a : Hit m n o) (s : Step m u) (e : Step n v) :
+    ∃ t, Hit u v t ∧ Step o t := by
+  induction a with
+  | fire =>
+    cases s with
+    | under h =>
+      refine ⟨_, .fire _ _, h.supplied id ?_⟩
+      intro i;cases i with
+      | none => exact e
+      | some => exact .atom _
+  | relay i _ ih =>
+    cases s with
+    | use _ h =>
+      obtain ⟨_,k,p⟩ := ih h (.use i e)
+      exact ⟨_,.relay i k,.use i p⟩
+  | cross i l r _ ih =>
+    cases s with
+    | region _ _ _ h =>
+      obtain ⟨_,k,p⟩ := ih h (e.renamed id some)
+      exact ⟨_,.cross i l r k,.region i false r p⟩
+
+theorem Step.diamond (s : Step m n) (k : Step m o) : ∃ t, Step n t ∧ Step o t := by
+  induction s with
+  | atom => cases k;exact ⟨_,.atom _,.atom _⟩
+  | under _ ih =>
+    cases k with
+    | under t => obtain ⟨_,a,b⟩ := ih t;exact ⟨_,.under a,.under b⟩
+  | use i _ ih =>
+    cases k with
+    | use _ t => obtain ⟨_,a,b⟩ := ih t;exact ⟨_,.use i a,.use i b⟩
+  | region i l r _ ih =>
+    cases k with
+    | region _ _ _ t =>
+      obtain ⟨_,a,b⟩ := ih t
+      exact ⟨_,.region i l r a,.region i l r b⟩
+  | pair ls rs il ir =>
+    cases k with
+    | pair l r =>
+      obtain ⟨_,a,b⟩ := il l
+      obtain ⟨_,c,d⟩ := ir r
+      exact ⟨_,.pair a c,.pair b d⟩
+    | root e l r f =>
+      obtain ⟨_,a,b⟩ := il l
+      obtain ⟨_,c,d⟩ := ir r
+      obtain ⟨_,g,_⟩ := e.more ls rs
+      obtain ⟨_,z,t⟩ := f.more b d
+      exact ⟨_,.root g a c z,t⟩
+  | root e _ _ f il ir =>
+    cases k with
+    | pair l r =>
+      obtain ⟨_,a,b⟩ := il l
+      obtain ⟨_,c,d⟩ := ir r
+      obtain ⟨_,g,_⟩ := e.more l r
+      obtain ⟨_,z,t⟩ := f.more a c
+      exact ⟨_,t,.root g b d z⟩
+    | root _ l r g =>
+      obtain ⟨_,a,b⟩ := il l
+      obtain ⟨_,c,d⟩ := ir r
+      obtain ⟨_,z,t⟩ := f.more a c
+      obtain ⟨_,w,h⟩ := g.more b d
+      rw [w.det z] at h
+      exact ⟨_,t,h⟩
+
+inductive Path {A B : Type} : D A B → D A B → Prop
+ | refl (a : D A B) : Path a a
+ | cons {x y z : D A B} : Step x y → Path y z → Path x z
+
+theorem Path.cross (s : Path m n) (k : Step m o) : ∃ t, Step n t ∧ Path o t := by
+  induction s generalizing o with
+  | refl => exact ⟨_,k,.refl _⟩
+  | cons s _ ih =>
+    obtain ⟨_,a,b⟩ := s.diamond k
+    obtain ⟨_,p,q⟩ := ih a
+    exact ⟨_,p,.cons b q⟩
+theorem Path.grid (s : Path m n) (k : Path m o) : ∃ t, Path n t ∧ Path o t := by
+  induction s generalizing o with
+  | refl => exact ⟨_,k,.refl _⟩
+  | cons s _ ih =>
+    obtain ⟨_,a,b⟩ := k.cross s
+    obtain ⟨_,p,q⟩ := ih b
+    exact ⟨_,p,.cons a q⟩
+
+#print axioms Step.plain
+#print axioms Hit.more
+#print axioms Step.diamond
+#print axioms Path.grid
+
+```

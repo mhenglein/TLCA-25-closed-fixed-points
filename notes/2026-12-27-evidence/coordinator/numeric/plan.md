@@ -1,0 +1,5 @@
+# Which exact case did the large unary test miss?
+
+S26-2040/C0-B, comment 8106273346. Base 2d6fe3160a8816a06a16f183d0a870122a509a89. Local only. Inputs are v2 with fresh guard and C0/controller/probe-limit.py. Preserve all earlier files.
+
+Question. Is the value of the interrupted local seek test at fuel=0, lo=i=0 and reversed word 00 followed in forward order by the three encodings of I the first Boolean? Is its charge correct at genuinely positive prices too? The obstruction is the finite but impractical evaluation of mul (charge 17) zero, not a missing semidecision. Replace only the named closed arithmetic definitions by exact Scott computations. Check the critical arithmetical rewrite under binders on the project Red and independently compare matching constructor bodies. Test off-by-one and nonzero cases before relying on the shortcut. Stop at agreement or a decisive falsifier, using only private Lean stdin via the shared helper. No conclusion on separation or unrestricted controllers from finite tests.

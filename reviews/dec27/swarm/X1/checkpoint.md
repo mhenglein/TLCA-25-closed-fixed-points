@@ -1,0 +1,11 @@
+# X1 • S26-2040 • private checkpoint • 2026-12-26
+
+At 779e9762f19ac47d5ebc4315a6453ad8c396325a, suppose S(F) is covered by a finite list of closed representatives and X,Y are β-inequivalent closed fixed points. Does interpolation of two finite conversion proofs produce a single closed e with every e t fixed (all closed t) and at least two β-classes in its range?
+
+Route: expose a differing argument in the proof pair. Abstract it consistently through both sides and each redex, verify a common open conversion or supply pointwise conversions for *all* closed substitutions, then certify separate instances. Only then apply the β range property to contradict the finite cover.
+
+First falsification: use the literal selector λp.p X Y, testing a fresh looping p and tracking whether the fixedness steps need a head contraction of p. Test the fixed-point-combinator fallback against C022 and compare with C007. The premise to remove is that two specialized proofs lift to an input-independent conversion (or already provide a closed total producer). A finite list in the metatheory supplies neither. No η or observation quotient. Stop at a decisive obstruction or five failures. Read-only, X1 only.
+
+## First assessment before full plan / other verdicts
+
+Attempt 1. Selector λp.p X Y fails at Ω M on C022 (all fixed classes have a binder reduct) and C007 transform (all fixed classes are pairs). More sharply, take C022 escape E(t) with its last witness replaced by arbitrary t. Its fixedness replays by Head.taggedFixed at every t and distinct witnesses separate. For H = C007.transform C, use a single operand p of (λq.λk.k (q U U) (E(q w₀ w₁))) p. The two projections give the two genuine fixed pairs by finite β steps. The first field of H's output must be U, so a stuck p invalidates the join even though the second field always works. Removing the q-dependency of the first field repairs this example. The exact risk is cancellation of pair fields and a lift at arbitrary tags, to check by a short private Lean test. This refutes inference from the two specialized proofs to this interpolant, not the conditional existence claim. Constant first field leaves exactly the original fixedness obligation on arbitrary payloads.
