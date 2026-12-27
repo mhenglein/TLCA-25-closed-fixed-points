@@ -1,0 +1,1 @@
+Does the two-pass implication use just nine rows, assuming the forbidden path as given? Do compatible simultaneous readings survive the outer r without assuming a raw split already belongs to M? Check closure of the protected interval for either projected split, even with no transitivity, and read back the supplied signatures. No check of the §3 obstruction.

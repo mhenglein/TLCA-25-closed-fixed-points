@@ -1,0 +1,2 @@
+# Blind assessment
+Plausible for distinct β classes. Symmetry and simultaneous application let a single move combine arbitrarily many forward, reverse and common subterms. First test an opposite-polarity pair in one application with the same mark repeated, and see whether after β reduction or erasure a later row can consume the exposed mark. Purely disjoint abstract graph paths would not settle application compatibility. A countable family must work with one assignment of marks on every finite path. Verdict pending.

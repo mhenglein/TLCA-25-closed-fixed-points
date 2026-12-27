@@ -1,0 +1,2 @@
+# R2 | unit-witness
+Assume §2 only. Can a single unit value of W at observed identity inputs rule out an absorber at the indicated zero inputs? Reconstruct the normalization and entire fixed set on the true domain, test one-sided inverses and arbitrary observation fibres, then verify the composition specialization, consequences and word-separation quantifiers. Check one narrow implication via the shared Lean slot and stop at this result. No new monoid design.
