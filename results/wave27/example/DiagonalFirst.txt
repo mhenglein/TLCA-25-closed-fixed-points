@@ -1,0 +1,15 @@
+<stdin>:54:26: error(lean.invalidField): Invalid field `eq`: The environment does not contain `Function.eq`, so it is not possible to project the field `eq` from an expression
+  markRigid 0
+of type
+  Par (mark 0) ?m.45 → ?m.45 = mark 0
+<stdin>:50:30: error: unsolved goals
+A : Type
+t : T A
+h : Beta (sub (fun x => pin) t) pin
+k : Beta (sub (fun x => ident) t) ident
+s : A → Closed := fun x => pin
+r : A → Closed := fun x => ident
+w✝ : T Empty
+l : Red (sub (fun x => pin) t) w✝
+right : Red pin w✝
+⊢ ∃ a, Red t (var a)

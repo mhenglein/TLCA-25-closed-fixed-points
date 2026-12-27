@@ -1,0 +1,4 @@
+PASS product fixed-point law for 1024 finite map pairs
+example f = (0, 1) Fix(f) = [0, 1]
+example g = (0, 1) Fix(g) = [0, 1]
+Fix(pair) = [(0, 0), (0, 1), (1, 0), (1, 1)]

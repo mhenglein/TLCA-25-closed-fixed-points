@@ -1,0 +1,10 @@
+List.Nodup.length_le_of_subset.{u_1} {α : Type u_1} {l₁ l₂ : List α} (h₁ : l₁.Nodup) (hsub : l₁ ⊆ l₂) :
+  l₁.length ≤ l₂.length
+<stdin>:3:7: error(lean.unknownIdentifier): Unknown constant `List.Nodup.length_le_of_sublist`
+List.nodup_cons.{u_1} {α : Type u_1} {a : α} {l : List α} : (a :: l).Nodup ↔ ¬a ∈ l ∧ l.Nodup
+List.mem_range {m n : Nat} : m ∈ List.range n ↔ m < n
+List.range (n : Nat) : List Nat
+<stdin>:7:7: error(lean.unknownIdentifier): Unknown constant `List.nodup_map_iff_inj_on`
+<stdin>:8:7: error(lean.unknownIdentifier): Unknown constant `List.Nodup.map_on`
+<stdin>:9:7: error(lean.unknownIdentifier): Unknown identifier `Function.iterate`
+<stdin>:10:7: error(lean.unknownIdentifier): Unknown constant `Nat.le_induction`

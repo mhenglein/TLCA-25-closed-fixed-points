@@ -1,0 +1,3 @@
+'FrontierResearch.Wave27Gate.many' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Gate.single' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Gate.duplicate' depends on axioms: [propext, Quot.sound]

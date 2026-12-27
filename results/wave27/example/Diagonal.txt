@@ -1,0 +1,3 @@
+'FrontierResearch.Wave27Diagonal.forced' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Diagonal.exact' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Diagonal.noReturn' depends on axioms: [propext, Quot.sound]
