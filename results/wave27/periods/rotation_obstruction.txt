@@ -1,0 +1,2 @@
+'rot2_fixed_iff' does not depend on any axioms
+'rot2_diagonal_fixed_iff' does not depend on any axioms

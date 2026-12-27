@@ -1,0 +1,30 @@
+erased gate
+  nonhalting head: ⊥
+  halting head:    ⊥
+  cones:           2 True 2 True
+  comparison:      ('JOIN', (((0,),), ((0,),)))
+retained gate
+  nonhalting head: ⊥
+  halting head:    (3, 1, ())
+  cones:           1 True 1 True
+  comparison:      ('HEAD_CONFLICT', ())
+direct observed gate
+  nonhalting head: ⊥
+  halting head:    (3, 2, ())
+  cones:           1 True 2 True
+  comparison:      ('HEAD_CONFLICT', ())
+fallback after erased search
+  nonhalting head: (2, 0, ())
+  halting head:    (2, 0, ())
+  cones:           2 True 2 True
+  comparison:      ('JOIN', (((0,),), ((0,),)))
+duplicated retained gate
+  nonhalting head: ⊥
+  halting head:    (2, 1, ())
+  cones:           1 True 5 True
+  comparison:      ('HEAD_CONFLICT', ())
+retained constant negative control
+  nonhalting head: ⊥
+  halting head:    (3, 1, ())
+  cones:           1 True 1 True
+  comparison:      ('HEAD_CONFLICT', ())

@@ -1,0 +1,23 @@
+<stdin>:26:14: error: unsolved goals
+case succ
+t v : Closed
+n r : Nat
+ih : pass t v (n + r) = pass t (pass t v n) r
+⊢ pass t v (n.add r) ·ₗ t = pass t (pass t v n) r ·ₗ t
+<stdin>:26:28: error: This simp argument is unused:
+  Nat.add_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pass, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:26:46: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_succ, pass]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FrontierResearch.Wave27.ordinary' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.Wave27.halt' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.Wave27.overflow' depends on axioms: [propext, sorryAx, Quot.sound]

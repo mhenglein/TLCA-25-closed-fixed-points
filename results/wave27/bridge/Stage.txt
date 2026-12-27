@@ -1,0 +1,3 @@
+'FrontierResearch.Wave27.ordinary' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27.halt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27.overflow' depends on axioms: [propext, Quot.sound]

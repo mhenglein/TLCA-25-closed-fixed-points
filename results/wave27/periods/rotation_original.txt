@@ -1,0 +1,9 @@
+control map f = (0, 2, 1)
+Fix(f) = (0,)
+least periods = (1, 2, 2)
+d = 1 Fix(f^d) = (0,) Fix(rot_d) = ((0,),)
+d = 2 Fix(f^d) = (0, 1, 2) Fix(rot_d) = ((0, 0), (1, 2), (2, 1))
+d = 3 Fix(f^d) = (0,) Fix(rot_d) = ((0, 0, 0),)
+d = 4 Fix(f^d) = (0, 1, 2) Fix(rot_d) = ((0, 0, 0, 0), (1, 2, 1, 2), (2, 1, 2, 1))
+PASS formula for 288 finite maps of sizes <= 4 and d <= 5
+PASS commuting phase lemma on 5997 invariant cycles of commuting map pairs of sizes <= 4

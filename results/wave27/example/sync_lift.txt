@@ -1,0 +1,2 @@
+'FrontierResearch.Wave27Sync.liftInfinite' does not depend on any axioms
+'FrontierResearch.Wave27Sync.liftOne' does not depend on any axioms

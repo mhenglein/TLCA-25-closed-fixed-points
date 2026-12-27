@@ -1,0 +1,4 @@
+'FrontierResearch.Wave27Pairing.pairFixedIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Pairing.pairInfiniteLeft' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Pairing.pairInfiniteRight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Pairing.explicitControl' depends on axioms: [propext, Quot.sound]

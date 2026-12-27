@@ -1,0 +1,3 @@
+'FrontierResearch.Wave27Two.dichotomy' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Two.identity' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Wave27Two.noReturn' depends on axioms: [propext, Quot.sound]
