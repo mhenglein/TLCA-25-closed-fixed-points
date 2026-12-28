@@ -1,0 +1,7 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+<stdin>:93:7: error: unexpected token 'prefix'; expected identifier
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+<stdin>:116:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+<stdin>:116:20: error: unexpected token '#print'; expected ':'
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]

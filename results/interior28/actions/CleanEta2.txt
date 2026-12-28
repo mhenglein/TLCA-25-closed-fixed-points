@@ -1,0 +1,3 @@
+'FrontierResearch.P28Clean.exactValue' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.pureCurry' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.E.pullMany' does not depend on any axioms

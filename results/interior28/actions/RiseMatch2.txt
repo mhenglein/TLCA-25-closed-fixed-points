@@ -1,0 +1,17 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' does not depend on any axioms
+<stdin>:352:48: error(lean.invalidField): Invalid field `red`: The environment does not contain `FrontierResearch.Par.red`, so it is not possible to project the field `red` from an expression
+  b
+of type `Par (copy f x) q✝`
+<stdin>:353:10: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.1300`) in this equality
+  ?m.1300 = ren ?m.1299 y
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, sorryAx, Quot.sound]

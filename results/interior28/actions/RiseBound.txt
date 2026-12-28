@@ -1,0 +1,25 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+<stdin>:181:34: error: Application type mismatch: The argument
+  itCongr Beta.refl (p + 1) ?m.37
+has type
+  Beta (it ?m.30 (p + 1) ?m.27) (it ?m.30 (p + 1) ?m.28)
+but is expected to have type
+  Beta (it (var f) (p + 1) m) ?m.24
+in the application
+  Beta.trans h (itCongr Beta.refl (p + 1) ?m.37)
+<stdin>:203:63: error: Application type mismatch: The argument
+  Beta.trans b (Red.sound t)
+has type
+  Beta (it fresh (p + 1) y) (showAt none (d + j) (k + j) v)
+but is expected to have type
+  Beta (it ?m.90 (p + 1) ?m.87) ?m.111
+in the application
+  Beta.trans (Beta.symm (itCongr Beta.refl (p + 1) ?m.104)) (Beta.trans b (Red.sound t))
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [sorryAx]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [sorryAx]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
