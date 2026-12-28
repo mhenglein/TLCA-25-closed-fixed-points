@@ -1,0 +1,562 @@
+{
+  "HaloUnique": [
+    "HaloFinal",
+    [
+      [
+        3087,
+        3088,
+        [
+          "theorem oneProbeInsufficient (a : Supplies family) (z : i ≠ j) (d k : Nat) (Y : Closed) :\n"
+        ]
+      ],
+      [
+        3142,
+        3208,
+        []
+      ]
+    ]
+  ],
+  "HaloExact": [
+    "HaloUnique",
+    [
+      [
+        3079,
+        3142,
+        []
+      ]
+    ]
+  ],
+  "HaloWeak": [
+    "HaloExact",
+    [
+      [
+        3019,
+        3079,
+        []
+      ]
+    ]
+  ],
+  "HaloLate": [
+    "HaloWeak",
+    [
+      [
+        2989,
+        3019,
+        []
+      ]
+    ]
+  ],
+  "HaloLit": [
+    "HaloLate",
+    [
+      [
+        2943,
+        2989,
+        []
+      ]
+    ]
+  ],
+  "HaloMatch2": [
+    "HaloLit",
+    [
+      [
+        0,
+        8,
+        [
+          "import FrontierResearch.FiniteTemplates.Program\n"
+        ]
+      ],
+      [
+        9,
+        11,
+        []
+      ],
+      [
+        14,
+        14,
+        [
+          "import FrontierResearch.Size13Audit.Cycles\n",
+          "import FrontierResearch.ClosedChoices.Mark\n",
+          "import FrontierResearch.ZeroReturn.Sequence\n",
+          "import FrontierResearch.DuplicationGroups.Chooser\n"
+        ]
+      ],
+      [
+        15,
+        29,
+        []
+      ],
+      [
+        30,
+        996,
+        []
+      ],
+      [
+        2904,
+        2943,
+        []
+      ]
+    ]
+  ],
+  "HaloMatch": [
+    "HaloMatch2",
+    [
+      [
+        1910,
+        1911,
+        [
+          "  have deep : Fuel none (showAt none e l (closedIn Y)) := (growFuel _ _).repeat e\n"
+        ]
+      ]
+    ]
+  ],
+  "HaloNear": [
+    "HaloMatch2",
+    [
+      [
+        9,
+        311,
+        []
+      ],
+      [
+        989,
+        1919,
+        []
+      ]
+    ]
+  ],
+  "HaloGuard": [
+    "HaloNear",
+    [
+      [
+        687,
+        687,
+        [
+          "theorem renSome_ne_varNone (y : T A) :\n",
+          "    ren some y ≠ (var none : T (Option A)) := by\n",
+          "  intro e\n",
+          "  induction y with\n",
+          "  | var x => simp only [ren] at e; cases e\n",
+          "  | app l r ihl ihr => simp only [ren] at e; cases e\n",
+          "  | lam b ih => simp only [ren] at e; cases e\n",
+          "\n",
+          "theorem renSome_ne_appVarNone (y : T A) (a : Option A) :\n",
+          "    ren some y ≠ (var a ·ₗ var none : T (Option A)) := by\n",
+          "  induction y with\n",
+          "  | var x => simp only [ren]; intro e; cases e\n",
+          "  | app l r ihl ihr =>\n",
+          "    simp only [ren]\n",
+          "    intro e\n",
+          "    exact renSome_ne_varNone r (T.app.inj e).2\n",
+          "  | lam b ih => simp only [ren]; intro e; cases e\n",
+          "\n",
+          "theorem turnCounterexample (i : Nat) (f : Unit) :\n",
+          "    ∃ x n, Clash i f (turn x) n ∧\n",
+          "      ¬ ∃ y, n = turn y ∧ Clash i f x y := by\n",
+          "  let x : T Unit := guard i ·ₗ closedIn ident\n",
+          "  let n : T Unit := lam (var none ·ₗ (var (some f) ·ₗ var none))\n",
+          "  have hr : Clash i (some f) (ren some x)\n",
+          "      (var (some f) ·ₗ var none) := by\n",
+          "    unfold x\n",
+          "    simp only [ren, guardRen]\n",
+          "    exact Clash.made\n",
+          "  have h : Clash i f (turn x) n := by\n",
+          "    unfold turn\n",
+          "    apply Clash.abs\n",
+          "    apply Clash.ap\n",
+          "    · exact Clash.v\n",
+          "    · exact hr\n",
+          "  refine ⟨x, n, h, ?_⟩\n",
+          "  rintro ⟨y, eq, _⟩\n",
+          "  have bodyEq := T.lam.inj eq\n",
+          "  have rightEq := (T.app.inj bodyEq).2\n",
+          "  exact renSome_ne_appVarNone y (some f) rightEq.symm\n",
+          "\n",
+          "theorem markCounterexample (i : Nat) (f : Unit) :\n",
+          "    ∃ x n, Clash i f (mark x) n ∧\n",
+          "      ¬ ∃ y, n = mark y ∧ Clash i f x y := by\n",
+          "  let x : T Unit := guard i ·ₗ closedIn ident\n",
+          "  let n : T Unit := lam ((var none ·ₗ var none) ·ₗ (var (some f) ·ₗ var none))\n",
+          "  have hr : Clash i (some f) (ren some x)\n",
+          "      (var (some f) ·ₗ var none) := by\n",
+          "    unfold x\n",
+          "    simp only [ren, guardRen]\n",
+          "    exact .made\n",
+          "  have h : Clash i f (mark x) n := by\n",
+          "    unfold mark\n",
+          "    apply Clash.abs\n",
+          "    apply Clash.ap\n",
+          "    · apply Clash.ap <;> exact Clash.v\n",
+          "    · exact hr\n",
+          "  refine ⟨x, n, h, ?_⟩\n",
+          "  rintro ⟨y, eq, _⟩\n",
+          "  have bodyEq := T.lam.inj eq\n",
+          "  have appEq := T.app.inj bodyEq\n",
+          "  have rightEq := appEq.2\n",
+          "  exact renSome_ne_appVarNone y (some f) rightEq.symm\n",
+          "\n",
+          "#print axioms turnCounterexample\n",
+          "#print axioms markCounterexample\n",
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "HaloClean": [
+    "HaloNear",
+    [
+      [
+        551,
+        552,
+        []
+      ],
+      [
+        575,
+        687,
+        []
+      ]
+    ]
+  ],
+  "HaloCore": [
+    "HaloClean",
+    [
+      [
+        513,
+        574,
+        []
+      ]
+    ]
+  ],
+  "Halo": [
+    "HaloCore",
+    [
+      [
+        228,
+        513,
+        []
+      ]
+    ]
+  ],
+  "BlindLit2": [
+    "BlindLit3",
+    [
+      [
+        40,
+        40,
+        [
+          "\n",
+          "theorem markSub (σ : A → T B) (t : T A) : sub σ (mark t) = mark (sub σ t) := by\n",
+          "  simp only [mark, sub, BohmSeed.shift, up]\n"
+        ]
+      ],
+      [
+        85,
+        89,
+        []
+      ],
+      [
+        98,
+        101,
+        []
+      ],
+      [
+        103,
+        104,
+        [
+          "  exact Lit.ap (litDelta f) (Lit.nf h) (seenGo f t)\n"
+        ]
+      ],
+      [
+        115,
+        118,
+        [
+          "    have hn : normal _ = true := by\n",
+          "      rw [normalRigid h p]\n",
+          "      exact h\n",
+          "    exact (ih hn).trans (normalRigid h p)\n"
+        ]
+      ],
+      [
+        129,
+        131,
+        [
+          "    simpa only [normalRen] using h\n"
+        ]
+      ]
+    ]
+  ],
+  "BlindLit1": [
+    "BlindLit2",
+    [
+      [
+        16,
+        17,
+        [
+          "variable {A : Type} {f : A} {d k : Nat} {x m : T A}\n"
+        ]
+      ],
+      [
+        39,
+        40,
+        [
+          "  simp [turn, sub, BohmSeed.shift, up]\n"
+        ]
+      ],
+      [
+        42,
+        43,
+        [
+          "  simp [mark, sub, BohmSeed.shift, up]\n"
+        ]
+      ],
+      [
+        46,
+        47,
+        [
+          "  simp [body, sub, BohmSeed.shift, turnSub, up]\n"
+        ]
+      ],
+      [
+        49,
+        50,
+        [
+          "  simp [delta, sub, bodySub, BohmSeed.shift, up]\n"
+        ]
+      ],
+      [
+        53,
+        54,
+        [
+          "  simp [go, deltaSub]\n"
+        ]
+      ],
+      [
+        63,
+        67,
+        [
+          "  have h : Head (body f (delta f) ·ₗ t)\n",
+          "      (sub (plug t) (ren some f ·ₗ (ren some (delta f) ·ₗ\n",
+          "        ren some (delta f) ·ₗ turn (var none)))) := .root\n",
+          "  simp [sub, cancel, turnSub] at h\n"
+        ]
+      ],
+      [
+        73,
+        75,
+        [
+          "  simp [turn, normal, absHead, normalRen, h]\n"
+        ]
+      ],
+      [
+        77,
+        79,
+        [
+          "  simp [mark, normal, absHead, normalRen, h]\n"
+        ]
+      ],
+      [
+        88,
+        91,
+        [
+          "theorem seenGo (f t : T A) : Seen (go f t) := by\n",
+          "  refine ⟨_,grow _ _,?_⟩\n",
+          "  exact .inr ⟨f,.app .var⟩\n"
+        ]
+      ],
+      [
+        92,
+        96,
+        [
+          "theorem litDelta (f : T A) : Lit (delta f) := by\n",
+          "  apply .nf\n",
+          "  simp [delta, body, normal, absHead, normalRen, turn]\n"
+        ]
+      ],
+      [
+        97,
+        100,
+        [
+          "theorem litGo (h : normal (tag k x) = true) : Lit (go (var f) (tag k x)) := by\n",
+          "  exact .ap (litDelta _) (.nf h) (seenGo _ _)\n"
+        ]
+      ],
+      [
+        103,
+        104,
+        [
+          "  | zero => exact litGo (normalTag h)\n"
+        ]
+      ],
+      [
+        105,
+        106,
+        [
+          "    exact .ap (.nf rfl) ih ⟨_,.refl,.inr ⟨f,.app .var⟩⟩\n"
+        ]
+      ],
+      [
+        111,
+        115,
+        [
+          "    exact ih (normalRigid h p)\n"
+        ]
+      ],
+      [
+        124,
+        127,
+        [
+          "  obtain ⟨a,y,s,t⟩ := cof none d k (closedIn X) p r\n"
+        ]
+      ],
+      [
+        128,
+        131,
+        [
+          "    rw [normalRedEq (BohmSeed.normalRen Empty.elim (closedIn X)) t]\n",
+          "    exact BohmSeed.normalRen Empty.elim (closedIn X)\n",
+          "  exact ⟨_,s,litShowAt hy⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "BinderShift": [
+    "BinderBad",
+    [
+      [
+        3,
+        4,
+        [
+          "namespace FrontierResearch.Binder23Trial2\n"
+        ]
+      ],
+      [
+        5,
+        6,
+        [
+          "open FiniteTemplates.Guard (guard guardSub guardRen)\n"
+        ]
+      ],
+      [
+        9,
+        10,
+        [
+          "variable {A B : Type} {i : Nat} {f : A} {m n : T A}\n"
+        ]
+      ],
+      [
+        15,
+        16,
+        []
+      ],
+      [
+        31,
+        38,
+        [
+          "theorem copyRen (g : A → B) (a : T (Option Empty)) :\n",
+          "    ren g (copy f a) = copy (g f) a := by\n",
+          "  rw [copy,renRen]\n",
+          "  rfl\n"
+        ]
+      ],
+      [
+        39,
+        48,
+        [
+          "theorem copySub {σ : A → T B} {w : B} (h : σ f = var w) (a : T (Option Empty)) :\n",
+          "    sub σ (copy f a) = copy w a := by\n",
+          "  rw [copy,subRen,copy,renAsSub]\n",
+          "  simp only [h]\n"
+        ]
+      ],
+      [
+        49,
+        61,
+        [
+          "theorem Clash.rename (h : Clash i f m n) (g : A → B) :\n",
+          "    Clash i (g f) (ren g m) (ren g n) := by\n",
+          "  induction h generalizing B with\n",
+          "  | v => exact .v\n",
+          "  | ap _ _ l r => exact .ap (l _) (r _)\n",
+          "  | abs _ ih => exact .abs (ih (Option.map g))\n",
+          "  | lost => simp only [ren,guardRen]; exact .lost\n",
+          "  | made => simp only [ren,guardRen]; exact .made\n",
+          "  | cross t => simp only [ren,copyRen]; exact .cross t\n",
+          "\n",
+          "theorem Clash.subst (h : Clash i f m n) {σ τ : A → T B} {z : B}\n",
+          "    (l : σ f = var z) (r : τ f = var z) (e : ∀ x, Clash i z (σ x) (τ x)) :\n",
+          "    Clash i z (sub σ m) (sub τ n) := by\n",
+          "  induction h generalizing B with\n",
+          "  | v => exact e _\n",
+          "  | ap _ _ a b => exact .ap (a l r e) (b l r e)\n",
+          "  | abs _ ih =>\n"
+        ]
+      ],
+      [
+        62,
+        70,
+        [
+          "    apply ih\n",
+          "    · rw [up,l]; rfl\n",
+          "    · rw [up,r]; rfl\n",
+          "    rintro (_|a)\n",
+          "    · exact .v\n",
+          "    · exact (e _).rename some\n",
+          "  | lost => simp only [sub,l,guardSub]; exact .lost\n",
+          "  | made => simp only [sub,r,guardSub]; exact .made\n",
+          "  | cross t => simp only [sub,l,r,copySub l]; exact .cross t\n"
+        ]
+      ],
+      [
+        71,
+        93,
+        [
+          "theorem Clash.cancelShift {x y : T A}\n",
+          "    (h : Clash i (some f) (ren some x) (ren some y)) :\n",
+          "    Clash i f x y := by\n",
+          "  have u := h.subst\n",
+          "    (σ := plug (var f)) (τ := plug (var f))\n",
+          "    (l := rfl) (r := rfl)\n",
+          "    (e := fun x => by cases x <;> exact Clash.v)\n",
+          "  rw [cancel,cancel] at u\n",
+          "  exact u\n"
+        ]
+      ],
+      [
+        94,
+        95,
+        [
+          "theorem turnStamp_if_lifted {x n : T A}\n",
+          "    (h : Clash i f (turn x) n)\n",
+          "    (shape : ∃ y, n = turn y) :\n",
+          "    ∃ y, n = turn y ∧ Clash i f x y := by\n",
+          "  obtain ⟨y, rfl⟩ := shape\n",
+          "  unfold turn at h\n",
+          "  cases h with\n",
+          "  | abs h =>\n",
+          "    cases h with\n",
+          "    | ap l u =>\n",
+          "      cases l\n",
+          "      exact ⟨y, rfl, Clash.cancelShift u⟩\n",
+          "\n",
+          "theorem markStamp_if_lifted {x n : T A}\n",
+          "    (h : Clash i f (mark x) n)\n",
+          "    (shape : ∃ y, n = mark y) :\n",
+          "    ∃ y, n = mark y ∧ Clash i f x y := by\n",
+          "  obtain ⟨y, rfl⟩ := shape\n",
+          "  unfold mark at h\n",
+          "  cases h with\n",
+          "  | abs h =>\n",
+          "    cases h with\n",
+          "    | ap l u =>\n",
+          "      cases l with\n",
+          "      | ap a b =>\n",
+          "        cases a\n",
+          "        cases b\n",
+          "        exact ⟨y, rfl, Clash.cancelShift u⟩\n",
+          "\n",
+          "end FrontierResearch.Binder23Trial2\n"
+        ]
+      ]
+    ]
+  ]
+}

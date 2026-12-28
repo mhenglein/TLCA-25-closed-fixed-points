@@ -1,0 +1,32 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' depends on axioms: [propext]
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.half' depends on axioms: [propext]
+'FrontierResearch.P28Rise.noCore' depends on axioms: [propext]
+'FrontierResearch.P28Rise.Clash.clean' depends on axioms: [propext]
+'FrontierResearch.P28Rise.Display.fuel' depends on axioms: [propext, Quot.sound]
+<stdin>:548:8: error: unsolved goals
+case ap.ap.inl.inl
+A : Type
+f : A
+k : Nat
+X : Closed
+i : Nat
+v : normal X = true
+q✝¹ : T A
+t : Clash i f (ren Empty.elim (tag k X)) q✝¹
+p✝ q✝ : T A
+l : Clash i f (delta (var f)) p✝
+u : Clash i f (delta (var f)) q✝
+h : Fuel f (delta (var f) ·ₗ q✝ ·ₗ q✝¹)
+e : p✝ = delta (var f)
+z : q✝ = delta (var f)
+a : ¬Uses f (ren Empty.elim (tag k X))
+⊢ delta (var f) ·ₗ delta (var f) ·ₗ ren Empty.elim (tag k X) = go (var f) (ren Empty.elim (tag k X))
+'FrontierResearch.P28Rise.Clash.carry' depends on axioms: [propext, sorryAx, Quot.sound]
