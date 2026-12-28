@@ -1,0 +1,8 @@
+<stdin>:31:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Beta (Classical.choose selected ·ₗ ?x) (Classical.choose selected ·ₗ ?y)
+in the target expression
+  Beta (test ·ₗ box x y) (test ·ₗ box I I) ↔ Beta x y
+
+x y : Closed
+⊢ Beta (test ·ₗ box x y) (test ·ₗ box I I) ↔ Beta x y
+'FrontierResearch.W26.Gate.allPredicates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

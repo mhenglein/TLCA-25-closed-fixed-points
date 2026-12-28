@@ -1,0 +1,8 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openFresh' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]

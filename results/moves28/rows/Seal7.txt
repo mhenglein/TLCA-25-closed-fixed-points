@@ -1,0 +1,56 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1840:5: error: unknown tactic
+<stdin>:1832:33: error: unsolved goals
+e : Closed
+i : Bool
+b : ren some (ren some e) = closedIn e
+rs : ∀ {A B : Type} (u : A → B) (v w y : T A), ren u (stamp v w y) = stamp (ren u v) (ren u w) (ren u y)
+⊢ (stamp (ren (Option.map Empty.elim) (ren some (key i))) (ren (Option.map Empty.elim) I)
+        (ren (Option.map Empty.elim) (ren Empty.elim e ·ₗ var none ·ₗ ren some (key i)))).lam =
+    (stamp (ren some (key i)) I (ren some (ren some e) ·ₗ var none ·ₗ ren some (key i))).lam
+<stdin>:1823:48: error: unsolved goals
+e : Closed
+i : Bool
+b : ren some (ren some e) = closedIn e
+u : closedIn (reader e (key i)) = rd (ren some e) (key i)
+⊢ Beta (plain (sub (up (plug e)) (var (some none))) (sub (up (plug e)) (key i)) (sub (up (plug e)) (var none))).lam
+    (act i (rows e i))
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

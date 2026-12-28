@@ -1,0 +1,88 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:2315:37: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+c : Stages.Data
+X z s : Closed
+q✝¹ : T Empty
+r : Red X q✝¹
+q✝ : T Empty
+a✝¹ : Red (rise c z I s) q✝
+b✝ : T (Option Empty)
+a✝ :
+  Red
+    (surface c (ren some (ren some z)) (ren some (ren some I))
+        (var (some none) ·ₗ var (some none) ·ₗ (ren some (ren some s) ·ₗ var none))).lam
+    b✝
+a : Red (trail c z I s X) (b✝.lam ·ₗ q✝ ·ₗ q✝¹)
+⊢ (∀ (b : T Empty), b✝.lam ·ₗ q✝ ≠ o ·ₗ b) ∧ Red X q✝¹
+<stdin>:2324:37: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+c : Stages.Data
+X z s : Closed
+h : Head (trail c z I s X) (ready c z I s ·ₗ X)
+q✝ : T Empty
+r : Red X q✝
+b✝ : T (Option Empty)
+a✝ :
+  Red (surface c (ren some z) (ren some I) (trail c (ren some z) (ren some I) (ren some s) (ren some s ·ₗ var none))) b✝
+a : Red (trail c z I s X) (b✝.lam ·ₗ q✝)
+⊢ (∀ (b : T Empty), b✝.lam ≠ o ·ₗ b) ∧ Red X q✝
+<stdin>:2356:33: error: Application type mismatch: The argument
+  a0
+has type
+  Red (trail c z I s (s ·ₗ X)) y
+but is expected to have type
+  Red (trail c z I s X) ?m.545
+in the application
+  measure ne a0
+<stdin>:2357:38: error: Type mismatch
+  f
+has type
+  Beta (it s n X) (it s n Y)
+but is expected to have type
+  Beta (it s n (it s 1 X)) (it s n (it s 1 Y))
+<stdin>:2359:0: error: unused `termination_by`, function is not recursive
+'FrontierResearch.W26.Switch.examine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.measure' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

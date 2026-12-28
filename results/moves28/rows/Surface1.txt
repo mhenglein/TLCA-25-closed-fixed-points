@@ -1,0 +1,110 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:2171:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sub (plug ?n) (ren some ?m)
+in the target expression
+  Beta (surface c z (plug f none) (sub (plug f) (ren some x ·ₗ var none))) (surface c z f (x ·ₗ f))
+
+c : Stages.Data
+z x f : Closed
+⊢ Beta (surface c z (plug f none) (sub (plug f) (ren some x ·ₗ var none))) (surface c z f (x ·ₗ f))
+<stdin>:2187:12: error: don't know how to synthesize implicit argument `n`
+  @rowCongr Empty (?m.78 ·ₗ label (key i) z ·ₗ (x ·ₗ key i)) (?m.78 ·ₗ label (key i) I ·ₗ (x ·ₗ key i))
+    (reader c.e (key i)) c.s c.d c.t (Beta.app (Beta.app Beta.refl (sameMark i z)) Beta.refl)
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2187:12: error: don't know how to synthesize implicit argument `m`
+  @rowCongr Empty (?m.78 ·ₗ label (key i) z ·ₗ (x ·ₗ key i)) (?m.78 ·ₗ label (key i) I ·ₗ (x ·ₗ key i))
+    (reader c.e (key i)) c.s c.d c.t (Beta.app (Beta.app Beta.refl (sameMark i z)) Beta.refl)
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2188:5: error: don't know how to synthesize implicit argument `p`
+  @Beta.app Empty (?m.78 ·ₗ label (key i) z) (x ·ₗ key i) (?m.78 ·ₗ label (key i) I) (x ·ₗ key i)
+    (Beta.app Beta.refl (sameMark i z)) Beta.refl
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2188:5: error: don't know how to synthesize implicit argument `m`
+  @Beta.app Empty (?m.78 ·ₗ label (key i) z) (x ·ₗ key i) (?m.78 ·ₗ label (key i) I) (x ·ₗ key i)
+    (Beta.app Beta.refl (sameMark i z)) Beta.refl
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2188:15: error: don't know how to synthesize implicit argument `p`
+  @Beta.app Empty ?m.78 (label (key i) z) ?m.78 (label (key i) I) Beta.refl (sameMark i z)
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2188:15: error: don't know how to synthesize implicit argument `m`
+  @Beta.app Empty ?m.78 (label (key i) z) ?m.78 (label (key i) I) Beta.refl (sameMark i z)
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2188:24: error: don't know how to synthesize implicit argument `m`
+  @Beta.refl Empty ?m.78
+context:
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ T Empty
+<stdin>:2187:7: error: failed to infer `have` declaration type
+<stdin>:2180:76: error: unsolved goals
+c : Stages.Data
+z x : Closed
+i : Bool
+⊢ Beta (row (reader c.e (key i)) c.s c.d c.t (stamp (key i) z (x ·ₗ key i)))
+    (Shell.L (atData c i) (pack i (x ·ₗ key i)))
+'FrontierResearch.W26.Switch.seen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.missed' depends on axioms: [propext, Classical.choice, Quot.sound]

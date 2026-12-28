@@ -1,0 +1,6 @@
+<stdin>:23:2: error: Type mismatch: After simplification, term
+  Search.union (searchAt key0) (searchAt key1)
+ has type
+  Search fun X => Beta (fst X) key0 ∨ Beta (fst X) key1
+but is expected to have type
+  Search onKey
