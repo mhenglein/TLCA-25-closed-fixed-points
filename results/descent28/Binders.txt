@@ -1,0 +1,5 @@
+'Selective.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selective.fixedOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selective.cover' depends on axioms: [propext, Quot.sound]
+'Selective.attained' depends on axioms: [propext, Quot.sound]
+'Selective.returns' depends on axioms: [propext, Quot.sound]

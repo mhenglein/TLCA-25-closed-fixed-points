@@ -1,0 +1,2 @@
+'S28Pending.zeroArgs' depends on axioms: [propext, Quot.sound]
+'S28Pending.noDistinctPending' depends on axioms: [propext, Quot.sound]
