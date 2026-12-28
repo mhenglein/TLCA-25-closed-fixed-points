@@ -1,0 +1,3 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]

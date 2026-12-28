@@ -1,0 +1,23 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:770:24: error: Application type mismatch: The argument
+  Steps.more ?m.67 Steps.done
+has type
+  Steps ?m.69 (0 + Bool.toNat ?m.59) ?m.61 ?m.70
+but is expected to have type
+  Rounds 1 (point (classifier c)) (classifier c ·ₗ point (classifier c))
+in the application
+  pad (Steps.more ?m.67 Steps.done)
+<stdin>:805:7: error: Application type mismatch: The argument
+  Steps.more ?m.144 Steps.done
+has type
+  Steps ?m.146 (0 + Bool.toNat ?m.127) ?m.129 ?m.147
+but is expected to have type
+  Rounds 1 (classifier c ·ₗ t) (Shorten.out (body c) t)
+in the application
+  And.intro (Steps.more ?m.144 Steps.done)
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, sorryAx, Quot.sound]

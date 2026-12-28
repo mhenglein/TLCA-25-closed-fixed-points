@@ -1,0 +1,54 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancelStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.greater' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.standardAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.canAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.maxExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.oneQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.run' depends on axioms: [propext, Quot.sound]
+<stdin>:1120:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun a => sub (plug (box y)) (up (plug (box x)) a)
+in the target expression
+  Zero (sub (fun x_1 => sub (plug (ren some (ren some y)).lam.lam) (up (plug (ren some (ren some x)).lam.lam) x_1)) b)
+    (sub (both x y) b)
+
+A : Type
+b : T (Option (Option A))
+x y : T A
+g : (fun a => sub (plug (box y)) (up (plug (box x)) a)) = both x y
+⊢ Zero (sub (fun x_1 => sub (plug (ren some (ren some y)).lam.lam) (up (plug (ren some (ren some x)).lam.lam) x_1)) b)
+    (sub (both x y) b)
+<stdin>:1138:2: error: Type mismatch
+  Zero.trans (Zero.app (openBox ?m.33) (Zero.refl ?m.37)) ?m.42
+has type
+  Zero (un (box ?m.33) ·ₗ ?m.37) ?m.41
+but is expected to have type
+  Zero (sub (up (plug (ren some (ren some (sub (up s) b).lam)).lam.lam)) (un (var (some none))) ·ₗ box (var none))
+    (sub (ext s) b)
+<stdin>:1136:20: error: This simp argument is unused:
+  plug
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, sBox, rBox]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:1136:30: error: This simp argument is unused:
+  rBox
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, sBox]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:1193:6: error(lean.unknownIdentifier): Unknown identifier `renId`
+<stdin>:1189:50: error: unsolved goals
+m : Closed
+h : Zero (sub (both ar br) (tr (pack (fun x => some (some x)) (some none) none m))) (ren id m)
+⊢ Zero (sub (both ar br) (tr (pack (fun x => some (some x)) (some none) none m))) m
+'FrontierResearch.Meter28.Deliver.read' depends on axioms: [propext, sorryAx, Quot.sound]

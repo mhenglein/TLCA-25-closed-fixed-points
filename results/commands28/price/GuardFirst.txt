@@ -1,0 +1,1 @@
+'FrontierResearch.DiagGuard.normalSelf_cases' depends on axioms: [propext]

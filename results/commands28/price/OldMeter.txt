@@ -1,0 +1,1 @@
+'FrontierResearch.Directed.Delay.spent' depends on axioms: [propext, Quot.sound]

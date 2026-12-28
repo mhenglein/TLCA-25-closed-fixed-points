@@ -1,0 +1,2 @@
+'FrontierResearch.DiagGuard.simultaneous_endpoint' does not depend on any axioms
+'FrontierResearch.DiagGuard.duplicateUnderBinder' depends on axioms: [propext, Quot.sound]
