@@ -1,0 +1,3 @@
+'FrontierResearch.W29.maskO' does not depend on any axioms
+'FrontierResearch.W29.bare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.masks' depends on axioms: [propext, Quot.sound]

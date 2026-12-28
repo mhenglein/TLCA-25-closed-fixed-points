@@ -1,0 +1,680 @@
+{
+  "Bare11": [
+    "Bare12",
+    [
+      [
+        591,
+        668,
+        []
+      ]
+    ]
+  ],
+  "Bare10": [
+    "Bare11",
+    [
+      [
+        528,
+        530,
+        [
+          "    rw [Live.useAt,c,sub,closedSub]; rfl\n"
+        ]
+      ],
+      [
+        531,
+        533,
+        [
+          "    rw [Live.useAt,c,sub,closedSub,closedSelf]; exact b\n"
+        ]
+      ],
+      [
+        573,
+        574,
+        [
+          "  have y := replace h (fun _ => o ·ₗ I ·ₗ I)\n"
+        ]
+      ],
+      [
+        580,
+        581,
+        [
+          "    (∀ t, ¬ Beta (Tag.call o t) Z) ∧\n"
+        ]
+      ]
+    ]
+  ],
+  "Bare9": [
+    "Bare10",
+    [
+      [
+        524,
+        588,
+        []
+      ]
+    ]
+  ],
+  "Bare8": [
+    "Bare9",
+    [
+      [
+        448,
+        449,
+        [
+          "open FiniteSections (Guard Tag Live)\n"
+        ]
+      ],
+      [
+        452,
+        452,
+        [
+          "open Recurrence (Program)\n"
+        ]
+      ]
+    ]
+  ],
+  "Bare7": [
+    "Bare8",
+    [
+      [
+        448,
+        525,
+        []
+      ]
+    ]
+  ],
+  "Bare6": [
+    "Bare7",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        380,
+        448,
+        []
+      ]
+    ]
+  ],
+  "Bare5": [
+    "Bare6",
+    [
+      [
+        258,
+        379,
+        []
+      ]
+    ]
+  ],
+  "Bare4": [
+    "Bare5",
+    [
+      [
+        228,
+        229,
+        [
+          "theorem orbit (e : Red Z m) : ∃ j, m = it o j Z := by\n",
+          "  generalize he : (Z : T A) = v at e\n",
+          "  have h : ∃ k, v = it o k Z := ⟨0,he.symm⟩\n",
+          "  clear he\n"
+        ]
+      ],
+      [
+        234,
+        237,
+        []
+      ]
+    ]
+  ],
+  "Bare3": [
+    "Bare4",
+    [
+      [
+        182,
+        258,
+        []
+      ]
+    ]
+  ],
+  "Bare2": [
+    "Bare3",
+    [
+      [
+        96,
+        182,
+        []
+      ]
+    ]
+  ],
+  "Bare1": [
+    "Bare2",
+    [
+      [
+        22,
+        24,
+        [
+          "    cases rigSpine none 1 l\n"
+        ]
+      ]
+    ]
+  ],
+  "AbProbe": [
+    "Bare12",
+    [
+      [
+        595,
+        596,
+        []
+      ],
+      [
+        613,
+        614,
+        []
+      ]
+    ]
+  ],
+  "Family": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Relevant\n",
+          "import FrontierResearch.Bohm\n",
+          "\n",
+          "namespace FrontierResearch.W29Probe\n",
+          "open T Relevant Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "/- The standard nonconstant family x |-> seed Ω (seed Ω) x. -/\n",
+          "def familyAt (x : Closed) : Closed :=\n",
+          "  Relevant.seed Relevant.omega ·ₗ Relevant.seed Relevant.omega ·ₗ x\n",
+          "\n",
+          "theorem familyFixed (x : Closed) : Fixed Relevant.omega (familyAt x) := by\n",
+          "  unfold Fixed familyAt\n",
+          "  apply Beta.symm\n",
+          "  apply Beta.trans (.app Beta.root .refl)\n",
+          "  rw [sub]\n",
+          "  apply Beta.trans Beta.root\n",
+          "  have shift :\n",
+          "      sub (up (plug (Relevant.seed Relevant.omega)))\n",
+          "        (ren some (ren some Relevant.omega)) = ren some Relevant.omega := by\n",
+          "    rw [subRen]\n",
+          "    exact (renSub (ren some Relevant.omega) (plug (Relevant.seed Relevant.omega)) some).symm.trans\n",
+          "      (by rw [cancel])\n",
+          "  simp only [sub, shift, up, plug, cancel]\n",
+          "  exact .refl\n",
+          "\n",
+          "def familyOpen : T (Option Empty) :=\n",
+          "  ren some (Relevant.seed Relevant.omega ·ₗ Relevant.seed Relevant.omega) ·ₗ var none\n",
+          "\n",
+          "theorem familySpecialize (x : Closed) :\n",
+          "    sub (plug x) familyOpen = familyAt x := by\n",
+          "  unfold familyOpen familyAt\n",
+          "  rw [sub, cancel]\n",
+          "  rfl\n",
+          "\n",
+          "theorem omegaLambdaI : Relevant.LambdaI (Relevant.omega : Closed) := by\n",
+          "  exact ⟨⟨.inl rfl, True.intro, True.intro⟩,\n",
+          "    ⟨.inl rfl, True.intro, True.intro⟩⟩\n",
+          "\n",
+          "theorem familyNonconstant :\n",
+          "    ¬ Beta (familyAt (Relevant.mark 0)) (familyAt (Relevant.mark 1)) := by\n",
+          "  intro h\n",
+          "  have e : (0 : Nat) = 1 := by\n",
+          "    apply Relevant.solutionInj omegaLambdaI\n",
+          "    exact h\n",
+          "  omega\n",
+          "\n",
+          "/- A solvable substitution can erase the open head redex. This is the\n",
+          "   smallest counterexample to an unrestricted no-hole lifting claim. -/\n",
+          "def Z : Closed :=\n",
+          "  let d : Closed := lam (var none ·ₗ var none)\n",
+          "  let o : Closed := d ·ₗ d\n",
+          "  let D : Closed := lam (closedIn o ·ₗ (var none ·ₗ var none))\n",
+          "  D ·ₗ D\n",
+          "\n",
+          "def operatorHole : T (Option Empty) := var none ·ₗ closedIn Z\n",
+          "\n",
+          "theorem solvableOperatorSpecializes :\n",
+          "    Beta (sub (plug ident) operatorHole) Z := by\n",
+          "  unfold operatorHole\n",
+          "  rw [sub, closedSub, closedSelf]\n",
+          "  exact Beta.root\n",
+          "\n",
+          "end FrontierResearch.W29Probe\n"
+        ]
+      ]
+    ]
+  ],
+  "Ident1": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.BareSeparation\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- The identity operator is the decisive special case.  Here the body\n",
+          "   called Omega in the W29 question is `ident`, while `D` is the proposed\n",
+          "   simple Turing term `fun r => ident (r r)`. -/\n",
+          "def D : Closed := lam (ident ·ₗ (var none ·ₗ var none))\n",
+          "def Z : Closed := D ·ₗ D\n",
+          "\n",
+          "theorem d_beta_self : Beta D Factor.self := by\n",
+          "  apply Beta.lam\n",
+          "  apply Beta.root\n",
+          "  rfl\n",
+          "\n",
+          "theorem z_beta_omega : Beta Z Factor.omegaTerm := by\n",
+          "  exact Beta.app d_beta_self d_beta_self\n",
+          "\n",
+          "theorem every_closed_has_identity_proof (X : Closed) :\n",
+          "    Beta X (ident ·ₗ X) := by\n",
+          "  exact (identFixed X).symm\n",
+          "\n",
+          "/- The target is not normal, but it is rigid under one-step reduction.\n",
+          "   This is the exact dependency used in the ordinary undecidability\n",
+          "   reduction: any common reduct with `omegaTerm` must still be omegaTerm. -/\n",
+          "theorem omega_rigid_reduct {Y : Closed} (h : Red Factor.omegaTerm Y) :\n",
+          "    Y = Factor.omegaTerm := by\n",
+          "  exact Factor.omegaControl.2.1 Y h\n",
+          "\n",
+          "#print axioms d_beta_self\n",
+          "#print axioms z_beta_omega\n",
+          "#print axioms every_closed_has_identity_proof\n",
+          "#print axioms omega_rigid_reduct\n",
+          "end FrontierResearch.BareSeparation\n"
+        ]
+      ]
+    ]
+  ],
+  "Ident2": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.BareSeparation\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- The identity operator in a body must be instantiated at the open type\n",
+          "   `Option Empty`; `Factor.I` is polymorphic, unlike closed `ident`. -/\n",
+          "def D : Closed := lam (Factor.I ·ₗ (var none ·ₗ var none))\n",
+          "def Z : Closed := D ·ₗ D\n",
+          "\n",
+          "theorem d_beta_self : Beta D Factor.self := by\n",
+          "  apply Beta.lam\n",
+          "  apply Beta.root\n",
+          "  rfl\n",
+          "\n",
+          "theorem z_beta_omega : Beta Z Factor.omegaTerm := by\n",
+          "  exact Beta.app d_beta_self d_beta_self\n",
+          "\n",
+          "theorem every_closed_has_identity_proof (X : Closed) :\n",
+          "    Beta X (ident ·ₗ X) := by\n",
+          "  exact (identFixed X).symm\n",
+          "\n",
+          "theorem omega_rigid_reduct {Y : Closed} (h : Red Factor.omegaTerm Y) :\n",
+          "    Y = Factor.omegaTerm := by\n",
+          "  exact Factor.omegaControl.2.1 Y h\n",
+          "\n",
+          "#print axioms d_beta_self\n",
+          "#print axioms z_beta_omega\n",
+          "#print axioms every_closed_has_identity_proof\n",
+          "#print axioms omega_rigid_reduct\n",
+          "end FrontierResearch.BareSeparation\n"
+        ]
+      ]
+    ]
+  ],
+  "Ident3": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.BareSeparation\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- The identity operator in a body must be instantiated at the open type\n",
+          "   `Option Empty`; `Factor.I` is polymorphic, unlike closed `ident`. -/\n",
+          "def D : Closed := lam (Factor.I ·ₗ (var none ·ₗ var none))\n",
+          "def Z : Closed := D ·ₗ D\n",
+          "\n",
+          "theorem d_beta_self : Beta D Factor.self := by\n",
+          "  apply Beta.lam\n",
+          "  apply Beta.root\n",
+          "\n",
+          "theorem z_beta_omega : Beta Z Factor.omegaTerm := by\n",
+          "  exact Beta.app d_beta_self d_beta_self\n",
+          "\n",
+          "theorem every_closed_has_identity_proof (X : Closed) :\n",
+          "    Beta X (ident ·ₗ X) := by\n",
+          "  exact (identFixed X).symm\n",
+          "\n",
+          "theorem omega_rigid_reduct {Y : Closed} (h : Red Factor.omegaTerm Y) :\n",
+          "    Y = Factor.omegaTerm := by\n",
+          "  exact Factor.omegaControl.2.1 Y h\n",
+          "\n",
+          "#print axioms d_beta_self\n",
+          "#print axioms z_beta_omega\n",
+          "#print axioms every_closed_has_identity_proof\n",
+          "#print axioms omega_rigid_reduct\n",
+          "end FrontierResearch.BareSeparation\n"
+        ]
+      ]
+    ]
+  ],
+  "Ident4": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.BareSeparation\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def D : Closed := lam (Factor.I ·ₗ (var none ·ₗ var none))\n",
+          "def Z : Closed := D ·ₗ D\n",
+          "\n",
+          "theorem d_beta_self : Beta D Factor.self := by\n",
+          "  apply Beta.lam\n",
+          "  apply Beta.root\n",
+          "\n",
+          "theorem z_beta_omega : Beta Z Factor.omegaTerm := by\n",
+          "  exact Beta.app d_beta_self d_beta_self\n",
+          "\n",
+          "theorem every_closed_has_identity_proof (X : Closed) :\n",
+          "    Beta X (ident ·ₗ X) := by\n",
+          "  exact (identFixed X).symm\n",
+          "\n",
+          "theorem omega_rigid_reduct {Y : Closed} (h : Red Factor.omegaTerm Y) :\n",
+          "    Y = Factor.omegaTerm := by\n",
+          "  exact Factor.omegaControl.2.1 Y h\n",
+          "\n",
+          "theorem beta_omega_iff_red_omega (X : Closed) :\n",
+          "    Beta X Factor.omegaTerm ↔ Red X Factor.omegaTerm := by\n",
+          "  constructor\n",
+          "  · intro h\n",
+          "    obtain ⟨p, hx, ho⟩ := churchRosser.mp h\n",
+          "    rw [omega_rigid_reduct ho] at hx\n",
+          "    exact hx\n",
+          "  · exact Red.sound\n",
+          "\n",
+          "theorem beta_Z_iff_red_omega (X : Closed) :\n",
+          "    Beta X Z ↔ Red X Factor.omegaTerm := by\n",
+          "  rw [← z_beta_omega]\n",
+          "  exact beta_omega_iff_red_omega X\n",
+          "\n",
+          "#print axioms d_beta_self\n",
+          "#print axioms z_beta_omega\n",
+          "#print axioms every_closed_has_identity_proof\n",
+          "#print axioms omega_rigid_reduct\n",
+          "#print axioms beta_omega_iff_red_omega\n",
+          "#print axioms beta_Z_iff_red_omega\n",
+          "end FrontierResearch.BareSeparation\n"
+        ]
+      ]
+    ]
+  ],
+  "Ident5": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.BareSeparation\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def D : Closed := lam (Factor.I ·ₗ (var none ·ₗ var none))\n",
+          "def Z : Closed := D ·ₗ D\n",
+          "\n",
+          "theorem d_beta_self : Beta D Factor.self := by\n",
+          "  apply Beta.lam\n",
+          "  apply Beta.root\n",
+          "\n",
+          "theorem z_beta_omega : Beta Z Factor.omegaTerm := by\n",
+          "  exact Beta.app d_beta_self d_beta_self\n",
+          "\n",
+          "theorem every_closed_has_identity_proof (X : Closed) :\n",
+          "    Beta X (ident ·ₗ X) := by\n",
+          "  exact (identFixed X).symm\n",
+          "\n",
+          "theorem omega_rigid_reduct {Y : Closed} (h : Red Factor.omegaTerm Y) :\n",
+          "    Y = Factor.omegaTerm := by\n",
+          "  exact Factor.omegaControl.2.1 Y h\n",
+          "\n",
+          "theorem beta_omega_iff_red_omega (X : Closed) :\n",
+          "    Beta X Factor.omegaTerm ↔ Red X Factor.omegaTerm := by\n",
+          "  constructor\n",
+          "  · intro h\n",
+          "    obtain ⟨p, hx, ho⟩ := churchRosser.mp h\n",
+          "    rw [omega_rigid_reduct ho] at hx\n",
+          "    exact hx\n",
+          "  · exact Red.sound\n",
+          "\n",
+          "theorem beta_Z_iff_red_omega (X : Closed) :\n",
+          "    Beta X Z ↔ Red X Factor.omegaTerm := by\n",
+          "  constructor\n",
+          "  · intro h\n",
+          "    exact (beta_omega_iff_red_omega X).mp (h.trans z_beta_omega)\n",
+          "  · intro h\n",
+          "    exact (Red.sound h).trans z_beta_omega.symm\n",
+          "\n",
+          "#print axioms d_beta_self\n",
+          "#print axioms z_beta_omega\n",
+          "#print axioms every_closed_has_identity_proof\n",
+          "#print axioms omega_rigid_reduct\n",
+          "#print axioms beta_omega_iff_red_omega\n",
+          "#print axioms beta_Z_iff_red_omega\n",
+          "end FrontierResearch.BareSeparation\n"
+        ]
+      ]
+    ]
+  ],
+  "Ref1": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.LiteralBare\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- A minimal reference operator with a literal printer-like component.  The\n",
+          "   exact Ω proof treats `o` as the whole operator and relies on its rigidity.\n",
+          "   A printer component below is intentionally reducible. -/\n",
+          "def o : Closed := Factor.omegaTerm\n",
+          "def printerStub : Closed := ident ·ₗ ident\n",
+          "def reference : Closed := o ·ₗ printerStub\n",
+          "def supplied : Closed := reference ·ₗ ident\n",
+          "def changedLeft : Closed := (o ·ₗ ident) ·ₗ ident\n",
+          "\n",
+          "theorem printer_step : Par printerStub ident := by\n",
+          "  exact .root (.refl _) (.refl _)\n",
+          "\n",
+          "theorem reference_changes_in_parallel :\n",
+          "    Par reference (o ·ₗ ident) := by\n",
+          "  exact .app (.refl _) printer_step\n",
+          "\n",
+          "theorem supplied_changes_in_parallel : Par supplied changedLeft := by\n",
+          "  exact .app reference_changes_in_parallel (.refl _)\n",
+          "\n",
+          "theorem reference_not_rigid : ¬ Rigid reference := by\n",
+          "  intro h\n",
+          "  have e := h reference_changes_in_parallel\n",
+          "  have q := (T.app.inj e).2\n",
+          "  change (ident ·ₗ ident) = ident at q\n",
+          "  cases q\n",
+          "\n",
+          "/- This is exactly the layer shape used in the Ω proof, with `reference` in\n",
+          "   place of the rigid whole operator.  It fails even at one parallel round. -/\n",
+          "theorem no_reference_layer :\n",
+          "    ¬ ∃ t : Closed, changedLeft = reference ·ₗ t := by\n",
+          "  rintro ⟨t, h⟩\n",
+          "  have q := (T.app.inj h).1\n",
+          "  have r := (T.app.inj q).2\n",
+          "  change (ident ·ₗ ident) = ident at r\n",
+          "  cases r\n",
+          "\n",
+          "#print axioms printer_step\n",
+          "#print axioms reference_changes_in_parallel\n",
+          "#print axioms supplied_changes_in_parallel\n",
+          "#print axioms reference_not_rigid\n",
+          "#print axioms no_reference_layer\n",
+          "end FrontierResearch.LiteralBare\n"
+        ]
+      ]
+    ]
+  ],
+  "Ref2": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.LiteralBare\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def o : Closed := Factor.omegaTerm\n",
+          "def printerStub : Closed := ident ·ₗ ident\n",
+          "def reference : Closed := o ·ₗ printerStub\n",
+          "def supplied : Closed := reference ·ₗ ident\n",
+          "def changedLeft : Closed := (o ·ₗ ident) ·ₗ ident\n",
+          "\n",
+          "theorem printer_step : Par printerStub ident := by\n",
+          "  exact .root (.refl _) (.refl _)\n",
+          "\n",
+          "theorem reference_changes_in_parallel :\n",
+          "    Par reference (o ·ₗ ident) := by\n",
+          "  exact .app (.refl _) printer_step\n",
+          "\n",
+          "theorem supplied_changes_in_parallel : Par supplied changedLeft := by\n",
+          "  exact .app reference_changes_in_parallel (.refl _)\n",
+          "\n",
+          "theorem reference_not_rigid : ¬ Rigid reference := by\n",
+          "  intro h\n",
+          "  have e := h reference_changes_in_parallel\n",
+          "  have q := (T.app.inj e).2\n",
+          "  change ident = (ident ·ₗ ident) at q\n",
+          "  cases q\n",
+          "\n",
+          "theorem no_reference_layer :\n",
+          "    ¬ ∃ t : Closed, changedLeft = reference ·ₗ t := by\n",
+          "  rintro ⟨t, h⟩\n",
+          "  have q := (T.app.inj h).1\n",
+          "  have r := (T.app.inj q).2\n",
+          "  change ident = (ident ·ₗ ident) at r\n",
+          "  cases r\n",
+          "\n",
+          "#print axioms printer_step\n",
+          "#print axioms reference_changes_in_parallel\n",
+          "#print axioms supplied_changes_in_parallel\n",
+          "#print axioms reference_not_rigid\n",
+          "#print axioms no_reference_layer\n",
+          "end FrontierResearch.LiteralBare\n"
+        ]
+      ]
+    ]
+  ],
+  "Ref3": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Factor\n",
+          "\n",
+          "namespace FrontierResearch.LiteralBare\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def o : Closed := Factor.omegaTerm\n",
+          "def printerStub : Closed := ident ·ₗ ident\n",
+          "def reference : Closed := o ·ₗ printerStub\n",
+          "def supplied : Closed := reference ·ₗ ident\n",
+          "def changedLeft : Closed := (o ·ₗ ident) ·ₗ ident\n",
+          "\n",
+          "theorem printer_step : Par printerStub ident := by\n",
+          "  exact .root (.refl _) (.refl _)\n",
+          "\n",
+          "theorem reference_changes_in_parallel :\n",
+          "    Par reference (o ·ₗ ident) := by\n",
+          "  exact .app (.refl _) printer_step\n",
+          "\n",
+          "theorem supplied_changes_in_parallel : Par supplied changedLeft := by\n",
+          "  exact .app reference_changes_in_parallel (.refl _)\n",
+          "\n",
+          "theorem reference_not_rigid : ¬ Rigid reference := by\n",
+          "  intro h\n",
+          "  have e := h reference_changes_in_parallel\n",
+          "  have q := (T.app.inj e).2\n",
+          "  change ident = (ident ·ₗ ident) at q\n",
+          "  cases q\n",
+          "\n",
+          "theorem no_reference_layer :\n",
+          "    ¬ ∃ t : Closed, changedLeft = reference ·ₗ t := by\n",
+          "  rintro ⟨t, h⟩\n",
+          "  have q := (T.app.inj h).1\n",
+          "  have r := (T.app.inj q).2\n",
+          "  change ident = (ident ·ₗ ident) at r\n",
+          "  cases r\n",
+          "\n",
+          "/- A printer body can also manufacture a literal Ω prefix independently of\n",
+          "   the substituted input mark. -/\n",
+          "def printerCall (f : Closed) : Closed := ident ·ₗ (o ·ₗ f)\n",
+          "\n",
+          "theorem printer_exposes_literal_o (f : Closed) :\n",
+          "    Beta (printerCall f) (o ·ₗ f) := by\n",
+          "  exact Beta.root\n",
+          "\n",
+          "theorem printer_o_is_not_input_mark :\n",
+          "    Beta (printerCall o) (o ·ₗ o) := by\n",
+          "  exact printer_exposes_literal_o o\n",
+          "\n",
+          "#print axioms printer_step\n",
+          "#print axioms reference_changes_in_parallel\n",
+          "#print axioms supplied_changes_in_parallel\n",
+          "#print axioms reference_not_rigid\n",
+          "#print axioms no_reference_layer\n",
+          "#print axioms printer_exposes_literal_o\n",
+          "#print axioms printer_o_is_not_input_mark\n",
+          "end FrontierResearch.LiteralBare\n"
+        ]
+      ]
+    ]
+  ]
+}

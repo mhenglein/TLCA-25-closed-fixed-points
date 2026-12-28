@@ -1,0 +1,4 @@
+'FrontierResearch.BareSeparation.d_beta_self' does not depend on any axioms
+'FrontierResearch.BareSeparation.z_beta_omega' does not depend on any axioms
+'FrontierResearch.BareSeparation.every_closed_has_identity_proof' does not depend on any axioms
+'FrontierResearch.BareSeparation.omega_rigid_reduct' depends on axioms: [propext]

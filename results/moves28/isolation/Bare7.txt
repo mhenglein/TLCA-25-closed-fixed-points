@@ -1,0 +1,11 @@
+'FrontierResearch.W29.maskO' does not depend on any axioms
+'FrontierResearch.W29.bare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.masks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.orbit' depends on axioms: [propext]
+'FrontierResearch.W29.fromHit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.hit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolated' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolation' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.vulnerable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.atDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]

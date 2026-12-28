@@ -1,0 +1,15 @@
+<stdin>:23:10: error(lean.unknownIdentifier): Unknown identifier `rigSpine`
+<stdin>:23:4: error: Tactic `cases` failed: major premise type is not an inductive type
+  ?m.251
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+case root.refl
+A : Type
+a : Rigid d
+p✝ : T (Option A)
+l : Par (var none ·ₗ var none) p✝
+r : Par d d
+x✝ : ?m.251
+⊢ sub (plug d) p✝ = o
+'FrontierResearch.W29.maskO' does not depend on any axioms

@@ -1,0 +1,107 @@
+'FrontierResearch.W29.maskO' does not depend on any axioms
+'FrontierResearch.W29.bare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.masks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.orbit' depends on axioms: [propext]
+'FrontierResearch.W29.fromHit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.hit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolated' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolation' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.vulnerable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.atDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.sealedHit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.stop' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:529:19: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `c` is a value of type
+  T Unit
+<stdin>:531:19: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `c` is a value of type
+  T Unit
+<stdin>:572:12: error: don't know how to synthesize implicit argument `B`
+  @replace Unit ?m.32 (opened o I k) Z h fun x => o ·ₗ I ·ₗ I
+context:
+k : Nat
+h : Beta (opened o I k) Z
+⊢ Type
+<stdin>:572:32: error: don't know how to synthesize implicit argument `A`
+  @app ?m.32 (o ·ₗ I) I
+context:
+k : Nat
+h : Beta (opened o I k) Z
+x✝ : Unit
+⊢ Type
+<stdin>:572:42: error: don't know how to synthesize implicit argument `A`
+  @I ?m.32
+context:
+k : Nat
+h : Beta (opened o I k) Z
+x✝ : Unit
+⊢ Type
+<stdin>:572:32: error: don't know how to synthesize implicit argument `A`
+  @app ?m.32 o I
+context:
+k : Nat
+h : Beta (opened o I k) Z
+x✝ : Unit
+⊢ Type
+<stdin>:572:37: error: don't know how to synthesize implicit argument `A`
+  @I ?m.32
+context:
+k : Nat
+h : Beta (opened o I k) Z
+x✝ : Unit
+⊢ Type
+<stdin>:572:32: error: don't know how to synthesize implicit argument `A`
+  @o ?m.32
+context:
+k : Nat
+h : Beta (opened o I k) Z
+x✝ : Unit
+⊢ Type
+<stdin>:572:7: error: failed to infer `have` declaration type
+<stdin>:570:50: error: unsolved goals
+k : Nat
+h : Beta (opened o I k) Z
+⊢ False
+<stdin>:579:12: error: don't know how to synthesize implicit argument `A`
+  @Beta ?m.9 (Tag.call o t) Z
+context:
+A B : Type
+x : A
+m n p q r : T A
+u v w F H X Y : Closed
+e : Program
+t : T ?m.9
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:579:32: error: don't know how to synthesize implicit argument `A`
+  @Z ?m.9
+context:
+A B : Type
+x : A
+m n p q r : T A
+u v w F H X Y : Closed
+e : Program
+t : T ?m.9
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:579:18: error: don't know how to synthesize implicit argument `A`
+  @Tag.call ?m.9 o t
+context:
+A B : Type
+x : A
+m n p q r : T A
+u v w F H X Y : Closed
+e : Program
+t : T ?m.9
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:579:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:583:8: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'FrontierResearch.W29.callTest' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W29.omitted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+<stdin>:587:14: error(lean.unknownIdentifier): Unknown constant `hidden`

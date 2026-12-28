@@ -1,0 +1,13 @@
+<stdin>:10:23: error: Application type mismatch: The argument
+  ident
+has type
+  Closed
+but is expected to have type
+  T (Option Empty)
+in the application
+  app ident
+<stdin>:13:8: error: declaration uses `sorry`
+'FrontierResearch.BareSeparation.d_beta_self' depends on axioms: [sorryAx]
+'FrontierResearch.BareSeparation.z_beta_omega' depends on axioms: [sorryAx]
+'FrontierResearch.BareSeparation.every_closed_has_identity_proof' does not depend on any axioms
+'FrontierResearch.BareSeparation.omega_rigid_reduct' depends on axioms: [propext]

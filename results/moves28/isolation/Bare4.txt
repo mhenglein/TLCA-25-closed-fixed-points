@@ -1,0 +1,17 @@
+'FrontierResearch.W29.maskO' does not depend on any axioms
+'FrontierResearch.W29.bare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.masks' depends on axioms: [propext, Quot.sound]
+<stdin>:234:12: error: Type mismatch
+  h
+has type
+  ∃ k, m✝ = it o k Z
+but is expected to have type
+  ∃ j, m✝ = it o j m✝
+<stdin>:237:4: error: Type mismatch
+  ih (stepStack k a)
+has type
+  ∃ j, p✝ = it o j n✝
+but is expected to have type
+  ∃ j, p✝ = it o j (it o k Z)
+'FrontierResearch.W29.orbit' depends on axioms: [sorryAx]
+'FrontierResearch.W29.fromHit' depends on axioms: [propext, sorryAx, Quot.sound]
