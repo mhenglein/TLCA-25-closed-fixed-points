@@ -1,0 +1,15 @@
+'FrontierResearch.P28Names.uniqueZero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.omegaPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.rigidParam' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.excludes' depends on axioms: [propext, Quot.sound]
+<stdin>:311:40: error: Application type mismatch: The argument
+  l
+has type
+  Fills (entry X) m✝ n✝
+but is expected to have type
+  Fills (entry X) m✝ (closedIn y)
+in the application
+  ih (Decidable.byContradiction fun a => readSpine._proof_1_2 le a) l
+<stdin>:301:4: error: Alternative `abs` has not been provided

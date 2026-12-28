@@ -1,0 +1,82 @@
+<stdin>:104:44: error: Application type mismatch: The argument
+  e
+has type
+  v ·ₗ w = closedIn Y✝
+but is expected to have type
+  closedIn Y✝ = closedIn ?m.126
+in the application
+  ⟨d, e⟩
+<stdin>:129:20: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case app.nil
+A A✝ : Type
+v w : T A✝
+ih : ∀ {B : Type} {p : List Bool} (σ : A✝ → T B), Site (sub σ v) p → Origin σ v p
+jh : ∀ {B : Type} {p : List Bool} (σ : A✝ → T B), Site (sub σ w) p → Origin σ w p
+B : Type
+σ : A✝ → T B
+h : Site (sub σ (v ·ₗ w)) []
+s : A✝ → Option Closed
+m : T A✝
+d : Fills s m (v ·ₗ w)
+τ : A✝ → T B
+⊢ Keeps s τ → Painted (sub τ m) [] ↔ Painted m []
+<stdin>:139:24: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case app.cons.false.inl
+A A✝ : Type
+v w : T A✝
+ih : ∀ {B : Type} {p : List Bool} (σ : A✝ → T B), Site (sub σ v) p → Origin σ v p
+jh : ∀ {B : Type} {p : List Bool} (σ : A✝ → T B), Site (sub σ w) p → Origin σ w p
+B : Type
+σ : A✝ → T B
+p : List Bool
+h : Site (sub σ (v ·ₗ w)) (false :: p)
+q : List Bool
+g : Site v q
+t : ∀ {s : A✝ → Option Closed} {m : T A✝}, Fills s m v → ∀ (τ : A✝ → T B), Keeps s τ → Painted (sub τ m) p ↔ Painted m q
+s : A✝ → Option Closed
+m : T A✝
+d : Fills s m (v ·ₗ w)
+τ : A✝ → T B
+⊢ Keeps s τ → Painted (sub τ m) (false :: p) ↔ Painted m (false :: q)
+<stdin>:154:22: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case app.cons.true.inl
+A A✝ : Type
+v w : T A✝
+ih : ∀ {B : Type} {p : List Bool} (σ : A✝ → T B), Site (sub σ v) p → Origin σ v p
+jh : ∀ {B : Type} {p : List Bool} (σ : A✝ → T B), Site (sub σ w) p → Origin σ w p
+B : Type
+σ : A✝ → T B
+p : List Bool
+h : Site (sub σ (v ·ₗ w)) (true :: p)
+q : List Bool
+g : Site w q
+t : ∀ {s : A✝ → Option Closed} {m : T A✝}, Fills s m w → ∀ (τ : A✝ → T B), Keeps s τ → Painted (sub τ m) p ↔ Painted m q
+s : A✝ → Option Closed
+m : T A✝
+d : Fills s m (v ·ₗ w)
+τ : A✝ → T B
+⊢ Keeps s τ → Painted (sub τ m) (true :: p) ↔ Painted m (true :: q)
+<stdin>:176:24: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case lam.cons.false.inl
+A A✝ : Type
+v : T (Option A✝)
+ih : ∀ {B : Type} {p : List Bool} (σ : Option A✝ → T B), Site (sub σ v) p → Origin σ v p
+B : Type
+σ : A✝ → T B
+p : List Bool
+h : Site (sub σ v.lam) (false :: p)
+q : List Bool
+g : Site v q
+t :
+  ∀ {s : Option A✝ → Option Closed} {m : T (Option A✝)},
+    Fills s m v → ∀ (τ : Option A✝ → T (Option B)), Keeps s τ → Painted (sub τ m) p ↔ Painted m q
+s : A✝ → Option Closed
+m : T A✝
+d : Fills s m v.lam
+τ : A✝ → T B
+⊢ Keeps s τ → Painted (sub τ m) (false :: p) ↔ Painted m (false :: q)
+'FrontierResearch.P28Paint.origin' depends on axioms: [propext, sorryAx]
