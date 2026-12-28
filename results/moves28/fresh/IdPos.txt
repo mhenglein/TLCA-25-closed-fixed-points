@@ -1,0 +1,2 @@
+'FrontierResearch.FreshRule.identityKernel' does not depend on any axioms
+'FrontierResearch.FreshRule.identityHasTwoFixed' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,13 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+FrontierResearch.Probes.subRed {A B : Type} {m n : T A} (s : A → T B) (h : Red m n) : Red (sub s m) (sub s n)
+FrontierResearch.Shorten.expose {A : Type} {m n p : T A} (h : Head m n) (d : Red m p) : Below m p ∨ Red n p
+FrontierResearch.Shorten.binder {A : Type} {p : T A} {b : T (Option A)} (h : Red b.lam p) : ∃ c, p = c.lam ∧ Red b c
+FrontierResearch.Factor.openBinder {A : Type} {m : T A} {b : T (Option A)} (h : Beta m b.lam) :
+  Beta (ren some m ·ₗ var none) b
+FrontierResearch.FixedTraces.Stage.liftClosed {A : Type} (m : Closed) : T A
+FrontierResearch.Bohm.closedSelf (m : Closed) : closedIn m = m
+FrontierResearch.Stages.Data.mk (e s d t : Closed) : Stages.Data

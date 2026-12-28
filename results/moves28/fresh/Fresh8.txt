@@ -1,0 +1,90 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+<stdin>:690:8: error: failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+x : Closed
+_x : (r : Closed) ×' (_ : Red (loop anchor x) r) ×' Red anchor r
+a✝² :
+  ∀ (y : (r : Closed) ×' (_ : Red (loop anchor x) r) ×' Red anchor r),
+    InvImage (fun x1 x2 => x1 < x2) (fun x_1 => PSigma.casesOn x_1 fun r l => PSigma.casesOn l fun l m => bsize r) y
+        _x →
+      False
+r : Closed
+l✝ : (_ : Red (loop anchor x) r) ×' Red anchor r
+a✝¹ :
+  ∀ (y : (r : Closed) ×' (_ : Red (loop anchor x) r) ×' Red anchor r),
+    InvImage (fun x1 x2 => x1 < x2) (fun x_1 => PSigma.casesOn x_1 fun r l => PSigma.casesOn l fun l m => bsize r) y
+        ⟨r, l✝⟩ →
+      False
+l : Red (loop anchor x) r
+m : Red anchor r
+a✝ :
+  ∀ (y : (r : Closed) ×' (_ : Red (loop anchor x) r) ×' Red anchor r),
+    InvImage (fun x1 x2 => x1 < x2) (fun x_1 => PSigma.casesOn x_1 fun r l => PSigma.casesOn l fun l m => bsize r) y
+        ⟨r, ⟨l, m⟩⟩ →
+      False
+a : Visible anchor I (atI r)
+q : Visible anchor (loop anchor x) (atI r)
+h✝¹ : Drop (loop anchor x) anchor (atI r)
+w : T Empty
+h✝ : Red (loop anchor x) w ∧ Red anchor w ∧ bsize w < bsize (atI r)
+u : Red (loop anchor x) w
+right✝ : Red anchor w ∧ bsize w < bsize (atI r)
+v : Red anchor w
+lt : bsize w < bsize (atI r)
+⊢ bsize w < bsize r
+<stdin>:706:10: error: failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+x y z : Closed
+e : ¬Beta (loop z x) z
+_x : (r : Closed) ×' (_ : Red (loop z x) r) ×' Red (loop z y) r
+a✝² :
+  ∀ (y_1 : (r : Closed) ×' (_ : Red (loop z x) r) ×' Red (loop z y) r),
+    InvImage (fun x1 x2 => x1 < x2) (fun x_1 => PSigma.casesOn x_1 fun r l => PSigma.casesOn l fun l m => bsize r) y_1
+        _x →
+      Beta x y
+r : Closed
+l✝ : (_ : Red (loop z x) r) ×' Red (loop z y) r
+a✝¹ :
+  ∀ (y_1 : (r : Closed) ×' (_ : Red (loop z x) r) ×' Red (loop z y) r),
+    InvImage (fun x1 x2 => x1 < x2) (fun x_1 => PSigma.casesOn x_1 fun r l => PSigma.casesOn l fun l m => bsize r) y_1
+        ⟨r, l✝⟩ →
+      Beta x y
+l : Red (loop z x) r
+m : Red (loop z y) r
+a✝ :
+  ∀ (y_1 : (r : Closed) ×' (_ : Red (loop z x) r) ×' Red (loop z y) r),
+    InvImage (fun x1 x2 => x1 < x2) (fun x_1 => PSigma.casesOn x_1 fun r l => PSigma.casesOn l fun l m => bsize r) y_1
+        ⟨r, ⟨l, m⟩⟩ →
+      Beta x y
+q : Visible z (loop z x) (atI r)
+a : Visible z (loop z y) (atI r)
+h✝¹ : Drop (loop z x) (loop z y) (atI r)
+w : T Empty
+h✝ : Red (loop z x) w ∧ Red (loop z y) w ∧ bsize w < bsize (atI r)
+u : Red (loop z x) w
+right✝ : Red (loop z y) w ∧ bsize w < bsize (atI r)
+v : Red (loop z y) w
+lt : bsize w < bsize (atI r)
+⊢ bsize w < bsize r
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, sorryAx, Quot.sound]

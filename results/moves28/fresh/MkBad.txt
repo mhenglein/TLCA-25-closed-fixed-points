@@ -1,0 +1,4 @@
+<stdin>:13:56: error: unsolved goals
+A : Type
+z : T A
+⊢ Beta (closedIn ident) (closedIn ident)
