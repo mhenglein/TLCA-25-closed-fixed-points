@@ -1,0 +1,41 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancelStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.greater' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.standardAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.canAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.maxExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.oneQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.left' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.install' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.start' does not depend on any axioms
+'FrontierResearch.Meter28.Deliver.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.wall' does not depend on any axioms
+'FrontierResearch.Meter28.Exact.total' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.reached' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exposeBoth' depends on axioms: [propext, Quot.sound]
+<stdin>:1428:15: error: Ambiguous term
+  pack
+Possible interpretations:
+  Deliver.pack : (?m.28 → ?m.29) → ?m.29 → ?m.29 → T ?m.28 → T ?m.29
+
+  Factor.pack : Closed → Closed
+<stdin>:1428:4: error: `simp` made no progress
+<stdin>:1431:15: error: Ambiguous term
+  pack
+Possible interpretations:
+  Deliver.pack : (?m.33 → ?m.34) → ?m.34 → ?m.34 → T ?m.33 → T ?m.34
+
+  Factor.pack : Closed → Closed
+<stdin>:1431:4: error: `simp` made no progress
+'FrontierResearch.Meter28.Exact.nFuel' depends on axioms: [propext, sorryAx]
+'FrontierResearch.Meter28.Exact.exactBill' depends on axioms: [propext, Quot.sound]

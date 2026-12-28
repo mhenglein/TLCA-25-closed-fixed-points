@@ -1,0 +1,60 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancelStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.greater' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.standardAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.canAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.maxExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.oneQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.left' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.install' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.start' does not depend on any axioms
+'FrontierResearch.Meter28.Deliver.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.wall' does not depend on any axioms
+'FrontierResearch.Meter28.Exact.total' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.reached' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exposeBoth' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.nFuel' depends on axioms: [propext]
+'FrontierResearch.Meter28.Exact.exactBill' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exactMinimum' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.tablePrices' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.cascade' depends on axioms: [propext]
+'FrontierResearch.Ladder28.sameOperator' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.margin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.lower' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.sameAction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.turn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.shorten' depends on axioms: [propext, Quot.sound]
+<stdin>:1877:18: error: Application type mismatch: The argument
+  r
+has type
+  Red X z
+but is expected to have type
+  Red X Y
+in the application
+  smaller a r
+<stdin>:1877:8: error: failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+c : Data
+X Y : Closed
+a : Red (classifier c ·ₗ X) X
+b : Red X Y
+a✝ : ∀ (y : Red X Y), InvImage (fun x1 x2 => x1 < x2) (fun x => nodes Y) y b → False
+z : T Empty
+h✝ : Red X z ∧ nodes z < nodes Y
+r : Red X z
+l : nodes z < nodes Y
+⊢ False
+'FrontierResearch.Ladder28.Preserve.positive' depends on axioms: [sorryAx]

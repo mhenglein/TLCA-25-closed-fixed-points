@@ -1,0 +1,13 @@
+archived deletion mismatch at lambda x.(lambda y.x) I
+I h=0 steps=5 states=158/158 common=0 parents_differing=18
+I h=1 steps=5 states=52/52 common=0 parents_differing=0
+I h=2 steps=5 states=33/33 common=0 parents_differing=0
+I h=3 steps=6 states=37/37 common=0 parents_differing=0
+I h=4 steps=6 states=27/27 common=0 parents_differing=0
+linear h=0 steps=5 states=166/166 common=0 parents_differing=18
+linear h=1 steps=5 states=53/53 common=0 parents_differing=0
+linear h=2 steps=5 states=33/33 common=0 parents_differing=0
+linear h=3 steps=6 states=37/37 common=0 parents_differing=0
+linear h=4 steps=6 states=27/27 common=0 parents_differing=0
+PASS indexed reductions equal fresh-name reductions on all visited parents
+Unbounded common reduct UNKNOWN
