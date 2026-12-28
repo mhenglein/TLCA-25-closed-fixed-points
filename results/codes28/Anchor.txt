@@ -1,0 +1,6 @@
+'FrontierResearch.CodeAnchor.extras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.CodeAnchor.misses' does not depend on any axioms
+'FrontierResearch.CodeAnchor.curryI' does not depend on any axioms
+'FrontierResearch.CodeAnchor.two' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeAnchor.basin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeAnchor.singletonCode' depends on axioms: [propext, Quot.sound]

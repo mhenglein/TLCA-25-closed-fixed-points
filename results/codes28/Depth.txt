@@ -1,0 +1,4 @@
+'CodeDepth.liftPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDepth.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDepth.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CodeDepth.history' depends on axioms: [propext, Classical.choice, Quot.sound]

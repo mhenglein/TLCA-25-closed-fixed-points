@@ -1,0 +1,5 @@
+'FrontierResearch.CodeProbe.shown' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeProbe.single' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeProbe.collapse' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeProbe.ray' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeProbe.noRebuild' depends on axioms: [propext, Classical.choice, Quot.sound]

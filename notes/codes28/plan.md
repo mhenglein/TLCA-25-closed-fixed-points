@@ -1,0 +1,11 @@
+# What would force every fixed point to be a code?
+
+28 December 2026 · E28 · [scope](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8143342651) · [Q001](../../research/questions/Q001.md), [C021](../../research/claims/C021.md). Main `2d6fe3160a8816a06a16f183d0a870122a509a89`, continuing [#196](https://github.com/mhenglein/TLCA-25-closed-fixed-points/pull/196) at `aff6b76ead6323c2684cc765618916a9ebcca511`.
+
+Use finite closed λ terms and equality modulo β, including when there is no normal form. Let T x = λf.f (x (λv.f v)). Write D for all T-fixed classes except Curry's A. Choose B in D. Require a closed encoder C with precisely the [default kernel](../readings27/codes.md), so C x = C y just for x = y or x,y both in D. Ask for closed H with H(C x) = C(T x) at every closed x.
+
+## Route and first falsifier
+
+The kernel and update give exactly two fixed codes, C A and C B. To conclude two actual fixed classes we still need every closed fixed z of H to be in the image. One tempting sufficient condition is for H to rebuild its output as C(R z), perhaps on a later step chosen according to z. Test the smallest necessary consequence of this proposal before trying to implement it. Can one informative closed reader R recover an input for this rebuilding even just at the code of Z = Ω (λa b.b)? Try to reproduce the unrolled probe Tⁿ Z by a program that fails at other reader inputs. Include n = 0, arbitrary n, computations under the binder, constant recovery, and a code returning only on a particular set of inputs. Use confluence and lift the reduction through the rigid argument in Lean.
+
+A failure would exclude a method of ensuring coverage, without excluding coverage itself. Then try restricting returns to inputs outside the image, and check carefully where effective enumeration and an omitted class are used. Compare the [list implementation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8142400688), which needs no such reader. Independent lines test other ways of encoding and forcing additional points. Keep the tests separate until the first verdict. No assumptions of inverse terms, decidable code membership, uniform bounds, or equality from agreement on every closed argument are part of Q001.

@@ -1,0 +1,64 @@
+<stdin>:11:10: error: Only parameters appearing in the declaration header may have their binders kinds be overridden
+
+Hint: If this is not intended to be an override, use a binder with a type: for example, `(x : _)`
+<stdin>:18:31: error: Function expected at
+  Walk
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  T
+
+Hint: The identifier `Walk` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:25:14: error: Function expected at
+  Data
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  T
+<stdin>:28:19: error: Function expected at
+  Walk
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  T
+
+Hint: The identifier `Walk` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:36:19: error: Function expected at
+  Walk
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  T
+
+Hint: The identifier `Walk` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:47:30: error: Function expected at
+  Walk
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  T
+
+Hint: The identifier `Walk` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:70:31: error(lean.unknownIdentifier): Unknown identifier `d`
+<stdin>:70:34: error(lean.unknownIdentifier): Unknown identifier `d.paths`
+<stdin>:70:9: error: Tactic `rcases` failed: `x✝ : ?m.18` is not an inductive datatype
+<stdin>:74:18: error(lean.unknownIdentifier): Unknown identifier `d.allCodes`
+<stdin>:74:9: error: Tactic `rcases` failed: `x✝ : ?m.7` is not an inductive datatype
+<stdin>:82:14: error(lean.unknownIdentifier): Unknown identifier `d.law`
+<stdin>:81:48: error: unsolved goals
+α : Type
+T C H : α → α
+x : α
+p : H (C x) = C x
+⊢ ∃ y, T y = x ∧ C y = C x ∧ H (C y) = C y
+<stdin>:91:34: error(lean.unknownIdentifier): Unknown identifier `d`
+<stdin>:91:11: error: Tactic `rcases` failed: `x✝ : ?m.42` is not an inductive datatype
+'CodeDepth.liftPath' depends on axioms: [sorryAx]
+'CodeDepth.cancel' depends on axioms: [sorryAx]
+'CodeDepth.square' depends on axioms: [sorryAx]
+'CodeDepth.history' depends on axioms: [sorryAx, Classical.choice]
