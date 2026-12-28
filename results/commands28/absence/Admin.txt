@@ -1,0 +1,2 @@
+'FrontierResearch.SingleCallCheck.first_root_is_free' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCallCheck.wrapper_reduces' does not depend on any axioms

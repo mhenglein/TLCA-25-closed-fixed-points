@@ -1,0 +1,4 @@
+'FrontierResearch.SideRoute.protected_first_round' depends on axioms: [propext]
+'FrontierResearch.SideRoute.erase_mark' does not depend on any axioms
+'FrontierResearch.SideRoute.duplicate_mark' does not depend on any axioms
+'FrontierResearch.SideRoute.duplicate_under_binder' depends on axioms: [propext, Quot.sound]
