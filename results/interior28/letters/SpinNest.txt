@@ -1,0 +1,5 @@
+'FrontierResearch.P28Loop.avoids' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.read' depends on axioms: [propext, Quot.sound]
+<stdin>:134:8: error(lean.unknownIdentifier): Unknown identifier `descend`
+<stdin>:135:0: error: unused termination hints, function is not recursive
+'FrontierResearch.P28Loop.descend' depends on axioms: [propext, sorryAx, Quot.sound]

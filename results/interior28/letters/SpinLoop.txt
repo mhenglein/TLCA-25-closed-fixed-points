@@ -1,0 +1,2 @@
+'FrontierResearch.P28Loop.avoids' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.read' depends on axioms: [propext, Quot.sound]

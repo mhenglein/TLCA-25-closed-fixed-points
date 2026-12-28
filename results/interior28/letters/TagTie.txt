@@ -1,0 +1,12 @@
+'FrontierResearch.P28Carrier.exactAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideCycle' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:144:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sub ?s (box ?x ?y)
+in the target expression
+  Beta (sub (plug z) (ren some C ·ₗ box (ren some (plug (point (build C)) none)) (var none))) (C ·ₗ box (tied C) z)
+
+C z : Closed
+⊢ Beta (sub (plug z) (ren some C ·ₗ box (ren some (plug (point (build C)) none)) (var none))) (C ·ₗ box (tied C) z)
+'FrontierResearch.P28Carrier.fromPrinter' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.Good.shape' depends on axioms: [propext, Classical.choice, Quot.sound]

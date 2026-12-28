@@ -1,0 +1,9 @@
+<stdin>:48:32: error: Function expected at
+  ih
+but this term has type
+  Walk G x y✝
+
+Note: Expected a function because this term is being applied to the argument
+  a
+'FrontierResearch.P28Carrier.exactAt' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideCycle' depends on axioms: [propext, sorryAx, Quot.sound]

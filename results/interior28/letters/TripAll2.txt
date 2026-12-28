@@ -1,0 +1,8 @@
+'FrontierResearch.CounterexampleDirect.a_absorbs' does not depend on any axioms
+'FrontierResearch.CounterexampleDirect.b_absorbs' does not depend on any axioms
+'FrontierResearch.CounterexampleDirect.separated' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CounterexampleDirect.pair' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CounterexampleDirect.oneProbe' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CounterexampleDirect.anchors' does not depend on any axioms
+'FrontierResearch.CounterexampleDirect.proper' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CounterexampleDirect.split' depends on axioms: [propext, Quot.sound]

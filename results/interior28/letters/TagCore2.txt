@@ -1,0 +1,2 @@
+'FrontierResearch.P28Carrier.exactAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideCycle' depends on axioms: [propext, Quot.sound]

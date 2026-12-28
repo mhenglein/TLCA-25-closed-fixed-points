@@ -1,0 +1,22 @@
+'FrontierResearch.CounterexampleDirect.a_absorbs' does not depend on any axioms
+'FrontierResearch.CounterexampleDirect.b_absorbs' does not depend on any axioms
+'FrontierResearch.CounterexampleDirect.separated' depends on axioms: [propext, Quot.sound]
+<stdin>:221:38: error: Application type mismatch: The argument
+  ident
+has type
+  Closed
+but is expected to have type
+  T (Option Empty)
+in the application
+  var none ·ₗ ident
+<stdin>:224:64: error: Type mismatch
+  Beta.root
+has type
+  Beta (lam ?m.5 ·ₗ ?m.6) (sub (plug ?m.6) ?m.5)
+but is expected to have type
+  Beta (left ·ₗ x) (x ·ₗ ident)
+'FrontierResearch.CounterexampleDirect.pair' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CounterexampleDirect.oneProbe' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CounterexampleDirect.anchors' depends on axioms: [sorryAx]
+'FrontierResearch.CounterexampleDirect.proper' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.CounterexampleDirect.split' depends on axioms: [propext, sorryAx, Quot.sound]
