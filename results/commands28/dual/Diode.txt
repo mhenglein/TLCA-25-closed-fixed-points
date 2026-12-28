@@ -1,0 +1,4 @@
+'Duo28.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duo28.otherAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duo28.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duo28.others' depends on axioms: [propext, Classical.choice, Quot.sound]

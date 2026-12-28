@@ -1,0 +1,2 @@
+'TLCA25DiagCollapse.diagonalSection' depends on axioms: [propext, Quot.sound]
+'TLCA25DiagCollapse.hypothetical_row_separation' depends on axioms: [propext, Quot.sound]

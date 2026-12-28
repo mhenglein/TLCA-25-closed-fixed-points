@@ -1,0 +1,114 @@
+{
+  "Duplex": [
+    "Incomparable",
+    [
+      [
+        61,
+        62,
+        [
+          "    refine ⟨?_,(Spectrum.fixedCongr (.app .refl l) r).mpr h⟩\n",
+          "    exact ⟨l.trans k,h⟩\n"
+        ]
+      ],
+      [
+        188,
+        334,
+        []
+      ]
+    ]
+  ],
+  "Diode": [
+    "Incomparable",
+    [
+      [
+        188,
+        334,
+        []
+      ]
+    ]
+  ],
+  "TwoPaths": [
+    "Incomparable",
+    [
+      [
+        308,
+        334,
+        []
+      ]
+    ]
+  ],
+  "NameBox": [
+    "BoxBottom",
+    [
+      [
+        13,
+        15,
+        [
+          "    (l : Red (box a x) R)\n",
+          "    (r : Red (box b y) R) :\n"
+        ]
+      ],
+      [
+        21,
+        23,
+        [
+          "    (l : Red (box a x) R)\n",
+          "    (r : Red (box b y) R) :\n"
+        ]
+      ]
+    ]
+  ],
+  "OldBox": [
+    "NameBox",
+    [
+      [
+        7,
+        7,
+        [
+          "open FrontierResearch.Injective\n"
+        ]
+      ],
+      [
+        8,
+        9,
+        []
+      ]
+    ]
+  ],
+  "BadBox": [
+    "NameBox",
+    [
+      [
+        8,
+        9,
+        [
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "Unqualified": [
+    "BadBox",
+    [
+      [
+        9,
+        10,
+        []
+      ],
+      [
+        13,
+        15,
+        [
+          "    (l : Red (box a x) R) (r : Red (box b y) R) :\n"
+        ]
+      ],
+      [
+        21,
+        23,
+        [
+          "    (l : Red (box a x) R) (r : Red (box b y) R) :\n"
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+# Separation test with only diagonal coverage
+
+28 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8151113439) · [Earlier menu](../descent28/two.md) · [Own row](../resolution/own-row.md)
+
+Use the same C021 literal abstraction J and tags a,b,r. Write A=J(a), B=J(b), V(x,y)=J(r(x,y)) and D(x)=V(x,x). Only permanent links r(A,A)–a, r(A,B)–b and diagonal r(v,v)–a with proof D v = v are allowed, plus repetitions of a–a or b–b. There is no r(B,B)–b instruction. Can A and B be separated? If so, one computationally inaccessible fixed point of the A row is exhibited. This would not yet bound the whole A row.
+
+First prove joint injectivity even before coverage and decide which diagonal certificates are safe to omit. In particular a candidate v = B can be omitted if its fixedness and equality are both certified. Test the exact row exclusion and cardinality away from A. Use actual terms in Lean and inspect the assumptions. Then study an A–B join through two copies of an arbitrary diagonal payload. Do not equate bounds for different certificates or treat two joins as one. Before adding variants check whether a supposed bound follows only for previously priced list programs. Keep the two independent challenges separate from the proof of the menu. Stop each test once proved, refuted or blocked after five attempts. Use the same scoped paths under commands28 and no library edits.
