@@ -1,0 +1,39 @@
+<stdin>:28:2: error: Too many variable names provided at alternative `start`: 3 provided, but 2 expected
+<stdin>:30:4: error: Invalid alternative name `var`: Expected `refl` or `step`
+<stdin>:31:4: error: Invalid alternative name `lam`: Expected `refl` or `step`
+<stdin>:32:4: error: Invalid alternative name `app`: Expected `refl` or `step`
+<stdin>:29:4: error: Alternative `refl` has not been provided
+<stdin>:29:4: error: Alternative `step` has not been provided
+<stdin>:37:2: error: Too many variable names provided at alternative `start`: 3 provided, but 2 expected
+<stdin>:38:37: error: Application type mismatch: The argument
+  u
+has type
+  Red D u✝
+of sort `Prop` but is expected to have type
+  T ?m.22
+of sort `Type 1` in the application
+  @unrenameStep ?m.22 ?m.23 u
+<stdin>:38:16: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ?m.25 = ren ?m.24 w✝
+
+case start
+A : Type
+p q : T A
+D : Closed
+d : Passive D
+u✝ : Closed
+u : Red D u✝
+e : Par (closedIn u✝) q
+w✝ : T ?m.22
+f : Par sorry w✝
+right✝ : ?m.25 = ren ?m.24 w✝
+⊢ Stem D q
+<stdin>:43:33: error: Application type mismatch: The argument
+  g
+has type
+  Par p✝¹ p✝
+but is expected to have type
+  Par p✝¹ (p✝ ·ₗ q✝)
+in the application
+  ih g
+'Permanent.lasts' depends on axioms: [propext, sorryAx, Quot.sound]

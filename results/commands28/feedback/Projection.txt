@@ -1,0 +1,7 @@
+'Feedback.fixedTail' depends on axioms: [propext, Quot.sound]
+'Feedback.projected' depends on axioms: [propext, Quot.sound]
+'Feedback.candidateEquation' depends on axioms: [propext, Quot.sound]
+'Feedback.candidateIff' depends on axioms: [propext, Quot.sound]
+'Feedback.fixedShape' depends on axioms: [propext, Quot.sound]
+'Feedback.fixedProjectionInjective' depends on axioms: [propext, Quot.sound]
+'Feedback.nonemptyProjection' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+'Permanent.lasts' depends on axioms: [propext, Quot.sound]
+'Permanent.permanent' depends on axioms: [propext, Quot.sound]
+'Permanent.forReader' depends on axioms: [propext, Quot.sound]
+'Permanent.atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
