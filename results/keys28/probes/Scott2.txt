@@ -1,0 +1,46 @@
+<stdin>:134:2: error: Type mismatch
+  Beta.refl
+has type
+  Beta ?m.51 ?m.51
+but is expected to have type
+  Beta
+    (sub (plug n)
+      (sub (up (plug r))
+        (sub (up (up (plug (succF ·ₗ n))))
+          (pair (var none) (ren some (ren some (ren some succF)) ·ₗ var (some none))))))
+    (pair n (succF ·ₗ r))
+<stdin>:130:53: error: This simp argument is unused:
+  BohmSeed.shift
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stepInnerBody, sub, up, plug, lift2, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:133:13: error: This simp argument is unused:
+  sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [up, plug, cancel, lift3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:133:18: error: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, plug, cancel, lift3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:133:22: error: This simp argument is unused:
+  plug
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, cancel, lift3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:133:28: error: This simp argument is unused:
+  cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, lift3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

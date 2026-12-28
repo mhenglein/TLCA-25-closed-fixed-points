@@ -1,0 +1,23 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+<stdin>:383:16: error: Application type mismatch: The argument
+  congrArg T.app (l f p)
+has type
+  (FrontierResearch.sub f w✝).app = w✝.app
+but is expected to have type
+  FrontierResearch.sub f = w✝.app
+in the application
+  congr (congrArg T.app (l f p))
+<stdin>:413:16: error: Application type mismatch: The argument
+  congrArg app (ih a ?m.70)
+has type
+  (sub (Put.set a (closedIn x)) p).app = p.app
+but is expected to have type
+  sub (Put.set a (closedIn x)) = p.app
+in the application
+  congr (congrArg app (ih a ?m.70))
+'FrontierResearch.K28.start' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]

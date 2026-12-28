@@ -1,0 +1,1 @@
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]

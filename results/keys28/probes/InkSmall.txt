@@ -1,0 +1,18 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+<stdin>:383:10: error(lean.unknownIdentifier): Unknown identifier `congrArg₂`
+<stdin>:395:52: error: Application type mismatch: The argument
+  lam b
+has type
+  Edit ?m.8 ?m.9 (T.lam ?m.11) (T.lam ?m.12)
+of sort `Prop` but is expected to have type
+  T Empty
+of sort `Type 1` in the application
+  Red x ⋯
+<stdin>:413:10: error(lean.unknownIdentifier): Unknown identifier `congrArg₂`
+<stdin>:420:2: error: Unnecessary `generalizing` argument: Variable `v` is generalized automatically
+'FrontierResearch.K28.start' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+<stdin>:452:14: error(lean.unknownIdentifier): Unknown constant `Edit.mates`

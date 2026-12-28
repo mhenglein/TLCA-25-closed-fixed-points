@@ -1,0 +1,60 @@
+<stdin>:31:20: error(lean.invalidField): Invalid field `eq`: The environment does not contain `Function.eq`, so it is not possible to project the field `eq` from an expression
+  rig i
+of type
+  Par (key i) ?m.30 → ?m.30 = key i
+<stdin>:29:58: error: unsolved goals
+A : Type
+i j : Bool
+e : Beta (key i) (key j)
+w✝ : T A
+l : Red (key i) w✝
+r : Red (key j) w✝
+⊢ i = j
+<stdin>:36:9: error: Only parameters appearing in the declaration header may have their binders kinds be overridden
+
+Hint: If this is not intended to be an override, use a binder with a type: for example, `(x : _)`
+<stdin>:41:30: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:47:23: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:47:39: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:54:22: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:55:4: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:62:22: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:62:62: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:63:4: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:76:23: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:77:9: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:78:2: error: Unnecessary `generalizing` argument: Variable `v` is generalized automatically
+<stdin>:107:22: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:108:9: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:112:11: error: Tactic `rcases` failed: `x✝ : Prop` is not an inductive datatype
+<stdin>:117:42: error(lean.unknownIdentifier): Unknown identifier `Edit`
+
+Note: It is not possible to treat `Edit` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:119:21: error(lean.unknownIdentifier): Unknown identifier `Edit.app`
+<stdin>:119:9: error: Tactic `rcases` failed: `x✝ : ?m.35` is not an inductive datatype
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, sorryAx, Quot.sound]

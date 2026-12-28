@@ -1,0 +1,40 @@
+<stdin>:27:2: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)
+  var x
+<stdin>:37:2: error(lean.inductiveParamMismatch): Mismatched inductive type parameter in
+  Marked (some m) (fun u => D (ren ?m.18 u)) l r
+The provided argument
+  Option A
+is not definitionally equal to the expected parameter
+  A
+
+Note: The value of parameter `A` must be fixed throughout the inductive declaration. Consider making this parameter an index if it must vary.
+<stdin>:43:9: error: Function expected at
+  Marked
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  m
+
+Hint: The identifier `Marked` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:52:28: error: Type mismatch
+  ident
+has type
+  Closed
+but is expected to have type
+  T Bool
+<stdin>:63:7: error(lean.unknownIdentifier): Unknown identifier `normalRigid`
+<stdin>:72:6: error: Function expected at
+  Marked
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  false
+
+Hint: The identifier `Marked` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:72:50: error: unsolved goals
+x✝ : Sort u_1
+Marked : x✝
+h : sorry
+⊢ False

@@ -1,0 +1,3 @@
+'FrontierResearch.PrinterKeys.periodicCoordinate' does not depend on any axioms
+'FrontierResearch.PrinterKeys.jointFromH' does not depend on any axioms
+'FrontierResearch.PrinterKeys.hLinksCollapse' does not depend on any axioms

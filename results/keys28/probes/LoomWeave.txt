@@ -1,0 +1,159 @@
+<stdin>:13:42: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  E
+<stdin>:13:48: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  s
+<stdin>:14:43: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  E
+<stdin>:14:49: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  s
+<stdin>:14:55: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  d
+<stdin>:15:33: error(lean.unknownIdentifier): Unknown identifier `front`
+<stdin>:15:50: error: Application type mismatch: The argument
+  E
+has type
+  T A
+but is expected to have type
+  Closed
+in the application
+  back E
+<stdin>:16:33: error(lean.unknownIdentifier): Unknown identifier `front`
+<stdin>:16:45: error(lean.unknownIdentifier): Unknown identifier `halfG`
+<stdin>:17:28: error(lean.unknownIdentifier): Unknown identifier `halfG`
+<stdin>:17:43: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  t
+<stdin>:18:30: error(lean.unknownIdentifier): Unknown identifier `halfF`
+<stdin>:18:45: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  t
+<stdin>:18:65: error: Function expected at
+  w
+but this term has type
+  T A
+
+Note: Expected a function because this term is being applied to the argument
+  u
+<stdin>:19:30: error(lean.unknownIdentifier): Unknown identifier `slot`
+<stdin>:19:48: error(lean.unknownIdentifier): Unknown identifier `tail`
+<stdin>:20:34: error(lean.unknownIdentifier): Unknown identifier `item`
+<stdin>:23:11: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:23:28: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:24:13: error(lean.unknownIdentifier): Unknown identifier `row`
+<stdin>:24:17: error(lean.unknownIdentifier): Unknown identifier `item`
+<stdin>:24:22: error(lean.unknownIdentifier): Unknown identifier `slot`
+<stdin>:24:27: error(lean.unknownIdentifier): Unknown identifier `tail`
+<stdin>:24:32: error(lean.unknownIdentifier): Unknown identifier `halfF`
+<stdin>:24:38: error(lean.unknownIdentifier): Unknown identifier `halfG`
+<stdin>:24:44: error(lean.unknownIdentifier): Unknown identifier `front`
+<stdin>:28:4: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:35:10: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:35:27: error(lean.unknownIdentifier): Unknown identifier `slot`
+
+Note: It is not possible to treat `slot` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:35:53: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:35:78: error(lean.unknownIdentifier): Unknown identifier `tail`
+
+Note: It is not possible to treat `tail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:36:30: error(lean.unknownIdentifier): Unknown identifier `front`
+<stdin>:36:42: error(lean.unknownIdentifier): Unknown identifier `halfG`
+<stdin>:37:35: error(lean.unknownIdentifier): Unknown identifier `halfF`
+<stdin>:37:49: error(lean.unknownIdentifier): Unknown identifier `halfG`
+<stdin>:35:96: error: unsolved goals
+A : Type
+E s d t u : T A
+⊢ Beta sorry (sorry ·ₗ (sorry ·ₗ sorry))
+<stdin>:46:10: error(lean.unknownIdentifier): Unknown identifier `tail`
+
+Note: It is not possible to treat `tail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:46:25: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:46:64: error(lean.unknownIdentifier): Unknown identifier `tail`
+
+Note: It is not possible to treat `tail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:47:20: error(lean.unknownIdentifier): Unknown identifier `front`
+<stdin>:47:37: error: Application type mismatch: The argument
+  E
+has type
+  T A
+but is expected to have type
+  Closed
+in the application
+  back E
+<stdin>:48:41: error(lean.unknownIdentifier): Unknown identifier `halfF`
+<stdin>:48:55: error(lean.unknownIdentifier): Unknown identifier `halfG`
+<stdin>:46:81: error: unsolved goals
+A : Type
+E s d t : T A
+⊢ Beta sorry (sorry ·ₗ sorry)
+<stdin>:59:15: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:59:44: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:60:10: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:60:27: error(lean.unknownIdentifier): Unknown identifier `item`
+
+Note: It is not possible to treat `item` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:65:11: error(lean.unknownIdentifier): Unknown identifier `frontStep`
+<stdin>:69:10: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:69:43: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:70:8: error(lean.unknownIdentifier): Unknown identifier `trace`
+<stdin>:74:10: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:74:26: error(lean.unknownIdentifier): Unknown identifier `row`
+
+Note: It is not possible to treat `row` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:77:14: error(lean.unknownIdentifier): Unknown constant `pairPrint`

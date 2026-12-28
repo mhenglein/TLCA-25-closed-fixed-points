@@ -1,0 +1,45 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.trialsBuild' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.examIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.hits' depends on axioms: [propext, Quot.sound]
+<stdin>:1932:39: error: Application type mismatch: The argument
+  ih
+has type
+  Beta (num k ·ₗ N ·ₗ lit D.z) (it N k (lit D.z)) → Beta (it N k (lit D.z)) (lit (EnumData.word k))
+but is expected to have type
+  Beta ?m.38 ?m.40
+in the application
+  Beta.app Beta.refl ih
+'FrontierResearch.K28.Make.compile' depends on axioms: [propext, sorryAx, Quot.sound]

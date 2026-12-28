@@ -1,0 +1,26 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:865:64: error: Type mismatch
+  Par.rename p ?m.98
+has type
+  Par (ren ?m.98 a✝) (ren ?m.98 b✝)
+but is expected to have type
+  Par (sub (Put.set none (closedIn x)) a✝) (sub (Put.set none (closedIn x)) b✝)
+<stdin>:865:73: error: Application type mismatch: The argument
+  Empty.elim
+has type
+  Empty → ?m.96
+but is expected to have type
+  Option Empty → ?m.93
+in the application
+  Par.rename p Empty.elim
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+<stdin>:78:2: error: Unnecessary `generalizing` argument: Variable `v` is generalized automatically
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,41 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+<stdin>:1056:39: error: Application type mismatch: The argument
+  q1
+has type
+  Edit i j w' z
+but is expected to have type
+  Edit i j w' t
+in the application
+  guardedOrbit ne g (Guarded.next hw) tw q1
+<stdin>:1056:52: error: Application type mismatch: The argument
+  k
+has type
+  Beta z t'
+but is expected to have type
+  Beta t ?m.293
+in the application
+  g.stable k
+<stdin>:1075:63: error: Type mismatch
+  all
+has type
+  ∀ ⦃x : Closed⦄, Stages.Listed e x → Injective.Periodic (act j e) x
+but is expected to have type
+  Stages.Listed e x✝ → Injective.Periodic (act j e) x✝
+the following variables have been introduced by the implicit lambda feature
+  x✝ : Closed
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+<stdin>:1076:2: error: No goals to be solved
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
