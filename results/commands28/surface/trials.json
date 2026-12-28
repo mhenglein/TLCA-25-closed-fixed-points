@@ -1,0 +1,404 @@
+{
+  "Fee": [
+    "Fee2",
+    [
+      [
+        4699,
+        4700,
+        [
+          "    have d3 := d2.map (fun h => h.rename some)\n"
+        ]
+      ],
+      [
+        4727,
+        4732,
+        [
+          "    have a : Beta t r = Beta u r := propext ⟨fun h => e.symm.trans h,fun h => e.trans h⟩\n",
+          "    simp only [feeAt,a]\n"
+        ]
+      ]
+    ]
+  ],
+  "Tickets": [
+    "Fee2",
+    [
+      [
+        4676,
+        4761,
+        []
+      ]
+    ]
+  ],
+  "PricedTable": [
+    "Tickets",
+    [
+      [
+        4601,
+        4676,
+        []
+      ]
+    ]
+  ],
+  "Profile": [
+    "PricedTable",
+    [
+      [
+        4532,
+        4601,
+        []
+      ]
+    ]
+  ],
+  "Braced": [
+    "Profile",
+    [
+      [
+        4438,
+        4532,
+        []
+      ]
+    ]
+  ],
+  "Nest": [
+    "Braced",
+    [
+      [
+        4363,
+        4438,
+        []
+      ]
+    ]
+  ],
+  "Contact2": [
+    "Nest",
+    [
+      [
+        4268,
+        4363,
+        []
+      ]
+    ]
+  ],
+  "Contact": [
+    "Contact2",
+    [
+      [
+        4180,
+        4181,
+        []
+      ]
+    ]
+  ],
+  "Width2": [
+    "Contact2",
+    [
+      [
+        4156,
+        4268,
+        []
+      ]
+    ]
+  ],
+  "Width": [
+    "Width2",
+    [
+      [
+        4124,
+        4125,
+        [
+          "  cases b with | app d _ =>\n"
+        ]
+      ],
+      [
+        4128,
+        4129,
+        [
+          "    have inert {b} (s : Red _ (lam b)) : False := by\n"
+        ]
+      ]
+    ]
+  ],
+  "SingleTable": [
+    "Width2",
+    [
+      [
+        4066,
+        4070,
+        [
+          "/- Private control: the one-index version of Mark.Table is inconsistent.\n",
+          "   Table.covers uses literal equality, while ident has two distinct fixed\n",
+          "   witnesses.  This is a semantic check on the “single hard index” pilot. -/\n",
+          "\n",
+          "namespace FrontierResearch.Trap28.Call.Mark\n",
+          "\n",
+          "open T\n"
+        ]
+      ],
+      [
+        4072,
+        4073,
+        []
+      ],
+      [
+        4074,
+        4076,
+        [
+          "theorem noSingletonTable {select : Closed → Nat → Closed}\n",
+          "    (a : Table (fun i => i = 0) select) : False := by\n",
+          "  obtain ⟨i,hi,e0⟩ := a.covers ident (witness 0) (identFixed _)\n",
+          "  obtain ⟨j,hj,e1⟩ := a.covers ident (witness 1) (identFixed _)\n",
+          "  subst i\n",
+          "  subst j\n",
+          "  apply Nat.zero_ne_one\n",
+          "  apply witnessDistinct 0 1\n",
+          "  rw [← e0, ← e1]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        4077,
+        4079,
+        [
+          "end FrontierResearch.Trap28.Call.Mark\n"
+        ]
+      ],
+      [
+        4080,
+        4156,
+        [
+          "#print axioms FrontierResearch.Trap28.Call.Mark.noSingletonTable\n"
+        ]
+      ]
+    ]
+  ],
+  "SuccAudit": [
+    "SingleTable",
+    [
+      [
+        4066,
+        4069,
+        [
+          "namespace TapecompileScCheck\n",
+          "open FrontierResearch\n",
+          "open FrontierResearch.T\n",
+          "open FrontierResearch.Meter28.Deliver\n"
+        ]
+      ],
+      [
+        4070,
+        4085,
+        [
+          "example (n : Nat) (z s : Closed) :\n",
+          "    Red (T.app (T.app (sc (n+1)) z) s) (T.app s (sc n)) := by\n",
+          "  refine .step (.app (.root (.refl _) (.refl _)) (.refl _)) ?_\n",
+          "  refine .step (.root (.refl _) (.refl _)) ?_\n",
+          "  simp only [sub]\n",
+          "  have e : (fun x : Empty => up (plug z) (some (some x))) =\n",
+          "      (fun x : Empty => var (some x)) := by\n",
+          "    funext x\n",
+          "    nomatch x\n",
+          "  have hshift : sub (fun x : Empty => var (some x)) (sc n) = ren some (sc n) := by\n",
+          "    rw [← subRen, subId]\n",
+          "  rw [subRen, subRen, e, hshift, cancel]\n",
+          "  simp [up, plug, sub]\n"
+        ]
+      ],
+      [
+        4087,
+        4090,
+        [
+          "end TapecompileScCheck\n"
+        ]
+      ]
+    ]
+  ],
+  "Spelling": [
+    "PricedTable",
+    [
+      [
+        4601,
+        4601,
+        [
+          "\n",
+          "namespace FrontierResearch.Trap28.Call.Powers\n",
+          "open T MeterProject Histories Stages Factor\n",
+          "open WeakHead (Head Path Below)\n",
+          "open OpenLabels.Wait (Zero)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F x y t u v w m n : Closed} {c : Stages.Data} {b : Bool} {i j : Nat}\n",
+          "open Meter28.Deliver (actual job sc encode applyText installAt)\n",
+          "variable {H : Nat} {p : Closed → Nat}\n",
+          "\n",
+          "-- Independent readback: `reach` already quantifies over every beta spelling.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p) (t : Closed) :\n",
+          "    ∀ i y, End c y → reach F t i y → p t ≤ i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.1\n",
+          "\n",
+          "-- Unpack `reach` to make the arbitrary-spelling quantifier explicit.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p)\n",
+          "    (t u y : Closed) (b : Beta u t) (i : Nat)\n",
+          "    (q : @Compare Empty (protect F t) i (X F u) y)\n",
+          "    (r : End c y) : p t ≤ i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.1 i y r ⟨u, b, q⟩\n",
+          "\n",
+          "-- Easy endpoints have a strict, rather than weak, lower bound.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p) (t : Closed) :\n",
+          "    ∀ i y, easy F t y → reach F t i y → p t < i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.2.1\n",
+          "\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p)\n",
+          "    (t u y : Closed) (b : Beta u t) (i : Nat)\n",
+          "    (q : @Compare Empty (protect F t) i (X F u) y)\n",
+          "    (h : easy F t y) : p t < i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.2.1 i y h ⟨u, b, q⟩\n",
+          "\n",
+          "-- Sublevel marks are cofinal, so the exact lower bound is attained repeatedly.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p) (t : Closed) :\n",
+          "    ∀ k, Hits F c t (p t) k := by\n",
+          "  exact ((Book.shape a s e).2.2 t).2\n",
+          "\n",
+          "-- Stronger attainment readback: a chosen spelling `u` itself can attain the\n",
+          "-- class price, not merely an existential beta-equivalent spelling, after\n",
+          "-- transporting the lower-bound frame to any `t` with `u =β t`.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p)\n",
+          "    (t u : Closed) (b : Beta u t) :\n",
+          "    ∃ i, @Compare Empty (protect F t) (p t) (X F u) (entry c i) ∧\n",
+          "      Service F (entry c i) t := by\n",
+          "  obtain ⟨i, _, w⟩ := s.marks u 0\n",
+          "  have d := Meter28.erase w\n",
+          "  have pu : p u = p t := e.2 u t b\n",
+          "  have top' (v : Closed) :\n",
+          "      @Rounds Empty (protect F t) 1 (X F v) (F ·ₗ X F v) := by\n",
+          "    letI := protect F t\n",
+          "    have q0 : Rounds 0 (G F (W F v) v ·ₗ X F v) (F ·ₗ X F v) :=\n",
+          "      turns ((readG _ _ _).app (.refl _))\n",
+          "    exact Steps.more (ℓ := true) (i := 0) (paid (out _ _ _)) q0\n",
+          "  have clocks' (v : Closed) (k : Nat) :\n",
+          "      @Rounds Empty (protect F t) k (X F v) (nest F k (X F v)) := by\n",
+          "    letI := protect F t\n",
+          "    induction k with\n",
+          "    | zero => exact .done\n",
+          "    | succ k ih =>\n",
+          "      have z := map (fun z => F ·ₗ z) (fun d => Pulse.app (.refl _) d) ih\n",
+          "      rw [nest]\n",
+          "      exact (Nat.add_comm 1 k) ▸ append (top' v) z\n",
+          "  have q : @Compare Empty (protect F t) (p t) (X F u) (entry c i) := by\n",
+          "    rw [← pu]\n",
+          "    exact ⟨_, clocks' u (p u), d⟩\n",
+          "  have r : reach F t (p t) (entry c i) := ⟨u, b, q⟩\n",
+          "  have f := frame a\n",
+          "  have depth := s.height a e t\n",
+          "  have betaEntry : Beta (X F u) (entry c i) :=\n",
+          "    (samePoint (p u) (fixed F u)).symm.trans d.sound.symm\n",
+          "  refine ⟨i, q, (same b).symm.trans betaEntry, ?_⟩\n",
+          "  intro easyEntry\n",
+          "  exact Nat.lt_irrefl _ ((limit f depth r).2.1 easyEntry)\n",
+          "\n",
+          "-- Raising preserves an easy endpoint, including a zero raise.\n",
+          "example (t y : Closed) (h : easy F t y) :\n",
+          "    ∀ k, easy F t (nest F k y) := by\n",
+          "  intro k\n",
+          "  exact higher h k\n",
+          "end FrontierResearch.Trap28.Call.Powers\n"
+        ]
+      ]
+    ]
+  ],
+  "Cofinal": [
+    "Fee2",
+    [
+      [
+        4761,
+        4761,
+        [
+          "\n",
+          "namespace FrontierResearch.Trap28.Call.Powers\n",
+          "open T MeterProject Histories Stages Factor\n",
+          "open WeakHead (Head Path Below)\n",
+          "open OpenLabels.Wait (Zero)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F x y t u v w m n : Closed} {c : Stages.Data} {b : Bool} {i j : Nat}\n",
+          "open Meter28.Deliver (actual job sc encode applyText installAt)\n",
+          "variable {H : Nat} {p : Closed → Nat}\n",
+          "\n",
+          "-- Independent readback: `reach` already quantifies over every beta spelling.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p) (t : Closed) :\n",
+          "    ∀ i y, End c y → reach F t i y → p t ≤ i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.1\n",
+          "\n",
+          "-- Unpack `reach` to make the arbitrary-spelling quantifier explicit.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p)\n",
+          "    (t u y : Closed) (b : Beta u t) (i : Nat)\n",
+          "    (q : @Compare Empty (protect F t) i (X F u) y)\n",
+          "    (r : End c y) : p t ≤ i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.1 i y r ⟨u, b, q⟩\n",
+          "\n",
+          "-- Easy endpoints have a strict, rather than weak, lower bound.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p) (t : Closed) :\n",
+          "    ∀ i y, easy F t y → reach F t i y → p t < i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.2.1\n",
+          "\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p)\n",
+          "    (t u y : Closed) (b : Beta u t) (i : Nat)\n",
+          "    (q : @Compare Empty (protect F t) i (X F u) y)\n",
+          "    (h : easy F t y) : p t < i := by\n",
+          "  exact ((Book.shape a s e).2.2 t).1.2.1 i y h ⟨u, b, q⟩\n",
+          "\n",
+          "-- Sublevel marks are cofinal, so the exact lower bound is attained repeatedly.\n",
+          "example (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p) (t : Closed) :\n",
+          "    ∀ k, Hits F c t (p t) k := by\n",
+          "  exact ((Book.shape a s e).2.2 t).2\n",
+          "\n",
+          "-- Stronger attainment readback: a chosen spelling `u` itself can attain the\n",
+          "-- class price, not merely an existential beta-equivalent spelling, after\n",
+          "-- transporting the lower-bound frame to any `t` with `u =β t`.\n",
+          "theorem eachSpelling (a : Mark.Chosen c F) (s : Book c F H p) (e : Profile H p)\n",
+          "    (t u : Closed) (b : Beta u t) :\n",
+          "    ∀ k, ∃ i, k ≤ i ∧ @Compare Empty (protect F t) (p t) (X F u) (entry c i) ∧\n",
+          "      Service F (entry c i) t := by\n",
+          "  intro k\n",
+          "  obtain ⟨i, beyond, w⟩ := s.marks u k\n",
+          "  have d := Meter28.erase w\n",
+          "  have pu : p u = p t := e.2 u t b\n",
+          "  have top' (v : Closed) :\n",
+          "      @Rounds Empty (protect F t) 1 (X F v) (F ·ₗ X F v) := by\n",
+          "    letI := protect F t\n",
+          "    have q0 : Rounds 0 (G F (W F v) v ·ₗ X F v) (F ·ₗ X F v) :=\n",
+          "      turns ((readG _ _ _).app (.refl _))\n",
+          "    exact Steps.more (ℓ := true) (i := 0) (paid (out _ _ _)) q0\n",
+          "  have clocks' (v : Closed) (k : Nat) :\n",
+          "      @Rounds Empty (protect F t) k (X F v) (nest F k (X F v)) := by\n",
+          "    letI := protect F t\n",
+          "    induction k with\n",
+          "    | zero => exact .done\n",
+          "    | succ k ih =>\n",
+          "      have z := map (fun z => F ·ₗ z) (fun d => Pulse.app (.refl _) d) ih\n",
+          "      rw [nest]\n",
+          "      exact (Nat.add_comm 1 k) ▸ append (top' v) z\n",
+          "  have q : @Compare Empty (protect F t) (p t) (X F u) (entry c i) := by\n",
+          "    rw [← pu]\n",
+          "    exact ⟨_, clocks' u (p u), d⟩\n",
+          "  have r : reach F t (p t) (entry c i) := ⟨u, b, q⟩\n",
+          "  have f := frame a\n",
+          "  have depth := s.height a e t\n",
+          "  have betaEntry : Beta (X F u) (entry c i) :=\n",
+          "    (samePoint (p u) (fixed F u)).symm.trans d.sound.symm\n",
+          "  refine ⟨i, beyond, q, (same b).symm.trans betaEntry, ?_⟩\n",
+          "  intro easyEntry\n",
+          "  exact Nat.lt_irrefl _ ((limit f depth r).2.1 easyEntry)\n",
+          "\n",
+          "-- Raising preserves an easy endpoint, including a zero raise.\n",
+          "example (t y : Closed) (h : easy F t y) :\n",
+          "    ∀ k, easy F t (nest F k y) := by\n",
+          "  intro k\n",
+          "  exact higher h k\n",
+          "end FrontierResearch.Trap28.Call.Powers\n",
+          "\n",
+          "#print axioms FrontierResearch.Trap28.Call.Powers.eachSpelling\n"
+        ]
+      ]
+    ]
+  ]
+}

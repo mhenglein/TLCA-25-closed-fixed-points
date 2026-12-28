@@ -1,0 +1,22 @@
+# Exposure, lower bounds and prescribed prices
+
+28 December 2026 · [Plan](../../notes/commands28/surface-plan.md) · [Proof](../../notes/commands28/surface.md) · [Reproduction](../../notes/commands28/surface-replay.md)
+
+## Quantifiers checked
+
+1. Surface.Narrow supplies a finite list up to β. There is no effectiveness requirement on the list. The argument counts the rightmost argument at each possible weak-head stop up to a first permanent barrier. Confluence of the whole call would give no such bound, since calls with different labels can be β-equal. The coated case uses the rigidity of the operator once it has an Ω reduct. It makes no head normalization assumption about Ω. Testing whether the finite bound can be lowered to one is a separate question.
+2. Powers.reach permits any convertible **tag** representative. In the zero test, normalize neither tag. Join the two tag reducts to a common spelling on the right, and choose that spelling as the source on the left. The free-root obstruction in the reverse direction applies even after reducing inside both halves. Exposure means reaching the whole application at the root. A potential substitution at some open redex is insufficient.
+3. In Powers.limit, a fixedness proof for the endpoint is not presumed in the descent. A raw endpoint can instead have a free diagram to an iterate at an arbitrary closed input. The strict lower bound on easy terms is essential at h=0. Without it an easy zero could count as a witness to the minimum. The induction orders the two auxiliary bounds before the endpoint at each new price. Only a strictly smaller price can use the endpoint conclusion recursively.
+4. [Independent spelling review](surface-profile.md) and [repaired readback](../../results/commands28/surface/Cofinal.txt). Every starting spelling attains the claimed bound on cofinally many rows. In this strengthening the gate must still refer to the original t. This also checks the arbitrary right arm, the actual endpoints, raising of easy spells and the exact boundary cases. The theorem does not impose any computable procedure for detecting the free steps in a given proof.
+5. The proof uses the actual code of F when validating fixedness tickets. The sublevel test may be relative to a supplied enumerator fixed before constructing F. A test chosen after seeing the completed F would require a new argument. On invalid records the literal raised default is needed for Row, as explained in the correction to the independent review. There is no uniform bound required on the size of the proof scripts.
+6. [Table compression review](surface-compression.md) and [compiler review](surface-compiler.md). The tests on the earlier marker table include a one-slot refutation of its literal coverage hypothesis and two constructions relative to a positive selection interface. Neither conclusion rules out a different finite compression. The numerical worker and its production from a computable index are ordinary mathematics. The compiler theorem in Lean explicitly assumes a worker realizing the output for every source and address, and assumes a cofinal ticket sequence with correct tests. The proof uses its own source only at specialization.
+
+## Trials
+
+Width needed the type in a right-argument path. Contact lacked target instances. Fee tried to transport the tag under three binders with a different renaming and left a propositional rewrite under a conditional unresolved. The diagnostic inputs may report provisional axioms. No diagnostic theorem is used. The repaired proofs depend at most on the standard logic and quotient axioms in the [transcript](../../results/commands28/surface/Fee2.txt).
+
+The [reifier](../../experiments/commands28/reify.py) checks 201 closed trees with 15,912 agreed contractions and four extra trees with 659 more. This validates the tested calls including a divergent payload and an 18-binder lookup. It neither evaluates the represented function nor implements a general enumerator in lambda calculus.
+
+## Remaining questions
+
+The bound H on the profile is a real hypothesis of this installation. The case h=0 on the class of one closed term and H elsewhere also prevents a positive search for the complement of actual exposure on these singleton inputs. [The next question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8156803022) concerns an unbounded price for one operator. Neither this nor a stronger exposure bound would by itself settle the total count.

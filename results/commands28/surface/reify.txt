@@ -1,0 +1,2 @@
+PASS all 201 closed terms of 2 to 7 nodes, 15912 steps, range 23 to 121
+PASS divergent, erased, nested and 18-binder inputs [99, 136, 129, 295]
