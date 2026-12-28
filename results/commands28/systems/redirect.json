@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "all-1": {
+      "cases": 75,
+      "rounds": {
+        "0": 66,
+        "1": 9
+      },
+      "sha256": "0f31c3b9fa3307aa7e0d1eff0325203155dcadc3f51e68b5c9299b95c75627b7"
+    },
+    "all-2": {
+      "cases": 26896,
+      "rounds": {
+        "0": 21880,
+        "1": 4760,
+        "2": 256
+      },
+      "sha256": "ac15b4125fff8fb9c79e805742e2fcc0f981721f712d7297dac957d9607182fa"
+    },
+    "seed-15": {
+      "cases": 2000,
+      "rounds": {
+        "0": 1418,
+        "1": 557,
+        "2": 23,
+        "3": 2
+      },
+      "sha256": "cbbf37d737a753fe33b0532ce84974c4f2e35146761858633cbc36aecaa2c087"
+    },
+    "seed-32": {
+      "cases": 2000,
+      "rounds": {
+        "0": 1284,
+        "1": 688,
+        "2": 27,
+        "3": 1
+      },
+      "sha256": "1983a18e17075adff1c3453fcaf93de8e2ca54369757f010f9abfe589ad20a50"
+    },
+    "seed-5": {
+      "cases": 2000,
+      "rounds": {
+        "0": 1590,
+        "1": 394,
+        "2": 16
+      },
+      "sha256": "7be086b1f417791cf2fb5375ad0a3be16a18d2b80d56c5f9740710e3764acc74"
+    }
+  },
+  "isolated_change": "broken",
+  "longest_cascade": 64,
+  "program_sha256": "d63a531b447300d80522fda644c1fb2b8fb1dda791c111c4ed84f3a3ad6a2575",
+  "seed": 2805
+}

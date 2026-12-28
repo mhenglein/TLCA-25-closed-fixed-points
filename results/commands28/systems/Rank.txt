@@ -1,0 +1,2 @@
+'TreeChoice.flag' does not depend on any axioms
+'TreeChoice.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
