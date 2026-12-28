@@ -1,0 +1,7 @@
+# Which name operations on the stabilizer can have the fixed-point property?
+
+28 December 2026 · [Initial question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8150329324) · [Changed test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8151112914)
+
+Let M(a,b) be the closed operators fixing given distinct closed β classes a,b. Test precompleteness of the numbering by syntax with two proofs, first with equality of operators. An affirmative conclusion would give a single H in M with H = λx.F(H x) for arbitrary F in M. The range of H would consist of F-fixed classes, including a,b, which gives infinitely many by the range theorem.
+
+First try to detect the identity class using the head of the result at a fresh variable. Probe also for a zero in M. Distinguish an operation on names from a single closed program accepting arbitrary terms as parameters. For a closed parametrization covering M, demand the identity at one parameter and preservation of one anchor at every parameter. Test the latter against whatever head recovered the variable at the former. Use Lean stdin for the head, inert and two-probe implications. Compare the finite-cover argument for observation images. Stop at a proof, clear obstruction or five failed variants on a premise. A failure at equality of operators does not exclude precompleteness at a coarser relation.

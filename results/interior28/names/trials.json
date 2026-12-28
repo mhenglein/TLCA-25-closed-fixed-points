@@ -1,0 +1,43 @@
+{
+  "Whole": [
+    "BinderHead2",
+    [
+      [
+        99,
+        171,
+        []
+      ]
+    ]
+  ],
+  "BinderHead": [
+    "BinderHead2",
+    [
+      [
+        118,
+        119,
+        [
+          "  have q : Red (sub (fun _ => closedIn a) (behavior F)) (closedIn (lam u)) := by\n"
+        ]
+      ],
+      [
+        133,
+        134,
+        [
+          "        rw [behavior,sub,closedSub,closedSelf,sub,sub] at d\n"
+        ]
+      ]
+    ]
+  ],
+  "BinderHead1": [
+    "BinderHead2",
+    [
+      [
+        133,
+        134,
+        [
+          "        rw [behavior,sub,closedSub,closedSelf,sub,sub] at d\n"
+        ]
+      ]
+    ]
+  ]
+}
