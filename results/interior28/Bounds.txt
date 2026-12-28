@@ -1,0 +1,17 @@
+<stdin>:57:70: error: unsolved goals
+F x : Closed
+L : List Closed
+hr : ∀ (r : Closed), r ∈ L → Observed F r
+covered : ∀ (n : Nat), ∃ r, r ∈ L ∧ ∃ u, Beta (it F n x) (r ·ₗ u)
+c : Nat → Closed := fun n => Classical.choose ⋯
+hc : ∀ (n : Nat), c n ∈ L ∧ ∃ u, Beta (it F n x) (c n ·ₗ u)
+A : List Closed := List.ofFn fun k => c ↑k
+hs : A ⊆ L
+no : ¬∃ i j, i < j ∧ j ≤ L.length ∧ Beta (it F j x) (it F i x)
+distinct : A.Nodup
+contra : L.length + 1 ≤ L.length
+⊢ False
+'FrontierResearch.PhaseReturn.absorbs' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PhaseReturn.internal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PhaseReturn.repeatBy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.PhaseReturn.smallPeriod' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

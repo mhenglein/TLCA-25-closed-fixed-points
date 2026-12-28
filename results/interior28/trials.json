@@ -1,0 +1,147 @@
+{
+  "Bounds": [
+    "Local",
+    [
+      [
+        55,
+        56,
+        [
+          "    (covered : ∀ n : Nat, ∃ r ∈ L, ∃ u, Beta (it F n x) (r ·ₗ u)) :\n"
+        ]
+      ],
+      [
+        57,
+        61,
+        [
+          "  let c := fun n => Classical.choose (covered n)\n",
+          "  have hc (n : Nat) : c n ∈ L ∧ ∃ u, Beta (it F n x) (c n ·ₗ u) :=\n",
+          "    Classical.choose_spec (covered n)\n"
+        ]
+      ],
+      [
+        65,
+        66,
+        [
+          "    exact (hc _).1\n"
+        ]
+      ],
+      [
+        72,
+        77,
+        [
+          "    have r := hr (c i) (hc i).1\n",
+          "    have hx := fixesImage r (hc i).2\n"
+        ]
+      ],
+      [
+        79,
+        80,
+        [
+          "      exact fixesImage (hr (c j) (hc j).1) (hc j).2\n"
+        ]
+      ],
+      [
+        84,
+        85,
+        [
+          "    · simp only [A,List.length_ofFn] at hj\n",
+          "      omega\n"
+        ]
+      ],
+      [
+        89,
+        90,
+        []
+      ],
+      [
+        93,
+        94,
+        [
+          "    (covered : ∀ n : Nat, ∃ r ∈ L, ∃ u, Beta (it F n x) (r ·ₗ u)) :\n"
+        ]
+      ]
+    ]
+  ],
+  "Bounded": [
+    "Local",
+    [
+      [
+        93,
+        94,
+        [
+          "    (covered : ∀ n : Nat, ∃ r ∈ L, ∃ u, Beta (it F n x) (r ·ₗ u)) :\n"
+        ]
+      ],
+      [
+        95,
+        96,
+        [
+          "  obtain ⟨i,j,lt,bound,e⟩ := repeatBy L hr (fun i _ => covered i)\n"
+        ]
+      ]
+    ]
+  ],
+  "Probe": [
+    "Local",
+    [
+      [
+        1,
+        110,
+        [
+          "#check List.Nodup.sublist\n",
+          "#check List.Nodup.length_le_of_subset\n",
+          "#check List.Nodup.length_le_of_injective\n",
+          "#check List.Pairwise.imp\n",
+          "#check List.nodup_iff_injective_get\n",
+          "#check List.nodup_iff_injective_getElem\n",
+          "#check List.nodup_cons\n",
+          "#check List.nodup_range\n",
+          "#check List.Nodup.map\n",
+          "#check List.map_inj_left\n",
+          "#check List.pairwise_iff_get\n",
+          "#check List.ofFn_get\n",
+          "#check List.getElem_ofFn\n",
+          "#check List.erase\n",
+          "#check List.mem_of_mem_erase\n",
+          "#check List.mem_erase_of_ne\n",
+          "#check List.length_erase_of_mem\n",
+          "#check List.length_le_of_subperm\n",
+          "#check List.pairwise_ofFn\n",
+          "#check List.mem_ofFn\n",
+          "#check List.length_ofFn\n",
+          "#check Fin.val_inj\n",
+          "#check Fin.ext\n",
+          "#check FrontierResearch.Injective.subIt\n",
+          "#check FrontierResearch.Factor.ident\n",
+          "#check FrontierResearch.pointFixed\n"
+        ]
+      ]
+    ]
+  ],
+  "ProbeList": [
+    "Local",
+    [
+      [
+        1,
+        110,
+        [
+          "#check List.pairwise_iff_getElem\n",
+          "#check List.pairwise_iff_forall_sublist\n",
+          "#check List.pairwise_map\n",
+          "#check List.nodup_iff_count_le_one\n",
+          "#check List.pairwise_lt_range\n",
+          "#check List.pairwise_lt_range'\n",
+          "#check List.range_succ\n",
+          "#check List.ofFn_succ\n",
+          "#check List.pairwise_iff_forall_sublist\n",
+          "#check List.Nodup.length_le_of_subset\n",
+          "#check FrontierResearch.Injective.itSub\n",
+          "#check FrontierResearch.Factor.constApply\n",
+          "#check FrontierResearch.Beta.app\n",
+          "#check FrontierResearch.Beta.trans\n",
+          "#check Classical.choose_spec\n"
+        ]
+      ]
+    ]
+  ]
+}

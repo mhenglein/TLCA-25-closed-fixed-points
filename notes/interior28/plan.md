@@ -1,0 +1,7 @@
+# A retract in the closure of a single row
+
+28 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8148652680) · [Changed test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8150030392)
+
+Can an internal position of a single row from the path theorem contain an invariant precomplete subset? First restrict to actual images indexed by time. Test the arbitrary integer-indexed phases, then try the weaker assumption of a closed idempotent on a subset. A retraction would supply a fixed class there by an ordinary composition. When images are closed under all observations that respect the anchors, first test if readback implies an invariant changing time label for every value. Two independent controls must keep the original hypotheses visible. A negative result for the raw phases cannot be used to exclude the generated closure.
+
+If a fixed class survives in a control, try a genuine λ example using an injective operator, a point outside its range and a uniform retraction onto its full fixed set. Check the first candidate by projection, use self-application to lift any first coordinate, and use the readback identity for all inputs. Test the difference between finitely many chosen anchors and a finite exhaustion of the full fixed set. Stop on a proof, clear obstruction or five failed variants on the same premise. Use Lean for the raw obstruction, the examples and the conditional use of the path theorem. No assertion here requires a construction of a path from scratch.

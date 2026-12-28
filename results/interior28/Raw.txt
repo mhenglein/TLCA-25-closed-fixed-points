@@ -1,0 +1,7 @@
+'FrontierResearch.P28.no_raw_orbit_fixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28.no_phase_member_fixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28.no_int_phase_member_fixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28.no_fixed_of_strict_support' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28.no_invariant_retract_raw' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28.no_invariant_retract_row' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28.no_invariant_retract_int_row' depends on axioms: [propext, Quot.sound]

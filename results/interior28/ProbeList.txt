@@ -1,0 +1,25 @@
+List.pairwise_iff_getElem.{u_1} {α : Type u_1} {R : α → α → Prop} {l : List α} :
+  List.Pairwise R l ↔ ∀ (i j : Nat) (_hi : i < l.length) (_hj : j < l.length), i < j → R l[i] l[j]
+List.pairwise_iff_forall_sublist.{u_1} {α✝ : Type u_1} {l : List α✝} {R : α✝ → α✝ → Prop} :
+  List.Pairwise R l ↔ ∀ {a b : α✝}, [a, b].Sublist l → R a b
+List.pairwise_map.{u_1, u_2} {α : Type u_1} {α✝ : Type u_2} {f : α → α✝} {R : α✝ → α✝ → Prop} {l : List α} :
+  List.Pairwise R (List.map f l) ↔ List.Pairwise (fun a b => R (f a) (f b)) l
+<stdin>:5:7: error(lean.unknownIdentifier): Unknown constant `List.nodup_iff_count_le_one`
+List.pairwise_lt_range {n : Nat} : List.Pairwise (fun x1 x2 => x1 < x2) (List.range n)
+List.pairwise_lt_range' {s n : Nat} (step : Nat := 1) (pos : 0 < step := by simp) :
+  List.Pairwise (fun x1 x2 => x1 < x2) (List.range' s n step)
+List.range_succ {n : Nat} : List.range n.succ = List.range n ++ [n]
+List.ofFn_succ.{u_1} {α : Type u_1} {n : Nat} {f : Fin (n + 1) → α} : List.ofFn f = f 0 :: List.ofFn fun i => f i.succ
+List.pairwise_iff_forall_sublist.{u_1} {α✝ : Type u_1} {l : List α✝} {R : α✝ → α✝ → Prop} :
+  List.Pairwise R l ↔ ∀ {a b : α✝}, [a, b].Sublist l → R a b
+List.Nodup.length_le_of_subset.{u_1} {α : Type u_1} {l₁ l₂ : List α} (h₁ : l₁.Nodup) (hsub : l₁ ⊆ l₂) :
+  l₁.length ≤ l₂.length
+FrontierResearch.Injective.itSub {A B : Type} (s : A → FrontierResearch.T B) (f x : FrontierResearch.T A) (n : Nat) :
+  FrontierResearch.sub s (FrontierResearch.Injective.it f n x) =
+    FrontierResearch.Injective.it (FrontierResearch.sub s f) n (FrontierResearch.sub s x)
+<stdin>:13:7: error(lean.unknownIdentifier): Unknown identifier `FrontierResearch.Factor.constApply`
+FrontierResearch.Beta.app {A : Type} {m n p q : FrontierResearch.T A} :
+  FrontierResearch.Beta m p → FrontierResearch.Beta n q → FrontierResearch.Beta (m.app n) (p.app q)
+FrontierResearch.Beta.trans {A : Type} {m n p : FrontierResearch.T A} :
+  FrontierResearch.Beta m n → FrontierResearch.Beta n p → FrontierResearch.Beta m p
+Classical.choose_spec.{u} {α : Sort u} {p : α → Prop} (h : ∃ x, p x) : p (Classical.choose h)
