@@ -1,0 +1,100 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancelStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.greater' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.standardAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.canAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.maxExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.oneQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.left' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.install' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.start' does not depend on any axioms
+'FrontierResearch.Meter28.Deliver.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.wall' does not depend on any axioms
+'FrontierResearch.Meter28.Exact.total' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.reached' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exposeBoth' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.nFuel' depends on axioms: [propext]
+'FrontierResearch.Meter28.Exact.exactBill' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exactMinimum' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.tablePrices' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.cascade' depends on axioms: [propext]
+'FrontierResearch.Ladder28.sameOperator' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.margin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.lower' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.sameAction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.turn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.shorten' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.halves' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.detects' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.readG' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.fixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.freeOther' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.plain' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.rigid' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.hard' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.localIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.hitSearch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.troubleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.triggers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.twoHeads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.noExactRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.manyRejections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.offStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.servesSearch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Trap28.Call.thinTypical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.thinIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:3503:5: error: unknown tactic
+<stdin>:3502:20: error: unsolved goals
+F : Closed
+c : Stages.Data
+f : Frame F (End c)
+d : ¬Infinite F
+k : Nat
+b : ∀ (y : Closed), y ∈ segment c k → ¬AllTags F y
+t : Closed
+a : ∀ (y : Closed), y ∈ segment c k → ¬Service F y t
+y : Closed
+j : Nat
+e : y = Stages.entry c j ∨ y = Stages.twice c j
+s : Beta (X F t) y
+p : ¬easy F t y
+⊢ k ≤ j
+<stdin>:3498:69: error: unsolved goals
+F : Closed
+c : Stages.Data
+f : Frame F (End c)
+d : ¬Infinite F
+k : Nat
+b : ∀ (y : Closed), y ∈ segment c k → ¬AllTags F y
+t : Closed
+a : ∀ (y : Closed), y ∈ segment c k → ¬Service F y t
+y : Closed
+j : Nat
+e : y = Stages.entry c j ∨ y = Stages.twice c j
+s : Beta (X F t) y
+p : ¬easy F t y
+v : k ≤ j
+⊢ Late c F k t
+'FrontierResearch.Trap28.Call.eitherLate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.Trap28.Call.closedProper' depends on axioms: [propext, Quot.sound]

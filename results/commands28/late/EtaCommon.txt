@@ -1,0 +1,2 @@
+'FrontierResearch.UniversalAudit.administrative_universal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.UniversalAudit.administrative_universal_for_any_abstraction' depends on axioms: [propext, Quot.sound]

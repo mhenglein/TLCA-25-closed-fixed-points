@@ -1,0 +1,798 @@
+{
+  "PinnedIndices": [
+    "TraceTags",
+    [
+      [
+        3967,
+        4065,
+        []
+      ]
+    ]
+  ],
+  "Prescribe": [
+    "PinnedIndices",
+    [
+      [
+        3947,
+        3948,
+        [
+          "    simpa only [row,if_pos h] using w.prints K i\n"
+        ]
+      ],
+      [
+        3949,
+        3950,
+        [
+          "    simpa only [row,if_neg h] using w.prints K i\n"
+        ]
+      ],
+      [
+        3953,
+        3954,
+        [
+          "  exact ⟨i,h,by simpa only [row,if_pos h] using w.prints K i⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Tape": [
+    "PinnedIndices",
+    [
+      [
+        3900,
+        3967,
+        []
+      ]
+    ]
+  ],
+  "Plant": [
+    "Tape",
+    [
+      [
+        3781,
+        3900,
+        []
+      ]
+    ]
+  ],
+  "PaintFix": [
+    "Plant",
+    [
+      [
+        3704,
+        3781,
+        []
+      ]
+    ]
+  ],
+  "Paint": [
+    "PaintFix",
+    [
+      [
+        3683,
+        3685,
+        [
+          "  obtain ⟨z,w,u⟩ := s.gets _ _ _ (Compare.left d e)\n"
+        ]
+      ]
+    ]
+  ],
+  "MarkerFix": [
+    "PaintFix",
+    [
+      [
+        3621,
+        3704,
+        []
+      ]
+    ]
+  ],
+  "Marker": [
+    "MarkerFix",
+    [
+      [
+        3577,
+        3578,
+        [
+          "  | done => exact e.symm\n"
+        ]
+      ],
+      [
+        3582,
+        3583,
+        [
+          "      exact ih h (immobile k).symm\n"
+        ]
+      ],
+      [
+        3595,
+        3596,
+        []
+      ],
+      [
+        3597,
+        3598,
+        [
+          "  | refl => cases normalClean.eq r\n"
+        ]
+      ],
+      [
+        3601,
+        3602,
+        [
+          "    exact ih v\n"
+        ]
+      ]
+    ]
+  ],
+  "LateFamily": [
+    "MarkerFix",
+    [
+      [
+        3538,
+        3621,
+        []
+      ]
+    ]
+  ],
+  "LateTags": [
+    "LateFamily",
+    [
+      [
+        3502,
+        3504,
+        [
+          "    by_contra h\n"
+        ]
+      ]
+    ]
+  ],
+  "CommonTags": [
+    "LateFamily",
+    [
+      [
+        3462,
+        3538,
+        []
+      ]
+    ]
+  ],
+  "ThinPrefix": [
+    "CommonTags",
+    [
+      [
+        3328,
+        3329,
+        [
+          "theorem Typical.finiteList {ι : Type} {R : ι → Closed → Prop} (l : List ι)\n"
+        ]
+      ]
+    ]
+  ],
+  "ThinPrefixFix": [
+    "ThinPrefix",
+    [
+      [
+        3449,
+        3450,
+        [
+          "  Typical.finiteList (ι := Closed) (R := fun (y t : Closed) => ¬ Service F y t) l (fun y b => skip (a y b))\n"
+        ]
+      ]
+    ]
+  ],
+  "ThinComparison": [
+    "ThinPrefix",
+    [
+      [
+        3379,
+        3462,
+        []
+      ]
+    ]
+  ],
+  "FiniteFilter": [
+    "ThinComparison",
+    [
+      [
+        3348,
+        3351,
+        [
+          "  | var => exact .ofAll fun _ => .var _\n",
+          "  | app _ _ l r => exact ((l e).and (r e)).mono fun _ h => .app h.1 h.2\n",
+          "  | lam _ i => exact (i e.more).mono fun _ h => .lam h\n"
+        ]
+      ],
+      [
+        3354,
+        3357,
+        [
+          "    exact (a.and ((l e.more).and (r e))).mono fun _ k => .root (.inr k.1) k.2.1 k.2.2\n"
+        ]
+      ],
+      [
+        3359,
+        3361,
+        [
+          "  | done {x} : Chain F x x\n",
+          "  | step {x y z} : Sparse F x y → Chain F y z → Chain F x z\n"
+        ]
+      ],
+      [
+        3371,
+        3376,
+        [
+          "  | step a _ ih => exact ((sparseTypical a firstEnv).and ih).mono fun _ d =>\n",
+          "      Steps.more (ℓ := false) (i := 0) d.1 d.2\n"
+        ]
+      ]
+    ]
+  ],
+  "Envs": [
+    "ThinComparison",
+    [
+      [
+        3282,
+        3379,
+        []
+      ]
+    ]
+  ],
+  "BoundTail": [
+    "Envs",
+    [
+      [
+        3137,
+        3137,
+        [
+          "-- Append this block to the pinned private MissingTag.src input.\n"
+        ]
+      ],
+      [
+        3138,
+        3139,
+        [
+          "open T MeterProject Histories Stages\n"
+        ]
+      ],
+      [
+        3141,
+        3142,
+        [
+          "variable {F x y t u : Closed} {c : Stages.Data}\n"
+        ]
+      ],
+      [
+        3143,
+        3151,
+        [
+          "theorem audit_one_hard\n",
+          "    (a : F = classifier c ∨ F = coat (classifier c))\n",
+          "    (nf : ¬ Infinite F) :\n",
+          "    ∃ y, End c y ∧ Beta (X F t) y ∧ ¬ easy F t y := by\n",
+          "  have f : Frame F (End c) := by\n",
+          "    rcases a with rfl|rfl\n",
+          "    · exact plain c\n",
+          "    · exact rigid c\n",
+          "  simpa only [Trouble] using (required f nf t)\n"
+        ]
+      ],
+      [
+        3152,
+        3154,
+        [
+          "theorem audit_raw_local\n",
+          "    (h : ∀ y, End c y → Beta (X F t) y → easy F t y) :\n",
+          "    Local F (End c) t := by\n",
+          "  intro y b w\n",
+          "  exact h y b w\n"
+        ]
+      ],
+      [
+        3155,
+        3158,
+        [
+          "theorem audit_own_hard\n",
+          "    (f : Frame F (End c))\n",
+          "    (h : ∀ y, End c y → Beta (X F t) y → easy F t y) :\n",
+          "    ¬ easy F t (X F t) := by\n",
+          "  exact hard f (audit_raw_local h) (.refl)\n"
+        ]
+      ],
+      [
+        3159,
+        3179,
+        [
+          "theorem audit_own_not_obstruction\n",
+          "    (a : F = classifier c ∨ F = coat (classifier c))\n",
+          "    (h : ∀ y, End c y → Beta (X F t) y → easy F t y) :\n",
+          "    Infinite F := by\n",
+          "  exact (twoHeads c F a (audit_raw_local h)).1\n"
+        ]
+      ],
+      [
+        3181,
+        3184,
+        []
+      ],
+      [
+        3186,
+        3189,
+        [
+          "open T MeterProject Histories Stages\n"
+        ]
+      ],
+      [
+        3191,
+        3192,
+        [
+          "variable {F t y z : Closed} {c : Stages.Data} {B : Closed → Prop}\n"
+        ]
+      ],
+      [
+        3193,
+        3197,
+        [
+          "/- A generic tail version would work if both a search and a frame projection\n",
+          "   for that tail were supplied.  The actual source supplies these only for\n",
+          "   B = End c. -/\n",
+          "theorem audit_generic_outside\n",
+          "    (s : Histories.Search (Hit F B))\n",
+          "    (f : Frame F B)\n",
+          "    (h : Local F B t) :\n",
+          "    ∃ q, Outside F B q := by\n",
+          "  have miss : ¬ Hit F B t := by\n",
+          "    rintro ⟨y,b,e⟩\n",
+          "    exact absent f h b e\n",
+          "  obtain ⟨g,z,m⟩ := room s (hitSat F B) miss\n",
+          "  exact ⟨build F g, roomMap f z (fun x =>\n",
+          "    (localIff f).mpr (fun y b e => m x ⟨y,b,e⟩))⟩\n"
+        ]
+      ],
+      [
+        3198,
+        3202,
+        [
+          "theorem audit_generic_infinite\n",
+          "    (s : Histories.Search (Hit F B))\n",
+          "    (f : Frame F B)\n",
+          "    (h : Local F B t) :\n",
+          "    Infinite F := by\n",
+          "  obtain ⟨q,g⟩ := audit_generic_outside s f h\n",
+          "  exact many g\n"
+        ]
+      ],
+      [
+        3203,
+        3219,
+        [
+          "theorem audit_hard_continues\n",
+          "    (d : @Rounds Empty (protect F t) 0 y z)\n",
+          "    (h : ¬ easy F t y) :\n",
+          "    ¬ easy F t z := by\n",
+          "  intro e\n",
+          "  exact h (delivery d e)\n"
+        ]
+      ],
+      [
+        3220,
+        3235,
+        [
+          "def PrefixEnd (c : Stages.Data) (N : Nat) (y : Closed) :=\n",
+          "  ∃ k, k < N ∧ (y = entry c k ∨ y = twice c k)\n"
+        ]
+      ],
+      [
+        3236,
+        3242,
+        [
+          "def TailEnd (c : Stages.Data) (N : Nat) (y : Closed) :=\n",
+          "  ∃ k, N ≤ k ∧ (y = entry c k ∨ y = twice c k)\n"
+        ]
+      ],
+      [
+        3243,
+        3279,
+        [
+          "/- This is the exact t-depending-on-N reduction.  It isolates the only\n",
+          "   missing premise: avoidance of the finite prefix. -/\n",
+          "theorem audit_index_dependent\n",
+          "    (a : F = classifier c ∨ F = coat (classifier c))\n",
+          "    (N : Nat)\n",
+          "    (avoid : ∃ t, ∀ y, PrefixEnd c N y → ¬ Beta (X F t) y)\n",
+          "    (tailEasy : ∀ t y, TailEnd c N y → Beta (X F t) y → easy F t y) :\n",
+          "    Infinite F := by\n",
+          "  obtain ⟨t,avoid⟩ := avoid\n",
+          "  have loc : Local F (End c) t := by\n",
+          "    intro y hy hb\n",
+          "    obtain ⟨k,rfl|rfl⟩ := hy\n",
+          "    · by_cases l : k < N\n",
+          "      · exact (avoid _ ⟨k,l,.inl rfl⟩ hb).elim\n",
+          "      · exact tailEasy t _ ⟨k, Nat.le_of_not_gt l, .inl rfl⟩ hb\n",
+          "    · by_cases l : k < N\n",
+          "      · exact (avoid _ ⟨k,l,.inr rfl⟩ hb).elim\n",
+          "      · exact tailEasy t _ ⟨k, Nat.le_of_not_gt l, .inr rfl⟩ hb\n",
+          "  exact (twoHeads c F a loc).1\n"
+        ]
+      ],
+      [
+        3281,
+        3282,
+        []
+      ]
+    ]
+  ],
+  "OneHard": [
+    "BoundTail",
+    [
+      [
+        3137,
+        3173,
+        [
+          "/- This file is appended to the pinned MissingTag stdin source before Lean is\n",
+          "   run.  The abstract Nat examples are only quantifier controls: they are not\n",
+          "   lambda-calculus counterexamples. -/\n"
+        ]
+      ],
+      [
+        3178,
+        3179,
+        [
+          "variable {F t : Closed} {c : Stages.Data}\n"
+        ]
+      ],
+      [
+        3180,
+        3235,
+        [
+          "example (f : Frame F (End c)) (finite : ¬ Infinite F) :\n",
+          "    ∀ t, ∃ y, End c y ∧ Fixed F y ∧ Beta (X F t) y ∧\n",
+          "      ∀ z, @Rounds Empty (protect F t) 0 y z → ¬ easy F t z := by\n",
+          "  intro t\n",
+          "  exact triggers f finite t\n"
+        ]
+      ],
+      [
+        3237,
+        3237,
+        [
+          "\n",
+          "namespace LateObstructionQuantifierControl\n",
+          "\n",
+          "def oneHard (_t y : Nat) : Prop := y = 0\n",
+          "\n",
+          "example : ∀ _t, ∃ y, oneHard _t y := by\n",
+          "  intro _\n",
+          "  exact ⟨0, rfl⟩\n",
+          "\n",
+          "example : ¬ (∃ _t, ∀ n, ∃ y, n ≤ y ∧ oneHard _t y) := by\n",
+          "  rintro ⟨_, h⟩\n",
+          "  obtain ⟨y, hy, rfl⟩ := h 1\n",
+          "  omega\n",
+          "\n",
+          "def movingHard (n t y : Nat) : Prop := t = n ∧ y = 0\n",
+          "\n",
+          "example : ∀ n, ∃ t y, movingHard n t y := by\n",
+          "  intro n\n",
+          "  exact ⟨n, 0, rfl, rfl⟩\n",
+          "\n",
+          "example : ¬ (∃ t, ∀ n, ∃ y, n ≤ y ∧ movingHard n t y) := by\n",
+          "  rintro ⟨t, h⟩\n",
+          "  obtain ⟨y, hy, ht, _⟩ := h (t + 1)\n",
+          "  omega\n",
+          "\n",
+          "end LateObstructionQuantifierControl\n"
+        ]
+      ]
+    ]
+  ],
+  "AdminCommon": [
+    "BoundTail",
+    [
+      [
+        3137,
+        3140,
+        [
+          "namespace FrontierResearch.UniversalAudit\n",
+          "open T\n"
+        ]
+      ],
+      [
+        3142,
+        3143,
+        []
+      ],
+      [
+        3144,
+        3153,
+        [
+          "def W0 (t : Closed) : Closed := lam (ren some t ·ₗ var none)\n"
+        ]
+      ],
+      [
+        3154,
+        3159,
+        [
+          "def op : T (Option (Option Empty)) :=\n",
+          "  lam (var (some (show Option (Option Empty) from none)) ·ₗ var none)\n"
+        ]
+      ],
+      [
+        3160,
+        3165,
+        [
+          "def arg : T (Option (Option Empty)) :=\n",
+          "  var (some (show Option Empty from none))\n"
+        ]
+      ],
+      [
+        3166,
+        3171,
+        [
+          "def Universal (op arg : T (Option (Option Empty))) (W : Closed → Closed) : Prop :=\n",
+          "  ∀ t : Closed, ∃ σ : Option (Option Empty) → Closed,\n",
+          "    Beta (sub σ op) (W t) ∧ Beta (sub σ arg) (W t)\n"
+        ]
+      ],
+      [
+        3172,
+        3173,
+        [
+          "theorem eta_of_abstraction {b : T (Option Empty)} :\n",
+          "    Beta (lam (ren some (lam b) ·ₗ var none)) (lam b) := by\n",
+          "  exact .lam (Factor.openBinder .refl)\n"
+        ]
+      ],
+      [
+        3174,
+        3179,
+        [
+          "theorem administrative_universal : Universal op arg W0 := by\n",
+          "  intro t\n",
+          "  refine ⟨fun _ => W0 t, ?_, ?_⟩\n",
+          "  · unfold op W0\n",
+          "    change Beta (lam (ren some (W0 t) ·ₗ var none)) (W0 t)\n",
+          "    exact .lam (Factor.openBinder .refl)\n",
+          "  · unfold arg W0\n",
+          "    exact .refl\n"
+        ]
+      ],
+      [
+        3180,
+        3194,
+        [
+          "theorem administrative_universal_for_any_abstraction\n",
+          "    (W : Closed → Closed) (hW : ∀ t, ∃ b, W t = lam b) :\n",
+          "    Universal op arg W := by\n",
+          "  intro t\n",
+          "  refine ⟨fun _ => W t, ?_, ?_⟩\n",
+          "  · unfold op\n",
+          "    change Beta (lam (ren some (W t) ·ₗ var none)) (W t)\n",
+          "    obtain ⟨b, hb⟩ := hW t\n",
+          "    rw [hb]\n",
+          "    exact .lam (Factor.openBinder .refl)\n",
+          "  · unfold arg\n",
+          "    exact .refl\n"
+        ]
+      ],
+      [
+        3195,
+        3202,
+        [
+          "end FrontierResearch.UniversalAudit\n"
+        ]
+      ],
+      [
+        3203,
+        3209,
+        [
+          "#print axioms FrontierResearch.UniversalAudit.administrative_universal\n",
+          "#print axioms FrontierResearch.UniversalAudit.administrative_universal_for_any_abstraction\n"
+        ]
+      ],
+      [
+        3210,
+        3212,
+        [
+          "namespace FrontierResearch.UniversalAudit\n",
+          "open FrontierResearch.Trap28.Call\n"
+        ]
+      ],
+      [
+        3213,
+        3215,
+        [
+          "example (F : Closed) : Universal op arg (fun t => W F t) := by\n",
+          "  apply administrative_universal_for_any_abstraction\n",
+          "  intro t\n",
+          "  exact ⟨body F t, rfl⟩\n"
+        ]
+      ],
+      [
+        3216,
+        3237,
+        [
+          "end FrontierResearch.UniversalAudit\n"
+        ]
+      ]
+    ]
+  ],
+  "RawUniversal": [
+    "PaintFix",
+    [
+      [
+        3704,
+        3704,
+        [
+          "\n",
+          "/- Audit of the PaintFix conclusion for a raw spelling with a forward\n",
+          "   reduction to the painted spelling.  This is deliberately outside the\n",
+          "   repository. -/\n",
+          "namespace FrontierResearch.Trap28.Call.Mark\n",
+          "open T MeterProject Histories Stages Factor Recurrence\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F x y : Closed} {c : Stages.Data} {paint : Closed → Closed}\n",
+          "\n",
+          "theorem rawFixedNonThin\n",
+          "    (s : Shape c F paint) (h : Clear c F) (f : Fixed F y)\n",
+          "    (e : Red y (paint x)) : Fixed F y ∧ ¬ Thin F y := by\n",
+          "  refine ⟨f, ?_⟩\n",
+          "  intro a\n",
+          "  obtain ⟨t, b⟩ := (thinIff F y).mp a\n",
+          "  exact noFree s h f e t b\n",
+          "\n",
+          "theorem rawPaintedFixed\n",
+          "    (_s : Shape c F paint) (_h : Clear c F) (f : Fixed F y)\n",
+          "    (e : Red y (paint x)) : Fixed F (paint x) :=\n",
+          "  Payload.fixedOfBeta f e.sound\n",
+          "\n",
+          "theorem rawPathFixedNonThin\n",
+          "    (s : Shape c F paint) (h : Clear c F) (f : Fixed F y)\n",
+          "    (e : WeakHead.Path y (paint x)) : Fixed F y ∧ ¬ Thin F y :=\n",
+          "  rawFixedNonThin s h f e.red\n",
+          "\n",
+          "theorem rawPathPaintedFixed\n",
+          "    (_s : Shape c F paint) (_h : Clear c F) (f : Fixed F y)\n",
+          "    (e : WeakHead.Path y (paint x)) : Fixed F (paint x) :=\n",
+          "  rawPaintedFixed _s _h f e.red\n",
+          "\n",
+          "end FrontierResearch.Trap28.Call.Mark\n",
+          "#print axioms FrontierResearch.Trap28.Call.Mark.rawFixedNonThin\n",
+          "#print axioms FrontierResearch.Trap28.Call.Mark.rawPaintedFixed\n"
+        ]
+      ]
+    ]
+  ],
+  "UPath": [
+    "LateFamily",
+    [
+      [
+        3538,
+        3538,
+        [
+          "\n",
+          "/-\n",
+          "  Private control for LateFamily.src.\n",
+          "\n",
+          "  Question: does ¬ Thin F y really imply that every ordinary finite\n",
+          "  fixedness diagram y ->* z <-* F y contains a selected redex whose two\n",
+          "  children are served for every tag?  UPar marks a selected redex in one\n",
+          "  parallel step; redChainOr separates a Red path into a Sparse/Thin path or\n",
+          "  a path containing such a mark.\n",
+          "-/\n",
+          "\n",
+          "namespace FrontierResearch.Trap28.Call\n",
+          "\n",
+          "open T MeterProject Histories\n",
+          "open FrontierResearch.Data FrontierResearch.Data.D\n",
+          "open OpenLabels.Wait (Zero)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "variable {A : Type} {F x y z t : Closed}\n",
+          "\n",
+          "inductive UPar (F : Closed) : {A : Type} → T A → T A → Prop where\n",
+          "  | appL {A : Type} {m n p q : T A} :\n",
+          "      UPar F m p → Par n q → UPar F (app m n) (app p q)\n",
+          "  | appR {A : Type} {m n p q : T A} :\n",
+          "      Par m p → UPar F n q → UPar F (app m n) (app p q)\n",
+          "  | lam {A : Type} {m n : T (Option A)} :\n",
+          "      UPar F m n → UPar F (lam m) (lam n)\n",
+          "  | rootTop {A : Type} {m p : T (Option A)} {n q : T A} :\n",
+          "      (∀ t : Closed, serves F (lam m) n t) →\n",
+          "      Par m p → Par n q →\n",
+          "      UPar F (app (lam m) n) (sub (plug q) p)\n",
+          "  | rootBody {A : Type} {m p : T (Option A)} {n q : T A} :\n",
+          "      UPar F m p → Par n q →\n",
+          "      UPar F (app (lam m) n) (sub (plug q) p)\n",
+          "  | rootArg {A : Type} {m p : T (Option A)} {n q : T A} :\n",
+          "      Par m p → UPar F n q →\n",
+          "      UPar F (app (lam m) n) (sub (plug q) p)\n",
+          "\n",
+          "theorem sparseOfPar {A : Type} {m n : T A} (d : Par m n)\n",
+          "    (h : ¬ UPar F m n) : Sparse F m n := by\n",
+          "  revert h\n",
+          "  induction d with\n",
+          "  | var x => intro _; exact .var x\n",
+          "  | @app A m n p q l r il ir =>\n",
+          "    intro h\n",
+          "    have hl : ¬ UPar F m p := by\n",
+          "      intro u\n",
+          "      exact h (.appL u r)\n",
+          "    have hr : ¬ UPar F n q := by\n",
+          "      intro u\n",
+          "      exact h (.appR l u)\n",
+          "    exact .app (il hl) (ir hr)\n",
+          "  | @lam A m n b ih =>\n",
+          "    intro h\n",
+          "    apply Sparse.lam\n",
+          "    apply ih\n",
+          "    intro u\n",
+          "    exact h (.lam u)\n",
+          "  | @root A m p n q l r il ir =>\n",
+          "    intro h\n",
+          "    have ht : ¬ (∀ t : Closed, serves F (lam m) n t) := by\n",
+          "      intro u\n",
+          "      exact h (.rootTop u l r)\n",
+          "    have hl : ¬ UPar F m p := by\n",
+          "      intro u\n",
+          "      exact h (.rootBody u r)\n",
+          "    have hr : ¬ UPar F n q := by\n",
+          "      intro u\n",
+          "      exact h (.rootArg l u)\n",
+          "    exact .root ht (il hl) (ir hr)\n",
+          "\n",
+          "inductive UPath (F : Closed) : {A : Type} → T A → T A → Prop where\n",
+          "  | one {A : Type} {m n : T A} : UPar F m n → UPath F m n\n",
+          "  | head {A : Type} {m n p : T A} :\n",
+          "      UPar F m n → Red n p → UPath F m p\n",
+          "  | more {A : Type} {m n p : T A} :\n",
+          "      Par m n → UPath F n p → UPath F m p\n",
+          "\n",
+          "theorem redChainOr {m n : Closed} (d : Red m n) :\n",
+          "    Chain F m n ∨ UPath F m n := by\n",
+          "  induction d with\n",
+          "  | refl => exact .inl .done\n",
+          "  | @step m n p d r ih =>\n",
+          "    by_cases h : UPar F m n\n",
+          "    · exact .inr (.head h r)\n",
+          "    · rcases ih with c|u\n",
+          "      · exact .inl (.step (sparseOfPar d h) c)\n",
+          "      · exact .inr (.more d u)\n",
+          "\n",
+          "theorem universalOnEveryDiagram (ny : ¬ Thin F y)\n",
+          "    {z : Closed} (left : Red y z) (right : Red (F ·ₗ y) z) :\n",
+          "    UPath F y z := by\n",
+          "  rcases redChainOr left with c|u\n",
+          "  · exact (ny ⟨z,c,right⟩).elim\n",
+          "  · exact u\n",
+          "\n",
+          "theorem universalOnCompare (ny : ¬ Thin F y) {i : Nat}\n",
+          "    (d : @Compare Empty (protect F t) i y (F ·ₗ y)) :\n",
+          "    ∃ z : Closed, UPath F y z := by\n",
+          "  letI : Target := protect F t\n",
+          "  obtain ⟨z,l,r⟩ := d\n",
+          "  exact ⟨z, universalOnEveryDiagram ny (FrontierResearch.Trap28.erase l) r⟩\n",
+          "\n",
+          "theorem prefixUniversal (l : List Closed)\n",
+          "    (h : ∀ t, ∃ y ∈ l, Service F y t) :\n",
+          "    ∃ y ∈ l, (∀ t, Beta (X F t) y) ∧ ¬ Thin F y ∧\n",
+          "      ∀ {z : Closed}, Red y z → Red (F ·ₗ y) z → UPath F y z := by\n",
+          "  obtain ⟨y,hy,⟨all,ny⟩⟩ := common l h\n",
+          "  refine ⟨y,hy,all,ny,?_⟩\n",
+          "  intro z left right\n",
+          "  exact universalOnEveryDiagram ny left right\n",
+          "\n",
+          "end FrontierResearch.Trap28.Call\n",
+          "\n",
+          "#print axioms FrontierResearch.Trap28.Call.sparseOfPar\n",
+          "#print axioms FrontierResearch.Trap28.Call.redChainOr\n",
+          "#print axioms FrontierResearch.Trap28.Call.universalOnEveryDiagram\n",
+          "#print axioms FrontierResearch.Trap28.Call.universalOnCompare\n",
+          "#print axioms FrontierResearch.Trap28.Call.prefixUniversal\n"
+        ]
+      ]
+    ]
+  ]
+}
