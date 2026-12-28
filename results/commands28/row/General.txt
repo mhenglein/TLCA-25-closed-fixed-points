@@ -1,0 +1,36 @@
+<stdin>:137:14: error(lean.unknownIdentifier): Unknown identifier `weaken`
+<stdin>:142:31: error: Application type mismatch: The argument
+  hx
+has type
+  Beta (diagonal F a) a
+but is expected to have type
+  Beta (triple (F ·ₗ a ·ₗ a) a) a
+in the application
+  tripleDiagonal F a hx
+<stdin>:144:59: error: Application type mismatch: The argument
+  t
+has type
+  Beta (F ·ₗ a ·ₗ a) (a ·ₗ a)
+but is expected to have type
+  Beta (F ·ₗ (a ·ₗ a)) (a ·ₗ a)
+in the application
+  Beta.trans (cross (F ·ₗ (a ·ₗ a)) w a y) t
+<stdin>:147:49: error: Application type mismatch: The argument
+  t
+has type
+  Beta (F ·ₗ a ·ₗ a) (a ·ₗ a)
+but is expected to have type
+  Beta (F ·ₗ (a ·ₗ a)) (a ·ₗ a)
+in the application
+  Beta.trans (Beta.app Beta.refl (h l)) t
+<stdin>:149:49: error: Application type mismatch: The argument
+  t
+has type
+  Beta (F ·ₗ a ·ₗ a) (a ·ₗ a)
+but is expected to have type
+  Beta (F ·ₗ (a ·ₗ a)) (a ·ₗ a)
+in the application
+  Beta.trans (Beta.app Beta.refl (h l)) t
+'FrontierResearch.OwnBuild.cross' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.OwnBuild.rowLaw' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.OwnBuild.wrapper' depends on axioms: [propext, sorryAx, Quot.sound]

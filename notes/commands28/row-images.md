@@ -1,0 +1,99 @@
+# Two rows read back across the diagonal histories
+
+28 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8150527744) · [Strict comparison](four-step.md) · [Replay](row-replay.md)
+
+All equations mean pure β. Assume D x = V(x,x) on closed inputs, D a = a, R x = V(a,x), Rᵖ b = b for a positive p, and b ≠ a. Define bᵢ = R^(i mod p) b for integer i. We refine the [four-step test](four-step.md). The aim is to transport a whole path when **only the row** returns the right endpoint.
+
+## Result
+
+There are a tolerance E*, two families of closed projections Pᵢ and Qᵢ indexed by **all integers**, a closed embedding J and closed terms wᵢ, all terms effective after finite choices, such that
+
+    D(Pᵢ z) = Pᵢ₊₁ z,               D(Qᵢ z) = Qᵢ₊₁ z,
+    Uᵢ(Dⁿ(Wⱼ z)) = Uᵢ z                                                    (1)
+
+for every n ≥ 0 and either choice of P or Q independently for U and W. Equations (1) hold also at a free final argument. Uᵢ distinguishes a,b and a disjoint copy of the full closed quotient carried by J. Thus after any number of steps a label J x still determines the original class x by equality, even when comparing different times or families. This assertion does not assert a decoder returning x.
+
+For every integer i there is a shortest path of complete consecutive edges in E*,
+
+    {a} — range Pᵢ — range Qᵢ — {wᵢ} — {bᵢ}.                             (2)
+
+The choices in the two ranges are independent. In particular P and Q have disjoint ranges even at unrelated times, and no displayed internal class meets a or **any** bⱼ. Also
+
+    wᵢ₊₁ = V(Pᵢ I, wᵢ).
+
+If D is given with a nonrepeating input, disjointness of raw phases at distinct times can be required as well. If the operator D has just one fixed class a then all the internal ranges in (2) avoid it. We have no inference from the retraction at one time to invariance of that retraction under D.
+
+## 1. Transporting a path with a moving end
+
+Take E and a,c,d,e,b as in [the strict test](four-step.md#1-keeping-distance-without-fixing-the-second-endpoint). Applying R to the path any finite number of times keeps a and rotates b. Each bᵢ is at distance four from a, since a shorter path would stay short on applying R enough times to get back to b.
+
+Apply the following update to the four-edge path, using the same closed binary V at each new entry.
+
+    (a,c,d,e,b) ↦ (a, D c, D d, V(c,e), R b).
+
+The two lists supplied to V are
+
+    (a,c,d,c,a),                 (a,c,d,e,b).
+
+Both are walks. Application in parallel gives the asserted walk. The same calculation works on every later walk ending at a rotated bᵢ. Thus every update is still a shortest path and the first two internal positions move by D. This uses exactly the closed diagonal law. [Lean check](Fold.md).
+
+## 2. A stream and two labels
+
+Use [the common retraction §§3–4](../resolution/common-retraction.md#3-words-and-a-boundary) with the two paired labels of [the path construction §3](../resolution/path-retracts.md#3-simultaneous-implementation). Here the letter D denotes the diagonal, so write A for the old word program C ∘ C. Put Z = Ω. Use literal Church pairs and two distinct fixed numeral tags 1 and 2. For k ≥ 0 set
+
+    P₋ₖ z = tₖ ⟨1,A(Z z)⟩,       Q₋ₖ z = tₖ ⟨2,A(Z z)⟩,
+    J x = t₀ ⟨1,λr.x⟩
+
+with r fresh. For i > 0 use Pᵢ z = Dⁱ(P₀ z) and the same for Q. Ordinary stage replies are
+
+    tₖ = λs.D(tₖ₊₁ s),            w₋ₖ = V(P₋ₖ₋₁ I, w₋ₖ₋₁).
+
+For positive times use wᵢ₊₁ = V(Pᵢ I,wᵢ) beginning at time zero. All these specifications are finite text builders. In particular the numerically indexed waits for w₋ₖ produce the displayed text directly except on the path-test branch specified below. They need no verdict about whether tₖ will ever finish a search.
+
+Keep the self-instruction at index zero from the cited word program. At positive cells use
+
+    λs.Z(Dʳ(tₖ ⟨ℓ,s⟩))                  (ℓ = 1 or 2).
+
+Here Dʳ is literally r nested applications. Cover all r,k,ℓ in a computable sequence. Arrange k ≤ h in zero-based cell h, by padding if needed. Release cell h only after every tᵢ with i < h has given its ordinary reply. The instruction is selected **before** its last input, with the original counters and pending selectors. Numerically simulate the stage procedures to detect the required returns. Checking a finite β proof on the actual terms never requires a prior decision about a stage.
+
+The defining equations in [the word argument](../resolution/common-retraction.md#3-words-and-a-boundary) give A B A = A for every supplied instruction B, using composition. In detail the left and right expansions give C C = C B C and the self-instruction gives C³ = C². Thus C² B C² = C³ = C². Once all cells are available this proves (1) by inserting the instruction of the inner family, time and power. Positive times are covered by increasing r at k = 0. No condition that Dᵖ fixes b is being used.
+
+## 3. Testing all the edges
+
+Let E* be generated by the four edges of the original path and all the edges of (2) for the actual installed syntax. It is c.e. because finite sets of edges, symmetry, application, reflexivity and β proofs suffice. Test every proposed E* path of length at most three from a to any bᵢ. Use a single certificate per stage j and require j at least the absolute value of every negative time on a designated edge. Programs and inputs in this proof may contain arbitrary text, including references to later stages. They are never replaced as syntax inside a proof.
+
+On a valid path certificate both stage procedures use the following reply. Let s = (−j mod p), and use the simultaneous Rˢ-image of the original path. Give tⱼ the function returning Rˢ c or Rˢ d according to the first field of its input pair, ignoring the payload. Give w₋ⱼ the term Rˢ e. These are prescribed on the indicated tags only. This branch is determined by the one finite test, so both procedures can implement it independently.
+
+Suppose this is the first nonordinary t stage. At time −j **every** payload in each range has the designated value. The earlier ordinary replies propagate the same path up from −j to zero by §1, and positive times do so by definition. Thus each designated edge used by the alleged proof is an E edge. The entire finite proof is valid in E, impossible by §1. The proof does not substitute a hypothetical term for an occurrence inside another program. It uses the actual equations forced by this first reply.
+
+If requested, test also Dˡ(t₀ x) = Dʳ(t₀ y) for l ≠ r. On such a proof give the constant reply at the specified nonrepeating input. The [same shift](four-step.md#3-complete-histories-on-the-full-quotient) excludes this as a first exception. Only the path-test branch changes the reply for w.
+
+## 4. Testing all the inputs
+
+Interleave the path and optional time tests with the comparisons of P₀ on the chosen inputs. The forbidden cases are a versus b, either versus J x, and J x versus J y with x ≠ y. In this last case test **every** proposed equality of the outputs, then search for x = y as a reason to give the ordinary reply. All valid comparisons start [the open test](four-step.md#2-a-strictly-smaller-reading) at tⱼ. Finding x = y when relevant competes with that search. Use a single deterministic order and the actual texts of the programs, as in [the original stage construction](../resolution/common-retraction.md#4-a-single-projection-across-all-times).
+
+At a first nonordinary stage, §3 and the impossibility of the open reply leave just a permanent wait in this comparison. The first j + 1 cells have been supplied, and cell j + 1 is waiting. Replace the finite stream prefix **before** choosing the common reduct for the word argument. The new active bodies are literally
+
+    λs.Z(D^(r+j−k)(tⱼ ⟨ℓ,s⟩)).
+
+Indeed k ≤ h ≤ j, so this uses only earlier ordinary stage equations under a binder, including the case k = j with no transport. For an inactive selector the original weak head analysis is unchanged. The pending cell is a zero, with the remaining demands for projections. It cannot reach a binder or be β-equal to Z. Its final application has a zero operator, whereas the sole reduct of Z has a binder as operator.
+
+For completeness, the words on a label u begin with Z u and have arbitrary finite prefixes of the four kinds of literal letters in [the word argument](../resolution/common-retraction.md#3-words-and-a-boundary). At weak head stops they are
+
+* m w with m unequal to Z and w a remaining word on u,
+* Z u,
+* Z(Dˡ(tⱼ ⟨ℓ,w⟩)) for a remaining word w.
+
+This is the same letter expansion as in [path retracts §3](../resolution/path-retracts.md#retaining-the-labels-at-a-first-permanent-wait). Only the observer after tⱼ has changed. Every word has no abstraction reduct. A label u is safe if it cannot be an observed call of the third kind inside Z. The constant comparisons in [the strict test](four-step.md#2-a-strictly-smaller-reading) make a,b safe. For J x use its spelling Dʲ(tⱼ ⟨1,λr.x⟩). Strict reading against an observed call would give equality of the pair operands and then equality of a literal abstraction with a word, impossible. The same test separates J inputs from a,b and forces x = y from J x = J y.
+
+For safe u,v compare any common reduct of two words. Weak head factorization to **that endpoint** makes the first kind meet only the first, with a smaller comparison on the remaining words. Two second kinds already give u = v. The second and third cannot meet by safety. For two thirds the strict reading gives a smaller common reduct of the literal pair operands. Their last fields then give a still smaller comparison on the remaining words. The pair descent uses the bound head shape, as in [the second-field calculation](TripleCount.md), and does not rely on the size of a newly built β proof. Induction on the number of nodes gives equality of the original labels.
+
+The tested P₀ equality first gives equality of the paired operands by the strict comparison for Dʲ after tⱼ. The second fields are words. The preceding descent gives equality of their labels, impossible or permitting the ordinary reply. Thus there is no first nonordinary stage. All the cells are supplied. The equations (1) now transfer the P₀ distinction to every stage and family. In particular P₀ applied to either side recovers exactly the respective P₀ values.
+
+No successful shortcut test was possible, so (2) holds in E*. All the bᵢ are at distance four from a, by the tests and the upper bounds in §1. The distances from a to the three internal positions are therefore exactly 1, 2 and 3. This proves their separation, including when tags, times and input classes vary independently.
+
+## 5. Scope
+
+This is an adaptation of the ordinary path and common-retraction proofs. The new ingredients are the [strict observer test](DistanceTest.md) and [transport by folding the first coordinate](Fold.md). Those two inputs were checked in Lean. The stage program, marker and word arguments have not been formalized in full here. The proof does not instantiate the old theorem with a false two-anchor hypothesis for D. Each place where the old proof used anchor preservation by the active observers is replaced by the distance argument. All comparisons at the first permanent stage use powers of D only.
+
+Already an operator with a single periodic class can have disjoint two-sided trajectories in invariant fibres of a nonconstant projection, by [the singleton control](../resolution/invariant-projections.md#2-a-control-with-just-one-periodic-class). That result does not by itself give a V satisfying the present hypotheses. Conversely (1) does not make an individual range D-invariant. If it did, a second fixed class would follow by applying its projection to D at any image point, as in [finite returns](../interior28/returns.md#1-one-return). For the motivating case of uniqueness, the missing step is to force an actual return giving a fixed point, or to realize the row with a unique diagonal despite these constraints.

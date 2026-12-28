@@ -1,0 +1,3 @@
+'FrontierResearch.J28Swap.collapse' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.pin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.avoids' depends on axioms: [propext, Quot.sound]

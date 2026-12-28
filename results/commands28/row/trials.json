@@ -1,0 +1,33 @@
+{
+  "Avoid": [
+    "Avoids",
+    [
+      [
+        111,
+        113,
+        [
+          "  | succ n ih => exact (use2 (nextBody V (rounds V n)) a b).trans\n"
+        ]
+      ]
+    ]
+  ],
+  "General": [
+    "Wrapper",
+    [
+      [
+        87,
+        88,
+        [
+          "open T Injective Recurrence\n"
+        ]
+      ],
+      [
+        141,
+        143,
+        [
+          "  have t := tripleDiagonal F a hx\n"
+        ]
+      ]
+    ]
+  ]
+}
