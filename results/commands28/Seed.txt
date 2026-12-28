@@ -1,0 +1,4 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]

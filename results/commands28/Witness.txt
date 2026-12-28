@@ -1,0 +1,2 @@
+'J28Route1.curryWitness' depends on axioms: [propext, Quot.sound]
+'J28Route1.noDiagonalFromWitness' does not depend on any axioms

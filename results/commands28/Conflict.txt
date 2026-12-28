@@ -1,0 +1,3 @@
+'J28Route2.assignedA' does not depend on any axioms
+'J28Route2.assignedB' does not depend on any axioms
+'J28Route2.duplicateLabels' does not depend on any axioms

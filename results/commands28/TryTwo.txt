@@ -1,0 +1,34 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]
+'AtCommand.existsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:332:8: error: Ambiguous term
+  Listed
+Possible interpretations:
+  DeedBox.Missed.Listed : List Closed → Closed → Prop
+<two spaces>
+  Stages.Listed : Data → Closed → Prop
+<stdin>:331:66: error: unsolved goals
+A B x : Closed
+⊢ DeedBox.Missed.Listed [A, B] x ↔ Beta x A ∨ Beta x B
+<stdin>:332:20: error: This simp argument is unused:
+  or_and_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Listed, Both, exists_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:332:33: error: This simp argument is unused:
+  exists_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Listed, Both, or_and_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AtCommand.boost' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AtCommand.equivalent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]
+<stdin>:157:62: error: Ambiguous term
+  raw
+Possible interpretations:
+  Test.raw : Closed → Closed → Closed → T Empty
+<two spaces>
+  LiteralReturn.raw : Closed → Closed → T Empty
+'AtCommand.existsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.many' depends on axioms: [propext, Classical.choice, Quot.sound]
