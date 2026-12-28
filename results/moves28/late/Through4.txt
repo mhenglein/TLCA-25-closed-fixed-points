@@ -1,0 +1,1 @@
+<stdin>:30:9: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.Beta.weaken`

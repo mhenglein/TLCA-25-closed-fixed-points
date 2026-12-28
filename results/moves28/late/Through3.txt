@@ -1,0 +1,7 @@
+<stdin>:30:4: error: Type mismatch
+  Beta.refl
+has type
+  Beta ?m.27 ?m.27
+but is expected to have type
+  Beta (ren some (snd (box f t))) (ren some t)
+<stdin>:31:2: error: No goals to be solved

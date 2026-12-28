@@ -1,0 +1,428 @@
+[
+  [
+    728,
+    729,
+    [
+      "-- Fix a literal classifier so its raw arguments can be recovered with a size bound.\n",
+      "open TagA (onKey onKeyClosed)\n",
+      "theorem literalJudge : ∃ c : Stages.Data,\n",
+      "    (∀ y, Stages.Listed c y → onKey y) ∧\n",
+      "    JointImages.Block.Exact onKey (Stages.classifier c) := by\n",
+      "  obtain ⟨m,all,r,h⟩ := JointImages.Block.menu TagA.onKeySearch onKeyClosed TagA.seedOnKey\n",
+      "  let C := Stages.classifier m\n",
+      "  have member {x} (d : onKey x) : Beta (C ·ₗ x) (C ·ₗ Stages.entry m 0) := by\n",
+      "    obtain ⟨k,e⟩ := h x d\n",
+      "    exact (Beta.app .refl e.symm).trans ((Links.realize m k).trans (.app .refl (r k)))\n",
+      "  refine ⟨m,?_,fun x y => ⟨?_,?_⟩⟩\n",
+      "  · rintro y ⟨k,l|t⟩\n",
+      "    · exact onKeyClosed l.symm (all _)\n",
+      "    · exact onKeyClosed (t.trans (r _)).symm (all _)\n",
+      "  · intro e\n",
+      "    apply Links.least (D := fun x y => Beta x y ∨ onKey x ∧ onKey y) Or.inl\n",
+      "      (fun d => d.imp Beta.symm And.symm) _ _ e\n",
+      "    · intro a b c l r\n",
+      "      rcases l with l|l <;> rcases r with r|r\n",
+      "      · exact .inl (l.trans r)\n",
+      "      · exact .inr ⟨onKeyClosed l.symm r.1,r.2⟩\n",
+      "      · exact .inr ⟨l.1,onKeyClosed r l.2⟩\n",
+      "      · exact .inr ⟨l.1,r.2⟩\n",
+      "    exact fun k => .inr ⟨all k,onKeyClosed (r k).symm (all 0)⟩\n",
+      "  rintro (e|⟨a,b⟩)\n",
+      "  · exact .app .refl e\n",
+      "  exact (member a).trans (member b).symm\n",
+      "\n",
+      "noncomputable def judgeData : Stages.Data := Classical.choose literalJudge\n",
+      "noncomputable def judge : Closed := Stages.classifier judgeData\n"
+    ]
+  ],
+  [
+    730,
+    731,
+    [
+      "  (Classical.choose_spec literalJudge).2\n",
+      "theorem judgeRange (y : Closed) (r : Stages.Listed judgeData y) : TagA.onKey y :=\n",
+      "  (Classical.choose_spec literalJudge).1 y r\n",
+      "#print axioms judgeOk\n",
+      "#print axioms judgeRange\n"
+    ]
+  ],
+  [
+    738,
+    739,
+    [
+      "class Config where\n",
+      "  base : Closed\n",
+      "variable [cfg : Config]\n",
+      "def core : T A := closedIn cfg.base\n"
+    ]
+  ],
+  [
+    742,
+    743,
+    [
+      "theorem own : (core : Closed) = cfg.base := closedSelf _\n"
+    ]
+  ],
+  [
+    745,
+    745,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    771,
+    771,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    786,
+    786,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    789,
+    789,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    797,
+    797,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    813,
+    813,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    828,
+    828,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    834,
+    834,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    850,
+    850,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    853,
+    853,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    856,
+    856,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    892,
+    892,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    912,
+    912,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    956,
+    956,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1002,
+    1002,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1021,
+    1021,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1037,
+    1037,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1091,
+    1091,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1198,
+    1198,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1234,
+    1234,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1236,
+    1236,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1271,
+    1271,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1290,
+    1290,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1311,
+    1311,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1317,
+    1317,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1324,
+    1324,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1350,
+    1350,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1494,
+    1494,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1499,
+    1499,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1507,
+    1507,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1518,
+    1518,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1531,
+    1531,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1541,
+    1541,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1546,
+    1546,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1597,
+    1597,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1662,
+    1662,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1666,
+    1666,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1674,
+    1674,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1693,
+    1693,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1779,
+    1779,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1803,
+    1803,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    1872,
+    1872,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    2022,
+    2022,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    2038,
+    2038,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    2630,
+    2630,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    2691,
+    2691,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    2697,
+    2722,
+    []
+  ],
+  [
+    2726,
+    2726,
+    [
+      "variable [cfg : W26.Config]\n"
+    ]
+  ],
+  [
+    2752,
+    2752,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    3001,
+    3001,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    3016,
+    3016,
+    [
+      "omit cfg in\n"
+    ]
+  ],
+  [
+    3025,
+    3025,
+    [
+      "omit cfg in\n"
+    ]
+  ]
+]

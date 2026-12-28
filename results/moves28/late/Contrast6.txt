@@ -1,0 +1,219 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Gate.allPredicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.judgeOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.judgeRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.examine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.peelOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.exactMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.allSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.Spin.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.offInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.sameRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.switchRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.leftLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.examinePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.returnToCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.injectOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.oneTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.fixedTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exactKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.allCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.noD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.tupleOutcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.stationaryTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.earlyReset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.diagonalResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.PrivateTwoLists.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PrivateTwoLists.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PrivateTwoLists.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W28.stampSmaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.lateFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.regularSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.delayedSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.loopSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.regularCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.delayedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.peelShown' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:4013:24: error: don't know how to synthesize implicit argument `p`
+  @Exists.intro (T Empty) (fun h => ∃ t, w✝¹ ·ₗ ?m.125 = h ·ₗ t ∧ Signal h I) w✝¹
+    (Exists.intro ?m.125 ⟨rfl, signalMap i (emitsSignal u)⟩)
+context:
+x : Closed
+c : Stages.Data
+cfg : Config
+q Q n : Closed
+u : Emits Q
+v : Beta (fst x) I
+w✝⁶ : Closed
+w✝⁵ : Stages.Data
+w✝⁴ w✝³ w✝² : Closed
+h : Path Q w✝⁶
+k : Head (w✝⁶ ·ₗ n) (path w✝⁵ w✝⁴ w✝³ I w✝²)
+w✝¹ w✝ : T Empty
+l : Red (dkLoop c q x ·ₗ I) (w✝¹ ·ₗ w✝)
+g : Red (Q ·ₗ n) (w✝¹ ·ₗ w✝)
+i : Beta w✝¹ Q
+right✝ : Red n w✝
+⊢ T Empty → Prop
+<stdin>:4013:24: error: don't know how to synthesize implicit argument `p`
+  @Exists.intro (T Empty) (fun t => w✝¹ ·ₗ ?m.125 = w✝¹ ·ₗ t ∧ Signal w✝¹ I) ?m.125 ⟨rfl, signalMap i (emitsSignal u)⟩
+context:
+x : Closed
+c : Stages.Data
+cfg : Config
+q Q n : Closed
+u : Emits Q
+v : Beta (fst x) I
+w✝⁶ : Closed
+w✝⁵ : Stages.Data
+w✝⁴ w✝³ w✝² : Closed
+h : Path Q w✝⁶
+k : Head (w✝⁶ ·ₗ n) (path w✝⁵ w✝⁴ w✝³ I w✝²)
+w✝¹ w✝ : T Empty
+l : Red (dkLoop c q x ·ₗ I) (w✝¹ ·ₗ w✝)
+g : Red (Q ·ₗ n) (w✝¹ ·ₗ w✝)
+i : Beta w✝¹ Q
+right✝ : Red n w✝
+⊢ T Empty → Prop
+<stdin>:4013:24: error: don't know how to synthesize implicit argument `a`
+  @And.intro (w✝¹ ·ₗ ?m.125 = w✝¹ ·ₗ ?m.125) (Signal w✝¹ I) rfl (signalMap i (emitsSignal u))
+context:
+x : Closed
+c : Stages.Data
+cfg : Config
+q Q n : Closed
+u : Emits Q
+v : Beta (fst x) I
+w✝⁶ : Closed
+w✝⁵ : Stages.Data
+w✝⁴ w✝³ w✝² : Closed
+h : Path Q w✝⁶
+k : Head (w✝⁶ ·ₗ n) (path w✝⁵ w✝⁴ w✝³ I w✝²)
+w✝¹ w✝ : T Empty
+l : Red (dkLoop c q x ·ₗ I) (w✝¹ ·ₗ w✝)
+g : Red (Q ·ₗ n) (w✝¹ ·ₗ w✝)
+i : Beta w✝¹ Q
+right✝ : Red n w✝
+⊢ Prop
+<stdin>:4013:29: error: don't know how to synthesize implicit argument `a`
+  @rfl Closed (w✝¹ ·ₗ ?m.125)
+context:
+x : Closed
+c : Stages.Data
+cfg : Config
+q Q n : Closed
+u : Emits Q
+v : Beta (fst x) I
+w✝⁶ : Closed
+w✝⁵ : Stages.Data
+w✝⁴ w✝³ w✝² : Closed
+h : Path Q w✝⁶
+k : Head (w✝⁶ ·ₗ n) (path w✝⁵ w✝⁴ w✝³ I w✝²)
+w✝¹ w✝ : T Empty
+l : Red (dkLoop c q x ·ₗ I) (w✝¹ ·ₗ w✝)
+g : Red (Q ·ₗ n) (w✝¹ ·ₗ w✝)
+i : Beta w✝¹ Q
+right✝ : Red n w✝
+⊢ Closed
+<stdin>:4013:27: error: don't know how to synthesize placeholder for argument `w`
+context:
+x : Closed
+c : Stages.Data
+cfg : Config
+q Q n : Closed
+u : Emits Q
+v : Beta (fst x) I
+w✝⁶ : Closed
+w✝⁵ : Stages.Data
+w✝⁴ w✝³ w✝² : Closed
+h : Path Q w✝⁶
+k : Head (w✝⁶ ·ₗ n) (path w✝⁵ w✝⁴ w✝³ I w✝²)
+w✝¹ w✝ : T Empty
+l : Red (dkLoop c q x ·ₗ I) (w✝¹ ·ₗ w✝)
+g : Red (Q ·ₗ n) (w✝¹ ·ₗ w✝)
+i : Beta w✝¹ Q
+right✝ : Red n w✝
+⊢ T Empty
+<stdin>:4013:19: error: don't know how to synthesize placeholder for argument `r`
+context:
+x : Closed
+c : Stages.Data
+cfg : Config
+q Q n : Closed
+u : Emits Q
+v : Beta (fst x) I
+w✝⁶ : Closed
+w✝⁵ : Stages.Data
+w✝⁴ w✝³ w✝² : Closed
+h : Path Q w✝⁶
+k : Head (w✝⁶ ·ₗ n) (path w✝⁵ w✝⁴ w✝³ I w✝²)
+w✝¹ w✝ : T Empty
+l : Red (dkLoop c q x ·ₗ I) (w✝¹ ·ₗ w✝)
+g : Red (Q ·ₗ n) (w✝¹ ·ₗ w✝)
+i : Beta w✝¹ Q
+right✝ : Red n w✝
+⊢ Closed
+<stdin>:4051:24: error: Function expected at
+  ih ?m.215
+but this term has type
+  ∃ t, p✝ = o ·ₗ t ∧ Red ?m.214 t
+
+Note: Expected a function because this term is being applied to the argument
+  rfl
+<stdin>:4051:13: error: Tactic `rcases` failed: `x✝ : ?m.217` is not an inductive datatype
+'FrontierResearch.W28.lateVsRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.smallerTest' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W28.notCore' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W28.secondEscape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

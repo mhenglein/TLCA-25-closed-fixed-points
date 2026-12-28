@@ -1,0 +1,10 @@
+<stdin>:29:2: error: Tactic `apply` failed: could not unify the conclusion of `Beta.app Beta.refl`
+  Beta (?m.24 ·ₗ ?m.20) (?m.24 ·ₗ ?m.22)
+with the goal
+  Beta (box (var none) (ren some (snd (box f t)))) (box (var none) (ren some t))
+
+Note: The full type of `Beta.app Beta.refl` is
+  Beta ?m.20 ?m.22 → Beta (?m.24 ·ₗ ?m.20) (?m.24 ·ₗ ?m.22)
+
+B f t : Closed
+⊢ Beta (box (var none) (ren some (snd (box f t)))) (box (var none) (ren some t))

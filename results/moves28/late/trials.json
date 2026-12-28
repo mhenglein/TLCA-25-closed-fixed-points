@@ -1,0 +1,904 @@
+{
+  "Alpha4": [
+    "Alpha5",
+    [
+      [
+        960,
+        961,
+        []
+      ],
+      [
+        1767,
+        1768,
+        []
+      ]
+    ]
+  ],
+  "Alpha3": [
+    "Alpha4",
+    [
+      [
+        854,
+        855,
+        []
+      ],
+      [
+        902,
+        903,
+        []
+      ],
+      [
+        1384,
+        1385,
+        []
+      ],
+      [
+        1608,
+        1609,
+        []
+      ],
+      [
+        1746,
+        1747,
+        []
+      ],
+      [
+        2115,
+        2116,
+        []
+      ]
+    ]
+  ],
+  "Alpha2": [
+    "Alpha3",
+    [
+      [
+        828,
+        829,
+        []
+      ],
+      [
+        837,
+        838,
+        []
+      ],
+      [
+        876,
+        877,
+        []
+      ],
+      [
+        1345,
+        1346,
+        []
+      ],
+      [
+        1374,
+        1375,
+        []
+      ],
+      [
+        1594,
+        1595,
+        []
+      ],
+      [
+        1733,
+        1734,
+        []
+      ],
+      [
+        1872,
+        1873,
+        []
+      ],
+      [
+        3068,
+        3069,
+        []
+      ]
+    ]
+  ],
+  "Alpha1": [
+    "Alpha2",
+    [
+      [
+        781,
+        782,
+        []
+      ],
+      [
+        808,
+        809,
+        []
+      ],
+      [
+        824,
+        825,
+        []
+      ],
+      [
+        867,
+        868,
+        []
+      ],
+      [
+        890,
+        891,
+        []
+      ],
+      [
+        894,
+        895,
+        []
+      ],
+      [
+        934,
+        935,
+        []
+      ],
+      [
+        999,
+        1000,
+        []
+      ],
+      [
+        1046,
+        1047,
+        []
+      ],
+      [
+        1066,
+        1067,
+        []
+      ],
+      [
+        1083,
+        1084,
+        []
+      ],
+      [
+        1138,
+        1139,
+        []
+      ],
+      [
+        1246,
+        1247,
+        []
+      ],
+      [
+        1283,
+        1284,
+        []
+      ],
+      [
+        1286,
+        1287,
+        []
+      ],
+      [
+        1322,
+        1323,
+        []
+      ],
+      [
+        1363,
+        1364,
+        []
+      ],
+      [
+        1403,
+        1404,
+        []
+      ],
+      [
+        1548,
+        1549,
+        []
+      ],
+      [
+        1554,
+        1555,
+        []
+      ],
+      [
+        1563,
+        1564,
+        []
+      ],
+      [
+        1575,
+        1576,
+        []
+      ],
+      [
+        1604,
+        1605,
+        []
+      ],
+      [
+        1656,
+        1657,
+        []
+      ],
+      [
+        1722,
+        1723,
+        []
+      ],
+      [
+        1840,
+        1841,
+        []
+      ],
+      [
+        1934,
+        1935,
+        []
+      ],
+      [
+        2085,
+        2086,
+        []
+      ],
+      [
+        2694,
+        2695,
+        []
+      ],
+      [
+        2756,
+        2757,
+        []
+      ],
+      [
+        2767,
+        2768,
+        [
+          "variable [W26.Config]\n"
+        ]
+      ],
+      [
+        2794,
+        2795,
+        []
+      ],
+      [
+        3044,
+        3045,
+        []
+      ],
+      [
+        3069,
+        3070,
+        []
+      ]
+    ]
+  ],
+  "Contrast11": [
+    "Contrast12",
+    [
+      [
+        4452,
+        4453,
+        []
+      ]
+    ]
+  ],
+  "Contrast10": [
+    "Contrast11",
+    [
+      [
+        4432,
+        4524,
+        []
+      ]
+    ]
+  ],
+  "Contrast9": [
+    "Contrast10",
+    [
+      [
+        4360,
+        4432,
+        []
+      ]
+    ]
+  ],
+  "Contrast8": [
+    "Contrast9",
+    [
+      [
+        4302,
+        4303,
+        [
+          "  simp only [code,sub,rawCallSub,markSub,fst,snd,K,up,ren,const,I]\n"
+        ]
+      ],
+      [
+        4362,
+        4362,
+        [
+          "\n",
+          "end\n",
+          "end FrontierResearch.W28\n"
+        ]
+      ]
+    ]
+  ],
+  "Contrast7": [
+    "Contrast8",
+    [
+      [
+        4135,
+        4365,
+        []
+      ]
+    ]
+  ],
+  "Contrast6": [
+    "Contrast7",
+    [
+      [
+        4011,
+        4013,
+        [
+          "  rcases beforeRoot h k g with ⟨_,_,rfl,i,_⟩|j\n",
+          "  · have d : Early _ := ⟨_,_,rfl,signalMap i (emitsSignal u)⟩\n"
+        ]
+      ],
+      [
+        4050,
+        4051,
+        [
+          "      obtain ⟨_,e,u⟩ := ih _ rfl\n"
+        ]
+      ]
+    ]
+  ],
+  "Contrast5": [
+    "Contrast6",
+    [
+      [
+        3982,
+        4133,
+        []
+      ]
+    ]
+  ],
+  "Contrast4": [
+    "Contrast5",
+    [
+      [
+        3939,
+        3952,
+        []
+      ],
+      [
+        3955,
+        3956,
+        [
+          "  obtain ⟨n,h⟩ := s\n",
+          "  have t : ∃ k, m = Loom.reader c.e I ·ₗ k := by\n",
+          "    rcases h with rfl|rfl <;> exact ⟨_,rfl⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Contrast3": [
+    "Contrast4",
+    [
+      [
+        3791,
+        3792,
+        [
+          "    {b : T (Option Empty)} (eq : g = lam b) (step : Head (g ·ₗ x) u)\n"
+        ]
+      ],
+      [
+        3848,
+        3849,
+        [
+          "  obtain ⟨_,rfl,_,_,_⟩ := headOnly _ _ l\n"
+        ]
+      ],
+      [
+        3870,
+        3971,
+        []
+      ]
+    ]
+  ],
+  "Contrast2": [
+    "Contrast3",
+    [
+      [
+        3658,
+        3659,
+        [
+          "  simp only [delaySurface,o,d,sub,up,Loom.subRow,readerSub,closedSub,stampSub,fst,K]\n"
+        ]
+      ],
+      [
+        3776,
+        3870,
+        []
+      ]
+    ]
+  ],
+  "Contrast1": [
+    "Contrast2",
+    [
+      [
+        3650,
+        3776,
+        []
+      ]
+    ]
+  ],
+  "Through": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Injective\n",
+          "\n",
+          "namespace FrontierResearch.W28DualHead\n",
+          "\n",
+          "open T Factor Injective\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "/-! A small replay of the W28 hidden-state shape.  `W` is only the\n",
+          "    `lambda f. B B f <f,t>` part; the outer printer and classifier are\n",
+          "    intentionally abstracted away. -/\n",
+          "\n",
+          "def W (B t : Closed) : Closed :=\n",
+          "  lam (ren some B ·ₗ ren some B ·ₗ var none ·ₗ\n",
+          "    box (var none) (ren some t))\n",
+          "\n",
+          "def qArg (B w : Closed) : Closed :=\n",
+          "  lam (ren some B ·ₗ ren some B ·ₗ var none ·ₗ\n",
+          "    box (var none) (ren some (snd w)))\n",
+          "\n",
+          "theorem W_apply (B t f : Closed) :\n",
+          "    Beta (W B t ·ₗ f) (B ·ₗ B ·ₗ f ·ₗ box f t) := by\n",
+          "  unfold W\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, plug, subBox, cancel]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem qArg_pair (B f t : Closed) :\n",
+          "    Beta (qArg B (box f t)) (W B t) := by\n",
+          "  unfold qArg W\n",
+          "  apply Beta.lam\n",
+          "  apply Beta.app .refl\n",
+          "  apply boxCongr .refl\n",
+          "  exact (weaken (sndBox f t) some)\n",
+          "\n",
+          "theorem q_congr (q X Y : Closed) (h : Beta X Y) :\n",
+          "    Beta (q ·ₗ X) (q ·ₗ Y) := Beta.app .refl h\n",
+          "\n",
+          "theorem qArg_pair_under_q (q B f t : Closed) :\n",
+          "    Beta (q ·ₗ qArg B (box f t)) (q ·ₗ W B t) :=\n",
+          "  q_congr q _ _ (qArg_pair B f t)\n",
+          "\n",
+          "/-! The two controls are deliberately about enclosing contexts.  They do not\n",
+          "    refute the local W equation; they show why a raw provenance claim cannot\n",
+          "    follow merely from the syntactic presence of the pair in `W`. -/\n",
+          "\n",
+          "theorem erase_hidden (B t : Closed) :\n",
+          "    Beta ((const I) ·ₗ W B t) I := constApply I _\n",
+          "\n",
+          "def dup : Closed := lam (var none ·ₗ var none)\n",
+          "\n",
+          "theorem duplicate_hidden (B t : Closed) :\n",
+          "    Beta (dup ·ₗ W B t) (W B t ·ₗ W B t) := by\n",
+          "  unfold dup\n",
+          "  apply Beta.root\n",
+          "\n",
+          "end FrontierResearch.W28DualHead\n"
+        ]
+      ]
+    ]
+  ],
+  "Through1": [
+    "Through",
+    [
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.W28DualHead.Fail1\n"
+        ]
+      ],
+      [
+        7,
+        11,
+        []
+      ],
+      [
+        24,
+        25,
+        [
+          "  simp only [sub, up, plug, subBox, cancel]\n"
+        ]
+      ],
+      [
+        32,
+        32,
+        [
+          "  apply Beta.app .refl\n"
+        ]
+      ],
+      [
+        33,
+        34,
+        [
+          "  · exact .refl\n",
+          "  · exact (Beta.weaken (sndBox f t) some)\n"
+        ]
+      ],
+      [
+        35,
+        57,
+        [
+          "end FrontierResearch.W28DualHead.Fail1\n"
+        ]
+      ]
+    ]
+  ],
+  "Through2": [
+    "Through",
+    [
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.W28DualHead.Fail2\n"
+        ]
+      ],
+      [
+        7,
+        11,
+        []
+      ],
+      [
+        32,
+        32,
+        [
+          "  apply Beta.app .refl\n",
+          "  apply Beta.app .refl\n"
+        ]
+      ],
+      [
+        33,
+        34,
+        [
+          "  · exact .refl\n",
+          "  · exact (Beta.weaken (sndBox f t) some)\n"
+        ]
+      ],
+      [
+        35,
+        57,
+        [
+          "end FrontierResearch.W28DualHead.Fail2\n"
+        ]
+      ]
+    ]
+  ],
+  "Through3": [
+    "Through",
+    [
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.W28DualHead.Fail3\n"
+        ]
+      ],
+      [
+        7,
+        11,
+        []
+      ],
+      [
+        33,
+        34,
+        [
+          "  · exact .refl\n",
+          "  · exact (Beta.weaken (sndBox f t) some)\n"
+        ]
+      ],
+      [
+        35,
+        57,
+        [
+          "end FrontierResearch.W28DualHead.Fail3\n"
+        ]
+      ]
+    ]
+  ],
+  "Through4": [
+    "Through",
+    [
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.W28DualHead.Fail4\n"
+        ]
+      ],
+      [
+        7,
+        11,
+        []
+      ],
+      [
+        33,
+        34,
+        [
+          "  exact (Beta.weaken (sndBox f t) some)\n"
+        ]
+      ],
+      [
+        35,
+        57,
+        [
+          "end FrontierResearch.W28DualHead.Fail4\n"
+        ]
+      ]
+    ]
+  ],
+  "Surjection": [
+    "Alpha5",
+    [
+      [
+        3420,
+        3420,
+        [
+          "/- A numeral-indexed surjection onto all closed beta-classes, appended to\n",
+          "   Alpha5.src for the W28 compiler probe. -/\n",
+          "namespace FrontierResearch.RawCodes\n",
+          "open T Factor Recurrence\n",
+          "open Bohm\n",
+          "open FrontierResearch.Data\n",
+          "open FrontierResearch.EnumData\n",
+          "open FrontierResearch.Interpret\n",
+          "open FrontierResearch.W26\n",
+          "open FrontierResearch.W26.Loom\n",
+          "open Injective (it box)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "noncomputable section\n",
+          "\n",
+          "def nextCode : Closed := Classical.choose (buildSound EnumData.nextBuild)\n",
+          "theorem nextCode_ok : Realizes nextCode EnumData.nextWord :=\n",
+          "  Classical.choose_spec (buildSound EnumData.nextBuild)\n",
+          "\n",
+          "def decodeCode : Closed := Classical.choose (buildSound EnumData.decodeBuild)\n",
+          "theorem decodeCode_ok : Realizes decodeCode EnumData.decode :=\n",
+          "  Classical.choose_spec (buildSound EnumData.decodeBuild)\n",
+          "\n",
+          "theorem iterateWord (k : Nat) :\n",
+          "    Beta (it nextCode k (lit D.z)) (lit (EnumData.word k)) := by\n",
+          "  induction k with\n",
+          "  | zero => exact .refl\n",
+          "  | succ k ih =>\n",
+          "    apply (Beta.app .refl ih).trans\n",
+          "    simpa [EnumData.word] using nextCode_ok (EnumData.word k)\n",
+          "\n",
+          "def allPrograms : Closed :=\n",
+          "  lam (closedIn Interpret.read ·ₗ\n",
+          "    (closedIn decodeCode ·ₗ\n",
+          "      (var none ·ₗ closedIn nextCode ·ₗ closedIn (lit D.z))))\n",
+          "\n",
+          "theorem allPrograms_at (k : Nat) :\n",
+          "    Beta (allPrograms ·ₗ W26.Loom.num k)\n",
+          "      (Interpret.term (EnumData.decode (EnumData.word k))) := by\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub,closedSub,closedSelf,plug]\n",
+          "  have hnum : Beta (W26.Loom.num k ·ₗ nextCode ·ₗ lit D.z)\n",
+          "      (lit (EnumData.word k)) := by\n",
+          "    simpa only [closedSelf] using\n",
+          "      ((W26.Loom.numeral k nextCode (lit D.z)).trans (iterateWord k))\n",
+          "  have hdecode : Beta (decodeCode ·ₗ (W26.Loom.num k ·ₗ nextCode ·ₗ lit D.z))\n",
+          "      (decodeCode ·ₗ lit (EnumData.word k)) :=\n",
+          "    Beta.app .refl hnum\n",
+          "  have hread := Beta.app (Beta.refl (m := Interpret.read)) hdecode\n",
+          "  exact hread.trans ((Beta.app .refl (decodeCode_ok _)).trans\n",
+          "    (Interpret.readSound _))\n",
+          "\n",
+          "theorem allPrograms_surjective :\n",
+          "    ∃ w : Closed, ∀ U : Closed, ∃ k : Nat, Beta (w ·ₗ W26.Loom.num k) U := by\n",
+          "  refine ⟨allPrograms,?_⟩\n",
+          "  intro U\n",
+          "  obtain ⟨d,hd⟩ := Interpret.covers U\n",
+          "  obtain ⟨k,hk⟩ := EnumData.covers d\n",
+          "  refine ⟨k,?_⟩\n",
+          "  have hterm := allPrograms_at k\n",
+          "  rw [hk] at hterm\n",
+          "  exact hterm.trans hd\n",
+          "\n",
+          "theorem covers :\n",
+          "    ∃ w : Closed, ∀ E q s x : Closed, ∃ k : Nat,\n",
+          "      Beta (w ·ₗ W26.Loom.num k)\n",
+          "        (Injective.box E (Injective.box q (Injective.box s x))) := by\n",
+          "  obtain ⟨w,hw⟩ := allPrograms_surjective\n",
+          "  refine ⟨w,?_⟩\n",
+          "  intro E q s x\n",
+          "  exact hw (Injective.box E (Injective.box q (Injective.box s x)))\n",
+          "\n",
+          "#print axioms iterateWord\n",
+          "#print axioms allPrograms_at\n",
+          "#print axioms allPrograms_surjective\n",
+          "#print axioms covers\n",
+          "\n",
+          "end\n",
+          "end FrontierResearch.RawCodes\n"
+        ]
+      ]
+    ]
+  ],
+  "Control": [
+    "Contrast7",
+    [
+      [
+        4135,
+        4135,
+        [
+          "/- Appended stdin checks for the W28 fixed-head audit.  This file is only the\n",
+          "   suffix passed after lead/Contrast7.src; it is not a library source. -/\n",
+          "\n",
+          "namespace FrontierResearch.W28\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead W26 W26.Switch W27\n",
+          "open Injective (box boxCongr fst fstBox snd sndBox subBox project)\n",
+          "open Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "noncomputable section\n",
+          "variable [cfg : Config]\n",
+          "\n",
+          "example : ¬ Beta (fst o ·ₗ I : Closed) I := fstApart\n",
+          "\n",
+          "example (c : Stages.Data) (q : Closed) :\n",
+          "    Signal (dkStaff c q ·ₗ dkStaff c q ·ₗ I) (fst o ·ₗ I) :=\n",
+          "  delayedSignal c q\n",
+          "\n",
+          "example (c : Stages.Data) (q s : Closed) :\n",
+          "    Signal (staff c q s ·ₗ staff c q s ·ₗ I) I :=\n",
+          "  regularSignal c q s\n",
+          "\n",
+          "example (c : Stages.Data) (q x : Closed)\n",
+          "    (v : Beta (fst x) I) :\n",
+          "    Signal (dkLoop c q x) o :=\n",
+          "  loopSignal c q x v\n",
+          "\n",
+          "end\n",
+          "end FrontierResearch.W28\n"
+        ]
+      ]
+    ]
+  ],
+  "Scope": [
+    "Contrast12",
+    [
+      [
+        4527,
+        4527,
+        [
+          "namespace FrontierResearch.W28.Generator\n",
+          "open FrontierResearch\n",
+          "open FrontierResearch.W26\n",
+          "open FrontierResearch.W28\n",
+          "open FrontierResearch.W27\n",
+          "set_option pp.universes false\n",
+          "set_option pp.explicit true\n",
+          "#check @FrontierResearch.W28.Generator.emits\n",
+          "#check @FrontierResearch.W28.Generator.exactRead\n",
+          "#check @FrontierResearch.W28.Generator.assemble\n",
+          "#check @FrontierResearch.W28.Generator.exist\n",
+          "#check @FrontierResearch.W28.Emits\n",
+          "#check @FrontierResearch.W28.anchorOf\n",
+          "#check @FrontierResearch.W26.core\n",
+          "#check @FrontierResearch.W28.secondEscape\n",
+          "#print FrontierResearch.W28.Generator.emits\n",
+          "#print FrontierResearch.W28.Generator.exactRead\n",
+          "#print FrontierResearch.W28.Generator.exist\n",
+          "end FrontierResearch.W28.Generator\n"
+        ]
+      ]
+    ]
+  ],
+  "InspectFail": [
+    "Contrast9",
+    [
+      [
+        4362,
+        4362,
+        [
+          "#check FrontierResearch.W28.secondEscape\n",
+          "#check FrontierResearch.W28.notCore\n",
+          "#check FrontierResearch.W28.lateVsRegular\n",
+          "#check FrontierResearch.W28.delayedAt\n",
+          "#check FrontierResearch.W28.printed\n",
+          "#check FrontierResearch.W28.Emits\n",
+          "#check FrontierResearch.W28.Generator.emits\n",
+          "#check FrontierResearch.W26.Config\n",
+          "#check FrontierResearch.W28.core\n",
+          "#check FrontierResearch.W28.feedback\n",
+          "#check FrontierResearch.W28.secondFamily\n"
+        ]
+      ]
+    ]
+  ],
+  "ConfigInput": [
+    "Contrast12",
+    [
+      [
+        4527,
+        4527,
+        [
+          "namespace FrontierResearch.W28.Generator\n",
+          "open FrontierResearch\n",
+          "open FrontierResearch.W26\n",
+          "open FrontierResearch.W28\n",
+          "open FrontierResearch.W27\n",
+          "open T\n",
+          "open Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "noncomputable section\n",
+          "variable [cfg : Config]\n",
+          "\n",
+          "example (w : Closed) (a : (core : Closed) = anchorOf (send w))\n",
+          "    (_h : Whole w) : Emits (send w) :=\n",
+          "  emits w a\n",
+          "\n",
+          "example (w : Closed) (a : (core : Closed) = anchorOf (send w))\n",
+          "    (h : Whole w) (U V : Closed) :\n",
+          "    Beta (feedback (send w) ·ₗ U) (feedback (send w) ·ₗ V) ↔\n",
+          "      Beta (U ·ₗ I) (V ·ₗ I) ∨ Seen U ∧ Seen V :=\n",
+          "  exactRead a h U V\n",
+          "\n",
+          "end\n",
+          "end FrontierResearch.W28.Generator\n"
+        ]
+      ]
+    ]
+  ],
+  "InspectFull": [
+    "Contrast12",
+    [
+      [
+        4527,
+        4527,
+        [
+          "#check FrontierResearch.W28.secondEscape\n",
+          "#check FrontierResearch.W28.notCore\n",
+          "#check FrontierResearch.W28.lateVsRegular\n",
+          "#check FrontierResearch.W28.delayedAt\n",
+          "#check FrontierResearch.W28.printed\n",
+          "#check FrontierResearch.W28.Emits\n",
+          "#check FrontierResearch.W28.Generator.emits\n",
+          "#check FrontierResearch.W26.Config\n",
+          "#check FrontierResearch.W26.core\n",
+          "#check FrontierResearch.W28.feedback\n",
+          "#check FrontierResearch.W28.secondFamily\n",
+          "#check FrontierResearch.W28.Generator.Whole\n",
+          "#check FrontierResearch.W28.Generator.wire\n",
+          "#check FrontierResearch.W28.Generator.exactRead\n",
+          "#check FrontierResearch.W28.Generator.exist\n",
+          "\n",
+          "example : ∃ w : FrontierResearch.Closed, FrontierResearch.W28.Generator.Whole w := by\n",
+          "  obtain ⟨w, h⟩ := FrontierResearch.RawCodes.covers\n",
+          "  exact ⟨w, h⟩\n"
+        ]
+      ]
+    ]
+  ]
+}
