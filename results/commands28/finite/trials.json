@@ -1,0 +1,1156 @@
+{
+  "Sealed2": [
+    "Positive",
+    [
+      [
+        6915,
+        6988,
+        []
+      ]
+    ]
+  ],
+  "Sealed": [
+    "Sealed2",
+    [
+      [
+        4773,
+        4773,
+        [
+          "variable [e : Trap28.Target]\n",
+          "\n"
+        ]
+      ],
+      [
+        4810,
+        4812,
+        []
+      ],
+      [
+        5906,
+        5907,
+        []
+      ]
+    ]
+  ],
+  "BoundFinal": [
+    "Sealed2",
+    [
+      [
+        4773,
+        4807,
+        [
+          "variable [e : Trap28.Target]\n"
+        ]
+      ],
+      [
+        4809,
+        4812,
+        [
+          "  (∃ x, v = lam (lam x)) ∧ ∀ σ : A → Closed, ¬ Beta (sub σ v) Stages.D\n"
+        ]
+      ],
+      [
+        4821,
+        4822,
+        [
+          "    intro σ\n",
+          "    rw [subRen]\n",
+          "    exact s _\n"
+        ]
+      ],
+      [
+        4828,
+        4829,
+        [
+          "    intro σ\n",
+          "    rw [subSub]\n",
+          "    exact s _\n"
+        ]
+      ],
+      [
+        4836,
+        4837,
+        [
+          "    · intro σ h\n",
+          "      exact s σ ((t.subst (fun x => Par.refl (σ x))).sound.trans h)\n"
+        ]
+      ],
+      [
+        5890,
+        5891,
+        [
+          "theorem boxOK (x : T A) : Safe (box x) := by\n",
+          "  refine ⟨⟨_,rfl⟩,?_⟩\n",
+          "  intro σ e\n",
+          "  rw [sBox] at e\n",
+          "  obtain ⟨_,l,h⟩ := Shorten.binder (avoidD e)\n",
+          "  cases lam.inj l\n",
+          "  obtain ⟨_,l,v⟩ := Shorten.binder h\n",
+          "  cases lam.inj l\n",
+          "  obtain ⟨u,_,d⟩ := Recurrence.unrename _ v\n",
+          "  cases u with\n",
+          "  | var => cases d\n",
+          "  | lam => cases d\n",
+          "  | app a _ => cases a <;> cases d\n"
+        ]
+      ],
+      [
+        5892,
+        5893,
+        [
+          "theorem piOK : Safe (pi : T A) := by\n",
+          "  refine ⟨⟨_,rfl⟩,?_⟩\n",
+          "  intro σ e\n",
+          "  have r : Red pi (Stages.D : Closed) := avoidD e\n",
+          "  cases Rigid.eq (normalRigid (by rfl : normal (pi : Closed) = true)) r\n"
+        ]
+      ],
+      [
+        5903,
+        5904,
+        [
+          "  refine ⟨?_,?_⟩\n"
+        ]
+      ],
+      [
+        5905,
+        5927,
+        [
+          "  intro σ e\n",
+          "  rw [Trap28.Call.onClosed] at e\n",
+          "  have a := Rigid.eq (normalRigid (numNormal i)) (avoidD e)\n",
+          "  cases i <;> cases a\n"
+        ]
+      ]
+    ]
+  ],
+  "Folds": [
+    "BoundFinal",
+    [
+      [
+        6820,
+        6883,
+        []
+      ]
+    ]
+  ],
+  "Envelope2": [
+    "Folds",
+    [
+      [
+        6736,
+        6820,
+        []
+      ]
+    ]
+  ],
+  "Envelope": [
+    "Envelope2",
+    [
+      [
+        6419,
+        6420,
+        [
+          "  ∀ p, ∃ i, ∀ t m, R t m → ∀ z, Directed.Budget.Rounds p m z → ¬ Long i z\n"
+        ]
+      ],
+      [
+        6432,
+        6434,
+        [
+          "    exact b w z f _ c (e _ x)\n"
+        ]
+      ],
+      [
+        6528,
+        6529,
+        []
+      ],
+      [
+        6629,
+        6630,
+        []
+      ]
+    ]
+  ],
+  "BoundItems2": [
+    "Envelope",
+    [
+      [
+        6627,
+        6733,
+        []
+      ]
+    ]
+  ],
+  "BoundItems": [
+    "BoundItems2",
+    [
+      [
+        6539,
+        6540,
+        [
+          "  | cell {R S U} : Pattern L S → Pattern L U →\n"
+        ]
+      ],
+      [
+        6541,
+        6542,
+        [
+          "  | front {R S U} : Pattern L S → Pattern L U →\n"
+        ]
+      ]
+    ]
+  ],
+  "Barricade2": [
+    "BoundItems2",
+    [
+      [
+        6527,
+        6627,
+        []
+      ]
+    ]
+  ],
+  "Barricade": [
+    "Barricade2",
+    [
+      [
+        6455,
+        6456,
+        [
+          "    cases q with | app h _ =>\n"
+        ]
+      ]
+    ]
+  ],
+  "BoundAvoid2": [
+    "Barricade2",
+    [
+      [
+        6356,
+        6527,
+        []
+      ]
+    ]
+  ],
+  "BoundAvoid": [
+    "BoundAvoid2",
+    [
+      [
+        6281,
+        6282,
+        []
+      ]
+    ]
+  ],
+  "IndexRaise2": [
+    "BoundAvoid2",
+    [
+      [
+        6264,
+        6356,
+        []
+      ]
+    ]
+  ],
+  "IndexRaise": [
+    "IndexRaise2",
+    [
+      [
+        6114,
+        6115,
+        [
+          "theorem Cheap.red (a : Cheap x y) : Red x y := erase (a ⟨I⟩)\n"
+        ]
+      ],
+      [
+        6235,
+        6237,
+        [
+          "  refine ⟨?_,fun i a => @Delivery.left _ _ _ a (w.even K i),\n",
+          "    fun i a => @Delivery.right _ _ _ a (w.odd K i),?_,rfl⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "TightRun2": [
+    "IndexRaise2",
+    [
+      [
+        6091,
+        6264,
+        []
+      ]
+    ]
+  ],
+  "TightRun": [
+    "TightRun2",
+    [
+      [
+        5857,
+        5858,
+        [
+          "  cases (normalRigid (by rfl : normal (Stages.D : Closed) = true)).eq r\n"
+        ]
+      ],
+      [
+        5878,
+        5879,
+        [
+          "  cases (normalRigid (by rfl : normal (pi : Closed) = true)).eq r\n"
+        ]
+      ],
+      [
+        5893,
+        5894,
+        [
+          "  have a := (normalRigid (numNormal i)).eq (avoidD e)\n"
+        ]
+      ],
+      [
+        6018,
+        6019,
+        [
+          "    simp only [pack,tr,sub,sBox,ren]\n"
+        ]
+      ],
+      [
+        6025,
+        6026,
+        [
+          "    simp only [pack,tr,sub,sBox,ren]\n"
+        ]
+      ],
+      [
+        6058,
+        6061,
+        [
+          "    Zero (next ·ₗ x) (tr (sc (i+2))) := by\n",
+          "  refine ((Zero.refl next).app h).trans ?_\n",
+          "  have o : Zero (next ·ₗ tr (sc i)) (incr ·ₗ (incr ·ₗ tr (sc i))) := by\n"
+        ]
+      ],
+      [
+        6078,
+        6079,
+        [
+          "      refine (Zero.root _ (numOK i)).trans ?_\n"
+        ]
+      ]
+    ]
+  ],
+  "Sparse2": [
+    "TightRun2",
+    [
+      [
+        5848,
+        6091,
+        []
+      ]
+    ]
+  ],
+  "Sparse": [
+    "Sparse2",
+    [
+      [
+        5736,
+        5737,
+        [
+          "      exact ⟨_,_,_,a,b,d,_,Steps.more g q,r⟩\n"
+        ]
+      ],
+      [
+        5768,
+        5769,
+        [
+          "    refine ⟨ℓ::u,?_,.more (fromPulse a) r⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Cap4": [
+    "Sparse2",
+    [
+      [
+        5709,
+        5848,
+        []
+      ]
+    ]
+  ],
+  "Cap3": [
+    "Cap4",
+    [
+      [
+        5647,
+        5648,
+        [
+          "    | app f r =>\n"
+        ]
+      ],
+      [
+        5649,
+        5650,
+        [
+          "      obtain ⟨_,w,rfl⟩ := half r.forget\n"
+        ]
+      ]
+    ]
+  ],
+  "Cap2": [
+    "Cap3",
+    [
+      [
+        5650,
+        5651,
+        [
+          "      exact ih (s.sound.symm.trans m) (w.sound.symm.trans n) h.drop rfl\n"
+        ]
+      ]
+    ]
+  ],
+  "Cap": [
+    "Cap2",
+    [
+      [
+        5628,
+        5629,
+        []
+      ],
+      [
+        5636,
+        5637,
+        []
+      ]
+    ]
+  ],
+  "Fit": [
+    "Cap4",
+    [
+      [
+        5550,
+        5709,
+        []
+      ]
+    ]
+  ],
+  "Track": [
+    "Fit",
+    [
+      [
+        5420,
+        5550,
+        []
+      ]
+    ]
+  ],
+  "OnlyZero": [
+    "Track",
+    [
+      [
+        4762,
+        4764,
+        [
+          "namespace FrontierResearch.Trap28.Call.BoundTags\n",
+          "open T MeterProject Histories Stages Factor\n",
+          "open WeakHead (Head Path Below)\n",
+          "open OpenLabels.Wait (Zero)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n"
+        ]
+      ],
+      [
+        4765,
+        4767,
+        [
+          "variable {F x y t u z m n : Closed} {c : Stages.Data} {i : Nat}\n"
+        ]
+      ],
+      [
+        4768,
+        4771,
+        [
+          "/- p=0 ordinary/mixed coincidence: the existing zero theorem gives the\n",
+          "   finite list directly, without any extra classifier assumption. -/\n",
+          "theorem finite_zero (a : Mark.Chosen c F) (y : Closed) :\n",
+          "    ∃ l : List Closed, ∀ t u, Beta u t →\n",
+          "      @Compare Empty (protect F t) 0 (X F u) y →\n",
+          "        ∃ z ∈ l, Beta t z := by\n",
+          "  obtain ⟨l, h⟩ := Surface.finiteActual a y\n",
+          "  refine ⟨l, ?_⟩\n",
+          "  intro t u hu d\n",
+          "  exact h t (Surface.zeroContact hu d)\n"
+        ]
+      ],
+      [
+        4772,
+        4774,
+        [
+          "inductive PaidRounds : Nat → Closed → Closed → Prop where\n",
+          "  | done {m : Closed} : PaidRounds 0 m m\n",
+          "  | more {i : Nat} {m n p : Closed} :\n",
+          "      Meter28.Pulse true m n → PaidRounds i n p → PaidRounds (i+1) m p\n"
+        ]
+      ],
+      [
+        4775,
+        5077,
+        [
+          "theorem paid_to_protected (h : PaidRounds i m n) :\n",
+          "    @Rounds Empty (protect F t) i m n := by\n",
+          "  letI := protect F t\n"
+        ]
+      ],
+      [
+        5079,
+        5080,
+        [
+          "  | more a _ ih => exact .more (pulseMap a) ih\n"
+        ]
+      ],
+      [
+        5081,
+        5090,
+        [
+          "theorem paid_to_compare (h : PaidRounds i (X F u) y) :\n",
+          "    @Compare Empty (protect F t) i (X F u) y :=\n",
+          "  ⟨y, paid_to_protected h, .refl⟩\n"
+        ]
+      ],
+      [
+        5091,
+        5092,
+        [
+          "end FrontierResearch.Trap28.Call.BoundTags\n"
+        ]
+      ],
+      [
+        5093,
+        5420,
+        [
+          "#print axioms FrontierResearch.Trap28.Call.BoundTags.paid_to_compare\n"
+        ]
+      ]
+    ]
+  ],
+  "PaidOracle": [
+    "BoundAvoid2",
+    [
+      [
+        6356,
+        6356,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28.Call.DNCProbe\n",
+          "open T\n",
+          "open FrontierResearch.Stages\n",
+          "open FrontierResearch.Trap28.Call.Powers (reach)\n",
+          "open FrontierResearch.Depth28.Call\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F t u : Closed} {c : Stages.Data} {h k : Nat}\n",
+          "\n",
+          "theorem beta_invariance_probe (d : Beta t u) (a : Below F c h t) :\n",
+          "    Below F c h u := by\n",
+          "  obtain ⟨y,e,r⟩ := a\n",
+          "  exact ⟨y,e,sameFee d r⟩\n",
+          "\n",
+          "theorem monotone_probe (a : Below F c h t) : Below F c (h+k) t :=\n",
+          "  absolute a\n",
+          "\n",
+          "end FrontierResearch.Depth28.Call.DNCProbe\n",
+          "\n",
+          "#print axioms FrontierResearch.Depth28.Call.DNCProbe.monotone_probe\n"
+        ]
+      ]
+    ]
+  ],
+  "WholePair2": [
+    "OnlyZero",
+    [
+      [
+        4066,
+        4067,
+        [
+          "namespace FrontierResearch.Trap28.Call.PairReview\n"
+        ]
+      ],
+      [
+        4068,
+        4070,
+        [
+          "set_option autoImplicit false\n"
+        ]
+      ],
+      [
+        4071,
+        4073,
+        [
+          "variable {F m n p q z : Closed} {B : Closed → Prop}\n"
+        ]
+      ],
+      [
+        4074,
+        4076,
+        [
+          "theorem exposed_no_pair (f : Frame F B)\n",
+          "    (h : Red (F ·ₗ X F n) (W F p ·ₗ W F q)) : False := f.stop h\n"
+        ]
+      ],
+      [
+        4077,
+        4079,
+        [
+          "theorem pairParApp (l : Par (W F m) (W F p)) (r : Par (W F n) (W F q)) :\n",
+          "    Beta m p ∧ Beta n q := by\n",
+          "  exact ⟨detects l.sound, detects r.sound⟩\n"
+        ]
+      ],
+      [
+        4080,
+        4081,
+        [
+          "theorem pairRedAux (nr : ∀ {m n p q : Closed},\n",
+          "    ¬ Red (G F (W F n) m ·ₗ X F n) (W F p ·ₗ W F q))\n",
+          "    (h : Red (W F m ·ₗ W F n) z) (e : z = W F p ·ₗ W F q) :\n",
+          "    Beta m p ∧ Beta n q := by\n",
+          "  generalize hs : W F m ·ₗ W F n = s at h\n",
+          "  induction h generalizing m n p q with\n",
+          "  | refl =>\n",
+          "    cases e\n",
+          "    obtain ⟨lm,rm⟩ := app.inj hs\n",
+          "    have mp : m = p := inject lm\n",
+          "    have nq : n = q := inject rm\n",
+          "    exact ⟨mp ▸ .refl,nq ▸ .refl⟩\n",
+          "  | @step _ _ _ a rest ih =>\n",
+          "    cases a with\n",
+          "    | var => cases hs\n",
+          "    | lam a => cases hs\n",
+          "    | app l r =>\n",
+          "      obtain ⟨rfl,rfl⟩ := app.inj hs\n",
+          "      obtain ⟨m',lm,hm⟩ := half l\n",
+          "      obtain ⟨n',rn,hn⟩ := half r\n",
+          "      have z := ih (m := m') (n := n') (p := p) (q := q)\n",
+          "        (hs := by rw [hm,hn]) e\n",
+          "      exact ⟨lm.sound.trans z.1, rn.sound.trans z.2⟩\n",
+          "    | @root _ m0 p0 n0 q0 l r =>\n",
+          "      obtain ⟨left,right⟩ := app.inj hs\n",
+          "      have ll : Par (W F m) (lam p0) := by\n",
+          "        rw [left]\n",
+          "        exact .lam l\n",
+          "      have rr : Par (W F n) q0 := by\n",
+          "        rw [right]\n",
+          "        exact r\n",
+          "      obtain ⟨m',lm,heq⟩ := half ll\n",
+          "      obtain ⟨n',rn,rfl⟩ := half rr\n",
+          "      cases lam.inj heq\n",
+          "      rw [supply] at rest\n",
+          "      exact (nr (e ▸ rest)).elim\n"
+        ]
+      ],
+      [
+        4082,
+        4800,
+        [
+          "theorem pairRed (nr : ∀ {m n p q : Closed},\n",
+          "    ¬ Red (G F (W F n) m ·ₗ X F n) (W F p ·ₗ W F q))\n",
+          "    (h : Red (W F m ·ₗ W F n) (W F p ·ₗ W F q)) :\n",
+          "    Beta m p ∧ Beta n q :=\n",
+          "  pairRedAux nr h rfl\n",
+          "end FrontierResearch.Trap28.Call.PairReview\n",
+          "#print axioms FrontierResearch.Trap28.Call.PairReview.pairRed\n"
+        ]
+      ]
+    ]
+  ],
+  "WholePair": [
+    "WholePair2",
+    [
+      [
+        4075,
+        4075,
+        [
+          "Red (G F (W F n) m ·ₗ X F n) (W F p ·ₗ W F q) -> False\n",
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "PickHold": [
+    "Fit",
+    [
+      [
+        5550,
+        5550,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28\n",
+          "open T Stages Factor Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {A : Type} [e : Trap28.Target]\n",
+          "\n",
+          "omit e in theorem nD_rounds_countstage : normal (Stages.D : T A) = true := by\n",
+          "  simp [Stages.D, normal, absHead]\n",
+          "\n",
+          "omit e in theorem notSafeD_rounds_countstage : ¬ Safe (Stages.D : T A) := by\n",
+          "  intro h\n",
+          "  have q := h.2 (fun _ => Factor.I)\n",
+          "  apply q\n",
+          "  change Beta (Stages.D : Closed) Stages.D\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem noTightY_literal_rounds_countstage {z : T A}\n",
+          "    (h : Pulse none (Stages.Y : T A) z) : z = Stages.Y := by\n",
+          "  cases h with\n",
+          "  | @app _ m n p q l r =>\n",
+          "    have lp : p = Stages.D := by\n",
+          "      exact normalRigid nD_rounds_countstage l.forget\n",
+          "    have rq : q = Stages.D := by\n",
+          "      exact normalRigid nD_rounds_countstage r.forget\n",
+          "    cases lp; cases rq; rfl\n",
+          "  | root g l r =>\n",
+          "    rcases g with h | h | h\n",
+          "    · cases h\n",
+          "    · cases h.1\n",
+          "    · exact (notSafeD_rounds_countstage h.2).elim\n",
+          "\n",
+          "theorem noTightY_app_rounds_countstage {u z : T A}\n",
+          "    (h : Pulse none (Stages.Y ·ₗ u) z) :\n",
+          "    ∃ q, z = Stages.Y ·ₗ q ∧ Pulse none u q := by\n",
+          "  cases h with\n",
+          "  | app l r =>\n",
+          "    have lp : _ = Stages.Y := noTightY_literal_rounds_countstage l\n",
+          "    cases lp\n",
+          "    exact ⟨_, rfl, r⟩\n",
+          "\n",
+          "theorem noTightY_any_gen_countstage {w : Word} {s z : T A}\n",
+          "    (h : Rounds w s z) (ew : w = [])\n",
+          "    (shape : ∃ v, s = Stages.Y ·ₗ v) :\n",
+          "    ∃ q, z = Stages.Y ·ₗ q := by\n",
+          "  induction h with\n",
+          "  | done =>\n",
+          "    obtain ⟨v,rfl⟩ := shape\n",
+          "    exact ⟨v,rfl⟩\n",
+          "  | @more ell i m n p pulse rest ih =>\n",
+          "    have ei : mark ell i = [] := ew\n",
+          "    cases ell with\n",
+          "    | none =>\n",
+          "      have ii : i = [] := ei\n",
+          "      obtain ⟨v,rfl⟩ := shape\n",
+          "      obtain ⟨q,eq,pulse⟩ := noTightY_app_rounds_countstage pulse\n",
+          "      subst eq\n",
+          "      exact ih ii ⟨q,rfl⟩\n",
+          "    | some f => cases ei\n",
+          "end FrontierResearch.Depth28\n",
+          "#print axioms FrontierResearch.Depth28.noTightY_any_gen_countstage\n"
+        ]
+      ]
+    ]
+  ],
+  "TopHold": [
+    "Fit",
+    [
+      [
+        5550,
+        5550,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28\n",
+          "open T Stages Factor Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {A : Type} [e : Trap28.Target]\n",
+          "\n",
+          "omit e in theorem nD_tmp5 : normal (Stages.D : T A) = true := by\n",
+          "  simp [Stages.D, normal, absHead]\n",
+          "omit e in theorem notSafeD_tmp5 : ¬ Safe (Stages.D : T A) := by\n",
+          "  intro h\n",
+          "  have q := h.2 (fun _ => Factor.I)\n",
+          "  apply q\n",
+          "  change Beta (Stages.D : Closed) Stages.D\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem noTightY_literal_tmp5 {z : T A}\n",
+          "    (h : Pulse none (Stages.Y : T A) z) : z = Stages.Y := by\n",
+          "  cases h with\n",
+          "  | @app _ m n p q l r =>\n",
+          "    have lp : p = Stages.D := by exact normalRigid nD_tmp5 l.forget\n",
+          "    have rq : q = Stages.D := by exact normalRigid nD_tmp5 r.forget\n",
+          "    cases lp; cases rq; rfl\n",
+          "  | root g l r =>\n",
+          "    rcases g with h | h | h\n",
+          "    · cases h\n",
+          "    · cases h.1\n",
+          "    · exact (notSafeD_tmp5 h.2).elim\n",
+          "\n",
+          "theorem noTightY_app_tmp5 {u z : T A}\n",
+          "    (h : Pulse none (Stages.Y ·ₗ u) z) :\n",
+          "    ∃ q, z = Stages.Y ·ₗ q ∧ Pulse none u q := by\n",
+          "  cases h with\n",
+          "  | app l r =>\n",
+          "    have lp : _ = Stages.Y := noTightY_literal_tmp5 l\n",
+          "    cases lp\n",
+          "    exact ⟨_, rfl, r⟩\n",
+          "\n",
+          "theorem noTightY_head_app_tmp5 {w : Word} {s z : T A}\n",
+          "    (h : Rounds w s z) (ew : w = [])\n",
+          "    (shape : ∃ u v, s = (Stages.Y ·ₗ u) ·ₗ v) :\n",
+          "    ∃ u v, z = (Stages.Y ·ₗ u) ·ₗ v := by\n",
+          "  induction h with\n",
+          "  | done => exact shape\n",
+          "  | @more ell i m n p pulse rest ih =>\n",
+          "    have ei : mark ell i = [] := ew\n",
+          "    cases ell with\n",
+          "    | none =>\n",
+          "      have ii : i = [] := ei\n",
+          "      rcases shape with ⟨u,v,rfl⟩\n",
+          "      cases pulse with\n",
+          "      | app l r =>\n",
+          "        obtain ⟨u', hl, hu⟩ := noTightY_app_tmp5 l\n",
+          "        cases hl\n",
+          "        obtain ⟨u'',v'',hv⟩ := ih ii ⟨u',_,rfl⟩\n",
+          "        exact ⟨u'',v'',hv⟩\n",
+          "    | some f => cases ei\n",
+          "end FrontierResearch.Depth28\n",
+          "#print axioms FrontierResearch.Depth28.noTightY_head_app_tmp5\n"
+        ]
+      ]
+    ]
+  ],
+  "TopFinal": [
+    "Positive",
+    [
+      [
+        6988,
+        6988,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28\n",
+          "open T Stages Factor Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {A : Type} [e : Trap28.Target]\n",
+          "\n",
+          "omit e in theorem nD_tmp5 : normal (Stages.D : T A) = true := by\n",
+          "  simp [Stages.D, normal, absHead]\n",
+          "omit e in theorem notSafeD_tmp5 : ¬ Safe (Stages.D : T A) := by\n",
+          "  intro h\n",
+          "  have q := Delivery.neverD h (fun _ => Factor.I)\n",
+          "  apply q\n",
+          "  change Beta (Stages.D : Closed) Stages.D\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem noTightY_literal_tmp5 {z : T A}\n",
+          "    (h : Pulse none (Stages.Y : T A) z) : z = Stages.Y := by\n",
+          "  cases h with\n",
+          "  | @app _ m n p q l r =>\n",
+          "    have lp : p = Stages.D := by exact normalRigid nD_tmp5 l.forget\n",
+          "    have rq : q = Stages.D := by exact normalRigid nD_tmp5 r.forget\n",
+          "    cases lp; cases rq; rfl\n",
+          "  | root g l r =>\n",
+          "    rcases g with h | h | h\n",
+          "    · cases h\n",
+          "    · cases h.1\n",
+          "    · exact (notSafeD_tmp5 h.2).elim\n",
+          "\n",
+          "theorem noTightY_app_tmp5 {u z : T A}\n",
+          "    (h : Pulse none (Stages.Y ·ₗ u) z) :\n",
+          "    ∃ q, z = Stages.Y ·ₗ q ∧ Pulse none u q := by\n",
+          "  cases h with\n",
+          "  | app l r =>\n",
+          "    have lp : _ = Stages.Y := noTightY_literal_tmp5 l\n",
+          "    cases lp\n",
+          "    exact ⟨_, rfl, r⟩\n",
+          "\n",
+          "theorem noTightY_head_app_tmp5 {w : Word} {s z : T A}\n",
+          "    (h : Rounds w s z) (ew : w = [])\n",
+          "    (shape : ∃ u v, s = (Stages.Y ·ₗ u) ·ₗ v) :\n",
+          "    ∃ u v, z = (Stages.Y ·ₗ u) ·ₗ v := by\n",
+          "  induction h with\n",
+          "  | done => exact shape\n",
+          "  | @more ell i m n p pulse rest ih =>\n",
+          "    have ei : mark ell i = [] := ew\n",
+          "    cases ell with\n",
+          "    | none =>\n",
+          "      have ii : i = [] := ei\n",
+          "      rcases shape with ⟨u,v,rfl⟩\n",
+          "      cases pulse with\n",
+          "      | app l r =>\n",
+          "        obtain ⟨u', hl, hu⟩ := noTightY_app_tmp5 l\n",
+          "        cases hl\n",
+          "        obtain ⟨u'',v'',hv⟩ := ih ii ⟨u',_,rfl⟩\n",
+          "        exact ⟨u'',v'',hv⟩\n",
+          "    | some f => cases ei\n",
+          "end FrontierResearch.Depth28\n",
+          "#print axioms FrontierResearch.Depth28.noTightY_head_app_tmp5\n"
+        ]
+      ]
+    ]
+  ],
+  "TopSpec": [
+    "TopFinal",
+    [
+      [
+        7047,
+        7047,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28\n",
+          "open T Stages Factor Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable [e : Trap28.Target]\n",
+          "\n",
+          "theorem noTight_gAt_tmp8 {c : Stages.Data} {k : Nat} {z : Body}\n",
+          "    (h : Rounds [] (Stages.gAt c k) z) :\n",
+          "    ∃ u v, z = (Stages.Y ·ₗ u) ·ₗ v := by\n",
+          "  apply noTightY_head_app_tmp5 h rfl\n",
+          "  refine ⟨lam (w (sndAux c) ·ₗ fixF (w (fstAux c)) (var none) ·ₗ var none),\n",
+          "    w (index c k), ?_⟩\n",
+          "  rfl\n",
+          "\n",
+          "theorem noTight_fAt_tmp8 {c : Stages.Data} {k : Nat} {z : Body}\n",
+          "    (h : Rounds [] (Stages.fAt c k) z) :\n",
+          "    ∃ u v, z = (Stages.Y ·ₗ u) ·ₗ v := by\n",
+          "  apply noTightY_head_app_tmp5 h rfl\n",
+          "  refine ⟨lam (w (fstAux c) ·ₗ var none ·ₗ w (G c)),\n",
+          "    w (index c k), ?_⟩\n",
+          "  rfl\n",
+          "end FrontierResearch.Depth28\n",
+          "#print axioms FrontierResearch.Depth28.noTight_gAt_tmp8\n",
+          "#print axioms FrontierResearch.Depth28.noTight_fAt_tmp8\n"
+        ]
+      ]
+    ]
+  ],
+  "MajControl": [
+    "Positive",
+    [
+      [
+        6988,
+        6988,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28.Call\n",
+          "open T MeterProject\n",
+          "open Trap28.Call (W X G protect half oneBinder changed supply readG fixed coat)\n",
+          "open Trap28.Call.Powers (nest reach)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {A : Type} {F t u x y : Closed} {c : Stages.Data} {P : Closed → Nat → Prop}\n",
+          "  {h p : Nat}\n",
+          "\n",
+          "theorem paired_target_probe (d : Beta t u) {m n : T A} :\n",
+          "    @Trap28.Paired A (protect F t) m n ↔\n",
+          "      @Trap28.Paired A (protect F u) m n := by\n",
+          "  constructor\n",
+          "  · rintro ⟨s,a,b⟩\n",
+          "    exact ⟨s,a.trans (changed d),b.trans (changed d)⟩\n",
+          "  · rintro ⟨s,a,b⟩\n",
+          "    exact ⟨s,a.trans (changed d).symm,b.trans (changed d).symm⟩\n",
+          "\n",
+          "theorem gate_reset_probe (d : Beta t u) {b : Flag} {m n : T A}\n",
+          "    (g : @Gate A (protect F t) b m n) : @Gate A (protect F u) b m n := by\n",
+          "  letI := protect F u\n",
+          "  rcases g with h|⟨h,q⟩|⟨h,⟨x,rfl⟩,s⟩\n",
+          "  · exact .inl h\n",
+          "  · exact .inr (.inl ⟨h,fun q' => q (by\n",
+          "      rcases q' with ⟨r,a,b⟩\n",
+          "      exact ⟨r,a.trans (changed d).symm,b.trans (changed d).symm⟩)⟩)\n",
+          "  · exact .inr (.inr ⟨h,⟨x,rfl⟩,s⟩)\n",
+          "\n",
+          "theorem pulse_reset_probe (d : Beta t u) {b : Flag} {m n : T A}\n",
+          "    (q : @Pulse (protect F t) b A m n) :\n",
+          "      @Pulse (protect F u) b A m n := by\n",
+          "  letI := protect F u\n",
+          "  induction q with\n",
+          "  | var => exact .var _\n",
+          "  | app _ _ l r => exact .app l r\n",
+          "  | lam _ l => exact .lam l\n",
+          "  | root g _ _ l r => exact .root (gate_reset_probe d g) l r\n",
+          "\n",
+          "theorem rounds_reset_probe (d : Beta t u) {i : Word} {m n : T A}\n",
+          "    (q : @Rounds A (protect F t) i m n) :\n",
+          "      @Rounds A (protect F u) i m n := by\n",
+          "  induction q with\n",
+          "  | done => exact .done\n",
+          "  | more a _ ih => exact .more (pulse_reset_probe d a) ih\n",
+          "\n",
+          "theorem envelope_beta_probe (d : Beta t u) :\n",
+          "    Envelope c F P h p y t → Envelope c F P h p y u := by\n",
+          "  induction h generalizing p y with\n",
+          "  | zero =>\n",
+          "    intro a\n",
+          "    rcases a with ⟨m,n,i,hm,hn,last,q⟩\n",
+          "    obtain ⟨z,l,r⟩ := q\n",
+          "    have l' : @Rounds Empty (protect F u) i (W F m ·ₗ W F n) z := rounds_reset_probe d l\n",
+          "    exact ⟨m,n,i,hm.trans d,hn.trans d,last,⟨z,l',r⟩⟩\n",
+          "  | succ h ih =>\n",
+          "    intro a\n",
+          "    rcases a with ⟨k,pk,x,hx,q⟩\n",
+          "    exact ⟨k,pk,x,hx,ih q⟩\n",
+          "\n",
+          "theorem major_beta_probe (d : Beta t u) (a : Major c F P h t) :\n",
+          "    Major c F P h u := by\n",
+          "  rcases a with ⟨x,m,e⟩\n",
+          "  exact ⟨x,m,envelope_beta_probe d e⟩\n",
+          "\n",
+          "end FrontierResearch.Depth28.Call\n",
+          "\n",
+          "#print axioms FrontierResearch.Depth28.Call.major_beta_probe\n"
+        ]
+      ]
+    ]
+  ],
+  "CumControl": [
+    "MajControl",
+    [
+      [
+        7056,
+        7056,
+        [
+          "\n",
+          "namespace FrontierResearch.Depth28.Call\n",
+          "open T MeterProject\n",
+          "open Trap28.Call (W X G protect half oneBinder changed supply readG fixed coat)\n",
+          "open Trap28.Call.Powers (nest reach)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {A : Type} {F t u x y : Closed} {c : Stages.Data} {P : Closed → Nat → Prop}\n",
+          "  {h p : Nat}\n",
+          "\n",
+          "def CumMajor (c : Stages.Data) (F : Closed) (P : Closed → Nat → Prop)\n",
+          "    (h : Nat) (t : Closed) := ∃ j ≤ h, Major c F P j t\n",
+          "\n",
+          "theorem cum_major_beta_probe (d : Beta t u) (a : CumMajor c F P h t) :\n",
+          "    CumMajor c F P h u := by\n",
+          "  rcases a with ⟨j,le,a⟩\n",
+          "  exact ⟨j,le,major_beta_probe d a⟩\n",
+          "\n",
+          "theorem cum_major_few_probe\n",
+          "    (a : ∀ j, j ≤ h → Few (Major c F P j)) :\n",
+          "    Few (CumMajor c F P h) := by\n",
+          "  induction h with\n",
+          "  | zero =>\n",
+          "    apply (a 0 (Nat.zero_le _)).mono\n",
+          "    intro t q\n",
+          "    rcases q with ⟨j,le,q⟩\n",
+          "    have : j = 0 := Nat.eq_zero_of_le_zero le\n",
+          "    simpa [this] using q\n",
+          "  | succ h ih =>\n",
+          "    have old : Few (CumMajor c F P h) := ih (fun j le => a j (Nat.le_trans le (Nat.le_succ _)))\n",
+          "    have last : Few (Major c F P (h+1)) := a (h+1) (Nat.le_refl _)\n",
+          "    apply (old.union last).mono\n",
+          "    intro t q\n",
+          "    rcases q with ⟨j,le,q⟩\n",
+          "    by_cases e : j ≤ h\n",
+          "    · exact .inl ⟨j,e,q⟩\n",
+          "    · have eq : j = h+1 := by omega\n",
+          "      subst j\n",
+          "      exact .inr q\n",
+          "\n",
+          "end FrontierResearch.Depth28.Call\n",
+          "\n",
+          "#print axioms FrontierResearch.Depth28.Call.cum_major_few_probe\n",
+          "#print axioms FrontierResearch.Depth28.Call.cum_major_beta_probe\n"
+        ]
+      ]
+    ]
+  ],
+  "RawHeld": [
+    "Positive",
+    [
+      [
+        6988,
+        6988,
+        [
+          "\n",
+          "/-! U18 raw-loop audit.  This is a private append to the pinned Positive.src;\n",
+          "    it is intentionally outside the repository.  `liftX` inserts the three\n",
+          "    binders f,u,v around a term whose only local binder is x. -/\n",
+          "namespace FrontierResearch.Depth28.Barrier.RawLoops\n",
+          "open T WeakHead Stages\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def liftX {A : Type} (z : T (Option A)) :\n",
+          "    T (Option (Option (Option (Option A)))) :=\n",
+          "  ren (fun q => match q with\n",
+          "    | none => some (some none)\n",
+          "    | some a => some (some (some (some a)))) z\n",
+          "\n",
+          "def body {A : Type} (i₁ p₀ i₂ t₀ : T (Option A)) :\n",
+          "    T (Option (Option (Option (Option A)))) :=\n",
+          "  let f := var (some (some (some none)))\n",
+          "  let u := var (some none)\n",
+          "  let v := var none\n",
+          "  f ·ₗ liftX i₁ ·ₗ liftX p₀ ·ₗ (f ·ₗ liftX i₂ ·ₗ u ·ₗ liftX t₀ ·ₗ v)\n",
+          "\n",
+          "def K {A : Type} (i₁ p₀ i₂ t₀ : T (Option A)) : T A :=\n",
+          "  lam (lam (lam (lam (body i₁ p₀ i₂ t₀))))\n",
+          "\n",
+          "def RawHead {A : Type} (h : T A) : Prop :=\n",
+          "  ∃ (i U : T A) (i₁ p₀ i₂ t₀ : T (Option A)),\n",
+          "    h = Stages.Y ·ₗ K i₁ p₀ i₂ t₀ ·ₗ i ·ₗ U\n",
+          "\n",
+          "def postBody {A : Type} (f i u : T A)\n",
+          "    (i₁ p₀ i₂ t₀ : T (Option A)) : T (Option A) :=\n",
+          "  sub (up (plug u)) (sub (up (up (plug i))) (sub (up (up (up (plug f))))\n",
+          "    (body i₁ p₀ i₂ t₀)))\n",
+          "\n",
+          "theorem kPath {A : Type} (f i u : T A)\n",
+          "    (i₁ p₀ i₂ t₀ : T (Option A)) :\n",
+          "    Path (K i₁ p₀ i₂ t₀ ·ₗ f ·ₗ i ·ₗ u)\n",
+          "      (lam (postBody f i u i₁ p₀ i₂ t₀)) := by\n",
+          "  unfold K\n",
+          "  apply Path.step (.left (.left .root))\n",
+          "  apply Path.step (.left .root)\n",
+          "  apply Path.step .root\n",
+          "  exact .refl\n",
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "RawHeldBad": [
+    "RawHeld",
+    [
+      [
+        7032,
+        7032,
+        [
+          "theorem postBody_apply {A : Type} (f i u r : T A)\n",
+          "    (i₁ p₀ i₂ t₀ : T (Option A)) :\n",
+          "    sub (plug r) (postBody f i u i₁ p₀ i₂ t₀) =\n",
+          "      f ·ₗ sub (plug i) i₁ ·ₗ sub (plug i) p₀ ·ₗ\n",
+          "        (f ·ₗ sub (plug i) i₂ ·ₗ u ·ₗ sub (plug i) t₀ ·ₗ r) := by\n",
+          "  have slice {z : T (Option A)} :\n",
+          "      sub (plug r) (sub (up (plug u)) (sub (up (up (plug i)))\n",
+          "        (sub (up (up (up (plug f)))) (liftX z)))) = sub (plug i) z := by\n",
+          "    unfold liftX\n",
+          "    simp only [subSub, subRen]\n",
+          "    congr 1\n",
+          "    funext q\n",
+          "    cases q with\n",
+          "    | none =>\n",
+          "      simp only [up, plug, sub, ren]\n",
+          "      rw [subRen, subRen]\n",
+          "      exact subId i\n",
+          "    | some q => simp only [up, plug, sub, ren]\n",
+          "  simp only [postBody, body, sub, slice]\n"
+        ]
+      ]
+    ]
+  ],
+  "Exterior": [
+    "ExteriorAll",
+    [
+      [
+        7717,
+        7736,
+        []
+      ]
+    ]
+  ]
+}
