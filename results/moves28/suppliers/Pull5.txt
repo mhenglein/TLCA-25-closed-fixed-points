@@ -1,0 +1,58 @@
+'FrontierResearch.P28Action.expose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.omegaPlain' depends on axioms: [propext]
+'FrontierResearch.P28Action.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.powers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.erase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.anyHeight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.dark' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.later' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.nf' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.probes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.uncovered' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.eraseRow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.rowTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.fourTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.sizes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.change' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.uniform' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.exactValue' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.pureCurry' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.E.pullMany' does not depend on any axioms
+'FrontierResearch.P28Clean.shortRead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.curryRead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.readBinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.once' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.sole' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.atCurry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.openFinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.fully' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.Lit.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.observeClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.Round.often' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.onRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.Clear.lift' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.openOnProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W25.Roof.move' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W25.pullRoof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W25.peelMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W25.noReadback' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1296:37: error: Application type mismatch: The argument
+  d
+has type
+  ∀ (a : A✝), v a ≠ x
+of sort `Prop` but is expected to have type
+  A✝ → A✝ → A
+of sort `Type` in the application
+  l v d
+<stdin>:1296:45: error: Application type mismatch: The argument
+  d
+has type
+  ∀ (a : A✝), v a ≠ x
+of sort `Prop` but is expected to have type
+  A✝ → A✝ → A
+of sort `Type` in the application
+  r v d
+'FrontierResearch.W25.sameStack' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W25.visible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

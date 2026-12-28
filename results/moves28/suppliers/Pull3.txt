@@ -1,0 +1,59 @@
+'FrontierResearch.P28Action.expose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.omegaPlain' depends on axioms: [propext]
+'FrontierResearch.P28Action.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.powers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.erase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.anyHeight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.dark' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.later' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.nf' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.probes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.uncovered' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.eraseRow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.rowTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.fourTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.sizes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.change' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Cover.uniform' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.exactValue' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.pureCurry' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.E.pullMany' does not depend on any axioms
+'FrontierResearch.P28Clean.shortRead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.curryRead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.readBinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.once' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.sole' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.atCurry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.openFinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.fully' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.Lit.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.observeClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.Round.often' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.onRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Clean.Clear.lift' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Clean.openOnProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W25.Roof.move' depends on axioms: [propext, Quot.sound]
+<stdin>:1151:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  full (s z) k
+in the target expression
+  Red ((fun z => full (s z) k) z) (lam ?m.122)
+
+A B : Type
+m : T A
+s : A → T B
+h : Zeroes s
+b : T (Option B)
+r : Red (sub s m) b.lam
+k : Nat
+w : Red b.lam (sub (fun z => full (s z) k) (full m k))
+w✝ : T (Option B)
+left✝ : Red b w✝
+t : Red m (full m k)
+z : A
+e : full (s z) k = w✝.lam
+u : full m k = var z
+⊢ Red ((fun z => full (s z) k) z) (lam ?m.122)
+'FrontierResearch.W25.pullRoof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W25.peelMany' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

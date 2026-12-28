@@ -1,0 +1,40 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.trialsBuild' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.examIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.hits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.compile' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierResearch.K28.headOnly {t : Closed} (b y : Closed) (r : Red (o ·ₗ b ·ₗ y) t) :
+  ∃ b' y', t = o ·ₗ b' ·ₗ y' ∧ Red b b' ∧ Red y y'
+FrontierResearch.WeakHead.factor {A : Type} {m n : T A} (h : Red m n) : ∃ t, WeakHead.Path m t ∧ WeakHead.Below t n
+FrontierResearch.Shorten.binder {A : Type} {p : T A} {b : T (Option A)} (h : Red b.lam p) : ∃ c, p = c.lam ∧ Red b c
+FrontierResearch.point {A : Type} (F : T A) : T A
+FrontierResearch.K28.Loom.high (c : Stages.Data) : Closed
+FrontierResearch.K28.Loom.form {A : Type} (c : Stages.Data) (u : T A) : T A

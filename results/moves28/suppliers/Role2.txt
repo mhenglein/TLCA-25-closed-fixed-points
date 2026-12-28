@@ -1,0 +1,61 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.trialsBuild' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.examIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.hits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.compile' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1896:2: error: Type mismatch
+  Beta.refl
+has type
+  Beta ?m.20 ?m.20
+but is expected to have type
+  Beta (H c ·ₗ ((ren some (H c) ·ₗ (var none ·ₗ var none)).lam ·ₗ (ren some (H c) ·ₗ (var none ·ₗ var none)).lam))
+    (H c ·ₗ (ren some (H c) ·ₗ (var none ·ₗ var none)).lam ·ₗ (ren some (H c) ·ₗ (var none ·ₗ var none)).lam)
+<stdin>:1902:20: error: Application type mismatch: The argument
+  Beta.root
+has type
+  Beta (lam ?m.19 ·ₗ ?m.20) (sub (plug ?m.20) ?m.19)
+but is expected to have type
+  Beta
+    ((Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam ·ₗ
+        delta (Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam ·ₗ
+      delta (Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam)
+    ?m.16
+in the application
+  Beta.trans Beta.root
+<stdin>:1900:54: error: unsolved goals
+c : Stages.Data
+⊢ Beta
+    ((Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam ·ₗ
+        delta (Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam ·ₗ
+      delta (Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam)
+    ((Loom.stencil c (var none)
+          (ren some (delta (Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam) ·ₗ var none)).lam ·ₗ
+      delta (Loom.stencil c (var none) (ren some (var none) ·ₗ var none)).lam.lam)

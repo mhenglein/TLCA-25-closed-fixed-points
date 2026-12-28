@@ -1,0 +1,470 @@
+{
+  "Role1": [
+    "Role4",
+    [
+      [
+        1881,
+        1882,
+        [
+          "namespace FrontierResearch.K28.FullKeysProbe1\n"
+        ]
+      ],
+      [
+        1887,
+        1887,
+        [
+          "def eta (D : Closed) : Closed := lam (closedIn D ·ₗ var none)\n",
+          "\n",
+          "theorem etaApply (D x : Closed) : Beta (eta D ·ₗ x) (D ·ₗ x) := by\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, closedSub, closedSelf]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem etaNotBetaOfNoLam (D : Closed)\n",
+          "    (noLam : ∀ b, ¬ Red D (lam b)) : ¬ Beta (eta D) D := by\n",
+          "  intro h\n",
+          "  obtain ⟨r,l,r'⟩ := churchRosser.mp h\n",
+          "  obtain ⟨b,eq,lb⟩ := Shorten.binder l\n",
+          "  subst r\n",
+          "  exact noLam _ r'\n",
+          "\n"
+        ]
+      ],
+      [
+        1889,
+        1890,
+        [
+          "def supplier (c : Stages.Data) : Closed := eta (D c)\n"
+        ]
+      ],
+      [
+        1891,
+        1895,
+        [
+          "theorem supplierTuple (c : Stages.Data) (i : Bool) :\n",
+          "    Beta (supplier c ·ₗ key i) (D c ·ₗ key i) := etaApply _ _\n"
+        ]
+      ],
+      [
+        1896,
+        1911,
+        [
+          "-- The actual target is `D (raw E)`, where `D c = point (high c)`.\n",
+          "theorem supplierAvailableShape (c : Stages.Data) :\n",
+          "    (∀ i, Beta (supplier c ·ₗ key i) (D c ·ₗ key i)) :=\n",
+          "  fun i => supplierTuple c i\n"
+        ]
+      ],
+      [
+        1912,
+        1917,
+        [
+          "#check headOnly\n",
+          "#check WeakHead.factor\n",
+          "#check Shorten.binder\n",
+          "#check FrontierResearch.point\n",
+          "#check Loom.high\n",
+          "#check Loom.form\n"
+        ]
+      ],
+      [
+        1918,
+        1923,
+        [
+          "end FrontierResearch.K28.FullKeysProbe1\n"
+        ]
+      ]
+    ]
+  ],
+  "Role2": [
+    "Role4",
+    [
+      [
+        1881,
+        1882,
+        [
+          "namespace FrontierResearch.K28.FullKeysProbe2\n"
+        ]
+      ],
+      [
+        1889,
+        1890,
+        []
+      ],
+      [
+        1891,
+        1910,
+        [
+          "theorem dRoot (c : Stages.Data) :\n",
+          "    Beta (D c) ((H c) ·ₗ delta (H c) ·ₗ delta (H c)) := by\n",
+          "  unfold D FrontierResearch.point delta\n",
+          "  refine Beta.trans Beta.root ?_\n",
+          "  simp only [sub, plug, cancel]\n"
+        ]
+      ],
+      [
+        1912,
+        1917,
+        [
+          "theorem hRoot (c : Stages.Data) :\n",
+          "    Beta ((H c) ·ₗ delta (H c) ·ₗ delta (H c))\n",
+          "      ((Loom.form c (delta (H c))) ·ₗ delta (H c)) := by\n",
+          "  unfold H Loom.high Loom.form\n",
+          "  refine Beta.trans Beta.root ?_\n",
+          "  simp only [sub, plug, cancel]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        1918,
+        1923,
+        [
+          "end FrontierResearch.K28.FullKeysProbe2\n"
+        ]
+      ]
+    ]
+  ],
+  "Role3": [
+    "Role4",
+    [
+      [
+        1881,
+        1882,
+        [
+          "namespace FrontierResearch.K28.FullKeysProbe3\n"
+        ]
+      ],
+      [
+        1900,
+        1910,
+        [
+          "  rw [closedIn, BohmSeed.renAsSub]\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, plug]\n",
+          "  rw [subSub]\n",
+          "  simp only [sub, up, plug, subId]\n"
+        ]
+      ],
+      [
+        1912,
+        1917,
+        [
+          "theorem etaD (c : Stages.Data) : Beta (eta (D c)) (D c) := by\n",
+          "  unfold eta\n",
+          "  apply Beta.trans (Beta.lam (Beta.app (weaken (dToForm c) some) .refl))\n",
+          "  apply Beta.trans (etaOfLambda)\n",
+          "  exact (dToForm c).symm\n"
+        ]
+      ],
+      [
+        1918,
+        1923,
+        [
+          "end FrontierResearch.K28.FullKeysProbe3\n"
+        ]
+      ]
+    ]
+  ],
+  "Outlet3": [
+    "Outlet4",
+    [
+      [
+        2047,
+        2073,
+        []
+      ]
+    ]
+  ],
+  "Outlet2": [
+    "Outlet3",
+    [
+      [
+        1984,
+        2047,
+        []
+      ]
+    ]
+  ],
+  "Outlet1": [
+    "Outlet2",
+    [
+      [
+        1899,
+        1900,
+        []
+      ],
+      [
+        1904,
+        1905,
+        []
+      ],
+      [
+        1942,
+        1984,
+        []
+      ]
+    ]
+  ],
+  "Pull5": [
+    "Pull6",
+    [
+      [
+        1295,
+        1296,
+        [
+          "    | app _ _ l r => exact .app (l v d) (r v d)\n"
+        ]
+      ]
+    ]
+  ],
+  "Pull4": [
+    "Pull5",
+    [
+      [
+        1289,
+        1333,
+        []
+      ]
+    ]
+  ],
+  "Pull3": [
+    "Pull4",
+    [
+      [
+        1150,
+        1153,
+        [
+          "    exact False.elim ((h.full k) z _ (by rw [e]; exact .refl))\n"
+        ]
+      ],
+      [
+        1262,
+        1289,
+        []
+      ]
+    ]
+  ],
+  "Pull2": [
+    "Pull3",
+    [
+      [
+        1150,
+        1151,
+        [
+          "    exact False.elim ((h.full k) z _ (e ▸ Red.refl))\n"
+        ]
+      ],
+      [
+        1218,
+        1260,
+        []
+      ]
+    ]
+  ],
+  "Pull1": [
+    "Pull2",
+    [
+      [
+        1104,
+        1218,
+        []
+      ]
+    ]
+  ],
+  "Pull9": [
+    "Pull10",
+    [
+      [
+        1412,
+        1416,
+        [
+          "    rw [← List.map_ofFn, List.ofFn_get]\n"
+        ]
+      ],
+      [
+        1455,
+        1456,
+        []
+      ],
+      [
+        1457,
+        1458,
+        [
+          "    (Beta.app .root .refl).trans Beta.root.symm⟩\n"
+        ]
+      ],
+      [
+        1461,
+        1466,
+        [
+          "  have b := Rigid.eq (AffineIterates.rigidPair Bohm.omegaRigid rfl Bohm.omegaRigid) w\n"
+        ]
+      ]
+    ]
+  ],
+  "Pull8": [
+    "Pull9",
+    [
+      [
+        1411,
+        1412,
+        [
+          "    change List.ofFn (fun j => b (v.get j)) = _\n"
+        ]
+      ],
+      [
+        1446,
+        1462,
+        []
+      ]
+    ]
+  ],
+  "Pull7": [
+    "Pull8",
+    [
+      [
+        1370,
+        1373,
+        [
+          "      unfold c l\n",
+          "      split\n",
+          "      · rw [closedSub,closedSelf]; exact .refl\n",
+          "      · exact .refl\n"
+        ]
+      ],
+      [
+        1375,
+        1378,
+        [
+          "      unfold c g\n",
+          "      split\n",
+          "      · rw [closedSub,closedSelf]; exact (by assumption : Beta _ _).symm\n",
+          "      · exact .refl\n"
+        ]
+      ],
+      [
+        1400,
+        1415,
+        [
+          "  let w := (v.map T.var).foldl T.app (closedIn J ·ₗ var p)\n",
+          "  have f : Beta (sub Duo.left w) (sub Duo.right w) := by\n"
+        ]
+      ],
+      [
+        1416,
+        1417,
+        []
+      ],
+      [
+        1418,
+        1423,
+        [
+          "  have h := freeze old Duo.left Duo.right Duo.leftZero Duo.rightZero d f\n",
+          "  have a : ∀ t ∈ v.map T.var, Inert t := by\n",
+          "    intro t k\n",
+          "    obtain ⟨_,_,rfl⟩ := List.mem_map.mp k\n"
+        ]
+      ],
+      [
+        1424,
+        1434,
+        [
+          "  obtain ⟨n,j,g⟩ := peelMany a h\n",
+          "  -- Rename only after the extra arguments have gone. Replace unused\n",
+          "  -- variables by a closed term so the distinguished name stays unique.\n",
+          "  classical\n",
+          "  let σ : Duo → T Unit := fun i => if i = p then var () else closedIn ident\n",
+          "  have k := Probes.subRed σ j\n",
+          "  simp only [sub,closedSub,σ,if_pos rfl] at k\n",
+          "  refine ⟨_,k,g.fill σ ?_⟩\n",
+          "  intro i u\n",
+          "  rw [show σ i = closedIn ident by simp only [σ,if_neg u]]\n",
+          "  exact closedSheet _ _\n"
+        ]
+      ]
+    ]
+  ],
+  "Verify1": [
+    "Pull6",
+    [
+      [
+        1334,
+        1334,
+        [
+          "namespace FrontierResearch.W25\n",
+          "open T Factor BohmSeed\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- A literal control: the identity open focus has no Roof, and the formal\n",
+          "   anti-readback theorem can be instantiated for every inert suffix. -/\n",
+          "theorem identity_noRoof_control {ps : List Closed}\n",
+          "    (z : ∀ p ∈ ps, Address.Inert p) :\n",
+          "    ¬ Roof () (stack (name ident) ps) := by\n",
+          "  apply visible (J := ident) (L := ident) z\n",
+          "  · exact (Beta.app .refl (identFixed omegaTerm)).trans (identFixed omegaTerm)\n",
+          "  · exact (Beta.app .refl (identFixed ident)).trans (identFixed ident)\n",
+          "\n",
+          "end FrontierResearch.W25\n",
+          "namespace FrontierResearch.W25\n",
+          "open T Factor Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- Unequal stacks are not covered by the corollary: the extra argument can\n",
+          "   be placed on the identity side. -/\n",
+          "theorem unequal_I_collision_control :\n",
+          "    Beta (ident ·ₗ omegaTerm ·ₗ omegaTerm)\n",
+          "      (ident ·ₗ (omegaTerm ·ₗ omegaTerm)) ∧\n",
+          "    ¬ Beta omegaTerm (omegaTerm ·ₗ omegaTerm) := by\n",
+          "  refine ⟨?_, Bohm.sameViewsNotBeta.2.2.2⟩\n",
+          "  exact (Beta.app (identFixed omegaTerm) .refl).trans\n",
+          "    (identFixed (omegaTerm ·ₗ omegaTerm)).symm\n",
+          "\n",
+          "end FrontierResearch.W25\n"
+        ]
+      ]
+    ]
+  ],
+  "VerifyHalf": [
+    "Verify1",
+    [
+      [
+        1352,
+        1355,
+        [
+          "/- Failed first spelling: the right-hand identity step was incorrectly\n",
+          "   lifted under an extra application.  Retained as a distinct input. -/\n",
+          "theorem unequal_I_collision_control_failed :\n"
+        ]
+      ],
+      [
+        1360,
+        1361,
+        [
+          "    (Beta.app .refl (identFixed (omegaTerm ·ₗ omegaTerm))).symm\n"
+        ]
+      ]
+    ]
+  ],
+  "Verify0": [
+    "VerifyHalf",
+    [
+      [
+        1338,
+        1341,
+        [
+          "/- Failed first spelling: Beta.root was used without instantiating the\n",
+          "   identity application.  Retained as a distinct failed input. -/\n",
+          "theorem identity_noRoof_control_failed {ps : List Closed}\n"
+        ]
+      ],
+      [
+        1344,
+        1346,
+        [
+          "  · exact (Beta.app Beta.root .refl).trans Beta.root\n",
+          "  · exact Beta.root\n"
+        ]
+      ]
+    ]
+  ]
+}

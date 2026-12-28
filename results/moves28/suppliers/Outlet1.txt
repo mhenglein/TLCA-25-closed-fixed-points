@@ -1,0 +1,60 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.trialsBuild' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.examIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.hits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.compile' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1898:77: error: unsolved goals
+A C : Type
+v : A → T C
+x : T A
+⊢ (ren some (sub v x) ·ₗ box (var none) (ren some (var none)).lam.lam).lam =
+    (ren some (sub v x) ·ₗ box (var none) (var (some none)).lam.lam).lam
+<stdin>:1902:53: error: unsolved goals
+A C : Type
+v : A → T C
+x z : T A
+⊢ (var none ·ₗ
+            (match Option.map some none with
+                | none => var none
+                | some x =>
+                  ren some
+                    (match x with
+                    | none => var none
+                    | some x =>
+                      ren some
+                        (match x with
+                        | none => var none
+                        | some x => ren some (v x)))).lam.lam ·ₗ
+          (ren some (sub v x) ·ₗ (var none ·ₗ (var (some none)).lam.lam)) ·ₗ
+        ren some (sub v z)).lam =
+    (var none ·ₗ (var (Option.map some none)).lam.lam ·ₗ
+          (ren some (sub v x) ·ₗ (var none ·ₗ (var (some none)).lam.lam)) ·ₗ
+        ren some (sub v z)).lam
