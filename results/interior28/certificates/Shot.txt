@@ -1,0 +1,60 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.stamps' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.half' does not depend on any axioms
+'FrontierResearch.P28Rise.Fuel.next' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Display.fuel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.transfer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.inherits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.closed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.emits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.backward' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.phase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.block' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.positive' depends on axioms: [propext, Quot.sound]
+<stdin>:793:3: error: unexpected token 'seal'; expected identifier
+<stdin>:795:18: error: unexpected token 'seal'; expected ')' or term
+<stdin>:795:22: error: unexpected token '('; expected identifier
+<stdin>:798:49: error: unexpected token 'seal'; expected ')' or term
+<stdin>:798:54: error(lean.unknownIdentifier): Unknown constant `x`
+<stdin>:798:55: error: unexpected token ')'; expected command
+<stdin>:798:63: error: unexpected token '('; expected identifier
+<stdin>:799:17: error: unexpected token ','; expected identifier
+<stdin>:805:61: error: unexpected token 'seal'; expected ')' or term
+<stdin>:805:66: error(lean.unknownIdentifier): Unknown constant `m`
+<stdin>:805:67: error: unexpected token ')'; expected command
+<stdin>:805:81: error(lean.unknownIdentifier): Unknown constant `n`
+<stdin>:805:82: error: unexpected token ')'; expected command
+<stdin>:810:54: error: unexpected token 'seal'; expected ')' or term
+<stdin>:810:59: error(lean.unknownIdentifier): Unknown constant `m`
+<stdin>:810:60: error: unexpected token ')'; expected command
+<stdin>:824:16: error: unexpected token 'seal'; expected ')' or term
+<stdin>:824:20: error: unexpected token '('; expected identifier
+<stdin>:827:22: error(lean.unknownIdentifier): Unknown identifier `Shot`
+
+Note: It is not possible to treat `Shot` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:836:45: error(lean.unknownIdentifier): Unknown identifier `Shot`
+
+Note: It is not possible to treat `Shot` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:837:33: error(lean.unknownIdentifier): Unknown identifier `Shot`
+
+Note: It is not possible to treat `Shot` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:858:25: error(lean.unknownIdentifier): Unknown identifier `Shot`
+
+Note: It is not possible to treat `Shot` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:859:4: error(lean.unknownIdentifier): Unknown identifier `Shot`
+
+Note: It is not possible to treat `Shot` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+'FrontierResearch.P28Rise.Shot.red' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Shot.rename' does not depend on any axioms
