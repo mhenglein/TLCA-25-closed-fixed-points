@@ -1,0 +1,213 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Gate.allPredicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.examine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.peelOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.exactMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.allSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.Spin.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.offInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.sameRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.switchRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.onePairEveryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.leftLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.examinePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.returnToCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.injectOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.oneTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.fixedTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exactKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.allCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.noD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.tupleOutcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.stationaryTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:3311:23: error: don't know how to synthesize implicit argument `A`
+  @Beta (?m.198 c D dataOK common default hidden) (loop c q s x) (switch c (q ·ₗ loop c q s x) ·ₗ loop c q s (s ·ₗ x))
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3312:5: error: don't know how to synthesize implicit argument `A`
+  @app (?m.198 c D dataOK common default hidden) (switch c (q ·ₗ loop c q s x)) (loop c q s (s ·ₗ x))
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3312:37: error: don't know how to synthesize implicit argument `A`
+  @loop (?m.198 c D dataOK common default hidden) c q s (s ·ₗ x)
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3312:49: error: don't know how to synthesize implicit argument `A`
+  @app (?m.198 c D dataOK common default hidden) s x
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3312:5: error: don't know how to synthesize implicit argument `A`
+  @switch (?m.198 c D dataOK common default hidden) c (q ·ₗ loop c q s x)
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3312:15: error: don't know how to synthesize implicit argument `A`
+  @app (?m.198 c D dataOK common default hidden) q (loop c q s x)
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3312:20: error: don't know how to synthesize implicit argument `A`
+  @loop (?m.198 c D dataOK common default hidden) c q s x
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3311:29: error: don't know how to synthesize implicit argument `A`
+  @loop (?m.198 c D dataOK common default hidden) c q s x
+context:
+A B : Type
+c✝ : Stages.Data
+q✝ s✝ X Y U D✝ : Closed
+c : Stages.Data
+D : Closed
+dataOK : DataOK c D
+common : ∀ (q x : Closed), Periodic (diagonal c q) x → ∀ (i : Bool), Beta (x ·ₗ key i) (D ·ₗ key i)
+default : ∀ (q : Closed), Fixed (diagonal c q) D ↔ Beta (q ·ₗ D) core
+hidden :
+  ∀ (q x : Closed), Fixed (diagonal c q) x → (Beta (q ·ₗ x) core ↔ Beta x D) ∧ (Beta (x ·ₗ I) (D ·ₗ I) ↔ Beta x D)
+q s x : T (?m.198 c D dataOK common default hidden)
+⊢ Type
+<stdin>:3311:20: error(lean.inferBinderTypeFailed): Failed to infer type of binder `x`
+<stdin>:3311:18: error(lean.inferBinderTypeFailed): Failed to infer type of binder `s`
+<stdin>:3311:16: error(lean.inferBinderTypeFailed): Failed to infer type of binder `q`
+<stdin>:3337:36: error(lean.unknownIdentifier): Unknown identifier `Result`
+
+Note: It is not possible to treat `Result` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+
+Hint: Perhaps you meant `Except` in place of `Result`:
+  [apply] `Except`
+<stdin>:3342:8: error: No goals to be solved
+<stdin>:3345:32: error(lean.unknownIdentifier): Unknown identifier `Result`
+
+Note: It is not possible to treat `Result` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+
+Hint: Perhaps you meant `Except` in place of `Result`:
+  [apply] `Except`
+<stdin>:3347:9: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'FrontierResearch.W27.earlyReset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.complete' does not depend on any axioms
+'FrontierResearch.W27.diagonalResult' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
