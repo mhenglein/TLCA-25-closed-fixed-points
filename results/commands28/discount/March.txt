@@ -1,0 +1,120 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancelStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.greater' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.standardAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.canAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.maxExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.oneQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.left' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.install' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.start' does not depend on any axioms
+'FrontierResearch.Meter28.Deliver.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.wall' does not depend on any axioms
+'FrontierResearch.Meter28.Exact.total' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.reached' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exposeBoth' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.nFuel' depends on axioms: [propext]
+'FrontierResearch.Meter28.Exact.exactBill' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exactMinimum' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.tablePrices' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.cascade' depends on axioms: [propext]
+'FrontierResearch.Ladder28.sameOperator' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.margin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.lower' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.sameAction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.turn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.shorten' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.leftJob' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.rightJob' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Clock.readSignal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Clock.driveInj' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Clock.chargeI' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Clock.chargeSeed' depends on axioms: [propext, Quot.sound]
+<stdin>:2938:44: error: don't know how to synthesize implicit argument `A`
+  @Gate (?m.9 a) e false I
+context:
+m n p q z : Closed
+i j : Nat
+e : Promo
+a : normal m = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:2938:55: error: don't know how to synthesize implicit argument `A`
+  @I (?m.9 a)
+context:
+m n p q z : Closed
+i j : Nat
+e : Promo
+a : normal m = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:2944:48: error: don't know how to synthesize implicit argument `A`
+  @Gate (?m.11 a) e false I
+context:
+m n p q z : Closed
+i j : Nat
+e : Promo
+a : normal m = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:2944:59: error: don't know how to synthesize implicit argument `A`
+  @I (?m.11 a)
+context:
+m n p q z : Closed
+i j : Nat
+e : Promo
+a : normal m = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:2979:53: error: don't know how to synthesize implicit argument `A`
+  @Gate (?m.11 a d) e false I
+context:
+m n p q z : Closed
+i j : Nat
+e : Promo
+a : Nat
+d : normal m = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:2979:64: error: don't know how to synthesize implicit argument `A`
+  @I (?m.11 a d)
+context:
+m n p q z : Closed
+i j : Nat
+e : Promo
+a : Nat
+d : normal m = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:2982:2: error: Type mismatch
+  u
+has type
+  ?m.13
+but is expected to have type
+  ¬Gate false I
+<stdin>:2982:2: error: Case tag `rhs` not found.
+
+Note: There are no cases to select.
+<stdin>:2991:14: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.Discount28.Clock.route`
+'FrontierResearch.Discount28.Clock.March.strip' depends on axioms: [propext, Quot.sound]

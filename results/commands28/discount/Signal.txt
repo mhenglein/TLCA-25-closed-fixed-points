@@ -1,0 +1,67 @@
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactMixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.exactFull' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.cancelStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.greater' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.standardAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.canAsk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Threshold.maxExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Threshold.oneQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.left' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.install' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Deliver.start' does not depend on any axioms
+'FrontierResearch.Meter28.Deliver.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Meter28.Deliver.wall' does not depend on any axioms
+'FrontierResearch.Meter28.Exact.total' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.reached' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exposeBoth' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.nFuel' depends on axioms: [propext]
+'FrontierResearch.Meter28.Exact.exactBill' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.exactMinimum' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Exact.tablePrices' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.cascade' depends on axioms: [propext]
+'FrontierResearch.Ladder28.sameOperator' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.margin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.lower' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.sameAction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.turn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.shorten' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Ladder28.Preserve.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.run' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.leftJob' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Discount28.Copy.rightJob' depends on axioms: [propext, Quot.sound]
+<stdin>:2697:3: error: unknown tactic
+<stdin>:2692:67: error: unsolved goals
+k i : Nat
+F x : Closed
+fire : ∀ (m : T (Option Empty)), Par (m.lam ·ₗ x) (sub (plug x) m)
+⊢ Par
+    ((chain k (var none) ·ₗ ren some (sel k) ·ₗ ren some (tag i) ·ₗ ren some (box (fuel F)) ·ₗ ren some (box ar) ·ₗ
+            ren some (box br) ·ₗ
+          (chain k (var none) ·ₗ var none)).lam ·ₗ
+      x)
+    (chain k x ·ₗ sel k ·ₗ tag i ·ₗ box (fuel F) ·ₗ box ar ·ₗ box br ·ₗ (chain k x ·ₗ x))
+<stdin>:2720:4: error: Type mismatch
+  Generator.fire
+has type
+  Red (lam ?m.54 ·ₗ ?m.55) (sub (plug ?m.55) ?m.54)
+but is expected to have type
+  Red (choose ·ₗ d) (ren some (box d)).lam
+<stdin>:2745:13: error: unsolved goals
+case succ
+k : Nat
+h : nodes (suspend k I) = 2 + k
+⊢ 2 + k + 1 = 2 + (k + 1)
+'FrontierResearch.Discount28.Clock.readSignal' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.Discount28.Clock.driveInj' depends on axioms: [propext, sorryAx, Quot.sound]
