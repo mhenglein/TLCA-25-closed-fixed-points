@@ -1,0 +1,4 @@
+'FrontierResearch.J28Swap.collapse' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.middle' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.outer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.noReadback' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,12 @@
+<stdin>:140:2: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)
+  Empty
+<stdin>:163:34: error: Application type mismatch: The argument
+  a n
+has type
+  Eq.{2} m✝ n✝
+but is expected to have type
+  Eq.{0} ?m.216 ?m.217
+in the application
+  congrArg lam (a n)
+'FrontierResearch.CrossSeed.Pairing.preserve' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.Pairing.clean' depends on axioms: [propext, sorryAx]

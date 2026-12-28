@@ -1,0 +1,10 @@
+<stdin>:146:11: error: Application type mismatch: The argument
+  b
+has type
+  normal f = true
+but is expected to have type
+  ∀ (a : A✝), False
+in the application
+  ih b
+'FrontierResearch.CrossSeed.Pairing.preserve' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.Pairing.clean' depends on axioms: [propext, sorryAx]
