@@ -1,0 +1,194 @@
+{
+  "SpanAt6": [
+    "SpanAt7",
+    [
+      [
+        9148,
+        9194,
+        []
+      ]
+    ]
+  ],
+  "SpanAt5": [
+    "SpanAt6",
+    [
+      [
+        9049,
+        9148,
+        []
+      ]
+    ]
+  ],
+  "SpanAt4": [
+    "SpanAt5",
+    [
+      [
+        8959,
+        9049,
+        []
+      ]
+    ]
+  ],
+  "SpanAt3": [
+    "SpanAt4",
+    [
+      [
+        8879,
+        8959,
+        []
+      ]
+    ]
+  ],
+  "SpanAt2": [
+    "SpanAt3",
+    [
+      [
+        8769,
+        8770,
+        [
+          "theorem top (e : Chooses h) (v : Seen h z) (u : Sure h z) (p : At z x) (q : At z y) :\n"
+        ]
+      ],
+      [
+        8778,
+        8779,
+        [
+          "  | zero => exact top e v u p q\n"
+        ]
+      ],
+      [
+        8811,
+        8879,
+        []
+      ]
+    ]
+  ],
+  "SpanAt1": [
+    "SpanAt2",
+    [
+      [
+        8732,
+        8811,
+        []
+      ]
+    ]
+  ],
+  "OmegaPeel": [
+    "SpanAt1",
+    [
+      [
+        8620,
+        8621,
+        [
+          "namespace FrontierResearch.Sharp\n"
+        ]
+      ],
+      [
+        8622,
+        8627,
+        []
+      ],
+      [
+        8629,
+        8631,
+        [
+          "variable {a b c d : Closed}\n"
+        ]
+      ],
+      [
+        8632,
+        8643,
+        [
+          "/- A common beta reduct of two literal Ω shells preserves both argument tracks.\n",
+          "   This is the critical check against treating Ω as an erasing merge. -/\n",
+          "theorem omegaPeel (e : Beta (o ·ₗ a ·ₗ b) (o ·ₗ c ·ₗ d)) :\n",
+          "    Beta a c ∧ Beta b d := by\n",
+          "  obtain ⟨r,l,g⟩ := churchRosser.mp e\n",
+          "  obtain ⟨a',b',u,la,lb⟩ := headOnly _ _ l\n",
+          "  obtain ⟨c',d',v,lc,ld⟩ := headOnly _ _ g\n",
+          "  have q : o ·ₗ a' ·ₗ b' = o ·ₗ c' ·ₗ d' := u.symm.trans v\n",
+          "  have qa : a' = c' := (app.inj (app.inj q).1).2\n",
+          "  have qb : b' = d' := (app.inj q).2\n",
+          "  constructor\n",
+          "  · exact la.sound.trans (by simpa [qa] using lc.sound.symm)\n",
+          "  · exact lb.sound.trans (by simpa [qb] using ld.sound.symm)\n"
+        ]
+      ],
+      [
+        8644,
+        8733,
+        [
+          "#print axioms omegaPeel\n",
+          "end FrontierResearch.Sharp\n"
+        ]
+      ]
+    ]
+  ],
+  "LayeredAt": [
+    "SpanAt4",
+    [
+      [
+        8960,
+        8960,
+        [
+          "\n",
+          "namespace FrontierResearch.SharpLayer\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Cloak (Body f fill word)\n",
+          "open CurryRow (Chooses)\n",
+          "open SpanAt (At Seen Lift rawLayer)\n",
+          "open Shifted (tag)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {h z : Closed} {x : Body}\n",
+          "\n",
+          "def layeredWord (h z : Closed) (x : Body) : Body :=\n",
+          "  layer (ren some z) (Lift h z (tag h z x)) (tag h z x)\n",
+          "\n",
+          "/- The open raw-layer equation itself transports an At witness; no `Sure`\n",
+          "   hypothesis is used. This is the precise repair available from `rawLayer`. -/\n",
+          "theorem atLayered (v : Seen h z) (p : At z x) :\n",
+          "    At z (layeredWord h z x) := by\n",
+          "  unfold At layeredWord\n",
+          "  exact (FrontierResearch.Twin.betaSub (plug z) (rawLayer h z x)).symm.trans\n",
+          "    (At.source v p)\n",
+          "\n",
+          "#print axioms atLayered\n",
+          "end FrontierResearch.SharpLayer\n"
+        ]
+      ]
+    ]
+  ],
+  "PairApp": [
+    "SpanAt4",
+    [
+      [
+        8960,
+        8960,
+        [
+          "\n",
+          "namespace FrontierResearch.SharpLayer\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Cloak (Body f fill word)\n",
+          "open SpanAt (Pair)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {z : Closed} {a b x y : Body}\n",
+          "\n",
+          "/- Pair is closed under a pointwise application constructor. This is useful\n",
+          "   when testing whether a rigid layer can replace the old `word` wrapper. -/\n",
+          "theorem pairApp (p : Pair z a b) (q : Pair z x y) :\n",
+          "    Pair z (a ·ₗ x) (b ·ₗ y) := by\n",
+          "  obtain ⟨u,pu,qu⟩ := p\n",
+          "  obtain ⟨v,pv,qv⟩ := q\n",
+          "  refine ⟨u ·ₗ v, ?_, ?_⟩\n",
+          "  · simpa only [sub] using Beta.app pu pv\n",
+          "  · simpa only [sub] using Beta.app qu qv\n",
+          "\n",
+          "#print axioms pairApp\n",
+          "end FrontierResearch.SharpLayer\n"
+        ]
+      ]
+    ]
+  ]
+}
