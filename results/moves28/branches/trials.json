@@ -1,0 +1,161 @@
+{
+  "Streak12": [
+    "Streak13",
+    [
+      [
+        7514,
+        7515,
+        [
+          "theorem descend (e : Chooses h) (u : Beta (fst v) f) (j : Beta (fst w) f)\n"
+        ]
+      ]
+    ]
+  ],
+  "Streak11": [
+    "Streak12",
+    [
+      [
+        7495,
+        7547,
+        []
+      ]
+    ]
+  ],
+  "Streak10": [
+    "Streak11",
+    [
+      [
+        7425,
+        7495,
+        []
+      ]
+    ]
+  ],
+  "Streak9": [
+    "Streak10",
+    [
+      [
+        7348,
+        7425,
+        []
+      ]
+    ]
+  ],
+  "Streak8": [
+    "Streak9",
+    [
+      [
+        7280,
+        7282,
+        [
+          "    (h : Sig i (lam d) (FreshLink.hold x)) :\n",
+          "    ∃ r, Red (lam d ·ₗ y) r ∧ Sig i r x ∧ bsize r < bsize (lam d ·ₗ y) := by\n"
+        ]
+      ],
+      [
+        7308,
+        7309,
+        [
+          "      | app p q =>\n"
+        ]
+      ],
+      [
+        7310,
+        7312,
+        [
+          "        exact ⟨_,_,r.trans (WeakHead.Head.root.par.red),g,q,\n"
+        ]
+      ],
+      [
+        7326,
+        7327,
+        [
+          "      | app p q =>\n"
+        ]
+      ],
+      [
+        7329,
+        7330,
+        [
+          "          obtain ⟨_,b,c,e⟩ := Sig.fireHold (y := _) (.lam v)\n"
+        ]
+      ]
+    ]
+  ],
+  "Streak7": [
+    "Streak8",
+    [
+      [
+        7264,
+        7347,
+        []
+      ]
+    ]
+  ],
+  "Streak6": [
+    "Streak7",
+    [
+      [
+        7208,
+        7209,
+        [
+          "  rw [ren,ren,ren,renRen,renRen]\n"
+        ]
+      ]
+    ]
+  ],
+  "Streak5": [
+    "Streak6",
+    [
+      [
+        7172,
+        7264,
+        []
+      ]
+    ]
+  ],
+  "Streak4": [
+    "Streak5",
+    [
+      [
+        7051,
+        7052,
+        [
+          "theorem Sig.body {x y : T (Option A)} (h : Sig i (lam x) (lam y)) :\n"
+        ]
+      ]
+    ]
+  ],
+  "Streak3": [
+    "Streak4",
+    [
+      [
+        7043,
+        7172,
+        []
+      ]
+    ]
+  ],
+  "Streak2": [
+    "Streak3",
+    [
+      [
+        6928,
+        6929,
+        [
+          "theorem Sig.subst (a : Sig i M N) {s t : A → T B} (d : t i = var j)\n"
+        ]
+      ]
+    ]
+  ],
+  "Streak1": [
+    "Streak2",
+    [
+      [
+        6908,
+        7043,
+        []
+      ]
+    ]
+  ]
+}
