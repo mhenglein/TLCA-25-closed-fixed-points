@@ -1,0 +1,266 @@
+{
+  "Shifted6": [
+    "Shifted7",
+    [
+      [
+        8508,
+        8510,
+        [
+          "  ⟨fun g => (onClosed e d u k).symm.trans g.symm,\n",
+          "   fun g => ((onClosed e d u k).trans g).symm⟩\n"
+        ]
+      ],
+      [
+        8537,
+        8538,
+        [
+          "  rfl\n"
+        ]
+      ],
+      [
+        8543,
+        8618,
+        []
+      ]
+    ]
+  ],
+  "Shifted5": [
+    "Shifted6",
+    [
+      [
+        8473,
+        8543,
+        []
+      ]
+    ]
+  ],
+  "Shifted4": [
+    "Shifted5",
+    [
+      [
+        8369,
+        8473,
+        []
+      ]
+    ]
+  ],
+  "Shifted3": [
+    "Shifted4",
+    [
+      [
+        8244,
+        8245,
+        [
+          "  obtain ⟨_,_,_,rfl,_,a⟩ := late\n"
+        ]
+      ],
+      [
+        8246,
+        8248,
+        [
+          "  obtain ⟨_,_,_,q,_,lt⟩ := sameListLook _ _ _ _ a a\n"
+        ]
+      ],
+      [
+        8249,
+        8250,
+        [
+          "  exact ⟨_,g,by simp only [bsize];omega⟩\n"
+        ]
+      ],
+      [
+        8251,
+        8251,
+        [
+          "decreasing_by simp only [bsize]; omega\n"
+        ]
+      ]
+    ]
+  ],
+  "Shifted2": [
+    "Shifted3",
+    [
+      [
+        8250,
+        8251,
+        []
+      ],
+      [
+        8312,
+        8369,
+        []
+      ]
+    ]
+  ],
+  "Shifted1": [
+    "Shifted2",
+    [
+      [
+        8202,
+        8204,
+        [
+          "  by_contra size\n"
+        ]
+      ],
+      [
+        8235,
+        8236,
+        [
+          "theorem printedTag (p : Red (Arc.give false z h (box I t)) r) :\n"
+        ]
+      ],
+      [
+        8267,
+        8269,
+        [
+          "  exact (q _ p).trans e.le\n"
+        ]
+      ],
+      [
+        8274,
+        8311,
+        []
+      ]
+    ]
+  ],
+  "Shifted4Plus": [
+    "Shifted4",
+    [
+      [
+        8370,
+        8370,
+        [
+          "\n",
+          "namespace FrontierResearch.Shifted\n",
+          "\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Cloak (Body f fill Stream streamStep beginStream beginAt run word)\n",
+          "open CurryRow (Chooses Hit)\n",
+          "open Injective (box)\n",
+          "open Pivot (Pinned Together Across)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "variable {h z V : Closed} {b : T Bool} {k l : Nat}\n",
+          "\n",
+          "/- The existing `noOne` proof has no special dependence on the numeral one:\n",
+          "   after one `next` expansion, every positive drive index has the same\n",
+          "   `poke` shape and the same Present hypotheses. -/\n",
+          "theorem noPositive (e : Chooses h) (v : Naked.Cold V)\n",
+          "    (p : Axes h z V (k+1) l b) : False := by\n",
+          "  have g := (Pivot.side b V).move v p.1 p.2\n",
+          "  cases l with\n",
+          "  | zero => exact signalVoid g.swap (driveLive e _ _)\n",
+          "  | succ l =>\n",
+          "    rw [next,next] at g\n",
+          "    exact one v (beginStream e) (beginStream e)\n",
+          "      (tagLive (driveLive e _ _)) (driveLive e _ _) g\n",
+          "\n",
+          "#print axioms noPositive\n",
+          "\n",
+          "end FrontierResearch.Shifted\n"
+        ]
+      ]
+    ]
+  ],
+  "MoveEdge": [
+    "Shifted7",
+    [
+      [
+        8619,
+        8619,
+        [
+          "/- W47 private check: a moving raw print can replace the literal z endpoint\n",
+          "   in Pivot.atClosed, provided its V-specialization is z. -/\n",
+          "namespace FrontierResearch.Shifted\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Cloak (Body f fill Stream streamStep beginStream beginAt run word)\n",
+          "open CurryRow (Chooses Hit)\n",
+          "open Injective (box)\n",
+          "open Pivot (Pinned Together Across)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "variable {z V : Closed} {x q : Body}\n",
+          "\n",
+          "theorem movingPrintEndpoint\n",
+          "    (c : Pivot.Centred z V x)\n",
+          "    (l : Together V none x q)\n",
+          "    (e : Beta (fill V q) z) : Beta V z := by\n",
+          "  have g := l.join (plug V) (by rw [closedSelf]; rfl)\n",
+          "  exact c.2.symm.trans (g.trans e)\n",
+          "\n",
+          "#print axioms movingPrintEndpoint\n",
+          "end FrontierResearch.Shifted\n"
+        ]
+      ]
+    ]
+  ],
+  "MoveEdgeBad": [
+    "Shifted7",
+    [
+      [
+        8619,
+        8619,
+        [
+          "/- Preserved failed W47 trial: `cancel` was incorrectly applied to a\n",
+          "   substitution already definitionally equal to `fill`. -/\n",
+          "namespace FrontierResearch.Shifted\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Cloak (Body f fill Stream streamStep beginStream beginAt run word)\n",
+          "open CurryRow (Chooses Hit)\n",
+          "open Injective (box)\n",
+          "open Pivot (Pinned Together Across)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {z V : Closed} {x q : Body}\n",
+          "\n",
+          "theorem movingPrintEndpoint_failed\n",
+          "    (c : Pivot.Centred z V x)\n",
+          "    (l : Together V none x q)\n",
+          "    (e : Beta (fill V q) z) : Beta V z := by\n",
+          "  have g := l.join (plug V) (by rw [closedSelf]; rfl)\n",
+          "  rw [cancel] at g\n",
+          "  exact c.2.symm.trans (g.trans e)\n",
+          "\n",
+          "end FrontierResearch.Shifted\n"
+        ]
+      ]
+    ]
+  ],
+  "MovePow": [
+    "Shifted7",
+    [
+      [
+        8619,
+        8619,
+        [
+          "/- W47 private check: open powers of machine reduce to Shifted.it. -/\n",
+          "namespace FrontierResearch.Shifted\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Cloak (Body f fill Stream streamStep beginStream beginAt run word)\n",
+          "open CurryRow (Chooses Hit)\n",
+          "open Injective (box)\n",
+          "open Pivot (Pinned Together Across)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def openPow (m : Closed) : Nat → Body → Body\n",
+          "  | 0, x => x\n",
+          "  | k+1, x => ren some m ·ₗ openPow m k x\n",
+          "\n",
+          "theorem openPowIt (h z : Closed) (j k : Nat) :\n",
+          "    Beta (openPow (machine h z j) k f) (it h z j k) := by\n",
+          "  induction k with\n",
+          "  | zero => exact .refl\n",
+          "  | succ k ih =>\n",
+          "    apply Beta.trans (Beta.app .refl ih)\n",
+          "    exact ringOpen h z j _\n",
+          "\n",
+          "#print axioms openPowIt\n",
+          "end FrontierResearch.Shifted\n"
+        ]
+      ]
+    ]
+  ]
+}
