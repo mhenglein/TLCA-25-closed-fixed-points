@@ -1,0 +1,138 @@
+{
+  "Fork6": [
+    "Fork7",
+    [
+      [
+        6568,
+        6569,
+        []
+      ],
+      [
+        6571,
+        6572,
+        [
+          "    cases (app.inj (app.inj he).1).1\n"
+        ]
+      ],
+      [
+        6578,
+        6579,
+        [
+          "      | app a _ => exact .step a (ih (fun b u => k b (.step a u)) rfl)\n"
+        ]
+      ]
+    ]
+  ],
+  "Fork5": [
+    "Fork6",
+    [
+      [
+        6564,
+        6601,
+        []
+      ]
+    ]
+  ],
+  "Fork4": [
+    "Fork5",
+    [
+      [
+        6522,
+        6564,
+        []
+      ]
+    ]
+  ],
+  "Fork3": [
+    "Fork4",
+    [
+      [
+        6445,
+        6447,
+        []
+      ],
+      [
+        6448,
+        6449,
+        [
+          "    sub (hand x y) (ren (fun _ => b) m) = sub (plug (hand x y b)) m := by\n"
+        ]
+      ],
+      [
+        6450,
+        6451,
+        [
+          "  congr 1\n",
+          "  funext i\n",
+          "  cases i with\n",
+          "  | none => rfl\n",
+          "  | some i => cases i\n"
+        ]
+      ],
+      [
+        6455,
+        6456,
+        [
+          "  have l : plug f = var := by\n"
+        ]
+      ],
+      [
+        6459,
+        6460,
+        [
+          "  have r : plug (ren some x) = fun i => ren some (plug x i) := by\n"
+        ]
+      ],
+      [
+        6468,
+        6469,
+        [
+          "  have l : plug f = var := by\n"
+        ]
+      ],
+      [
+        6472,
+        6473,
+        [
+          "  have r : plug (ren some x) = fun i => ren some (plug x i) := by\n"
+        ]
+      ],
+      [
+        6480,
+        6485,
+        [
+          "  rw [two,sub,feed,feed,hand,hand]\n"
+        ]
+      ]
+    ]
+  ],
+  "Fork2": [
+    "Fork3",
+    [
+      [
+        6427,
+        6520,
+        []
+      ]
+    ]
+  ],
+  "Fork1": [
+    "Fork2",
+    [
+      [
+        6405,
+        6407,
+        [
+          "      rw [sub,sub,v,h] at d'\n"
+        ]
+      ],
+      [
+        6414,
+        6415,
+        [
+          "    rw [BohmSeed.renAsSub,Injective.subBox,←BohmSeed.renAsSub]\n"
+        ]
+      ]
+    ]
+  ]
+}
