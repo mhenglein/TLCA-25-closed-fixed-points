@@ -1,0 +1,147 @@
+{
+  "Once2": [
+    "Once3",
+    [
+      [
+        3827,
+        3828,
+        [
+          "  simp only [row,E,S0,D,FreshLink.Loom.subRow,K,I,sub,up,holdSub,Injective.subBox,const,ren]\n"
+        ]
+      ],
+      [
+        3838,
+        3839,
+        [
+          "  exact FreshLink.Loom.closedRow _ _\n"
+        ]
+      ],
+      [
+        3894,
+        3917,
+        []
+      ]
+    ]
+  ],
+  "Once1": [
+    "Once2",
+    [
+      [
+        3811,
+        3812,
+        [
+          "open FreshLink (o d rigO bsize bsizeSub bsizeRen Drop Loom hold holdSub)\n"
+        ]
+      ],
+      [
+        3822,
+        3823,
+        [
+          "def row (z a x : T A) := Loom.row E S0 D (box a z) x\n"
+        ]
+      ],
+      [
+        3827,
+        3828,
+        [
+          "  simp only [row,E,S0,D,Loom.subRow,K,I,sub,up,holdSub,Injective.subBox,const,ren]\n"
+        ]
+      ],
+      [
+        3838,
+        3839,
+        [
+          "  exact Loom.closedRow _ _\n"
+        ]
+      ],
+      [
+        3866,
+        3869,
+        [
+          "  have p := Loom.pairPrint E S0 D (box a z) 0\n",
+          "  exact (Loom.rowCongr _ _ _ _ (front a z).symm).trans\n",
+          "    (p.trans (Loom.rowCongr _ _ _ _ (back a z)))\n"
+        ]
+      ]
+    ]
+  ],
+  "Line3": [
+    "Once3",
+    [
+      [
+        3808,
+        3918,
+        []
+      ]
+    ]
+  ],
+  "Line2": [
+    "Line3",
+    [
+      [
+        3668,
+        3669,
+        [
+          "  simp only [ready,fst,sub,word,wrapSub,z.subst,K,up]\n"
+        ]
+      ],
+      [
+        3772,
+        3807,
+        []
+      ]
+    ]
+  ],
+  "Line1": [
+    "Line2",
+    [
+      [
+        3657,
+        3772,
+        []
+      ]
+    ]
+  ],
+  "Last4": [
+    "Line1",
+    [
+      [
+        3307,
+        3658,
+        []
+      ]
+    ]
+  ],
+  "Last3": [
+    "Last4",
+    [
+      [
+        3225,
+        3306,
+        []
+      ]
+    ]
+  ],
+  "Last2": [
+    "Last3",
+    [
+      [
+        3179,
+        3180,
+        [
+          "  | refl => exact ⟨e.symm,w⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Last1": [
+    "Last2",
+    [
+      [
+        3170,
+        3225,
+        []
+      ]
+    ]
+  ]
+}
