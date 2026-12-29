@@ -1,0 +1,212 @@
+{
+  "Pivot9": [
+    "Pivot10",
+    [
+      [
+        8097,
+        8107,
+        []
+      ],
+      [
+        8109,
+        8140,
+        [
+          "  simp only [merge,cell,bk,top,item,slot,tail,Loom.halfF,Loom.halfG,Loom.front,Loom.back,\n",
+          "    Stages.auxA,Stages.auxB,Shell.fixFSub,Shell.fixGSub,Stages.a3Sub,Stages.b2Sub,\n",
+          "    Stages.w,sub,BohmSeed.shift,up,ren,I,holdSub]\n"
+        ]
+      ],
+      [
+        8144,
+        8145,
+        []
+      ],
+      [
+        8147,
+        8159,
+        []
+      ]
+    ]
+  ],
+  "Pivot8": [
+    "Pivot9",
+    [
+      [
+        8050,
+        8108,
+        []
+      ]
+    ]
+  ],
+  "Pivot7": [
+    "Pivot8",
+    [
+      [
+        7940,
+        7941,
+        [
+          "  | refl => exact he.symm\n"
+        ]
+      ],
+      [
+        8014,
+        8050,
+        []
+      ]
+    ]
+  ],
+  "Pivot6": [
+    "Pivot7",
+    [
+      [
+        7936,
+        8014,
+        []
+      ]
+    ]
+  ],
+  "Pivot5": [
+    "Pivot6",
+    [
+      [
+        7866,
+        7936,
+        []
+      ]
+    ]
+  ],
+  "Pivot4": [
+    "Pivot5",
+    [
+      [
+        7552,
+        7553,
+        [
+          "open Streak (Table Ends Has Tail onLeft onRight Literal stage stageCases gCases\n"
+        ]
+      ]
+    ]
+  ],
+  "Pivot3": [
+    "Pivot4",
+    [
+      [
+        7723,
+        7866,
+        []
+      ]
+    ]
+  ],
+  "Pivot2": [
+    "Pivot3",
+    [
+      [
+        7659,
+        7660,
+        [
+          "  induction a generalizing p with\n"
+        ]
+      ]
+    ]
+  ],
+  "Pivot1": [
+    "Pivot2",
+    [
+      [
+        7656,
+        7723,
+        []
+      ]
+    ]
+  ],
+  "AxisBridge1": [
+    "Pivot10",
+    [
+      [
+        8160,
+        8160,
+        [
+          "namespace FrontierResearch.Pivot\n",
+          "open T Factor Recurrence Bohm FreshLink CurryRow\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def iterate (h z x : Closed) : Nat → Closed\n",
+          "  | 0 => x\n",
+          "  | n + 1 => word h z (iterate h z x n)\n",
+          "\n",
+          "theorem fill_power_bridge (h z x : Closed) (n : Nat) :\n",
+          "    Beta (fill x (power h z n)) (iterate h z x n) := by\n",
+          "  induction n with\n",
+          "  | zero => rfl\n",
+          "  | succ n ih =>\n",
+          "    simp only [power, iterate, word, fill, sub, wrapSub, cancel]\n",
+          "    exact Beta.app .refl ih\n",
+          "\n",
+          "#print axioms fill_power_bridge\n",
+          "end FrontierResearch.Pivot\n"
+        ]
+      ]
+    ]
+  ],
+  "AxisBridge2": [
+    "Pivot10",
+    [
+      [
+        8160,
+        8160,
+        [
+          "namespace FrontierResearch.Pivot\n",
+          "open T Factor Recurrence Bohm FreshLink CurryRow\n",
+          "open Cloak (Body f fill word)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def iterate2 (h z x : Closed) : Nat → Closed\n",
+          "  | 0 => x\n",
+          "  | n + 1 => word h z (iterate2 h z x n)\n",
+          "\n",
+          "theorem fill_power_bridge2 (h z x : Closed) (n : Nat) :\n",
+          "    Beta (fill x (power h z n)) (iterate2 h z x n) := by\n",
+          "  induction n with\n",
+          "  | zero => rfl\n",
+          "  | succ n ih =>\n",
+          "    simp only [power, iterate2, word, fill, sub, wrapSub, cancel]\n",
+          "    exact Beta.app .refl ih\n",
+          "\n",
+          "#print axioms fill_power_bridge2\n",
+          "end FrontierResearch.Pivot\n"
+        ]
+      ]
+    ]
+  ],
+  "AxisBridge3": [
+    "Pivot10",
+    [
+      [
+        8160,
+        8160,
+        [
+          "namespace FrontierResearch.Pivot\n",
+          "open T Factor Recurrence Bohm FreshLink CurryRow\n",
+          "open Cloak (Body f fill word)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "def iterate3 (h z x : Closed) : Nat → Closed\n",
+          "  | 0 => x\n",
+          "  | n + 1 => word h z (iterate3 h z x n)\n",
+          "\n",
+          "theorem fill_power_bridge3 (h z x : Closed) (n : Nat) :\n",
+          "    Beta (fill x (power h z n)) (iterate3 h z x n) := by\n",
+          "  induction n with\n",
+          "  | zero => exact .refl\n",
+          "  | succ n ih =>\n",
+          "    simp only [power, iterate3, word, fill, sub, wrapSub, cancel]\n",
+          "    apply Beta.app .refl\n",
+          "    exact (wrapKernel _ _ _).mpr ih\n",
+          "\n",
+          "#print axioms fill_power_bridge3\n",
+          "end FrontierResearch.Pivot\n"
+        ]
+      ]
+    ]
+  ]
+}
