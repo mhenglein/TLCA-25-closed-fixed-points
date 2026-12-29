@@ -1,0 +1,87 @@
+{
+  "Nest5": [
+    "Nest6",
+    [
+      [
+        4056,
+        4100,
+        []
+      ]
+    ]
+  ],
+  "Nest4": [
+    "Nest5",
+    [
+      [
+        3966,
+        3968,
+        [
+          "    rw [fill,Twin.subR,cancel]\n"
+        ]
+      ],
+      [
+        4001,
+        4056,
+        []
+      ]
+    ]
+  ],
+  "Nest3": [
+    "Nest4",
+    [
+      [
+        3934,
+        3935,
+        [
+          "def seal (k : Body) : Closed := lid (slot k) (ring f (slot k) (slot k))\n"
+        ]
+      ],
+      [
+        3945,
+        3946,
+        [
+          "  | top {m k : Body} : Stream m → Stream k → Chain (fill (seal k) m)\n"
+        ]
+      ],
+      [
+        3954,
+        3955,
+        [
+          "    let v := fill (seal k) n\n"
+        ]
+      ],
+      [
+        3971,
+        4000,
+        []
+      ]
+    ]
+  ],
+  "Nest2": [
+    "Nest3",
+    [
+      [
+        3915,
+        3916,
+        [
+          "theorem apartRed (d : Stable D) (f : D y) (l : Red (Arc.give j0 z0 h x) r) (j : Red y r) :\n"
+        ]
+      ],
+      [
+        3931,
+        3971,
+        []
+      ]
+    ]
+  ],
+  "Nest1": [
+    "Nest2",
+    [
+      [
+        3864,
+        3931,
+        []
+      ]
+    ]
+  ]
+}
