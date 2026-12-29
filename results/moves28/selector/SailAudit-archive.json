@@ -1,0 +1,35 @@
+{
+  "read.md": {
+    "sha256": "cbc106fdc3e0d2b30ad88dcfe216183ffeb2e082d4b138d2680cb14bdfdd3494",
+    "text": [
+      "# Independent Sail9 review\n",
+      "\n",
+      "Source revision audited: `lead/Sail9.src`  \n",
+      "SHA-256: `50287201ec29a3ebd69f2c339fcbf94a032668c5450374504082ab81d4c3ccd5`\n",
+      "\n",
+      "## Replay\n",
+      "\n",
+      "The complete 1,414-line source was replayed from stdin with:\n",
+      "\n",
+      "`LEAN_NUM_THREADS=1 lake env lean -DwarningAsError=true -j1 --stdin`\n",
+      "\n",
+      "Result: **PASS**. There were no Lean errors, warnings, `sorryAx`, `admit`, or explicit axioms. The printed dependencies are the expected `propext` and `Quot.sound`; `innerList` additionally reports `Classical.choice`.\n",
+      "\n",
+      "## FreshLink\n",
+      "\n",
+      "The two-list descent is quantified over independent `Stages.Data` values. The right list alone supplies the endpoint predicate, and `closedTwoListLook` returns the explicit old-payload/printed-literal disjunction with a strict `bsize` decrease. `ringClosed` identifies the actual `ring` with `Shell.L`, so the later applications are to the literal C021 rows rather than an abstract substitute.\n",
+      "\n",
+      "`link` is a genuine beta proof using `Loom.pairPrint`; `wrapKernel` proves both directions. Its reverse direction uses `oneSide` twice, and `listed` reduces every printed endpoint to either the payload `a` or the anchor `z`. The recursive `noAnchor`/`off` arguments have explicit `bsize` termination and do not assume a classifier or a decoder. `witnesses` gives both fixedness and pairwise separation, so `infinitely : Infinite operate` is a real infinitude theorem in the repository's definition.\n",
+      "\n",
+      "## CurryRow\n",
+      "\n",
+      "`curr` is the closed Curry selector `λf.point f`; `currOk` proves `Fixed f (curr f)` for every closed `f`. `sel`, `criterion`, `special`, and `pull` are correctly stated for arbitrary `Chooses`/`Hit` hypotheses. For the concrete `pin`/`pick` construction, `pinEq` and `pickEq` discharge those hypotheses, `different` pulls any collision of `pick` terms back to a beta collision of their boxed labels, and `couriers` transfers this to `test`. `many` therefore proves an actual infinite family of `test` fixed-point classes, not merely a restricted syntactic family.\n",
+      "\n",
+      "## Limits\n",
+      "\n",
+      "This source establishes infinitude for the explicitly constructed closed operators `operate` and `test`, plus the stated kernel/selector lemmas. It does **not** prove the global dichotomy for every closed operator, prove a finite-count example, or classify all fixed points of either constructed operator. The `innerList` result is a conditional characterization of the selected `withInner (Stages.classifier c)` family, not a coverage theorem for arbitrary fixed points outside that family.\n",
+      "\n",
+      "Independent verdict: **PASS within scope; no vacuity or missing premise found.** Do not cite it as an end-to-end solution to TLCA 25 without a separate global coverage/finite-case argument.\n"
+    ]
+  }
+}
