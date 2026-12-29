@@ -1,0 +1,16 @@
+<stdin>:38:40: error: Application type mismatch: The argument
+  Beta.root
+has type
+  Beta (lam ?m.54 ·ₗ ?m.55) (sub (plug ?m.55) ?m.54)
+but is expected to have type
+  Beta (closedIn J0 ·ₗ ren some X) (closedIn (J0 ·ₗ X))
+in the application
+  Beta.app (Beta.app Beta.refl Beta.refl) Beta.root
+<stdin>:46:35: error(lean.invalidField): Invalid field `confluent`: The environment does not contain `And.confluent`, so it is not possible to project the field `confluent` from an expression
+  (churchRosser.mp (f0Root X)).2
+of type
+  Red (F0 ·ₗ X) ⋯.1 ∧ Red (shell (J0 ·ₗ X)) ⋯.1
+<stdin>:45:9: error: Tactic `rcases` failed: `x✝ : ?m.34` is not an inductive datatype
+'FrontierResearch.W31.SyntaxMap.f0Root' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W31.SyntaxMap.fixedShellJoin' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W31.SyntaxMap.knownLabelGivesChain' depends on axioms: [propext, Classical.choice, Quot.sound]

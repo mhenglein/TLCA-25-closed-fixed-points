@@ -1,0 +1,3 @@
+'FrontierResearch.W31.PrintEscape.unprintedOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W31.PrintEscape.curryWitness' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W31.PrintEscape.kernelFamilyDoesNotCover' depends on axioms: [propext, Quot.sound]
