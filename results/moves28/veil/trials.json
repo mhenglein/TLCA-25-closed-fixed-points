@@ -1,0 +1,566 @@
+{
+  "Veil19": [
+    "Veil20",
+    [
+      [
+        2222,
+        2263,
+        []
+      ]
+    ]
+  ],
+  "Veil18": [
+    "Veil19",
+    [
+      [
+        2182,
+        2222,
+        []
+      ]
+    ]
+  ],
+  "Veil17": [
+    "Veil18",
+    [
+      [
+        2126,
+        2182,
+        []
+      ]
+    ]
+  ],
+  "Veil16": [
+    "Veil17",
+    [
+      [
+        2064,
+        2126,
+        []
+      ]
+    ]
+  ],
+  "Veil15": [
+    "Veil16",
+    [
+      [
+        2004,
+        2064,
+        []
+      ]
+    ]
+  ],
+  "Veil14": [
+    "Veil15",
+    [
+      [
+        1948,
+        2004,
+        []
+      ]
+    ]
+  ],
+  "Veil13": [
+    "Veil14",
+    [
+      [
+        1901,
+        1902,
+        [
+          "  simp only [ready,fst,sub,word,wrapSub,ring,holdSub,Loom.rowSub,K,up,ren]\n"
+        ]
+      ]
+    ]
+  ],
+  "Veil12": [
+    "Veil13",
+    [
+      [
+        1901,
+        1902,
+        [
+          "  simp only [ready,fst,sub,word,wrapSub,ringSub,K,up]\n"
+        ]
+      ]
+    ]
+  ],
+  "Veil11": [
+    "Veil12",
+    [
+      [
+        1886,
+        1948,
+        []
+      ]
+    ]
+  ],
+  "Veil10": [
+    "Veil11",
+    [
+      [
+        1835,
+        1886,
+        []
+      ]
+    ]
+  ],
+  "Veil9": [
+    "Veil10",
+    [
+      [
+        1793,
+        1835,
+        []
+      ]
+    ]
+  ],
+  "Veil8": [
+    "Veil9",
+    [
+      [
+        1729,
+        1793,
+        []
+      ]
+    ]
+  ],
+  "Veil7": [
+    "Veil8",
+    [
+      [
+        1699,
+        1700,
+        [
+          "      obtain ⟨_,e,q⟩ := ih _ rfl\n"
+        ]
+      ]
+    ]
+  ],
+  "Veil6": [
+    "Veil7",
+    [
+      [
+        1651,
+        1729,
+        []
+      ]
+    ]
+  ],
+  "Veil5": [
+    "Veil6",
+    [
+      [
+        1631,
+        1632,
+        [
+          "    clear ey\n"
+        ]
+      ]
+    ]
+  ],
+  "Veil4": [
+    "Veil5",
+    [
+      [
+        1560,
+        1561,
+        [
+          "theorem Keep.seeVar {x : A} (h : Keep m (var x)) : m = var x := by\n"
+        ]
+      ],
+      [
+        1632,
+        1633,
+        []
+      ],
+      [
+        1634,
+        1635,
+        [
+          "    | refl => exact ⟨_,rfl⟩\n"
+        ]
+      ],
+      [
+        1636,
+        1637,
+        []
+      ],
+      [
+        1643,
+        1644,
+        [
+          "          exact ih _\n"
+        ]
+      ]
+    ]
+  ],
+  "Veil3": [
+    "Veil4",
+    [
+      [
+        1539,
+        1649,
+        []
+      ]
+    ]
+  ],
+  "Veil2": [
+    "Veil3",
+    [
+      [
+        1472,
+        1473,
+        [
+          "  induction a with\n"
+        ]
+      ],
+      [
+        1476,
+        1477,
+        [
+          "  | lam _ g => exact .lam (g _)\n"
+        ]
+      ]
+    ]
+  ],
+  "Veil1": [
+    "Veil2",
+    [
+      [
+        1433,
+        1434,
+        [
+          "  | more _ ih => exact .more (ih _)\n"
+        ]
+      ],
+      [
+        1439,
+        1440,
+        [
+          "  | more _ ih => exact .more (ih _)\n"
+        ]
+      ],
+      [
+        1448,
+        1449,
+        [
+          "  induction a with\n"
+        ]
+      ]
+    ]
+  ],
+  "VProbe1": [
+    "Veil8",
+    [
+      [
+        1730,
+        1730,
+        [
+          "namespace FrontierResearch.Cloak\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Injective (box boxCongr fst fstBox project)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- Post-substitution equality does not by itself recover a pre-substitution\n",
+          "   reduction.  The two distinct open bodies below become literally equal when\n",
+          "   the one free variable is filled with Ω. -/\n",
+          "theorem collapseLeft :\n",
+          "    sub (plug (o : Closed)) (var none : Body) = (o : Body) := by\n",
+          "  rfl\n",
+          "\n",
+          "theorem collapseRight :\n",
+          "    sub (plug (o : Closed)) (o : Body) = (o : Body) := by\n",
+          "  rfl\n",
+          "\n",
+          "theorem collapsePair :\n",
+          "    sub (plug (o : Closed)) (var none : Body) =\n",
+          "      sub (plug (o : Closed)) (o : Body) := by\n",
+          "  rw [collapseLeft, collapseRight]\n",
+          "\n",
+          "#print axioms collapseLeft\n",
+          "#print axioms collapseRight\n",
+          "#print axioms collapsePair\n",
+          "\n",
+          "end FrontierResearch.Cloak\n"
+        ]
+      ]
+    ]
+  ],
+  "VProbe2": [
+    "Veil8",
+    [
+      [
+        1730,
+        1730,
+        [
+          "namespace FrontierResearch.Cloak\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Injective (box boxCongr fst fstBox project)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- Correct the result type: fill maps a Body to Closed. -/\n",
+          "theorem collapseLeft2 :\n",
+          "    sub (plug (o : Closed)) (var none : Body) = (o : Closed) := by\n",
+          "  rfl\n",
+          "\n",
+          "theorem collapseRight2 :\n",
+          "    sub (plug (o : Closed)) (o : Body) = (o : Closed) := by\n",
+          "  simp only [o, d, sub, up]\n",
+          "\n",
+          "theorem collapsePair2 :\n",
+          "    sub (plug (o : Closed)) (var none : Body) =\n",
+          "      sub (plug (o : Closed)) (o : Body) := by\n",
+          "  rw [collapseLeft2, collapseRight2]\n",
+          "\n",
+          "#print axioms collapseLeft2\n",
+          "#print axioms collapseRight2\n",
+          "#print axioms collapsePair2\n",
+          "\n",
+          "end FrontierResearch.Cloak\n"
+        ]
+      ]
+    ]
+  ],
+  "VProbe3": [
+    "Veil8",
+    [
+      [
+        1730,
+        1730,
+        [
+          "namespace FrontierResearch.Cloak\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Injective (box boxCongr fst fstBox project)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- A source variable has no beta step, so the two open bodies in probe2 are\n",
+          "   not related by Red before filling. -/\n",
+          "theorem varRedOnly {i : Option Empty} {r : Body}\n",
+          "    (h : Red (var i) r) : r = var i := by\n",
+          "  induction h generalizing i with\n",
+          "  | refl => rfl\n",
+          "  | step a _ ih =>\n",
+          "    cases a\n",
+          "    exact ih\n",
+          "\n",
+          "theorem noVarToOmega : ¬ Red (var none : Body) (o : Body) := by\n",
+          "  intro h\n",
+          "  have e := varRedOnly h\n",
+          "  cases e\n",
+          "\n",
+          "#print axioms varRedOnly\n",
+          "#print axioms noVarToOmega\n",
+          "\n",
+          "end FrontierResearch.Cloak\n"
+        ]
+      ]
+    ]
+  ],
+  "VProbe4": [
+    "Veil8",
+    [
+      [
+        1730,
+        1730,
+        [
+          "namespace FrontierResearch.Cloak\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Injective (box boxCongr fst fstBox project)\n",
+          "open CurryRow (Chooses sel row Hit)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- The easy transport facts are valid: Checks is invariant under beta\n",
+          "   equivalence of its closed program, and a beta-equivalent tag endpoint can\n",
+          "   be substituted for the exact endpoint demanded by blocked. -/\n",
+          "theorem checksCongr {p q : Closed} (e : Beta p q) (h : Checks p) : Checks q := by\n",
+          "  intro w\n",
+          "  exact (Beta.app e.symm .refl).trans (h w)\n",
+          "\n",
+          "theorem tagCongr {p q r : Closed} (e : Beta p q) (d : Beta q r) : Beta p r :=\n",
+          "  e.trans d\n",
+          "\n",
+          "#print axioms checksCongr\n",
+          "#print axioms tagCongr\n",
+          "\n",
+          "end FrontierResearch.Cloak\n"
+        ]
+      ]
+    ]
+  ],
+  "VProbe11": [
+    "Veil11",
+    [
+      [
+        1887,
+        1887,
+        [
+          "namespace FrontierResearch.Cloak\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open Injective (box boxCongr fst fstBox project)\n",
+          "open CurryRow (Chooses sel row Hit)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- Composition checks for the two exact endpoint shapes used by the stream\n",
+          "   argument.  These are intentionally only consequences of Veil11, not new\n",
+          "   assumptions about a stream. -/\n",
+          "theorem passEarly {m n : Body} (path : WeakHead.Path m (f ·ₗ n))\n",
+          "    (k : Checks u) (tag : Beta v (box o x))\n",
+          "    (d : Red (fill (wrap z y) m) (u ·ₗ v)) :\n",
+          "    Red (layer z (fill (wrap z y) n) y) (u ·ₗ v) := by\n",
+          "  exact mustPass path (noEarly k tag z y) d\n",
+          "\n",
+          "theorem passSpread {m n : Body} (path : WeakHead.Path m (f ·ₗ n))\n",
+          "    (a b : Closed)\n",
+          "    (d : Red (fill (wrap z y) m) (o ·ₗ a ·ₗ b)) :\n",
+          "    Red (layer z (fill (wrap z y) n) y) (o ·ₗ a ·ₗ b) := by\n",
+          "  exact mustPass path (noSpread z y a b) d\n",
+          "\n",
+          "#print axioms passEarly\n",
+          "#print axioms passSpread\n",
+          "\n",
+          "end FrontierResearch.Cloak\n"
+        ]
+      ]
+    ]
+  ],
+  "VPacket": [
+    "Veil8",
+    [
+      [
+        1730,
+        1730,
+        [
+          "/- Independent control: signalSwap does not make the packet payload observable.\n",
+          "   An erasing prefix satisfies its premise for every packet and every payload. -/\n",
+          "namespace FrontierResearch.Cloak\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "variable {A : Type} {x : A} {w : T (Option A)} {u : T A}\n",
+          "\n",
+          "def erasePrefix : T A := lam (var x ·ₗ var x)\n",
+          "\n",
+          "theorem erasePrefixOld :\n",
+          "    Red (erasePrefix (x := x) ·ₗ packet (o : T A) w) (var x ·ₗ var x) := by\n",
+          "  unfold erasePrefix\n",
+          "  change Red ((lam (var x ·ₗ var x)) ·ₗ packet (o : T A) w)\n",
+          "    (sub (plug (packet (o : T A) w)) (var x ·ₗ var x))\n",
+          "  exact .step (.root (.refl _) (.refl _)) .refl\n",
+          "\n",
+          "theorem erasePrefixNew :\n",
+          "    Red (erasePrefix (x := x) ·ₗ packet u w) (var x ·ₗ var x) := by\n",
+          "  unfold erasePrefix\n",
+          "  change Red ((lam (var x ·ₗ var x)) ·ₗ packet u w)\n",
+          "    (sub (plug (packet u w)) (var x ·ₗ var x))\n",
+          "  exact .step (.root (.refl _) (.refl _)) .refl\n",
+          "\n",
+          "theorem erasePrefixSwapControl :\n",
+          "    ∃ b, Red (erasePrefix (x := x) ·ₗ packet u w) (var x ·ₗ b) :=\n",
+          "  ⟨var x, erasePrefixNew⟩\n",
+          "\n",
+          "end FrontierResearch.Cloak\n"
+        ]
+      ]
+    ]
+  ],
+  "VRead": [
+    "Veil20",
+    [
+      [
+        2264,
+        2264,
+        [
+          "open FrontierResearch\n",
+          "open FrontierResearch.T\n",
+          "open FrontierResearch.Cloak\n",
+          "open FrontierResearch.CurryRow\n",
+          "\n",
+          "#check FrontierResearch.Cloak.mustPass\n",
+          "#check FrontierResearch.Cloak.noEarly\n",
+          "#check FrontierResearch.Cloak.noSpread\n",
+          "#check FrontierResearch.Cloak.readRows\n",
+          "#check FrontierResearch.Cloak.compareResidual\n",
+          "#check FrontierResearch.Cloak.uniqueTag\n",
+          "#check FrontierResearch.Cloak.every\n",
+          "#check FrontierResearch.CurryRow.currOk\n",
+          "#check FrontierResearch.Cloak.every curr currOk\n",
+          "#print axioms FrontierResearch.Cloak.mustPass\n",
+          "#print axioms FrontierResearch.Cloak.uniqueTag\n",
+          "#print axioms FrontierResearch.Cloak.every\n"
+        ]
+      ]
+    ]
+  ],
+  "VOne": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "/- Control for the exposure test: one Ω-fixed closed value can be entirely\n",
+          "   independent of the free variable. The ΩΩ probe is therefore essential. -/\n",
+          "import FrontierResearch.Canonical\n",
+          "\n",
+          "namespace FrontierResearch.UniversalTestOne\n",
+          "open T Factor Bohm\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def p : Closed := point omegaTerm\n",
+          "def m : T Unit := closedIn p\n",
+          "\n",
+          "theorem pOmega : Fixed omegaTerm p := pointFixed omegaTerm\n",
+          "\n",
+          "theorem probeOmega :\n",
+          "    sub (fun _ : Unit => omegaTerm) m = closedIn p :=\n",
+          "  closedSub p _\n",
+          "\n",
+          "end FrontierResearch.UniversalTestOne\n"
+        ]
+      ]
+    ]
+  ],
+  "VTwo": [
+    "VOne",
+    [
+      [
+        0,
+        2,
+        [
+          "/- Two-probe control for the proposed exposure inference.\n",
+          "   A closed fixed point of Ω is also fixed by Ω Ω, so the two probe\n",
+          "   equations alone permit a term independent of the free variable. -/\n"
+        ]
+      ],
+      [
+        4,
+        5,
+        [
+          "namespace FrontierResearch.UniversalTest\n"
+        ]
+      ],
+      [
+        14,
+        14,
+        [
+          "theorem pOmegaOmega : Fixed (omegaTerm ·ₗ omegaTerm) p := by\n",
+          "  unfold Fixed\n",
+          "  exact (Beta.app .refl (pointFixed omegaTerm)).trans (pointFixed omegaTerm)\n",
+          "\n"
+        ]
+      ],
+      [
+        18,
+        19,
+        [
+          "theorem probeOmegaOmega :\n",
+          "    sub (fun _ : Unit => omegaTerm ·ₗ omegaTerm) m = closedIn p :=\n",
+          "  closedSub p _\n",
+          "\n",
+          "end FrontierResearch.UniversalTest\n"
+        ]
+      ]
+    ]
+  ]
+}
