@@ -1,0 +1,200 @@
+{
+  "Spine6": [
+    "Spine7",
+    [
+      [
+        473,
+        540,
+        []
+      ]
+    ]
+  ],
+  "Spine5": [
+    "Spine6",
+    [
+      [
+        441,
+        473,
+        []
+      ]
+    ]
+  ],
+  "Spine4": [
+    "Spine5",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        407,
+        441,
+        []
+      ]
+    ]
+  ],
+  "Spine3": [
+    "Spine4",
+    [
+      [
+        379,
+        406,
+        []
+      ]
+    ]
+  ],
+  "Spine2": [
+    "Spine3",
+    [
+      [
+        309,
+        311,
+        [
+          "      cases T.app.inj eq\n"
+        ]
+      ],
+      [
+        312,
+        378,
+        []
+      ]
+    ]
+  ],
+  "Spine": [
+    "Spine2",
+    [
+      [
+        176,
+        176,
+        [
+          "open OpenLabels (Wait)\n"
+        ]
+      ],
+      [
+        251,
+        312,
+        []
+      ]
+    ]
+  ],
+  "Paint8": [
+    "Paint9",
+    [
+      [
+        1013,
+        1014,
+        [
+          "    (Beta.app (Probes.weaken h (Empty.elim : Empty → Unit)) .refl).trans .root\n"
+        ]
+      ]
+    ]
+  ],
+  "Paint7": [
+    "Paint9",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        4,
+        541,
+        []
+      ],
+      [
+        1003,
+        1033,
+        []
+      ]
+    ]
+  ],
+  "Paint6": [
+    "Paint7",
+    [
+      [
+        426,
+        465,
+        []
+      ]
+    ]
+  ],
+  "Paint5": [
+    "Paint6",
+    [
+      [
+        292,
+        294,
+        [
+          " | now {k} : Reaches k hole\n",
+          " | later {k u v} : Head u v → Reaches k v → Reaches (k+1) u\n"
+        ]
+      ],
+      [
+        299,
+        304,
+        [
+          "  induction h with\n",
+          "  | refl => exact ⟨0,.now⟩\n"
+        ]
+      ],
+      [
+        305,
+        306,
+        [
+          "    obtain ⟨k,s⟩ := ih\n"
+        ]
+      ]
+    ]
+  ],
+  "Paint4": [
+    "Paint6",
+    [
+      [
+        287,
+        426,
+        []
+      ]
+    ]
+  ],
+  "Paint3": [
+    "Paint4",
+    [
+      [
+        191,
+        287,
+        []
+      ]
+    ]
+  ],
+  "Paint2": [
+    "Paint3",
+    [
+      [
+        93,
+        94,
+        [
+          "    Painted (sub τ m) p ↔ Painted m q) ∨\n"
+        ]
+      ],
+      [
+        103,
+        104,
+        [
+          "  | atZero d _ _ => exact .inl ⟨_,_,_,rfl,d,e⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Paint": [
+    "Paint2",
+    [
+      [
+        98,
+        191,
+        []
+      ]
+    ]
+  ]
+}

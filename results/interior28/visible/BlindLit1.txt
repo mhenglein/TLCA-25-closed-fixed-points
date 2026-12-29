@@ -1,0 +1,119 @@
+<stdin>:39:27: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:42:27: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:45:27: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:46:51: error: unsolved goals
+A : Type
+σ : A → T sorry
+f h : T A
+⊢ sub (up σ) (turn (var none)) = turn (var none)
+<stdin>:47:35: error: This simp argument is unused:
+  turnSub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [body, sub, BohmSeed.shift, up]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:47:44: error: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [body, sub, BohmSeed.shift, turnSub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:49:28: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:49:80: error: unsolved goals
+A : Type
+σ : A → T sorry
+f : T A
+⊢ sub (up σ) (body (ren some f) (var none)) = body (ren some (sub σ f)) (var none)
+<stdin>:50:20: error: This simp argument is unused:
+  bodySub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [delta, sub, BohmSeed.shift, up]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:50:29: error: This simp argument is unused:
+  BohmSeed.shift
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [delta, sub, bodySub, up]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:50:45: error: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [delta, sub, bodySub, BohmSeed.shift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:52:25: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:53:47: error: unsolved goals
+A : Type
+σ : A → T sorry
+f t : T A
+⊢ sub σ (delta f ·ₗ delta f ·ₗ t) = delta (sub σ f) ·ₗ delta (sub σ f) ·ₗ sub σ t
+<stdin>:54:12: error: This simp argument is unused:
+  deltaSub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [go]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:56:8: error: declaration uses `sorry`
+<stdin>:67:21: error: This simp argument is unused:
+  turnSub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub, cancel] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:89:14: error: Application type mismatch: The argument
+  f
+has type
+  T A
+of sort `Type 1` but is expected to have type
+  A
+of sort `Type` in the application
+  Exists.intro f
+<stdin>:92:8: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.nf` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `Lit.nf`
+  [apply] `DuplicationGroups.Jump.Rule.nf`
+  [apply] `Lit.below.nf`
+<stdin>:93:2: error: No goals to be solved
+<stdin>:96:12: error: Application type mismatch: The argument
+  litDelta ?m.13
+has type
+  Lit (delta ?m.13)
+but is expected to have type
+  Lit (delta (var f) ·ₗ delta (var f))
+in the application
+  Lit.ap (litDelta ?m.13)
+<stdin>:108:13: error: Application type mismatch: The argument
+  normalRigid h p
+has type
+  Eq.{2} n✝ m✝
+but is expected to have type
+  Eq.{1} (normal n✝) true
+in the application
+  ih (normalRigid h p)
+<stdin>:115:48: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:116:57: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:118:45: error(lean.unknownIdentifier): Unknown identifier `X`
+<stdin>:120:61: error(lean.unknownIdentifier): Unknown identifier `X`

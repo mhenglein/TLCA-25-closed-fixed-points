@@ -1,0 +1,189 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.stamps' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.half' does not depend on any axioms
+'FrontierResearch.P28Rise.Fuel.next' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Display.fuel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.transfer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.inherits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.closed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.emits' depends on axioms: [propext, Quot.sound]
+<stdin>:749:14: error(lean.unknownIdentifier): Unknown constant `Record.exact`
+<stdin>:750:14: error(lean.unknownIdentifier): Unknown constant `Record.nonperiodic`
+'FrontierResearch.P28Rise.backward' depends on axioms: [propext, Quot.sound]
+<stdin>:775:24: error: don't know how to synthesize implicit argument `A`
+  @Near (Option ?m.7) i none (showAt none d k (closedIn X)) (showAt none e l (closedIn Y))
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:776:5: error: don't know how to synthesize implicit argument `A`
+  @showAt (Option ?m.7) none e l (closedIn Y)
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:776:22: error: don't know how to synthesize implicit argument `A`
+  @closedIn (Option ?m.7) Y
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:776:12: error: don't know how to synthesize implicit argument `α`
+  @none ?m.7
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:775:37: error: don't know how to synthesize implicit argument `A`
+  @showAt (Option ?m.7) none d k (closedIn X)
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:775:54: error: don't know how to synthesize implicit argument `A`
+  @closedIn (Option ?m.7) X
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:775:44: error: don't know how to synthesize implicit argument `α`
+  @none ?m.7
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:775:31: error: don't know how to synthesize implicit argument `α`
+  @none ?m.7
+context:
+A B : Type
+x y t s m n u v : T A
+f : A
+d e k l p q i : Nat
+X Y : Closed
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+<stdin>:778:29: error: Application type mismatch: The argument
+  a
+has type
+  Beta (showAt none d k (closedIn X)) w✝¹
+but is expected to have type
+  Beta ?m.56 ?m.57
+in the application
+  Beta.symm a
+<stdin>:779:20: error: Application type mismatch: The argument
+  c
+has type
+  Clash i none w✝² w✝¹
+but is expected to have type
+  Clash ?m.87 ?m.86 ?m.84 ?m.85
+in the application
+  Clash.playRed c
+<stdin>:781:42: error: Application type mismatch: The argument
+  b
+has type
+  Beta (showAt none e l (closedIn Y)) w✝²
+but is expected to have type
+  Beta ?m.133 ?m.134
+in the application
+  Beta.trans b
+<stdin>:783:26: error: Application type mismatch: The argument
+  b
+has type
+  Beta (showAt none e l (closedIn Y)) w✝³
+but is expected to have type
+  Beta ?m.173 ?m.174
+in the application
+  Beta.trans b
+<stdin>:784:12: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  y ≥ 0
+  x ≥ 0
+  v ≥ 0
+  q ≥ 0
+  q + v - x - y ≥ 1
+  p ≥ 0
+  o ≥ 0
+  n ≥ 0
+  m ≥ 0
+  m - o - p ≤ 0
+where
+ m := ↑?m.53
+ n := ↑j
+ o := ↑?m.54
+ p := ↑?m.168
+ q := ↑l
+ v := ↑d
+ x := ↑k
+ y := ↑e
+<stdin>:776:62: error: unsolved goals
+d e k l i : Nat
+X Y : Closed
+w✝⁴ w✝³ : T (Option ?m.7)
+a : Beta (showAt none d k (closedIn X)) w✝⁴
+b : Beta (showAt none e l (closedIn Y)) w✝³
+c : Clash i none w✝⁴ w✝³
+j : Nat
+w✝² : T (Option Empty)
+r : Red ?m.57 (showAt none (?m.53 + j) (?m.54 + j) w✝²)
+t : Red (closedIn X) w✝²
+w✝¹ : T (Option Empty)
+w : Clash ?m.198 none (showAt none (?m.53 + j) (?m.54 + j) w✝²) w✝¹
+h : Display (showAt none e l (closedIn Y))
+w✝ : T (Option Empty)
+s : Red ?m.179 (showAt none (?m.53 + j) (?m.54 + j) w✝)
+g : w✝¹ = showAt none (?m.53 + j) (?m.54 + j) w✝
+f : Clash ?m.198 none w✝² w✝
+u : ?m.170 + (?m.53 + j) = ?m.54 + j + ?m.168
+z : Beta (closedIn Y) w✝
+⊢ k + e = l + d ∧ Beta X Y
+<stdin>:786:14: error(lean.unknownIdentifier): Unknown constant `Near.phase`
+'FrontierResearch.P28Rise.Near.block' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.positive' depends on axioms: [propext, Quot.sound]

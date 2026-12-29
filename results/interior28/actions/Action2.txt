@@ -1,0 +1,3 @@
+'FrontierResearch.P28Action.expose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.omegaPlain' depends on axioms: [propext]
+'FrontierResearch.P28Action.peel' depends on axioms: [propext, Quot.sound]

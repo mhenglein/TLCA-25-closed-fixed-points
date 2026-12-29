@@ -1,0 +1,100 @@
+{
+  "Relay8": [
+    "Relay9",
+    [
+      [
+        5157,
+        5158,
+        [
+          "  (Beta.root (b := p) (x := x)).symm.trans ((Beta.app .refl e).trans .root)\n"
+        ]
+      ]
+    ]
+  ],
+  "Relay7": [
+    "Relay8",
+    [
+      [
+        5143,
+        5181,
+        []
+      ]
+    ]
+  ],
+  "Relay6": [
+    "Relay7",
+    [
+      [
+        5032,
+        5033,
+        [
+          "  simp only [BohmSeed.renAsSub,run,sub,Cloak.goSub]\n"
+        ]
+      ],
+      [
+        5085,
+        5143,
+        []
+      ]
+    ]
+  ],
+  "Relay5": [
+    "Relay6",
+    [
+      [
+        5027,
+        5085,
+        []
+      ]
+    ]
+  ],
+  "Relay4": [
+    "Relay5",
+    [
+      [
+        4975,
+        5027,
+        []
+      ]
+    ]
+  ],
+  "Relay3": [
+    "Relay4",
+    [
+      [
+        4934,
+        4975,
+        []
+      ]
+    ]
+  ],
+  "Relay2": [
+    "Relay3",
+    [
+      [
+        4902,
+        4934,
+        []
+      ]
+    ]
+  ],
+  "Relay1": [
+    "Relay2",
+    [
+      [
+        4889,
+        4890,
+        [
+          "  unfold box\n"
+        ]
+      ],
+      [
+        4891,
+        4892,
+        [
+          "  exact Red.app (Red.app .refl (Probes.renRed some (Pinch.readPacket t))) .refl\n"
+        ]
+      ]
+    ]
+  ]
+}

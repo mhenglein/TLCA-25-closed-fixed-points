@@ -1,0 +1,1634 @@
+{
+  "Gap1": [
+    "Gap2",
+    [
+      [
+        3766,
+        3767,
+        [
+          "  rw [e,fanSize]\n"
+        ]
+      ]
+    ]
+  ],
+  "Arc8": [
+    "Gap2",
+    [
+      [
+        3618,
+        3793,
+        []
+      ]
+    ]
+  ],
+  "Arc7": [
+    "Arc8",
+    [
+      [
+        3559,
+        3560,
+        [
+          "  rw [sign,bsize,box,bsize,bsize,bsize,bsize,bsizeRen,bsizeRen]\n"
+        ]
+      ]
+    ]
+  ],
+  "Arc6": [
+    "Arc7",
+    [
+      [
+        3492,
+        3493,
+        [
+          "theorem injection (d : Chooses h) (e : Chooses g) (s : Closed) :\n"
+        ]
+      ],
+      [
+        3504,
+        3505,
+        [
+          "  ⟨atSign d,fun _ x p => injection p d x,\n"
+        ]
+      ],
+      [
+        3509,
+        3510,
+        [
+          "#print axioms injection\n"
+        ]
+      ],
+      [
+        3532,
+        3533,
+        [
+          "theorem covers (e : Chooses g) (s : Closed) :\n"
+        ]
+      ],
+      [
+        3552,
+        3616,
+        [
+          "#print axioms covers\n"
+        ]
+      ]
+    ]
+  ],
+  "Arc5": [
+    "Arc6",
+    [
+      [
+        3512,
+        3554,
+        []
+      ]
+    ]
+  ],
+  "Arc4": [
+    "Arc5",
+    [
+      [
+        3289,
+        3290,
+        [
+          "def Before (t r : Closed) := ∃ k w, r = k ·ₗ w ∧ Cloak.Checks k ∧ Red (box o t) w\n",
+          "def After (h t r : Closed) :=\n",
+          "  ∃ u a p, r = u ·ₗ a ·ₗ p ∧ Beta u o ∧\n",
+          "    Red (ring (sign h t) (word h (sign h t) (sign h t)) (sign h t)) p\n"
+        ]
+      ],
+      [
+        3291,
+        3301,
+        [
+          "theorem parts (l : Red (sign h t) r) : Before t r ∨ After h t r := by\n",
+          "  rcases beforeRoot (.step (Cloak.goStep true h I) .refl)\n",
+          "      (Cloak.jobStep true h I (box o t)) l with ⟨_,_,u,k,d⟩|u\n"
+        ]
+      ],
+      [
+        3304,
+        3305,
+        [
+          "theorem mixed (d : Before s r) (j : After h t r) : False := by\n"
+        ]
+      ],
+      [
+        3354,
+        3355,
+        [
+          "theorem clearEndpoint (l : Red (sign h x) r) {k a : Closed} (e : r = k ·ₗ a) :\n"
+        ]
+      ],
+      [
+        3365,
+        3366,
+        [
+          "theorem clean (e0 : Red (sign h x) r) (d : ¬ Beta (box o x) t) (u : Red (I ·ₗ t) r) :\n"
+        ]
+      ],
+      [
+        3376,
+        3377,
+        [
+          "theorem cleanHold (e0 : Red (sign h x) r) (d : ¬ Beta (box o x) t)\n"
+        ]
+      ],
+      [
+        3388,
+        3389,
+        [
+          "theorem peelLiteral (q : Tall z) (e0 : Red (sign h x) r) (d : ¬ Beta (box o x) a)\n"
+        ]
+      ],
+      [
+        3418,
+        3419,
+        [
+          "def Falls (h x g s r : Closed) := ∃ y, Source g s y ∧ Drop (sign h x) y r\n"
+        ]
+      ],
+      [
+        3421,
+        3422,
+        [
+          "    (l : Red (ring (sign h x) a (sign h x)) p)\n"
+        ]
+      ],
+      [
+        3423,
+        3424,
+        [
+          "    (sm : bsize p < bsize r) : Falls h x g s r := by\n"
+        ]
+      ],
+      [
+        3434,
+        3435,
+        [
+          "    (l : After h x r) (j : After g s r) : Falls h x g s r := by\n"
+        ]
+      ],
+      [
+        3443,
+        3445,
+        [
+          "    (l : After h x r)\n",
+          "    (j : Red (fill (wrap (sign g s) (sign g s)) m) r) : Falls h x g s r := by\n"
+        ]
+      ],
+      [
+        3453,
+        3455,
+        [
+          "theorem split (d : Chooses g) (f : Source g s y) (l : Red (sign h x) r) (j : Red y r) :\n",
+          "    Drop x s r ∨ Falls h x g s r := by\n"
+        ]
+      ],
+      [
+        3457,
+        3458,
+        [
+          "    rcases parts l with u|u <;> rcases parts j with v|v\n"
+        ]
+      ],
+      [
+        3469,
+        3470,
+        [
+          "    (f : Source g s y) (l : Red (sign h x) r) (j : Red y r) : Drop x s r := by\n"
+        ]
+      ],
+      [
+        3477,
+        3478,
+        [
+          "theorem strict (d : Chooses g) (l : Red (sign h x) r) (j : Red (sign g s) r) :\n"
+        ]
+      ],
+      [
+        3480,
+        3481,
+        [
+          "theorem separate (d : Chooses g) (l : Beta (sign h x) (sign g s)) : Beta x s := by\n"
+        ]
+      ],
+      [
+        3488,
+        3512,
+        []
+      ]
+    ]
+  ],
+  "Arc3": [
+    "Arc4",
+    [
+      [
+        3408,
+        3484,
+        []
+      ]
+    ]
+  ],
+  "Arc2": [
+    "Arc3",
+    [
+      [
+        3323,
+        3324,
+        [
+          "        obtain ⟨_,_,e,r⟩ := ih _ _ rfl\n"
+        ]
+      ]
+    ]
+  ],
+  "Arc1": [
+    "Arc2",
+    [
+      [
+        3310,
+        3408,
+        []
+      ]
+    ]
+  ],
+  "Skew3": [
+    "Arc1",
+    [
+      [
+        0,
+        2,
+        []
+      ],
+      [
+        792,
+        3114,
+        []
+      ],
+      [
+        3258,
+        3311,
+        []
+      ]
+    ]
+  ],
+  "Skew2": [
+    "Skew3",
+    [
+      [
+        906,
+        933,
+        []
+      ]
+    ]
+  ],
+  "Skew1": [
+    "Skew2",
+    [
+      [
+        860,
+        906,
+        []
+      ]
+    ]
+  ],
+  "Fan1": [
+    "Skew1",
+    [
+      [
+        789,
+        791,
+        [
+          "namespace FrontierResearch.PriceFan\n"
+        ]
+      ],
+      [
+        792,
+        793,
+        [
+          "open AffineIterates\n"
+        ]
+      ],
+      [
+        795,
+        797,
+        []
+      ],
+      [
+        798,
+        798,
+        [
+          "def fan {A : Type} : Nat → T A → T A\n",
+          "  | 0, _ => o\n",
+          "  | n+1, a => o ·ₗ fan n a ·ₗ a\n"
+        ]
+      ],
+      [
+        799,
+        804,
+        [
+          "theorem fanSub {A B : Type} (n : Nat) (a : T A) (s : A → T B) :\n",
+          "    sub s (fan n a) = fan n (sub s a) := by\n",
+          "  induction n with\n",
+          "  | zero => rfl\n",
+          "  | succ n ih => simp only [fan, sub, up, o, d, ih]\n"
+        ]
+      ],
+      [
+        805,
+        807,
+        [
+          "theorem fanRigid {A : Type} (n : Nat) (a : T A) (ha : Rigid a) :\n",
+          "    Rigid (fan n a) := by\n",
+          "  induction n with\n",
+          "  | zero => exact rigO\n",
+          "  | succ n ih =>\n",
+          "    apply rigidPair\n",
+          "    · exact rigidPair rigO (by simp [absHead, o, d]) ih\n",
+          "    · simp [absHead]\n",
+          "    · exact ha\n"
+        ]
+      ],
+      [
+        808,
+        816,
+        [
+          "def B (n : Nat) : Closed := lam (fan n (var none))\n",
+          "def M0 (n : Nat) : Closed := fan n I\n",
+          "def M (n : Nat) : Closed := fan n (M0 n)\n",
+          "def N (n : Nat) : Closed := B n ·ₗ M0 n\n",
+          "def z (n : Nat) : Closed := B n ·ₗ N n\n",
+          "def x (n : Nat) : Closed := fan n (N n)\n",
+          "def y (n : Nat) : Closed := B n ·ₗ M n\n"
+        ]
+      ],
+      [
+        817,
+        822,
+        [
+          "theorem nToM (n : Nat) : Red (N n) (M n) := by\n",
+          "  unfold N M B\n",
+          "  have h : Red ((lam (fan n (var none))) ·ₗ M0 n)\n",
+          "      (sub (plug (M0 n)) (fan n (var none))) :=\n",
+          "    Red.step (.root (.refl _) (.refl _)) .refl\n",
+          "  simpa only [N, B, fanSub, sub, plug] using h\n"
+        ]
+      ],
+      [
+        823,
+        832,
+        [
+          "theorem zToX (n : Nat) : Red (z n) (x n) := by\n",
+          "  unfold z x N B\n",
+          "  have h : Red ((lam (fan n (var none))) ·ₗ N n)\n",
+          "      (sub (plug (N n)) (fan n (var none))) :=\n",
+          "    Red.step (.root (.refl _) (.refl _)) .refl\n",
+          "  simpa only [N, B, fanSub, sub, plug] using h\n"
+        ]
+      ],
+      [
+        833,
+        840,
+        [
+          "theorem zToY (n : Nat) : Red (z n) (y n) := by\n",
+          "  unfold z y\n",
+          "  exact Red.app .refl (nToM n)\n"
+        ]
+      ],
+      [
+        841,
+        848,
+        [
+          "theorem mRigid (n : Nat) : Rigid (M n) :=\n",
+          "  fanRigid n (M0 n) (fanRigid n I (normalRigid rfl))\n"
+        ]
+      ],
+      [
+        849,
+        861,
+        [
+          "#print axioms fanSub\n",
+          "#print axioms fanRigid\n",
+          "#print axioms zToX\n",
+          "#print axioms zToY\n",
+          "end FrontierResearch.PriceFan\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan2": [
+    "Fan1",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFan2\n"
+        ]
+      ],
+      [
+        830,
+        836,
+        [
+          "theorem yRigidCases {A : Type} {body : T (Option A)} {m r : T A}\n",
+          "    (hb : Rigid body) (hm : Rigid m) (hr : Rigid (sub (plug m) body))\n",
+          "    (h : Red (lam body ·ₗ m) r) : True := by\n",
+          "  generalize he : lam body ·ₗ m = s at h\n",
+          "  induction h with\n",
+          "  | refl => trivial\n",
+          "  | step p q ih =>\n",
+          "    cases he\n",
+          "    cases p with\n",
+          "    | app p q =>\n",
+          "      cases p with\n",
+          "      | lam p => trace_state; trivial\n",
+          "    | root p q => trace_state; trivial\n"
+        ]
+      ],
+      [
+        837,
+        849,
+        [
+          "end FrontierResearch.PriceFan2\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan3": [
+    "Fan2",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFan3\n"
+        ]
+      ],
+      [
+        823,
+        829,
+        [
+          "theorem parLamAppCases {A : Type} {body : T (Option A)} {m q : T A}\n",
+          "    (hb : Rigid body) (hm : Rigid m) (p : Par (lam body ·ₗ m) q) :\n",
+          "    q = lam body ·ₗ m ∨ q = sub (plug m) body := by\n",
+          "  generalize he : lam body ·ₗ m = s at p\n",
+          "  cases he\n",
+          "  cases p with\n",
+          "  | app p q =>\n",
+          "    cases p with\n",
+          "    | lam p =>\n",
+          "      have ep := hb p\n",
+          "      have eq := hm q\n",
+          "      left\n",
+          "      cases ep\n",
+          "      cases eq\n",
+          "      rfl\n",
+          "  | root p q =>\n",
+          "    have ep := hb p\n",
+          "    have eq := hm q\n",
+          "    right\n",
+          "    cases ep\n",
+          "    cases eq\n",
+          "    rfl\n"
+        ]
+      ],
+      [
+        830,
+        831,
+        [
+          "theorem redLamAppCases {A : Type} {body : T (Option A)} {m r : T A}\n"
+        ]
+      ],
+      [
+        832,
+        833,
+        [
+          "    (h : Red (lam body ·ₗ m) r) :\n",
+          "    r = lam body ·ₗ m ∨ r = sub (plug m) body := by\n"
+        ]
+      ],
+      [
+        835,
+        836,
+        [
+          "  | refl =>\n",
+          "    cases he\n",
+          "    exact .inl rfl\n"
+        ]
+      ],
+      [
+        838,
+        843,
+        [
+          "    rcases parLamAppCases hb hm p with e|e\n",
+          "    · rcases ih e.symm with j|j\n",
+          "      · exact .inl (j.trans e)\n",
+          "      · exact .inr j\n",
+          "    · exact .inr (hr.eq (e ▸ q))\n"
+        ]
+      ],
+      [
+        844,
+        845,
+        [
+          "end FrontierResearch.PriceFan3\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan4": [
+    "Fan3",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFan4\n"
+        ]
+      ],
+      [
+        863,
+        864,
+        [
+          "theorem mRigid (n : Nat) : Rigid (M n) :=\n",
+          "  fanRigid n (M0 n) (fanRigid n I (normalRigid rfl))\n",
+          "\n",
+          "theorem fanMRigid (n : Nat) : Rigid (fan n (M n)) :=\n",
+          "  fanRigid n (M n) (mRigid n)\n",
+          "\n",
+          "theorem yCases {n : Nat} {t : Closed} (h : Red (y n) t) :\n",
+          "    t = y n ∨ t = fan n (M n) := by\n",
+          "  have hb : Rigid (fan n (var none)) :=\n",
+          "    fanRigid n (var none : T (Option Empty))\n",
+          "      (normalRigid (by simp [normal]))\n",
+          "  have hr : Rigid (sub (plug (M n)) (fan n (var none))) := by\n",
+          "    rw [fanSub]\n",
+          "    change Rigid (fan n (M n))\n",
+          "    exact fanMRigid n\n",
+          "  have q := redLamAppCases hb (mRigid n) hr (by simpa only [y, B] using h)\n",
+          "  simpa only [y, B, fanSub, sub, plug] using q\n",
+          "\n",
+          "theorem xNoY (m : Nat) : ¬ Red (x (m+1)) (y (m+1)) := by\n",
+          "  intro h\n",
+          "  unfold x at h\n",
+          "  obtain ⟨b',q',e,_,_⟩ := headOnly _ _ h\n",
+          "  have eleft := (app.inj e).1\n",
+          "  unfold y B at eleft\n",
+          "  cases eleft\n",
+          "\n",
+          "end FrontierResearch.PriceFan4\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan5": [
+    "Fan4",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFan5\n"
+        ]
+      ],
+      [
+        871,
+        872,
+        [
+          "  have hb : Rigid (fan n (var none : T (Option Empty))) :=\n"
+        ]
+      ],
+      [
+        889,
+        890,
+        [
+          "theorem fanSize {A : Type} (n : Nat) (a : T A) :\n",
+          "    bsize (fan n a) = bsize (o : T A) + n *\n",
+          "      (bsize a + bsize (o : T A) + 2) := by\n",
+          "  induction n with\n",
+          "  | zero => simp [fan]\n",
+          "  | succ n ih =>\n",
+          "    simp only [fan, bsize]\n",
+          "    rw [ih, Nat.succ_mul]\n",
+          "    omega\n",
+          "\n",
+          "theorem sizeFacts (n : Nat) :\n",
+          "    bsize (M0 n) = 3 + 5*n ∧\n",
+          "    bsize (M n) = 3 + 8*n + 5*n*n ∧\n",
+          "    bsize (B n) = 3 + 5*n ∧\n",
+          "    bsize (N n) = 7 + 10*n ∧\n",
+          "    bsize (z n) = 11 + 15*n ∧\n",
+          "    bsize (x n) = 3 + 12*n + 10*n*n ∧\n",
+          "    bsize (y n) = 7 + 13*n + 5*n*n ∧\n",
+          "    bsize (fan n (M n)) = 3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "  have ho : bsize (o : Closed) = 3 := by simp [o, d, bsize]\n",
+          "  have ho' : ∀ {A : Type}, bsize (o : T A) = 3 := by\n",
+          "    intro A\n",
+          "    simp [o, d, bsize]\n",
+          "  have hi : bsize (I : Closed) = 0 := by simp [I, bsize]\n",
+          "  have hv : bsize (var none : T (Option Empty)) = 0 := rfl\n",
+          "  simp only [B, M0, M, N, z, x, y, bsize]\n",
+          "  rw [fanSize, fanSize, fanSize, fanSize, fanSize, fanSize, fanSize, fanSize]\n",
+          "  simp only [bsize, ho, ho', hi]\n",
+          "  nlinarith\n",
+          "\n",
+          "end FrontierResearch.PriceFan5\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan6": [
+    "Fan1",
+    [
+      [
+        789,
+        794,
+        [
+          "namespace FrontierResearch.PriceFanArith\n",
+          "example (n : Nat) : 3 + n * (0 + 3 + 2) = 3 + 5 * n := by\n",
+          "  omega\n"
+        ]
+      ],
+      [
+        795,
+        798,
+        [
+          "example (n : Nat) :\n",
+          "    3 + n * (3 + n * (0 + 3 + 2) + 3 + 2) =\n",
+          "      3 + 8 * n + 5 * n * n := by\n",
+          "  simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]\n",
+          "  omega\n"
+        ]
+      ],
+      [
+        799,
+        849,
+        [
+          "example (n : Nat) :\n",
+          "    3 + n * (3 + n * (3 + n * (0 + 3 + 2) + 3 + 2) + 3 + 2) =\n",
+          "      3 + 8 * n + 8 * n * n + 5 * n * n * n := by\n",
+          "  simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]\n",
+          "  omega\n",
+          "end FrontierResearch.PriceFanArith\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan7": [
+    "Fan6",
+    [
+      [
+        789,
+        793,
+        [
+          "namespace FrontierResearch.PriceFanArith7\n"
+        ]
+      ],
+      [
+        796,
+        798,
+        [
+          "  have h5 : n * (5 * n) = 5 * n * n := by\n",
+          "    rw [← Nat.mul_assoc, Nat.mul_comm n 5]\n",
+          "  rw [show 0 + 3 + 2 = 5 by omega]\n",
+          "  rw [show 3 + 5 = 8 by omega, Nat.mul_add, h5, Nat.mul_comm n 8]\n"
+        ]
+      ],
+      [
+        802,
+        805,
+        [
+          "  have h5 : n * (5 * n) = 5 * n * n := by\n",
+          "    rw [← Nat.mul_assoc, Nat.mul_comm n 5]\n",
+          "  have h8 : n * (8 * n) = 8 * n * n := by\n",
+          "    rw [← Nat.mul_assoc, Nat.mul_comm n 8]\n",
+          "  have h5c : n * (5 * n * n) = 5 * n * n * n := by\n",
+          "    rw [← Nat.mul_assoc, ← Nat.mul_assoc, Nat.mul_comm n 5]\n",
+          "  rw [show 0 + 3 + 2 = 5 by omega]\n",
+          "  rw [show 3 + 5 = 8 by omega, Nat.mul_add, Nat.mul_add]\n",
+          "  rw [h5, Nat.mul_comm n 8, h8, h5c]\n",
+          "\n",
+          "end FrontierResearch.PriceFanArith7\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan8": [
+    "Fan7",
+    [
+      [
+        789,
+        797,
+        [
+          "namespace FrontierResearch.PriceFanArith8\n"
+        ]
+      ],
+      [
+        799,
+        800,
+        [
+          "    3 + n * (3 + n * 5 + 5) = 3 + 8 * n + 5 * n * n := by\n",
+          "  have hnn5 : n * (n * 5) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (n * 5) = (n * n) * 5 := (Nat.mul_assoc n n 5).symm\n",
+          "      _ = 5 * (n * n) := Nat.mul_comm (n * n) 5\n",
+          "      _ = (5 * n) * n := (Nat.mul_assoc 5 n n).symm\n",
+          "  have hn8 : n * 8 = 8 * n := Nat.mul_comm n 8\n",
+          "  have hinner : 3 + n * 5 + 5 = n * 5 + 8 := by omega\n",
+          "  rw [hinner, Nat.mul_add, hnn5, hn8]\n",
+          "  omega\n",
+          "\n",
+          "example (n : Nat) :\n",
+          "    3 + n * (3 + n * (3 + n * 5 + 5) + 5) =\n"
+        ]
+      ],
+      [
+        801,
+        810,
+        [
+          "  have hnn5 : n * (n * 5) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (n * 5) = (n * n) * 5 := (Nat.mul_assoc n n 5).symm\n",
+          "      _ = 5 * (n * n) := Nat.mul_comm (n * n) 5\n",
+          "      _ = (5 * n) * n := (Nat.mul_assoc 5 n n).symm\n",
+          "  have hn8 : n * 8 = 8 * n := Nat.mul_comm n 8\n",
+          "  have hinner : 3 + n * 5 + 5 = n * 5 + 8 := by omega\n",
+          "  rw [hinner, Nat.mul_add, Nat.mul_add]\n",
+          "  rw [hnn5, hn8]\n",
+          "  have hnn8 : n * (8 * n) = 8 * n * n := by\n",
+          "    calc\n",
+          "      n * (8 * n) = (n * 8) * n := Nat.mul_assoc n 8 n\n",
+          "      _ = (8 * n) * n := by rw [hn8]\n",
+          "  have hnnn5 : n * (5 * n * n) = 5 * n * n * n := by\n",
+          "    calc\n",
+          "      n * (5 * n * n) = n * ((5 * n) * n) := rfl\n",
+          "      _ = (n * (5 * n)) * n := (Nat.mul_assoc n (5*n) n).symm\n",
+          "      _ = (5 * n * n) * n := by rw [hnn5]\n",
+          "  rw [hnn8, hnnn5]\n",
+          "  omega\n"
+        ]
+      ],
+      [
+        811,
+        812,
+        [
+          "end FrontierResearch.PriceFanArith8\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan9": [
+    "Fan8",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFanArith9\n"
+        ]
+      ],
+      [
+        813,
+        815,
+        [
+          "  have hmid : 3 + n * (n * 5 + 8) + 5 =\n",
+          "      n * (n * 5) + 8 * n + 8 := by\n",
+          "    rw [Nat.mul_add, hn8]\n",
+          "    omega\n"
+        ]
+      ],
+      [
+        819,
+        820,
+        [
+          "  have hnnn5 : n * (n * (n * 5)) = 5 * n * n * n := by\n"
+        ]
+      ],
+      [
+        821,
+        822,
+        [
+          "      n * (n * (n * 5)) = n * (5 * n * n) := by rw [hnn5]\n",
+          "      _ = n * ((5 * n) * n) := rfl\n"
+        ]
+      ],
+      [
+        824,
+        825,
+        [
+          "  rw [hinner, hmid, Nat.mul_add, Nat.mul_add, hnnn5, hnn8, hn8]\n"
+        ]
+      ],
+      [
+        827,
+        828,
+        [
+          "end FrontierResearch.PriceFanArith9\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan10": [
+    "Fan9",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFanArith10\n"
+        ]
+      ],
+      [
+        811,
+        811,
+        [
+          "  have h5n : n * (5 * n) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (5 * n) = (n * 5) * n := Nat.mul_assoc n 5 n\n",
+          "      _ = (5 * n) * n := by rw [Nat.mul_comm n 5]\n"
+        ]
+      ],
+      [
+        819,
+        820,
+        [
+          "      n * (8 * n) = (n * 8) * n := (Nat.mul_assoc n 8 n).symm\n"
+        ]
+      ],
+      [
+        824,
+        825,
+        []
+      ],
+      [
+        826,
+        827,
+        [
+          "      _ = (5 * n * n) * n := by rw [h5n]\n"
+        ]
+      ],
+      [
+        830,
+        831,
+        [
+          "end FrontierResearch.PriceFanArith10\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan11": [
+    "Fan10",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFanArith11\n"
+        ]
+      ],
+      [
+        813,
+        814,
+        [
+          "      n * (5 * n) = (n * 5) * n := (Nat.mul_assoc n 5 n).symm\n"
+        ]
+      ],
+      [
+        833,
+        834,
+        [
+          "end FrontierResearch.PriceFanArith11\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan12": [
+    "Fan4",
+    [
+      [
+        890,
+        890,
+        [
+          "namespace FrontierResearch.PriceFan4\n",
+          "\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open AffineIterates\n",
+          "\n",
+          "theorem fanSize {A : Type} (n : Nat) (a : T A) :\n",
+          "    bsize (fan n a) = bsize (o : T A) + n *\n",
+          "      (bsize a + bsize (o : T A) + 2) := by\n",
+          "  induction n with\n",
+          "  | zero => simp [fan]\n",
+          "  | succ n ih =>\n",
+          "    simp only [fan, bsize]\n",
+          "    rw [ih, Nat.succ_mul]\n",
+          "    omega\n",
+          "\n",
+          "theorem sizeM0 (n : Nat) : bsize (M0 n) = 3 + 5*n := by\n",
+          "  unfold M0\n",
+          "  rw [fanSize]\n",
+          "  simp [o, d, I, bsize]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeB (n : Nat) : bsize (B n) = 3 + 5*n := by\n",
+          "  unfold B\n",
+          "  rw [fanSize]\n",
+          "  simp [o, d, bsize]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeM (n : Nat) : bsize (M n) = 3 + 8*n + 5*n*n := by\n",
+          "  unfold M\n",
+          "  rw [fanSize]\n",
+          "  rw [sizeM0]\n",
+          "  simp [o, d, bsize]\n",
+          "  have hnn5 : n * (n * 5) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (n * 5) = (n * n) * 5 := (Nat.mul_assoc n n 5).symm\n",
+          "      _ = 5 * (n * n) := Nat.mul_comm (n * n) 5\n",
+          "      _ = (5 * n) * n := (Nat.mul_assoc 5 n n).symm\n",
+          "  have hinner : 3 + n * 5 + 5 = n * 5 + 8 := by omega\n",
+          "  rw [hinner, Nat.mul_add, hnn5]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeN (n : Nat) : bsize (N n) = 7 + 10*n := by\n",
+          "  unfold N\n",
+          "  simp only [bsize]\n",
+          "  rw [sizeB, sizeM0]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeZ (n : Nat) : bsize (z n) = 11 + 15*n := by\n",
+          "  unfold z\n",
+          "  simp only [bsize]\n",
+          "  rw [sizeB, sizeN]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeX (n : Nat) : bsize (x n) = 3 + 12*n + 10*n*n := by\n",
+          "  unfold x\n",
+          "  rw [fanSize, sizeN]\n",
+          "  simp [o, d, bsize]\n",
+          "  have hnn10 : n * (n * 10) = 10 * n * n := by\n",
+          "    calc\n",
+          "      n * (n * 10) = (n * n) * 10 := (Nat.mul_assoc n n 10).symm\n",
+          "      _ = 10 * (n * n) := Nat.mul_comm (n * n) 10\n",
+          "      _ = (10 * n) * n := (Nat.mul_assoc 10 n n).symm\n",
+          "  have hinner : 7 + 10*n + 5 = 12 + 10*n := by omega\n",
+          "  rw [hinner, Nat.mul_add, hnn10]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeY (n : Nat) : bsize (y n) = 7 + 13*n + 5*n*n := by\n",
+          "  unfold y\n",
+          "  simp only [bsize]\n",
+          "  rw [sizeB, sizeM]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeFanM (n : Nat) :\n",
+          "    bsize (fan n (M n)) = 3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "  rw [fanSize, sizeM]\n",
+          "  simp [o, d, bsize]\n",
+          "  have hnn5 : n * (n * 5) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (n * 5) = (n * n) * 5 := (Nat.mul_assoc n n 5).symm\n",
+          "      _ = 5 * (n * n) := Nat.mul_comm (n * n) 5\n",
+          "      _ = (5 * n) * n := (Nat.mul_assoc 5 n n).symm\n",
+          "  have h5n : n * (5 * n) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (5 * n) = (n * 5) * n := (Nat.mul_assoc n 5 n).symm\n",
+          "      _ = (5 * n) * n := by rw [Nat.mul_comm n 5]\n",
+          "  have hn8 : n * 8 = 8 * n := Nat.mul_comm n 8\n",
+          "  have hinner : 3 + 8*n + 5*n*n + 5 = 8*n + 5*n*n + 8 := by omega\n",
+          "  have hnnn5 : n * (n * (n * 5)) = 5 * n * n * n := by\n",
+          "    calc\n",
+          "      n * (n * (n * 5)) = n * (5 * n * n) := by rw [hnn5]\n",
+          "      _ = (n * (5 * n)) * n := (Nat.mul_assoc n (5*n) n).symm\n",
+          "      _ = (5 * n * n) * n := by rw [h5n]\n",
+          "  have hnn8 : n * (8 * n) = 8 * n * n := by\n",
+          "    calc\n",
+          "      n * (8 * n) = (n * 8) * n := (Nat.mul_assoc n 8 n).symm\n",
+          "      _ = (8 * n) * n := by rw [hn8]\n",
+          "  rw [hinner, Nat.mul_add, Nat.mul_add, hnnn5, hnn8]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeFacts2 (n : Nat) :\n",
+          "    bsize (M0 n) = 3 + 5*n ∧\n",
+          "    bsize (M n) = 3 + 8*n + 5*n*n ∧\n",
+          "    bsize (B n) = 3 + 5*n ∧\n",
+          "    bsize (N n) = 7 + 10*n ∧\n",
+          "    bsize (z n) = 11 + 15*n ∧\n",
+          "    bsize (x n) = 3 + 12*n + 10*n*n ∧\n",
+          "    bsize (y n) = 7 + 13*n + 5*n*n ∧\n",
+          "    bsize (fan n (M n)) = 3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "  exact ⟨sizeM0 n, sizeM n, sizeB n, sizeN n, sizeZ n, sizeX n,\n",
+          "    sizeY n, sizeFanM n⟩\n",
+          "\n",
+          "end FrontierResearch.PriceFan4\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan13": [
+    "Fan12",
+    [
+      [
+        895,
+        896,
+        [
+          "theorem fanSize13 {A : Type} (n : Nat) (a : T A) :\n"
+        ]
+      ],
+      [
+        905,
+        906,
+        [
+          "theorem sizeM013 (n : Nat) : bsize (M0 n) = 3 + 5*n := by\n"
+        ]
+      ],
+      [
+        907,
+        908,
+        [
+          "  rw [fanSize13]\n"
+        ]
+      ],
+      [
+        911,
+        914,
+        [
+          "theorem sizeB13 (n : Nat) : bsize (B n) = 3 + 5*n := by\n",
+          "  simp only [B, bsize]\n",
+          "  rw [fanSize13]\n"
+        ]
+      ],
+      [
+        917,
+        918,
+        [
+          "theorem sizeM13 (n : Nat) : bsize (M n) = 3 + 8*n + 5*n*n := by\n"
+        ]
+      ],
+      [
+        919,
+        921,
+        [
+          "  rw [fanSize13, sizeM013]\n"
+        ]
+      ],
+      [
+        922,
+        971,
+        []
+      ],
+      [
+        976,
+        978,
+        [
+          "  rw [show 3 + 5*n + 3 + 2 = 5*n + 8 by omega, Nat.mul_add, h5n, hn8]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeN13 (n : Nat) : bsize (N n) = 7 + 10*n := by\n",
+          "  unfold N\n",
+          "  simp only [bsize]\n",
+          "  rw [sizeB13, sizeM013]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeZ13 (n : Nat) : bsize (z n) = 11 + 15*n := by\n",
+          "  unfold z\n",
+          "  simp only [bsize]\n",
+          "  rw [sizeB13, sizeN13]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeX13 (n : Nat) : bsize (x n) = 3 + 12*n + 10*n*n := by\n",
+          "  unfold x\n",
+          "  rw [fanSize13, sizeN13]\n",
+          "  simp [o, d, bsize]\n",
+          "  have h10n : n * (10 * n) = 10 * n * n := by\n"
+        ]
+      ],
+      [
+        979,
+        981,
+        [
+          "      n * (10 * n) = (n * 10) * n := (Nat.mul_assoc n 10 n).symm\n",
+          "      _ = (10 * n) * n := by rw [Nat.mul_comm n 10]\n",
+          "  have hn12 : n * 12 = 12 * n := Nat.mul_comm n 12\n",
+          "  rw [show 7 + 10*n + 5 = 12 + 10*n by omega, h10n, hn12]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeY13 (n : Nat) : bsize (y n) = 7 + 13*n + 5*n*n := by\n",
+          "  unfold y\n",
+          "  simp only [bsize]\n",
+          "  rw [sizeB13, sizeM13]\n",
+          "  omega\n",
+          "\n",
+          "theorem sizeFanM13 (n : Nat) :\n",
+          "    bsize (fan n (M n)) = 3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "  rw [fanSize13, sizeM13]\n",
+          "  simp [o, d, bsize]\n",
+          "  have h5n : n * (5 * n) = 5 * n * n := by\n",
+          "    calc\n",
+          "      n * (5 * n) = (n * 5) * n := (Nat.mul_assoc n 5 n).symm\n",
+          "      _ = (5 * n) * n := by rw [Nat.mul_comm n 5]\n",
+          "  have h5nn : n * (5 * n * n) = 5 * n * n * n := by\n",
+          "    calc\n",
+          "      n * (5 * n * n) = (n * (5 * n)) * n := (Nat.mul_assoc n (5*n) n).symm\n"
+        ]
+      ],
+      [
+        982,
+        983,
+        [
+          "  have h8n : n * (8 * n) = 8 * n * n := by\n"
+        ]
+      ],
+      [
+        985,
+        987,
+        [
+          "      _ = (8 * n) * n := by rw [Nat.mul_comm n 8]\n",
+          "  have hn8 : n * 8 = 8 * n := Nat.mul_comm n 8\n",
+          "  rw [show 3 + 8*n + 5*n*n + 5 = 8*n + 5*n*n + 8 by omega,\n",
+          "      Nat.mul_add, Nat.mul_add, h8n, h5nn, hn8]\n"
+        ]
+      ],
+      [
+        989,
+        990,
+        [
+          "theorem sizeFacts13 (n : Nat) :\n"
+        ]
+      ],
+      [
+        998,
+        1000,
+        [
+          "  exact ⟨sizeM013 n, sizeM13 n, sizeB13 n, sizeN13 n, sizeZ13 n,\n",
+          "    sizeX13 n, sizeY13 n, sizeFanM13 n⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan14": [
+    "Fan13",
+    [
+      [
+        895,
+        896,
+        [
+          "theorem fanSize14 {A : Type} (n : Nat) (a : T A) :\n"
+        ]
+      ],
+      [
+        905,
+        906,
+        [
+          "theorem sizeM014 (n : Nat) : bsize (M0 n) = 3 + 5*n := by\n"
+        ]
+      ],
+      [
+        907,
+        908,
+        [
+          "  rw [fanSize14]\n"
+        ]
+      ],
+      [
+        911,
+        912,
+        [
+          "theorem sizeB14 (n : Nat) : bsize (B n) = 3 + 5*n := by\n"
+        ]
+      ],
+      [
+        913,
+        914,
+        [
+          "  rw [fanSize14]\n"
+        ]
+      ],
+      [
+        917,
+        918,
+        [
+          "theorem sizeM14 (n : Nat) : bsize (M n) = 3 + 8*n + 5*n*n := by\n"
+        ]
+      ],
+      [
+        919,
+        920,
+        [
+          "  rw [fanSize14, sizeM014]\n"
+        ]
+      ],
+      [
+        929,
+        930,
+        [
+          "theorem sizeN14 (n : Nat) : bsize (N n) = 7 + 10*n := by\n"
+        ]
+      ],
+      [
+        932,
+        933,
+        [
+          "  rw [sizeB14, sizeM014]\n"
+        ]
+      ],
+      [
+        935,
+        936,
+        [
+          "theorem sizeZ14 (n : Nat) : bsize (z n) = 11 + 15*n := by\n"
+        ]
+      ],
+      [
+        938,
+        939,
+        [
+          "  rw [sizeB14, sizeN14]\n"
+        ]
+      ],
+      [
+        941,
+        942,
+        [
+          "theorem sizeX14 (n : Nat) : bsize (x n) = 3 + 12*n + 10*n*n := by\n"
+        ]
+      ],
+      [
+        943,
+        944,
+        [
+          "  rw [fanSize14, sizeN14]\n"
+        ]
+      ],
+      [
+        950,
+        951,
+        [
+          "  rw [show 7 + 10*n + 5 = 12 + 10*n by omega, Nat.mul_add, h10n, hn12]\n"
+        ]
+      ],
+      [
+        953,
+        954,
+        [
+          "theorem sizeY14 (n : Nat) : bsize (y n) = 7 + 13*n + 5*n*n := by\n"
+        ]
+      ],
+      [
+        956,
+        957,
+        [
+          "  rw [sizeB14, sizeM14]\n"
+        ]
+      ],
+      [
+        959,
+        960,
+        [
+          "theorem sizeFanM14 (n : Nat) :\n"
+        ]
+      ],
+      [
+        961,
+        962,
+        [
+          "  rw [fanSize14, sizeM14]\n"
+        ]
+      ],
+      [
+        980,
+        981,
+        [
+          "theorem sizeFacts14 (n : Nat) :\n"
+        ]
+      ],
+      [
+        989,
+        991,
+        [
+          "  exact ⟨sizeM014 n, sizeM14 n, sizeB14 n, sizeN14 n, sizeZ14 n,\n",
+          "    sizeX14 n, sizeY14 n, sizeFanM14 n⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan15": [
+    "Fan6",
+    [
+      [
+        789,
+        792,
+        [
+          "namespace FrontierResearch.PriceFanArith15\n"
+        ]
+      ],
+      [
+        793,
+        798,
+        [
+          "theorem peakArith (k n : Nat) (hk : 100*k ≤ n) (hn : 1 ≤ n) :\n",
+          "    k * (22 + 40*n + 15*n*n) ≤\n",
+          "      3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "  have hnn : n ≤ n*n := by\n",
+          "    have h := Nat.mul_le_mul_right n hn\n",
+          "    simpa using h\n",
+          "  have hbase : 1 ≤ n*n := by omega\n",
+          "  have h22 : 22 ≤ 22*(n*n) := by\n",
+          "    have h := Nat.mul_le_mul_left 22 hbase\n",
+          "    simpa using h\n",
+          "  have h40 : 40*n ≤ 40*(n*n) := Nat.mul_le_mul_left 40 hnn\n",
+          "  have h15 : 15*n*n = 15*(n*n) := Nat.mul_assoc 15 n n\n",
+          "  have hsum : 22 + 40*n + 15*n*n ≤ 100*n*n := by\n",
+          "    rw [h15, Nat.mul_assoc 100 n n]\n",
+          "    calc\n",
+          "      22 + 40*n + 15*(n*n) ≤\n",
+          "          22*(n*n) + 40*(n*n) + 15*(n*n) := by omega\n",
+          "      _ ≤ 100*(n*n) := by omega\n",
+          "  have hleft : k * (100*n*n) = (100*k)*(n*n) := by\n",
+          "    calc\n",
+          "      k * (100*n*n) = k * (100*(n*n)) := by rw [Nat.mul_assoc 100 n n]\n",
+          "      _ = (k*100)*(n*n) := (Nat.mul_assoc k 100 (n*n)).symm\n",
+          "      _ = (100*k)*(n*n) := by rw [Nat.mul_comm k 100]\n",
+          "  have hprod : k * (100*n*n) ≤ n*n*n := by\n",
+          "    calc\n",
+          "      k * (100*n*n) = (100*k)*(n*n) := hleft\n",
+          "      _ ≤ n*(n*n) := Nat.mul_le_mul_right (n*n) hk\n",
+          "      _ = n*n*n := (Nat.mul_assoc n n n).symm\n",
+          "  have hc5 : n*n*n ≤ 5*n*n*n := by\n",
+          "    have h1 : n*n ≤ 5*n*n := by\n",
+          "      have h := Nat.mul_le_mul_right (n*n) (show 1 ≤ 5 by omega)\n",
+          "      simpa using h\n",
+          "    exact Nat.mul_le_mul_right n h1\n",
+          "  have hcommon : n*n*n ≤ 3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "    exact hc5.trans (Nat.le_add_left (5*n*n*n) (3 + 8*n + 8*n*n))\n",
+          "  exact (Nat.mul_le_mul_left k hsum).trans (hprod.trans hcommon)\n"
+        ]
+      ],
+      [
+        799,
+        805,
+        [
+          "end FrontierResearch.PriceFanArith15\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan16": [
+    "Fan15",
+    [
+      [
+        789,
+        790,
+        [
+          "namespace FrontierResearch.PriceFanArith16\n"
+        ]
+      ],
+      [
+        822,
+        823,
+        [
+          "      calc\n",
+          "        n*n ≤ 5*(n*n) := by simpa using h\n",
+          "        _ = 5*n*n := (Nat.mul_assoc 5 n n).symm\n"
+        ]
+      ],
+      [
+        825,
+        827,
+        [
+          "    exact Nat.le_trans hc5 (Nat.le_add_left (5*n*n*n) (3 + 8*n + 8*n*n))\n",
+          "  exact Nat.le_trans (Nat.mul_le_mul_left k hsum) (Nat.le_trans hprod hcommon)\n"
+        ]
+      ],
+      [
+        828,
+        829,
+        [
+          "end FrontierResearch.PriceFanArith16\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan17": [
+    "Fan14",
+    [
+      [
+        993,
+        993,
+        [
+          "namespace FrontierResearch.PriceFan4\n",
+          "\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open AffineIterates\n",
+          "\n",
+          "theorem peakArith17 (k n : Nat) (hk : 100*k ≤ n) (hn : 1 ≤ n) :\n",
+          "    k * (22 + 40*n + 15*n*n) ≤\n",
+          "      3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "  have hnn : n ≤ n*n := by\n",
+          "    have h := Nat.mul_le_mul_right n hn\n",
+          "    simpa using h\n",
+          "  have hbase : 1 ≤ n*n := by omega\n",
+          "  have h22 : 22 ≤ 22*(n*n) := by\n",
+          "    have h := Nat.mul_le_mul_left 22 hbase\n",
+          "    simpa using h\n",
+          "  have h40 : 40*n ≤ 40*(n*n) := Nat.mul_le_mul_left 40 hnn\n",
+          "  have h15 : 15*n*n = 15*(n*n) := Nat.mul_assoc 15 n n\n",
+          "  have hsum : 22 + 40*n + 15*n*n ≤ 100*n*n := by\n",
+          "    rw [h15, Nat.mul_assoc 100 n n]\n",
+          "    calc\n",
+          "      22 + 40*n + 15*(n*n) ≤\n",
+          "          22*(n*n) + 40*(n*n) + 15*(n*n) := by omega\n",
+          "      _ ≤ 100*(n*n) := by omega\n",
+          "  have hleft : k * (100*n*n) = (100*k)*(n*n) := by\n",
+          "    calc\n",
+          "      k * (100*n*n) = k * (100*(n*n)) := by rw [Nat.mul_assoc 100 n n]\n",
+          "      _ = (k*100)*(n*n) := (Nat.mul_assoc k 100 (n*n)).symm\n",
+          "      _ = (100*k)*(n*n) := by rw [Nat.mul_comm k 100]\n",
+          "  have hprod : k * (100*n*n) ≤ n*n*n := by\n",
+          "    calc\n",
+          "      k * (100*n*n) = (100*k)*(n*n) := hleft\n",
+          "      _ ≤ n*(n*n) := Nat.mul_le_mul_right (n*n) hk\n",
+          "      _ = n*n*n := (Nat.mul_assoc n n n).symm\n",
+          "  have hc5 : n*n*n ≤ 5*n*n*n := by\n",
+          "    have h1 : n*n ≤ 5*n*n := by\n",
+          "      have h := Nat.mul_le_mul_right (n*n) (show 1 ≤ 5 by omega)\n",
+          "      calc\n",
+          "        n*n ≤ 5*(n*n) := by simpa using h\n",
+          "        _ = 5*n*n := (Nat.mul_assoc 5 n n).symm\n",
+          "    exact Nat.mul_le_mul_right n h1\n",
+          "  have hcommon : n*n*n ≤ 3 + 8*n + 8*n*n + 5*n*n*n := by\n",
+          "    exact Nat.le_trans hc5 (Nat.le_add_left (5*n*n*n) (3 + 8*n + 8*n*n))\n",
+          "  exact Nat.le_trans (Nat.mul_le_mul_left k hsum) (Nat.le_trans hprod hcommon)\n",
+          "\n",
+          "theorem peak17 (k : Nat) :\n",
+          "    ∃ z x y : Closed, Red z x ∧ Red z y ∧\n",
+          "      ∀ t, Red x t → Red y t →\n",
+          "        k * (bsize z + bsize x + bsize y + 1) ≤ bsize t := by\n",
+          "  let n : Nat := 100 * (k + 1)\n",
+          "  have hn : 1 ≤ n := by\n",
+          "    dsimp [n]\n",
+          "    omega\n",
+          "  have hk : 100*k ≤ n := by\n",
+          "    dsimp [n]\n",
+          "    omega\n",
+          "  refine ⟨z n, x n, y n, zToX n, zToY n, ?_⟩\n",
+          "  intro t hx hy\n",
+          "  rcases yCases hy with ht | ht\n",
+          "  · have hn0 : n ≠ 0 := by omega\n",
+          "    obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hn0\n",
+          "    have hxy : ¬ Red (x n) (y n) := by\n",
+          "      rw [hm]\n",
+          "      exact xNoY m\n",
+          "    exact (hxy (ht ▸ hx)).elim\n",
+          "  · subst t\n",
+          "    rw [sizeZ14, sizeX14, sizeY14, sizeFanM14]\n",
+          "    have hsumEq :\n",
+          "        (11 + 15*n + (3 + 12*n + 10*n*n) +\n",
+          "          (7 + 13*n + 5*n*n) + 1) =\n",
+          "          22 + 40*n + 15*n*n := by\n",
+          "      have h10 : 10*n*n = 10*(n*n) := Nat.mul_assoc 10 n n\n",
+          "      have h5 : 5*n*n = 5*(n*n) := Nat.mul_assoc 5 n n\n",
+          "      rw [h10, h5]\n",
+          "      omega\n",
+          "    rw [hsumEq]\n",
+          "    exact peakArith17 k n hk hn\n",
+          "\n",
+          "end FrontierResearch.PriceFan4\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan18": [
+    "Fan17",
+    [
+      [
+        997,
+        997,
+        [
+          "set_option maxRecDepth 10000\n"
+        ]
+      ],
+      [
+        998,
+        999,
+        [
+          "theorem nToM18 (n : Nat) : Red (N n) (M n) := by\n",
+          "  unfold N M B\n",
+          "  have h : Red ((lam (fan n (var none))) ·ₗ M0 n)\n",
+          "      (sub (plug (M0 n)) (fan n (var none))) :=\n",
+          "    Red.step (.root (.refl _) (.refl _)) .refl\n",
+          "  simpa only [N, B, fanSub, sub, plug] using h\n",
+          "\n",
+          "theorem zToX18 (n : Nat) : Red (z n) (x n) := by\n",
+          "  unfold z x N B\n",
+          "  have h : Red ((lam (fan n (var none))) ·ₗ N n)\n",
+          "      (sub (plug (N n)) (fan n (var none))) :=\n",
+          "    Red.step (.root (.refl _) (.refl _)) .refl\n",
+          "  simpa only [N, B, fanSub, sub, plug] using h\n",
+          "\n",
+          "theorem zToY18 (n : Nat) : Red (z n) (y n) := by\n",
+          "  unfold z y\n",
+          "  exact Red.app .refl (nToM18 n)\n",
+          "\n",
+          "theorem peakArith18 (k n : Nat) (hk : 100*k ≤ n) (hn : 1 ≤ n) :\n"
+        ]
+      ],
+      [
+        1037,
+        1038,
+        [
+          "theorem peak18 (k : Nat) :\n"
+        ]
+      ],
+      [
+        1048,
+        1049,
+        [
+          "  refine ⟨z n, x n, y n, zToX18 n, zToY18 n, ?_⟩\n"
+        ]
+      ],
+      [
+        1068,
+        1069,
+        [
+          "    exact peakArith18 k n hk hn\n"
+        ]
+      ]
+    ]
+  ],
+  "Fan19": [
+    "Fan18",
+    [
+      [
+        997,
+        997,
+        [
+          "local infixl:70 \" ·ₗ \" => T.app\n"
+        ]
+      ],
+      [
+        999,
+        1000,
+        [
+          "theorem nToM19 (n : Nat) : Red (N n) (M n) := by\n"
+        ]
+      ],
+      [
+        1006,
+        1007,
+        [
+          "theorem zToX19 (n : Nat) : Red (z n) (x n) := by\n"
+        ]
+      ],
+      [
+        1013,
+        1014,
+        [
+          "theorem zToY19 (n : Nat) : Red (z n) (y n) := by\n"
+        ]
+      ],
+      [
+        1015,
+        1016,
+        [
+          "  exact Red.app .refl (nToM19 n)\n"
+        ]
+      ],
+      [
+        1017,
+        1018,
+        [
+          "theorem peakArith19 (k n : Nat) (hk : 100*k ≤ n) (hn : 1 ≤ n) :\n"
+        ]
+      ],
+      [
+        1056,
+        1057,
+        [
+          "theorem peak19 (k : Nat) :\n"
+        ]
+      ],
+      [
+        1067,
+        1068,
+        [
+          "  refine ⟨z n, x n, y n, zToX19 n, zToY19 n, ?_⟩\n"
+        ]
+      ],
+      [
+        1084,
+        1085,
+        [
+          "      have h15 : 15*n*n = 15*(n*n) := Nat.mul_assoc 15 n n\n",
+          "      rw [h10, h5, h15]\n"
+        ]
+      ],
+      [
+        1087,
+        1088,
+        [
+          "    exact peakArith19 k n hk hn\n"
+        ]
+      ]
+    ]
+  ]
+}

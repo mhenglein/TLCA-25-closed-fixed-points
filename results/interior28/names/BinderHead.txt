@@ -1,0 +1,65 @@
+'FrontierResearch.P28Names.uniqueZero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.omegaPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.rigidParam' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:119:11: error: don't know how to synthesize implicit argument `A`
+  @Red ?m.78 (sub (fun x => closedIn a) (behavior F)) (closedIn u.lam)
+context:
+a F : Closed
+h : Fixed F a
+t : T (Option Empty)
+a0 : Red a t.lam
+u : T (Option Empty)
+right✝ : Red t u
+l : Red (F ·ₗ a) u.lam
+r : Red t.lam u.lam
+⊢ Type
+<stdin>:119:57: error: don't know how to synthesize implicit argument `A`
+  @closedIn ?m.78 u.lam
+context:
+a F : Closed
+h : Fixed F a
+t : T (Option Empty)
+a0 : Red a t.lam
+u : T (Option Empty)
+right✝ : Red t u
+l : Red (F ·ₗ a) u.lam
+r : Red t.lam u.lam
+⊢ Type
+<stdin>:119:16: error: don't know how to synthesize implicit argument `B`
+  @sub Unit ?m.78 (fun x => closedIn a) (behavior F)
+context:
+a F : Closed
+h : Fixed F a
+t : T (Option Empty)
+a0 : Red a t.lam
+u : T (Option Empty)
+right✝ : Red t u
+l : Red (F ·ₗ a) u.lam
+r : Red t.lam u.lam
+⊢ Type
+<stdin>:119:30: error: don't know how to synthesize implicit argument `A`
+  @closedIn ?m.78 a
+context:
+a F : Closed
+h : Fixed F a
+t : T (Option Empty)
+a0 : Red a t.lam
+u : T (Option Empty)
+right✝ : Red t u
+l : Red (F ·ₗ a) u.lam
+r : Red t.lam u.lam
+x✝ : Unit
+⊢ Type
+<stdin>:115:30: error: unsolved goals
+a F : Closed
+h : Fixed F a
+t : T (Option Empty)
+a0 : Red a t.lam
+u : T (Option Empty)
+right✝ : Red t u
+l : Red (F ·ₗ a) u.lam
+r : Red t.lam u.lam
+⊢ Beta F ident ∨ other F
+'FrontierResearch.P28Names.either' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Names.excludes' depends on axioms: [propext, Quot.sound]

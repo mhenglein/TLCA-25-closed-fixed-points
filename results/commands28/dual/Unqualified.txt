@@ -1,0 +1,33 @@
+<stdin>:13:14: error: Function expected at
+  box
+but this term has type
+  Template
+
+Note: Expected a function because this term is being applied to the argument
+  a
+<stdin>:13:36: error: Function expected at
+  box
+but this term has type
+  Template
+
+Note: Expected a function because this term is being applied to the argument
+  b
+<stdin>:14:21: error: unsolved goals
+a b x y R : Closed
+l : Red sorry R
+r : Red sorry R
+⊢ Smaller x y R
+<stdin>:20:14: error: Function expected at
+  box
+but this term has type
+  Template
+
+Note: Expected a function because this term is being applied to the argument
+  a
+<stdin>:20:36: error: Function expected at
+  box
+but this term has type
+  Template
+
+Note: Expected a function because this term is being applied to the argument
+  b

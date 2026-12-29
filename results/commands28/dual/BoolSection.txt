@@ -1,0 +1,3 @@
+'TLCA25DiagCollapse.diagonal_unique' depends on axioms: [propext]
+'TLCA25DiagCollapse.rowA_fixes_B' does not depend on any axioms
+'TLCA25DiagCollapse.sel_law' does not depend on any axioms

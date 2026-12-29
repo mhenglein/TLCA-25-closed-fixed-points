@@ -1,0 +1,582 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Gate.allPredicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.judgeOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.judgeRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.examine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.peelOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.exactMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.allSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.Spin.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.offInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.sameRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.switchRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.leftLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.examinePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.returnToCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.injectOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.oneTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.fixedTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exactKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.allCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.noD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.tupleOutcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.stationaryTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.earlyReset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W27.diagonalResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.PrivateTwoLists.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PrivateTwoLists.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PrivateTwoLists.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W28.stampSmaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.lateFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.regularSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.delayedSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.loopSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.regularCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.delayedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.peelShown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.lateVsRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.smallerTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W28.notCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.secondEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.RawCodes.iterateWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.RawCodes.allPrograms_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.RawCodes.allPrograms_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.RawCodes.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.firstOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.callEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.emits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.hit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W28.Generator.coversInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.exactRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W28.Generator.exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@emits : ∀ [cfg : Config] (w : Closed), @Eq (T Empty) (@core Empty cfg) (anchorOf (send w)) → @Emits cfg (send w)
+@exactRead : ∀ {w : Closed} [cfg : Config],
+  @Eq (T Empty) (@core Empty cfg) (anchorOf (send w)) →
+    Whole w →
+      ∀ (U V : Closed),
+        Iff (@Beta Empty (@T.app Empty (feedback (send w)) U) (@T.app Empty (feedback (send w)) V))
+          (Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+            (And (@Seen cfg U) (@Seen cfg V)))
+@assemble : ∀ {w : Closed} [cfg : Config] {E D : Closed},
+  @Eq (T Empty) (@core Empty cfg) (anchorOf (send w)) →
+    Whole w → @DataOK cfg (Loom.raw E) D → @Separation cfg E D (send w)
+exist : @Exists Config fun b =>
+  @Exists Closed fun E => @Exists Closed fun D => @Exists Closed fun Q => @Separation b E D Q
+@Emits : [cfg : Config] → Closed → Prop
+anchorOf : Closed → Closed
+@core : {A : Type} → [cfg : Config] → T A
+@secondEscape : ∀ [cfg : Config] {Q : Closed} (c : Stages.Data),
+  @Eq (T Empty) (@core Empty cfg) (anchorOf Q) →
+    @Emits cfg Q → @Escape cfg c (feedback Q) (fun x => False) (@secondFamily cfg c (feedback Q))
+theorem FrontierResearch.W28.Generator.emits : ∀ [cfg : Config] (w : Closed),
+  @Eq (T Empty) (@core Empty cfg) (anchorOf (send w)) → @Emits cfg (send w) :=
+fun [cfg : Config] w a n =>
+  @Exists.intro Closed
+    (fun g =>
+      @Exists Stages.Data fun e =>
+        @Exists Closed fun b =>
+          @Exists Closed fun s =>
+            @Exists Closed fun y =>
+              And (@WeakHead.Path Empty (send w) g)
+                (@WeakHead.Head Empty (@T.app Empty g n) (@path cfg Empty e b s (@Factor.I Empty) y)))
+    (active w (send w))
+    (@Exists.intro Stages.Data
+      (fun e =>
+        @Exists Closed fun b =>
+          @Exists Closed fun s =>
+            @Exists Closed fun y =>
+              And (@WeakHead.Path Empty (send w) (active w (send w)))
+                (@WeakHead.Head Empty (@T.app Empty (active w (send w)) n) (@path cfg Empty e b s (@Factor.I Empty) y)))
+      (Loom.raw (@Injective.fst Empty (@T.app Empty w n)))
+      (@Exists.intro Closed
+        (fun b =>
+          @Exists Closed fun s =>
+            @Exists Closed fun y =>
+              And (@WeakHead.Path Empty (send w) (active w (send w)))
+                (@WeakHead.Head Empty (@T.app Empty (active w (send w)) n)
+                  (@path cfg Empty (Loom.raw (@Injective.fst Empty (@T.app Empty w n))) b s (@Factor.I Empty) y)))
+        (@Injective.fst Empty (@Injective.snd Empty (@T.app Empty w n)))
+        (@Exists.intro Closed
+          (fun s =>
+            @Exists Closed fun y =>
+              And (@WeakHead.Path Empty (send w) (active w (send w)))
+                (@WeakHead.Head Empty (@T.app Empty (active w (send w)) n)
+                  (@path cfg Empty (Loom.raw (@Injective.fst Empty (@T.app Empty w n)))
+                    (@Injective.fst Empty (@Injective.snd Empty (@T.app Empty w n))) s (@Factor.I Empty) y)))
+          (@Injective.fst Empty (@Injective.snd Empty (@Injective.snd Empty (@T.app Empty w n))))
+          (@Exists.intro Closed
+            (fun y =>
+              And (@WeakHead.Path Empty (send w) (active w (send w)))
+                (@WeakHead.Head Empty (@T.app Empty (active w (send w)) n)
+                  (@path cfg Empty (Loom.raw (@Injective.fst Empty (@T.app Empty w n)))
+                    (@Injective.fst Empty (@Injective.snd Empty (@T.app Empty w n)))
+                    (@Injective.fst Empty (@Injective.snd Empty (@Injective.snd Empty (@T.app Empty w n))))
+                    (@Factor.I Empty) y)))
+            (@Injective.snd Empty (@Injective.snd Empty (@Injective.snd Empty (@T.app Empty w n))))
+            (@And.intro (@WeakHead.Path Empty (send w) (active w (send w)))
+              (@WeakHead.Head Empty (@T.app Empty (active w (send w)) n)
+                (@path cfg Empty (Loom.raw (@Injective.fst Empty (@T.app Empty w n)))
+                  (@Injective.fst Empty (@Injective.snd Empty (@T.app Empty w n)))
+                  (@Injective.fst Empty (@Injective.snd Empty (@Injective.snd Empty (@T.app Empty w n))))
+                  (@Factor.I Empty)
+                  (@Injective.snd Empty (@Injective.snd Empty (@Injective.snd Empty (@T.app Empty w n))))))
+              (@WeakHead.Path.step Empty (send w) (active w (send w)) (active w (send w)) (firstOnce w)
+                (@WeakHead.Path.refl Empty (active w (send w))))
+              (@run cfg (send w) w n a))))))
+theorem FrontierResearch.W28.Generator.exactRead : ∀ {w : Closed} [cfg : Config],
+  @Eq (T Empty) (@core Empty cfg) (anchorOf (send w)) →
+    Whole w →
+      ∀ (U V : Closed),
+        Iff (@Beta Empty (@T.app Empty (feedback (send w)) U) (@T.app Empty (feedback (send w)) V))
+          (Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+            (And (@Seen cfg U) (@Seen cfg V))) :=
+fun {w} [cfg : Config] a h U V =>
+  @Iff.intro (@Beta Empty (@T.app Empty (feedback (send w)) U) (@T.app Empty (feedback (send w)) V))
+    (Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+      (And (@Seen cfg U) (@Seen cfg V)))
+    (fun e =>
+      have d :=
+        @Beta.trans Empty
+          (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+          (@T.app Empty (feedback (send w)) U)
+          (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+          (@Beta.symm Empty (@T.app Empty (feedback (send w)) U)
+            (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+            (@Par.sound Empty (@T.app Empty (feedback (send w)) U)
+              (@T.app Empty (@o Empty)
+                (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+              (@WeakHead.Head.par Empty (@T.app Empty (feedback (send w)) U)
+                (@T.app Empty (@o Empty)
+                  (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+                (evaluate (send w) U))))
+          (@Beta.trans Empty (@T.app Empty (feedback (send w)) U) (@T.app Empty (feedback (send w)) V)
+            (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+            e
+            (@Par.sound Empty (@T.app Empty (feedback (send w)) V)
+              (@T.app Empty (@o Empty)
+                (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+              (@WeakHead.Head.par Empty (@T.app Empty (feedback (send w)) V)
+                (@T.app Empty (@o Empty)
+                  (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+                (evaluate (send w) V))));
+      @Exists.casesOn (T Empty)
+        (fun p =>
+          And
+            (@Red Empty
+              (@T.app Empty (@o Empty)
+                (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+              p)
+            (@Red Empty
+              (@T.app Empty (@o Empty)
+                (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+              p))
+        (fun x =>
+          Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+            (And (@Seen cfg U) (@Seen cfg V)))
+        (@Iff.mp
+          (@Beta Empty
+            (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+            (@T.app Empty (@o Empty)
+              (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty)))))
+          (@Exists (T Empty) fun p =>
+            And
+              (@Red Empty
+                (@T.app Empty (@o Empty)
+                  (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+                p)
+              (@Red Empty
+                (@T.app Empty (@o Empty)
+                  (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+                p))
+          (@churchRosser Empty
+            (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+            (@T.app Empty (@o Empty)
+              (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty)))))
+          d)
+        fun w_1 h_1 =>
+        @And.casesOn
+          (@Red Empty
+            (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+            w_1)
+          (@Red Empty
+            (@T.app Empty (@o Empty) (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+            w_1)
+          (fun x =>
+            Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+              (And (@Seen cfg U) (@Seen cfg V)))
+          h_1 fun l g =>
+          @Exists.casesOn (T Empty)
+            (fun t =>
+              And (@Eq Closed w_1 (@T.app Empty (@o Empty) t))
+                (@Red Empty (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))) t))
+            (fun x =>
+              Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                (And (@Seen cfg U) (@Seen cfg V)))
+            (@oOne w_1 (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))) l)
+            fun w_2 h_2 =>
+            @And.casesOn (@Eq Closed w_1 (@T.app Empty (@o Empty) w_2))
+              (@Red Empty (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))) w_2)
+              (fun x =>
+                Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                  (And (@Seen cfg U) (@Seen cfg V)))
+              h_2 fun left u =>
+              @Eq.ndrec Closed (@T.app Empty (@o Empty) w_2)
+                (fun w_3 =>
+                  @Red Empty
+                      (@T.app Empty (@o Empty)
+                        (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty U (@Factor.I Empty))))
+                      w_3 →
+                    @Red Empty
+                        (@T.app Empty (@o Empty)
+                          (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))))
+                        w_3 →
+                      Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                        (And (@Seen cfg U) (@Seen cfg V)))
+                (fun l g =>
+                  @Exists.casesOn (T Empty)
+                    (fun t =>
+                      And (@Eq Closed (@T.app Empty (@o Empty) w_2) (@T.app Empty (@o Empty) t))
+                        (@Red Empty (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty)))
+                          t))
+                    (fun x =>
+                      Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                        (And (@Seen cfg U) (@Seen cfg V)))
+                    (@oOne (@T.app Empty (@o Empty) w_2)
+                      (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty))) g)
+                    fun w_3 h_3 =>
+                    @And.casesOn (@Eq Closed (@T.app Empty (@o Empty) w_2) (@T.app Empty (@o Empty) w_3))
+                      (@Red Empty (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty)))
+                        w_3)
+                      (fun x =>
+                        Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                          (And (@Seen cfg U) (@Seen cfg V)))
+                      h_3 fun b v =>
+                      @Eq.casesOn (T Empty) w_2
+                        (fun a t =>
+                          @Eq (T Empty) w_3 a →
+                            @HEq (@Eq (T Empty) w_2 w_3)
+                                (@And.right (@Eq (T Empty) (@o Empty) (@o Empty)) (@Eq (T Empty) w_2 w_3)
+                                  (@T.app.inj Empty (@o Empty) w_2 (@o Empty) w_3 b))
+                                (@Eq (T Empty) w_2 a) t →
+                              Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                                (And (@Seen cfg U) (@Seen cfg V)))
+                        w_3
+                        (@And.right (@Eq (T Empty) (@o Empty) (@o Empty)) (@Eq (T Empty) w_2 w_3)
+                          (@T.app.inj Empty (@o Empty) w_2 (@o Empty) w_3 b))
+                        (fun h_4 =>
+                          @Eq.ndrec (T Empty) w_2
+                            (fun w_4 =>
+                              @Eq Closed (@T.app Empty (@o Empty) w_2) (@T.app Empty (@o Empty) w_4) →
+                                @Red Empty
+                                    (@FixedTraces.Shell.L Empty (keyList (send w)) (@T.app Empty V (@Factor.I Empty)))
+                                    w_4 →
+                                  ∀ (x : @Eq (T Empty) w_2 w_4),
+                                    @HEq (@Eq (T Empty) w_2 w_4) x (@Eq (T Empty) w_2 w_2) (@Eq.refl (T Empty) w_2) →
+                                      Or
+                                        (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                          (@T.app Empty V (@Factor.I Empty)))
+                                        (And (@Seen cfg U) (@Seen cfg V)))
+                            (fun b v x h_5 =>
+                              @Exists.casesOn Closed
+                                (fun t =>
+                                  @Exists (T Empty) fun v =>
+                                    And
+                                      (Or (@Eq Closed t (@T.app Empty V (@Factor.I Empty)))
+                                        (@FixedTraces.Select.Literal Empty (keyList (send w)) t))
+                                      (And (@Red Empty (@T.app Empty U (@Factor.I Empty)) v)
+                                        (And (@Red Empty t v)
+                                          (@LT.lt Nat instLTNat (@Recurrence.nodes Empty v)
+                                            (@Recurrence.nodes Empty w_2)))))
+                                (fun x =>
+                                  Or (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+                                    (And (@Seen cfg U) (@Seen cfg V)))
+                                (PrivateTwoLists.closedTwoListLook (keyList (send w)) (keyList (send w))
+                                  (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)) w_2 u v)
+                                fun t h_6 =>
+                                @Exists.casesOn (T Empty)
+                                  (fun v =>
+                                    And
+                                      (Or (@Eq Closed t (@T.app Empty V (@Factor.I Empty)))
+                                        (@FixedTraces.Select.Literal Empty (keyList (send w)) t))
+                                      (And (@Red Empty (@T.app Empty U (@Factor.I Empty)) v)
+                                        (And (@Red Empty t v)
+                                          (@LT.lt Nat instLTNat (@Recurrence.nodes Empty v)
+                                            (@Recurrence.nodes Empty w_2)))))
+                                  (fun x =>
+                                    Or
+                                      (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                        (@T.app Empty V (@Factor.I Empty)))
+                                      (And (@Seen cfg U) (@Seen cfg V)))
+                                  h_6 fun w_4 h_7 =>
+                                  @And.casesOn
+                                    (Or (@Eq Closed t (@T.app Empty V (@Factor.I Empty)))
+                                      (@FixedTraces.Select.Literal Empty (keyList (send w)) t))
+                                    (And (@Red Empty (@T.app Empty U (@Factor.I Empty)) w_4)
+                                      (And (@Red Empty t w_4)
+                                        (@LT.lt Nat instLTNat (@Recurrence.nodes Empty w_4)
+                                          (@Recurrence.nodes Empty w_2))))
+                                    (fun x =>
+                                      Or
+                                        (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                          (@T.app Empty V (@Factor.I Empty)))
+                                        (And (@Seen cfg U) (@Seen cfg V)))
+                                    h_7 fun j right =>
+                                    @And.casesOn (@Red Empty (@T.app Empty U (@Factor.I Empty)) w_4)
+                                      (And (@Red Empty t w_4)
+                                        (@LT.lt Nat instLTNat (@Recurrence.nodes Empty w_4)
+                                          (@Recurrence.nodes Empty w_2)))
+                                      (fun x =>
+                                        Or
+                                          (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                            (@T.app Empty V (@Factor.I Empty)))
+                                          (And (@Seen cfg U) (@Seen cfg V)))
+                                      right fun r right =>
+                                      @And.casesOn (@Red Empty t w_4)
+                                        (@LT.lt Nat instLTNat (@Recurrence.nodes Empty w_4)
+                                          (@Recurrence.nodes Empty w_2))
+                                        (fun x =>
+                                          Or
+                                            (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                              (@T.app Empty V (@Factor.I Empty)))
+                                            (And (@Seen cfg U) (@Seen cfg V)))
+                                        right fun p right =>
+                                        @Or.casesOn (@Eq Closed t (@T.app Empty V (@Factor.I Empty)))
+                                          (@FixedTraces.Select.Literal Empty (keyList (send w)) t)
+                                          (fun x =>
+                                            Or
+                                              (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                                (@T.app Empty V (@Factor.I Empty)))
+                                              (And (@Seen cfg U) (@Seen cfg V)))
+                                          j
+                                          (fun h =>
+                                            @Eq.ndrec Closed (@T.app Empty V (@Factor.I Empty))
+                                              (fun t =>
+                                                @Red Empty t w_4 →
+                                                  Or
+                                                    (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                                      (@T.app Empty V (@Factor.I Empty)))
+                                                    (And (@Seen cfg U) (@Seen cfg V)))
+                                              (fun p =>
+                                                @Or.inl
+                                                  (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                                    (@T.app Empty V (@Factor.I Empty)))
+                                                  (And (@Seen cfg U) (@Seen cfg V))
+                                                  (@Beta.trans Empty (@T.app Empty U (@Factor.I Empty)) w_4
+                                                    (@T.app Empty V (@Factor.I Empty))
+                                                    (@Red.sound Empty (@T.app Empty U (@Factor.I Empty)) w_4 r)
+                                                    (@Beta.symm Empty (@T.app Empty V (@Factor.I Empty)) w_4
+                                                      (@Red.sound Empty (@T.app Empty V (@Factor.I Empty)) w_4 p))))
+                                              t (@Eq.symm Closed t (@T.app Empty V (@Factor.I Empty)) h) p)
+                                          fun b =>
+                                          @Exists.casesOn (T Empty)
+                                            (fun k => @Eq Closed t (@T.app Empty (keyList (send w)).e k))
+                                            (fun x =>
+                                              Or
+                                                (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                                  (@T.app Empty V (@Factor.I Empty)))
+                                                (And (@Seen cfg U) (@Seen cfg V)))
+                                            (@literalArg (keyList (send w)) t b) fun w_5 h_8 =>
+                                            @Eq.ndrec Closed (@T.app Empty (keyList (send w)).e w_5)
+                                              (fun t =>
+                                                @Red Empty t w_4 →
+                                                  @FixedTraces.Select.Literal Empty (keyList (send w)) t →
+                                                    Or
+                                                      (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                                        (@T.app Empty V (@Factor.I Empty)))
+                                                      (And (@Seen cfg U) (@Seen cfg V)))
+                                              (fun p b =>
+                                                have w₁ :=
+                                                  @printed w cfg U w_5 a
+                                                    (@Beta.trans Empty (@T.app Empty U (@Factor.I Empty)) w_4
+                                                      (@T.app Empty (send w) w_5)
+                                                      (@Red.sound Empty (@T.app Empty U (@Factor.I Empty)) w_4 r)
+                                                      (@Beta.symm Empty (@T.app Empty (keyList (send w)).e w_5) w_4
+                                                        (@Red.sound Empty (@T.app Empty (keyList (send w)).e w_5) w_4
+                                                          p)));
+                                                @Or.inr
+                                                  (@Beta Empty (@T.app Empty U (@Factor.I Empty))
+                                                    (@T.app Empty V (@Factor.I Empty)))
+                                                  (And (@Seen cfg U) (@Seen cfg V))
+                                                  (@And.intro (@Seen cfg U) (@Seen cfg V) w₁
+                                                    (@Iff.mp
+                                                      (@Beta Empty (@T.app Empty (feedback (send w)) V)
+                                                        (@core Empty cfg))
+                                                      (@Seen cfg V) (@readTest w cfg a h V)
+                                                      (@Beta.trans Empty (@T.app Empty (feedback (send w)) V)
+                                                        (@T.app Empty (feedback (send w)) U) (@core Empty cfg)
+                                                        (@Beta.symm Empty (@T.app Empty (feedback (send w)) U)
+                                                          (@T.app Empty (feedback (send w)) V) e)
+                                                        (@Iff.mpr
+                                                          (@Beta Empty (@T.app Empty (feedback (send w)) U)
+                                                            (@core Empty cfg))
+                                                          (@Seen cfg U) (@readTest w cfg a h U) w₁)))))
+                                              t (@Eq.symm Closed t (@T.app Empty (keyList (send w)).e w_5) h_8) p b)
+                            w_3 (@Eq.symm (T Empty) w_3 w_2 h_4) b v
+                            (@And.right (@Eq (T Empty) (@o Empty) (@o Empty)) (@Eq (T Empty) w_2 w_3)
+                              (@T.app.inj Empty (@o Empty) w_2 (@o Empty) w_3 b)))
+                        (@Eq.refl (T Empty) w_3)
+                        (@HEq.refl (@Eq (T Empty) w_2 w_3)
+                          (@And.right (@Eq (T Empty) (@o Empty) (@o Empty)) (@Eq (T Empty) w_2 w_3)
+                            (@T.app.inj Empty (@o Empty) w_2 (@o Empty) w_3 b))))
+                w_1 (@Eq.symm Closed w_1 (@T.app Empty (@o Empty) w_2) left) l g)
+    fun a_1 =>
+    @Or.casesOn (@Beta Empty (@T.app Empty U (@Factor.I Empty)) (@T.app Empty V (@Factor.I Empty)))
+      (And (@Seen cfg U) (@Seen cfg V))
+      (fun x => @Beta Empty (@T.app Empty (feedback (send w)) U) (@T.app Empty (feedback (send w)) V)) a_1
+      (fun e =>
+        @Beta.trans Empty (@T.app Empty (feedback (send w)) U)
+          (@T.app Empty (@o Empty)
+            (@T.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty U (@Factor.I Empty))))
+          (@T.app Empty (feedback (send w)) V) (asShell (send w) U)
+          (@Beta.trans Empty
+            (@T.app Empty (@o Empty)
+              (@T.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty U (@Factor.I Empty))))
+            (@T.app Empty (@o Empty)
+              (@T.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty V (@Factor.I Empty))))
+            (@T.app Empty (feedback (send w)) V)
+            (@Beta.app Empty (@o Empty)
+              (@T.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty U (@Factor.I Empty))) (@o Empty)
+              (@T.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty V (@Factor.I Empty)))
+              (@Beta.refl Empty (@o Empty))
+              (@Beta.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty U (@Factor.I Empty))
+                (Stages.classifier (keyList (send w))) (@T.app Empty V (@Factor.I Empty))
+                (@Beta.refl Empty (Stages.classifier (keyList (send w)))) e))
+            (@Beta.symm Empty (@T.app Empty (feedback (send w)) V)
+              (@T.app Empty (@o Empty)
+                (@T.app Empty (Stages.classifier (keyList (send w))) (@T.app Empty V (@Factor.I Empty))))
+              (asShell (send w) V))))
+      fun h_1 =>
+      @And.casesOn (@Seen cfg U) (@Seen cfg V)
+        (fun x => @Beta Empty (@T.app Empty (feedback (send w)) U) (@T.app Empty (feedback (send w)) V)) h_1 fun u v =>
+        @Beta.trans Empty (@T.app Empty (feedback (send w)) U) (@core Empty cfg) (@T.app Empty (feedback (send w)) V)
+          (@Iff.mpr (@Beta Empty (@T.app Empty (feedback (send w)) U) (@core Empty cfg)) (@Seen cfg U)
+            (@readTest w cfg a h U) u)
+          (@Beta.symm Empty (@T.app Empty (feedback (send w)) V) (@core Empty cfg)
+            (@Iff.mpr (@Beta Empty (@T.app Empty (feedback (send w)) V) (@core Empty cfg)) (@Seen cfg V)
+              (@readTest w cfg a h V) v))
+theorem FrontierResearch.W28.Generator.exist : @Exists Config fun b =>
+  @Exists Closed fun E => @Exists Closed fun D => @Exists Closed fun Q => @Separation b E D Q :=
+@Exists.casesOn Closed
+  (fun w =>
+    ∀ (E q s x : Closed),
+      @Exists Nat fun k =>
+        @Beta Empty (@T.app Empty w (Loom.num k))
+          (@Injective.box Empty E (@Injective.box Empty q (@Injective.box Empty s x))))
+  (fun x =>
+    @Exists Config fun b => @Exists Closed fun E => @Exists Closed fun D => @Exists Closed fun Q => @Separation b E D Q)
+  RawCodes.covers fun w h =>
+  @Exists.casesOn Closed
+    (fun E =>
+      Conclusion.Spectrum (fun i => @act { base := anchorOf (send w) } i (@Loom.rows { base := anchorOf (send w) } E i))
+        (@Loom.high { base := anchorOf (send w) } (Loom.raw E)) (@Loom.memory { base := anchorOf (send w) } E))
+    (fun x =>
+      @Exists Config fun b =>
+        @Exists Closed fun E => @Exists Closed fun D => @Exists Closed fun Q => @Separation b E D Q)
+    (@Conclusion.closedProbes { base := anchorOf (send w) }) fun E v =>
+    have ok :=
+      @id (@DataOK { base := anchorOf (send w) } (Loom.raw E) (@Loom.memory { base := anchorOf (send w) } E))
+        (@Eq.mpr
+          (Conclusion.Spectrum
+            (fun i => @act { base := anchorOf (send w) } i (@Loom.atData { base := anchorOf (send w) } (Loom.raw E) i))
+            (@Switch.switch Empty { base := anchorOf (send w) } (Loom.raw E)
+              (@core Empty { base := anchorOf (send w) }))
+            (@Loom.memory { base := anchorOf (send w) } E))
+          (Conclusion.Spectrum
+            (fun i => @act { base := anchorOf (send w) } i (@Loom.atData { base := anchorOf (send w) } (Loom.raw E) i))
+            (@Loom.high { base := anchorOf (send w) } (Loom.raw E)) (@Loom.memory { base := anchorOf (send w) } E))
+          (@id
+            (@Eq Prop
+              (Conclusion.Spectrum
+                (fun i =>
+                  @act { base := anchorOf (send w) } i (@Loom.atData { base := anchorOf (send w) } (Loom.raw E) i))
+                (@Switch.switch Empty { base := anchorOf (send w) } (Loom.raw E)
+                  (@core Empty { base := anchorOf (send w) }))
+                (@Loom.memory { base := anchorOf (send w) } E))
+              (Conclusion.Spectrum
+                (fun i =>
+                  @act { base := anchorOf (send w) } i (@Loom.atData { base := anchorOf (send w) } (Loom.raw E) i))
+                (@Loom.high { base := anchorOf (send w) } (Loom.raw E)) (@Loom.memory { base := anchorOf (send w) } E)))
+            (@congrArg (T Empty) Prop
+              (@Switch.switch Empty { base := anchorOf (send w) } (Loom.raw E)
+                (@core Empty { base := anchorOf (send w) }))
+              (@Loom.high { base := anchorOf (send w) } (Loom.raw E))
+              (fun _a =>
+                Conclusion.Spectrum
+                  (fun i =>
+                    @act { base := anchorOf (send w) } i (@Loom.atData { base := anchorOf (send w) } (Loom.raw E) i))
+                  _a (@Loom.memory { base := anchorOf (send w) } E))
+              (@Switch.initial { base := anchorOf (send w) } (Loom.raw E))))
+          v);
+    @Exists.intro Config
+      (fun b => @Exists Closed fun E => @Exists Closed fun D => @Exists Closed fun Q => @Separation b E D Q)
+      (@inferInstance Config { base := anchorOf (send w) })
+      (@Exists.intro Closed
+        (fun E =>
+          @Exists Closed fun D =>
+            @Exists Closed fun Q => @Separation (@inferInstance Config { base := anchorOf (send w) }) E D Q)
+        E
+        (@Exists.intro Closed
+          (fun D => @Exists Closed fun Q => @Separation (@inferInstance Config { base := anchorOf (send w) }) E D Q)
+          (@Loom.memory { base := anchorOf (send w) } E)
+          (@Exists.intro Closed
+            (fun Q =>
+              @Separation (@inferInstance Config { base := anchorOf (send w) }) E
+                (@Loom.memory { base := anchorOf (send w) } E) Q)
+            (send w)
+            (@assemble w { base := anchorOf (send w) } E (@Loom.memory { base := anchorOf (send w) } E)
+              (@own { base := anchorOf (send w) }) h ok))))

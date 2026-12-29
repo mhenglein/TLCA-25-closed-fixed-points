@@ -1,0 +1,11 @@
+<stdin>:137:20: error: unsolved goals
+A B : Type
+s : Closed → A → T B
+j : Empty → B
+loc : ∀ (a : A), (∀ (x : Closed), s x a = s Z a) ∨ ∀ (x : Closed), s x a = ren j x
+l r : T A
+h : sub (s Z) (l ·ₗ r) = mark 0
+x : Closed
+a : A
+p : ∀ (x : Closed), s x a = ren j x
+⊢ sz (mark 0) ≤ sz (mark 0)

@@ -1,0 +1,1 @@
+'FrontierResearch.P28Paint.origin' depends on axioms: [propext]

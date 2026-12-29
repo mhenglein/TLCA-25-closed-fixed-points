@@ -1,0 +1,20 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+<stdin>:492:15: error: Application type mismatch: The argument
+  Eq.symm (app.inj h).left
+has type
+  d = w✝¹
+but is expected to have type
+  w✝¹ = d
+in the application
+  notD u (Eq.symm (app.inj h).left)
+<stdin>:503:4: error: Alternative `pending` is not needed
+<stdin>:504:4: error: Alternative `visible` is not needed
+<stdin>:535:10: error: Dependent elimination failed: Failed to solve equation
+  ren some N✝ = var (some a)
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, sorryAx, Quot.sound]

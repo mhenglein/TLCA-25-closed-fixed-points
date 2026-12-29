@@ -1,0 +1,107 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, Quot.sound]
+<stdin>:1869:22: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.63 = ?m.63
+but is expected to have type
+  output a
+      (match
+        exam false (syntaxOf (selfRun a)) (syntaxOf (Interpret.term n))
+          (match t with
+          | D.z => D.z
+          | a.p b => a),
+        match
+          exam true (syntaxOf (selfRun a)) (syntaxOf (Interpret.term n))
+            (match t with
+            | D.z => D.z
+            | a.p b => b),
+          n.p D.z, D.z with
+        | D.z, a, x => a
+        | a.p b, x, b_1 => b_1,
+        D.z with
+      | D.z, a, x => a
+      | a.p b, x, b_1 => b_1) =
+    memory (selfRun a)
+in the application
+  Or.inl rfl
+<stdin>:1872:24: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.102 = ?m.102
+but is expected to have type
+  output a
+      (match
+        exam false (syntaxOf (selfRun a)) (syntaxOf (Interpret.term n))
+          (match t with
+          | D.z => D.z
+          | a.p b => a),
+        match
+          exam true (syntaxOf (selfRun a)) (syntaxOf (Interpret.term n))
+            (match t with
+            | D.z => D.z
+            | a.p b => b),
+          n.p D.z, D.z with
+        | D.z, a, x => a
+        | a.p b, x, b_1 => b_1,
+        D.z with
+      | D.z, a, x => a
+      | a.p b, x, b_1 => b_1) =
+    memory (selfRun a)
+in the application
+  Or.inl rfl
+<stdin>:1875:8: error: 'change' tactic failed, pattern
+  Joint ?m.117 (Interpret.term n)
+is not definitionally equal to target
+  Joint (rows (selfRun a))
+    (output a
+      (match
+        exam false (syntaxOf (selfRun a)) (syntaxOf (Interpret.term n))
+          (match t with
+          | D.z => D.z
+          | a.p b => a),
+        match
+          exam true (syntaxOf (selfRun a)) (syntaxOf (Interpret.term n))
+            (match t with
+            | D.z => D.z
+            | a.p b => b),
+          n.p D.z, D.z with
+        | D.z, a, x => a
+        | a.p b, x, b_1 => b_1,
+        D.z with
+      | D.z, a, x => a
+      | a.p b, x, b_1 => b_1))
+'FrontierResearch.K28.Make.trialsBuild' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.examIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.hits' depends on axioms: [propext, Quot.sound]

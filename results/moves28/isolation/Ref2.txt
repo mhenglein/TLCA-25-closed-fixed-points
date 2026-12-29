@@ -1,0 +1,5 @@
+'FrontierResearch.LiteralBare.printer_step' does not depend on any axioms
+'FrontierResearch.LiteralBare.reference_changes_in_parallel' does not depend on any axioms
+'FrontierResearch.LiteralBare.supplied_changes_in_parallel' does not depend on any axioms
+'FrontierResearch.LiteralBare.reference_not_rigid' does not depend on any axioms
+'FrontierResearch.LiteralBare.no_reference_layer' does not depend on any axioms

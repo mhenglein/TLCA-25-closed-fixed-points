@@ -1,0 +1,2 @@
+'FrontierResearch.ReadingsWeb.finiteReads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.ReadingsWeb.projection' depends on axioms: [propext, Classical.choice, Quot.sound]

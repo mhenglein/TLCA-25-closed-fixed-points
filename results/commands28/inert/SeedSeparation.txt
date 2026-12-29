@@ -1,0 +1,2 @@
+'FrontierResearch.CrossSeed.solves' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.inject' depends on axioms: [propext, Quot.sound]

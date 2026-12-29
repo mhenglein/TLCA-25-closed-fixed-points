@@ -1,0 +1,32 @@
+'FrontierResearch.P28Paint.origin' depends on axioms: [propext]
+'FrontierResearch.P28Paint.fromStep' depends on axioms: [propext, Quot.sound]
+<stdin>:293:8: error: Only parameters appearing in the declaration header may have their binders kinds be overridden
+
+Hint: If this is not intended to be an override, use a binder with a type: for example, `(x : _)`
+<stdin>:296:41: error(lean.unknownIdentifier): Unknown identifier `Reaches`
+
+Note: It is not possible to treat `Reaches` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:299:2: error: Tactic `clear` failed: target depends on 'r'
+
+case var
+z : T Unit
+r : Red z hole
+x✝ : Unit
+h : Path z (var x✝)
+⊢ ∃ k, sorry
+<stdin>:306:27: error(lean.unknownIdentifier): Unknown identifier `Reaches`
+
+Note: It is not possible to treat `Reaches` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:307:4: error(lean.unknownIdentifier): Unknown identifier `Reaches`
+
+Note: It is not possible to treat `Reaches` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:327:46: error(lean.unknownIdentifier): Unknown identifier `Reaches`
+
+Note: It is not possible to treat `Reaches` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:327:65: error(lean.unknownIdentifier): Unknown identifier `Reaches`
+
+Note: It is not possible to treat `Reaches` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:366:20: error(lean.unknownIdentifier): Unknown identifier `Reaches`
+
+Note: It is not possible to treat `Reaches` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+'FrontierResearch.P28Paint.cutAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

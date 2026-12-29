@@ -1,0 +1,7 @@
+'FrontierResearch.J28Swap.collapse' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.pin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.avoids' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Arms.diagonalStay' does not depend on any axioms
+'FrontierResearch.J28Arms.powers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Arms.noComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Arms.powerTests' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,21 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]
+'AtCommand.existsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:257:6: error: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:257:8: error: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AtCommand.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.install' depends on axioms: [propext, Classical.choice, Quot.sound]

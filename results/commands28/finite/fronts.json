@@ -1,0 +1,569 @@
+{
+  "API": [
+    "55ae2125f4416134fad574760600a53ad221909cda00de18c9d309200925bce5",
+    [
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.Depth28.Barrier.Raw\n"
+        ]
+      ],
+      [
+        4,
+        71,
+        []
+      ],
+      [
+        77,
+        749,
+        [
+          "#check unrename\n",
+          "#check T.unrename\n",
+          "#check Par.unrename\n",
+          "#check Closed\n",
+          "#check Par.app\n",
+          "#check Red.app\n",
+          "#check Red.lam\n",
+          "#check Red.left\n",
+          "#check Red.right\n",
+          "#check Path.red\n",
+          "#check Directed.Budget.Rounds\n",
+          "#check Directed.Budget.rounds\n",
+          "#check Shorten.binder\n",
+          "#check Factor.normalPar\n",
+          "#check Factor.normalClosed\n",
+          "#check Bohm.normal\n",
+          "#check Delivery.neverD\n",
+          "#check T.cancel\n",
+          "#check subRen\n",
+          "#check renAsSub\n",
+          "#check BohmSeed.renAsSub\n",
+          "#check renRen\n",
+          "#check subSub\n",
+          "#check Pulse.subst\n",
+          "#check Depth28.mark\n",
+          "#check Depth28.Steps\n",
+          "#check Depth28.Flag\n",
+          "#check Stages.D\n",
+          "#check Trap28.Call.X\n",
+          "#check Trap28.Call.protect\n"
+        ]
+      ]
+    ],
+    "7c66049d7dfe11b0f6f64dbcf2feb51ec8a0e7f365415f96120145b213c9612f",
+    1,
+    "<stdin>:11:7: error(lean.unknownIdentifier): Unknown identifier `unrename`\n<stdin>:12:7: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.T.unrename`\n<stdin>:13:7: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.Par.unrename`\nFrontierResearch.Closed : Type 1\nFrontierResearch.Par.app {A : Type} {m n p q : T A} : Par m p → Par n q → Par (m ·ₗ n) (p ·ₗ q)\nFrontierResearch.Red.app {A : Type} {m n p q : T A} (h : Red m n) (k : Red p q) : Red (m ·ₗ p) (n ·ₗ q)\nFrontierResearch.Red.lam {A : Type} {a b : T (Option A)} (h : Red a b) : Red a.lam b.lam\n<stdin>:18:7: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.Red.left`\n<stdin>:19:7: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.Red.right`\nFrontierResearch.WeakHead.Path.red {A : Type} {m n : T A} (h : Path m n) : Red m n\nFrontierResearch.Directed.Budget.Rounds {A : Type} (i : Nat) (m n : T A) : Prop\n<stdin>:22:7: error(lean.unknownIdentifier): Unknown identifier `Directed.Budget.rounds`\nFrontierResearch.Shorten.binder {A : Type} {p : T A} {b : T (Option A)} (h : Red b.lam p) : ∃ c, p = c.lam ∧ Red b c\n<stdin>:24:7: error(lean.unknownIdentifier): Unknown identifier `Factor.normalPar`\n<stdin>:25:7: error(lean.unknownIdentifier): Unknown identifier `Factor.normalClosed`\n<stdin>:26:7: error(lean.unknownIdentifier): Unknown identifier `Bohm.normal`\nFrontierResearch.Depth28.Delivery.neverD {A : Type} {n : T A} (r : Safe n) (a : A → Closed) : ¬Beta (sub a n) D\n<stdin>:28:7: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.T.cancel`\nFrontierResearch.subRen {A B C : Type} (m : T A) (r : A → B) (s : B → T C) : sub s (ren r m) = sub (fun x => s (r x)) m\n<stdin>:30:7: error(lean.unknownIdentifier): Unknown identifier `renAsSub`\nFrontierResearch.BohmSeed.renAsSub {A B : Type} (f : A → B) (m : T A) : ren f m = sub (fun x => var (f x)) m\nFrontierResearch.renRen {A B C : Type} (m : T A) (r : A → B) (s : B → C) : ren s (ren r m) = ren (fun x => s (r x)) m\nFrontierResearch.subSub {A B C : Type} (m : T A) (s : A → T B) (t : B → T C) :\n  sub t (sub s m) = sub (fun x => sub t (s x)) m\nFrontierResearch.Depth28.Pulse.subst {A B : Type} {m n : T A} {b : Flag} [e : Trap28.Target] (h : Pulse b m n)\n  {s t : A → T B} (hs : ∀ (x : A), Pulse b (s x) (t x)) : Pulse b (sub s m) (sub t n)\nFrontierResearch.Depth28.mark : Flag → Word → Word\nFrontierResearch.Depth28.Steps {A : Type} (R : Flag → T A → T A → Prop) : Word → T A → T A → Prop\nFrontierResearch.Depth28.Flag : Type\nFrontierResearch.Stages.D {A : Type} : T A\nFrontierResearch.Trap28.Call.X (F t : Closed) : T Empty\nFrontierResearch.Trap28.Call.protect (F t : Closed) : Trap28.Target\n"
+  ],
+  "RawBase": [
+    "c75270b68d98b74f447f2cc8d7a55bf4444fc57597e1fb364ff466952cf77449",
+    [
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.Depth28.Barrier.Raw\n"
+        ]
+      ],
+      [
+        4,
+        71,
+        []
+      ],
+      [
+        96,
+        97,
+        [
+          "theorem inertAdvance (h : Inert x) (q : Red x y) : Inert y :=\n"
+        ]
+      ],
+      [
+        129,
+        131,
+        [
+          "  have nd : BohmSeed.normal (Stages.D : T A) = true := by\n",
+          "    simp [Stages.D, BohmSeed.normal, BohmSeed.absHead]\n"
+        ]
+      ],
+      [
+        133,
+        135,
+        [
+          "    cases BohmSeed.normalRigid nd l.forget\n",
+          "    cases BohmSeed.normalRigid nd r.forget\n"
+        ]
+      ],
+      [
+        150,
+        152,
+        [
+          "    have r' := BohmSeed.normalRigid nd r.forget\n",
+          "    have l' := BohmSeed.normalRigid nd (.lam l.forget)\n"
+        ]
+      ],
+      [
+        157,
+        749,
+        []
+      ]
+    ],
+    "73819a1b9a11eb3833a76b9da3ac0f73679bed4bbd25daa0278d86f819068007",
+    1,
+    "<stdin>:30:0: error: automatically included section variable(s) unused in theorem `FrontierResearch.Depth28.Barrier.Raw.inertAdvance`:\n  e\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit e in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n<stdin>:63:12: error(lean.unknownIdentifier): Unknown identifier `BohmSeed.normal`\n<stdin>:64:20: error(lean.unknownIdentifier): Unknown identifier `BohmSeed.normal`\n<stdin>:64:37: error(lean.unknownIdentifier): Unknown identifier `BohmSeed.absHead`\n<stdin>:63:55: error: unsolved goals\nA : Type\nx : T A\nb : Flag\ne : Trap28.Target\na : b ≠ some false\nq : Pulse b Y x\nv : T A\n⊢ sorry () = true\n<stdin>:67:10: error(lean.unknownIdentifier): Unknown identifier `BohmSeed.normalRigid`\n<stdin>:67:4: error: Tactic `cases` failed: major premise type is not an inductive type\n  ?m.125\n\nExplanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\n\ncase app\nA : Type\nb : Flag\ne : Trap28.Target\na : b ≠ some false\nv : T A\nnd : sorry = true\np✝ q✝ : T A\nl : Pulse b D p✝\nr : Pulse b D q✝\nx✝ : ?m.125\n⊢ b = none ∧ p✝ ·ₗ q✝ = Y ∨ b = some true ∧ Red (p✝ ·ₗ q✝ ·ₗ v) (v ·ₗ (Y ·ₗ v))\n<stdin>:84:15: error(lean.unknownIdentifier): Unknown identifier `BohmSeed.normalRigid`\n<stdin>:64:10: error: This simp argument is unused:\n  Stages.D\n\nHint: Omit it from the simp argument list.\n  [apply] simp [BohmSeed.normal, BohmSeed.absHead]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+  ],
+  "RawBase2": [
+    "7e5de5e819ee0ea241a2198c9c68507179592b602bc001257b52acd41da0b1a3",
+    [
+      [
+        1,
+        68,
+        []
+      ],
+      [
+        157,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawBase3": [
+    "ce227d7ec65d1171227bff3e2a74f98543cbcb23107a5c67022fe7485fcd8d2f",
+    [
+      [
+        1,
+        68,
+        []
+      ],
+      [
+        219,
+        221,
+        [
+          "  obtain ⟨_,rfl,o⟩ := takeLam o\n",
+          "  cases o with\n"
+        ]
+      ],
+      [
+        235,
+        240,
+        [
+          "  exact ⟨_,_,d (Stages.Y ·ₗ cap l q) a,.step (.app (.root (.refl _) (.refl _)) (.refl _))\n",
+          "    (.step (.root (.refl _) (.refl _)) .refl)⟩\n"
+        ]
+      ],
+      [
+        251,
+        749,
+        []
+      ]
+    ],
+    "619a089fe019c44a7b4d45b84bc03777778ae360798ecfa1f39dbbc28849cab0",
+    1,
+    "<stdin>:155:2: error: Alternative `root` is not needed\n<stdin>:156:2: error: Alternative `app` is not needed\n<stdin>:154:2: error: Alternative `lam` has not been provided\n<stdin>:170:39: error: Application type mismatch: The argument\n  Red.refl\nhas type\n  Red ?m.93 ?m.93\nbut is expected to have type\n  Red (sub (plug a) (sub (up (plug (Y ·ₗ cap l q))) (l ·ₗ (var (some none) ·ₗ q))))\n    (inst l (Y ·ₗ cap l q) a ·ₗ (Y ·ₗ cap l q ·ₗ ?m.52))\nin the application\n  Red.step (Par.root (Par.refl (sub (up (plug (Y ·ₗ cap l q))) (l ·ₗ (var (some none) ·ₗ q)))) (Par.refl a)) Red.refl\n"
+  ],
+  "RawTape": [
+    "26b54226d65a5b6379dbdc24ea3b6c4f96d29d2b4e78801c431c88a68b9731b8",
+    [
+      [
+        1,
+        68,
+        []
+      ],
+      [
+        284,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawCore": [
+    "724136742d3d01d01fa0b128672d1cfbe0e7e20381a6e5c7dac2148bd32cf80f",
+    [
+      [
+        27,
+        31,
+        [
+          "end FrontierResearch.Depth28.Barrier.RawLoops\n"
+        ]
+      ],
+      [
+        32,
+        68,
+        []
+      ],
+      [
+        295,
+        296,
+        [
+          "  exact ⟨_,_,_,_,rfl,fun x => (a x).grow d⟩\n"
+        ]
+      ],
+      [
+        328,
+        748,
+        [
+          "  exact ⟨_,_,_,_,rfl,fun o => (t o).next a (sw.subst (fun x => .refl (plug o x)))⟩\n"
+        ]
+      ]
+    ],
+    "fc2c208b171cc341118c156af26c712d46070299fe0f6f655f33ded1fbcd99dc",
+    1,
+    "<stdin>:257:36: error(lean.invalidField): Invalid field `grow`: The environment does not contain `Function.grow`, so it is not possible to project the field `grow` from an expression\n  a x\nof type\n  ¬false ∈ ?m.68 → Rounds ?m.68 (sub (plug x) w✝) ?m.69 → ¬Tall (i + List.length ?m.68 + 1) ?m.69\n<stdin>:290:36: error(lean.invalidField): Invalid field `next`: The environment does not contain `Function.next`, so it is not possible to project the field `next` from an expression\n  t o\nof type\n  ¬false ∈ ?m.876 → Rounds ?m.876 (sub (plug o) w✝⁴) ?m.877 → ¬Tall (i + List.length ?m.876 + 1) ?m.877\n"
+  ],
+  "RawCore2": [
+    "352e4f6720dfb886d2334ca1157c2f51e0ccceca5e27bce9be494cd0cdbee293",
+    [
+      [
+        27,
+        31,
+        [
+          "end FrontierResearch.Depth28.Barrier.RawLoops\n"
+        ]
+      ],
+      [
+        32,
+        68,
+        []
+      ],
+      [
+        330,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawFront": [
+    "650a9eb9abcd028995f712067605bc551fb41508aeadcd7100dc3c60b19c540c",
+    [
+      [
+        27,
+        31,
+        [
+          "end FrontierResearch.Depth28.Barrier.RawLoops\n"
+        ]
+      ],
+      [
+        32,
+        68,
+        []
+      ],
+      [
+        372,
+        373,
+        [
+          "  have r := Small.next t p hv\n"
+        ]
+      ],
+      [
+        403,
+        749,
+        []
+      ]
+    ],
+    "a8ccfe5940c02142be5724433cd115371174258bf26846544262e85ffc49cb67",
+    1,
+    "<stdin>:334:12: error: don't know how to synthesize implicit argument `z`\n  @Small.next A v v' j b e (fun {s} {z} => t) p hv ?m.145 ?m.146\ncontext:\nA : Type\nz : T A\ni j : Nat\nb : Flag\ne : Trap28.Target\nop : Finish A\np : b ≠ some false\nk x u v : T A\nq : Pulse b (start k x u v) z\nh : Core i k\nt : Small j v\nk' u' v' : T A\na : Core (i + fee b) k'\nleft✝ : Pulse b u u'\nhv : Pulse b v v'\nd :\n  (b = none ∧ ∃ x', z = start k' x' u' v') ∨\n    b = some true ∧ ∃ x' y' d' t', Small (i + fee b) t' ∧ Red z (start k' x' y' (start k' d' u' t' ·ₗ v'))\n⊢ T A\n<stdin>:334:12: error: don't know how to synthesize implicit argument `s`\n  @Small.next A v v' j b e (fun {s} {z} => t) p hv ?m.145 ?m.146\ncontext:\nA : Type\nz : T A\ni j : Nat\nb : Flag\ne : Trap28.Target\nop : Finish A\np : b ≠ some false\nk x u v : T A\nq : Pulse b (start k x u v) z\nh : Core i k\nt : Small j v\nk' u' v' : T A\na : Core (i + fee b) k'\nleft✝ : Pulse b u u'\nhv : Pulse b v v'\nd :\n  (b = none ∧ ∃ x', z = start k' x' u' v') ∨\n    b = some true ∧ ∃ x' y' d' t', Small (i + fee b) t' ∧ Red z (start k' x' y' (start k' d' u' t' ·ₗ v'))\n⊢ Word\n<stdin>:334:7: error: failed to infer `have` declaration type\n<stdin>:331:57: error: unsolved goals\nA : Type\nz : T A\ni j : Nat\nb : Flag\ne : Trap28.Target\nop : Finish A\np : b ≠ some false\nk x u v : T A\nq : Pulse b (start k x u v) z\nh : Core i k\nt : Small j v\nk' u' v' : T A\na : Core (i + fee b) k'\nleft✝ : Pulse b u u'\nhv : Pulse b v v'\nd :\n  (b = none ∧ ∃ x', z = start k' x' u' v') ∨\n    b = some true ∧ ∃ x' y' d' t', Small (i + fee b) t' ∧ Red z (start k' x' y' (start k' d' u' t' ·ₗ v'))\n⊢ ∃ y, Red z y ∧ Face (i + fee b) (j + 2 * fee b) y\n"
+  ],
+  "RawFront2": [
+    "88814be42db26faa9ff38198281c1c441cf0a8ef6d213d90f088da49c9f6524d",
+    [
+      [
+        27,
+        31,
+        [
+          "end FrontierResearch.Depth28.Barrier.RawLoops\n"
+        ]
+      ],
+      [
+        32,
+        68,
+        []
+      ],
+      [
+        403,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawTrace": [
+    "f32d7ec9409ab63382ff6fbddf9bdef71b0dfe1b549a2a58a9671c66bdbf58c0",
+    [
+      [
+        27,
+        31,
+        [
+          "end FrontierResearch.Depth28.Barrier.RawLoops\n"
+        ]
+      ],
+      [
+        32,
+        68,
+        []
+      ],
+      [
+        452,
+        457,
+        []
+      ],
+      [
+        460,
+        461,
+        [
+          "    ∃ r, Red z r ∧ Follow Q (i + fee b) d (j + 2 * fee b) r := by\n"
+        ]
+      ],
+      [
+        468,
+        469,
+        []
+      ],
+      [
+        473,
+        473,
+        [
+          "    rw [Nat.add_right_comm]\n"
+        ]
+      ],
+      [
+        475,
+        476,
+        []
+      ],
+      [
+        477,
+        478,
+        [
+          "      .deep a (.right (op.2.inert (a.raw d' u') t') (c.longer (by omega)))⟩\n"
+        ]
+      ],
+      [
+        481,
+        483,
+        [
+          "    rw [Nat.add_right_comm]\n",
+          "    exact ⟨_,p.app .refl,.left (inertAdvance g (.step a.forget p)) c (Small.next v l r)⟩\n"
+        ]
+      ],
+      [
+        486,
+        748,
+        [
+          "    rw [Nat.add_right_comm]\n",
+          "    exact ⟨_,Red.app .refl p,.right (inertAdvance g (.step a.forget .refl)) c⟩\n"
+        ]
+      ]
+    ],
+    "d17710f3eae73485bfdddf1f23b02632f4d524d5fd804232d283ccc481c83055",
+    1,
+    "<stdin>:433:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 1\n  b ≥ 0\nwhere\n b := ↑j✝\n f := ↑(fee (some true))\n"
+  ],
+  "RawTrace2": [
+    "0fa2135e9180f12d1f05390c6a64be8e3c7ba7ac730f6684ab88e38add19c6fc",
+    [
+      [
+        27,
+        31,
+        [
+          "end FrontierResearch.Depth28.Barrier.RawLoops\n"
+        ]
+      ],
+      [
+        32,
+        68,
+        []
+      ],
+      [
+        489,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawPost": [
+    "c37e03bbc8f5e918de9df7869257e8049aff73549af750d103f9e6a5685d40b1",
+    [
+      [
+        61,
+        66,
+        [
+          "  simp only [up,plug,sub,cancel]\n"
+        ]
+      ],
+      [
+        68,
+        750,
+        []
+      ]
+    ],
+    "183afb254622008ccfdf32c5f6ada2cf9a407693109c9a5d1dcf4438407860cb",
+    1,
+    "<stdin>:47:63: error: unsolved goals\nA : Type\nf i u r : T A\ni₁ p₀ i₂ t₀ : T (Option A)\nslice :\n  ∀ {z : T (Option A)},\n    sub (plug r) (sub (up (plug u)) (sub (up (up (plug i))) (sub (up (up (up (plug f)))) (liftX z)))) = sub (plug i) z\n⊢ sub (plug r) (sub (up (plug u)) (sub (up (up (plug i))) (ren some (ren some (ren some f))))) ·ₗ sub (plug i) i₁ ·ₗ\n        sub (plug i) p₀ ·ₗ\n      (sub (plug r) (sub (up (plug u)) (sub (up (up (plug i))) (ren some (ren some (ren some f))))) ·ₗ\n              sub (plug i) i₂ ·ₗ\n            sub (plug r) (sub (up (plug u)) (sub (up (up (plug i))) (ren some (var none)))) ·ₗ\n          sub (plug i) t₀ ·ₗ\n        r) =\n    f ·ₗ sub (plug i) i₁ ·ₗ sub (plug i) p₀ ·ₗ (f ·ₗ sub (plug i) i₂ ·ₗ u ·ₗ sub (plug i) t₀ ·ₗ r)\n<stdin>:62:25: error: This simp argument is unused:\n  cancel\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [up, plug, sub]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+  ],
+  "RawPost2": [
+    "083ae994406559d23c6b83e5adb4d0d6d7aedf1bec9317a9e3ef392b4700bf45",
+    [
+      [
+        68,
+        750,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawPattern": [
+    "941049f1561bc09747b71f245b2aae2f4be60987034f7612d4323d5aae343649",
+    [
+      [
+        541,
+        544,
+        [
+          "    @Face _ (Trap28.Call.protect F t) p (p+j) m :=\n",
+          "  Follow.width a\n"
+        ]
+      ],
+      [
+        549,
+        550,
+        []
+      ],
+      [
+        570,
+        571,
+        [
+          "      exact propext ⟨fun a => by cases a,False.elim⟩\n"
+        ]
+      ],
+      [
+        586,
+        749,
+        []
+      ]
+    ],
+    "01eadb6a1cc43314ec1cc1d63bf3c41363c4c793bf37761877376755fc9cc810",
+    1,
+    "<stdin>:543:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Trap28.Target\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n<stdin>:550:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Trap28.Target\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n<stdin>:569:20: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Iff.intro` has 2 explicit field, but only 1 was provided\n<stdin>:569:33: error: Missing eliminator: An eliminator must be provided when multiple induction targets are specified and no default eliminator has been registered\n\nHint: Write `using <eliminator-name>` to specify an eliminator, or register a default eliminator with the attribute `[cases_eliminator]`\n"
+  ],
+  "RawPattern2": [
+    "9ed35b4213b8dd3c96ededc0908cd84c595c8c0133dffa693763aa63ab84abc9",
+    [
+      [
+        586,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawPayload": [
+    "367ceafad57bd74066b9af4e334d74e2016345df40823d193db47ffd8bf32271",
+    [
+      [
+        641,
+        749,
+        []
+      ]
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    0,
+    ""
+  ],
+  "RawStart": [
+    "739a70de039ae4cc11d26375cdd67ff0e20fd630325ff5835895d8a7dd0b741d",
+    [
+      [
+        663,
+        664,
+        [
+          "  simp only [auxA,a3,Stages.w,field,K,RawLoops.body,liftX,ren,renRen] at h ⊢\n"
+        ]
+      ],
+      [
+        689,
+        749,
+        []
+      ]
+    ],
+    "8fdfec62e0ebdaaabc4d9326e244dd343564591b9cffebecc0352b76e57ebb47",
+    1,
+    "<stdin>:664:36: error: Ambiguous term\n  K\nPossible interpretations:\n  RawLoops.K : T (Option ?m.30) → T (Option ?m.30) → T (Option ?m.30) → T (Option ?m.30) → T ?m.30\n  \n  Factor.K : T ?m.30\n<stdin>:664:30: error: This simp argument is unused:\n  field\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [auxA, a3, Stages.w, K, RawLoops.body, liftX, ren, renRen] at h ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+  ],
+  "RawStart2": [
+    "405c3eeaa85b5b7ab035bc0390f087bd339f052323e90ea662d3e4fa58342128",
+    [
+      [
+        663,
+        664,
+        [
+          "  simp only [auxA,a3,Stages.w,RawLoops.K,RawLoops.body,liftX,ren,renRen] at h ⊢\n"
+        ]
+      ],
+      [
+        689,
+        749,
+        []
+      ]
+    ],
+    "571796f238b6fc636043ca9090f178f660f0ae206842f1cd0de4683e396d56bb",
+    1,
+    "<stdin>:664:30: error: This simp argument is unused:\n  RawLoops.K\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [auxA, a3, Stages.w, RawLoops.body, liftX, ren, renRen] at h ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+  ],
+  "RawAll": [
+    "e643737ae5478754804cc05087e0d921f923fe2a8bb6157ce02399fa90c46eec",
+    [
+      [
+        721,
+        722,
+        [
+          "omit e in theorem unboundedRaw {L : Nat → Closed × Histories.Data.D} {code : Closed → Nat}\n"
+        ]
+      ],
+      [
+        730,
+        749,
+        []
+      ]
+    ],
+    "2ed3b61c13839a9b4442e6a9d1050df43c85e0488efa8df83155162eb88f1caf",
+    1,
+    "<stdin>:722:51: error(lean.unknownIdentifier): Unknown identifier `Histories.Data.D`\n'FrontierResearch.Depth28.Barrier.Raw.finish' depends on axioms: [propext, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.exteriorAll' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.unboundedRaw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  ],
+  "RawAll2": [
+    "5273263ea70e661d3cc7a88a9270e766dbb611559f164153d5707bb92e38a7d2",
+    [
+      [
+        730,
+        749,
+        []
+      ]
+    ],
+    "7dcc7e8ae9945fc74834e65eb2682696cb3fe2e21aa33db12afcbd0570324291",
+    0,
+    "'FrontierResearch.Depth28.Barrier.Raw.finish' depends on axioms: [propext, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.exteriorAll' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.unboundedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  "RawCheck": [
+    "fb1bee3d8585c39be5ae4dca78b4fda78c113c7df49e8ca4ec9a259b4ce309d0",
+    [],
+    "b33b0318933ffcfd29f9fc24171b4c6de0e9bfc615ab55ea5497c49ae2eb3939",
+    0,
+    "'FrontierResearch.Depth28.Barrier.Raw.finish' depends on axioms: [propext, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.exteriorAll' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.unboundedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.tightAny' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierResearch.Depth28.Barrier.Raw.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ]
+}

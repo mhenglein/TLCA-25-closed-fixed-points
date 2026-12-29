@@ -1,0 +1,3 @@
+PASS: 14 even/odd translated numerals are pairwise distinct
+PASS: every d(index i), s(index i), e(index i), e(d(index i)) root path has a two-lambda operand
+PASS: d(tr n) = tr(succ n) and s(tr n) = tr(succ(succ n)) for i=0..6

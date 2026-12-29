@@ -1,0 +1,7 @@
+<stdin>:13:2: error: Type mismatch
+  Beta.refl
+has type
+  Beta ?m.31 ?m.31
+but is expected to have type
+  Beta (sub (plug x) (ren some w) ·ₗ x) (w ·ₗ x)
+'J28.obstruction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

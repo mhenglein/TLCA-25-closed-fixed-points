@@ -1,0 +1,1 @@
+'TLCA25DiagCollapse.diagonalRestricted' depends on axioms: [propext, Quot.sound]

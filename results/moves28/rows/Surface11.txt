@@ -1,0 +1,117 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Gate.allPredicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, Quot.sound]
+<stdin>:752:14: error: Tactic `rfl` failed: The left-hand side
+  stamp (sub s (key false)) (sub s core) (sub s t)
+is not definitionally equal to the right-hand side
+  pack false (sub s t)
+
+case false
+A B : Type
+s : A → T B
+t : T A
+⊢ stamp (sub s (key false)) (sub s core) (sub s t) = pack false (sub s t)
+<stdin>:752:14: error: Tactic `rfl` failed: The left-hand side
+  stamp (sub s (key true)) (sub s core) (sub s t)
+is not definitionally equal to the right-hand side
+  pack true (sub s t)
+
+case true
+A B : Type
+s : A → T B
+t : T A
+⊢ stamp (sub s (key true)) (sub s core) (sub s t) = pack true (sub s t)
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.inspect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.fieldAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.guardedExcludes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.exactOrbit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.barrier' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.orbitExact' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.infiniteLocal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.uniqueH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.localInfinite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.injection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Installed.returnsExactly' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+<stdin>:1594:51: error: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stampSub, sub, closedSub, cancel, coreSub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FrontierResearch.W26.Loom.installed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.existsReader' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.localMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Loom.mainResult' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Rotor.allPeriods' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+<stdin>:1906:16: error: Tactic `rfl` failed: The left-hand side
+  (stamp (ren (fun x => Option.map Empty.elim (some x)) (key false)) (ren (Option.map Empty.elim) core)
+      (ren Empty.elim e ·ₗ var (Option.map Empty.elim none) ·ₗ
+        ren (fun x => Option.map Empty.elim (some x)) (key false))).lam
+is not definitionally equal to the right-hand side
+  (stamp (ren some (key false)) core (closedIn e ·ₗ var none ·ₗ ren some (key false))).lam
+
+case false
+e : Closed
+b : ren some (ren some e) = closedIn e
+rs : ∀ {A B : Type} (u : A → B) (v w y : T A), ren u (stamp v w y) = stamp (ren u v) (ren u w) (ren u y)
+q : (fun x => Option.map Empty.elim x.elim) = Empty.elim
+b1 : ren (fun x => some (some x)) e = closedIn e
+⊢ (stamp (ren (fun x => Option.map Empty.elim (some x)) (key false)) (ren (Option.map Empty.elim) core)
+        (ren Empty.elim e ·ₗ var (Option.map Empty.elim none) ·ₗ
+          ren (fun x => Option.map Empty.elim (some x)) (key false))).lam =
+    (stamp (ren some (key false)) core (closedIn e ·ₗ var none ·ₗ ren some (key false))).lam
+<stdin>:1906:16: error: Tactic `rfl` failed: The left-hand side
+  (stamp (ren (fun x => Option.map Empty.elim (some x)) (key true)) (ren (Option.map Empty.elim) core)
+      (ren Empty.elim e ·ₗ var (Option.map Empty.elim none) ·ₗ
+        ren (fun x => Option.map Empty.elim (some x)) (key true))).lam
+is not definitionally equal to the right-hand side
+  (stamp (ren some (key true)) core (closedIn e ·ₗ var none ·ₗ ren some (key true))).lam
+
+case true
+e : Closed
+b : ren some (ren some e) = closedIn e
+rs : ∀ {A B : Type} (u : A → B) (v w y : T A), ren u (stamp v w y) = stamp (ren u v) (ren u w) (ren u y)
+q : (fun x => Option.map Empty.elim x.elim) = Empty.elim
+b1 : ren (fun x => some (some x)) e = closedIn e
+⊢ (stamp (ren (fun x => Option.map Empty.elim (some x)) (key true)) (ren (Option.map Empty.elim) core)
+        (ren Empty.elim e ·ₗ var (Option.map Empty.elim none) ·ₗ
+          ren (fun x => Option.map Empty.elim (some x)) (key true))).lam =
+    (stamp (ren some (key true)) core (closedIn e ·ₗ var none ·ₗ ren some (key true))).lam
+'FrontierResearch.W26.Make.firstOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.baseOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.atOp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.trialsBuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.examIff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.hits' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Make.compile' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Conclusion.closedProbes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.seen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.examine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.peelOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.exactMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.allSame' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.Spin.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.offInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.sameRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W26.Switch.switchRows' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

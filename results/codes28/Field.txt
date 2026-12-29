@@ -1,0 +1,22 @@
+<stdin>:234:21: error(lean.invalidField): Invalid field `eq`: The environment does not contain `Function.eq`, so it is not possible to project the field `eq` from an expression
+  immobile n
+of type
+  Par (display Z n) ?m.49 → ?m.49 = display Z n
+<stdin>:234:2: error: Tactic `cases` failed: major premise type is not an inductive type
+  ?m.50
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+C R : Closed
+n : Nat
+hit : Beta (sub (top Z) (plugReader R C)) (it Tstep n Z)
+w✝ : T Empty
+l : Red (sub (top Z) (plugReader R C)) w✝
+r : Red (display Z n) w✝
+x✝ : ?m.50
+⊢ (∀ (x : T Empty), Beta (R ·ₗ (C ·ₗ x)) (it Tstep n Z)) ∨ ∀ (x : T Empty), Beta (R ·ₗ (C ·ₗ x)) (it Tstep n x)
+'FrontierResearch.CodeProbe.shown' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeProbe.single' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.CodeProbe.collapse' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.CodeProbe.ray' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeProbe.noRebuild' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

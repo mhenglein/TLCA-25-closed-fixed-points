@@ -1,0 +1,42 @@
+'FrontierResearch.W29.maskO' does not depend on any axioms
+'FrontierResearch.W29.bare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.masks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.orbit' depends on axioms: [propext]
+'FrontierResearch.W29.fromHit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.hit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolated' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolation' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.vulnerable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.atDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:449:21: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.FiniteSections.Guard`
+<stdin>:453:17: error(lean.unknownIdentifier): Unknown constant `FrontierResearch.Recurrence.Program`
+<stdin>:497:21: error(lean.unknownIdentifier): Unknown identifier `Guard.along`
+<stdin>:493:50: error: unsolved goals
+A : Type
+x : A
+m : T A
+e : Program
+s : Safe e x m
+k : Nat
+w✝¹ : T A
+h : Head x w✝¹
+b : Beta m (it o k w✝¹)
+w✝ : T A
+v : Head x w✝
+l : Red m (it o k w✝)
+u : Red (it o k w✝¹) (it o k w✝)
+⊢ False
+<stdin>:506:31: error(lean.unknownIdentifier): Unknown identifier `Live.Live`
+<stdin>:507:15: error(lean.unknownIdentifier): Unknown identifier `Live.useAt`
+<stdin>:508:12: error(lean.unknownIdentifier): Unknown identifier `Guard.secure`
+<stdin>:507:58: error: unsolved goals
+c : T Unit
+p : sorry
+a : Beta sorry Z
+⊢ False
+<stdin>:518:20: error(lean.unknownIdentifier): Unknown identifier `Live.atSolution`
+<stdin>:518:9: error: Tactic `rcases` failed: `x✝ : ?m.17` is not an inductive datatype
+'FrontierResearch.W29.sealedHit' depends on axioms: [propext, sorryAx, Quot.sound]
+<stdin>:523:14: error(lean.unknownIdentifier): Unknown constant `stop`
+'FrontierResearch.W29.separated' depends on axioms: [sorryAx]

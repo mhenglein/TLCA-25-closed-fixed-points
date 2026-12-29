@@ -1,0 +1,11 @@
+'FrontierResearch.J28Swap.collapse' depends on axioms: [propext, Quot.sound]
+<stdin>:112:17: error: Type mismatch
+  Beta.trans (use2 (nextBody V (rounds V n)) a b)
+has type
+  Beta (value (consEnv b (consEnv a base)) (nextBody V (rounds V n))) ?m.22 →
+    Beta (fn2 (nextBody V (rounds V n)) ·ₗ a ·ₗ b) ?m.22
+but is expected to have type
+  Beta (rounds V (n + 1) ·ₗ a ·ₗ b) (it (V ·ₗ a) (n + 1) b)
+<stdin>:113:6: error: unexpected token '('; expected command
+'FrontierResearch.J28Swap.pin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.J28Swap.avoids' depends on axioms: [propext, sorryAx, Quot.sound]

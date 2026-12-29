@@ -1,0 +1,9 @@
+# Review of the moving parameter
+
+29 December 2026 · [Proof](../../notes/moves28/moving-depth.md) · [Limits](../../notes/moves28/moving-limits.md) · [Replay](../../notes/moves28/moving-replay.md)
+
+The [first review](../../results/moves28/moving/Moving-archive.json) initially challenged the use of closed equality on open labels. Its addendum checks the proof at the actual moving print. The correct argument uses only the equality after specialization at A. The additional diagnostic `MoveEdgeBad` tries an inapplicable cancellation. The repaired `MoveEdge` and the iterate calculation `MovePow` use the Shifted7 definitions. The latter shows by induction that ordinary application of the closed operator to the free variable k times equals `it` by β. There is no assumption of pointwise extensionality.
+
+The [second review](../../results/moves28/moving/MovingBreak-archive.json) tried five ways around the obstruction and a restricted grammar search. The extension `Shifted4Plus` failed at replacing a literal variable by a preceding power. Its final reading of Shifted7 checked `Line`, `Thick`, `cut`, the minimum of the two depth bounds, and the separate specialization at A. It confirms the lower bound and leaves existence above the bound open. The [limits](../../notes/moves28/moving-limits.md) clarify the loop count and the grammar.
+
+The parent verified that the two sides in `TestAt` use the same body, the centre is cold by the fixed equation, and a live term on the right is needed only for the stated prefix. The strictly local bound `lower` and the application `finiteBound` report propext, Classical.choice and Quot.sound. The latter uses `Twin.mustCollapse`. No dependency on the adjacent guarded-call alternative enters those proofs. This passes for the stated results. It does not settle the [unrestricted count](../../research/problem.md).

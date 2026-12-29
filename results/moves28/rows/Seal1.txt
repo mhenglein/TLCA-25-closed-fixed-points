@@ -1,0 +1,67 @@
+'FrontierResearch.TagA.classifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.TagA.keyDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.atKey' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.openOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.off' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.pairKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TagA.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:181:31: error(lean.unknownIdentifier): Unknown identifier `K28.key`
+<stdin>:181:49: error(lean.unknownIdentifier): Unknown identifier `K28.key`
+<stdin>:199:8: error: declaration uses `sorry`
+<stdin>:207:8: error: declaration uses `sorry`
+<stdin>:221:8: error: declaration uses `sorry`
+<stdin>:261:8: error: declaration uses `sorry`
+'FrontierResearch.W26.liftComparison' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W26.apart' depends on axioms: [propext, Quot.sound]
+<stdin>:272:11: error: Tactic `contradiction` failed
+
+case key
+A : Type
+i j : Bool
+u v : T A
+A✝ : Type
+h : normal sorry = true
+⊢ sorry = sorry
+<stdin>:279:8: error: declaration uses `sorry`
+<stdin>:288:8: error: declaration uses `sorry`
+<stdin>:297:8: error: declaration uses `sorry`
+<stdin>:308:8: error: declaration uses `sorry`
+<stdin>:343:42: error(lean.unknownIdentifier): Unknown identifier `K28.key`
+<stdin>:343:54: error(lean.unknownIdentifier): Unknown identifier `K28.key`
+<stdin>:352:8: error: declaration uses `sorry`
+<stdin>:371:8: error: declaration uses `sorry`
+<stdin>:401:8: error: declaration uses `sorry`
+<stdin>:407:8: error: declaration uses `sorry`
+'FrontierResearch.W26.Ink.pulls' depends on axioms: [sorryAx]
+<stdin>:453:8: error: declaration uses `sorry`
+<stdin>:472:8: error: declaration uses `sorry`
+'FrontierResearch.W26.Edit.mates' depends on axioms: [sorryAx]
+<stdin>:508:38: error(lean.unknownIdentifier): Unknown identifier `K28.d`
+<stdin>:519:8: error: declaration uses `sorry`
+<stdin>:524:8: error: declaration uses `sorry`
+<stdin>:539:8: error: declaration uses `sorry`
+<stdin>:549:8: error: declaration uses `sorry`
+<stdin>:555:8: error: declaration uses `sorry`
+'FrontierResearch.W26.Passage.trees' depends on axioms: [propext, sorryAx, Quot.sound]
+<stdin>:654:8: error: declaration uses `sorry`
+'FrontierResearch.W26.Passage.seeList' depends on axioms: [propext, sorryAx, Quot.sound]
+<stdin>:687:63: error: This simp argument is unused:
+  ren
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stamp, label, o, d, sub, closedSub, up, Injective.subBox]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:705:35: error: Application type mismatch: The argument
+  neq
+has type
+  ¬Beta z I
+but is expected to have type
+  ¬Beta I z
+in the application
+  TagA.off judge judgeOk I z neq
+<stdin>:753:8: error: declaration uses `sorry`
+<stdin>:771:8: error: declaration uses `sorry`
+<stdin>:777:8: error: declaration uses `sorry`
+<stdin>:799:8: error: declaration uses `sorry`
+'FrontierResearch.W26.oldPair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

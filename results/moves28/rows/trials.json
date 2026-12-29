@@ -1,0 +1,1138 @@
+{
+  "Surface12": [
+    "Surface13",
+    [
+      [
+        2688,
+        2721,
+        []
+      ]
+    ]
+  ],
+  "Surface11": [
+    "Surface12",
+    [
+      [
+        750,
+        751,
+        [
+          "  rw [pack,stampSub]\n"
+        ]
+      ],
+      [
+        1593,
+        1594,
+        [
+          "  simp only [stampSub,sub,closedSub,cancel,coreSub,up]\n"
+        ]
+      ],
+      [
+        1904,
+        1905,
+        [
+          "    rw [q,b1]\n"
+        ]
+      ]
+    ]
+  ],
+  "Surface10": [
+    "Surface11",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        148,
+        202,
+        []
+      ],
+      [
+        737,
+        743,
+        [
+          "def pack (i : Bool) (x : T A) := stamp (key i) Factor.I x\n"
+        ]
+      ],
+      [
+        757,
+        758,
+        [
+          "    Beta (label (key i) z) (label (key i) I) := by\n"
+        ]
+      ],
+      [
+        759,
+        760,
+        [
+          "  exact TagA.atKey judge judgeOk i z I\n"
+        ]
+      ],
+      [
+        761,
+        763,
+        [
+          "theorem otherMark (z : Closed) (neq : ¬ Beta z I) :\n",
+          "    ¬ Beta (label I z) (label I I) := by\n"
+        ]
+      ],
+      [
+        764,
+        765,
+        [
+          "  exact TagA.off judge judgeOk z I neq\n"
+        ]
+      ],
+      [
+        1448,
+        1449,
+        [
+          "  apply peelLast (a := label (key i) I) (b := label (key i) I)\n"
+        ]
+      ],
+      [
+        1553,
+        1554,
+        [
+          "def reader (E : Closed) (f : T A) := lam (stamp (ren some f) I (closedIn E ·ₗ var none ·ₗ ren some f))\n"
+        ]
+      ],
+      [
+        1559,
+        1560,
+        [
+          "  o ·ₗ f ·ₗ row (reader c.e f) (closedIn c.s) (closedIn c.d) (closedIn c.t) (stamp f I v)\n"
+        ]
+      ],
+      [
+        1568,
+        1569,
+        [
+          "  simp only [form,stencil,reader,o,d,sub,stampSub,subRow,I,BohmSeed.shift,up,closedSub,ren]\n"
+        ]
+      ],
+      [
+        1583,
+        1585,
+        [
+          "    simp only [atData,reader,sub,stampSub,closedSub,up,BohmSeed.shift,plug,I]\n",
+          "  simp only [stencil,sub,subRow,g,stampSub,closedSub,closedSelf,cancel,plug,field,o,d,I,up]\n"
+        ]
+      ],
+      [
+        1591,
+        1592,
+        [
+          "    Beta (reader q f ·ₗ closedIn z) (stamp f I (closedIn (q ·ₗ z) ·ₗ f)) := by\n"
+        ]
+      ],
+      [
+        1593,
+        1594,
+        [
+          "  simp only [stampSub,sub,closedSub,cancel,I,up]\n"
+        ]
+      ],
+      [
+        1617,
+        1619,
+        [
+          "  change Beta _ (stamp f I (closedIn X ·ₗ f)) at p\n",
+          "  change Beta _ (stamp f I (closedIn Y ·ₗ f)) at q\n"
+        ]
+      ],
+      [
+        1839,
+        1840,
+        [
+          "def rd (E f : T A) := lam (stamp (ren some f) I (ren some E ·ₗ var none ·ₗ ren some f))\n"
+        ]
+      ],
+      [
+        1842,
+        1843,
+        [
+          "  row (rd E f) (closedIn Loom.succ) (closedIn (const (num 0))) (closedIn (num 0)) (stamp f I t)\n"
+        ]
+      ],
+      [
+        1854,
+        1855,
+        [
+          "  simp only [plain,rd,o,d,sub,up,subRow,BohmSeed.shift,closedSub,stampSub,I]\n"
+        ]
+      ],
+      [
+        2198,
+        2199,
+        [
+          "  simp only [reader,sub,stampSub,BohmSeed.shift,closedSub,I,up]\n"
+        ]
+      ],
+      [
+        2218,
+        2222,
+        [
+          "theorem initial (c : Stages.Data) : switch c (I : Closed) = high c := rfl\n"
+        ]
+      ],
+      [
+        2258,
+        2259,
+        [
+          "    Beta (reader c.e f ·ₗ g) (stamp f I (c.e ·ₗ g ·ₗ f)) := by\n"
+        ]
+      ],
+      [
+        2264,
+        2265,
+        [
+          "    (s : Stages.Listed (listAt c f) X) : ∃ v, Beta X (stamp f I v) := by\n"
+        ]
+      ],
+      [
+        2271,
+        2272,
+        [
+          "theorem missed {z : Closed} (d : ¬ Beta z I)\n"
+        ]
+      ],
+      [
+        2394,
+        2395,
+        [
+          "theorem measure {X Y r : Closed} (ne : ¬ Beta z I)\n"
+        ]
+      ],
+      [
+        2426,
+        2427,
+        [
+          "theorem peelOne (d : ¬ Beta z I)\n"
+        ]
+      ],
+      [
+        2440,
+        2441,
+        [
+          "theorem peelIter (d : ¬ Beta z I) (m : Nat)\n"
+        ]
+      ],
+      [
+        2457,
+        2458,
+        [
+          "theorem recover (ne : ¬ Beta z I)\n"
+        ]
+      ],
+      [
+        2464,
+        2465,
+        [
+          "theorem meeting (ne : ¬ Beta z I) :\n"
+        ]
+      ],
+      [
+        2472,
+        2473,
+        [
+          "theorem exactMove (ne : ¬ Beta z I) (m : Nat) :\n"
+        ]
+      ],
+      [
+        2500,
+        2501,
+        [
+          "theorem captured (c : Stages.Data) (z : Closed) (r : ¬ Beta z I) :\n"
+        ]
+      ],
+      [
+        2513,
+        2514,
+        [
+          "theorem offInfinite (c : Stages.Data) (r : ¬ Beta z I) : Infinite (switch c z) :=\n"
+        ]
+      ],
+      [
+        2546,
+        2547,
+        [
+          "theorem exact (c : Stages.Data) (ne : ¬ Beta z I) (n : Nat) :\n"
+        ]
+      ],
+      [
+        2562,
+        2563,
+        [
+          "theorem distinguishOff {w : Closed} (d : ¬ Beta z I)\n"
+        ]
+      ],
+      [
+        2584,
+        2586,
+        [
+          "  by_cases a : Beta z I\n",
+          "  · by_cases b : Beta w I\n"
+        ]
+      ],
+      [
+        2594,
+        2595,
+        [
+          "theorem sameRow (c : Stages.Data) {z w : Closed} (h : ¬ Beta z I) :\n"
+        ]
+      ],
+      [
+        2619,
+        2620,
+        [
+          "theorem engine (c : Stages.Data) (r : ¬ Beta z I) (s : Closed) :\n"
+        ]
+      ],
+      [
+        2636,
+        2637,
+        [
+          "  base : Spectrum F (h I) D\n"
+        ]
+      ],
+      [
+        2639,
+        2642,
+        [
+          "  onKey : ∀ z, Beta z I → ∀ U, Periodic (h z) U ↔ Beta U D\n",
+          "  singleton : ∀ z, Unique (h z) ↔ Beta z I\n",
+          "  infinitely : ∀ z, Infinite (h z) ↔ ¬ Beta z I\n"
+        ]
+      ],
+      [
+        2643,
+        2644,
+        [
+          "  recoverOff : ∀ z w U V, ¬ Beta z I →\n"
+        ]
+      ],
+      [
+        2647,
+        2649,
+        [
+          "  motion : ∀ z, ¬ Beta z I → ∀ s, Engine (h z) s\n",
+          "  embed : ∀ z, ¬ Beta z I → ∃ j : Closed,\n"
+        ]
+      ],
+      [
+        2650,
+        2651,
+        [
+          "  cycles : ∀ z, ¬ Beta z I → ∀ n, Spin.Cycles (h z) n\n"
+        ]
+      ],
+      [
+        2656,
+        2660,
+        [
+          "  have a : ∀ z : Closed, Beta z I → ∀ U, Periodic (switch c z) U ↔ Beta U D := by\n"
+        ]
+      ],
+      [
+        2661,
+        2664,
+        [
+          "    exact ⟨fun u => (v.allH _).mp (periodicCongr (alias c g) .refl u),\n",
+          "           fun b => periodicCongr (alias c g).symm .refl ((v.allH _).mpr b)⟩\n",
+          "  have b (z : Closed) (g : Beta z I) : Unique (switch c z) := by\n"
+        ]
+      ],
+      [
+        2665,
+        2667,
+        [
+          "    exact (Beta.app (alias c g) .refl).trans v.fixed\n",
+          "  refine ⟨_,D,operator c,switch c,reveal c,v,seen c,?_,a,?_,?_,\n"
+        ]
+      ]
+    ]
+  ],
+  "Surface9": [
+    "Surface10",
+    [
+      [
+        2076,
+        2077,
+        [
+          "theorem closedProbes : ∃ (F : Bool → Closed) (H D : Closed), Spectrum F H D := by\n"
+        ]
+      ],
+      [
+        2080,
+        2081,
+        [
+          "  refine ⟨fun i => act i (rows E i),high (raw E),memory E,\n"
+        ]
+      ],
+      [
+        2550,
+        2622,
+        []
+      ]
+    ]
+  ],
+  "Surface8": [
+    "Surface9",
+    [
+      [
+        2498,
+        2550,
+        []
+      ]
+    ]
+  ],
+  "Surface7": [
+    "Surface8",
+    [
+      [
+        2437,
+        2498,
+        []
+      ]
+    ]
+  ],
+  "Surface6": [
+    "Surface7",
+    [
+      [
+        2363,
+        2437,
+        []
+      ]
+    ]
+  ],
+  "Surface5": [
+    "Surface6",
+    [
+      [
+        2314,
+        2315,
+        [
+          "        exact .inl ⟨_,_,rfl,by intro b h; cases h,r⟩\n"
+        ]
+      ],
+      [
+        2323,
+        2324,
+        [
+          "        exact .inl ⟨_,_,rfl,by intro b h; cases h,r⟩\n"
+        ]
+      ],
+      [
+        2331,
+        2332,
+        [
+          "theorem measure {r : Closed} (ne : ¬ Beta z I)\n"
+        ]
+      ]
+    ]
+  ],
+  "Surface4": [
+    "Surface5",
+    [
+      [
+        2299,
+        2363,
+        []
+      ]
+    ]
+  ],
+  "Surface3": [
+    "Surface4",
+    [
+      [
+        2220,
+        2299,
+        []
+      ]
+    ]
+  ],
+  "Surface2": [
+    "Surface3",
+    [
+      [
+        2183,
+        2183,
+        [
+          "  unfold surface\n"
+        ]
+      ]
+    ]
+  ],
+  "Surface1": [
+    "Surface2",
+    [
+      [
+        2170,
+        2171,
+        [
+          "  rw [surfaceSub,sub,cancel,cancel]\n"
+        ]
+      ],
+      [
+        2183,
+        2184,
+        [
+          "  change Beta (row _ _ _ _ _) _\n",
+          "  apply Beta.trans _ (Beta.refl (m := Shell.L _ _))\n"
+        ]
+      ],
+      [
+        2186,
+        2187,
+        [
+          "    (Beta.app (Beta.app Beta.refl (sameMark i z)) (Beta.refl (m := x ·ₗ key i)))\n"
+        ]
+      ]
+    ]
+  ],
+  "Seal8": [
+    "Surface1",
+    [
+      [
+        2121,
+        2223,
+        []
+      ]
+    ]
+  ],
+  "Seal7": [
+    "Seal8",
+    [
+      [
+        1839,
+        1840,
+        [
+          "    conv_lhs => arg 3; rw [ren,ren,renRen]\n"
+        ]
+      ],
+      [
+        1842,
+        1845,
+        [
+          "    rw [q,b]\n"
+        ]
+      ]
+    ]
+  ],
+  "Seal6": [
+    "Seal7",
+    [
+      [
+        1776,
+        2118,
+        []
+      ]
+    ]
+  ],
+  "Seal5": [
+    "Seal6",
+    [
+      [
+        1419,
+        1777,
+        []
+      ]
+    ]
+  ],
+  "Seal4": [
+    "Seal5",
+    [
+      [
+        1094,
+        1419,
+        []
+      ]
+    ]
+  ],
+  "Seal3": [
+    "Seal4",
+    [
+      [
+        892,
+        1093,
+        []
+      ]
+    ]
+  ],
+  "Seal2": [
+    "Seal3",
+    [
+      [
+        762,
+        762,
+        [
+          "      rw [(app.inj (a.symm.trans b)).2] at m\n",
+          "      exact ⟨_,s,m.sound.trans n.sound.symm⟩\n",
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "Seal1": [
+    "Seal2",
+    [
+      [
+        180,
+        181,
+        [
+          "  | key {A : Type} : Edit i j (K28.key i : T A) (K28.key j)\n"
+        ]
+      ],
+      [
+        342,
+        343,
+        [
+          "  | key {A : Type} {a : A} : Ink i j S a (K28.key i) (K28.key j)\n"
+        ]
+      ],
+      [
+        507,
+        508,
+        [
+          "theorem notD (v : View c k M V) : V ≠ K28.d := by\n"
+        ]
+      ],
+      [
+        686,
+        687,
+        [
+          "  simp only [stamp,label,o,d,sub,closedSub,up,Injective.subBox,ren]\n"
+        ]
+      ],
+      [
+        704,
+        705,
+        [
+          "  exact TagA.off judge judgeOk I z neq\n"
+        ]
+      ],
+      [
+        806,
+        807,
+        [
+          "      unfold K28.key\n"
+        ]
+      ]
+    ]
+  ],
+  "TestGate1": [
+    "TestGate2",
+    [
+      [
+        30,
+        31,
+        [
+          "  rw [anchor,Classical.choose_spec selected]\n"
+        ]
+      ]
+    ]
+  ],
+  "TagOne": [
+    "TagTwo",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        5,
+        6,
+        [
+          "namespace FrontierResearch.TagA\n"
+        ]
+      ],
+      [
+        18,
+        19,
+        [
+          "theorem piNormal (i : Bool) : normal (pi i) = true := by\n",
+          "  cases i <;> rfl\n",
+          "\n"
+        ]
+      ],
+      [
+        21,
+        21,
+        [
+          "\n"
+        ]
+      ],
+      [
+        27,
+        27,
+        [
+          "\n"
+        ]
+      ],
+      [
+        30,
+        30,
+        [
+          "\n"
+        ]
+      ],
+      [
+        33,
+        33,
+        [
+          "\n"
+        ]
+      ],
+      [
+        36,
+        36,
+        [
+          "\n"
+        ]
+      ],
+      [
+        41,
+        41,
+        [
+          "\n"
+        ]
+      ],
+      [
+        42,
+        43,
+        [
+          "\n",
+          "theorem seedOnKey : onKey seed :=\n",
+          "  .inl (fstBox _ _)\n",
+          "\n"
+        ]
+      ],
+      [
+        45,
+        45,
+        [
+          "\n"
+        ]
+      ],
+      [
+        47,
+        47,
+        [
+          "\n"
+        ]
+      ],
+      [
+        53,
+        53,
+        [
+          "\n"
+        ]
+      ],
+      [
+        54,
+        56,
+        [
+          "    Beta (TTag C f t) (QTag C t0 f) := by\n",
+          "  exact .app .refl (boxCongr .refl e)\n",
+          "\n"
+        ]
+      ],
+      [
+        60,
+        60,
+        [
+          "\n"
+        ]
+      ],
+      [
+        63,
+        63,
+        [
+          "\n"
+        ]
+      ],
+      [
+        70,
+        70,
+        [
+          "\n"
+        ]
+      ],
+      [
+        79,
+        80,
+        [
+          "\n",
+          "theorem pairKernel (C : Closed) (h : Exact onKey C)\n",
+          "    (f t g u : Closed) :\n"
+        ]
+      ],
+      [
+        107,
+        107,
+        [
+          "\n"
+        ]
+      ],
+      [
+        114,
+        117,
+        [
+          "  · intro i t\n",
+          "    exact atKey C h i t t0\n",
+          "  · intro f t e\n",
+          "    exact openOn C f t t0 e\n",
+          "  intro t e\n",
+          "  exact off C h t t0 e\n",
+          "\n",
+          "#print axioms classifier\n",
+          "#print axioms keyDistinct\n",
+          "#print axioms atKey\n",
+          "#print axioms openOn\n",
+          "#print axioms openFresh\n",
+          "#print axioms off\n",
+          "#print axioms pairKernel\n"
+        ]
+      ],
+      [
+        118,
+        119,
+        [
+          "\n",
+          "end FrontierResearch.TagA\n"
+        ]
+      ]
+    ]
+  ],
+  "TagFail": [
+    "TagOne",
+    [
+      [
+        2,
+        3,
+        []
+      ],
+      [
+        4,
+        6,
+        [
+          "namespace FrontierResearch.TagAFailed\n",
+          "open T Factor Histories\n"
+        ]
+      ],
+      [
+        7,
+        9,
+        [
+          "open Injective (fst)\n"
+        ]
+      ],
+      [
+        12,
+        14,
+        [
+          "def key0 : Closed := witness 0\n",
+          "def key1 : Closed := witness 1\n"
+        ]
+      ],
+      [
+        15,
+        16,
+        [
+          "  Beta (fst x) key0 ∨ Beta (fst x) key1\n"
+        ]
+      ],
+      [
+        17,
+        19,
+        [
+          "theorem searchAt (k : Closed) : Search (fun x => Beta (fst x) k) := by\n",
+          "  exact JointImages.Test.compare (JointImages.Test.fstBuild .input)\n",
+          "    (.fixed (Data.syntaxOf k)) (fun _ => rfl) (fun _ => rfl)\n"
+        ]
+      ],
+      [
+        20,
+        22,
+        [
+          "-- Failed first spelling: the union has the expanded predicate, while `onKey`\n",
+          "-- is not unfolded by this `simpa` under the project linter/settings.\n",
+          "theorem badSearch : Search onKey := by\n",
+          "  simpa [onKey] using (searchAt key0).union (searchAt key1)\n"
+        ]
+      ],
+      [
+        23,
+        151,
+        [
+          "end FrontierResearch.TagAFailed\n"
+        ]
+      ]
+    ]
+  ],
+  "MovConst": [
+    "MovRecover",
+    [
+      [
+        9,
+        11,
+        [
+          "def gConst (c : Closed) : Closed := lam (ren some c)\n"
+        ]
+      ],
+      [
+        12,
+        15,
+        [
+          "theorem constCall (a c t : Closed) :\n",
+          "    Beta (gConst c ·ₗ (s a ·ₗ t)) c := by\n",
+          "  unfold gConst s box\n"
+        ]
+      ],
+      [
+        16,
+        18,
+        [
+          "  simp only [cancel]\n"
+        ]
+      ],
+      [
+        20,
+        34,
+        [
+          "#print axioms constCall\n"
+        ]
+      ]
+    ]
+  ],
+  "MovPair": [
+    "MovRecover",
+    [
+      [
+        8,
+        8,
+        [
+          "def pair (a t : Closed) : Closed := box a t\n",
+          "def lift1 (x : Closed) : T (Option Empty) := ren some x\n",
+          "def sndF : Closed := lam (var none ·ₗ lift1 (const I))\n"
+        ]
+      ],
+      [
+        9,
+        9,
+        [
+          "def gConst (c : Closed) : Closed := lam (ren some c)\n"
+        ]
+      ],
+      [
+        10,
+        11,
+        [
+          "  lam (lift1 U ·ₗ (lift1 sndF ·ₗ var none))\n"
+        ]
+      ],
+      [
+        12,
+        15,
+        [
+          "theorem constCall (a c t : Closed) :\n",
+          "    Beta (gConst c ·ₗ (s a ·ₗ t)) c := by\n",
+          "  unfold gConst s box\n"
+        ]
+      ],
+      [
+        16,
+        26,
+        [
+          "  simp only [sub, up, plug, renRen, cancel]\n",
+          "  exact Beta.root\n"
+        ]
+      ],
+      [
+        29,
+        34,
+        [
+          "  unfold gRetract s box\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, up, plug, renRen, cancel]\n",
+          "  apply Beta.trans (Beta.app .refl (sndBox a t))\n",
+          "  exact .refl\n"
+        ]
+      ]
+    ]
+  ],
+  "Call2": [
+    "Call3",
+    [
+      [
+        89,
+        123,
+        []
+      ]
+    ]
+  ],
+  "Call1": [
+    "Call2",
+    [
+      [
+        33,
+        89,
+        []
+      ]
+    ]
+  ],
+  "ReverseOne": [
+    "Seal8",
+    [
+      [
+        2123,
+        2123,
+        [
+          "/- Preserved failed replay input.  It used the wrong namespace for Exact and\n",
+          "   treated TagA.onKey f as the same predicate as the pair-kernel first field. -/\n",
+          "namespace FrontierResearch.ReverseBFailed1\n",
+          "open T Factor\n",
+          "open Injective (box project)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "theorem offKernel (C : Closed) (h : TagA.Exact TagA.onKey C)\n",
+          "    {f t g u : Closed} (nf : ¬ TagA.onKey f) (ng : ¬ TagA.onKey g)\n",
+          "    (e : Beta (C ·ₗ box f t) (C ·ₗ box g u)) :\n",
+          "    Beta (box f t) (box g u) := by\n",
+          "  rcases (TagA.pairKernel C h f t g u).mp e with e | ⟨hf,hg⟩\n",
+          "  · exact e\n",
+          "  · exact (nf (Or.elim hf (fun z => Or.inl z) (fun z => Or.inr z))).elim\n",
+          "\n",
+          "end FrontierResearch.ReverseBFailed1\n"
+        ]
+      ]
+    ]
+  ],
+  "ReverseTwo": [
+    "Seal8",
+    [
+      [
+        2123,
+        2123,
+        [
+          "/- Preserved second failed replay input.  This fixed the namespace but still\n",
+          "   passed the wrong onKey predicate: pairKernel exposes Beta f (key i), while\n",
+          "   TagA.onKey f is Beta (fst f) (key i). -/\n",
+          "namespace FrontierResearch.ReverseBFailed2\n",
+          "open T Factor\n",
+          "open Injective (box project)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "theorem offKernel (C : Closed)\n",
+          "    (h : JointImages.Block.Exact TagA.onKey C)\n",
+          "    {f t g u : Closed} (nf : ¬ TagA.onKey f) (ng : ¬ TagA.onKey g)\n",
+          "    (e : Beta (C ·ₗ box f t) (C ·ₗ box g u)) :\n",
+          "    Beta (box f t) (box g u) := by\n",
+          "  rcases (TagA.pairKernel C h f t g u).mp e with e | ⟨hf,hg⟩\n",
+          "  · exact e\n",
+          "  · exact (nf (Or.elim hf (fun z => Or.inl z) (fun z => Or.inr z))).elim\n",
+          "\n",
+          "end FrontierResearch.ReverseBFailed2\n"
+        ]
+      ]
+    ]
+  ],
+  "ReverseThree": [
+    "Seal8",
+    [
+      [
+        2123,
+        2123,
+        [
+          "/- ReverseB control lemmas.  This file is appended to the strict Seal8 input\n",
+          "   for a private replay; it does not alter the repository. -/\n",
+          "namespace FrontierResearch.ReverseB\n",
+          "open T Factor\n",
+          "open Injective (box project)\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "/- Off-key exactness is conditional readback, not a fixed-point equation. -/\n",
+          "theorem offKernel (C : Closed) (h : JointImages.Block.Exact TagA.onKey C)\n",
+          "    {f t g u : Closed}\n",
+          "    (nf : ¬ (Beta f (TagA.key false) ∨ Beta f (TagA.key true)))\n",
+          "    (_ng : ¬ (Beta g (TagA.key false) ∨ Beta g (TagA.key true)))\n",
+          "    (e : Beta (C ·ₗ box f t) (C ·ₗ box g u)) :\n",
+          "    Beta (box f t) (box g u) := by\n",
+          "  rcases (TagA.pairKernel C h f t g u).mp e with e | ⟨hf,hg⟩\n",
+          "  · exact e\n",
+          "  · exact (nf (Or.elim hf (fun z => Or.inl z) (fun z => Or.inr z))).elim\n",
+          "\n",
+          "theorem keyKernel (C : Closed) (h : JointImages.Block.Exact TagA.onKey C)\n",
+          "    (i j : Bool) (t u : Closed) :\n",
+          "    Beta (C ·ₗ box (TagA.key i) t) (C ·ₗ box (TagA.key j) u) := by\n",
+          "  apply (TagA.pairKernel C h _ _ _ _).mpr\n",
+          "  exact Or.inr ⟨by\n",
+          "    cases i\n",
+          "    · exact Or.inl .refl\n",
+          "    · exact Or.inr .refl,\n",
+          "    by\n",
+          "    cases j\n",
+          "    · exact Or.inl .refl\n",
+          "    · exact Or.inr .refl⟩\n",
+          "\n",
+          "/- A live diagonal can read its payload only after an independently supplied\n",
+          "   equality of the two classifier calls. -/\n",
+          "theorem livePayloadRead (C : Closed) (h : JointImages.Block.Exact TagA.onKey C)\n",
+          "    {f U : Closed}\n",
+          "    (nf : ¬ (Beta f (TagA.key false) ∨ Beta f (TagA.key true)))\n",
+          "    (e : Beta (C ·ₗ box f (U ·ₗ f)) (C ·ₗ box f ident)) :\n",
+          "    Beta (U ·ₗ f) ident := by\n",
+          "  have q := offKernel C h nf nf e\n",
+          "  exact (project q).2\n",
+          "\n",
+          "/- Dual gates collapse on the key/key branch.  Their equality gives no\n",
+          "   payload readback there, and off-key readback still needs the equality. -/\n",
+          "theorem dualKeyCollapse (C : Closed) (h : JointImages.Block.Exact TagA.onKey C)\n",
+          "    (t u : Closed) :\n",
+          "    Beta (C ·ₗ box (TagA.key false) t) (C ·ₗ box (TagA.key true) u) :=\n",
+          "  keyKernel C h false true t u\n",
+          "\n",
+          "theorem keyPayloadNotRead (C : Closed) (h : JointImages.Block.Exact TagA.onKey C) :\n",
+          "    Beta (C ·ₗ box (TagA.key false) ident)\n",
+          "      (C ·ₗ box (TagA.key true) (TagA.key false)) ∧\n",
+          "      ¬ Beta ident (TagA.key false) := by\n",
+          "  exact ⟨dualKeyCollapse C h _ _, TagA.identNotKey false⟩\n",
+          "\n",
+          "end FrontierResearch.ReverseB\n"
+        ]
+      ]
+    ]
+  ],
+  "ReverseV": [
+    "Seal8",
+    [
+      [
+        2123,
+        2123,
+        [
+          "/- Strict control for V3: a closed supplier can force the live first field to\n",
+          "   be a key, even when the external probe is arbitrary. -/\n",
+          "namespace FrontierResearch.ReverseBV3\n",
+          "open T Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def keySupplier : Closed := FrontierResearch.const (TagA.key false)\n",
+          "\n",
+          "theorem firstFieldKey (f : Closed) :\n",
+          "    Beta (keySupplier ·ₗ f) (TagA.key false) := by\n",
+          "  exact constApply _ _\n",
+          "\n",
+          "end FrontierResearch.ReverseBV3\n"
+        ]
+      ]
+    ]
+  ]
+}

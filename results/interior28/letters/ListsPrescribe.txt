@@ -1,0 +1,71 @@
+'FrontierResearch.P28Names.uniqueZero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.omegaPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.rigidParam' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.excludes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Bare.oneRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Bare.checkId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Bare.atWait' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Bare.zerosMap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Bare.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Bare.twoRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Bare.zeroPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Bare.display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Bare.excludeSplit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.avoids' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.common' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.inject' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.waits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Loop.same' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.shared' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Loop.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Loop.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Loop.notIdentity' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.exactAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideCycle' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.fromPrinter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.Good.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.injIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.fixedWord' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideRepeat' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.testOnZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Agreement.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Agreement.allTogether' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Print.printed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.check' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.pathSound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.pathComplete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.markTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.dots' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Print.ok' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.policy' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.compiled' depends on axioms: [propext, Quot.sound]
+<stdin>:1720:57: error: Application type mismatch: The argument
+  fun x => P28Agreement.compare dc
+has type
+  ∀ (x : ?m.100),
+    Beta (Stages.classifier c ·ₗ box (?m.106 x) (?m.107 x)) (Stages.classifier c ·ₗ box (?m.106 x) (?m.108 x)) ↔
+      E.use (?m.106 x) (?m.107 x) (?m.108 x)
+but is expected to have type
+  Beta (Stages.classifier c ·ₗ box x u) (Stages.classifier c ·ₗ box x v) ↔ E.use x u v
+in the application
+  or_congr_right fun x => P28Agreement.compare dc
+<stdin>:1722:72: error: Application type mismatch: The argument
+  fun x => ?m.129
+has type
+  (x : ?m.127) → ?m.130 x
+but is expected to have type
+  Beta (P28Agreement.observer (Stages.classifier c) u ·ₗ x) (P28Agreement.observer (Stages.classifier c) v ·ₗ x) ↔
+    E.use x u v
+in the application
+  or_congr_right fun x => ?m.129
+<stdin>:1723:2: error: No goals to be solved
+'FrontierResearch.P28Print.binaryTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.realize' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.P28Print.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]

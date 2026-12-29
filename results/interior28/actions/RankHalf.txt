@@ -1,0 +1,26 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.stamps' does not depend on any axioms
+<stdin>:428:55: error: Missing cases:
+Eq.refl
+<stdin>:428:68: error: Application type mismatch: The argument
+  t
+has type
+  Uses (some none) (copy (some (some f)) a)
+but is expected to have type
+  Uses (some (some f)) (ren (fun x => some (some f)) a)
+in the application
+  avoids (fun x e => nomatch e) a t
+<stdin>:447:6: error: Dependent elimination failed: Failed to solve equation
+  ren some (var none) ·ₗ ren some (var none) ·ₗ turn (var none) = ren (fun x => some (some f)) a✝¹
+'FrontierResearch.P28Rise.Clash.half' depends on axioms: [sorryAx]

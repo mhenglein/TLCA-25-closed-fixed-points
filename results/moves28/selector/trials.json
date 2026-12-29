@@ -1,0 +1,801 @@
+{
+  "Sail8": [
+    "Sail9",
+    [
+      [
+        1371,
+        1413,
+        []
+      ]
+    ]
+  ],
+  "Sail7": [
+    "Sail8",
+    [
+      [
+        1288,
+        1371,
+        []
+      ]
+    ]
+  ],
+  "Sail6": [
+    "Sail7",
+    [
+      [
+        1214,
+        1288,
+        []
+      ]
+    ]
+  ],
+  "Sail5": [
+    "Sail6",
+    [
+      [
+        1134,
+        1214,
+        []
+      ]
+    ]
+  ],
+  "Sail4": [
+    "Sail5",
+    [
+      [
+        1077,
+        1078,
+        [
+          "    | app a b => rw [rigO a,rigO b]; rfl\n"
+        ]
+      ],
+      [
+        1093,
+        1094,
+        [
+          "    | app a b => rw [rigO a,rigO b]; rfl\n"
+        ]
+      ],
+      [
+        1104,
+        1104,
+        [
+          "\n",
+          "theorem rollClear : Clear (roller false pin ·ₗ roller false pin) := by\n",
+          "  constructor\n",
+          "  · intro h\n",
+          "    exact Iapart ((choiceCongr I o).mp\n",
+          "      ((ridePath false pin I).red.sound.symm.trans (h.trans (ridePath false pin o).red.sound)))\n",
+          "  · intro h\n",
+          "    exact tallNe (tallChoice _ _) ((ridePath false pin o).red.sound.symm.trans h)\n"
+        ]
+      ],
+      [
+        1116,
+        1117,
+        [
+          "def safe (r : Closed) := ∀ {f t}, r = f ·ₗ t → Clear f\n"
+        ]
+      ],
+      [
+        1118,
+        1119,
+        [
+          "theorem clearEndpoint (l : Red (pick x) r) : safe r := by\n"
+        ]
+      ],
+      [
+        1122,
+        1125,
+        [
+          "      (chooseStep false pin (box I x)) l with ⟨p,_,u,h,_⟩|u\n",
+          "  · cases (app.inj u).1\n",
+          "    exact clearVia h rollClear\n"
+        ]
+      ],
+      [
+        1127,
+        1128,
+        [
+          "    | app c _ => exact clearVia c.red.sound.symm (halfClear _ _)\n"
+        ]
+      ],
+      [
+        1130,
+        1131,
+        [
+          "  exact headClear _\n"
+        ]
+      ]
+    ]
+  ],
+  "Sail3": [
+    "Sail4",
+    [
+      [
+        1048,
+        1142,
+        []
+      ]
+    ]
+  ],
+  "Sail2": [
+    "Sail3",
+    [
+      [
+        974,
+        1048,
+        []
+      ]
+    ]
+  ],
+  "Sail1": [
+    "Sail2",
+    [
+      [
+        898,
+        974,
+        []
+      ]
+    ]
+  ],
+  "Protect": [
+    "Sail1",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Address\n"
+        ]
+      ],
+      [
+        789,
+        793,
+        [
+          "/- W32 strict fragment: the Fresh12 diagonal row has an explicit stable\n",
+          "   free argument, so Address.infinite applies to it. -/\n",
+          "namespace FrontierResearch.PickRule\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n",
+          "open FrontierResearch.Address\n"
+        ]
+      ],
+      [
+        795,
+        796,
+        []
+      ],
+      [
+        797,
+        799,
+        [
+          "def pBody (z : Closed) : Body :=\n",
+          "  o ·ₗ var none ·ₗ ring (ren some z) (var none) (ren some z)\n"
+        ]
+      ],
+      [
+        800,
+        802,
+        [
+          "def pOperator (z : Closed) : Closed := lam (pBody z)\n"
+        ]
+      ],
+      [
+        803,
+        807,
+        [
+          "theorem subO {A : Type} (x : T A) :\n",
+          "    sub (fun _ : Option Empty => x) (o : T (Option Empty)) = o := by\n",
+          "  simp only [o,d,sub,up]\n"
+        ]
+      ],
+      [
+        808,
+        810,
+        [
+          "theorem oInert {A : Type} : Inert (o : T A) := by\n",
+          "  intro b r\n",
+          "  have e : lam b = (o : T A) := Rigid.eq rigO r\n",
+          "  cases e\n"
+        ]
+      ],
+      [
+        811,
+        818,
+        [
+          "theorem pOperator_eq_wrap (z : Closed) : pOperator z = wrap z z := by\n",
+          "  rfl\n"
+        ]
+      ],
+      [
+        819,
+        827,
+        [
+          "theorem pProtected (z : Closed) : Protected [.left,.right] (pBody z) := by\n",
+          "  intro _ x\n",
+          "  change At [.left,.right]\n",
+          "    (sub (fun _ : Option Empty => x)\n",
+          "      (o ·ₗ var none ·ₗ ring (ren some z) (var none) (ren some z))) x\n",
+          "  simp only [sub,subO]\n",
+          "  exact .left (inertApp oInert _) (.right oInert .here)\n"
+        ]
+      ],
+      [
+        828,
+        832,
+        [
+          "theorem pInfinite (z : Closed) : Infinite (wrap z z) := by\n",
+          "  rw [← pOperator_eq_wrap z]\n",
+          "  exact infinite (pProtected z) .refl\n"
+        ]
+      ],
+      [
+        833,
+        839,
+        [
+          "def rowBody (z y : Closed) : Body :=\n",
+          "  o ·ₗ var none ·ₗ ring (ren some z) (var none) (ren some y)\n"
+        ]
+      ],
+      [
+        840,
+        842,
+        [
+          "def rowOperator (z y : Closed) : Closed := lam (rowBody z y)\n"
+        ]
+      ],
+      [
+        843,
+        846,
+        [
+          "theorem rowOperator_eq_wrap (z y : Closed) : rowOperator z y = wrap z y := by\n",
+          "  rfl\n"
+        ]
+      ],
+      [
+        847,
+        848,
+        [
+          "theorem rowProtected (z y : Closed) : Protected [.left,.right] (rowBody z y) := by\n",
+          "  intro _ x\n",
+          "  change At [.left,.right]\n",
+          "    (sub (fun _ : Option Empty => x)\n",
+          "      (o ·ₗ var none ·ₗ ring (ren some z) (var none) (ren some y))) x\n",
+          "  simp only [sub,subO]\n",
+          "  exact .left (inertApp oInert _) (.right oInert .here)\n"
+        ]
+      ],
+      [
+        849,
+        851,
+        [
+          "theorem rowInfinite (z y : Closed) : Infinite (wrap z y) := by\n",
+          "  rw [← rowOperator_eq_wrap z y]\n",
+          "  exact infinite (rowProtected z y) .refl\n"
+        ]
+      ],
+      [
+        852,
+        899,
+        [
+          "#print axioms pOperator_eq_wrap\n",
+          "#print axioms pProtected\n",
+          "#print axioms pInfinite\n",
+          "#print axioms rowOperator_eq_wrap\n",
+          "#print axioms rowProtected\n",
+          "#print axioms rowInfinite\n",
+          "end FrontierResearch.PickRule\n"
+        ]
+      ]
+    ]
+  ],
+  "Corr": [
+    "Protect",
+    [
+      [
+        855,
+        855,
+        [
+          "/- W32 strict fragment: selector/fixed-point correspondence. -/\n",
+          "namespace FrontierResearch.PickRule\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def wfun (z y : Closed) : Closed := wrap z y\n",
+          "def pfun (z : Closed) : Closed := wrap z z\n",
+          "\n",
+          "theorem diagApp (z y : Closed) :\n",
+          "    Beta (wfun z y ·ₗ y) (pfun z ·ₗ y) := by\n",
+          "  unfold wfun pfun\n",
+          "  exact (wrapAt z y y).trans\n",
+          "    ((Beta.app (.refl) (link z y)).trans\n",
+          "      (wrapAt z z y).symm)\n",
+          "\n",
+          "def fixedFun (f : Closed → Closed) (x : Closed) : Prop := Beta (f x) x\n",
+          "\n",
+          "def selectorLaw (h : Closed → Closed) : Prop :=\n",
+          "  ∀ x, Beta (x ·ₗ h x) (h x)\n",
+          "\n",
+          "def hCong (h : Closed → Closed) : Prop :=\n",
+          "  ∀ {x y}, Beta x y → Beta (h x) (h y)\n",
+          "\n",
+          "def ffun (h : Closed → Closed) (z : Closed) : Closed → Closed :=\n",
+          "  fun x => wfun z (h x)\n",
+          "\n",
+          "def gfun (h : Closed → Closed) (z : Closed) : Closed → Closed :=\n",
+          "  fun y => h (wfun z y)\n",
+          "\n",
+          "theorem fixed_to_g (h : Closed → Closed) (z x : Closed)\n",
+          "    (hc : hCong h)\n",
+          "    (fx : fixedFun (ffun h z) x) :\n",
+          "    fixedFun (gfun h z) (h x) := by\n",
+          "  change Beta (wfun z (h x)) x at fx\n",
+          "  change Beta (h (wfun z (h x))) (h x)\n",
+          "  exact (hc fx.symm).symm\n",
+          "\n",
+          "theorem fixed_to_p (h : Closed → Closed) (z x : Closed)\n",
+          "    (sel : selectorLaw h)\n",
+          "    (fx : fixedFun (ffun h z) x) :\n",
+          "    Beta (pfun z ·ₗ h x) (h x) := by\n",
+          "  change Beta (wfun z (h x)) x at fx\n",
+          "  have a : Beta (wfun z (h x) ·ₗ h x) (x ·ₗ h x) :=\n",
+          "    Beta.app fx .refl\n",
+          "  exact (diagApp z (h x)).symm.trans (a.trans (sel x))\n",
+          "\n",
+          "theorem g_to_fixed (h : Closed → Closed) (z y : Closed)\n",
+          "    (gy : fixedFun (gfun h z) y) :\n",
+          "    fixedFun (ffun h z) (wfun z y) := by\n",
+          "  change Beta (h (wfun z y)) y at gy\n",
+          "  change Beta (wfun z (h (wfun z y))) (wfun z y)\n",
+          "  exact (wrapKernel z _ _).mpr gy\n",
+          "\n",
+          "#print axioms diagApp\n",
+          "#print axioms fixed_to_g\n",
+          "#print axioms fixed_to_p\n",
+          "#print axioms g_to_fixed\n",
+          "end FrontierResearch.PickRule\n"
+        ]
+      ]
+    ]
+  ],
+  "Picked1": [
+    "Sail1",
+    [
+      [
+        789,
+        793,
+        [
+          "namespace FrontierResearch.W32.Picked\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n"
+        ]
+      ],
+      [
+        795,
+        796,
+        []
+      ],
+      [
+        797,
+        799,
+        [
+          "abbrev Body := T (Option Empty)\n"
+        ]
+      ],
+      [
+        800,
+        802,
+        [
+          "/- Generic forms make the selector self-substitute under its outer binder. -/\n",
+          "def W {A : Type} (z x : T A) : T A :=\n",
+          "  lam ((closedIn omegaTerm : T (Option A)) ·ₗ var none ·ₗ\n",
+          "    ring (ren some z) (var none) (ren some x))\n"
+        ]
+      ],
+      [
+        803,
+        804,
+        [
+          "def P {A : Type} (z : T A) : T A :=\n",
+          "  lam ((closedIn omegaTerm : T (Option A)) ·ₗ var none ·ₗ\n",
+          "    ring (ren some z) (var none) (var none))\n",
+          "\n",
+          "theorem iSub {A B : Type} (s : A → T B) :\n",
+          "    sub s (I : T A) = I := by\n",
+          "  unfold I\n",
+          "  simp only [sub, up]\n",
+          "\n",
+          "theorem plugRenClosed (a z : Closed) :\n",
+          "    sub (plug a) (ren some z) = z := by\n",
+          "  rw [subRen]\n",
+          "  have e : (fun x : Empty => plug a (some x)) = var := by\n",
+          "    funext x\n",
+          "    exact nomatch x\n",
+          "  rw [e, subId]\n",
+          "\n",
+          "theorem upRenSub {A B : Type} (z : T A) (s : A → T B) :\n",
+          "    sub (up s) (ren some z) = ren some (sub s z) := by\n",
+          "  rw [subRen, renSub]\n",
+          "  rfl\n",
+          "\n",
+          "theorem varSub {A : Type} (m : T A) :\n",
+          "    sub (fun x : A => var x) m = m := by\n",
+          "  have e : (fun x : A => var x) = var := rfl\n",
+          "  rw [e, subId]\n",
+          "\n",
+          "theorem wSub {A B : Type} (z x : T A) (s : A → T B) :\n",
+          "    sub s (W z x) = W (sub s z) (sub s x) := by\n",
+          "  simp only [W, sub, Bohm.closedSub, ring, Loom.subRow, up,\n",
+          "    subRen, renSub]\n",
+          "  simp only [iSub, holdSub, upRenSub, renSub]\n",
+          "\n",
+          "theorem pSub {A B : Type} (z : T A) (s : A → T B) :\n",
+          "    sub s (P z) = P (sub s z) := by\n",
+          "  simp only [P, sub, Bohm.closedSub, ring, Loom.subRow, up, renSub]\n",
+          "  simp only [iSub, holdSub, upRenSub, renSub]\n",
+          "\n",
+          "theorem wApply (z x a : Closed) :\n",
+          "    Beta (W z x ·ₗ a)\n",
+          "      (omegaTerm ·ₗ a ·ₗ ring z a x) := by\n"
+        ]
+      ],
+      [
+        805,
+        806,
+        [
+          "  simp only [sub, Bohm.closedSub, ring, Loom.subRow, plug, subRen,\n",
+          "    closedSelf]\n",
+          "  simp only [iSub, holdSub, plugRenClosed, varSub]\n"
+        ]
+      ],
+      [
+        808,
+        815,
+        [
+          "theorem pApply (z a : Closed) :\n",
+          "    Beta (P z ·ₗ a)\n",
+          "      (omegaTerm ·ₗ a ·ₗ ring z a a) := by\n"
+        ]
+      ],
+      [
+        816,
+        855,
+        [
+          "  simp only [sub, Bohm.closedSub, ring, Loom.subRow, plug,\n",
+          "    closedSelf]\n",
+          "  simp only [iSub, holdSub, plugRenClosed]\n"
+        ]
+      ],
+      [
+        857,
+        860,
+        [
+          "def R (z : Closed) : Closed :=\n",
+          "  lam (lam\n",
+          "    ((closedIn omegaTerm : T (Option (Option Empty))) ·ₗ\n",
+          "      (((var (some none) : T (Option (Option Empty))) ·ₗ var (some none)) ·ₗ\n",
+          "        var none) ·ₗ\n",
+          "      ring (closedIn z : T (Option (Option Empty)))\n",
+          "        (((var (some none) : T (Option (Option Empty))) ·ₗ var (some none)) ·ₗ\n",
+          "          var none)\n",
+          "        (((var (some none) : T (Option (Option Empty))) ·ₗ var (some none)) ·ₗ\n",
+          "          var none)))\n"
+        ]
+      ],
+      [
+        861,
+        863,
+        [
+          "def Tterm (z t : Closed) : Closed := R z ·ₗ R z ·ₗ t\n"
+        ]
+      ],
+      [
+        864,
+        865,
+        [
+          "theorem rApply (z r t : Closed) :\n",
+          "    Beta (R z ·ₗ r ·ₗ t)\n",
+          "      (omegaTerm ·ₗ (r ·ₗ r ·ₗ t) ·ₗ\n",
+          "        ring z (r ·ₗ r ·ₗ t) (r ·ₗ r ·ₗ t)) := by\n",
+          "  apply Beta.trans (Beta.app Beta.root .refl)\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, Bohm.closedSub, ring, Loom.subRow, up, plug, subRen,\n",
+          "    closedSelf]\n",
+          "  simp only [iSub, holdSub, Bohm.closedSub, subId, closedSelf]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        866,
+        869,
+        [
+          "theorem tFixed (z t : Closed) : Fixed (P z) (Tterm z t) := by\n",
+          "  unfold Fixed\n",
+          "  exact (pApply z (Tterm z t)).trans (rApply z (R z) t).symm\n"
+        ]
+      ],
+      [
+        870,
+        873,
+        [
+          "def Q : Closed := lam (point (P (var none)))\n",
+          "def z0 : Closed := point Q\n",
+          "def Fop : Closed := lam (W (ren some z0) (point (var none)))\n"
+        ]
+      ],
+      [
+        874,
+        879,
+        [
+          "theorem pointSub' {A B : Type} (m : T A) (s : A → T B) :\n",
+          "    sub s (point m) = point (sub s m) := by\n",
+          "  simp only [point, delta, sub, BohmSeed.shift, up]\n"
+        ]
+      ],
+      [
+        880,
+        882,
+        [
+          "theorem qApply (a : Closed) : Beta (Q ·ₗ a) (point (P a)) := by\n",
+          "  apply Beta.trans Beta.root\n",
+          "  rw [pointSub', pSub]\n",
+          "  simp only [sub, plug]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        883,
+        892,
+        [
+          "theorem zLaw : Beta (point (P z0)) z0 := by\n",
+          "  unfold z0\n",
+          "  exact (qApply (point Q)).symm.trans (pointFixed Q)\n"
+        ]
+      ],
+      [
+        893,
+        897,
+        [
+          "theorem pZfixed : Fixed (P z0) z0 := by\n",
+          "  exact (Beta.app .refl zLaw.symm).trans\n",
+          "    ((pointFixed (P z0)).trans zLaw)\n"
+        ]
+      ],
+      [
+        898,
+        899,
+        [
+          "theorem familyFixed (t : Closed) : Fixed (P z0) (Tterm z0 t) :=\n",
+          "  tFixed z0 t\n",
+          "\n",
+          "theorem fApply (x : Closed) :\n",
+          "    Beta (Fop ·ₗ x) (W z0 (point x)) := by\n",
+          "  apply Beta.trans Beta.root\n",
+          "  rw [wSub, pointSub']\n",
+          "  simp only [sub, plug, subRen, subId]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem fixedToP {x : Closed} (h : Fixed Fop x) :\n",
+          "    Fixed (P z0) (point x) := by\n",
+          "  unfold Fixed\n",
+          "  have e : Beta (W z0 (point x)) x := (fApply x).symm.trans h\n",
+          "  have hx : Beta (W z0 (point x) ·ₗ point x) (point x) :=\n",
+          "    (Beta.app e .refl).trans (pointFixed x)\n",
+          "  exact (pApply z0 (point x)).trans ((wApply z0 (point x) (point x)).symm.trans hx)\n",
+          "\n",
+          "#print axioms wSub\n",
+          "#print axioms pSub\n",
+          "#print axioms rApply\n",
+          "#print axioms tFixed\n",
+          "#print axioms zLaw\n",
+          "#print axioms fixedToP\n",
+          "\n",
+          "end FrontierResearch.W32.Picked\n"
+        ]
+      ]
+    ]
+  ],
+  "Picked2": [
+    "Picked1",
+    [
+      [
+        934,
+        934,
+        [
+          "namespace FrontierResearch.W32.Picked\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- Every reduct of a two-argument Ω shell keeps the Ω head and exposes\n",
+          "   independent reducts of the two arguments.  This is the first nontrivial\n",
+          "   step needed for comparing T_t with a Curry point. -/\n",
+          "theorem omegaPairRed (x y : Closed) {r : Closed}\n",
+          "    (h : Red (omegaTerm ·ₗ x ·ₗ y) r) :\n",
+          "    ∃ x' y', r = omegaTerm ·ₗ x' ·ₗ y' ∧ Red x x' ∧ Red y y' := by\n",
+          "  generalize e : omegaTerm ·ₗ x ·ₗ y = q at h\n",
+          "  induction h generalizing x y with\n",
+          "  | refl => exact ⟨x,y,e.symm,.refl,.refl⟩\n",
+          "  | step p _ ih =>\n",
+          "    rw [← e] at p\n",
+          "    cases p with\n",
+          "    | app a b =>\n",
+          "      obtain ⟨u,eu,ru⟩ := FrontierResearch.FreshLink.tailRed (.step a .refl)\n",
+          "      have rest : Red (omegaTerm ·ₗ u ·ₗ _) _ := by\n",
+          "        rw [← eu]\n",
+          "        exact ‹_›\n",
+          "      obtain ⟨u',v',ev,ru',rv'⟩ := ih (x := u) (y := _) rest\n",
+          "      exact ⟨u',v',ev,ru.trans ru',(.step b .refl).trans rv'⟩\n",
+          "\n",
+          "#print axioms omegaPairRed\n",
+          "\n",
+          "end FrontierResearch.W32.Picked\n"
+        ]
+      ]
+    ]
+  ],
+  "Picked3": [
+    "Picked2",
+    [
+      [
+        939,
+        943,
+        [
+          "theorem omegaPairRedChecked (x y : Closed) {r : Closed}\n"
+        ]
+      ],
+      [
+        945,
+        958,
+        [
+          "  exact headOnly x y h\n"
+        ]
+      ],
+      [
+        959,
+        960,
+        [
+          "theorem omegaPairBetaChecked (a b c d : Closed)\n",
+          "    (h : Beta (omegaTerm ·ₗ a ·ₗ b) (omegaTerm ·ₗ c ·ₗ d)) :\n",
+          "    Beta a c ∧ Beta b d := by\n",
+          "  obtain ⟨r,l,r'⟩ := churchRosser.mp h\n",
+          "  obtain ⟨a',b',e,l1,l2⟩ := omegaPairRedChecked a b l\n",
+          "  obtain ⟨c',d',f,r1,r2⟩ := omegaPairRedChecked c d r'\n",
+          "  have ef : omegaTerm ·ₗ a' ·ₗ b' = omegaTerm ·ₗ c' ·ₗ d' := e.symm.trans f\n",
+          "  have ea : a' = c' := (app.inj (app.inj ef).1).2\n",
+          "  have eb : b' = d' := (app.inj ef).2\n",
+          "  have ab : Beta a' c' := by rw [ea]; exact .refl\n",
+          "  have bb : Beta b' d' := by rw [eb]; exact .refl\n",
+          "  exact ⟨l1.sound.trans (ab.trans r1.sound.symm),\n",
+          "    l2.sound.trans (bb.trans r2.sound.symm)⟩\n",
+          "\n",
+          "#print axioms omegaPairRedChecked\n",
+          "#print axioms omegaPairBetaChecked\n"
+        ]
+      ]
+    ]
+  ],
+  "Picked4": [
+    "Picked1",
+    [
+      [
+        934,
+        934,
+        [
+          "namespace FrontierResearch.W32.Picked\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- If a proposed R-origin candidate equals a Curry-point image, the rigid\n",
+          "   literal Ω head forces equality of the corresponding ring payloads. -/\n",
+          "theorem candidateShell {t y : Closed}\n",
+          "    (h : Beta (Tterm z0 t) (point (W z0 y))) :\n",
+          "    Beta (ring z0 (Tterm z0 t) (Tterm z0 t))\n",
+          "      (ring z0 (point (W z0 y)) y) := by\n",
+          "  have ht : Beta\n",
+          "      (omegaTerm ·ₗ (Tterm z0 t) ·ₗ ring z0 (Tterm z0 t) (Tterm z0 t))\n",
+          "      (Tterm z0 t) := (rApply z0 (R z0) t).symm\n",
+          "  have hp0 : Beta (point (W z0 y)) (W z0 y ·ₗ point (W z0 y)) :=\n",
+          "    (pointFixed (W z0 y)).symm\n",
+          "  have hp1 : Beta (W z0 y ·ₗ point (W z0 y))\n",
+          "      (omegaTerm ·ₗ point (W z0 y) ·ₗ\n",
+          "        ring z0 (point (W z0 y)) y) :=\n",
+          "    wApply z0 y (point (W z0 y))\n",
+          "  have hp : Beta (point (W z0 y))\n",
+          "      (omegaTerm ·ₗ point (W z0 y) ·ₗ\n",
+          "        ring z0 (point (W z0 y)) y) := hp0.trans hp1\n",
+          "  have shells : Beta\n",
+          "      (omegaTerm ·ₗ (Tterm z0 t) ·ₗ ring z0 (Tterm z0 t) (Tterm z0 t))\n",
+          "      (omegaTerm ·ₗ point (W z0 y) ·ₗ\n",
+          "        ring z0 (point (W z0 y)) y) := ht.trans (h.trans hp)\n",
+          "  exact (omegaPairBetaChecked _ _ _ _ shells).2\n",
+          "\n",
+          "#print axioms candidateShell\n",
+          "\n",
+          "end FrontierResearch.W32.Picked\n"
+        ]
+      ]
+    ]
+  ],
+  "PickedGood4": [
+    "Picked3",
+    [
+      [
+        962,
+        962,
+        [
+          "namespace FrontierResearch.W32.Picked\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- If a proposed R-origin candidate equals a Curry-point image, the rigid\n",
+          "   literal Ω head forces equality of the corresponding ring payloads. -/\n",
+          "theorem candidateShell {t y : Closed}\n",
+          "    (h : Beta (Tterm z0 t) (point (W z0 y))) :\n",
+          "    Beta (ring z0 (Tterm z0 t) (Tterm z0 t))\n",
+          "      (ring z0 (point (W z0 y)) y) := by\n",
+          "  have ht : Beta\n",
+          "      (omegaTerm ·ₗ (Tterm z0 t) ·ₗ ring z0 (Tterm z0 t) (Tterm z0 t))\n",
+          "      (Tterm z0 t) := (rApply z0 (R z0) t).symm\n",
+          "  have hp0 : Beta (point (W z0 y)) (W z0 y ·ₗ point (W z0 y)) :=\n",
+          "    (pointFixed (W z0 y)).symm\n",
+          "  have hp1 : Beta (W z0 y ·ₗ point (W z0 y))\n",
+          "      (omegaTerm ·ₗ point (W z0 y) ·ₗ\n",
+          "        ring z0 (point (W z0 y)) y) :=\n",
+          "    wApply z0 y (point (W z0 y))\n",
+          "  have hp : Beta (point (W z0 y))\n",
+          "      (omegaTerm ·ₗ point (W z0 y) ·ₗ\n",
+          "        ring z0 (point (W z0 y)) y) := hp0.trans hp1\n",
+          "  have shells : Beta\n",
+          "      (omegaTerm ·ₗ (Tterm z0 t) ·ₗ ring z0 (Tterm z0 t) (Tterm z0 t))\n",
+          "      (omegaTerm ·ₗ point (W z0 y) ·ₗ\n",
+          "        ring z0 (point (W z0 y)) y) := ht.trans (h.trans hp)\n",
+          "  exact (omegaPairBetaChecked _ _ _ _ shells).2\n",
+          "\n",
+          "#print axioms candidateShell\n",
+          "\n",
+          "end FrontierResearch.W32.Picked\n"
+        ]
+      ]
+    ]
+  ],
+  "Picked5": [
+    "PickedGood4",
+    [
+      [
+        994,
+        994,
+        [
+          "namespace FrontierResearch.W32.Picked\n",
+          "open T Factor Bohm\n",
+          "open FrontierResearch.FreshLink\n",
+          "open FrontierResearch.FixedTraces.Select\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "\n",
+          "/- The C021 comparison can be applied to the two ring payloads.  It yields\n",
+          "   the intended old-seed/printed-endpoint disjunction, but leaves the old\n",
+          "   branch explicit. -/\n",
+          "theorem candidateLook {t y : Closed}\n",
+          "    (h : Beta (Tterm z0 t) (point (W z0 y))) :\n",
+          "    ∃ r : Closed, ∃ u v, (u = y ∨ Literal (paper z0 (point (W z0 y))) u) ∧\n",
+          "      Red (Tterm z0 t) v ∧ Red u v ∧ bsize v < bsize r := by\n",
+          "  obtain ⟨r, l, q⟩ := churchRosser.mp (candidateShell h)\n",
+          "  rw [ringClosed] at l q\n",
+          "  obtain ⟨u, v, hy, rx, ru, sz⟩ :=\n",
+          "    closedTwoListLook (paper z0 (Tterm z0 t))\n",
+          "      (paper z0 (point (W z0 y))) (Tterm z0 t) y r l q\n",
+          "  exact ⟨r, u, v, hy, rx, ru, sz⟩\n",
+          "\n",
+          "#print axioms candidateLook\n",
+          "\n",
+          "end FrontierResearch.W32.Picked\n"
+        ]
+      ]
+    ]
+  ]
+}

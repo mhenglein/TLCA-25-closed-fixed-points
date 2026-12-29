@@ -1,0 +1,9 @@
+<stdin>:13:19: error: Application type mismatch: The argument
+  Beta.root
+has type
+  Beta (lam ?m.37 ·ₗ ?m.38) (sub (plug ?m.38) ?m.37)
+but is expected to have type
+  Beta ident ident
+in the application
+  Beta.app Beta.root
+<stdin>:17:37: error(lean.unknownIdentifier): Unknown identifier `omegaNotI`

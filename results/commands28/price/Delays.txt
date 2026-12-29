@@ -1,0 +1,40 @@
+<stdin>:556:41: error(lean.unknownIdentifier): Unknown identifier `normal`
+
+Note: It is not possible to treat `normal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:560:25: error(lean.unknownIdentifier): Unknown identifier `normalRigid`
+<stdin>:563:8: error: declaration uses `sorry`
+<stdin>:568:18: error(lean.unknownIdentifier): Unknown identifier `normal`
+
+Note: It is not possible to treat `normal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:573:13: error(lean.unknownIdentifier): Unknown identifier `normal`
+<stdin>:574:10: error(lean.unknownIdentifier): Unknown identifier `normal`
+<stdin>:575:8: error(lean.unknownIdentifier): Unknown identifier `normalRigid`
+<stdin>:597:51: error(lean.unknownIdentifier): Unknown identifier `normal`
+
+Note: It is not possible to treat `normal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:598:9: error(lean.unknownIdentifier): Unknown identifier `normal`
+
+Note: It is not possible to treat `normal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:598:31: error(lean.unknownIdentifier): Unknown identifier `normal`
+
+Note: It is not possible to treat `normal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:610:71: error: Application type mismatch: The argument
+  h
+has type
+  Nat
+of sort `Type` but is expected to have type
+  T ?m.2
+of sort `Type 1` in the application
+  point h
+<stdin>:611:54: error: Application type mismatch: The argument
+  F
+has type
+  Closed
+of sort `Type 1` but is expected to have type
+  ?m.15 → Nat
+of sort `Type` in the application
+  code F
+<stdin>:630:8: error: declaration uses `sorry`
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Meter28.Slow.spent' depends on axioms: [sorryAx]
+'FrontierResearch.Meter28.Separation.escape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

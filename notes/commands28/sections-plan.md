@@ -1,0 +1,7 @@
+# Section-selection tests
+
+28 December 2026 · [Feedback](feedback.md) · [Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8148201952)
+
+Test whether failure of selection at the marker can force the corresponding fixed value to disappear. First use the operator with restricted closed choices in ClosedChoices.Main.pointwise. Verify the quantifier over every closed operator, choose a value different from the default, then try to make the distinguished operator readable at a real classifier marker. Check the kernel in both directions. Try to refute the resulting miss immediately by solving the equation for the second coordinate for an arbitrary old value. For a meaningful positive example one must exhibit an actual nonlift, with all closed terms allowed in the candidate proof.
+
+Independently, try V(w,z) = C(const w,z) and four related nestings. First check whether self-application already supplies a section. A section at one class must not be used to count arbitrary solutions. Test whether a diagonal identifies its exact value there and whether the same argument works if the section is only required to be correct within the classifier image. Distinguish an output of the fixed H row from an output on any frame. Stop at a proof, a circular premise or five inconclusive variants. Apply Lean at the diagonal, the interpolation and the proposed marker laws. In the case of a failure preserve the original diagnostic and give the repaired scope.

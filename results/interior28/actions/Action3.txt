@@ -1,0 +1,22 @@
+'FrontierResearch.P28Action.expose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Action.omegaPlain' depends on axioms: [propext]
+'FrontierResearch.P28Action.peel' depends on axioms: [propext, Quot.sound]
+<stdin>:111:12: error(lean.invalidField): Invalid field `eq`: The environment does not contain `Function.eq`, so it is not possible to project the field `eq` from an expression
+  a.left
+of type `Par X ?m.37 → ?m.37 = X`
+<stdin>:111:2: error: Tactic `cases` failed: major premise type is not an inductive type
+  ?m.38
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+i : Nat
+X Y : Closed
+u : Stages.Body
+a : EndPt X
+t : Beta X (act i u ·ₗ Y)
+w✝ : T Empty
+l : Red X w✝
+r : Red (FiniteTemplates.Guard.guard i ·ₗ sub (plug Y) u) w✝
+x✝ : ?m.38
+⊢ False
+'FrontierResearch.P28Action.powers' depends on axioms: [propext, sorryAx, Quot.sound]

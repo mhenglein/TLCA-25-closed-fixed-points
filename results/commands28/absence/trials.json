@@ -1,0 +1,227 @@
+{
+  "MissingTag": [
+    "GrantEdge",
+    [
+      [
+        3136,
+        3184,
+        []
+      ]
+    ]
+  ],
+  "MoreRoom": [
+    "MissingTag",
+    [
+      [
+        3063,
+        3136,
+        []
+      ]
+    ]
+  ],
+  "OtherRead": [
+    "MoreRoom",
+    [
+      [
+        3063,
+        3063,
+        [
+          "namespace FrontierResearch.Trap28.Call\n",
+          "open T MeterProject Stages Factor\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F t : Closed} {c : Stages.Data}\n",
+          "\n",
+          "theorem finiteHitCorollary (f : Frame F (End c)) (fin : ¬ Infinite F) :\n",
+          "    ∀ t, ∃ y, End c y ∧ Beta (X F t) y := by\n",
+          "  intro t\n",
+          "  apply Classical.byContradiction\n",
+          "  intro miss\n",
+          "  have hm : ¬ Hit F (End c) t := by\n",
+          "    intro h\n",
+          "    exact miss h\n",
+          "  obtain ⟨q,o⟩ := off f hm\n",
+          "  exact fin (many o)\n",
+          "\n",
+          "end FrontierResearch.Trap28.Call\n"
+        ]
+      ]
+    ]
+  ],
+  "Room": [
+    "MoreRoom",
+    [
+      [
+        2988,
+        2990,
+        [
+          "  simp only [W,body,factory,sub,subRen,up,plug]\n",
+          "  simp only [←renSub,subId,sBox,sub,plug,up]\n"
+        ]
+      ],
+      [
+        2998,
+        2999,
+        [
+          "  simp only [build,sub,cancel,plug]\n"
+        ]
+      ],
+      [
+        3051,
+        3052,
+        [
+          "  refine ⟨fun i => u ·ₗ Factor.witness i,fun _ => a.fixed _,?_⟩\n"
+        ]
+      ],
+      [
+        3053,
+        3054,
+        [
+          "  exact SwapLabels.witnessDistinct _ _ ((a.exact _ _).mp e)\n"
+        ]
+      ]
+    ]
+  ],
+  "Rope": [
+    "MoreRoom",
+    [
+      [
+        2970,
+        3063,
+        []
+      ]
+    ]
+  ],
+  "SplinterFix": [
+    "Rope",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        2890,
+        2970,
+        []
+      ]
+    ]
+  ],
+  "Splinter": [
+    "SplinterFix",
+    [
+      [
+        2864,
+        2866,
+        [
+          "  by_contra v\n"
+        ]
+      ]
+    ]
+  ],
+  "TollBoth": [
+    "SplinterFix",
+    [
+      [
+        2809,
+        2889,
+        []
+      ]
+    ]
+  ],
+  "TollPair": [
+    "TollBoth",
+    [
+      [
+        2771,
+        2773,
+        [
+          "  obtain ⟨_,l,r⟩ := churchRosser.mp a\n",
+          "  have lift {f g : Closed} (d : Red f g) : Red (W F f) (W F g) := by\n",
+          "    have q := ((d.rename some).rename some).lam.lam\n",
+          "    exact .lam (.app (.app (.app (.app (.app .refl (q.rename some)) .refl) .refl) .refl) .refl)\n",
+          "  exact (lift l).sound.trans (lift r).sound.symm\n"
+        ]
+      ]
+    ]
+  ],
+  "DualFront": [
+    "TollBoth",
+    [
+      [
+        2762,
+        2809,
+        []
+      ]
+    ]
+  ],
+  "TwoFronts": [
+    "DualFront",
+    [
+      [
+        2668,
+        2669,
+        [
+          "  project : ∀ {x y i} [g : Target], Compare i (F ·ₗ x) (F ·ₗ y) →\n"
+        ]
+      ]
+    ]
+  ],
+  "TongsReadFix": [
+    "DualFront",
+    [
+      [
+        2658,
+        2762,
+        []
+      ]
+    ]
+  ],
+  "TongsRead": [
+    "TongsReadFix",
+    [
+      [
+        2581,
+        2582,
+        [
+          "    simp only [sub,up,plug,box,ren,renRen]\n"
+        ]
+      ],
+      [
+        2620,
+        2621,
+        []
+      ],
+      [
+        2629,
+        2630,
+        []
+      ]
+    ]
+  ],
+  "Tongs": [
+    "TongsReadFix",
+    [
+      [
+        2547,
+        2658,
+        []
+      ]
+    ]
+  ],
+  "Ruling": [
+    "Tongs",
+    [
+      [
+        1345,
+        1888,
+        []
+      ],
+      [
+        2451,
+        2547,
+        []
+      ]
+    ]
+  ]
+}

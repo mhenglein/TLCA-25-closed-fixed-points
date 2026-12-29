@@ -1,0 +1,96 @@
+{
+  "Naked5": [
+    "Naked6",
+    [
+      [
+        5957,
+        5958,
+        [
+          "  fun l => e.notBeta (t.symm.trans l.sound)\n"
+        ]
+      ],
+      [
+        6187,
+        6222,
+        []
+      ]
+    ]
+  ],
+  "Naked4": [
+    "Naked5",
+    [
+      [
+        5949,
+        5950,
+        [
+          "def Cold (x : Closed) := ∀ {b : Body}, ¬ Red x (lam b)\n"
+        ]
+      ],
+      [
+        6036,
+        6037,
+        [
+          "  exact e.pulls d\n"
+        ]
+      ],
+      [
+        6052,
+        6053,
+        [
+          "  exact f.cancel j ((f.app _).cancel (j.app _) e)\n"
+        ]
+      ]
+    ]
+  ],
+  "Naked3": [
+    "Naked4",
+    [
+      [
+        6034,
+        6035,
+        [
+          "  have u := frozen.move (Third.firstRead l)\n"
+        ]
+      ],
+      [
+        6050,
+        6051,
+        [
+          "  have j := readCold l (plugQuiet k m)\n"
+        ]
+      ],
+      [
+        6057,
+        6187,
+        []
+      ]
+    ]
+  ],
+  "Naked2": [
+    "Naked3",
+    [
+      [
+        6000,
+        6057,
+        []
+      ]
+    ]
+  ],
+  "Naked1": [
+    "Naked2",
+    [
+      [
+        5869,
+        5870,
+        [
+          "    cases e : σ i <;> simpa [e,ren,absHead] using j\n"
+        ]
+      ],
+      [
+        5948,
+        6000,
+        []
+      ]
+    ]
+  ]
+}

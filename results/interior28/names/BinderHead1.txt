@@ -1,0 +1,25 @@
+'FrontierResearch.P28Names.uniqueZero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.omegaPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.rigidParam' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Names.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:134:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sub ?s (closedIn ?m)
+in the target expression
+  Red (sub (fun x => b) (closedIn F ·ₗ var ())) b
+
+a F : Closed
+h : Fixed F a
+t : T (Option Empty)
+a0 : Red a t.lam
+u : T (Option Empty)
+right✝ : Red t u
+l : Red (F ·ₗ a) u.lam
+r : Red t.lam u.lam
+q : Red (sub (fun x => closedIn a) (behavior F)) (closedIn u.lam)
+k : Mask () (behavior F) (sub (fun x => closedIn a) (behavior F))
+x : Red (behavior F) (var ())
+b : Closed
+d : Red (sub (fun x => b) (closedIn F ·ₗ var ())) b
+⊢ Fixed F b
+'FrontierResearch.P28Names.either' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.P28Names.excludes' depends on axioms: [propext, Quot.sound]

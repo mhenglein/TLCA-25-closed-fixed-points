@@ -1,0 +1,59 @@
+<stdin>:22:2: error: Type mismatch
+  Beta.root
+has type
+  Beta (lam ?m.18 ·ₗ ?m.19) (sub (plug ?m.19) ?m.18)
+but is expected to have type
+  Beta c c
+<stdin>:21:13: error: This simp argument is unused:
+  sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [up, plug, renRen, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:21:18: error: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, plug, renRen, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:21:22: error: This simp argument is unused:
+  plug
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, renRen, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:29:2: error: Tactic `apply` failed: could not unify the conclusion of `Beta.trans (Beta.app Beta.refl (sndBox a t))`
+  Beta (?m.28 ·ₗ snd (box a t)) ?m.21
+with the goal
+  Beta
+    (sub (plug ((var none ·ₗ ren (fun x => some (some x)) a ·ₗ ren some (var none)).lam.lam ·ₗ t)) (lift1 U) ·ₗ
+      (sub (plug ((var none ·ₗ ren (fun x => some (some x)) a ·ₗ ren some (var none)).lam.lam ·ₗ t)) (lift1 sndF) ·ₗ
+        ((var none ·ₗ ren (fun x => some (some x)) a ·ₗ ren some (var none)).lam.lam ·ₗ t)))
+    (U ·ₗ t)
+
+Note: The full type of `Beta.trans (Beta.app Beta.refl (sndBox a t))` is
+  Beta (?m.28 ·ₗ t) ?m.21 → Beta (?m.28 ·ₗ snd (box a t)) ?m.21
+
+a U t : Closed
+⊢ Beta
+    (sub (plug ((var none ·ₗ ren (fun x => some (some x)) a ·ₗ ren some (var none)).lam.lam ·ₗ t)) (lift1 U) ·ₗ
+      (sub (plug ((var none ·ₗ ren (fun x => some (some x)) a ·ₗ ren some (var none)).lam.lam ·ₗ t)) (lift1 sndF) ·ₗ
+        ((var none ·ₗ ren (fun x => some (some x)) a ·ₗ ren some (var none)).lam.lam ·ₗ t)))
+    (U ·ₗ t)
+<stdin>:28:18: error: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, plug, renRen, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:28:36: error: This simp argument is unused:
+  cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, renRen]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

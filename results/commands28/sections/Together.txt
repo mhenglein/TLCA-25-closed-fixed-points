@@ -1,0 +1,7 @@
+'J28Wrapped.wrapped_exact_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28Wrapped.wrapped_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28Wrapped.lift_all' depends on axioms: [propext, Quot.sound]
+'J28Wrapped.wrapped_lift_all' depends on axioms: [propext, Quot.sound]
+'J28Wrapped.installLaw' depends on axioms: [propext, Quot.sound]
+'J28Wrapped.everySection' depends on axioms: [propext, Quot.sound]
+'J28Wrapped.allTogether' depends on axioms: [propext, Classical.choice, Quot.sound]

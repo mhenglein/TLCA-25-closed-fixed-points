@@ -1,0 +1,1108 @@
+{
+  "LitRen": [
+    "LitRen2",
+    [
+      [
+        958,
+        959,
+        [
+          "    have d := darkSub (m:=ren f (m ·ₗ n)) z s\n"
+        ]
+      ]
+    ]
+  ],
+  "LitHalf": [
+    "LitRen2",
+    [
+      [
+        930,
+        993,
+        []
+      ]
+    ]
+  ],
+  "LitRev2": [
+    "LitHalf",
+    [
+      [
+        896,
+        930,
+        []
+      ]
+    ]
+  ],
+  "LitRev": [
+    "LitRev2",
+    [
+      [
+        853,
+        858,
+        [
+          "  · change Often (sub _ (closedIn Y ·ₗ var none))\n",
+          "    rw [sub,closedSub]\n"
+        ]
+      ],
+      [
+        886,
+        887,
+        [
+          "    (Address.inertRen (g := some) (fun _ q => g _ (r.trans q))) t\n"
+        ]
+      ]
+    ]
+  ],
+  "Lit2": [
+    "LitRev2",
+    [
+      [
+        829,
+        896,
+        []
+      ]
+    ]
+  ],
+  "Lit": [
+    "Lit2",
+    [
+      [
+        794,
+        795,
+        [
+          "theorem E.normal (e : E x m n) (h : normal n = true) : normal m = true := by\n"
+        ]
+      ],
+      [
+        803,
+        805,
+        [
+          "  induction h generalizing m with\n",
+          "  | nf a => exact norm (e.normal a)\n"
+        ]
+      ]
+    ]
+  ],
+  "CleanOpen2": [
+    "Lit2",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        767,
+        829,
+        []
+      ]
+    ]
+  ],
+  "CleanOpen": [
+    "CleanOpen2",
+    [
+      [
+        735,
+        738,
+        [
+          "  induction j, b using Nat.le_induction with\n",
+          "  | base => exact blindOpen a _ _\n",
+          "  | succ _ _ ih => exact DuplicationGroups.Views.apply (.beta .refl) ih\n"
+        ]
+      ]
+    ]
+  ],
+  "CleanMax": [
+    "CleanOpen2",
+    [
+      [
+        722,
+        766,
+        []
+      ]
+    ]
+  ],
+  "CleanOp": [
+    "CleanMax",
+    [
+      [
+        4,
+        443,
+        []
+      ],
+      [
+        685,
+        722,
+        []
+      ]
+    ]
+  ],
+  "CleanRead": [
+    "CleanOp",
+    [
+      [
+        3,
+        4,
+        []
+      ],
+      [
+        218,
+        246,
+        []
+      ]
+    ]
+  ],
+  "CleanEta2": [
+    "CleanRead",
+    [
+      [
+        169,
+        217,
+        []
+      ]
+    ]
+  ],
+  "CleanEta": [
+    "CleanEta2",
+    [
+      [
+        128,
+        129,
+        [
+          "  induction r generalizing m with\n"
+        ]
+      ]
+    ]
+  ],
+  "CleanLoop": [
+    "CleanEta2",
+    [
+      [
+        89,
+        169,
+        []
+      ]
+    ]
+  ],
+  "CovHeight": [
+    "CleanMax",
+    [
+      [
+        0,
+        4,
+        []
+      ],
+      [
+        442,
+        723,
+        []
+      ]
+    ]
+  ],
+  "CovFour": [
+    "CovHeight",
+    [
+      [
+        373,
+        437,
+        []
+      ]
+    ]
+  ],
+  "CovProbes": [
+    "CovFour",
+    [
+      [
+        3,
+        194,
+        []
+      ],
+      [
+        329,
+        373,
+        []
+      ]
+    ]
+  ],
+  "CovBlind": [
+    "CovProbes",
+    [
+      [
+        106,
+        107,
+        [
+          "  rw [show j = (j-i) + i by omega,Injective.itAdd,Injective.itAdd]\n"
+        ]
+      ],
+      [
+        111,
+        138,
+        []
+      ]
+    ]
+  ],
+  "CovStep": [
+    "CovBlind",
+    [
+      [
+        61,
+        62,
+        [
+          "  exact ⟨by rintro _ rfl; cases g,fun _ => clash g⟩\n"
+        ]
+      ],
+      [
+        65,
+        111,
+        []
+      ]
+    ]
+  ],
+  "Action5": [
+    "CovFour",
+    [
+      [
+        0,
+        3,
+        []
+      ],
+      [
+        193,
+        374,
+        []
+      ]
+    ]
+  ],
+  "Action4": [
+    "Action5",
+    [
+      [
+        154,
+        189,
+        []
+      ]
+    ]
+  ],
+  "Action3": [
+    "Action4",
+    [
+      [
+        110,
+        111,
+        [
+          "  cases a.1.eq l\n"
+        ]
+      ]
+    ]
+  ],
+  "Action2": [
+    "Action4",
+    [
+      [
+        106,
+        154,
+        []
+      ]
+    ]
+  ],
+  "Action": [
+    "Action2",
+    [
+      [
+        23,
+        24,
+        [
+          "  subRed _ e\n"
+        ]
+      ],
+      [
+        68,
+        106,
+        []
+      ]
+    ]
+  ],
+  "LateShift": [
+    "LateShift2",
+    [
+      [
+        50,
+        52,
+        [
+          "  | succ n ih => exact (next n (n+1) x).trans\n"
+        ]
+      ]
+    ]
+  ],
+  "RankPair2": [
+    "RankEnd",
+    [
+      [
+        856,
+        901,
+        []
+      ]
+    ]
+  ],
+  "RankPair": [
+    "RankPair2",
+    [
+      [
+        828,
+        829,
+        [
+          "  induction h generalizing t with\n"
+        ]
+      ]
+    ]
+  ],
+  "RankPick2": [
+    "RankPair2",
+    [
+      [
+        791,
+        856,
+        []
+      ]
+    ]
+  ],
+  "RankPick": [
+    "RankPick2",
+    [
+      [
+        768,
+        769,
+        [
+          "    exact congrArg₂ app (ih fun z u => h z (.inl u)) (jh fun z u => h z (.inr u))\n"
+        ]
+      ],
+      [
+        782,
+        785,
+        [
+          "    rwa [renAsSub (r := id),subId] at w\n"
+        ]
+      ]
+    ]
+  ],
+  "RankCode": [
+    "RankPick2",
+    [
+      [
+        716,
+        791,
+        []
+      ]
+    ]
+  ],
+  "RankRaw": [
+    "RankCode",
+    [
+      [
+        634,
+        716,
+        []
+      ]
+    ]
+  ],
+  "RankMove": [
+    "RankRaw",
+    [
+      [
+        578,
+        634,
+        []
+      ]
+    ]
+  ],
+  "RankFuel": [
+    "RankMove",
+    [
+      [
+        519,
+        578,
+        []
+      ]
+    ]
+  ],
+  "RankHalf2": [
+    "RankFuel",
+    [
+      [
+        457,
+        519,
+        []
+      ]
+    ]
+  ],
+  "RankHalf": [
+    "RankHalf2",
+    [
+      [
+        427,
+        428,
+        [
+          "  exact avoids (g:=fun _ => some (some f)) (fun _ e => nomatch e) a t\n"
+        ]
+      ],
+      [
+        437,
+        445,
+        []
+      ],
+      [
+        451,
+        454,
+        [
+          "      cases t with\n",
+          "      | ap l u => cases l; rw [u.coreEq]; exact .inl rfl\n",
+          "      | lost => exact .inr ⟨_,rfl⟩\n",
+          "      | cross => contradiction\n"
+        ]
+      ]
+    ]
+  ],
+  "RankStamp": [
+    "RankHalf2",
+    [
+      [
+        417,
+        457,
+        []
+      ]
+    ]
+  ],
+  "Rank": [
+    "RankStamp",
+    [
+      [
+        383,
+        417,
+        []
+      ]
+    ]
+  ],
+  "RiseMatch3": [
+    "Rank",
+    [
+      [
+        16,
+        17,
+        [
+          "def turn (x : T A) := lam (var none ·ₗ ren some x)\n"
+        ]
+      ],
+      [
+        27,
+        28,
+        [
+          "  simp only [turn,sub,BohmSeed.shift,up]\n"
+        ]
+      ],
+      [
+        52,
+        53,
+        [
+          "  simp only [turn,dev,devRen]\n"
+        ]
+      ],
+      [
+        120,
+        123,
+        [
+          "  obtain ⟨_,w,t⟩ := Shorten.binder a\n",
+          "  cases T.lam.inj w\n",
+          "  have e := Probes.subRed (plug x) (headOnly t)\n",
+          "  rwa [cancel,cancel] at e\n"
+        ]
+      ],
+      [
+        125,
+        127,
+        []
+      ],
+      [
+        129,
+        130,
+        [
+          "    have z := ClosedChoices.Mark.zero A\n"
+        ]
+      ],
+      [
+        132,
+        133,
+        [
+          "      obtain ⟨_,_,p,_,_,e⟩ := ClosedChoices.Orbit.separate z a\n"
+        ]
+      ],
+      [
+        135,
+        139,
+        [
+          "    | succ _ => exact (Address.inertApp z _ _ a).elim\n"
+        ]
+      ],
+      [
+        142,
+        147,
+        [
+          "      obtain ⟨_,e,_⟩ := Shorten.binder a\n",
+          "      cases e\n"
+        ]
+      ]
+    ]
+  ],
+  "RiseMatch2": [
+    "RiseMatch3",
+    [
+      [
+        351,
+        352,
+        [
+          "      obtain ⟨y,e,g⟩ := Recurrence.unrename x b.red\n"
+        ]
+      ]
+    ]
+  ],
+  "RiseMatch": [
+    "RiseMatch3",
+    [
+      [
+        253,
+        255,
+        [
+          "  simp only [copy,subRen,h,renAsSub]\n"
+        ]
+      ],
+      [
+        323,
+        325,
+        [
+          "    exact congrArg₂ T.app (a (fun e => u (.inl e)) (fun e => v (.inl e)))\n",
+          "      (b (fun e => u (.inr e)) (fun e => v (.inr e)))\n"
+        ]
+      ],
+      [
+        331,
+        376,
+        []
+      ]
+    ]
+  ],
+  "RiseBound2": [
+    "RiseMatch",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        239,
+        330,
+        []
+      ]
+    ]
+  ],
+  "RiseBound": [
+    "RiseBound2",
+    [
+      [
+        173,
+        178,
+        []
+      ],
+      [
+        185,
+        186,
+        [
+          "  have t := a.symm.trans (h.trans (itCongr .refl (p+1) a))\n"
+        ]
+      ],
+      [
+        207,
+        208,
+        [
+          "  have g := (itCongr .refl (p+1) (a.trans z.sound)).symm.trans (b.trans t.sound)\n"
+        ]
+      ]
+    ]
+  ],
+  "RiseTag": [
+    "RiseBound2",
+    [
+      [
+        173,
+        238,
+        []
+      ]
+    ]
+  ],
+  "RisePath": [
+    "RiseTag",
+    [
+      [
+        92,
+        93,
+        [
+          "theorem prefix (a : Red (go (var f) t) (var f ·ₗ u)) :\n"
+        ]
+      ],
+      [
+        115,
+        116,
+        [
+          "#print axioms prefix\n"
+        ]
+      ],
+      [
+        118,
+        173,
+        []
+      ]
+    ]
+  ],
+  "RiseStep": [
+    "RiseTag",
+    [
+      [
+        63,
+        173,
+        []
+      ]
+    ]
+  ],
+  "TransferFuel": [
+    "RankFuel",
+    [
+      [
+        519,
+        519,
+        [
+          "theorem Clash.appVar {u n : T A} (h : Clash i f (var f ·ₗ u) n) :\n",
+          "    (∃ v, n = var f ·ₗ v ∧ Clash i f u v) ∨\n",
+          "    (∃ v, n = guard i ·ₗ v) ∨\n",
+          "    (∃ a, Absent a ∧ u = copy f a ∧ ∃ v, n = var f ·ₗ v) := by\n",
+          "  cases h with\n",
+          "  | ap l r =>\n",
+          "    cases l\n",
+          "    exact .inl ⟨_,rfl,r⟩\n",
+          "  | lost => exact .inr (.inl ⟨_,rfl⟩)\n",
+          "  | @cross _ _ a _ h => exact .inr (.inr ⟨a,h,rfl,⟨_,rfl⟩⟩)\n",
+          "\n",
+          "theorem Clash.goFuel (h : Clash i f (go (var f) (tag k x)) n) (hn : Fuel f n) :\n",
+          "    ∃ y, n = go (var f) (tag k y) ∧ Clash i f x y := by\n",
+          "  cases h with\n",
+          "  | ap hl hr =>\n",
+          "    cases hl with\n",
+          "    | ap h1 h2 =>\n",
+          "      rcases h1.half with rfl | ⟨z,rfl⟩\n",
+          "      · rcases h2.half with rfl | ⟨z2,rfl⟩\n",
+          "        · obtain ⟨y,⟨e,rxy⟩⟩ := hr.stamps\n",
+          "          refine ⟨y, ?_, rxy⟩\n",
+          "          rw [e]\n",
+          "          rfl\n",
+          "        · exact (hn.next.block ⟨z2,rfl⟩).elim\n",
+          "      · exact (hn.block ⟨z,rfl⟩).elim\n",
+          "\n",
+          "theorem Clash.showFuelBody {x n : T (Option Empty)} (h : Clash i none (showAt none d k x) n) (hn : Fuel none n) :\n",
+          "    ∃ y, n = showAt none d k y ∧ Clash i none x y := by\n",
+          "  induction d generalizing n with\n",
+          "  | zero =>\n",
+          "    exact h.goFuel hn\n",
+          "  | succ d ih =>\n",
+          "    generalize hu : it (var none) d (go (var none) (tag k x)) = u at h\n",
+          "    rcases h.appVar with ⟨v,e,hr⟩ | ⟨v,e⟩ | ⟨a,ha,heu,e⟩\n",
+          "    · rw [e] at hn\n",
+          "      obtain ⟨y,ey,r⟩ := ih (by simpa [showAt] using hr) hn.tail\n",
+          "      refine ⟨y, ?_, r⟩\n",
+          "      calc\n",
+          "        n = var none ·ₗ v := e\n",
+          "        _ = var none ·ₗ showAt none d k y := by rw [ey]\n",
+          "        _ = showAt none (d+1) k y := by\n",
+          "          change var none ·ₗ showAt none d k y =\n",
+          "            var none ·ₗ showAt none d k y\n",
+          "          rfl\n",
+          "    · rw [e] at hn\n",
+          "      exact (hn.stop).elim\n",
+          "    · apply (ha ?_).elim\n",
+          "      refine ⟨d,k,x,?_⟩\n",
+          "      change Beta a (it (var none) d (go (var none) (tag k x)))\n",
+          "      rw [heu, copyId]\n",
+          "      exact .refl\n",
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "HeadsProbe": [
+    "LateShift2",
+    [
+      [
+        1,
+        4,
+        [
+          "import FrontierResearch.Rigid\n",
+          "\n",
+          "namespace FrontierResearch.OneHeadCounterexample\n",
+          "\n",
+          "open T Factor BohmSeed Bohm Probes\n",
+          "\n"
+        ]
+      ],
+      [
+        5,
+        7,
+        []
+      ],
+      [
+        8,
+        14,
+        [
+          "/- A single exposed rigid head is not enough.  The operator below has the\n",
+          "   rigid head Ω on both sides, is injective by rigid-head cancellation, and\n",
+          "   the binary map below realizes its second iterate, but it is not the\n",
+          "   identity at I. -/\n",
+          "def oneT : Closed := lam (closedIn omegaTerm ·ₗ var none)\n",
+          "def oneG : Closed := lam (lam\n",
+          "  (closedIn omegaTerm ·ₗ (var (some none) ·ₗ var none)))\n"
+        ]
+      ],
+      [
+        15,
+        17,
+        [
+          "theorem oneT_contract (x : Closed) :\n",
+          "    Beta (oneT ·ₗ x) (omegaTerm ·ₗ x) := by\n",
+          "  unfold oneT\n"
+        ]
+      ],
+      [
+        18,
+        19,
+        [
+          "  simp only [sub, plug, closedSub, closedSelf]\n"
+        ]
+      ],
+      [
+        21,
+        26,
+        [
+          "theorem oneT_injective {x y : Closed} (h : Beta (oneT ·ₗ x) (oneT ·ₗ y)) :\n",
+          "    Beta x y := by\n",
+          "  apply FrontierResearch.Rigid.Return.cancelOmega\n",
+          "  exact (oneT_contract x).symm.trans (h.trans (oneT_contract y))\n"
+        ]
+      ],
+      [
+        27,
+        31,
+        [
+          "theorem oneApply (x : Closed) :\n",
+          "    Beta (oneG ·ₗ oneT ·ₗ x) (oneT ·ₗ (oneT ·ₗ x)) := by\n",
+          "  unfold oneG\n",
+          "  apply Beta.trans (Beta.app Beta.root .refl)\n",
+          "  apply Beta.trans Beta.root\n",
+          "  exact (oneT_contract _).symm\n"
+        ]
+      ],
+      [
+        32,
+        45,
+        [
+          "theorem omegaK_rigid : Rigid (omegaTerm ·ₗ (Factor.K : Closed)) := by\n",
+          "  intro _ h\n",
+          "  cases h with\n",
+          "  | app a b => rw [omegaRigid a, normalRigid (m := (Factor.K : Closed)) rfl b]\n"
+        ]
+      ],
+      [
+        46,
+        53,
+        [
+          "theorem omegaK_not : ¬ Beta (omegaTerm ·ₗ (Factor.K : Closed)) (Factor.K : Closed) := by\n",
+          "  intro h\n",
+          "  obtain ⟨z, l, r⟩ := churchRosser.mp h\n",
+          "  have zl : z = (omegaTerm ·ₗ (Factor.K : Closed)) := omegaK_rigid.eq l\n",
+          "  have zr : z = (Factor.K : Closed) :=\n",
+          "    Rigid.eq (normalRigid (m := (Factor.K : Closed)) rfl) r\n",
+          "  have bad : omegaTerm ·ₗ (Factor.K : Closed) = (Factor.K : Closed) := zl.symm.trans zr\n",
+          "  unfold omegaTerm Factor.K at bad\n",
+          "  cases bad\n"
+        ]
+      ],
+      [
+        54,
+        58,
+        [
+          "theorem oneT_not_identity : ¬ Beta (oneT ·ₗ (Factor.K : Closed)) (Factor.K : Closed) := by\n",
+          "  intro h\n",
+          "  exact omegaK_not ((oneT_contract _).symm.trans h)\n"
+        ]
+      ],
+      [
+        59,
+        61,
+        [
+          "theorem oneG_ident_K : Beta (oneG ·ₗ ident ·ₗ (Factor.K : Closed))\n",
+          "    (oneT ·ₗ (Factor.K : Closed)) := by\n",
+          "  unfold oneG\n",
+          "  apply Beta.trans (Beta.app Beta.root .refl)\n",
+          "  apply Beta.trans Beta.root\n",
+          "  exact (Beta.app .refl (identFixed _)).trans (oneT_contract _).symm\n"
+        ]
+      ],
+      [
+        62,
+        65,
+        [
+          "theorem oneG_badAtK : ¬ Beta (oneG ·ₗ ident ·ₗ (Factor.K : Closed))\n",
+          "    (Factor.K : Closed) := by\n",
+          "  intro h\n",
+          "  exact oneT_not_identity (oneG_ident_K.symm.trans h)\n"
+        ]
+      ],
+      [
+        66,
+        70,
+        [
+          "theorem oneG_not_identity : ¬ Beta (oneG ·ₗ ident) ident := by\n",
+          "  intro h\n",
+          "  have e : Beta (oneG ·ₗ ident ·ₗ (Factor.K : Closed))\n",
+          "      (ident ·ₗ (Factor.K : Closed)) := Beta.app h .refl\n",
+          "  have e' : Beta (oneT ·ₗ (Factor.K : Closed)) (Factor.K : Closed) :=\n",
+          "    oneG_ident_K.symm.trans (e.trans (identFixed _))\n",
+          "  exact oneT_not_identity e'\n"
+        ]
+      ],
+      [
+        71,
+        72,
+        [
+          "end FrontierResearch.OneHeadCounterexample\n"
+        ]
+      ]
+    ]
+  ],
+  "HeadsTwo": [
+    "HeadsProbe",
+    [
+      [
+        1,
+        2,
+        []
+      ],
+      [
+        3,
+        4,
+        [
+          "namespace FrontierResearch.ActionCounterexample\n"
+        ]
+      ],
+      [
+        9,
+        16,
+        [
+          "def dup : Closed := lam (var none ·ₗ var none)\n",
+          "def action : Closed := lam (lam\n",
+          "  (var (some none) ·ₗ (closedIn dup ·ₗ var none)))\n",
+          "def k2 : Closed := lam (ren some (Factor.K : Closed))\n"
+        ]
+      ],
+      [
+        17,
+        20,
+        [
+          "theorem dupOmega : Beta (dup ·ₗ omegaTerm) (omegaTerm ·ₗ omegaTerm) := by\n",
+          "  unfold dup\n"
+        ]
+      ],
+      [
+        21,
+        22,
+        [
+          "  simp only [sub, plug]\n"
+        ]
+      ],
+      [
+        24,
+        28,
+        [
+          "theorem dupOmega_not : ¬ Beta (dup ·ₗ omegaTerm) omegaTerm := by\n",
+          "  intro h\n",
+          "  exact sameViewsNotBeta.2.2.2 (h.symm.trans dupOmega)\n"
+        ]
+      ],
+      [
+        29,
+        32,
+        [
+          "theorem dupIdent : Beta (dup ·ₗ ident) ident := by\n",
+          "  unfold dup\n",
+          "  apply Beta.trans Beta.root\n",
+          "  exact identFixed ident\n",
+          "\n",
+          "theorem actionApply (T x : Closed) :\n",
+          "    Beta (action ·ₗ T ·ₗ x) (T ·ₗ (dup ·ₗ x)) := by\n",
+          "  unfold action\n"
+        ]
+      ],
+      [
+        34,
+        35,
+        [
+          "  simp only [sub, up, plug, closedSub, closedSelf]\n",
+          "  rw [cancel]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        36,
+        40,
+        [
+          "theorem actionOnIdent (T : Closed) :\n",
+          "    Beta (action ·ₗ T ·ₗ ident) (T ·ₗ ident) :=\n",
+          "  (actionApply T ident).trans (Beta.app .refl dupIdent)\n"
+        ]
+      ],
+      [
+        41,
+        42,
+        [
+          "theorem dupK : Beta (dup ·ₗ (Factor.K : Closed)) k2 := by\n",
+          "  unfold dup k2\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub]\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem dupK_not : ¬ Beta (dup ·ₗ (Factor.K : Closed)) (Factor.K : Closed) := by\n"
+        ]
+      ],
+      [
+        43,
+        45,
+        [
+          "  have e : Beta k2 (Factor.K : Closed) := (dupK).symm.trans h\n",
+          "  obtain ⟨z, l, r⟩ := churchRosser.mp e\n",
+          "  have zl : z = k2 := Rigid.eq (normalRigid (m := k2) rfl) l\n"
+        ]
+      ],
+      [
+        47,
+        49,
+        [
+          "  have bad : k2 = (Factor.K : Closed) := zl.symm.trans zr\n",
+          "  unfold k2 Factor.K at bad\n"
+        ]
+      ],
+      [
+        51,
+        52,
+        [
+          "theorem action_not_identity : ¬ Beta (action ·ₗ ident) ident := by\n"
+        ]
+      ],
+      [
+        53,
+        54,
+        [
+          "  have e : Beta (action ·ₗ ident ·ₗ (Factor.K : Closed))\n",
+          "      (ident ·ₗ (Factor.K : Closed)) := Beta.app h .refl\n",
+          "  have e' : Beta (dup ·ₗ (Factor.K : Closed)) (Factor.K : Closed) :=\n",
+          "    (identFixed _).symm.trans ((actionApply ident (Factor.K : Closed)).symm.trans\n",
+          "      (e.trans (identFixed _)))\n",
+          "  exact dupK_not e'\n"
+        ]
+      ],
+      [
+        55,
+        76,
+        [
+          "end FrontierResearch.ActionCounterexample\n"
+        ]
+      ]
+    ]
+  ],
+  "HeadsOne": [
+    "HeadsTwo",
+    [
+      [
+        18,
+        22,
+        []
+      ]
+    ]
+  ],
+  "ControlRaw": [
+    "HeadsOne",
+    [
+      [
+        0,
+        1,
+        [
+          "import FrontierResearch.FiniteTemplates.Guard\n"
+        ]
+      ],
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.RawRiseCheck\n"
+        ]
+      ],
+      [
+        4,
+        5,
+        [
+          "open FrontierResearch T\n",
+          "open FrontierResearch.FiniteTemplates.Guard\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {i : Nat} {f : Option Empty}\n"
+        ]
+      ],
+      [
+        6,
+        7,
+        [
+          "inductive ClashQ (i : Nat) : {A : Type} → A → T A → T A → Prop where\n",
+          "  | v {A : Type} {f x : A} : ClashQ i f (var x) (var x)\n",
+          "  | ap {A : Type} {f : A} {m n p q : T A} :\n",
+          "      ClashQ i f m p → ClashQ i f n q → ClashQ i f (m ·ₗ n) (p ·ₗ q)\n",
+          "  | abs {A : Type} {f : A} {m n : T (Option A)} :\n",
+          "      ClashQ i (some f) m n → ClashQ i f (lam m) (lam n)\n",
+          "  | lost {A : Type} {f : A} {m n : T A} :\n",
+          "      ClashQ i f (var f ·ₗ m) (guard i ·ₗ n)\n",
+          "  | made {A : Type} {f : A} {m n : T A} :\n",
+          "      ClashQ i f (guard i ·ₗ m) (var f ·ₗ n)\n",
+          "  | cross {A : Type} {f : A} {a : T (Option Empty)} {n : T A} :\n",
+          "      True → ClashQ i f (var f ·ₗ ren (fun _ => f) a) (var f ·ₗ n)\n"
+        ]
+      ],
+      [
+        8,
+        12,
+        [
+          "def I : T (Option Empty) := lam (var none)\n",
+          "def O : T (Option Empty) := Probes.loopZero\n"
+        ]
+      ],
+      [
+        13,
+        18,
+        [
+          "theorem noClashIO : ¬ ClashQ i f I O := by\n",
+          "  intro h\n",
+          "  cases h\n"
+        ]
+      ],
+      [
+        19,
+        66,
+        [
+          "end FrontierResearch.RawRiseCheck\n"
+        ]
+      ]
+    ]
+  ]
+}

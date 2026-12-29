@@ -1,0 +1,6 @@
+'FrontierResearch.ReadingsQuotient.respects' does not depend on any axioms
+'FrontierResearch.ReadingsQuotient.fixedCode' does not depend on any axioms
+'FrontierResearch.ReadingsQuotient.distinct' does not depend on any axioms
+'FrontierResearch.ReadingsQuotient.liftBoth' does not depend on any axioms
+'FrontierResearch.ReadingsQuotient.inImage' does not depend on any axioms
+'FrontierResearch.ReadingsQuotient.outside' depends on axioms: [propext, Classical.choice, Quot.sound]

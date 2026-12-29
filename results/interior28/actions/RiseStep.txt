@@ -1,0 +1,2 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]

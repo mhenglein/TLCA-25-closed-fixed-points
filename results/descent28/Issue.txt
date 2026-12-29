@@ -1,0 +1,26 @@
+'TwoCommands.allSizes' depends on axioms: [propext, Quot.sound]
+'TwoCommands.collapsed' depends on axioms: [propext, Quot.sound]
+'TwoCommands.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCommands.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCommands.others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCommands.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCommands.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCommands.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:451:14: error: Type mismatch
+  Paint.other
+has type
+  Paint ?m.89 ?m.90 b false
+but is expected to have type
+  Paint c s.Hit (literal c s.jobs (k + 1, true)) (decide (k + 1 = 0))
+<stdin>:494:15: error: Application type mismatch: The argument
+  sb
+has type
+  Slot c b
+but is expected to have type
+  Slot c (literal c s.jobs (k + 1, true))
+in the application
+  ⟨?m.68, sb⟩
+<stdin>:503:8: error: Dependent elimination failed: Failed to solve equation
+  s.1 k = (var none ·ₗ ren some (witness 1) ·ₗ ren some (witness 0)).lam
+'TwoCommands.Schedule.menu' depends on axioms: [propext, sorryAx, Quot.sound]
+'TwoCommands.Schedule.conflict' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

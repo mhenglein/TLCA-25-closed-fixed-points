@@ -1,0 +1,5 @@
+'FrontierResearch.OwnBuild.cross' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.OwnBuild.rowLaw' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.OwnBuild.wrapper' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.OwnBuild.noPeriod' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.OwnBuild.actual' depends on axioms: [propext, Classical.choice, Quot.sound]

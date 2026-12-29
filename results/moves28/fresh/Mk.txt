@@ -1,0 +1,3 @@
+'FrontierResearch.W30Probe.erasedMarker' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W30Probe.duplicatedMarker' does not depend on any axioms
+'FrontierResearch.W30Probe.arbitraryPadding' does not depend on any axioms

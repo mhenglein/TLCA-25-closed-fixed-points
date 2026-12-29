@@ -1,0 +1,27 @@
+<stdin>:276:45: error: Application type mismatch: The argument
+  Pulse
+has type
+  Bool → {A : Type} → T A → T A → Prop
+but is expected to have type
+  Bool → T ?m.3 → T ?m.3 → Prop
+in the application
+  Steps Pulse
+<stdin>:279:8: error: declaration uses `sorry`
+<stdin>:289:11: error: don't know how to synthesize placeholder for argument `w`
+context:
+A : Type
+m n m✝ n✝ p✝ : T A
+a : Par m✝ n✝
+a✝ : Red n✝ p✝
+w✝ : Nat
+d : Rounds w✝ n✝ p✝
+⊢ Nat
+<stdin>:291:8: error: declaration uses `sorry`
+<stdin>:296:8: error: declaration uses `sorry`
+<stdin>:301:8: error: declaration uses `sorry`
+<stdin>:308:8: error: declaration uses `sorry`
+<stdin>:344:8: error: declaration uses `sorry`
+<stdin>:353:8: error: declaration uses `sorry`
+<stdin>:365:8: error: declaration uses `sorry`
+<stdin>:384:8: error: declaration uses `sorry`
+'FrontierResearch.Meter28.MeterProject.project' depends on axioms: [propext, sorryAx, Quot.sound]

@@ -1,0 +1,3 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]

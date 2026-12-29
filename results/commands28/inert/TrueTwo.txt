@@ -1,0 +1,13 @@
+'FrontierResearch.CrossSeed.solves' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.inject' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.Pairing.preserve' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.Pairing.clean' depends on axioms: [propext]
+<stdin>:331:15: error: Ambiguous term
+  Zero
+Possible interpretations:
+  _root_.Zero v : Type ?u.27
+[2 spaces]
+  OpenLabels.Wait.Zero v : Prop
+'FrontierResearch.CrossSeed.changed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.twoTests' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CrossSeed.separatedFamily' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

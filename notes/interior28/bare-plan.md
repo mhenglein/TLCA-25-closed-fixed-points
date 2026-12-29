@@ -1,0 +1,11 @@
+# Which programs can imitate the identity at a waiting input?
+
+28 December 2026 · [First test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8158354263) · [Bare head](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8158935516) · [Displayed anchor](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8159258858) · [Simultaneous readings](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8159448123)
+
+Given distinct closed β-classes a,b write M for the operators fixing both. In [Names](names.md) precompleteness of the numbering of M would suffice for the fixed point property of left composition by any F in M. The [common retraction](../resolution/common-retraction.md) suggests a smaller goal. Observe H only at a single T u for a permanent waiting zero T. Every H(T u) misses a prescribed finite set of anchors, including a,b if chosen there. A fixed class of left composition by F on this quotient suffices for one new solution, contradicting a finite exhaustive set.
+
+Try to recover H from a single observation, starting with G = I on the right. First try to defeat a lift by a nested or duplicated copy. Inspect the literal stage of T and mark the **whole input**. Test a finite list of arguments, two successive operators and the role of one zero output. Then check whether the positive tests for nonidentity on names still give a fixed-point-free operation modulo observation.
+
+A permanent application at one anchor permits a further test even when the head is arbitrarily complicated. Search for a proof of equality to the prescribed operator of that application. Check the proof under binders, on nonliteral representatives and before the redex I x is contracted. For two remaining root-active anchors test even a binary switch by simultaneous readings of one reduct. A single address deciding identity at all readings would force an exponential family of mark patterns by numerical self-reference. Look first at the effects of substituted operands, copies and erased occurrences.
+
+Stop at a proof, counterexample or five unresolved probes under one premise. Keep issues for arbitrary agreement separate. [Bare test](bare.md) · [Patterns](patterns.md) · [Checks](bare-replay.md).

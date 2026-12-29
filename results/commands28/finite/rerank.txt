@@ -1,0 +1,5 @@
+rank 0 distinct concrete stage shapes 1 min and max top tail 0 0
+rank 1 distinct concrete stage shapes 4 min and max top tail 0 2
+rank 2 distinct concrete stage shapes 10 min and max top tail 0 4
+rank 3 distinct concrete stage shapes 18 min and max top tail 0 6
+PASS 99 additional rank checks

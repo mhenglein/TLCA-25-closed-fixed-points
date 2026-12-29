@@ -1,0 +1,12 @@
+<stdin>:29:0: error: Definition `spineRounds` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+<stdin>:33:0: error: Definition `bRounds` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+<stdin>:39:0: error: Definition `simultaneous` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+<stdin>:44:0: error: Definition `underBinder` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`

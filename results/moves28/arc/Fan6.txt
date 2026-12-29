@@ -1,0 +1,80 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.infinitely' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.exactInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.innerList' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:797:21: error: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:797:34: error: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.add_mul, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:797:63: error: This simp argument is unused:
+  Nat.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:804:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - 2*d - e ≥ 1
+  a ≥ 0
+where
+ a := ↑n
+ b := ↑n * ↑(n * 8)
+ c := ↑n * ↑(n * (n * 5))
+ d := ↑n * ↑(n * 3)
+ e := ↑n * ↑(n * 2)
+<stdin>:803:21: error: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:803:34: error: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.add_mul, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:803:63: error: This simp argument is unused:
+  Nat.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

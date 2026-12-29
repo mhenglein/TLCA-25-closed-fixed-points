@@ -1,0 +1,11 @@
+<stdin>:46:4: error: Tactic `rfl` failed: No `[refl]` lemma registered for relation
+  Beta
+
+Hint: Add the `[refl]` attribute to reflexivity lemmas for `Beta` to use this tactic
+
+X : Closed
+same : some = Empty.elim
+⊢ Beta (ren Empty.elim J0 ·ₗ ren Empty.elim X) (ren Empty.elim J0 ·ₗ ren Empty.elim X)
+'FrontierResearch.W31.SyntaxMap.f0Root' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W31.SyntaxMap.fixedShellJoin' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W31.SyntaxMap.knownLabelGivesChain' depends on axioms: [propext, Classical.choice, Quot.sound]

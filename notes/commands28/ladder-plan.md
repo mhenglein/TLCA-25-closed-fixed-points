@@ -1,0 +1,9 @@
+# Which prices are actually missing?
+
+28 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8152818472) · [Initial threshold](price.md) · Base 6a9f03af76bb1731343abb011199df1e4618fa71
+
+The earlier descent proved existence above a ceiling. It spent an extra round opening C and used a delay with an uncontrolled decoding bill. Ask for the minimum of the mixed left price over every spelling, for the actual operators from the threshold proof. The first disproof would be a cheaper spelling at a newly claimed exact price or a failure to recover the literal left exterior after deletion of the prefix.
+
+First prove that a pending C y, even with no binder yet exposed, forces the whole stack of identity supplies. Advance the remaining left source to L(X). A comparison against C y should now come from L(y) on the right, with no paid extra step. For height h use a normal coding argument with W=λv q.(q box(ar) box(br)) (v I^h v q), N the h-fold suspension of W, Q the translated normal code of C, X=N I^h N Q. The unpriced decoding after h should give actual C X, retaining the original X as argument. If every fixed literal endpoint compares to C of an eligible term for at most b, use descent repeatedly with every term with a receipt below h adjoined. This would give a class of minimum price exactly h for every h>b. Test height zero and the distinction between ordinary and mixed rounds.
+
+Separately test multiplicity at each price. The false inference to try first is that any desired decoding path can be imposed on any given common reduct. Require actual control of both paths to their original endpoint or a direct alternative. Stop the variant after a proof, counterexample or five unresolved probes at one premise. Keep unrestricted TLCA and the short spectrum separate.

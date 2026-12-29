@@ -1,0 +1,66 @@
+# Choosing the anchor by a second selector
+
+29 December 2026 · [Plan](nest-plan.md) · [Lean fragment](Nest6.md) · [Limits](nest-limits.md) · [Replay](nest-replay.md) · [Review](../../reviews/moves28/nest.md)
+
+## Result
+
+Use the [original repeated list](fresh.md), with fields I, I, λ_.z, a and old value x in L(z,a,x). A selector is any closed term h with X(h X) =β h X for all closed X. Write
+
+    W(z,x) = λa.Ω a L(z,a,x)        P(z) = λa.Ω a L(z,a,a)
+    F(k,z) = λX.W(z,k X)            H_h  = λq.h(P(q)).
+
+**For every three selectors g,h,k**, put z = g H_h. Then h(P(z)) =β z. The [W34 supplier](twin.md) U(k,z,t) is fixed by F(k,z) for every closed t, never equals P(z), and gives equal values exactly for β-equal inputs. Thus F(k,z) has countably infinitely many closed fixed classes. When k = h the additional value P(z) is itself fixed.
+
+There is also a negative result about representation. For each h the [W35 terms](arc.md) Z_h(s) inject all closed β-classes into fixed points of H_h which **no** selector g can return at H_h. The two results apply to disjoint sets of parameters. Both sets are known to force infinitude in the F family.
+
+The definitions are literal. P is `FreshLink.fresh`, H is `Nest.operator`, and the equation with the implementation based on substitutions is `literal`. The two statements are `allSelections` and `missing`.
+
+## More general than a second selector
+
+Write m[A] for substitution into the only possible free variable f of a finite term m. A stream passes the two tests
+
+    Ω (m[Ω]) =β m[Ω]           (Ω Ω) (m[Ω Ω]) =β m[Ω Ω].
+
+The [two-probe proof](veil.md) gives a weak head path m →* f n with n again a stream. In particular g f is a stream. The separation below only needs z =β m[H_h] with m a stream. This weaker construction need not give an anchor.
+
+Use the packet notation from [W35](arc.md). The left program may be **any** of
+
+    R_k R_k ⟨Ω,x⟩        or        Q_k,w Q_k,w ⟨Ω,x⟩,
+
+even without a selector law on k. The right z described above differs from every one of these values. The first case excludes all Z_h(s). The second case excludes all W34 raw terms. By the [exact collision theorem](twin.md) that gives the promised injection and avoidance. This stronger conclusion follows from `generic` and `excluded`.
+
+## Forcing a call at a given endpoint
+
+Let C = λv.Ω p(v) q(v) for arbitrary finite bodies p,q. Its form matters. Arbitrary β-equivalence to C is insufficient for a bound on a particular common reduct. Suppose m has a weak head path to f n. At certain endpoints of m[C] we can force the same endpoint from
+
+    Ω p(n[C]) q(n[C]).
+
+This is `unlock`. Factor each head step. If a target is reached by reducing below an earlier application, the following two tests exclude that possibility.
+
+1. An early packet endpoint is k w where w is convertible to ⟨Ω,x⟩ and k returns I on every packet whose signal is changed to λa b.I. The [packet lifting proof](Veil20.md) works for C since it is literally a lambda over Ω with two arguments. Lift the packet through the substitution of C, join with the open path to the free call and change the Ω signal in that packet. The free call survives. Substituting C back would identify a two-argument Ω term with I, impossible.
+2. At an endpoint Ω a b the earlier operator would have to reach Ω a. The same lifting argument now gives an open reduction of the operator to Ω with one argument. Applying it would give a two-argument Ω term. Substituting Ω into the open free call instead gives only one argument, impossible by rigidity.
+
+An early endpoint is therefore impossible for m[C]. At a two-argument Ω endpoint the last argument descends by an actual reduction from q(n[C]). For a late left endpoint whose prefix is only convertible to Ω, first reduce that prefix to Ω. The last argument is left unchanged.
+
+## A set closed under following the last argument
+
+A set D of closed terms suffices if each y in D is a reduct of some m[C] as above, m a stream, such that for every stream n,
+
+    L(z,a,x) →* q(n[C])             for some z,a,x in D.
+
+This is `Stable`. The requirement is on the syntax and the reduction direction. Each member has the shape Ω u v up to β. Suppose a left packet and y have a common reduct r. The early case is impossible. In the late case the preceding argument gives a common list endpoint strictly inside r. The two-list test follows the old value on the left. It reaches the old member x on the right, or a literal. In the latter case [peeling at the endpoint](arc.md) gives a reduction from the member a or z. An identity or constant application cannot remain pending there by the packet and Ω tests. In all cases a strictly smaller common reduct relates the same left packet to another member of D. Descent on the number of applications excludes the original comparison. This is `apart`.
+
+## A set for the anchor program
+
+For any stream b define
+
+    S_b(q) = b[P(q)]               C_b = λq.Ω S_b(q) L(q,S_b(q),S_b(q)).
+
+The set `Chain` is generated by the following two rules.
+
+* For any streams a,b include a[C_b].
+* For any member v and stream c include c[P(v)].
+
+For the first rule a residual outer call gives another member v = n[C_b]. Its last argument is L(v,S_b(v),S_b(v)), where S_b(v) belongs by the second rule. In the second rule P(v) is already a literal lambda over Ω. Its residual last argument is L(v,w,w) with w = n[P(v)], again a member. This proves `stable`.
+
+Finally h f has a forced open path to f b with b a stream. Substitute P(q) for f **under the binder** and contract the resulting application. Thus H_h reduces to C_b. No selector axiom at an open argument was used. Congruence gives m[H_h] =β m[C_b]. The right side belongs to the displayed set. The substitution of this representative happens before choosing the common reduct for descent, by Church–Rosser. This proves the claimed separation.

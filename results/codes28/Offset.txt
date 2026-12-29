@@ -1,0 +1,62 @@
+<stdin>:118:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?n + ?m + ?k
+in the target expression
+  Beta ((fun i => v (a + b + i)) i) X
+
+case refine_1.inl
+C H R X Y : Closed
+x : Fixed H X
+y : Fixed H Y
+ne : ¬Beta X Y
+p : Beta (C ·ₗ (R ·ₗ X)) X
+q : Beta (C ·ₗ (R ·ₗ Y)) Y
+iso : ∀ (z : T Empty), Beta (C ·ₗ z) X → Beta z curry
+inside : ∀ (z : T Empty), Fixed H (C ·ₗ z) → Beta (C ·ₗ z) X ∨ Beta (C ·ₗ z) Y
+v : Nat → Closed
+f : ∀ (i : Nat), Fixed H (v i)
+s : ∀ (i j : Nat), Beta (v i) (v j) → i = j
+a : Nat
+u : ∀ (n : Nat), ¬Beta (v (a + n)) X
+b : Nat
+w : ∀ (n : Nat), ¬Beta (v (b + n)) Y
+i : Nat
+z : T Empty
+e : Beta ((fun i => v (a + b + i)) i) (C ·ₗ z)
+d : Fixed H (C ·ₗ z)
+h : Beta (C ·ₗ z) X
+r : Beta ((fun i => v (a + b + i)) i) X
+⊢ False
+<stdin>:121:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?n + ?m + ?k
+in the target expression
+  Beta ((fun i => v (b + a + i)) i) Y
+
+case refine_1.inr
+C H R X Y : Closed
+x : Fixed H X
+y : Fixed H Y
+ne : ¬Beta X Y
+p : Beta (C ·ₗ (R ·ₗ X)) X
+q : Beta (C ·ₗ (R ·ₗ Y)) Y
+iso : ∀ (z : T Empty), Beta (C ·ₗ z) X → Beta z curry
+inside : ∀ (z : T Empty), Fixed H (C ·ₗ z) → Beta (C ·ₗ z) X ∨ Beta (C ·ₗ z) Y
+v : Nat → Closed
+f : ∀ (i : Nat), Fixed H (v i)
+s : ∀ (i j : Nat), Beta (v i) (v j) → i = j
+a : Nat
+u : ∀ (n : Nat), ¬Beta (v (a + n)) X
+b : Nat
+w : ∀ (n : Nat), ¬Beta (v (b + n)) Y
+i : Nat
+z : T Empty
+e : Beta ((fun i => v (a + b + i)) i) (C ·ₗ z)
+d : Fixed H (C ·ₗ z)
+h : Beta (C ·ₗ z) Y
+r : Beta ((fun i => v (b + a + i)) i) Y
+⊢ False
+'FrontierResearch.CodeAnchor.extras' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.CodeAnchor.misses' does not depend on any axioms
+'FrontierResearch.CodeAnchor.curryI' does not depend on any axioms
+'FrontierResearch.CodeAnchor.two' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeAnchor.basin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CodeAnchor.singletonCode' depends on axioms: [propext, Quot.sound]

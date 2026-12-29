@@ -1,0 +1,30 @@
+<stdin>:13:21: error: Ambiguous term
+  Zero
+Possible interpretations:
+  _root_.Zero z : Type ?u.27
+
+  OpenLabels.Wait.Zero z : Prop
+<stdin>:14:22: error: Ambiguous term
+  Zero
+Possible interpretations:
+  _root_.Zero z : Type ?u.38
+
+  OpenLabels.Wait.Zero z : Prop
+<stdin>:16:8: error: declaration uses `sorry`
+<stdin>:25:18: error: Ambiguous term
+  Zero
+Possible interpretations:
+  _root_.Zero x : Type ?u.26
+
+  OpenLabels.Wait.Zero x : Prop
+<stdin>:26:21: error: Ambiguous term
+  Zero
+Possible interpretations:
+  _root_.Zero z : Type ?u.37
+
+  OpenLabels.Wait.Zero z : Prop
+<stdin>:39:18: error: Tactic `rcases` failed: `h : E (z✝ ·ₗ x✝) (a ·ₗ b)` is not an inductive datatype
+<stdin>:45:18: error: Tactic `rcases` failed: `h : E (z✝ ·ₗ x✝) (a ·ₗ b)` is not an inductive datatype
+<stdin>:72:8: error: declaration uses `sorry`
+'FrontierResearch.ReadingsPath.buried' depends on axioms: [sorryAx]
+'FrontierResearch.ReadingsPath.hidden' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

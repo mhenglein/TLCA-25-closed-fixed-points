@@ -1,0 +1,6 @@
+<stdin>:18:2: error: Type mismatch
+  Beta.trans (Beta.app Beta.refl (pointFixed omegaTerm)) (pointFixed omegaTerm)
+has type
+  Beta (omegaTerm ·ₗ (omegaTerm ·ₗ point omegaTerm)) (point omegaTerm)
+but is expected to have type
+  Beta (omegaTerm ·ₗ omegaTerm ·ₗ p) p

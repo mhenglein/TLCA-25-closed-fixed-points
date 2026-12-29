@@ -1,0 +1,56 @@
+'FrontierResearch.W29.maskO' does not depend on any axioms
+'FrontierResearch.W29.bare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.masks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.orbit' depends on axioms: [propext]
+'FrontierResearch.W29.fromHit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.hit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolated' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.isolation' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.vulnerable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.atDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.sealedHit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.stop' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W29.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.callTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.W29.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:599:55: error: unsolved goals
+M : Open
+s : (fun x => plug (var none) (Option.map Empty.elim x)) = var
+⊢ Beta M M
+<stdin>:618:10: error: Function expected at
+  Periodic
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  o
+
+Hint: The identifier `Periodic` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:627:12: error: Function expected at
+  Periodic
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  o
+<stdin>:637:16: error: unsolved goals
+M : Open
+v K : Closed
+hv : Beta (sub (plug v) M) Z
+hK : Tall K
+hfix : Beta (closedIn o ·ₗ M) M
+⊢ Sort ?u.9
+
+M : Open
+v K : Closed
+hv : Beta (sub (plug v) M) Z
+hK : Tall K
+hfix : Beta (closedIn o ·ₗ M) M
+⊢ ?m.13
+'FrontierResearch.W29.etaOpen' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W29.abstractHit' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W29.abstractFixed' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W29.abstractFixedAll' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.W29.abstractFixedOpen' depends on axioms: [propext, sorryAx, Quot.sound]

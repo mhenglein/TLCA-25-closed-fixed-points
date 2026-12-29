@@ -1,0 +1,9 @@
+# Two inputs instead of every input
+
+28 December 2026 · [Section question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8148201952) · [Global control](sections.md)
+
+Can the separation of actual lifts from selected values persist for a section required to work only on actual classifier outputs at the chosen operator? Try to defeat it first with the constant section. On success with an example test the even smaller set of parameters obtained by changing just the tail of a single old value.
+
+First take u = Ω a and v = Ω b for distinct closed classes a,b. Seek an infinite family eᵢ with u eᵢ = eᵢ such that for every closed s, s u = eᵢ prevents v(s v) = s v. Strengthen to arbitrary other inert v if possible. Do not assume a program correct at two probes is productive at a free variable. Put a closed normal program between the first and second copies of a self application so that the first head step produces hᵢ eᵢ with hᵢ inert and hᵢ = u. Use the actual reduct shape to descend a comparison through the right child. Check that internal reductions of u and duplicated operands, including under binders, remain allowed. A mark could cover the entire target and must be excluded explicitly. Test the arbitrary inert case u u = u separately. Use Lean on the seed, edit transfer, descent and disjointness.
+
+Second try an exact classifier whose first projection is always u on fixed frames, and also on inputs with the necessary pair shape. Its second projection retains the entire fixed-frame kernel. A fresh malformed tail is the first falsifier for selection. Check the cardinality argument on all fixed classes, the closed nature of the compiled operator and the precise domain of the claimed exclusion. A failure of selection alone gives no missing lift. Record negative controls and stop on proof, counterexample or five unresolved variants at one obstruction.

@@ -1,0 +1,117 @@
+{
+  "Positive": [
+    "Positive1",
+    [
+      [
+        1874,
+        1875,
+        [
+          "theorem smaller (a : Red (classifier c ·ₗ X) X) (b : Red X Y) : False := by\n"
+        ]
+      ]
+    ]
+  ],
+  "KeepLeft": [
+    "Positive",
+    [
+      [
+        1845,
+        1846,
+        [
+          "/-- Only X must avoid the list. Y can be any closed term. -/\n"
+        ]
+      ],
+      [
+        1859,
+        1886,
+        []
+      ]
+    ]
+  ],
+  "Turning": [
+    "KeepLeft",
+    [
+      [
+        1737,
+        1859,
+        []
+      ]
+    ]
+  ],
+  "TwoExtra": [
+    "Turning",
+    [
+      [
+        1673,
+        1737,
+        []
+      ]
+    ]
+  ],
+  "Pipeline": [
+    "TwoExtra",
+    [
+      [
+        1622,
+        1673,
+        []
+      ]
+    ]
+  ],
+  "Minimum": [
+    "Pipeline",
+    [
+      [
+        1582,
+        1622,
+        []
+      ]
+    ]
+  ],
+  "Bill1": [
+    "Minimum",
+    [
+      [
+        1492,
+        1582,
+        []
+      ]
+    ]
+  ],
+  "Bill": [
+    "Bill1",
+    [
+      [
+        1423,
+        1424,
+        [
+          "    normal (tr (pack e a b t)) = true := by\n"
+        ]
+      ],
+      [
+        1427,
+        1428,
+        [
+          "    simp only [pack,tr,normal,nBox,l]\n"
+        ]
+      ],
+      [
+        1430,
+        1431,
+        [
+          "    simp only [pack,tr,normal,nBox,l,r]\n"
+        ]
+      ]
+    ]
+  ],
+  "Surface": [
+    "Bill1",
+    [
+      [
+        1405,
+        1492,
+        []
+      ]
+    ]
+  ]
+}

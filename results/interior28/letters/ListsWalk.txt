@@ -1,0 +1,39 @@
+'FrontierResearch.P28Carrier.exactAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideCycle' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.fromPrinter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.Good.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.injIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Carrier.fixedWord' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.noOutsideRepeat' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Carrier.testOnZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Print.printed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Print.check' depends on axioms: [propext, Quot.sound]
+<stdin>:470:52: error: Application type mismatch: The argument
+  term g
+has type
+  Closed
+of sort `Type 1` but is expected to have type
+  ?m.3 → Nat
+of sort `Type` in the application
+  code (term g)
+<stdin>:476:23: error: don't know how to synthesize placeholder for argument `w`
+context:
+g x a : D
+⊢ T Empty
+<stdin>:476:21: error: don't know how to synthesize placeholder for argument `w`
+context:
+g x a : D
+⊢ T Empty
+<stdin>:479:8: error: declaration uses `sorry`
+<stdin>:492:22: error: Function expected at
+  ih
+but this term has type
+  ∃ a b, Beta (term (path (a.p b) (g.p x))) y✝
+
+Note: Expected a function because this term is being applied to the argument
+  v
+<stdin>:492:11: error: Tactic `rcases` failed: `x✝ : ?m.46` is not an inductive datatype
+'FrontierResearch.P28Print.pathSound' depends on axioms: [sorryAx]
+'FrontierResearch.P28Print.pathComplete' depends on axioms: [propext, sorryAx, Quot.sound]

@@ -1,0 +1,76 @@
+<stdin>:11:25: error: don't know how to synthesize implicit argument `A`
+  @const (?m.5 k) (const (const (const (const (const (dataTerm (compile k)))))))
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:32: error: don't know how to synthesize implicit argument `A`
+  @const (?m.5 k) (const (const (const (const (dataTerm (compile k))))))
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:39: error: don't know how to synthesize implicit argument `A`
+  @const (?m.5 k) (const (const (const (dataTerm (compile k)))))
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:46: error: don't know how to synthesize implicit argument `A`
+  @const (?m.5 k) (const (const (dataTerm (compile k))))
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:53: error: don't know how to synthesize implicit argument `A`
+  @const (?m.5 k) (const (dataTerm (compile k)))
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:60: error: don't know how to synthesize implicit argument `A`
+  @const (?m.5 k) (dataTerm (compile k))
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:67: error: don't know how to synthesize implicit argument `A`
+  @dataTerm (?m.5 k) (compile k)
+context:
+A : Type
+a b k✝ s v t r : Closed
+i j : Nat
+k : Closed
+⊢ Type
+<stdin>:11:4: error(lean.inferDefTypeFailed): Failed to infer type of definition `pad6`
+<stdin>:13:7: error(lean.unknownIdentifier): Unknown identifier `pad6`
+<stdin>:15:36: error(lean.unknownIdentifier): Unknown identifier `pad6`
+<stdin>:21:39: error(lean.unknownIdentifier): Unknown identifier `pad6`
+
+Note: It is not possible to treat `pad6` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:22:13: error(lean.unknownIdentifier): Unknown identifier `pad6`
+<stdin>:25:44: error(lean.unknownIdentifier): Unknown identifier `normPad`
+<stdin>:25:13: error: declaration uses `sorry`
+<stdin>:37:54: error(lean.unknownIdentifier): Unknown identifier `pad6`
+<stdin>:33:44: error: unsolved goals
+k : Closed
+i : Nat
+x y : Closed
+⊢ Beta ((ren some (sub (plug x) (var none ·ₗ ren some sorry ·ₗ tag i ·ₗ J ·ₗ S ·ₗ K ·ₗ I))).lam ·ₗ y) (pre k i x)
+<stdin>:42:19: error(lean.unknownIdentifier): Unknown identifier `pad6`
+
+Note: It is not possible to treat `pad6` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:59:62: error(lean.unknownIdentifier): Unknown identifier `pad6`
+'FrontierResearch.CrossSeed.solves' depends on axioms: [propext, sorryAx, Quot.sound]

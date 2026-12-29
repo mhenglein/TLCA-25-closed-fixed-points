@@ -1,0 +1,3 @@
+'FrontierResearch.W30.FreeLink.link' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W30.FreeLink.fixedA' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W30.FreeLink.recursiveLink' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,10 @@
+PASS h=0: no common reduct within 5 arbitrary beta steps (161 / 161 states)
+PASS h=1: no common reduct within 5 arbitrary beta steps (52 / 52 states)
+PASS h=2: no common reduct within 5 arbitrary beta steps (33 / 33 states)
+PASS linear F h=0: no common reduct within 5 arbitrary beta steps (167 / 167 states)
+PASS linear F h=1: no common reduct within 5 arbitrary beta steps (53 / 53 states)
+PASS linear F h=2: no common reduct within 5 arbitrary beta steps (33 / 33 states)
+PASS extended F=I h=3, depth=6: intersection=0, states=37/37
+PASS extended F=I h=4, depth=6: intersection=0, states=27/27
+PASS extended F=linear h=3, depth=6: intersection=0, states=37/37
+PASS extended F=linear h=4, depth=6: intersection=0, states=27/27

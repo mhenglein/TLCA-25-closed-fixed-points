@@ -1,0 +1,2 @@
+bounded names 2622 size <= 9 rounds of one step <= 8 pairs 2540 hits 0 no unbounded conclusion
+A027 instance 3 4 sizes source, first, second, only join 66 201 112 385

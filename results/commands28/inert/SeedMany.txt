@@ -1,0 +1,5 @@
+'FrontierResearch.CrossSeed.solves' depends on axioms: [propext, Quot.sound]
+<stdin>:99:18: error(lean.unknownIdentifier): Unknown identifier `congrArg₂`
+<stdin>:115:12: error(lean.unknownIdentifier): Unknown identifier `joinTags`
+<stdin>:116:0: error: unused `termination_by`, function is not recursive
+'FrontierResearch.CrossSeed.inject' depends on axioms: [propext, sorryAx, Quot.sound]

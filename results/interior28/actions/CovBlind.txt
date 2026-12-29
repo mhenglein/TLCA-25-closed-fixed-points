@@ -1,0 +1,10 @@
+'FrontierResearch.P28Cover.dark' depends on axioms: [propext, Quot.sound]
+<stdin>:108:19: error: Application type mismatch: The argument
+  blind h x y
+has type
+  Agree (it F i x) (it F i y)
+but is expected to have type
+  Agree (it F (j - i) x) (it F (j - i) y)
+in the application
+  copies F i (blind h x y)
+'FrontierResearch.P28Cover.later' depends on axioms: [propext, sorryAx, Quot.sound]

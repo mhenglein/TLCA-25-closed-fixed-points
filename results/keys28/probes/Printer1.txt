@@ -1,0 +1,4 @@
+'FrontierResearch.PrinterKeys.defaultFixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PrinterKeys.fixedPeriodic' does not depend on any axioms
+'FrontierResearch.PrinterKeys.directLinkCancel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PrinterKeys.allDirectLinks' depends on axioms: [propext, Quot.sound]

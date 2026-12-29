@@ -1,0 +1,114 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.infinitely' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.exactInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.innerList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.CurryRow.criterion' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.pullAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.currOk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.currWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.common' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.uniqueRow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.selected' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.intersection' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.mainPin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.picks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.choiceCongr' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.clearEndpoint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.pairNeI' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.peelLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.pieces' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.halfRead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.deepHalf' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.split' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.away' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.different' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.courierAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.couriers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.many' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.selectors' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.Keep.liftRed' depends on axioms: [propext]
+'FrontierResearch.Cloak.liftOne' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.liftPacket' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.signalSwap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.blocked' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.opens' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.streamStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.beginStream' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.isTall' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.mustPass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.noEarly' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.noSpread' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.checkRun' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.anchorChoice' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.anchorFixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.witnessFixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.stopId' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.pieces' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.earlyOnly' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.mixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.clearEndpoint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.peelLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.readRows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.compareLate' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.denyEarly' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.compareResidual' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.split' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.uniqueTag' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.away' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.different' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.courierAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.couriers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.many' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.every' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Can.move' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Possible.back' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Clash.subst' depends on axioms: [propext, Quot.sound]
+<stdin>:2401:2: error: Tactic `apply` failed: could not unify the conclusion of `subst l rfl rfl`
+  Clash (some f) (sub var a) (sub var b)
+with the goal
+  Clash f (sub (plug m) a) (sub (plug n) b)
+
+Note: The full type of `subst l rfl rfl` is
+  (∀ (i : Option A), i ≠ some f → Clash (some f) (var i) (var i)) → Clash (some f) (sub var a) (sub var b)
+
+A : Type
+m n : T A
+f : A
+a b : T (Option A)
+l : Clash (some f) a b
+j : Clash f m n
+⊢ Clash f (sub (plug m) a) (sub (plug n) b)
+<stdin>:2410:2: error: Unnecessary `generalizing` argument: Variable `p` is generalized automatically
+<stdin>:2443:16: error: Type mismatch
+  Eq.symm eq
+has type
+  m✝ = o ·ₗ a ·ₗ b
+but is expected to have type
+  m✝ = m✝
+<stdin>:2446:8: error: Type mismatch
+  ih (Eq.symm (Head.det k (inertHead a b)))
+has type
+  p✝ = n✝
+but is expected to have type
+  p✝ = o ·ₗ a ·ₗ b
+'FrontierResearch.Twin.disjoint' depends on axioms: [propext, sorryAx, Quot.sound]

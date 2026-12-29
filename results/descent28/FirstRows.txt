@@ -1,0 +1,13 @@
+<stdin>:30:10: error: Only parameters appearing in the declaration header may have their binders kinds be overridden
+
+Hint: If this is not intended to be an override, use a binder with a type: for example, `(x : _)`
+<stdin>:34:60: error(lean.unknownIdentifier): Unknown identifier `Call`
+<stdin>:80:18: error(lean.unknownIdentifier): Unknown identifier `Call`
+
+Note: It is not possible to treat `Call` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+<stdin>:92:8: error: declaration uses `sorry`
+<stdin>:105:8: error: declaration uses `sorry`
+'TwoCommands.allSizes' depends on axioms: [propext, sorryAx, Quot.sound]
+'TwoCommands.collapsed' depends on axioms: [propext, sorryAx, Quot.sound]
+'TwoCommands.kernel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TwoCommands.injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

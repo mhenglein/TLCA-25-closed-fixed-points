@@ -1,0 +1,6 @@
+<stdin>:21:17: error: Type mismatch
+  Part.here
+has type
+  Part ?m.90 (Bohm.closedIn ?m.90)
+but is expected to have type
+  Part omega (ren Empty.elim self)

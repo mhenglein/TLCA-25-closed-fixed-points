@@ -1,0 +1,10 @@
+<stdin>:155:18: error: Application type mismatch: The argument
+  p
+has type
+  s.code X✝ a✝¹
+but is expected to have type
+  s.code X a
+in the application
+  descend p
+<stdin>:158:0: error: unused `termination_by`, function is not recursive
+'Selective.reflect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

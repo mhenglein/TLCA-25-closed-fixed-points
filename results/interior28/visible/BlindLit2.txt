@@ -1,0 +1,33 @@
+<stdin>:100:15: error: Application type mismatch: The argument
+  litDelta f
+has type
+  Lit (delta (var f))
+but is expected to have type
+  Lit (delta (var f) ·ₗ delta (var f))
+in the application
+  Lit.ap (litDelta f)
+<stdin>:112:14: error: don't know how to synthesize implicit argument `A`
+  @normal ?m.27 ?m.28
+context:
+A : Type
+x m m✝ n✝ p✝ : T A
+p : Par m✝ n✝
+a✝ : Red n✝ p✝
+ih : normal n✝ = true → p✝ = n✝
+h : normal m✝ = true
+⊢ Type
+<stdin>:112:21: error: don't know how to synthesize placeholder
+context:
+A : Type
+x m m✝ n✝ p✝ : T A
+p : Par m✝ n✝
+a✝ : Red n✝ p✝
+ih : normal n✝ = true → p✝ = n✝
+h : normal m✝ = true
+⊢ T ?m.27
+<stdin>:127:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  normal X = true
+but is expected to have type
+  normal (closedIn X) = true

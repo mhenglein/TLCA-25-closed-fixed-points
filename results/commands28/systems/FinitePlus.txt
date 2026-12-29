@@ -1,0 +1,7 @@
+'FailedLift.fixed_shape' does not depend on any axioms
+'FailedLift.cmd_fixed_shape' does not depend on any axioms
+'FailedLift.bad_parameter' does not depend on any axioms
+'FailedLift.singleton_of_failed_two' does not depend on any axioms
+'FailedLift.no_dispatch_of_equalRead' does not depend on any axioms
+'FailedLift.exact_model' depends on axioms: [propext]
+'FailedLift.model_three' depends on axioms: [propext]

@@ -1,0 +1,4 @@
+'FrontierResearch.PrinterKeys.pointIter' depends on axioms: [propext]
+'FrontierResearch.PrinterKeys.hPeriodicCoordinates' depends on axioms: [propext]
+'FrontierResearch.PrinterKeys.hPeriodicCollapse' depends on axioms: [propext]
+'FrontierResearch.PrinterKeys.pairCollapse' depends on axioms: [propext, Quot.sound]

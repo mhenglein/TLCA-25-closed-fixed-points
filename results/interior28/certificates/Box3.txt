@@ -1,0 +1,108 @@
+<stdin>:41:2: error: Type mismatch
+  Path.refl
+has type
+  Path ?m.41 ?m.41
+but is expected to have type
+  Path
+    (var none ·ₗ
+        sub (up (plug t))
+          (sub
+            (up
+              (up
+                (plug
+                  (Y ·ₗ
+                    (var none ·ₗ
+                            ren some (closedIn decoder ·ₗ (var none ·ₗ tag 0 ·ₗ tag 0) ·ₗ closedIn F)).lam.lam.lam))))
+            (ren some (closedIn decoder ·ₗ (var none ·ₗ tag 0 ·ₗ tag 0) ·ₗ closedIn F)))).lam
+    (pack (decoder ·ₗ (t ·ₗ tag 0 ·ₗ tag 0) ·ₗ F))
+<stdin>:39:22: error: This simp argument is unused:
+  plug
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, cancel, Bohm.closedSub, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:39:28: error: This simp argument is unused:
+  cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, Bohm.closedSub, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:39:36: error: This simp argument is unused:
+  Bohm.closedSub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, cancel, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:53:2: error: Type mismatch
+  Path.refl
+has type
+  Path ?m.43 ?m.43
+but is expected to have type
+  Path
+    (var none ·ₗ
+        sub (up (plug (d ·ₗ t)))
+          (sub
+            (up
+              (up
+                (plug
+                  (Y ·ₗ
+                    (var none ·ₗ
+                            ren some (closedIn decoder ·ₗ (var none ·ₗ tag 0 ·ₗ tag 0) ·ₗ closedIn F)).lam.lam.lam))))
+            (ren some (closedIn decoder ·ₗ (var none ·ₗ tag 0 ·ₗ tag 0) ·ₗ closedIn F)))).lam
+    (pack (decoder ·ₗ (d ·ₗ t ·ₗ tag 0 ·ₗ tag 0) ·ₗ F))
+<stdin>:51:22: error: This simp argument is unused:
+  plug
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, cancel, Bohm.closedSub, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:51:28: error: This simp argument is unused:
+  cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, Bohm.closedSub, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:51:36: error: This simp argument is unused:
+  Bohm.closedSub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, cancel, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:71:18: error: Application type mismatch: The argument
+  dec
+has type
+  Beta (decoder ·ₗ stripP t) Y
+but is expected to have type
+  Beta decoder Y
+in the application
+  And.intro dec
+<stdin>:71:35: error: Application type mismatch: The argument
+  entryPath decoder F t
+has type
+  Path (decoderEntry decoder F t) (pack (decoder ·ₗ stripP t ·ₗ F))
+but is expected to have type
+  Path (decoderEntry decoder F t) (pack (decoder ·ₗ F))
+in the application
+  packThrough (entryPath decoder F t)
+<stdin>:77:18: error: Application type mismatch: The argument
+  dec
+has type
+  Beta (decoder ·ₗ stripP (d ·ₗ t)) Y
+but is expected to have type
+  Beta decoder Y
+in the application
+  And.intro dec
+<stdin>:77:35: error: Application type mismatch: The argument
+  twicePath decoder F d t
+has type
+  Path (decoderTwice decoder F d t) (pack (decoder ·ₗ stripP (d ·ₗ t) ·ₗ F))
+but is expected to have type
+  Path (decoderTwice decoder F d t) (pack (decoder ·ₗ F))
+in the application
+  packThrough (twicePath decoder F d t)

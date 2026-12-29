@@ -1,0 +1,15 @@
+<stdin>:45:50: error: unsolved goals
+decoder F e r : Closed
+⊢ Path
+    (packOpen
+      (sub (plug r) (sub (up (plug e)) (closedIn decoder)) ·ₗ
+          (r ·ₗ sub (plug r) (sub (up (plug e)) (tag 0)) ·ₗ sub (plug r) (sub (up (plug e)) (tag 0))) ·ₗ
+        sub (plug r) (sub (up (plug e)) (closedIn F))))
+    (pack (decoder ·ₗ (r ·ₗ tag 0 ·ₗ tag 0) ·ₗ F))
+<stdin>:52:23: error: This simp argument is unused:
+  ren
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub, up, plug, payload, stripP, FrontierResearch.FiniteTemplates.Program.strip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

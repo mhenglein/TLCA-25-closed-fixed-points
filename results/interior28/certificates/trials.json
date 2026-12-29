@@ -1,0 +1,907 @@
+{
+  "ShotEnd2": [
+    "ShotDigit",
+    [
+      [
+        2084,
+        2143,
+        []
+      ]
+    ]
+  ],
+  "ShotEnd": [
+    "ShotEnd2",
+    [
+      [
+        2067,
+        2068,
+        [
+          "  rw [showAt,itSub,goSub,stampSub,sub,closedSub,closedSelf]\n"
+        ]
+      ]
+    ]
+  ],
+  "ShotClean": [
+    "ShotEnd2",
+    [
+      [
+        2061,
+        2084,
+        []
+      ]
+    ]
+  ],
+  "ShotDeep": [
+    "ShotClean",
+    [
+      [
+        1986,
+        2061,
+        []
+      ]
+    ]
+  ],
+  "ShotKey3": [
+    "ShotDeep",
+    [
+      [
+        1887,
+        1986,
+        []
+      ]
+    ]
+  ],
+  "ShotKey2": [
+    "ShotKey3",
+    [
+      [
+        1869,
+        1870,
+        [
+          "  fun i => { C i with e := BohmSeed.const Stages.Y }\n"
+        ]
+      ],
+      [
+        1873,
+        1874,
+        [
+          "  exact ⟨Stages.Y,.inl .refl,BohmSeed.constApply _ _,BohmSeed.constApply _ _⟩\n"
+        ]
+      ],
+      [
+        1875,
+        1876,
+        [
+          "theorem exampleInfinite (C : Lists) (i d k : Nat) (X : Closed) :\n"
+        ]
+      ],
+      [
+        1884,
+        1885,
+        [
+          "#print axioms exampleInfinite\n"
+        ]
+      ]
+    ]
+  ],
+  "ShotKey": [
+    "ShotKey2",
+    [
+      [
+        1771,
+        1772,
+        [
+          "  rw [put,atOp,closedIn,renSub]\n"
+        ]
+      ],
+      [
+        1775,
+        1776,
+        [
+          "  | none => simp only [FixedTraces.Put.set, ↓reduceIte]; rfl\n"
+        ]
+      ],
+      [
+        1843,
+        1844,
+        [
+          "  exact (WeakHead.left (ready _ _) _).trans (.step .root .refl)\n"
+        ]
+      ],
+      [
+        1855,
+        1885,
+        []
+      ]
+    ]
+  ],
+  "ShotSupplies": [
+    "ShotKey3",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        1769,
+        1887,
+        []
+      ]
+    ]
+  ],
+  "ShotRead": [
+    "ShotSupplies",
+    [
+      [
+        1694,
+        1768,
+        []
+      ]
+    ]
+  ],
+  "ShotDual": [
+    "ShotRead",
+    [
+      [
+        1622,
+        1694,
+        []
+      ]
+    ]
+  ],
+  "ShotJoint2": [
+    "ShotDual",
+    [
+      [
+        1558,
+        1622,
+        []
+      ]
+    ]
+  ],
+  "ShotJoint": [
+    "ShotJoint2",
+    [
+      [
+        256,
+        260,
+        [
+          "      intro\n",
+          "      simp only [act,closedIn,ren,guardRen]\n",
+          "      exact .active)\n"
+        ]
+      ],
+      [
+        1542,
+        1543,
+        [
+          "theorem allLists (c : Stages.Data) : BoundedList c := fun _ _ _ _ a b => P28Slot.pick a b\n"
+        ]
+      ]
+    ]
+  ],
+  "ShotClass2": [
+    "ShotJoint2",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        8,
+        308,
+        []
+      ],
+      [
+        1542,
+        1558,
+        []
+      ]
+    ]
+  ],
+  "ShotClass": [
+    "ShotClass2",
+    [
+      [
+        1215,
+        1217,
+        [
+          "  rw [putF,march,closedIn,renAsSub,itSub,goSub,stampSub]\n",
+          "  simp only [closedIn,renAsSub]\n"
+        ]
+      ],
+      [
+        1228,
+        1229,
+        [
+          "  have v := (everySize a u (nodes z + 1)).compare (Nat.lt_succ_self _) r s\n"
+        ]
+      ]
+    ]
+  ],
+  "ShotBoth": [
+    "ShotClass2",
+    [
+      [
+        1196,
+        1241,
+        []
+      ]
+    ]
+  ],
+  "ShotPrint": [
+    "ShotBoth",
+    [
+      [
+        1127,
+        1196,
+        []
+      ]
+    ]
+  ],
+  "ShotBag": [
+    "ShotPrint",
+    [
+      [
+        1052,
+        1127,
+        []
+      ]
+    ]
+  ],
+  "ShotStart": [
+    "ShotBag",
+    [
+      [
+        1001,
+        1052,
+        []
+      ]
+    ]
+  ],
+  "ShotFollow": [
+    "ShotStart",
+    [
+      [
+        940,
+        1001,
+        []
+      ]
+    ]
+  ],
+  "Shot2": [
+    "ShotFollow",
+    [
+      [
+        864,
+        940,
+        []
+      ]
+    ]
+  ],
+  "Shot": [
+    "Shot2",
+    [
+      [
+        792,
+        793,
+        [
+          "def seal (x : T A) := lam (var none ·ₗ ren some x)\n"
+        ]
+      ],
+      [
+        794,
+        795,
+        [
+          "  guard i ·ₗ L c (seal (var none))\n"
+        ]
+      ],
+      [
+        797,
+        799,
+        [
+          "theorem subSeal (s : A → T B) (x : T A) : sub s (seal x) = seal (sub s x) := by\n",
+          "  simp only [seal,sub,up,BohmSeed.shift]\n"
+        ]
+      ],
+      [
+        804,
+        805,
+        [
+          "theorem moveList (c : Stages.Data) (h : Red m n) : Red (L c (seal m)) (L c (seal n)) := by\n"
+        ]
+      ],
+      [
+        809,
+        810,
+        [
+          "    Red (closedIn (target i c) ·ₗ m) (guard i ·ₗ L c (seal m)) := by\n"
+        ]
+      ],
+      [
+        823,
+        824,
+        [
+          "      Red (L c (seal (put (guardBody i c) f m))) d →\n"
+        ]
+      ]
+    ]
+  ],
+  "NearPhase2": [
+    "Shot2",
+    [
+      [
+        787,
+        864,
+        []
+      ]
+    ]
+  ],
+  "NearPhase": [
+    "NearPhase2",
+    [
+      [
+        748,
+        748,
+        [
+          "#print axioms Record.exact\n",
+          "#print axioms Record.nonperiodic\n"
+        ]
+      ],
+      [
+        772,
+        773,
+        [
+          "theorem Near.phase (v : Near i none (showAt none d k (closedIn X))\n"
+        ]
+      ]
+    ]
+  ],
+  "Near2": [
+    "NearPhase2",
+    [
+      [
+        691,
+        787,
+        []
+      ]
+    ]
+  ],
+  "Near": [
+    "Near2",
+    [
+      [
+        669,
+        670,
+        []
+      ]
+    ]
+  ],
+  "Never": [
+    "Near2",
+    [
+      [
+        602,
+        691,
+        []
+      ]
+    ]
+  ],
+  "SlotFinal": [
+    "ShotDigit",
+    [
+      [
+        0,
+        2,
+        [
+          "import FrontierResearch.FixedTraces.Select\n"
+        ]
+      ],
+      [
+        3,
+        9,
+        []
+      ],
+      [
+        227,
+        2144,
+        []
+      ]
+    ]
+  ],
+  "Slot2": [
+    "SlotFinal",
+    [
+      [
+        3,
+        4,
+        [
+          "namespace FrontierResearch.P28Slot.Bounded\n"
+        ]
+      ],
+      [
+        216,
+        217,
+        [
+          "end FrontierResearch.P28Slot.Bounded\n"
+        ]
+      ],
+      [
+        218,
+        220,
+        [
+          "#print axioms FrontierResearch.P28Slot.Bounded.pick\n"
+        ]
+      ]
+    ]
+  ],
+  "SlotBounded": [
+    "Slot2",
+    [
+      [
+        219,
+        219,
+        [
+          "\n"
+        ]
+      ]
+    ]
+  ],
+  "Slot1b": [
+    "Slot2",
+    [
+      [
+        3,
+        4,
+        [
+          "namespace FrontierResearch.P28Slot\n"
+        ]
+      ],
+      [
+        10,
+        11,
+        []
+      ],
+      [
+        13,
+        201,
+        [
+          "/- The existing Select.look theorem gives the desired smaller common reduct,\n",
+          "   but its literal alternative is not indexed by an introduction level.  This\n",
+          "   is the control experiment for the bounded strengthening. -/\n",
+          "theorem unbounded\n"
+        ]
+      ],
+      [
+        203,
+        205,
+        [
+          "    ∃ w z, (w = y ∨ ∃ j, w = entry c j ∨ w = twice c j) ∧\n"
+        ]
+      ],
+      [
+        206,
+        206,
+        [
+          "  let D : T A → Prop := fun u => u = y ∨ Literal c u\n",
+          "  have d : Ends c D := by\n",
+          "    intro k\n",
+          "    exact ⟨Or.inr (ends c k).1, Or.inr (ends c k).2⟩\n"
+        ]
+      ],
+      [
+        207,
+        208,
+        [
+          "  have all : All c D 0 (item c 0 y) := by\n",
+          "    exact .step (Or.inl rfl) .nil\n"
+        ]
+      ],
+      [
+        210,
+        213,
+        [
+          "  obtain ⟨w, z, hw, hx, hwz, hz⟩ := look d ma all aa bb\n",
+          "  refine ⟨w, z, ?_, hx, hwz, hz⟩\n",
+          "  rcases hw with rfl | hw\n"
+        ]
+      ],
+      [
+        214,
+        215,
+        [
+          "  · exact Or.inr hw\n"
+        ]
+      ],
+      [
+        216,
+        219,
+        [
+          "end FrontierResearch.P28Slot\n"
+        ]
+      ]
+    ]
+  ],
+  "Slot1": [
+    "Slot1b",
+    [
+      [
+        6,
+        7,
+        []
+      ]
+    ]
+  ],
+  "Omega1": [
+    "Omega2",
+    [
+      [
+        4,
+        5,
+        []
+      ],
+      [
+        6,
+        7,
+        [
+          "namespace FrontierResearch.PrintSlotTry\n"
+        ]
+      ],
+      [
+        13,
+        15,
+        []
+      ],
+      [
+        27,
+        27,
+        [
+          "def productive (b : Stages.Body) : Prop :=\n",
+          "  ∀ n : Nat, ∃ t, Beta b (it (var none) n t)\n",
+          "\n"
+        ]
+      ],
+      [
+        33,
+        35,
+        [
+          "theorem entryOmega :\n",
+          "    Red (Stage.entry (A := Empty) cOmega 0)\n"
+        ]
+      ],
+      [
+        36,
+        37,
+        [
+          "  simp only [Stage.entry, Stage.index, Stage.liftClosed, cOmega,\n"
+        ]
+      ],
+      [
+        42,
+        43,
+        [
+          "  obtain ⟨r, l, r'⟩ := churchRosser.mp h\n"
+        ]
+      ],
+      [
+        45,
+        46,
+        [
+          "theorem installProductiveRoot {b : Stages.Body} (h : productive b) :\n"
+        ]
+      ],
+      [
+        47,
+        48,
+        [
+          "  obtain ⟨t, ht⟩ := h 1\n",
+          "  simp only [Injective.it] at ht\n"
+        ]
+      ],
+      [
+        51,
+        53,
+        [
+          "    exact betaSubRed (s := Put.set none (Bohm.closedIn (lam (printBody 0 cOmega)))) ht\n"
+        ]
+      ],
+      [
+        64,
+        65,
+        [
+          "theorem noInstallOmega {b : Stages.Body} (h : productive b)\n"
+        ]
+      ],
+      [
+        87,
+        88,
+        [
+          "end FrontierResearch.PrintSlotTry\n"
+        ]
+      ]
+    ]
+  ],
+  "Box4": [
+    "Box5",
+    [
+      [
+        5,
+        6,
+        [
+          "namespace FrontierResearch.PrintSlotExact4\n"
+        ]
+      ],
+      [
+        51,
+        54,
+        [
+          "  simp [sub, up, plug, ren, payload, stripP,\n",
+          "    FrontierResearch.FiniteTemplates.Program.strip]\n"
+        ]
+      ],
+      [
+        81,
+        82,
+        [
+          "end FrontierResearch.PrintSlotExact4\n"
+        ]
+      ]
+    ]
+  ],
+  "Box3": [
+    "Box4",
+    [
+      [
+        5,
+        6,
+        [
+          "namespace FrontierResearch.PrintSlotExact3\n"
+        ]
+      ],
+      [
+        12,
+        12,
+        [
+          "def stripP {A : Type} (x : T A) : T A :=\n",
+          "  FrontierResearch.FiniteTemplates.Program.strip x\n",
+          "\n"
+        ]
+      ],
+      [
+        15,
+        34,
+        []
+      ],
+      [
+        35,
+        36,
+        [
+          "  lam (lam (packOpen\n",
+          "    ((Bohm.closedIn (A := Option (Option Empty)) decoder) ·ₗ\n",
+          "      stripP (var none) ·ₗ Bohm.closedIn (A := Option (Option Empty)) F)))\n"
+        ]
+      ],
+      [
+        41,
+        53,
+        [
+          "def decoderTwice (decoder F d t : Closed) : Closed :=\n",
+          "  decoderE decoder F ·ₗ (d ·ₗ t)\n"
+        ]
+      ],
+      [
+        59,
+        60,
+        [
+          "  unfold decoderBody packOpen\n",
+          "  apply Path.step (.left .root)\n",
+          "  apply Path.step .root\n",
+          "  simp only [sub, up, plug, cancel, Bohm.closedSub, stripP,\n",
+          "    FrontierResearch.FiniteTemplates.Program.strip]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem twicePath (decoder F d t : Closed) :\n",
+          "    Path (decoderTwice decoder F d t)\n",
+          "      (Factor.pack (decoder ·ₗ stripP (d ·ₗ t) ·ₗ F)) := by\n",
+          "  unfold decoderTwice decoderE\n",
+          "  refine (Stages.left (Stages.fixedUnroll (decoderBody decoder F)) (d ·ₗ t)).trans ?_\n",
+          "  unfold decoderBody packOpen\n",
+          "  apply Path.step (.left .root)\n",
+          "  apply Path.step .root\n",
+          "  simp only [sub, up, plug, cancel, Bohm.closedSub, stripP,\n",
+          "    FrontierResearch.FiniteTemplates.Program.strip]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        77,
+        79,
+        [
+          "  exact ⟨decoder, dec, packThrough (entryPath decoder F t) r⟩\n"
+        ]
+      ],
+      [
+        80,
+        81,
+        [
+          "theorem twiceLiteral {decoder F d t x Y : Closed}\n",
+          "    (dec : Beta (decoder ·ₗ stripP (d ·ₗ t)) Y)\n",
+          "    (r : Red (decoderTwice decoder F d t) (Factor.pack x)) :\n",
+          "    ∃ D, Beta D Y ∧ Red (D ·ₗ F) x := by\n",
+          "  exact ⟨decoder, dec, packThrough (twicePath decoder F d t) r⟩\n",
+          "\n",
+          "end FrontierResearch.PrintSlotExact3\n"
+        ]
+      ]
+    ]
+  ],
+  "Box2": [
+    "Box3",
+    [
+      [
+        3,
+        4,
+        []
+      ],
+      [
+        5,
+        6,
+        [
+          "namespace FrontierResearch.PrintSlotExact2\n"
+        ]
+      ],
+      [
+        12,
+        14,
+        [
+          "def twoLam (z : Closed) : Closed :=\n",
+          "  lam (lam (Bohm.closedIn (A := Option (Option Empty)) z))\n"
+        ]
+      ],
+      [
+        15,
+        17,
+        [
+          "def body (d f : Closed) : Closed := twoLam (Factor.pack (d ·ₗ f))\n"
+        ]
+      ],
+      [
+        18,
+        22,
+        [
+          "def program (d f : Closed) : Closed := Stages.Y ·ₗ body d f\n"
+        ]
+      ],
+      [
+        23,
+        25,
+        [
+          "def entry (d f t : Closed) : Closed := program d f ·ₗ t\n"
+        ]
+      ],
+      [
+        26,
+        36,
+        [
+          "theorem entryPath (d f t : Closed) :\n",
+          "    Path (entry d f t) (Factor.pack (d ·ₗ f)) := by\n",
+          "  unfold entry program\n",
+          "  refine (Stages.left (Stages.fixedUnroll (body d f)) t).trans ?_\n",
+          "  unfold body twoLam\n"
+        ]
+      ],
+      [
+        38,
+        52,
+        [
+          "  rw [Bohm.closedSub, Bohm.closedSub, Bohm.closedSelf]\n"
+        ]
+      ],
+      [
+        66,
+        71,
+        [
+          "theorem entryLiteral {d f t x Y : Closed}\n",
+          "    (dec : Beta d Y) (r : Red (entry d f t) (Factor.pack x)) :\n",
+          "    ∃ D, Beta D Y ∧ Red (D ·ₗ f) x := by\n",
+          "  exact ⟨d, dec, packThrough (entryPath d f t) r⟩\n"
+        ]
+      ],
+      [
+        72,
+        79,
+        [
+          "end FrontierResearch.PrintSlotExact2\n"
+        ]
+      ]
+    ]
+  ],
+  "Box1": [
+    "Box2",
+    [
+      [
+        4,
+        6,
+        [
+          "namespace FrontierResearch.PrintSlotExact1\n",
+          "open T WeakHead Bohm Factor BohmSeed Recurrence\n"
+        ]
+      ],
+      [
+        11,
+        30,
+        [
+          "/- A path to the literal packed decoder output forces every other\n",
+          "   reduction to the same pack through Canonical.through. -/\n"
+        ]
+      ],
+      [
+        42,
+        48,
+        [
+          "end FrontierResearch.PrintSlotExact1\n"
+        ]
+      ]
+    ]
+  ],
+  "Packet": [
+    "Box1",
+    [
+      [
+        4,
+        5,
+        [
+          "namespace FrontierResearch.PrintSlotExact5\n"
+        ]
+      ],
+      [
+        11,
+        13,
+        [
+          "def pack : Closed → Closed := Factor.pack\n",
+          "\n"
+        ]
+      ],
+      [
+        14,
+        16,
+        [
+          "    (h : Path m (pack (d ·ₗ f)))\n",
+          "    (r : Red m (pack x)) :\n"
+        ]
+      ],
+      [
+        17,
+        18,
+        [
+          "  have p : Red (pack (d ·ₗ f)) (pack x) :=\n"
+        ]
+      ],
+      [
+        25,
+        26,
+        [
+          "theorem entryLiteral\n",
+          "    {E F t D X Y : Closed}\n",
+          "    (head : Path (E ·ₗ t) (pack (D ·ₗ F)))\n",
+          "    (decoder : Beta D Y)\n",
+          "    (r : Red (E ·ₗ t) (pack X)) :\n",
+          "    ∃ Q, Beta Q Y ∧ Red (Q ·ₗ F) X := by\n",
+          "  exact ⟨D, decoder, packThrough head r⟩\n",
+          "\n",
+          "theorem twiceLiteral\n",
+          "    {E F d t D X Y : Closed}\n",
+          "    (head : Path (E ·ₗ (d ·ₗ t)) (pack (D ·ₗ F)))\n",
+          "    (decoder : Beta D Y)\n",
+          "    (r : Red (E ·ₗ (d ·ₗ t)) (pack X)) :\n",
+          "    ∃ Q, Beta Q Y ∧ Red (Q ·ₗ F) X := by\n",
+          "  exact ⟨D, decoder, packThrough head r⟩\n",
+          "\n",
+          "end FrontierResearch.PrintSlotExact5\n"
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,3 @@
+'FrontierResearch.ReadingsPath.unavailable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.ReadingsPath.buried' does not depend on any axioms
+'FrontierResearch.ReadingsPath.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]

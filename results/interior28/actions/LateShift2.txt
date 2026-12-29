@@ -1,0 +1,4 @@
+'FrontierResearch.P28Shift.earlier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Shift.ends' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Shift.singleton' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Shift.allEarly' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,58 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]
+'AtCommand.existsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.fixedTail' depends on axioms: [propext, Quot.sound]
+'Feedback.projected' depends on axioms: [propext, Quot.sound]
+'Feedback.candidateEquation' depends on axioms: [propext, Quot.sound]
+'Feedback.candidateIff' depends on axioms: [propext, Quot.sound]
+'Feedback.fixedShape' depends on axioms: [propext, Quot.sound]
+'Feedback.fixedProjectionInjective' depends on axioms: [propext, Quot.sound]
+'Feedback.nonemptyProjection' depends on axioms: [propext, Quot.sound]
+'Feedback.projectionControl' depends on axioms: [propext, Quot.sound]
+'Flyback.injective' depends on axioms: [propext, Quot.sound]
+'Flyback.fails' depends on axioms: [propext, Quot.sound]
+<stdin>:646:22: error: Application type mismatch: The argument
+  a
+has type
+  Red (run b ·ₗ t) w✝
+but is expected to have type
+  Red (run b ·ₗ t) R
+in the application
+  disjoint n sh a
+<stdin>:646:8: error: failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+b : Shorten.Template
+t u R : Closed
+n : ¬Beta t u
+sh :
+  ∀ (X Y : Closed), X ≠ Y → ∀ (R : T Empty), Red (Shorten.out b X) R → Red (Shorten.out b Y) R → Shorten.Smaller X Y R
+_x : (_ : Red (run b ·ₗ t) R) ×' Red (run b ·ₗ u) R
+a✝¹ :
+  ∀ (y : (_ : Red (run b ·ₗ t) R) ×' Red (run b ·ₗ u) R),
+    InvImage (fun x1 x2 => x1 < x2) (fun x => PSigma.casesOn x fun l r => nodes R) y _x → False
+l : Red (run b ·ₗ t) R
+r : Red (run b ·ₗ u) R
+a✝ :
+  ∀ (y : (_ : Red (run b ·ₗ t) R) ×' Red (run b ·ₗ u) R),
+    InvImage (fun x1 x2 => x1 < x2) (fun x => PSigma.casesOn x fun l r => nodes R) y ⟨l, r⟩ → False
+l' : Red (Shorten.out b (run b ·ₗ t)) R
+r' : Red (Shorten.out b (run b ·ₗ u)) R
+ne : run b ·ₗ t ≠ run b ·ₗ u
+w✝ : T Empty
+h✝ : Red (run b ·ₗ t) w✝ ∧ Red (run b ·ₗ u) w✝ ∧ nodes w✝ < nodes R
+a : Red (run b ·ₗ t) w✝
+right✝ : Red (run b ·ₗ u) w✝ ∧ nodes w✝ < nodes R
+d : Red (run b ·ₗ u) w✝
+k : nodes w✝ < nodes R
+⊢ False
+'Flyback.allTags' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

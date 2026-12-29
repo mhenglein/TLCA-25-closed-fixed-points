@@ -1,0 +1,28 @@
+FrontierResearch.JoinCost.Average.obstruction {c : FrontierResearch.Stages.Data}
+  (w : ¬FrontierResearch.Infinite (FrontierResearch.Stages.classifier c)) :
+  ∃ X,
+    FrontierResearch.Fixed (FrontierResearch.Stages.classifier c) X ∧
+      ∀ (b : Nat),
+        ∃ Z n,
+          FrontierResearch.Directed.Project.End c Z ∧
+            FrontierResearch.Beta X Z ∧ ¬FrontierResearch.JoinCost.Average.Walk c b n 0 Z
+FrontierResearch.JoinCost.Average.localBound {c : FrontierResearch.Stages.Data}
+  (p :
+    ∀ (X : FrontierResearch.Closed),
+      FrontierResearch.Fixed (FrontierResearch.Stages.classifier c) X →
+        ∃ b,
+          ∀ (Z : FrontierResearch.Closed),
+            FrontierResearch.Directed.Project.End c Z →
+              FrontierResearch.Beta X Z → ∀ (n : Nat), FrontierResearch.JoinCost.Average.Walk c b n 0 Z) :
+  FrontierResearch.Infinite (FrontierResearch.Stages.classifier c)
+FrontierResearch.JoinCost.Average.common {c : FrontierResearch.Stages.Data} {b : Nat}
+  (p :
+    ∀ (Z : FrontierResearch.Closed),
+      FrontierResearch.Directed.Project.End c Z →
+        FrontierResearch.Fixed (FrontierResearch.Stages.classifier c) Z →
+          ∀ (n : Nat), FrontierResearch.JoinCost.Average.Walk c b n 0 Z) :
+  FrontierResearch.Infinite (FrontierResearch.Stages.classifier c)
+FrontierResearch.Directed.Separate.infinite {c : FrontierResearch.Stages.Data} {b : Nat}
+  {B : FrontierResearch.Closed → Prop} (h : FrontierResearch.Directed.Separate.Covers c B b) :
+  FrontierResearch.Infinite (FrontierResearch.Stages.classifier c)
+'FrontierResearch.JoinCost.Average.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+<stdin>:253:35: error: unsolved goals
+A B : Type
+f : A
+σ : A → T B
+w : B
+h : σ f = var w
+a : Body
+⊢ sub σ (sub (fun x => var f) a) = sub (fun x => var w) a
+<stdin>:254:18: error: This simp argument is unused:
+  subRen
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [copy, h, renAsSub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:254:25: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [copy, subRen, renAsSub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:323:10: error(lean.unknownIdentifier): Unknown identifier `congrArg₂`
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' depends on axioms: [sorryAx]

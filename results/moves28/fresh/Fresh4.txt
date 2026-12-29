@@ -1,0 +1,18 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+<stdin>:529:7: error: unexpected token 'prefix'; expected identifier
+<stdin>:534:13: error: unexpected token 'prefix'; expected ')' or term
+<stdin>:534:19: error: unexpected token '_'; expected ':'
+<stdin>:544:14: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]

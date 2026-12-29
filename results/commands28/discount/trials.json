@@ -1,0 +1,427 @@
+{
+  "Crowd": [
+    "Tiers",
+    [
+      [
+        3220,
+        3356,
+        []
+      ]
+    ]
+  ],
+  "Cheaper": [
+    "Crowd",
+    [
+      [
+        3120,
+        3220,
+        []
+      ]
+    ]
+  ],
+  "StagesOut": [
+    "Cheaper",
+    [
+      [
+        3006,
+        3009,
+        [
+          "  (order (Nat.ne_of_lt (Nat.lt_succ_self i)) a F).bill\n"
+        ]
+      ],
+      [
+        3068,
+        3120,
+        []
+      ]
+    ]
+  ],
+  "March1": [
+    "Cheaper",
+    [
+      [
+        2992,
+        3120,
+        []
+      ]
+    ]
+  ],
+  "March": [
+    "March1",
+    [
+      [
+        2937,
+        2938,
+        [
+          "theorem single (a : normal m = true) (g : ¬ Gate false I) : Strict (one m ·ₗ I) m := by\n"
+        ]
+      ],
+      [
+        2943,
+        2944,
+        [
+          "theorem firstOfTwo (a : normal m = true) (g : ¬ Gate false I) :\n"
+        ]
+      ],
+      [
+        2978,
+        2979,
+        [
+          "theorem route (a : Nat) (d : normal m = true) (u : ¬ Gate false I)\n"
+        ]
+      ]
+    ]
+  ],
+  "Toll1": [
+    "March1",
+    [
+      [
+        2887,
+        2992,
+        []
+      ]
+    ]
+  ],
+  "Toll": [
+    "Toll1",
+    [
+      [
+        2802,
+        2803,
+        [
+          "def grant (a j : Nat) (F : Closed) : Promo where\n"
+        ]
+      ],
+      [
+        2817,
+        2820,
+        [
+          "    have d := openDrive k i F z\n",
+          "    rw [u] at d\n",
+          "    have g : normal x = true := by\n",
+          "      have n := driveNormal k i F\n",
+          "      rw [u,one,normal,BohmSeed.normalRen] at n\n",
+          "      exact n\n",
+          "    cases d with\n",
+          "    | app a _ => cases a\n",
+          "    | root a b =>\n",
+          "      rw [normalRigid ((BohmSeed.normalRen _ _).trans g) a,cancel]\n"
+        ]
+      ]
+    ]
+  ],
+  "Signal1": [
+    "Toll1",
+    [
+      [
+        2762,
+        2887,
+        []
+      ]
+    ]
+  ],
+  "Signal": [
+    "Signal1",
+    [
+      [
+        2696,
+        2701,
+        [
+          "  convert fire _ using 1\n",
+          "  simp only [sub,plug,subChain,cancel]\n"
+        ]
+      ],
+      [
+        2721,
+        2725,
+        [
+          "  have h : Red (choose ·ₗ d) (lam (ren some (box d))) :=\n",
+          "    Generator.fire\n"
+        ]
+      ],
+      [
+        2749,
+        2750,
+        [
+          "  | succ k h => rw [suspend,nodes,nodesRen,h]\n"
+        ]
+      ]
+    ]
+  ],
+  "BinderJob": [
+    "Signal1",
+    [
+      [
+        2672,
+        2762,
+        []
+      ]
+    ]
+  ],
+  "Coupon": [
+    "BinderJob",
+    [
+      [
+        2623,
+        2672,
+        []
+      ]
+    ]
+  ],
+  "Voucher1": [
+    "Coupon",
+    [
+      [
+        2406,
+        2407,
+        [
+          "/-- Only the right side needs to expand a terminal G. -/\n"
+        ]
+      ],
+      [
+        2464,
+        2623,
+        []
+      ]
+    ]
+  ],
+  "Voucher": [
+    "Voucher1",
+    [
+      [
+        2328,
+        2329,
+        []
+      ],
+      [
+        2407,
+        2408,
+        []
+      ]
+    ]
+  ],
+  "Universal": [
+    "Voucher",
+    [
+      [
+        1492,
+        1492,
+        [
+          "namespace FrontierResearch.Meter28.ExactAttackReplacement\n",
+          "open T Meter28\n",
+          "set_option autoImplicit false\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n"
+        ]
+      ],
+      [
+        1493,
+        1498,
+        [
+          "theorem twoBinderFree (u : T (Option (Option Empty))) :\n",
+          "    Gate false (T.lam (T.lam u) : Closed) := by\n",
+          "  exact .inr ⟨u, rfl⟩\n"
+        ]
+      ],
+      [
+        1499,
+        1501,
+        [
+          "theorem sameWrapperFree (N : Nat → Closed)\n",
+          "    (shape : ∀ i, ∃ u : T (Option (Option Empty)), N i = T.lam (T.lam u)) :\n",
+          "    ∀ i, Gate false (N i) := by\n",
+          "  intro i\n",
+          "  obtain ⟨u, h⟩ := shape i\n",
+          "  rw [h]\n",
+          "  exact twoBinderFree u\n"
+        ]
+      ],
+      [
+        1502,
+        1504,
+        [
+          "def threeX : T (Option Empty) :=\n",
+          "  (var none : T (Option Empty)) ·ₗ var none ·ₗ var none\n"
+        ]
+      ],
+      [
+        1505,
+        1506,
+        [
+          "theorem duplicatedFee (j : Nat) :\n",
+          "    WeakHead.mass (WeakHead.fee j) threeX = j + j + j := by\n",
+          "  simp [threeX, WeakHead.mass, WeakHead.fee]\n"
+        ]
+      ],
+      [
+        1507,
+        1509,
+        [
+          "theorem freeOneBinder (m : T (Option Empty)) (s : Closed)\n",
+          "    (g : Gate false s) :\n",
+          "    ∃ t, Pulse false (T.app (T.lam m) s) t := by\n",
+          "  exact ⟨sub (plug s) m, .root g (.refl _) (.refl _)⟩\n"
+        ]
+      ],
+      [
+        1510,
+        2462,
+        [
+          "end FrontierResearch.Meter28.ExactAttackReplacement\n"
+        ]
+      ]
+    ]
+  ],
+  "QOutside": [
+    "Universal",
+    [
+      [
+        1492,
+        1494,
+        [
+          "\n",
+          "namespace FrontierResearch.Meter28.ExactAttack\n",
+          "open T Meter28 Deliver\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n"
+        ]
+      ],
+      [
+        1495,
+        1496,
+        []
+      ],
+      [
+        1497,
+        1500,
+        [
+          "variable (C e : Closed)\n"
+        ]
+      ],
+      [
+        1501,
+        1508,
+        [
+          "def liftClosed (x : Closed) : T (Option Empty) :=\n",
+          "  ren (fun z => Empty.elim z) x\n"
+        ]
+      ],
+      [
+        1509,
+        1511,
+        [
+          "def Q := T.lam (var none ·ₗ liftClosed C ·ₗ liftClosed e)\n"
+        ]
+      ],
+      [
+        1512,
+        1515,
+        [
+          "theorem q_not_free : ¬ Meter28.Gate false (Q C e) := by\n",
+          "  intro h\n",
+          "  rcases h with h | ⟨u, h⟩\n",
+          "  · cases h\n",
+          "  · cases h\n"
+        ]
+      ],
+      [
+        1516,
+        1522,
+        [
+          "end FrontierResearch.Meter28.ExactAttack\n"
+        ]
+      ]
+    ]
+  ],
+  "SecondLook": [
+    "Tiers",
+    [
+      [
+        3356,
+        3356,
+        [
+          "namespace FrontierResearch.Discount28.ExactAttack\n",
+          "open T Stages Meter28.Threshold Meter28.Deliver Clock Scope\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "theorem selectedSeedFree (a j : Nat) (F : Closed) :\n",
+          "    @Gate Empty (grant a j F) false (seedAt a j F) := by\n",
+          "  letI := grant a j F\n",
+          "  exact .inr (.inr (.inr (closed _).symm))\n",
+          "\n",
+          "theorem otherSeedCharged {i j a : Nat} (u : i ≠ j) (F : Closed) :\n",
+          "    ¬ @Gate Empty (grant a j F) false (seedAt a i F) := by\n",
+          "  simpa only [seedAt] using (chargeSeed (i := i) (j := j) a a u F)\n",
+          "\n",
+          "theorem conditionalExactPrice {c : Stages.Data} {a i : Nat}\n",
+          "    (p : Printed c a) :\n",
+          "    fullAt (classifier c) (a+1) (delayed a i (classifier c)) ∧\n",
+          "      ¬ fullAt (classifier c) a (delayed a i (classifier c)) := by\n",
+          "  exact ⟨Clock.upper a i (classifier c), Scope.floor p i⟩\n",
+          "\n",
+          "end FrontierResearch.Discount28.ExactAttack\n"
+        ]
+      ]
+    ]
+  ],
+  "Beneath": [
+    "Lifted",
+    [
+      [
+        17,
+        18,
+        [
+          "example (z : T (Option (Option Empty))) (M : Closed) :\n"
+        ]
+      ],
+      [
+        21,
+        22,
+        [
+          "  have e : (fun x => up (up (plug M)) (Option.map some x)) =\n",
+          "      (fun x => ren some (up (plug M) x)) := by\n",
+          "    funext x\n",
+          "    cases x with\n",
+          "    | none => rfl\n",
+          "    | some x => cases x with\n",
+          "      | none => rfl\n",
+          "      | some x => nomatch x\n",
+          "  rw [e]\n"
+        ]
+      ],
+      [
+        25,
+        28,
+        []
+      ],
+      [
+        29,
+        30,
+        [
+          "  rw [subRen, renSub]\n",
+          "  have e : (fun x => up (up (plug M)) (Option.map some x)) =\n",
+          "      (fun x => ren some (up (plug M) x)) := by\n",
+          "    funext x\n",
+          "    cases x with\n",
+          "    | none => rfl\n",
+          "    | some x => cases x with\n",
+          "      | none => rfl\n",
+          "      | some x => nomatch x\n",
+          "  rw [e]\n"
+        ]
+      ],
+      [
+        33,
+        35,
+        [
+          "  apply Beta.root.trans\n",
+          "  exact literal2 c M ▸ .refl\n"
+        ]
+      ],
+      [
+        37,
+        38,
+        []
+      ]
+    ]
+  ]
+}

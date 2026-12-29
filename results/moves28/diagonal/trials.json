@@ -1,0 +1,816 @@
+{
+  "Diag13": [
+    "Diag14",
+    [
+      [
+        3310,
+        3311,
+        [
+          "  recursion : ∀ q s x, Beta (loop c q s x)\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag12": [
+    "Diag13",
+    [
+      [
+        3275,
+        3356,
+        []
+      ]
+    ]
+  ],
+  "Diag11": [
+    "Diag12",
+    [
+      [
+        3194,
+        3275,
+        []
+      ]
+    ]
+  ],
+  "Diag10": [
+    "Diag11",
+    [
+      [
+        3090,
+        3092,
+        [
+          "open W26.Conclusion W26.Loom (atData)\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag9": [
+    "Diag10",
+    [
+      [
+        3090,
+        3091,
+        [
+          "open W26.Conclusion\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag8": [
+    "Diag9",
+    [
+      [
+        3090,
+        3193,
+        []
+      ]
+    ]
+  ],
+  "Diag7": [
+    "Diag8",
+    [
+      [
+        3033,
+        3035,
+        [
+          "  apply liftedSearch (supplier c q I)\n",
+          "  exact JointImages.Test.compare (.pair (.fixed (syntaxOf q)) .input)\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag6": [
+    "Diag7",
+    [
+      [
+        0,
+        1,
+        [
+          "import FrontierResearch.Flexible\n"
+        ]
+      ],
+      [
+        2994,
+        3090,
+        []
+      ]
+    ]
+  ],
+  "Diag5": [
+    "Diag6",
+    [
+      [
+        2956,
+        2957,
+        [
+          "  exact .app .refl (loopCongr _ _ _ (Beta.root (b := var none) (x := X)).symm)\n"
+        ]
+      ],
+      [
+        2986,
+        2988,
+        [
+          "  by_contra d\n"
+        ]
+      ],
+      [
+        2992,
+        2993,
+        [
+          "#check Beta.root\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag4": [
+    "Diag5",
+    [
+      [
+        2938,
+        2993,
+        []
+      ]
+    ]
+  ],
+  "Diag3": [
+    "Diag4",
+    [
+      [
+        2906,
+        2907,
+        [
+          "theorem descend {r : Closed} (ne : Avoids c q s X)\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag2": [
+    "Diag3",
+    [
+      [
+        2914,
+        2915,
+        [
+          "  · rcases examinePath g with ⟨_,_,h,t1,_⟩ | ⟨_,_,h,_,rp⟩\n"
+        ]
+      ],
+      [
+        2937,
+        2937,
+        [
+          "#check Flexible.finite\n",
+          "#check itCongr\n",
+          "#check iterId\n",
+          "#check transport\n",
+          "#check W26.Switch.sameRow\n"
+        ]
+      ]
+    ]
+  ],
+  "Diag1": [
+    "Diag2",
+    [
+      [
+        2844,
+        2943,
+        []
+      ]
+    ]
+  ],
+  "Alternative": [
+    "Surface13",
+    [
+      [
+        2724,
+        2724,
+        [
+          "/- Pure lambda self-reference control.  This source is appended to Surface13\n",
+          "   for a strict replay; it assumes no quotation or external selector. -/\n",
+          "namespace FrontierResearch.W26.DiagonalBV\n",
+          "open T Factor Bohm\n",
+          "open Injective\n",
+          "open Switch\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def generator (op q s : Closed) : Closed :=\n",
+          "  lam (lam (closedIn op ·ₗ\n",
+          "    (closedIn q ·ₗ (var (some none) ·ₗ var none)) ·ₗ\n",
+          "    (var (some none) ·ₗ (closedIn s ·ₗ var none))))\n",
+          "\n",
+          "def V (op q s : Closed) : Closed := FrontierResearch.point (generator op q s)\n",
+          "\n",
+          "def diagonal (op q : Closed) : Closed :=\n",
+          "  lam (closedIn op ·ₗ (closedIn q ·ₗ var none) ·ₗ var none)\n",
+          "\n",
+          "theorem diagonalRaw (op q U : Closed) :\n",
+          "    Beta (diagonal op q ·ₗ U) (op ·ₗ (q ·ₗ U) ·ₗ U) := by\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub,closedSub,closedSelf,plug]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem generatorAt (op q s v x : Closed) :\n",
+          "    Beta (generator op q s ·ₗ v ·ₗ x)\n",
+          "      (op ·ₗ (q ·ₗ (v ·ₗ x)) ·ₗ (v ·ₗ (s ·ₗ x))) := by\n",
+          "  apply Beta.trans (Beta.app Beta.root .refl)\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub,closedSub,closedSelf,cancel,up,plug]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem vEquation (op q s x : Closed) :\n",
+          "    Beta (V op q s ·ₗ x)\n",
+          "      (op ·ₗ (q ·ₗ (V op q s ·ₗ x)) ·ₗ\n",
+          "        (V op q s ·ₗ (s ·ₗ x))) := by\n",
+          "  have f := pointFixed (generator op q s)\n",
+          "  have g : Beta ((generator op q s ·ₗ FrontierResearch.point (generator op q s)) ·ₗ x)\n",
+          "      (V op q s ·ₗ x) := Beta.app f .refl\n",
+          "  exact g.symm.trans (generatorAt _ _ _ (V op q s) x)\n",
+          "\n",
+          "theorem vFixedAtI (op q x : Closed) :\n",
+          "    Fixed (diagonal op q) (V op q ident ·ₗ x) := by\n",
+          "  have e := vEquation op q ident x\n",
+          "  have tail : Beta (V op q ident ·ₗ (ident ·ₗ x))\n",
+          "      (V op q ident ·ₗ x) := Beta.app .refl Beta.root\n",
+          "  have e' : Beta (V op q ident ·ₗ x)\n",
+          "      (op ·ₗ (q ·ₗ (V op q ident ·ₗ x)) ·ₗ (V op q ident ·ₗ x)) :=\n",
+          "    e.trans (Beta.app .refl tail)\n",
+          "  exact (diagonalRaw _ _ _).trans e'.symm\n",
+          "\n",
+          "end FrontierResearch.W26.DiagonalBV\n"
+        ]
+      ]
+    ]
+  ],
+  "AltFail": [
+    "Alternative",
+    [
+      [
+        2724,
+        2727,
+        [
+          "/- Preserved failed input: first attempt used `point` without qualification,\n",
+          "   and reduced two nested lambdas with one root step. -/\n",
+          "namespace FrontierResearch.W26.DiagonalBVFailed1\n"
+        ]
+      ],
+      [
+        2738,
+        2739,
+        [
+          "def V (op q s : Closed) : Closed := point (generator op q s)\n"
+        ]
+      ],
+      [
+        2740,
+        2745,
+        [
+          "theorem badGeneratorAt (op q s v x : Closed) :\n",
+          "    Beta (generator op q s ·ₗ v ·ₗ x)\n",
+          "      (op ·ₗ (q ·ₗ (v ·ₗ x)) ·ₗ (v ·ₗ (s ·ₗ x))) := by\n"
+        ]
+      ],
+      [
+        2749,
+        2777,
+        [
+          "end FrontierResearch.W26.DiagonalBVFailed1\n"
+        ]
+      ]
+    ]
+  ],
+  "ProfileTest": [
+    "Surface13",
+    [
+      [
+        2724,
+        2724,
+        [
+          "/- Private controls appended to Surface13.src.  No repository edits. -/\n",
+          "namespace FrontierResearch.W26.DiagonalB\n",
+          "open T Factor\n",
+          "open Bohm\n",
+          "open Injective\n",
+          "open Switch\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F : Bool → Closed} {D op : Closed} {h : Closed → Closed}\n",
+          "\n",
+          "/- A fixed input has at most one intrinsic row label. -/\n",
+          "theorem intrinsicRow (p : Profile F D op h) {z w U : Closed}\n",
+          "    (hz : Fixed (h z) U) (hw : Fixed (h w) U) : Beta z w := by\n",
+          "  apply p.separate z w U U\n",
+          "  exact (Beta.app hz .refl).trans (Beta.app hw .refl).symm\n",
+          "\n",
+          "/- An off-anchor row fixed point and an anchor-row fixed point have\n",
+          "   β-distinct I-observations.  This is still weaker than different finite\n",
+          "   views: Ω and Ω Ω are the standard same-view countercontrol. -/\n",
+          "theorem offRowObservationNotBeta (p : Profile F D op h) {z U V : Closed}\n",
+          "    (nz : ¬ Beta z core) (hz : Fixed (h z) U) (hc : Fixed (h core) V) :\n",
+          "    ¬ Beta (U ·ₗ I) (V ·ₗ I) := by\n",
+          "  intro e\n",
+          "  apply nz\n",
+          "  apply p.separate z core U V\n",
+          "  exact (Beta.app hz .refl).trans (e.trans (Beta.app hc .refl).symm)\n",
+          "\n",
+          "/- The closed diagonal really implements U ↦ h(q U) U.  `family op q`\n",
+          "   alone is only the row selector U ↦ op(q U), so it must be applied twice. -/\n",
+          "def diagonal (op q : Closed) : Closed :=\n",
+          "  lam (closedIn op ·ₗ (closedIn q ·ₗ var none) ·ₗ var none)\n",
+          "\n",
+          "theorem diagonalAt (p : Profile F D op h) (q U : Closed) :\n",
+          "    Beta (diagonal op q ·ₗ U) (h (q ·ₗ U) ·ₗ U) := by\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub,closedSub,closedSelf,plug]\n",
+          "  exact Beta.app (p.closedTerm (q ·ₗ U)) .refl\n",
+          "\n",
+          "theorem diagonalFixedRow (p : Profile F D op h) {q U : Closed}\n",
+          "    (e : Fixed (diagonal op q) U) : Fixed (h (q ·ₗ U)) U := by\n",
+          "  exact (diagonalAt p q U).symm.trans e\n",
+          "\n",
+          "/- If q is stable on an entire off-anchor row, that row's infinite family\n",
+          "   survives as diagonal fixed points.  This is the strongest unconditional\n",
+          "   transfer available from the Profile hypotheses. -/\n",
+          "theorem stableRowInfinite (p : Profile F D op h) {q z : Closed}\n",
+          "    (nz : ¬ Beta z core)\n",
+          "    (stable : ∀ {U : Closed}, Fixed (h z) U →\n",
+          "      Beta (h (q ·ₗ U)) (h z)) :\n",
+          "    Infinite (diagonal op q) := by\n",
+          "  obtain ⟨u, hu, hd⟩ := (p.infinitely z).mpr nz\n",
+          "  refine ⟨u, ?_, hd⟩\n",
+          "  intro i\n",
+          "  exact (diagonalAt p q (u i)).trans\n",
+          "    ((Beta.app (stable (hu i)) .refl).trans\n",
+          "      (hu i))\n",
+          "\n",
+          "/- A constant-to-core q is a real singleton guard once row congruence is\n",
+          "   supplied.  The Profile record alone does not include that congruence; the\n",
+          "   actual Switch implementation supplies it through `alias`. -/\n",
+          "theorem constantCoreUnique (p : Profile F D op h) (q : Closed)\n",
+          "    (rowCongr : ∀ {a b : Closed}, Beta a b → Beta (h a) (h b))\n",
+          "    (qCore : ∀ x : Closed, Beta (q ·ₗ x) core) :\n",
+          "    Unique (diagonal op q) := by\n",
+          "  obtain ⟨X, hx, hu⟩ := (p.singleton core).mpr .refl\n",
+          "  refine ⟨X, ?_, ?_⟩\n",
+          "  · exact (diagonalAt p q X).trans\n",
+          "      ((Beta.app (rowCongr (qCore X)) .refl).trans hx)\n",
+          "  intro Y hy\n",
+          "  apply hu Y\n",
+          "  exact (Beta.app (rowCongr (qCore Y)) .refl).symm.trans\n",
+          "    ((diagonalAt p q Y).symm.trans hy)\n",
+          "\n",
+          "/- Specialization to the actual Surface13 rows: `alias` supplies the row\n",
+          "   congruence, and the closed constant supplies q U =β core. -/\n",
+          "theorem switchCoreUnique (c : Stages.Data) {F : Bool → Closed} {D op : Closed}\n",
+          "    (p : Profile F D (op) (switch c)) :\n",
+          "    Unique (diagonal op (FrontierResearch.const core)) := by\n",
+          "  apply constantCoreUnique p (FrontierResearch.const core)\n",
+          "  · intro a b e\n",
+          "    exact alias c e\n",
+          "  · intro x\n",
+          "    exact constApply _ _\n",
+          "\n",
+          "theorem switchOffConstantInfinite (c : Stages.Data)\n",
+          "    {F : Bool → Closed} {D op : Closed}\n",
+          "    (p : Profile F D op (switch c)) {z : Closed} (nz : ¬ Beta z core) :\n",
+          "    Infinite (diagonal op (FrontierResearch.const z)) := by\n",
+          "  apply stableRowInfinite p nz\n",
+          "  intro U _\n",
+          "  exact alias c (constApply _ _)\n",
+          "\n",
+          "end FrontierResearch.W26.DiagonalB\n"
+        ]
+      ]
+    ]
+  ],
+  "ProfileFail": [
+    "ProfileTest",
+    [
+      [
+        2724,
+        2728,
+        [
+          "/- Preserved failed input: `family op q` selects a row but does not apply the\n",
+          "   selected row to the state.  The attempted diagonal theorem has the wrong\n",
+          "   type. -/\n",
+          "namespace FrontierResearch.W26.DiagonalBFailed1\n",
+          "open T Factor Bohm\n"
+        ]
+      ],
+      [
+        2734,
+        2739,
+        [
+          "theorem wrongDiagonalAt (p : Profile F D op h) (q U : Closed) :\n",
+          "    Beta (family op q ·ₗ U) (h (q ·ₗ U) ·ₗ U) := by\n",
+          "  apply (familyAt op q U).trans\n",
+          "  apply Beta.app (p.closedTerm (q ·ₗ U)) .refl\n"
+        ]
+      ],
+      [
+        2740,
+        2817,
+        [
+          "end FrontierResearch.W26.DiagonalBFailed1\n"
+        ]
+      ]
+    ]
+  ],
+  "ViewGap": [
+    "Surface13",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Bohm\n"
+        ]
+      ],
+      [
+        2724,
+        2724,
+        [
+          "/- View-gap control.  This file is appended to Surface13; the theorem uses\n",
+          "   the independently imported Bohm result when the base source imports it. -/\n",
+          "namespace FrontierResearch.W26.DiagonalBView\n",
+          "open T Factor Bohm BohmView\n",
+          "open Injective\n",
+          "open Switch\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def diagonal (op q : Closed) : Closed :=\n",
+          "  lam (closedIn op ·ₗ (closedIn q ·ₗ var none) ·ₗ var none)\n",
+          "\n",
+          "theorem viewGap (op q U V : Closed)\n",
+          "    (u : Fixed (diagonal op q) U) (v : Fixed (diagonal op q) V)\n",
+          "    (gap : ¬ SameViews U V) : Infinite (diagonal op q) := by\n",
+          "  exact FrontierResearch.Bohm.distinctViews u v gap\n",
+          "\n",
+          "end FrontierResearch.W26.DiagonalBView\n"
+        ]
+      ]
+    ]
+  ],
+  "ContextChecks": [
+    "ProfileTest",
+    [
+      [
+        2817,
+        2817,
+        [
+          "/- W27 probe: an off-anchor diagonal fixed point cannot be the base default. -/\n",
+          "namespace FrontierResearch.W26.ContextA\n",
+          "open T Factor\n",
+          "open Injective\n",
+          "open Switch\n",
+          "open DiagonalB\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F : Bool → Closed} {D op : Closed} {h : Closed → Closed}\n",
+          "\n",
+          "theorem diagonalFixedIff (p : Profile F D op h) (q U : Closed) :\n",
+          "    Fixed (diagonal op q) U ↔ Fixed (h (q ·ₗ U)) U := by\n",
+          "  constructor\n",
+          "  · exact diagonalFixedRow p\n",
+          "  · intro e\n",
+          "    exact (diagonalAt p q U).trans e\n",
+          "\n",
+          "theorem offDiagonalNondefault (p : Profile F D op h) {q U : Closed}\n",
+          "    (eq : Fixed (diagonal op q) U)\n",
+          "    (off : ¬ Beta (q ·ₗ U) core) : ¬ Beta U D := by\n",
+          "  have hu : Fixed (h (q ·ₗ U)) U := diagonalFixedRow p eq\n",
+          "  have hd : Fixed (h core) D := p.base.fixed\n",
+          "  intro same\n",
+          "  have pu : Periodic (h (q ·ₗ U)) U := ⟨0, hu⟩\n",
+          "  have pd : Periodic (h core) D := ⟨0, hd⟩\n",
+          "  have obs : Beta (U ·ₗ I) (D ·ₗ I) := Beta.app same .refl\n",
+          "  exact off (p.disjoint (q ·ₗ U) core U D pu pd obs)\n",
+          "\n",
+          "end FrontierResearch.W26.ContextA\n",
+          "/- W27 probe: constant guards are the two extreme controls. -/\n",
+          "namespace FrontierResearch.W26.ContextA\n",
+          "open T Factor\n",
+          "open Injective\n",
+          "open Switch\n",
+          "open DiagonalB\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F : Bool → Closed} {D op : Closed} {h : Closed → Closed}\n",
+          "\n",
+          "theorem constantCoreUnique (p : Profile F D op h)\n",
+          "    (rowCongr : ∀ {a b : Closed}, Beta a b → Beta (h a) (h b)) :\n",
+          "    Unique (diagonal op (FrontierResearch.const core)) := by\n",
+          "  exact DiagonalB.constantCoreUnique p (FrontierResearch.const core) rowCongr\n",
+          "    (fun x => FrontierResearch.constApply _ _)\n",
+          "\n",
+          "theorem constantOffInfinite (p : Profile F D op h) {z : Closed}\n",
+          "    (off : ¬ Beta z core)\n",
+          "    (rowCongr : ∀ {a b : Closed}, Beta a b → Beta (h a) (h b)) :\n",
+          "    Infinite (diagonal op (FrontierResearch.const z)) := by\n",
+          "  apply DiagonalB.stableRowInfinite p off\n",
+          "  intro U hu\n",
+          "  exact (rowCongr (FrontierResearch.constApply _ _))\n",
+          "\n",
+          "theorem switchConstantOffInfinite (c : Stages.Data) {F : Bool → Closed}\n",
+          "    {D op : Closed} (p : Profile F D op (switch c)) {z : Closed}\n",
+          "    (off : ¬ Beta z core) : Infinite (diagonal op (FrontierResearch.const z)) := by\n",
+          "  apply constantOffInfinite p off\n",
+          "  intro a b e\n",
+          "  exact alias c e\n",
+          "\n",
+          "end FrontierResearch.W26.ContextA\n",
+          "/- W27 probe: exact extra premise needed to transport an arbitrary row. -/\n",
+          "namespace FrontierResearch.W26.ContextA\n",
+          "open T Factor\n",
+          "open Injective\n",
+          "open Switch\n",
+          "open DiagonalB\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F : Bool → Closed} {D op : Closed} {h : Closed → Closed}\n",
+          "\n",
+          "theorem fibreTransfer (p : Profile F D op h) {q z : Closed}\n",
+          "    (nz : ¬ Beta z core)\n",
+          "    (qStable : ∀ {U : Closed}, Beta (h z ·ₗ U) U →\n",
+          "      Beta (q ·ₗ U) z)\n",
+          "    (hCongr : ∀ {a b : Closed}, Beta a b → Beta (h a) (h b)) :\n",
+          "    Infinite (diagonal op q) := by\n",
+          "  obtain ⟨j, jf, ji⟩ := (p.embed z nz)\n",
+          "  refine ⟨fun n => j ·ₗ (witness n), ?_, ?_⟩\n",
+          "  · intro n\n",
+          "    have a : Fixed (h z) (j ·ₗ witness n) := jf _\n",
+          "    have b : Beta (q ·ₗ (j ·ₗ witness n)) z := qStable a\n",
+          "    have c : Beta (h (q ·ₗ (j ·ₗ witness n))) (h z) := hCongr b\n",
+          "    exact (diagonalAt p q (j ·ₗ witness n)).trans\n",
+          "      ((Beta.app c .refl).trans a)\n",
+          "  · intro m n e\n",
+          "    apply witnessDistinct _ _\n",
+          "    apply ji\n",
+          "    exact e\n",
+          "\n",
+          "end FrontierResearch.W26.ContextA\n",
+          "/- W27 probe: what a finite diagonal fixed set would force on a proposed\n",
+          "   supplier family, and what it does not force on an arbitrary fixed U. -/\n",
+          "namespace FrontierResearch.W26.ContextA\n",
+          "open T Factor\n",
+          "open Injective\n",
+          "open Switch\n",
+          "open DiagonalB\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "variable {F : Bool → Closed} {D op : Closed} {h : Closed → Closed}\n",
+          "\n",
+          "theorem allOffSuppliersInfinite {q : Closed}\n",
+          "    (V : Closed → Closed)\n",
+          "    (fixedV : ∀ x, Fixed (diagonal op q) (V x))\n",
+          "    (injectiveV : ∀ x y, Beta (V x) (V y) → Beta x y) :\n",
+          "    Infinite (diagonal op q) := by\n",
+          "  refine ⟨fun n => V (witness n), (fun n => fixedV _), ?_⟩\n",
+          "  intro x y e\n",
+          "  exact witnessDistinct _ _ (injectiveV _ _ e)\n",
+          "\n",
+          "theorem finiteForcesNoOffSupplier {q : Closed}\n",
+          "    (V : Closed → Closed)\n",
+          "    (fixedV : ∀ x, Fixed (diagonal op q) (V x))\n",
+          "    (injectiveV : ∀ x y, Beta (V x) (V y) → Beta x y)\n",
+          "    (finite : ¬ Infinite (diagonal op q)) :\n",
+          "    ¬ (∀ x, ¬ Beta (q ·ₗ (V x)) core) := by\n",
+          "  intro _allOff\n",
+          "  exact finite (allOffSuppliersInfinite V fixedV injectiveV)\n",
+          "\n",
+          "end FrontierResearch.W26.ContextA\n"
+        ]
+      ]
+    ]
+  ],
+  "Printed": [
+    "Diag6",
+    [
+      [
+        2996,
+        2996,
+        [
+          "/- PrintedA probe 1: the two constant classifiers, checked against Diag6. -/\n",
+          "namespace FrontierResearch.PrintedA\n",
+          "open T Factor W26 W27\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "/- Every canonical supplier is a fixed point of the actual diagonal. -/\n",
+          "theorem canonicalFixed (c : Stages.Data) (q x : Closed) :\n",
+          "    Fixed (diagonal c q) (supplier c q I ·ₗ x) :=\n",
+          "  fixedSupplier c q x\n",
+          "\n",
+          "/- Under a finite diagonal, every canonical supplier is sent back to the core.\n",
+          "   This is exactly the local conclusion in Diag6, not a coverage theorem. -/\n",
+          "theorem canonicalDefaultIfFinite (c : Stages.Data) (q x : Closed)\n",
+          "    (fin : ¬ Infinite (diagonal c q)) :\n",
+          "    Beta (q ·ₗ (supplier c q I ·ₗ x)) core := by\n",
+          "  exact (Beta.app (Beta.refl (m := q)) (supplierAt c q I x)).trans\n",
+          "    (returnToCore (c := c) (q := q) fin x)\n",
+          "\n",
+          "/- A constant off-core classifier cannot have a finite diagonal: if it did,\n",
+          "   the preceding theorem applied at x=I would identify the off-core constant\n",
+          "   with core. This uses no unproved coverage or decoder. -/\n",
+          "theorem offConstantInfinite (c : Stages.Data) (z : Closed) (nz : ¬ Beta z core) :\n",
+          "    Infinite (diagonal c (FrontierResearch.const z)) := by\n",
+          "  apply Classical.byContradiction\n",
+          "  intro fin\n",
+          "  apply nz\n",
+          "  have h : Beta ((FrontierResearch.const z) ·ₗ\n",
+          "      (supplier c (FrontierResearch.const z) I ·ₗ I)) z := constApply z _\n",
+          "  exact h.symm.trans\n",
+          "    (canonicalDefaultIfFinite c (FrontierResearch.const z) I fin)\n",
+          "\n",
+          "#print axioms canonicalFixed\n",
+          "#print axioms canonicalDefaultIfFinite\n",
+          "#print axioms offConstantInfinite\n",
+          "\n",
+          "end FrontierResearch.PrintedA\n"
+        ]
+      ]
+    ]
+  ],
+  "Stationary": [
+    "Diag6",
+    [
+      [
+        2996,
+        2996,
+        [
+          "/- Private follow-up checks appended to lead/Diag6.src. -/\n",
+          "namespace FrontierResearch.W27.InspectDiag\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead W26 W26.Switch\n",
+          "open Injective\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "noncomputable section\n",
+          "variable {c : Stages.Data} {q s X z : Closed}\n",
+          "\n",
+          "/- The arbitrary-s family supplies a diagonal fixed point only when its\n",
+          "   hidden state is beta-periodic.  This is the exact generalization of\n",
+          "   allLoops; no periodicity is silently available for an arbitrary X. -/\n",
+          "theorem periodicLoopFixed (h : Beta (s ·ₗ X) X) :\n",
+          "    Fixed (diagonal c q) (loop c q s X) := by\n",
+          "  apply (diagApply _ _ _).trans\n",
+          "  exact (Beta.app .refl (loopCongr _ _ _ h).symm).trans\n",
+          "    (leftLaw _ _ _ _).symm\n",
+          "\n",
+          "/- Sharp row-transfer form for the actual W27 diagonal.  The missing premise\n",
+          "   is explicit: q must return the same off-anchor row on every row-fixed\n",
+          "   value. -/\n",
+          "theorem fibreTransferActual (nz : ¬ Beta z core)\n",
+          "    (qStable : ∀ {u : Closed}, Fixed (switch c z) u →\n",
+          "      Beta (q ·ₗ u) z) :\n",
+          "    Infinite (diagonal c q) := by\n",
+          "  obtain ⟨j, jf, ji⟩ := offInfinite c nz\n",
+          "  refine ⟨j, ?_, ?_⟩\n",
+          "  · intro n\n",
+          "    have a : Fixed (switch c z) (j n) := jf _\n",
+          "    have b : Beta (q ·ₗ (j n)) z := qStable a\n",
+          "    have d : Beta (switch c (q ·ₗ (j n))) (switch c z) :=\n",
+          "      alias c b\n",
+          "    exact (diagApply _ _ _).trans ((Beta.app d .refl).trans a)\n",
+          "  · intro m n e\n",
+          "    exact ji m n e\n",
+          "\n",
+          "#print axioms periodicLoopFixed\n",
+          "#print axioms fibreTransferActual\n",
+          "\n",
+          "end\n",
+          "end FrontierResearch.W27.InspectDiag\n"
+        ]
+      ]
+    ]
+  ],
+  "StatFail": [
+    "Stationary",
+    [
+      [
+        2996,
+        2998,
+        [
+          "/- Preserved failed first input.  `offInfinite` returns a sequence\n",
+          "   `Nat -> Closed`, not a closed term; the attempted application `j · witness n`\n",
+          "   therefore has the wrong type.  The repaired input uses `j n`. -/\n",
+          "namespace FrontierResearch.W27.InspectDiagFailed1\n"
+        ]
+      ],
+      [
+        3003,
+        3018,
+        [
+          "variable {c : Stages.Data} {q z : Closed}\n",
+          "example (nz : ¬ Beta z core)\n"
+        ]
+      ],
+      [
+        3022,
+        3023,
+        [
+          "  /- This intentionally fails: `j` is `Nat -> Closed`, not `Closed`. -/\n",
+          "  refine ⟨fun n => j ·ₗ (witness n), ?_, ?_⟩\n"
+        ]
+      ],
+      [
+        3024,
+        3029,
+        [
+          "    have a : Fixed (switch c z) (j ·ₗ witness n) := jf _\n",
+          "    exact (diagApply _ _ _).trans ((Beta.app (alias c (qStable a)) .refl).trans a)\n"
+        ]
+      ],
+      [
+        3030,
+        3035,
+        [
+          "    apply witnessDistinct _ _\n",
+          "    apply ji\n",
+          "    exact e\n"
+        ]
+      ],
+      [
+        3036,
+        3037,
+        [
+          "end FrontierResearch.W27.InspectDiagFailed1\n"
+        ]
+      ]
+    ]
+  ],
+  "Scope": [
+    "Diag6",
+    [
+      [
+        2996,
+        2996,
+        [
+          "/- Private scope test: finite return isolates, but does not eliminate, an\n",
+          "   arbitrary off-row fixed U. -/\n",
+          "namespace FrontierResearch.W27.InspectDiagScope\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead W26 W26.Switch\n",
+          "open Injective\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "noncomputable section\n",
+          "variable {c : Stages.Data} {q U X : Closed}\n",
+          "\n",
+          "theorem rowFromFixed (hU : Fixed (diagonal c q) U) :\n",
+          "    Fixed (switch c (q ·ₗ U)) U :=\n",
+          "  (diagApply _ _ _).symm.trans hU\n",
+          "\n",
+          "theorem finiteGeneratedCore (fin : ¬ Infinite (diagonal c q)) (x : Closed) :\n",
+          "    Beta (q ·ₗ loop c q I x) core :=\n",
+          "  returnToCore fin x\n",
+          "\n",
+          "/- Under finiteness an off-row fixed U is separated from every generated loop.\n",
+          "   This is exactly a separation statement, not an infinitude result. -/\n",
+          "theorem offFixedSeparateGenerated (fin : ¬ Infinite (diagonal c q))\n",
+          "    (hU : Fixed (diagonal c q) U)\n",
+          "    (nz : ¬ Beta (q ·ₗ U) core) (x : Closed) :\n",
+          "    ¬ Beta U (loop c q I x) := by\n",
+          "  intro e\n",
+          "  have pu : Periodic (switch c (q ·ₗ U)) U := ⟨0, rowFromFixed hU⟩\n",
+          "  have hL : Fixed (diagonal c q) (loop c q I x) := allLoops _ _ _\n",
+          "  have qL : Beta (q ·ₗ loop c q I x) core := finiteGeneratedCore fin x\n",
+          "  have pl : Periodic (switch c core) (loop c q I x) := by\n",
+          "    refine ⟨0, ?_⟩\n",
+          "    have a : Beta (switch c (q ·ₗ loop c q I x) ·ₗ loop c q I x)\n",
+          "        (loop c q I x) := (diagApply _ _ _).symm.trans hL\n",
+          "    exact (Beta.app (alias c qL) .refl).symm.trans a\n",
+          "  exact nz (disjoint pu pl (Beta.app e .refl))\n",
+          "\n",
+          "#print axioms rowFromFixed\n",
+          "#print axioms finiteGeneratedCore\n",
+          "#print axioms offFixedSeparateGenerated\n",
+          "\n",
+          "end\n",
+          "end FrontierResearch.W27.InspectDiagScope\n"
+        ]
+      ]
+    ]
+  ],
+  "Scope1": [
+    "Scope",
+    [
+      [
+        3029,
+        3030,
+        [
+          "  exact nz (disjoint pu pl (Beta.app e .refl)).symm\n"
+        ]
+      ]
+    ]
+  ],
+  "Scope2": [
+    "Scope",
+    [
+      [
+        3029,
+        3030,
+        [
+          "  exact nz (disjoint pu pl (Beta.app .refl e)).symm\n"
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+'FrontierResearch.ZeroGate.exactGateNotStable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.ZeroGate.descendantGateKeeps' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.ZeroGate.descendantGateStable' does not depend on any axioms
+'FrontierResearch.ZeroGate.administrativeFree' depends on axioms: [propext, Quot.sound]

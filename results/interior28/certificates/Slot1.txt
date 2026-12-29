@@ -1,0 +1,10 @@
+<stdin>:21:11: error(lean.unknownIdentifier): Unknown identifier `Ends`
+<stdin>:22:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+A : Type
+c : Stages.Data
+x y r : T A
+a : Red (L c x) r
+b : Red (L c y) r
+D : T A → Prop := fun u => u = y ∨ Literal c u
+⊢ sorry

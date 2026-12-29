@@ -1,0 +1,1748 @@
+{
+  "LoomConclusion2": [
+    "ClosedKeys",
+    [
+      [
+        36,
+        37,
+        []
+      ],
+      [
+        127,
+        127,
+        [
+          "def arg (n : Nat) : T A := lam (var none ·ₗ o ·ₗ lam (spine none n))\n",
+          "\n",
+          "theorem argRig (n : Nat) : Rigid (arg n : T A) :=\n",
+          "  rigidLam (AffineIterates.rigidPair\n",
+          "    (AffineIterates.rigidPair (normalRigid rfl) rfl rigO) rfl (rigidLam (rigidSpine _ _)))\n",
+          "\n",
+          "theorem argApart {n m : Nat} (h : Beta (arg n : T A) (arg m)) : n = m := by\n",
+          "  have e := rigidBeta (argRig _) (argRig _) h\n",
+          "  exact spineInj (A := Option (Option A)) none _ _ (lam.inj (app.inj (lam.inj e)).2)\n",
+          "\n"
+        ]
+      ],
+      [
+        140,
+        141,
+        [
+          "theorem Edit.argEq {n : Nat} (e : Edit i j (arg n : T A) v) : v = arg n := by\n",
+          "  have h (a : Option (Option A)) (k : Nat) : normal (spine a k) = true := by\n",
+          "    induction k with\n",
+          "    | zero => rfl\n",
+          "    | succ k ih => simp [spine,normal,absHead,ih]\n",
+          "  cases e with\n",
+          "  | lam e =>\n",
+          "    cases e with\n",
+          "    | app e r =>\n",
+          "      cases e with\n",
+          "      | app a b =>\n",
+          "        rw [a.normalEq rfl,b.omegaEq,r.normalEq (h none n)]\n",
+          "        rfl\n",
+          "\n",
+          "theorem Edit.argJoin {n : Nat} (e : Edit i j u v) (a : Beta u (arg n)) : Beta v (arg n) := by\n",
+          "  obtain ⟨_,q,r⟩ := churchRosser.mp a\n",
+          "  rw [Rigid.eq (argRig _) r] at q\n",
+          "  obtain ⟨_,k,b⟩ := e.red q\n",
+          "  rw [k.argEq] at b\n",
+          "  exact b.sound\n",
+          "\n"
+        ]
+      ],
+      [
+        144,
+        144,
+        [
+          "\n",
+          "theorem firstKey (n : Nat) (i : Bool) :\n",
+          "    Beta (pin i (arg n : T A)) (key i) := by\n",
+          "  apply Beta.app _ .refl\n",
+          "  change Beta (lam _ ·ₗ _) _\n",
+          "  apply Beta.trans Beta.root\n",
+          "  apply Beta.trans (Beta.app Beta.root Beta.refl)\n",
+          "  exact Beta.root\n"
+        ]
+      ],
+      [
+        178,
+        178,
+        [
+          "theorem Pending.starts {k : Bool} {n : Nat} (h : Pending k u) (a : Beta w (arg n)) :\n",
+          "    ∃ t, Beta (u ·ₗ w) (o ·ₗ key k ·ₗ t) := by\n",
+          "  have f (g : T (Option A)) : ∃ t, Beta (shell k g ·ₗ w) (o ·ₗ key k ·ₗ t) := by\n",
+          "    have e : Beta (pin k w) (key k) :=\n",
+          "      (Beta.app (Beta.app a .refl) .refl).trans (firstKey _ _)\n",
+          "    refine ⟨sub (plug w) g,Beta.trans Beta.root ?_⟩\n",
+          "    cases k <;> exact .app (.app .refl e) .refl\n",
+          "  cases h with\n",
+          "  | lit g => exact f g\n",
+          "  | call g x =>\n",
+          "    obtain ⟨t,b⟩ := f (sub (up (plug x)) g)\n",
+          "    refine ⟨t,(Beta.app Beta.root Beta.refl).trans ?_⟩\n",
+          "    cases k <;> exact b\n",
+          "\n"
+        ]
+      ],
+      [
+        191,
+        191,
+        [
+          "theorem pendingBarrier {n : Nat} {b : T A}\n",
+          "    (ne : i ≠ j) (p : Pending i u) (h : Beta w (arg n)) (e : Edit i j (u ·ₗ w) z) :\n",
+          "    ¬ Beta z (o ·ₗ key j ·ₗ b) := by\n",
+          "  intro t\n",
+          "  cases e with\n",
+          "  | key => cases p\n",
+          "  | app a g =>\n",
+          "    obtain ⟨_,r⟩ := (p.edit a).starts (g.argJoin h)\n",
+          "    obtain ⟨_,l,q⟩ := churchRosser.mp (r.symm.trans t)\n",
+          "    obtain ⟨_,d⟩ := splitHead i l\n",
+          "    obtain ⟨_,w⟩ := splitHead j q\n",
+          "    have f : (key i : T A) = key j := (app.inj (app.inj (d.symm.trans w)).1).2\n",
+          "    exact ne (apart (A := A) (by rw [f]; exact .refl))\n",
+          "\n",
+          "#print axioms pendingBarrier\n",
+          "#print axioms argApart\n",
+          "\n"
+        ]
+      ],
+      [
+        194,
+        195,
+        []
+      ],
+      [
+        338,
+        338,
+        [
+          "theorem tiny {x : Closed} (a : A) (l : nodes (sub (Put.set a (closedIn x)) u) < nodes x) :\n",
+          "    sub (Put.set a (closedIn x)) u = u := by\n",
+          "  induction u with\n",
+          "  | var t =>\n",
+          "    by_cases h : t = a\n",
+          "    · simp [h,sub,Put.set,closedIn,nodesRen] at l\n",
+          "    · simp [h,sub,Put.set]\n",
+          "  | app p q ih jh =>\n",
+          "    rw [sub,nodes] at l\n",
+          "    rw [sub,ih a (by omega),jh a (by omega)]\n",
+          "  | lam p ih =>\n",
+          "    rw [sub,nodes,Put.liftSet,Put.closedRen] at l\n",
+          "    rw [sub,Put.liftSet,Put.closedRen,ih (some a) (by omega)]\n",
+          "\n",
+          "theorem start {x : Closed} (b : large x)\n",
+          "    (e : Edit i j (sub (Put.set a (closedIn x)) u) v) : Ink i j (Edit i j x) a u v := by\n",
+          "  induction u with\n",
+          "  | var k =>\n",
+          "    by_cases h : k = a\n",
+          "    · subst k\n",
+          "      simp only [sub,Put.set,↓reduceIte] at e\n",
+          "      obtain ⟨_,r,rfl⟩ := e.closed\n",
+          "      exact .hit r .refl\n",
+          "    · simp only [sub,Put.set,if_neg h] at e\n",
+          "      cases e\n",
+          "      exact .name h\n",
+          "  | app f g ih jh =>\n",
+          "    generalize k : sub (Put.set a (closedIn x)) (f ·ₗ g) = p at e\n",
+          "    rw [sub] at k\n",
+          "    cases e with\n",
+          "    | key =>\n",
+          "      have t : nodes (sub (Put.set a (closedIn x)) (f ·ₗ g)) < nodes x := by\n",
+          "        rw [sub,k]\n",
+          "        exact b\n",
+          "      have u := tiny _ t\n",
+          "      rw [sub,k] at u\n",
+          "      rw [← u]\n",
+          "      exact .key\n",
+          "    | app r s =>\n",
+          "      obtain ⟨rfl,rfl⟩ := app.inj k\n",
+          "      exact .pair (ih r) (jh s)\n",
+          "    | var | lam => cases k\n",
+          "  | lam t ih =>\n",
+          "    rw [sub,Put.liftSet,Put.closedRen] at e\n",
+          "    cases e with\n",
+          "    | lam k => exact .abs (ih k)\n",
+          "\n",
+          "#print axioms start\n"
+        ]
+      ],
+      [
+        340,
+        341,
+        []
+      ],
+      [
+        526,
+        526,
+        [
+          "theorem transfer {p : T (Option Empty)} {x q y : Closed}\n",
+          "    (l : Red (Shell.L c (var none)) p)\n",
+          "    (b : large x) (h : ∀ ⦃t⦄, ¬ Red x (lam t))\n",
+          "    (f : Edit i j (sub (plug x) p) q)\n",
+          "    (r : Beta q (Shell.L e y)) :\n",
+          "    ∃ z t : Closed, Edit i j x z ∧ Beta z t ∧ (t = y ∨ Stages.Listed e t) := by\n",
+          "  have eq : closedIn (sub (plug x) p) =\n",
+          "      sub (Put.set none (closedIn x : T (Option Empty))) p := by\n",
+          "    rw [closedIn,renSub]\n",
+          "    congr 1\n",
+          "    funext a\n",
+          "    cases a with\n",
+          "    | none => simp [Put.set,plug,closedIn]\n",
+          "    | some a => cases a\n",
+          "  have fk : Edit i j (closedIn (sub (plug x) p) : T (Option Empty)) (closedIn q) :=\n",
+          "    f.ren _\n",
+          "  rw [eq] at fk\n",
+          "  have fv := start b fk\n",
+          "  have live : Still (Edit i j x) := Edit.mates h\n",
+          "  obtain ⟨_,u,w⟩ := churchRosser.mp r\n",
+          "  obtain ⟨_,g,m⟩ := fv.pulls live (u.map (fun p => p.rename Empty.elim))\n",
+          "  have a2 : Red (closedIn (Shell.L e y) : T (Option Empty)) _ :=\n",
+          "    w.map (fun p => p.rename Empty.elim)\n",
+          "  rw [closeList] at a2\n",
+          "  have d0 : Ends e (fun t : T (Option Empty) => t = closedIn y ∨ Select.Literal e t) :=\n",
+          "    fun k => ⟨.inr ((Select.ends e k).1),.inr ((Select.ends e k).2)⟩\n",
+          "  obtain ⟨z,ht,t,dt,bt⟩ := seeList live d0 (.inl rfl) (l.trans m) a2 g\n",
+          "  have jt : ∃ t' : Closed, t = closedIn t' ∧ (t' = y ∨ Stages.Listed e t') := by\n",
+          "    rcases dt with rfl | tt\n",
+          "    · exact ⟨_,rfl,.inl rfl⟩\n",
+          "    · obtain ⟨_,u1,v1⟩ := Select.liftEnd tt\n",
+          "      exact ⟨_,v1,.inr u1⟩\n",
+          "  obtain ⟨t',rfl,jt⟩ := jt\n",
+          "  have dr := Demand.inst (plug y) bt\n",
+          "  rw [closedSub,closedSub,closedSelf,closedSelf] at dr\n",
+          "  exact ⟨_,_,ht,dr,jt⟩\n",
+          "\n",
+          "#print axioms transfer\n"
+        ]
+      ],
+      [
+        528,
+        529,
+        []
+      ],
+      [
+        530,
+        530,
+        [
+          "\n",
+          "inductive Tower (i : Bool) : Closed → Prop where\n",
+          "  | base {m w : Closed} {n : Nat} :\n",
+          "      Pending i m → Beta w (arg n) → Tower i (m ·ₗ w)\n",
+          "  | wrap {x b : Closed} {c : Stages.Data} {p : T (Option Empty)} :\n",
+          "      Tower i x → Beta b (key i) → Red (Shell.L c (var none)) p →\n",
+          "      Tower i (o ·ₗ b ·ₗ sub (plug x) p)\n"
+        ]
+      ],
+      [
+        548,
+        548,
+        [
+          "theorem Tower.still (f : Tower i x) : ∀ ⦃b⦄, ¬ Red x (lam b) := by\n",
+          "  intro b g\n",
+          "  cases f with\n",
+          "  | base p a =>\n",
+          "    obtain ⟨_,e⟩ := p.starts a\n",
+          "    obtain ⟨_,l,r⟩ := churchRosser.mp (g.sound.symm.trans e)\n",
+          "    obtain ⟨_,rfl,_⟩ := Shorten.binder l\n",
+          "    obtain ⟨_,_,h,_⟩ := headOnly _ _ r\n",
+          "    cases h\n",
+          "  | wrap =>\n",
+          "    obtain ⟨_,_,h,_⟩ := headOnly _ _ g\n",
+          "    cases h\n",
+          "\n"
+        ]
+      ],
+      [
+        549,
+        549,
+        [
+          "\n",
+          "theorem Tower.big (f : Tower i x) : large x := by\n",
+          "  unfold large\n",
+          "  cases f with\n",
+          "  | base p _ =>\n",
+          "    cases p <;> cases i <;>\n",
+          "      simp only [nodes,shell,cover,pin,o,d,sel,Bool.false_eq_true,↓reduceIte] <;> omega\n",
+          "  | @wrap x b c p _ k _ =>\n",
+          "    have t : 1 < nodes b := by\n",
+          "      cases b with\n",
+          "      | var a => cases a\n",
+          "      | app f g => have := pos g; rw [nodes]; omega\n",
+          "      | lam b => have := pos b; rw [nodes]; omega\n",
+          "    have := pos (sub (plug x) p)\n",
+          "    simp only [nodes,o,d]\n",
+          "    omega\n"
+        ]
+      ],
+      [
+        574,
+        574,
+        [
+          "\n",
+          "theorem towerBarrier {D : Closed → Prop} (ne : i ≠ j) (g : Back j e D)\n",
+          "    (hx : Tower i x) (q : Edit i j x t) (dt : D t) : False := by\n",
+          "  induction hx generalizing t with\n",
+          "  | base p h =>\n",
+          "    obtain ⟨_,_,b⟩ := g.step dt\n",
+          "    exact pendingBarrier ne p h q b\n",
+          "  | wrap hx _ l ih =>\n",
+          "    obtain ⟨y,dy,b⟩ := g.step dt\n",
+          "    obtain ⟨_,q1,h1⟩ := peel q b\n",
+          "    obtain ⟨_,_,s,h,r⟩ := Passage.transfer l hx.big hx.still q1 h1\n",
+          "    apply ih s\n",
+          "    apply g.stable h\n",
+          "    rcases r with rfl | d\n",
+          "    · exact dy\n",
+          "    · exact g.prints d\n",
+          "\n",
+          "theorem excludes {D : Closed → Prop} (ne : i ≠ j) (g : Back j e D)\n",
+          "    (all : ∀ ⦃z⦄, Red x z → Tower i z)\n",
+          "    (hk : Beta (q ·ₗ key i) x) (hj : D (q ·ₗ key j)) : False := by\n",
+          "  obtain ⟨_,_,a,b,p⟩ := liftComparison q hk j\n",
+          "  exact towerBarrier ne g (all a) p (g.stable b.sound.symm hj)\n",
+          "\n",
+          "#print axioms excludes\n"
+        ]
+      ],
+      [
+        644,
+        664,
+        []
+      ],
+      [
+        669,
+        679,
+        [
+          "  have eq : sub (Put.set none (closedIn x : T (Option Empty))) (Shell.L c (var none)) =\n",
+          "      closedIn (Shell.L c x) := by\n",
+          "    rw [Passage.closeList,← Shell.outL,← Shell.outL,Put.outSub]\n",
+          "    simp [sub,Put.set]\n",
+          "  have fk := start (a := none) (u := Shell.L c (var none)) (i := i) (j := i)\n",
+          "    (v := closedIn (Shell.L c x)) (b .refl) (by rw [eq]; exact .refl _)\n"
+        ]
+      ],
+      [
+        704,
+        705,
+        []
+      ],
+      [
+        707,
+        707,
+        [
+          "\n",
+          "theorem safeRoot (n : Nat) : Safe (arg n) := by\n",
+          "  intro i j t h\n",
+          "  rw [h.argEq]\n",
+          "  apply Beta.trans Beta.root\n",
+          "  apply Beta.trans (Beta.app Beta.root Beta.refl)\n",
+          "  exact Beta.root\n"
+        ]
+      ],
+      [
+        978,
+        979,
+        []
+      ],
+      [
+        1082,
+        1083,
+        []
+      ],
+      [
+        1189,
+        1190,
+        []
+      ],
+      [
+        1479,
+        1480,
+        []
+      ],
+      [
+        1544,
+        1545,
+        []
+      ],
+      [
+        1716,
+        1717,
+        []
+      ],
+      [
+        1791,
+        1792,
+        []
+      ]
+    ]
+  ],
+  "LoomConclusion": [
+    "LoomConclusion2",
+    [
+      [
+        2051,
+        2052,
+        [
+          "    refine ⟨code i c s,?_,?_,?_,?_⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "LoomTrial2": [
+    "LoomConclusion2",
+    [
+      [
+        1977,
+        2066,
+        []
+      ]
+    ]
+  ],
+  "LoomTrial": [
+    "LoomTrial2",
+    [
+      [
+        1929,
+        1930,
+        []
+      ]
+    ]
+  ],
+  "LoomTests3": [
+    "LoomTrial2",
+    [
+      [
+        1900,
+        1977,
+        []
+      ]
+    ]
+  ],
+  "LoomTests2": [
+    "LoomTests3",
+    [
+      [
+        1866,
+        1870,
+        [
+          "    dsimp only [Data.pick,Data.l,Data.r]\n"
+        ]
+      ],
+      [
+        1877,
+        1878,
+        [
+          "        change Joint _ (Interpret.term n)\n"
+        ]
+      ]
+    ]
+  ],
+  "LoomTests": [
+    "LoomTests2",
+    [
+      [
+        1855,
+        1858,
+        [
+          "def output (a r : D) := pick r (memory (selfRun a)) (Interpret.term (l r))\n"
+        ]
+      ]
+    ]
+  ],
+  "LoomCtor2": [
+    "LoomTests3",
+    [
+      [
+        1805,
+        1900,
+        []
+      ]
+    ]
+  ],
+  "LoomCtor": [
+    "LoomCtor2",
+    [
+      [
+        1790,
+        1794,
+        [
+          "    cases i <;> first | rfl | skip\n"
+        ]
+      ],
+      [
+        1797,
+        1798,
+        [
+          "    have r := subRow (rows e i).e (rows e i).s (rows e i).d (rows e i).t ident\n",
+          "      (fun a : Empty => var (Empty.elim a : Option Empty))\n",
+          "    skip\n"
+        ]
+      ]
+    ]
+  ],
+  "LoomRotor": [
+    "LoomCtor2",
+    [
+      [
+        1280,
+        1281,
+        [
+          "  covers : ∀ U, Joint C U → ∃ k, P k = U\n"
+        ]
+      ],
+      [
+        1306,
+        1308,
+        [
+          "  obtain ⟨_,rfl⟩ := l.covers _ t\n",
+          "  exact l.link _\n"
+        ]
+      ],
+      [
+        1539,
+        1540,
+        [
+          "  covers : ∀ U, Joint (atData c) U → ∃ k, P k = U\n"
+        ]
+      ],
+      [
+        1607,
+        1608,
+        [
+          "  includes : ∀ U r t, Check E U false r → Check E U true t → ∃ k, P k = U\n"
+        ]
+      ],
+      [
+        1732,
+        1805,
+        []
+      ]
+    ]
+  ],
+  "LoomNum": [
+    "LoomRotor",
+    [
+      [
+        0,
+        2,
+        []
+      ],
+      [
+        1668,
+        1732,
+        []
+      ]
+    ]
+  ],
+  "LoomClosed": [
+    "LoomNum",
+    [
+      [
+        1548,
+        1666,
+        []
+      ]
+    ]
+  ],
+  "LoomOpen": [
+    "LoomClosed",
+    [
+      [
+        1481,
+        1482,
+        [
+          "    simp only [atData,reader,sub,closedSub,up,plug]\n"
+        ]
+      ]
+    ]
+  ],
+  "InstalledFirst": [
+    "LoomClosed",
+    [
+      [
+        1377,
+        1548,
+        []
+      ]
+    ]
+  ],
+  "LoomWeave3": [
+    "LoomClosed",
+    [
+      [
+        3,
+        4,
+        []
+      ],
+      [
+        5,
+        6,
+        [
+          "open T Factor Recurrence FixedTraces Shorten Bohm Injective\n"
+        ]
+      ],
+      [
+        9,
+        1378,
+        []
+      ],
+      [
+        1449,
+        1548,
+        []
+      ]
+    ]
+  ],
+  "LoomWeave2": [
+    "LoomWeave3",
+    [
+      [
+        29,
+        32,
+        [
+          "    Stage.G Stage.fstAux Stage.sndAux Stage.index Stage.liftClosed\n",
+          "  simp only [closedSelf]\n"
+        ]
+      ],
+      [
+        40,
+        41,
+        [
+          "  simp only [a3,Stages.w,sub,up,plug,BohmSeed.shift,cancel]\n"
+        ]
+      ],
+      [
+        51,
+        52,
+        [
+          "  simp only [b2,Stages.w,sub,plug,cancel]\n"
+        ]
+      ]
+    ]
+  ],
+  "LoomWeave": [
+    "LoomWeave2",
+    [
+      [
+        9,
+        10,
+        [
+          "open Stages (auxA auxB a3 b2 w fixF fixG pathF pathG pathA pathB)\n"
+        ]
+      ],
+      [
+        12,
+        14,
+        [
+          "def front (E s : T A) := auxA (var none) (w E) (w s)\n",
+          "def back (E s d : T A) := auxB (var none) (w E) (w s) (w d)\n"
+        ]
+      ],
+      [
+        16,
+        18,
+        [
+          "def tail (E s d t : T A) := halfG E s d ·ₗ w t\n",
+          "def slot (E s d t u : T A) := halfF E s d ·ₗ w t ·ₗ (var none ·ₗ w u)\n"
+        ]
+      ],
+      [
+        24,
+        25,
+        [
+          "    Stages.a3Sub,Stages.b2Sub,w,sub,BohmSeed.shift,up,ren]\n"
+        ]
+      ],
+      [
+        35,
+        37,
+        [
+          "  have a := (Beta.app (pathF (front E s) (halfG E s d)).red.sound (Beta.refl (m := w t))).trans\n",
+          "    (pathA (var none) (w E) (w s) (halfF E s d) (halfG E s d) (w t)).red.sound\n"
+        ]
+      ],
+      [
+        39,
+        40,
+        [
+          "  simp only [a3,w,sub,up,plug,BohmSeed.shift,cancel]\n"
+        ]
+      ],
+      [
+        47,
+        48,
+        [
+          "    (pathB (var none) (w E) (w s) (w d) (halfF E s d) (halfG E s d)).red.sound\n"
+        ]
+      ],
+      [
+        50,
+        51,
+        [
+          "  simp only [b2,w,sub,plug,cancel]\n"
+        ]
+      ]
+    ]
+  ],
+  "AllCargo2": [
+    "InstalledFirst",
+    [
+      [
+        1271,
+        1377,
+        []
+      ]
+    ]
+  ],
+  "AllCargo": [
+    "AllCargo2",
+    [
+      [
+        1188,
+        1189,
+        [
+          "      exact ih rfl\n"
+        ]
+      ]
+    ]
+  ],
+  "SyncFirst": [
+    "AllCargo2",
+    [
+      [
+        1168,
+        1271,
+        []
+      ]
+    ]
+  ],
+  "GuardedYes": [
+    "SyncFirst",
+    [
+      [
+        1087,
+        1168,
+        []
+      ]
+    ]
+  ],
+  "GuardedOrbit": [
+    "GuardedYes",
+    [
+      [
+        1040,
+        1041,
+        [
+          "theorem guardedOrbit {D : Closed → Prop} {w v : Closed}\n"
+        ]
+      ],
+      [
+        1074,
+        1075,
+        [
+          "  refine ⟨fun h r => Injective.periodicCongr .refl h.symm r,?_,all⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "LockedRead": [
+    "GuardedYes",
+    [
+      [
+        1012,
+        1087,
+        []
+      ]
+    ]
+  ],
+  "LockedPoint": [
+    "LockedRead",
+    [
+      [
+        968,
+        969,
+        []
+      ]
+    ]
+  ],
+  "ThroughEnd2": [
+    "LockedRead",
+    [
+      [
+        888,
+        1012,
+        []
+      ]
+    ]
+  ],
+  "ThroughEnd": [
+    "ThroughEnd2",
+    [
+      [
+        863,
+        864,
+        [
+          "    (b .refl) (eq.symm ▸ (Edit.refl (closedIn (Shell.L c x) : T (Option Empty))))\n"
+        ]
+      ]
+    ]
+  ],
+  "ThroughMain": [
+    "ThroughEnd2",
+    [
+      [
+        852,
+        888,
+        []
+      ]
+    ]
+  ],
+  "ThroughStart": [
+    "ThroughMain",
+    [
+      [
+        819,
+        820,
+        [
+          "  induction q generalizing z with\n"
+        ]
+      ]
+    ]
+  ],
+  "TowerFirst": [
+    "ThroughMain",
+    [
+      [
+        783,
+        852,
+        []
+      ]
+    ]
+  ],
+  "TypedPass": [
+    "TowerFirst",
+    [
+      [
+        677,
+        783,
+        []
+      ]
+    ]
+  ],
+  "TypedSlot": [
+    "TypedPass",
+    [
+      [
+        637,
+        637,
+        [
+          "  rfl\n"
+        ]
+      ]
+    ]
+  ],
+  "JointForest": [
+    "TypedPass",
+    [
+      [
+        632,
+        676,
+        []
+      ]
+    ]
+  ],
+  "JointTreeGuard": [
+    "JointForest",
+    [
+      [
+        571,
+        632,
+        []
+      ]
+    ]
+  ],
+  "JointTrees": [
+    "JointTreeGuard",
+    [
+      [
+        491,
+        492,
+        [
+          "  exact notD u (app.inj h).1.symm\n"
+        ]
+      ],
+      [
+        501,
+        502,
+        [
+          "    cases v with\n",
+          "    | pending => contradiction\n",
+          "    | visible => contradiction\n"
+        ]
+      ],
+      [
+        518,
+        524,
+        []
+      ],
+      [
+        537,
+        541,
+        [
+          "          cases g with\n",
+          "          | name f => exact (f rfl).elim\n",
+          "          | hit b m =>\n",
+          "            have u := Probes.subRed (plug N) m\n",
+          "            rw [closedSub,wA,cancel] at u\n",
+          "            exact ⟨_,b,N,dn,u.sound.trans h.sound.symm⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "InkReady": [
+    "JointTreeGuard",
+    [
+      [
+        452,
+        572,
+        []
+      ]
+    ]
+  ],
+  "InkSmall2": [
+    "InkReady",
+    [
+      [
+        382,
+        383,
+        [
+          "    exact congr (congrArg T.app (l f p)) (r f q)\n"
+        ]
+      ],
+      [
+        412,
+        413,
+        [
+          "    exact congr (congrArg app (ih a (by omega))) (jh a (by omega))\n"
+        ]
+      ]
+    ]
+  ],
+  "InkSmall": [
+    "InkSmall2",
+    [
+      [
+        261,
+        262,
+        [
+          "  ∀ ⦃x⦄, S x → ∀ ⦃b⦄, ¬ Red x (lam b)\n"
+        ]
+      ],
+      [
+        382,
+        383,
+        [
+          "    exact congrArg₂ T.app (l f p) (r f q)\n"
+        ]
+      ],
+      [
+        394,
+        395,
+        [
+          "theorem Edit.mates {x : Closed} (h : ∀ ⦃b⦄, ¬ Red x (lam b)) :\n"
+        ]
+      ],
+      [
+        412,
+        413,
+        [
+          "    exact congrArg₂ app (ih a (by omega)) (jh a (by omega))\n"
+        ]
+      ],
+      [
+        419,
+        420,
+        [
+          "  induction u generalizing v with\n"
+        ]
+      ]
+    ]
+  ],
+  "InkStart": [
+    "InkReady",
+    [
+      [
+        261,
+        262,
+        [
+          "  ∀ ⦃x⦄, S x → ∀ ⦃b⦄, ¬ Red x (lam b)\n"
+        ]
+      ],
+      [
+        374,
+        452,
+        []
+      ]
+    ]
+  ],
+  "PinGuard": [
+    "InkStart",
+    [
+      [
+        256,
+        374,
+        []
+      ]
+    ]
+  ],
+  "PinStart": [
+    "PinGuard",
+    [
+      [
+        140,
+        141,
+        [
+          "    rw [l h.1.1,r h.1.2]\n"
+        ]
+      ],
+      [
+        181,
+        182,
+        [
+          "    (e : Edit i j (cover k (var a) g) v) : ∃ t, v = cover k (var a) t := by\n"
+        ]
+      ],
+      [
+        251,
+        253,
+        [
+          "    exact ne (apart (congrArg id (app.inj (app.inj (d.symm.trans w)).1).2 ▸ Beta.refl))\n"
+        ]
+      ]
+    ]
+  ],
+  "KeyOpen": [
+    "PinGuard",
+    [
+      [
+        123,
+        256,
+        []
+      ]
+    ]
+  ],
+  "KeyType": [
+    "KeyOpen",
+    [
+      [
+        77,
+        78,
+        [
+          "  induction h generalizing v with\n"
+        ]
+      ]
+    ]
+  ],
+  "KeyFirst": [
+    "KeyType",
+    [
+      [
+        30,
+        32,
+        [
+          "  have t := (rig i).eq l\n",
+          "  have c := t.symm.trans ((rig j).eq r)\n"
+        ]
+      ],
+      [
+        35,
+        39,
+        [
+          "  | key {A} : Edit i j (K28.key i : T A) (K28.key j)\n",
+          "  | var {A} (a : A) : Edit i j (T.var a) (T.var a)\n",
+          "  | app {A} {u v w z : T A} : Edit i j u w → Edit i j v z → Edit i j (u ·ₗ v) (w ·ₗ z)\n",
+          "  | lam {A} {u v : T (Option A)} : Edit i j u v → Edit i j (T.lam u) (T.lam v)\n"
+        ]
+      ]
+    ]
+  ],
+  "PShape1": [
+    "PShape4",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Injective\n"
+        ]
+      ],
+      [
+        1,
+        1,
+        [
+          "import FrontierResearch.SwapLabels\n"
+        ]
+      ],
+      [
+        2,
+        4,
+        [
+          "namespace FrontierResearch.Pkeys\n",
+          "open T Factor Injective\n"
+        ]
+      ],
+      [
+        7,
+        10,
+        [
+          "/- A positional source label carries no value information. -/\n",
+          "inductive SiteKind where\n",
+          "  | old\n",
+          "  | printed\n"
+        ]
+      ],
+      [
+        11,
+        26,
+        [
+          "def Positional (left right : SiteKind) : Prop :=\n",
+          "  left = .old → right = .old ∨ right = .printed\n"
+        ]
+      ],
+      [
+        27,
+        28,
+        [
+          "def P : Closed := witness 1\n",
+          "def FK : Closed := const P\n",
+          "def FJ : Closed := const ident\n",
+          "\n",
+          "theorem iterConst (m : Closed) (k : Nat) (x : Closed) :\n",
+          "    Beta (it (const m) (k+1) x) m := by\n",
+          "  induction k with\n",
+          "  | zero => exact constApply m x\n",
+          "  | succ k ih =>\n",
+          "    exact (Beta.app .refl ih).trans (constApply m m)\n",
+          "\n",
+          "theorem leftPeriodic : Periodic FK P := by\n",
+          "  exact ⟨0, constApply P P⟩\n",
+          "\n",
+          "theorem notRightPeriodic : ¬ Periodic FJ P := by\n",
+          "  intro h\n",
+          "  obtain ⟨k, r⟩ := h\n",
+          "  have e := iterConst ident k P\n",
+          "  have q : Beta ident P := e.symm.trans r\n",
+          "  have rigid : ident = P := rigidBeta (normalRigid (m := ident) rfl)\n",
+          "    (normalRigid (m := P) (by rfl)) q\n",
+          "  have ne : ¬ Beta ident P := by\n",
+          "    intro z\n",
+          "    exact SwapLabels.witnessNe (by omega : (0 : Nat) ≠ 1) z\n",
+          "  exact ne q\n",
+          "\n",
+          "theorem positionalWitness :\n",
+          "    Positional .old .old ∧ Periodic FK P ∧ ¬ Periodic FJ P := by\n",
+          "  refine ⟨?_, leftPeriodic, notRightPeriodic⟩\n",
+          "  intro _\n",
+          "  exact .inl rfl\n",
+          "\n",
+          "/- If the child is genuinely known periodic for the same operator, arbitrary\n",
+          "   internal reductions preserve that fact. This is the missing bridge above. -/\n",
+          "theorem periodicRed {F x y : Closed} (h : Periodic F x) (r : Red x y) :\n",
+          "    Periodic F y :=\n",
+          "  Injective.periodicCongr .refl r.sound h\n",
+          "\n",
+          "end FrontierResearch.Pkeys\n"
+        ]
+      ]
+    ]
+  ],
+  "PShape2": [
+    "PShape4",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Injective\n"
+        ]
+      ],
+      [
+        1,
+        1,
+        [
+          "import FrontierResearch.SwapLabels\n"
+        ]
+      ],
+      [
+        2,
+        4,
+        [
+          "namespace FrontierResearch.Pkeys2\n",
+          "open T Factor Injective\n"
+        ]
+      ],
+      [
+        7,
+        7,
+        [
+          "/- The proposed w_n/key shape: the key selector erases τ_n. -/\n"
+        ]
+      ],
+      [
+        9,
+        10,
+        [
+          "def key (τ : Closed) : Closed := w τ ·ₗ K ·ₗ ident\n"
+        ]
+      ],
+      [
+        11,
+        13,
+        [
+          "theorem keyErase (τ : Closed) :\n",
+          "    Beta (key τ) (omegaTerm ·ₗ ident) := by\n"
+        ]
+      ],
+      [
+        27,
+        28,
+        [
+          "/- Every phase of a genuinely periodic orbit is periodic. -/\n",
+          "theorem periodicPhase {F X : Closed} (h : Periodic F X) (i : Nat) :\n",
+          "    Periodic F (it F i X) := by\n",
+          "  obtain ⟨k, r⟩ := h\n",
+          "  refine ⟨k, ?_⟩\n",
+          "  have d := itCongr (.refl : Beta F F) i r\n",
+          "  rw [← itAdd F (k+1) i X] at d\n",
+          "  have comm : k + 1 + i = i + (k + 1) := by omega\n",
+          "  rw [comm] at d\n",
+          "  rw [← itAdd F i (k+1) X]\n",
+          "  exact d\n",
+          "\n",
+          "theorem periodicPhaseRed {F X Y : Closed} (h : Periodic F X)\n",
+          "    (i : Nat) (r : Red (it F i X) Y) : Periodic F Y := by\n",
+          "  exact Injective.periodicCongr .refl r.sound (periodicPhase h i)\n",
+          "\n",
+          "end FrontierResearch.Pkeys2\n"
+        ]
+      ]
+    ]
+  ],
+  "PShape3": [
+    "PShape4",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Injective\n"
+        ]
+      ],
+      [
+        2,
+        3,
+        [
+          "namespace FrontierResearch.Pkeys3\n"
+        ]
+      ],
+      [
+        9,
+        10,
+        [
+          "def eraseQ : Closed := const ident\n",
+          "def duplicateQ : Closed := lam (var none ·ₗ var none)\n"
+        ]
+      ],
+      [
+        11,
+        26,
+        [
+          "/- A pending lambda operator alone does not preserve its argument. -/\n",
+          "theorem pendingCanErase (τ : Closed) :\n",
+          "    Beta (eraseQ ·ₗ w τ) ident := by\n",
+          "  exact constApply ident _\n"
+        ]
+      ],
+      [
+        27,
+        28,
+        [
+          "/- Nor does it preserve a unique occurrence: a root supply can copy it. -/\n",
+          "theorem pendingCanDuplicate (τ : Closed) :\n",
+          "    Beta (duplicateQ ·ₗ w τ) (w τ ·ₗ w τ) := by\n",
+          "  unfold duplicateQ\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, plug]\n",
+          "  exact .refl\n",
+          "\n",
+          "end FrontierResearch.Pkeys3\n"
+        ]
+      ]
+    ]
+  ],
+  "Scott2": [
+    "Scott3",
+    [
+      [
+        3,
+        4,
+        [
+          "namespace FrontierResearch.ClockKeys2\n"
+        ]
+      ],
+      [
+        16,
+        17,
+        []
+      ],
+      [
+        59,
+        65,
+        []
+      ],
+      [
+        130,
+        136,
+        [
+          "theorem stepSucc (n r : Closed) :\n",
+          "    Beta (stepLR ·ₗ (succF ·ₗ n) ·ₗ r)\n",
+          "      (pair n (succF ·ₗ r)) := by\n",
+          "  unfold stepLR stepBody\n",
+          "  apply Beta.trans (Beta.app Beta.root .refl)\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp [stepInnerBody, sub, up, plug, lift2, cancel, BohmSeed.shift]\n",
+          "  apply Beta.trans (succCase n _ _)\n",
+          "  apply Beta.trans Beta.root\n",
+          "  simp only [sub, up, plug, cancel, lift3]\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        137,
+        165,
+        [
+          "end FrontierResearch.ClockKeys2\n"
+        ]
+      ]
+    ]
+  ],
+  "Scott1": [
+    "Scott2",
+    [
+      [
+        1,
+        2,
+        []
+      ],
+      [
+        3,
+        5,
+        [
+          "namespace FrontierResearch.ClockKeys\n",
+          "open T Factor\n"
+        ]
+      ],
+      [
+        11,
+        12,
+        []
+      ],
+      [
+        13,
+        15,
+        []
+      ],
+      [
+        16,
+        16,
+        [
+          "/- S_N(w) = λh.h Ω (N (w ρ)); ρ = λa b.b recovers the hidden τ. -/\n"
+        ]
+      ],
+      [
+        49,
+        136,
+        [
+          "end FrontierResearch.ClockKeys\n"
+        ]
+      ]
+    ]
+  ],
+  "Printer1": [
+    "Printer4",
+    [
+      [
+        9,
+        21,
+        [
+          "/- The un-packed default used in the proposed graph.  `knot F` is R_c and\n",
+          "   `default F` is b(c), with F standing for the closed operator F_c. -/\n",
+          "def knot (F : Closed) : Closed :=\n",
+          "  lam (ren some F ·ₗ (var none ·ₗ var none))\n"
+        ]
+      ],
+      [
+        22,
+        30,
+        [
+          "def default (F : Closed) : Closed := knot F ·ₗ knot F\n"
+        ]
+      ],
+      [
+        31,
+        42,
+        [
+          "theorem defaultFixed (F : Closed) : Fixed F (default F) := by\n",
+          "  unfold Fixed default knot\n",
+          "  apply Beta.symm\n",
+          "  apply Beta.trans Beta.root\n",
+          "  rw [sub, sub, cancel]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem fixedPeriodic {F X : Closed} (h : Fixed F X) : Periodic F X := by\n",
+          "  change Beta (F ·ₗ X) X at h\n",
+          "  refine ⟨0, ?_⟩\n",
+          "  simpa [it] using h\n",
+          "\n",
+          "/- This is the exact direct-link cancellation needed after removing the\n",
+          "   extra `[x]` pack.  It uses no classifier or pack lemma. -/\n",
+          "theorem directLinkCancel {F U : Closed}\n",
+          "    (hu : Periodic F U)\n",
+          "    (hlink : Beta (F ·ₗ U) (F ·ₗ default F)) :\n",
+          "    Beta U (default F) :=\n",
+          "  cancelPeriodic hu (fixedPeriodic (defaultFixed F)) hlink\n",
+          "\n",
+          "/- A two-probe test is only a certificate for those two coordinates.  If a\n",
+          "   complete family of direct links and periodicity is available, cancellation\n",
+          "   applies independently at every key. -/\n",
+          "theorem allDirectLinks\n",
+          "    (F : Closed → Closed)\n",
+          "    (U : Closed → Closed)\n",
+          "    (hperiod : ∀ c, Periodic (F c) (U c))\n",
+          "    (hlink : ∀ c, Beta (F c ·ₗ U c) (F c ·ₗ default (F c))) :\n",
+          "    ∀ c, Beta (U c) (default (F c)) := by\n"
+        ]
+      ],
+      [
+        43,
+        46,
+        [
+          "  exact directLinkCancel (hperiod c) (hlink c)\n"
+        ]
+      ],
+      [
+        49,
+        52,
+        [
+          "#print axioms FrontierResearch.PrinterKeys.defaultFixed\n",
+          "#print axioms FrontierResearch.PrinterKeys.fixedPeriodic\n",
+          "#print axioms FrontierResearch.PrinterKeys.directLinkCancel\n",
+          "#print axioms FrontierResearch.PrinterKeys.allDirectLinks\n"
+        ]
+      ]
+    ]
+  ],
+  "Printer2": [
+    "Printer1",
+    [
+      [
+        5,
+        6,
+        [
+          "open FrontierResearch.Injective (it Periodic)\n"
+        ]
+      ],
+      [
+        9,
+        13,
+        [
+          "/- With no extra `[x]` pack, a literal list link is exactly a link between\n",
+          "   the two F_c-images.  This is the direct syntactic congruence used by the\n",
+          "   cancellation theorem in bridge1. -/\n",
+          "def omegaF (Ω : Closed) (L : Closed → Closed → Closed)\n",
+          "    (c x : Closed) : Closed := Ω ·ₗ c ·ₗ (L c x)\n"
+        ]
+      ],
+      [
+        14,
+        15,
+        [
+          "theorem listLink\n",
+          "    (Ω : Closed) (L : Closed → Closed → Closed)\n",
+          "    (c U V : Closed)\n",
+          "    (h : Beta (L c U) (L c V)) :\n",
+          "    Beta (omegaF Ω L c U) (omegaF Ω L c V) := by\n",
+          "  exact Beta.app\n",
+          "    (Beta.app (Beta.refl (m := Ω)) (Beta.refl (m := c))) h\n"
+        ]
+      ],
+      [
+        16,
+        22,
+        [
+          "/- A small total model records the precise coverage gap: certificates at two\n",
+          "   probes do not imply a coordinate statement at every c.  This is a logical\n",
+          "   control, not a model of the lambda printer. -/\n",
+          "def natIter : (Nat → Nat) → Nat → Nat → Nat\n",
+          "  | _, 0, x => x\n",
+          "  | f, n+1, x => f (natIter f n x)\n"
+        ]
+      ],
+      [
+        23,
+        27,
+        [
+          "def NatPeriodic (f : Nat → Nat) (x : Nat) : Prop :=\n",
+          "  ∃ n, 0 < n ∧ natIter f n x = x\n"
+        ]
+      ],
+      [
+        28,
+        47,
+        [
+          "theorem twoProbeGap :\n",
+          "    ∃ (F : Nat → Nat → Nat) (U B : Nat → Nat),\n",
+          "      (∀ c, c = 0 ∨ c = 1 →\n",
+          "        NatPeriodic (F c) (U c) ∧ F c (U c) = F c (B c)) ∧\n",
+          "      ¬ (∀ c, U c = B c) := by\n",
+          "  let F : Nat → Nat → Nat := fun _ _ => 0\n",
+          "  let U : Nat → Nat := fun c => if c = 2 then 1 else 0\n",
+          "  let B : Nat → Nat := fun _ => 0\n",
+          "  refine ⟨F, U, B, ?_, ?_⟩\n",
+          "  · intro c hc\n",
+          "    rcases hc with rfl | rfl\n",
+          "    · constructor\n",
+          "      · refine ⟨1, by omega, ?_⟩\n",
+          "        simp [F, U, natIter]\n",
+          "      · rfl\n",
+          "    · constructor\n",
+          "      · refine ⟨1, by omega, ?_⟩\n",
+          "        simp [F, U, natIter]\n",
+          "      · rfl\n",
+          "  · intro h\n",
+          "    have e := h 2\n",
+          "    simp [U, B] at e\n"
+        ]
+      ],
+      [
+        50,
+        54,
+        [
+          "#print axioms FrontierResearch.PrinterKeys.listLink\n",
+          "#print axioms FrontierResearch.PrinterKeys.twoProbeGap\n"
+        ]
+      ]
+    ]
+  ],
+  "Printer3": [
+    "Printer4",
+    [
+      [
+        5,
+        6,
+        [
+          "open FrontierResearch.Injective (box boxCongr)\n"
+        ]
+      ],
+      [
+        9,
+        21,
+        [
+          "def natIter : (Nat → Nat) → Nat → Nat → Nat\n",
+          "  | _, 0, x => x\n",
+          "  | f, n+1, x => f (natIter f n x)\n"
+        ]
+      ],
+      [
+        22,
+        30,
+        [
+          "def iterAny {α : Type} (g : α → α) : Nat → α → α\n",
+          "  | 0, x => x\n",
+          "  | n+1, x => g (iterAny g n x)\n"
+        ]
+      ],
+      [
+        31,
+        42,
+        [
+          "def NatPeriodic (f : Nat → Nat) (x : Nat) : Prop :=\n",
+          "  ∃ n, 0 < n ∧ natIter f n x = x\n",
+          "\n",
+          "/- A first-order shadow of H X = λf.F_f (X f).  This keeps the pointwise\n",
+          "   calculation separate from the beta syntax of the installed evaluator. -/\n",
+          "def pointStep (F : Nat → Nat → Nat) (X : Nat → Nat) : Nat → Nat :=\n",
+          "  fun c => F c (X c)\n",
+          "\n",
+          "theorem pointIter (F : Nat → Nat → Nat) (X : Nat → Nat) (n c : Nat) :\n",
+          "    iterAny (pointStep F) n X c = natIter (F c) n (X c) := by\n",
+          "  induction n with\n",
+          "  | zero => rfl\n",
+          "  | succ n ih => simp [iterAny, natIter, pointStep, ih]\n",
+          "\n",
+          "def HPeriodicNat (F : Nat → Nat → Nat) (X : Nat → Nat) : Prop :=\n",
+          "  ∃ n, 0 < n ∧ iterAny (pointStep F) n X = X\n",
+          "\n",
+          "theorem hPeriodicCoordinates\n",
+          "    {F : Nat → Nat → Nat} {X : Nat → Nat}\n",
+          "    (h : HPeriodicNat F X) :\n",
+          "    ∀ c, NatPeriodic (F c) (X c) := by\n",
+          "  rcases h with ⟨n, hn, e⟩\n"
+        ]
+      ],
+      [
+        43,
+        46,
+        [
+          "  refine ⟨n, hn, ?_⟩\n",
+          "  rw [← pointIter]\n",
+          "  exact congrFun e c\n",
+          "\n",
+          "/- If the installed links are direct F_c-links, this is the exact\n",
+          "   coordinatewise collapse statement.  `cancel` is the only semantic\n",
+          "   requirement beyond the literal link; bridge1 instantiates it with\n",
+          "   `Injective.cancelPeriodic` and the knot default. -/\n",
+          "def PeriodicCancel (F : Nat → Nat → Nat) : Prop :=\n",
+          "  ∀ c u v, NatPeriodic (F c) u → NatPeriodic (F c) v →\n",
+          "    F c u = F c v → u = v\n",
+          "\n",
+          "theorem hPeriodicCollapse\n",
+          "    {F : Nat → Nat → Nat} {X B : Nat → Nat}\n",
+          "    (hc : HPeriodicNat F X)\n",
+          "    (hb : ∀ c, NatPeriodic (F c) (B c))\n",
+          "    (cancel : PeriodicCancel F)\n",
+          "    (links : ∀ c, F c (X c) = F c (B c)) :\n",
+          "    ∀ c, X c = B c := by\n",
+          "  intro c\n",
+          "  exact cancel c (X c) (B c) (hPeriodicCoordinates hc c) (hb c) (links c)\n",
+          "\n",
+          "/- A finite returning tuple has no extensionality gap: once its coordinates\n",
+          "   have collapsed, the Church pair itself collapses by congruence. -/\n",
+          "theorem pairCollapse\n",
+          "    {a a' b b' : Closed}\n",
+          "    (ha : Beta a a') (hb : Beta b b') :\n",
+          "    Beta (box a b) (box a' b') :=\n",
+          "  boxCongr ha hb\n"
+        ]
+      ],
+      [
+        49,
+        52,
+        [
+          "#print axioms FrontierResearch.PrinterKeys.pointIter\n",
+          "#print axioms FrontierResearch.PrinterKeys.hPeriodicCoordinates\n",
+          "#print axioms FrontierResearch.PrinterKeys.hPeriodicCollapse\n",
+          "#print axioms FrontierResearch.PrinterKeys.pairCollapse\n"
+        ]
+      ]
+    ]
+  ],
+  "ShapeGap": [
+    "ShapeGap2",
+    [
+      [
+        2,
+        6,
+        [
+          "/-!\n",
+          "  K28/Qkeys: first decisive test.\n",
+          "\n",
+          "  A structural relation which forgets the colors/payloads cannot imply that\n",
+          "  the right-hand item is a reduct of the old source or of a print.  The\n",
+          "  strengthened relation below shows the exact repair: its distinguished\n",
+          "  marker constructor must carry an origin predicate D.  This is deliberately\n",
+          "  a stdin exploration, not a repository declaration.\n",
+          "-/\n",
+          "namespace FrontierResearch.K28Qkeys\n"
+        ]
+      ],
+      [
+        11,
+        11,
+        [
+          "/- Shape erases all variable colors but preserves the ordinary constructors. -/\n"
+        ]
+      ],
+      [
+        19,
+        25,
+        [
+          "  induction h with\n",
+          "  | refl => rfl\n",
+          "  | step a _ ih => cases a; exact ih\n"
+        ]
+      ],
+      [
+        26,
+        29,
+        [
+          "/- A marker-aware relation.  The marker branch is intentionally the only\n",
+          "   place at which the right side may differ structurally; it records D. -/\n",
+          "inductive Marked (m : A) (D : T A → Prop) : T A → T A → Prop where\n"
+        ]
+      ],
+      [
+        32,
+        32,
+        [
+          "  | lam {l r : T (Option A)} :\n",
+          "      Marked (some m) (fun u => D (ren some u)) l r →\n",
+          "      Marked m D (lam l) (lam r)\n"
+        ]
+      ],
+      [
+        34,
+        35,
+        [
+          "theorem markerCarriesD {m : A} {D : T A → Prop} {s : T A}\n"
+        ]
+      ],
+      [
+        40,
+        40,
+        [
+          "/- The weakest proposed \"ignore colors on terminals\" relation is too weak.\n",
+          "   At a normal variable the right item can be unrelated to the designated\n",
+          "   source and to every packed print. -/\n"
+        ]
+      ],
+      [
+        41,
+        42,
+        [
+          "def packedPrint : T Bool := ident\n"
+        ]
+      ],
+      [
+        51,
+        56,
+        [
+          "  · have e : badRight = packedPrint :=\n",
+          "      (normalRigid (m := (packedPrint : T Bool)) (by rfl)).eq h\n"
+        ]
+      ],
+      [
+        62,
+        62,
+        [
+          "/- The marker repair excludes exactly this counterexample. -/\n"
+        ]
+      ],
+      [
+        67,
+        67,
+        [
+          "/- The intended D is downward closed under the actual reduction relation.  This\n",
+          "   is necessary when a marked right item is reduced below a β step. -/\n"
+        ]
+      ],
+      [
+        72,
+        73,
+        [
+          "end FrontierResearch.K28Qkeys\n"
+        ]
+      ]
+    ]
+  ]
+}

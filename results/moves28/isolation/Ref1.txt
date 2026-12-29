@@ -1,0 +1,13 @@
+<stdin>:30:2: error: 'change' tactic failed, pattern
+  ident ·ₗ ident = ident
+is not definitionally equal to target
+  ident = printerStub
+<stdin>:40:2: error: 'change' tactic failed, pattern
+  ident ·ₗ ident = ident
+is not definitionally equal to target
+  ident = printerStub
+'FrontierResearch.LiteralBare.printer_step' does not depend on any axioms
+'FrontierResearch.LiteralBare.reference_changes_in_parallel' does not depend on any axioms
+'FrontierResearch.LiteralBare.supplied_changes_in_parallel' does not depend on any axioms
+'FrontierResearch.LiteralBare.reference_not_rigid' depends on axioms: [sorryAx]
+'FrontierResearch.LiteralBare.no_reference_layer' depends on axioms: [sorryAx]

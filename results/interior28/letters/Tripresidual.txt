@@ -1,0 +1,101 @@
+<stdin>:31:9: error: Tactic `rcases` failed: `h : Part omega m → False` is not an inductive datatype
+<stdin>:42:4: error: Dependent elimination failed: Failed to solve equation
+  sub s l = (ren (Option.map Empty.elim) (var none ·ₗ var none)).lam
+<stdin>:48:4: error: Alternative `here` is not needed
+<stdin>:49:4: error: Alternative `left` is not needed
+<stdin>:50:4: error: Alternative `right` is not needed
+<stdin>:55:8: error: Invalid alternative name `none`: Expected `here`, `left`, `right`, or `under`
+<stdin>:56:8: error: Invalid alternative name `some`: Expected `here`, `left`, `right`, or `under`
+<stdin>:54:8: error: Alternative `here` has not been provided
+<stdin>:54:8: error: Alternative `left` has not been provided
+<stdin>:54:8: error: Alternative `right` has not been provided
+<stdin>:54:8: error: Alternative `under` has not been provided
+<stdin>:51:14: error: unsolved goals
+case lam.under.hs
+A A✝ : Type
+body : T (Option A✝)
+ih :
+  ∀ {B : Type} {s : Option A✝ → T B},
+    NoOmega body → (∀ (x : Option A✝), NoOmega (s x)) → Part omega (sub s body) → False
+B : Type
+s : A✝ → T B
+hm : NoOmega body.lam
+hs : ∀ (x : A✝), NoOmega (s x)
+q : Part omega (sub (up s) body)
+⊢ ∀ (x : Option A✝), NoOmega (?lam.under.s x)
+
+case lam.under.q
+A A✝ : Type
+body : T (Option A✝)
+ih :
+  ∀ {B : Type} {s : Option A✝ → T B},
+    NoOmega body → (∀ (x : Option A✝), NoOmega (s x)) → Part omega (sub s body) → False
+B : Type
+s : A✝ → T B
+hm : NoOmega body.lam
+hs : ∀ (x : A✝), NoOmega (s x)
+q : Part omega (sub (up s) body)
+⊢ Part omega (sub ?lam.under.s body)
+
+case lam.under.B
+A A✝ : Type
+body : T (Option A✝)
+ih :
+  ∀ {B : Type} {s : Option A✝ → T B},
+    NoOmega body → (∀ (x : Option A✝), NoOmega (s x)) → Part omega (sub s body) → False
+B : Type
+s : A✝ → T B
+hm : NoOmega body.lam
+hs : ∀ (x : A✝), NoOmega (s x)
+q : Part omega (sub (up s) body)
+⊢ Type
+
+case lam.under.s
+A A✝ : Type
+body : T (Option A✝)
+ih :
+  ∀ {B : Type} {s : Option A✝ → T B},
+    NoOmega body → (∀ (x : Option A✝), NoOmega (s x)) → Part omega (sub s body) → False
+B : Type
+s : A✝ → T B
+hm : NoOmega body.lam
+hs : ∀ (x : A✝), NoOmega (s x)
+q : Part omega (sub (up s) body)
+⊢ Option A✝ → T ?lam.under.B
+<stdin>:66:23: error: Application type mismatch: The argument
+  Part.here
+has type
+  Part ?m.112 (closedIn ?m.112)
+but is expected to have type
+  Part omega (m✝ ·ₗ n✝)
+in the application
+  hm Part.here
+<stdin>:69:4: error: Alternative `under` is not needed
+<stdin>:73:4: error: Alternative `here` is not needed
+<stdin>:74:4: error: Alternative `left` is not needed
+<stdin>:75:4: error: Alternative `right` is not needed
+<stdin>:79:28: error: unsolved goals
+A : Type
+m n : T A
+A✝ : Type
+m✝ p✝ : T (Option A✝)
+n✝ q✝ : T A✝
+l : Par m✝ p✝
+r : Par n✝ q✝
+ihl : NoOmega m✝ → NoOmega p✝
+ihr : NoOmega n✝ → NoOmega q✝
+hm : NoOmega (m✝.lam ·ₗ n✝)
+q : Part omega (sub (plug q✝) p✝)
+⊢ T (Option ?m.409)
+<stdin>:87:2: error: Alternative `here` is not needed
+<stdin>:88:11: error: unsolved goals
+case left.under
+a✝ : Part omega (var (some none) ·ₗ var (some none)).lam
+⊢ False
+<stdin>:89:12: error: unsolved goals
+case right.under
+a✝ : Part omega (var (some none) ·ₗ var (some none)).lam
+⊢ False
+<stdin>:90:2: error: Alternative `under` is not needed
+<stdin>:93:2: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)
+  a

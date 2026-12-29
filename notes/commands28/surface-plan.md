@@ -1,0 +1,12 @@
+# Can early entries expose every actual tagged call?
+
+28 December 2026 · [First question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8156138782) · [Delay](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8156264435) · [Variable price](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8156339915) · [Answer](surface.md)
+
+Use the exact two heads and common-substitution gate from [the previous revision](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/ee3d683ed0a0f387e4872fba99973685d0f31d7b). A finite prefix can serve all tags by forcing an open redex. The marker proof shows that a favorable closing substitution may never actually occur. To exclude this source of false predictions, check the whole closed call at the root.
+
+* Fix a closed y. Bound the number of tag classes t such that y reaches W(F,m) W(F,n) with m =β n =β t. Test the Ω-coated case first, where a path to a head normal form is unavailable. Try uniqueness separately. Compare the finite weak-head argument in [Labels §4](../resolution/labels.md#4-one-source-at-bounded-width).
+* Show how such a root exposure follows from a cheap comparison to any easy spelling. Does a common small cost follow from finiteness? Falsification test for each h. Force all certified prints to be under h applications of F. A cheaper comparison via a different raw row or a pending binder would defeat the bound.
+* If h can be prescribed, test whether one operator can realize an entire bounded price function on tag classes while retaining total fixed count one. Supply special cheaper prints only on positive sublevel certificates. An early print for a different tag must stay easy, even under iterated F. Require injectivity, proofs covering all spellings and exact lower bounds over the recorded quantifiers.
+* Revisit the ordinary compiler argument and finite-slot objection to the previous table. Separate the Lean interfaces for enumeration and compilation. Test a literal reifier on both normal and nonnormal input, including a divergent term.
+
+Stop at proof, falsification or five unresolved probes at the same premise. The [T3 review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8156413528) examines simultaneous copies in a prescribed approval route. Its charge is on a different program and its tests do not compare whole tag classes here. No inference to the general count from a single list.

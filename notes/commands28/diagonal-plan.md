@@ -1,0 +1,7 @@
+# Constant diagonals and coupled comparisons
+
+28 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8148741236) · [Earlier tests](../../reviews/commands28/sections.md)
+
+Determine the whole old and lifted fixed sets in the three comparison candidates. First separate any putative extra point by the two-point rational-path theorem and bound the output radii by comparison to a midpoint. For a second proof try to generate two auxiliary values by swapping two inputs to the same closed recursive program. Specialize its equations to force their equality. Check the original β relation and the existence of the closed programs in Lean. In particular matching projections cannot be used to identify arbitrary inputs. Check the two nested forms separately. Stop at an unconditional proof, a gap in its inputs, a counterexample or five unproductive attempts at one obstruction.
+
+For cyclic systems ask whether every path must reach a constant, or whether the existence of one such path per variable suffices. A single connected pair supplied for a finite set does not automatically connect the other components. Try packing all coordinates into a single closed object and test the unpacking and recombination bounds. Seek a direct equational argument if possible. Test a boundary case without any constant and keep the distinction between an abstract example and an actual λ-term.

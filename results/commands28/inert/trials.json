@@ -1,0 +1,220 @@
+{
+  "SeedOne": [
+    "SeedSeparation",
+    [
+      [
+        1,
+        3,
+        []
+      ],
+      [
+        12,
+        13,
+        [
+          "def pad6 (k : Closed) := const (const (const (const (const (const (dataTerm (compile k)))))))\n"
+        ]
+      ],
+      [
+        74,
+        125,
+        []
+      ]
+    ]
+  ],
+  "SeedTwo": [
+    "SeedSeparation",
+    [
+      [
+        1,
+        3,
+        []
+      ],
+      [
+        74,
+        125,
+        []
+      ]
+    ]
+  ],
+  "SeedShape": [
+    "SeedSeparation",
+    [
+      [
+        97,
+        100,
+        [
+          "      have rigid := normalRigid (normArm k i)\n",
+          "      exact .inl (congrArg₂ T.app (rigid.eq a.red) (rigid.eq b))\n"
+        ]
+      ],
+      [
+        105,
+        119,
+        [
+          "theorem compare (z : Zero k) (l : Red (value k i) r) (g : Red (value k j) r) : i = j := by\n",
+          "  rcases shape z l with rfl|⟨h,w,rfl,d,_,e⟩\n",
+          "  · rcases shape z g with b|⟨_,_,b,t,_⟩\n",
+          "    · exact armInj _ _ _ (T.app.inj b).1\n",
+          "    · cases (T.app.inj b).1\n",
+          "      exact (t _ .refl).elim\n",
+          "  · rcases shape z g with b|⟨_,_,b,_,_,f⟩\n",
+          "    · cases (T.app.inj b).1\n",
+          "      exact (d _ .refl).elim\n",
+          "    · cases (T.app.inj b).2\n",
+          "      exact compare z e f\n",
+          "termination_by sizeOf r\n"
+        ]
+      ],
+      [
+        122,
+        123,
+        [
+          "  exact compare z l r\n"
+        ]
+      ]
+    ]
+  ],
+  "SeedMany": [
+    "SeedSeparation",
+    [
+      [
+        98,
+        100,
+        [
+          "      exact .inl (congrArg₂ T.app (rigid.eq a.red) (rigid.eq b))\n"
+        ]
+      ],
+      [
+        106,
+        119,
+        [
+          "  rcases shape z l with rfl|⟨h,w,rfl,d,_,e⟩\n",
+          "  · rcases shape z g with b|⟨_,_,b,t,_⟩\n",
+          "    · exact armInj _ _ _ (T.app.inj b).1\n",
+          "    · cases (T.app.inj b).1\n",
+          "      exact (t _ .refl).elim\n",
+          "  · rcases shape z g with b|⟨_,_,b,_,_,f⟩\n",
+          "    · cases (T.app.inj b).1\n",
+          "      exact (d _ .refl).elim\n",
+          "    · cases (T.app.inj b).2\n",
+          "      exact joinTags z e f\n",
+          "termination_by sizeOf r\n"
+        ]
+      ]
+    ]
+  ],
+  "Pairs": [
+    "InertTwo",
+    [
+      [
+        4,
+        127,
+        []
+      ],
+      [
+        261,
+        262,
+        [
+          "theorem closedNormal (m : Closed) (n : normal m = true) : absHead m = true := by\n"
+        ]
+      ],
+      [
+        263,
+        264,
+        [
+          "  | var x => cases x\n"
+        ]
+      ],
+      [
+        268,
+        269,
+        [
+          "    rw [ih b] at a\n"
+        ]
+      ],
+      [
+        277,
+        278,
+        [
+          "      have g := closedNormal u n\n"
+        ]
+      ],
+      [
+        285,
+        286,
+        [
+          "  | lam _ a => exact congrArg lam (a n)\n"
+        ]
+      ],
+      [
+        290,
+        350,
+        []
+      ]
+    ]
+  ],
+  "PairOK": [
+    "InertTwo",
+    [
+      [
+        4,
+        127,
+        []
+      ],
+      [
+        268,
+        269,
+        [
+          "    rw [ih b] at a\n"
+        ]
+      ],
+      [
+        290,
+        350,
+        []
+      ]
+    ]
+  ],
+  "TrueTwo": [
+    "InertTwo",
+    [
+      [
+        330,
+        331,
+        [
+          "      ∀ i s v, Zero v → Beta (s ·ₗ k) (x i) → Fixed v (s ·ₗ v) → Beta k v := by\n"
+        ]
+      ]
+    ]
+  ],
+  "Batch": [
+    "Transfer",
+    [
+      [
+        303,
+        384,
+        []
+      ]
+    ]
+  ],
+  "NewWrap": [
+    "InImage",
+    [
+      [
+        842,
+        993,
+        []
+      ]
+    ]
+  ],
+  "FullWrap": [
+    "InImage",
+    [
+      [
+        909,
+        993,
+        []
+      ]
+    ]
+  ]
+}

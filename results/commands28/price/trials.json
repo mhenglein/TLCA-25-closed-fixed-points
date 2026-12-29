@@ -1,0 +1,309 @@
+{
+  "TextJob": [
+    "Moving",
+    [
+      [
+        1296,
+        1343,
+        []
+      ]
+    ]
+  ],
+  "Restore2": [
+    "TextJob",
+    [
+      [
+        1207,
+        1296,
+        []
+      ]
+    ]
+  ],
+  "Restore1": [
+    "Restore2",
+    [
+      [
+        1149,
+        1150,
+        []
+      ]
+    ]
+  ],
+  "Restore": [
+    "Restore1",
+    [
+      [
+        1119,
+        1120,
+        [
+          "  rw [g]\n"
+        ]
+      ],
+      [
+        1135,
+        1135,
+        [
+          "  simp only [sub,up,plug,sBox,rBox]\n"
+        ]
+      ],
+      [
+        1136,
+        1138,
+        []
+      ],
+      [
+        1151,
+        1152,
+        [
+          "  rw [g]\n"
+        ]
+      ],
+      [
+        1188,
+        1196,
+        []
+      ],
+      [
+        1201,
+        1202,
+        [
+          "  rw [renId] at h\n"
+        ]
+      ]
+    ]
+  ],
+  "TrCost2": [
+    "Restore2",
+    [
+      [
+        1095,
+        1207,
+        []
+      ]
+    ]
+  ],
+  "TrCost1": [
+    "TrCost2",
+    [
+      [
+        1041,
+        1043,
+        [
+          "    simp only [sub,subRen,up,renSub]\n"
+        ]
+      ]
+    ]
+  ],
+  "TrCost": [
+    "TrCost1",
+    [
+      [
+        1020,
+        1021,
+        [
+          "    Zero (lam a ·ₗ lam (lam u)) (sub (plug (lam (lam u))) a) :=\n"
+        ]
+      ]
+    ]
+  ],
+  "QueryCost": [
+    "TrCost2",
+    [
+      [
+        995,
+        1095,
+        []
+      ]
+    ]
+  ],
+  "StageCost": [
+    "QueryCost",
+    [
+      [
+        938,
+        995,
+        []
+      ]
+    ]
+  ],
+  "FastAll1": [
+    "StageCost",
+    [
+      [
+        841,
+        938,
+        []
+      ]
+    ]
+  ],
+  "FastAll": [
+    "FastAll1",
+    [
+      [
+        769,
+        770,
+        [
+          "  exact ⟨_,pad (i := 1) (.more (paid d) .done) (by omega),.refl⟩\n"
+        ]
+      ],
+      [
+        772,
+        773,
+        [
+          "    The final field enforces coverage of all short receipts when requested. -/\n"
+        ]
+      ],
+      [
+        804,
+        805,
+        [
+          "    ⟨_,.more (paid (.root (.refl _) (.refl _))) .done,.refl⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Delays1": [
+    "FastAll1",
+    [
+      [
+        723,
+        841,
+        []
+      ]
+    ]
+  ],
+  "Delays": [
+    "Delays1",
+    [
+      [
+        549,
+        550,
+        [
+          "open Directed.Delay T\n"
+        ]
+      ],
+      [
+        609,
+        611,
+        [
+          "theorem spent {u : T (Option Empty)} {F : Closed} (d : Rounds i (point h F) (lam u)) :\n",
+          "    ∃ j, i = j+h ∧ Rounds j (half h ·ₗ seed h ·ₗ code F) (lam u) :=\n"
+        ]
+      ]
+    ]
+  ],
+  "SharedBudget1": [
+    "Delays1",
+    [
+      [
+        547,
+        719,
+        []
+      ],
+      [
+        720,
+        722,
+        []
+      ]
+    ]
+  ],
+  "SharedBudget": [
+    "SharedBudget1",
+    [
+      [
+        275,
+        276,
+        [
+          "abbrev Rounds (i : Nat) (m n : T A) := Steps Pulse i m n\n"
+        ]
+      ]
+    ]
+  ],
+  "OrderedCost": [
+    "SharedBudget1",
+    [
+      [
+        132,
+        133,
+        []
+      ],
+      [
+        270,
+        548,
+        [
+          "#print axioms InnerPulse.postpone\n"
+        ]
+      ]
+    ]
+  ],
+  "Charged": [
+    "OrderedCost",
+    [
+      [
+        133,
+        270,
+        [
+          "#print axioms strip\n"
+        ]
+      ]
+    ]
+  ],
+  "GuardTrial": [
+    "GuardBoth",
+    [
+      [
+        28,
+        29,
+        [
+          "def spineRounds : ∀ n, Rounds n (spine n) I\n"
+        ]
+      ],
+      [
+        32,
+        33,
+        [
+          "def bRounds : ∀ n, Rounds n B B\n"
+        ]
+      ],
+      [
+        38,
+        39,
+        [
+          "def simultaneous : ∀ n, Rounds n (spine n ·ₗ B) (I ·ₗ B)\n"
+        ]
+      ],
+      [
+        43,
+        44,
+        [
+          "def underBinder (n : Nat) :\n"
+        ]
+      ],
+      [
+        73,
+        76,
+        []
+      ]
+    ]
+  ],
+  "GuardRaw": [
+    "GuardFirst",
+    [
+      [
+        40,
+        42,
+        []
+      ]
+    ]
+  ],
+  "DelayRaw": [
+    "OldMeter",
+    [
+      [
+        21,
+        23,
+        []
+      ]
+    ]
+  ]
+}

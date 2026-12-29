@@ -1,0 +1,5 @@
+rank 0 nodes 1 marked 1 top tail 0
+rank 1 nodes 6 marked 1 top tail 2
+rank 2 nodes 100 marked 1 top tail 4
+rank 3 nodes 5832 marked 1 top tail 6
+PASS 96 schedules, seed 281819 and 12 further tail widths

@@ -1,0 +1,12 @@
+<stdin>:51:17: error: Type mismatch
+  Beta.trans (next n (n + 1) x)
+has type
+  Beta (box (fst (it (jump n) (n + 1) (snd x))) (it (jump n) (n + 1 + 1) (snd x))) ?m.54 →
+    Beta (it (jump (n + 1)) (n + 1 + 1) x) ?m.54
+but is expected to have type
+  Beta (it (jump (n + 1)) (n + 1 + 1) x) (it (jump (n + 1)) (n + 1 + 1) y)
+<stdin>:52:6: error: unexpected token '('; expected command
+'FrontierResearch.P28Shift.earlier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Shift.ends' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Shift.singleton' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Shift.allEarly' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+'FrontierResearch.P28Paint.origin' depends on axioms: [propext]
+'FrontierResearch.P28Paint.fromStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Paint.cutAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Paint.finite' depends on axioms: [propext, Classical.choice, Quot.sound]

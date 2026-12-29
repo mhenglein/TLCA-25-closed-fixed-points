@@ -1,0 +1,5 @@
+<stdin>:62:8: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided
+<stdin>:62:26: error: Missing eliminator: An eliminator must be provided when multiple induction targets are specified and no default eliminator has been registered
+
+Hint: Write `using <eliminator-name>` to specify an eliminator, or register a default eliminator with the attribute `[cases_eliminator]`
+'FrontierResearch.P28Cover.dark' depends on axioms: [propext, sorryAx, Quot.sound]

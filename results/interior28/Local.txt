@@ -1,0 +1,4 @@
+'FrontierResearch.PhaseReturn.absorbs' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PhaseReturn.internal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PhaseReturn.repeatBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.PhaseReturn.smallPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]

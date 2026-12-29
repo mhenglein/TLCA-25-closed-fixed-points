@@ -1,0 +1,66 @@
+<stdin>:39:13: warning: This simp argument is unused:
+  readApply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:46:13: warning: This simp argument is unused:
+  selector
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, Injective.subBox, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:46:28: warning: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [selector, sub, plug, Injective.subBox, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:52:13: warning: This simp argument is unused:
+  rowMap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, Injective.subBox, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:52:26: warning: This simp argument is unused:
+  up
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rowMap, sub, plug, Injective.subBox, cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:60:13: warning: This simp argument is unused:
+  frameClass
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, Injective.subBox, ren]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:60:58: warning: This simp argument is unused:
+  ren
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameClass, sub, up, plug, Injective.subBox]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:71:13: warning: This simp argument is unused:
+  cwrapFrame
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub, up, plug, Injective.subBox, ren]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:71:58: warning: This simp argument is unused:
+  ren
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cwrapFrame, sub, up, plug, Injective.subBox]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'J28Wrapped.wrapped_exact_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28Wrapped.wrapped_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28Wrapped.lift_all' depends on axioms: [propext, Quot.sound]

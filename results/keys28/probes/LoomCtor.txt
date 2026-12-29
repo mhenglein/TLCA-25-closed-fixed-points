@@ -1,0 +1,59 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1788:33: error: unsolved goals
+case false
+e : Closed
+b : ren some (ren some e) = closedIn e
+⊢ (ren (fun x => Option.map Empty.elim x.elim) e ·ₗ ren (Option.map Empty.elim) (var none) ·ₗ
+        ren (Option.map Empty.elim) (ren some (key false))).lam =
+    (ren some (ren some e) ·ₗ var none ·ₗ ren some (key false)).lam
+
+case true
+e : Closed
+b : ren some (ren some e) = closedIn e
+⊢ (ren (fun x => Option.map Empty.elim x.elim) e ·ₗ ren (Option.map Empty.elim) (var none) ·ₗ
+        ren (Option.map Empty.elim) (ren some (key true))).lam =
+    (ren some (ren some e) ·ₗ var none ·ₗ ren some (key true)).lam
+<stdin>:1794:41: error: unsolved goals
+e : Closed
+i : Bool
+b : ren some (ren some e) = closedIn e
+u : closedIn (reader e (key i)) = rd (ren some e) (key i)
+r :
+  sub (fun a => var a.elim) (row (rows e i).e (rows e i).s (rows e i).d (rows e i).t ident) =
+    row (sub (fun a => var a.elim) (rows e i).e) (sub (fun a => var a.elim) (rows e i).s)
+      (sub (fun a => var a.elim) (rows e i).d) (sub (fun a => var a.elim) (rows e i).t)
+      (sub (fun a => var a.elim) ident)
+⊢ Shell.L (rows e i) (var none) =
+    row (closedIn (reader e (key i))) (closedIn succ) (closedIn (const (num 0))) (closedIn (num 0)) (var none)
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, sorryAx, Quot.sound]

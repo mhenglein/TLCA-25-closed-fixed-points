@@ -1,0 +1,72 @@
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.stamps' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.half' does not depend on any axioms
+'FrontierResearch.P28Rise.Fuel.next' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Display.fuel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.transfer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.inherits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.closed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.emits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.backward' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.phase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.block' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Shot.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Shot.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Shot.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.bagClosed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.laterShot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Earlier.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Earlier.print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Earlier.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.everySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1216:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sub ?s (it ?f ?n ?x)
+in the target expression
+  it (sub (fun x => var x.elim) (lam r)) d (go (sub (fun x => var x.elim) (lam r)) (tag k (closedIn X))) =
+    closedIn (it (lam r) d (go (lam r) (tag k X)))
+
+A : Type
+f : A
+d k : Nat
+X : Closed
+r : Body
+⊢ it (sub (fun x => var x.elim) (lam r)) d (go (sub (fun x => var x.elim) (lam r)) (tag k (closedIn X))) =
+    closedIn (it (lam r) d (go (lam r) (tag k X)))
+<stdin>:1229:42: error(lean.invalidField): Invalid field `compare`: The environment does not contain `Function.compare`, so it is not possible to project the field `compare` from an expression
+  everySize a (fun {A} {x y r} => u) (nodes z + 1)
+of type
+  nodes ?m.109 < nodes z + 1 →
+    Shot i c ?m.108 ?m.110 ?m.109 →
+      Shot i c ?m.108 ?m.111 ?m.109 → Near i ?m.108 (prepare ?m.108 ?m.110) (prepare ?m.108 ?m.111)
+<stdin>:1221:30: error: unsolved goals
+d e k l i : Nat
+X Y : Closed
+c : Stages.Data
+a : Printer i c
+u : BoundedList c
+t : Beta (march (target i c) d k X) (march (target i c) e l Y)
+b :
+  Beta (put (guardBody i c) none (showAt none d k (closedIn X)))
+    (put (guardBody i c) none (showAt none e l (closedIn Y)))
+z : T (Option Empty)
+r : Red (put (guardBody i c) none (showAt none d k (closedIn X))) z
+s : Red (put (guardBody i c) none (showAt none e l (closedIn Y))) z
+⊢ k + e = l + d ∧ Beta X Y
+'FrontierResearch.P28Rise.classified' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.provided' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,77 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]
+<stdin>:151:10: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  c.e
+<stdin>:151:18: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  c.s
+<stdin>:151:26: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  c.d
+<stdin>:151:34: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  c.t
+<stdin>:152:10: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  t
+<stdin>:152:21: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  H
+<stdin>:152:32: error: Function expected at
+  w
+but this term has type
+  Closed
+
+Note: Expected a function because this term is being applied to the argument
+  z
+<stdin>:157:62: error: Ambiguous term
+  raw
+Possible interpretations:
+  Test.raw : Closed → Closed → Closed → T Empty
+<two spaces>
+  LiteralReturn.raw : Closed → Closed → T Empty
+<stdin>:157:25: error: declaration uses `sorry`
+<stdin>:157:46: error: This simp argument is unused:
+  w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Shorten.out, second, sub, subMatrix, cancel, subBox, raw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:157:48: error: This simp argument is unused:
+  cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Shorten.out, second, sub, subMatrix, w, subBox, raw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AtCommand.existsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.independent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AtCommand.many' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

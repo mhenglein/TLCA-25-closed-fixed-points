@@ -1,0 +1,4 @@
+old pending q control: inner work overlaps the final supply
+132 normal seeds for h=2..12, tags 0..3, three control operators
+PASS 3696 gate tests, exactly the selected last operand is free
+PASS complete single-step child sets and displayed signal reductions

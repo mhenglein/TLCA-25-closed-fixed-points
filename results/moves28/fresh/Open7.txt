@@ -1,0 +1,13 @@
+<stdin>:190:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Beta (Option Empty) (sub instA (L ·ₗ var none)) (sub instA (L ·ₗ var (some none)))
+but is expected to have type
+  @Beta (Option Empty) (sub instA L ·ₗ var none) (sub instA L ·ₗ closedIn A)
+<stdin>:202:13: error: unsolved goals
+case some.none
+same : some = Empty.elim
+⊢ ren Empty.elim (plug A none) = ren Empty.elim A
+'FrontierResearch.W30.FreeLink.link' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W30.FreeLink.fixedA' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W30.FreeLink.recursiveLink' depends on axioms: [propext, sorryAx, Quot.sound]

@@ -1,0 +1,793 @@
+{
+  "Twin20": [
+    "Twin21",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        3091,
+        3112,
+        []
+      ]
+    ]
+  ],
+  "Twin19": [
+    "Twin20",
+    [
+      [
+        3013,
+        3090,
+        []
+      ]
+    ]
+  ],
+  "Twin18": [
+    "Twin19",
+    [
+      [
+        2933,
+        3013,
+        []
+      ]
+    ]
+  ],
+  "Twin17": [
+    "Twin18",
+    [
+      [
+        2865,
+        2933,
+        []
+      ]
+    ]
+  ],
+  "Twin16": [
+    "Twin17",
+    [
+      [
+        2823,
+        2824,
+        [
+          "  exact Nat.not_lt_of_ge ((lt.trans (e j r))) f\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin15": [
+    "Twin16",
+    [
+      [
+        2818,
+        2820,
+        [
+          "  by_contra miss\n"
+        ]
+      ],
+      [
+        2828,
+        2829,
+        [
+          "  induction u generalizing n with\n"
+        ]
+      ],
+      [
+        2856,
+        2858,
+        [
+          "  by_contra c\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin14": [
+    "Twin15",
+    [
+      [
+        2802,
+        2863,
+        []
+      ]
+    ]
+  ],
+  "Twin13": [
+    "Twin14",
+    [
+      [
+        2764,
+        2802,
+        []
+      ]
+    ]
+  ],
+  "Twin12": [
+    "Twin13",
+    [
+      [
+        2683,
+        2764,
+        []
+      ]
+    ]
+  ],
+  "Twin11": [
+    "Twin12",
+    [
+      [
+        2658,
+        2659,
+        [
+          "      exact .inr ⟨i,fun k => by cases k; cases e.symm.trans eq,.start⟩\n"
+        ]
+      ],
+      [
+        2664,
+        2665,
+        [
+          "        exact .inr ⟨i,fun k => by cases k; cases e.symm.trans t,.next .start⟩\n"
+        ]
+      ],
+      [
+        2672,
+        2673,
+        [
+          "      exact .inr ⟨i,fun k => by cases k; cases e.symm.trans eq,.start⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin10": [
+    "Twin11",
+    [
+      [
+        2607,
+        2608,
+        [
+          "  | next {m n} : Spine i m → Spine i (m ·ₗ n)\n"
+        ]
+      ],
+      [
+        2658,
+        2659,
+        [
+          "      exact .inr ⟨_,fun k => by cases k; cases e.symm.trans eq,.start⟩\n"
+        ]
+      ],
+      [
+        2664,
+        2665,
+        [
+          "        exact .inr ⟨_,fun k => by cases k; cases e.symm.trans t,.next .start⟩\n"
+        ]
+      ],
+      [
+        2672,
+        2673,
+        [
+          "      exact .inr ⟨_,fun k => by cases k; cases e.symm.trans eq,.start⟩\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin9": [
+    "Twin10",
+    [
+      [
+        2604,
+        2683,
+        []
+      ]
+    ]
+  ],
+  "Twin8": [
+    "Twin9",
+    [
+      [
+        2541,
+        2542,
+        [
+          "  induction a generalizing t with\n"
+        ]
+      ],
+      [
+        2595,
+        2596,
+        [
+          "  | app k j => rw [unD k,unD j]\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin7": [
+    "Twin8",
+    [
+      [
+        2531,
+        2604,
+        []
+      ]
+    ]
+  ],
+  "Twin6": [
+    "Twin7",
+    [
+      [
+        2468,
+        2469,
+        [
+          "  have e : (fun i : Empty => r (Empty.elim i)) = (@Empty.elim (fun _ => B)) := by\n"
+        ]
+      ],
+      [
+        2497,
+        2498,
+        [
+          "  rw [renAsSub,renAsSub]\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin5": [
+    "Twin6",
+    [
+      [
+        2460,
+        2531,
+        []
+      ]
+    ]
+  ],
+  "Twin4": [
+    "Twin5",
+    [
+      [
+        2400,
+        2401,
+        [
+          "  apply l.subst rfl rfl\n"
+        ]
+      ],
+      [
+        2409,
+        2410,
+        [
+          "  induction d generalizing p with\n"
+        ]
+      ],
+      [
+        2438,
+        2440,
+        [
+          "    have t : ∀ {m : T A}, WeakHead.Path (o ·ₗ a ·ₗ b) m → m = o ·ₗ a ·ₗ b := by\n",
+          "      intro m h\n",
+          "      generalize eq : o ·ₗ a ·ₗ b = z at h\n"
+        ]
+      ],
+      [
+        2441,
+        2442,
+        [
+          "      | refl => exact eq.symm\n"
+        ]
+      ],
+      [
+        2443,
+        2446,
+        [
+          "        cases eq\n",
+          "        exact ih ((k.det (inertHead _ _)).symm)\n",
+          "    cases t p\n"
+        ]
+      ]
+    ]
+  ],
+  "Twin3": [
+    "Twin4",
+    [
+      [
+        2390,
+        2391,
+        [
+          "  | onlyR => rw [sub (m := _) (s := t),sub (m := _) (s := t),v]; exact .onlyR\n"
+        ]
+      ],
+      [
+        2397,
+        2461,
+        []
+      ]
+    ]
+  ],
+  "Twin2": [
+    "Twin3",
+    [
+      [
+        2348,
+        2397,
+        []
+      ]
+    ]
+  ],
+  "Twin1": [
+    "Twin2",
+    [
+      [
+        2297,
+        2299,
+        [
+          "theorem Can.post {k : Nat} (a : Can f k m) (e : Red m n) : Can f k n := by\n"
+        ]
+      ],
+      [
+        2302,
+        2303,
+        [
+          "    obtain ⟨_,u,v⟩ := Red.confluent e p.red\n"
+        ]
+      ],
+      [
+        2305,
+        2306,
+        [
+          "    exact .step w (by\n",
+          "      have j := ih h\n",
+          "      exact j)\n"
+        ]
+      ],
+      [
+        2307,
+        2347,
+        [
+          "#check subSub\n",
+          "#check renRen\n",
+          "#check renSub\n",
+          "#check subRen\n",
+          "#check WeakHead.Head.det\n",
+          "#check Par.subst\n",
+          "#check Beta.subst\n",
+          "#check Beta.sub\n",
+          "#check BohmSeed.shift\n",
+          "#check FreshLink.bsizeSub\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard1": [
+    "Twin1",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        791,
+        792,
+        [
+          "namespace FrontierResearch.Lockstep\n"
+        ]
+      ],
+      [
+        793,
+        794,
+        [
+          "open FrontierResearch.FixedTraces.Select\n"
+        ]
+      ],
+      [
+        796,
+        797,
+        []
+      ],
+      [
+        798,
+        1082,
+        [
+          "theorem notBetaRigid {p q : Closed} (hp : Rigid p) (hq : Rigid q)\n",
+          "    (ne : p ≠ q) : ¬ Beta p q := by\n"
+        ]
+      ],
+      [
+        1084,
+        1086,
+        [
+          "  exact ne ((Rigid.eq hp l).symm.trans (Rigid.eq hq r))\n"
+        ]
+      ],
+      [
+        1087,
+        1096,
+        [
+          "theorem rowToAnchor (z a : Closed) :\n",
+          "    Beta (ring z I a) (ring z I z) := by\n",
+          "  have p := Loom.pairPrint (I : Closed) I (hold z) a 0\n",
+          "  have d0 : Beta (I ·ₗ a) a := .root\n",
+          "  have k0 : Beta (I ·ₗ (hold z ·ₗ a)) z := by\n",
+          "    refine Beta.trans Beta.root ?_\n",
+          "    change Beta (hold z ·ₗ a) z\n",
+          "    apply Beta.trans Beta.root\n",
+          "    rw [cancel]\n",
+          "    exact .refl\n",
+          "  exact (Loom.rowCongr _ _ _ _ d0).trans\n",
+          "    (p.trans (Loom.rowCongr _ _ _ _ k0))\n"
+        ]
+      ],
+      [
+        1097,
+        1098,
+        [
+          "theorem lockstep_counterexample :\n",
+          "    ∃ z b c x y r : Closed,\n",
+          "      (¬ Beta b y) ∧ (¬ Beta c x) ∧\n",
+          "      Red (ring z b x) r ∧ Red (ring z c y) r ∧\n",
+          "      ¬ (∃ t, Red x t ∧ Red y t ∧ bsize t < bsize r) := by\n",
+          "  let z : Closed := I\n",
+          "  let b : Closed := I\n",
+          "  let c : Closed := I\n",
+          "  let x : Closed := d\n",
+          "  let y : Closed := K\n",
+          "  have hI : Rigid (I : Closed) := normalRigid rfl\n",
+          "  have hd : Rigid (d : Closed) := normalRigid rfl\n",
+          "  have hK : Rigid (K : Closed) := normalRigid rfl\n",
+          "  have iK : (I : Closed) ≠ K := by\n",
+          "    intro e\n",
+          "    cases e\n",
+          "  have id : (I : Closed) ≠ d := by\n",
+          "    intro e\n",
+          "    cases e\n",
+          "  have dK : (d : Closed) ≠ K := by\n",
+          "    intro e\n",
+          "    cases e\n",
+          "  have u : ¬ Beta b y := by\n",
+          "    exact notBetaRigid hI hK iK\n",
+          "  have v : ¬ Beta c x := by\n",
+          "    exact notBetaRigid hI hd id\n",
+          "  have e : Beta (ring z b x) (ring z c y) := by\n",
+          "    dsimp [b,c,x,y]\n",
+          "    exact (rowToAnchor z d).trans (rowToAnchor z K).symm\n",
+          "  obtain ⟨r,l,g⟩ := churchRosser.mp e\n",
+          "  have noCommon : ¬ (∃ t, Red x t ∧ Red y t ∧ bsize t < bsize r) := by\n",
+          "    rintro ⟨t,lx,ly,_⟩\n",
+          "    have bad : Beta x y := lx.sound.trans ly.sound.symm\n",
+          "    exact (notBetaRigid hd hK dK) bad\n",
+          "  exact ⟨z,b,c,x,y,r,u,v,l,g,noCommon⟩\n"
+        ]
+      ],
+      [
+        1099,
+        2320,
+        [
+          "end FrontierResearch.Lockstep\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard2": [
+    "Guard1",
+    [
+      [
+        796,
+        797,
+        [
+          "theorem notBetaRigid2 {p q : Closed} (hp : Rigid p) (hq : Rigid q)\n"
+        ]
+      ],
+      [
+        802,
+        803,
+        [
+          "theorem rowToAnchor2 (z a : Closed) :\n"
+        ]
+      ],
+      [
+        805,
+        805,
+        [
+          "  simp only [Loom.count] at p\n"
+        ]
+      ],
+      [
+        815,
+        816,
+        [
+          "theorem lockstep_counterexample2 :\n"
+        ]
+      ],
+      [
+        838,
+        839,
+        [
+          "    exact notBetaRigid2 hI hK iK\n"
+        ]
+      ],
+      [
+        840,
+        841,
+        [
+          "    exact notBetaRigid2 hI hd id\n"
+        ]
+      ],
+      [
+        843,
+        844,
+        [
+          "    exact (rowToAnchor2 z d).trans (rowToAnchor2 z K).symm\n"
+        ]
+      ],
+      [
+        848,
+        849,
+        [
+          "    exact (notBetaRigid2 hd hK dK) bad\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard3": [
+    "Guard2",
+    [
+      [
+        796,
+        851,
+        [
+          "theorem inspect_stage_states {z b c x y r : Closed}\n",
+          "    (l : Red (ring z b x) r) (g : Red (ring z c y) r) : True := by\n",
+          "  rw [ringClosed] at l g\n",
+          "  obtain ⟨body,rfl,l⟩ := binder l\n",
+          "  obtain ⟨_,eq,g⟩ := binder g\n",
+          "  cases eq\n",
+          "  obtain ⟨N,U,v,t,tl,eq1,view1,tail1⟩ := stageCases l\n",
+          "  obtain ⟨N',U',v',t',tr,eq2,view2,tail2⟩ := stageCases g\n",
+          "  have eqvt : v ·ₗ t = v' ·ₗ t' := eq1.symm.trans eq2\n",
+          "  obtain ⟨eqv,eqt⟩ := app.inj eqvt\n",
+          "  cases eqv\n",
+          "  cases eqt\n",
+          "  cases view1 <;> cases view2 <;> trace_state <;> trivial\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard4": [
+    "Guard3",
+    [
+      [
+        793,
+        793,
+        [
+          "open FrontierResearch.Stages\n"
+        ]
+      ],
+      [
+        796,
+        797,
+        [
+          "theorem inspect_stage_states2 {z b c x y r : Closed}\n"
+        ]
+      ],
+      [
+        802,
+        804,
+        [
+          "  obtain ⟨N,U,v,t,tl,eq1,view1,tail1⟩ := Stages.stageCases l\n",
+          "  obtain ⟨N',U',v',t',tr,eq2,view2,tail2⟩ := Stages.stageCases g\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard5": [
+    "Guard4",
+    [
+      [
+        797,
+        798,
+        [
+          "theorem inspect_stage_states3 {z b c x y r : Closed}\n"
+        ]
+      ],
+      [
+        800,
+        802,
+        [
+          "  obtain ⟨body,rfl,lb⟩ := binder l\n",
+          "  obtain ⟨_,eq,gb⟩ := binder g\n"
+        ]
+      ],
+      [
+        803,
+        805,
+        [
+          "  change Red (stage (paper z b) 0 x (gAt (paper z b) 0)) body at lb\n",
+          "  change Red (stage (paper z c) 0 y (gAt (paper z c) 0)) body at gb\n",
+          "  obtain ⟨N,U,v,t,tl,eq1,view1,tail1⟩ := Stages.stageCases lb\n",
+          "  obtain ⟨N',U',v',t',tr,eq2,view2,tail2⟩ := Stages.stageCases gb\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard6": [
+    "Guard5",
+    [
+      [
+        796,
+        796,
+        [
+          "set_option maxHeartbeats 1000000\n"
+        ]
+      ],
+      [
+        797,
+        798,
+        [
+          "theorem inspect_stage_states4 {z b c x y r : Closed}\n"
+        ]
+      ],
+      [
+        803,
+        807,
+        [
+          "  have lb' := Stages.stageCases (c := paper z b) (k := 0) (M := x)\n",
+          "    (R := gAt (paper z b) 0) lb\n",
+          "  have gb' := Stages.stageCases (c := paper z c) (k := 0) (M := y)\n",
+          "    (R := gAt (paper z c) 0) gb\n",
+          "  obtain ⟨N,U,v,t,tl,eq1,view1,tail1⟩ := lb'\n",
+          "  obtain ⟨N',U',v',t',tr,eq2,view2,tail2⟩ := gb'\n"
+        ]
+      ]
+    ]
+  ],
+  "Guard7": [
+    "Guard6",
+    [
+      [
+        792,
+        792,
+        [
+          "open FrontierResearch.FixedTraces.Stage\n"
+        ]
+      ],
+      [
+        793,
+        794,
+        []
+      ],
+      [
+        798,
+        799,
+        [
+          "theorem inspect_stage_states5 {z b c x y r : Closed}\n"
+        ]
+      ],
+      [
+        804,
+        810,
+        [
+          "  obtain ⟨N,U,v,t,tl,eq1,view1,tail1⟩ :=\n",
+          "    FrontierResearch.FixedTraces.Stage.stageCases lb\n",
+          "  obtain ⟨N',U',v',t',tr,eq2,view2,tail2⟩ :=\n",
+          "    FrontierResearch.FixedTraces.Stage.stageCases gb\n"
+        ]
+      ]
+    ]
+  ],
+  "Guardweaker": [
+    "Guard7",
+    [
+      [
+        792,
+        794,
+        []
+      ],
+      [
+        796,
+        797,
+        []
+      ],
+      [
+        798,
+        813,
+        [
+          "/-- The exact extra condition needed after a synchronized pending/pending\n",
+          "    analysis has produced two smaller contacts with the printed anchor. -/\n",
+          "def NoDistinctSmallerContacts (z x y r : Closed) : Prop :=\n",
+          "  ∀ p q, Red x p → Red z p → Red y q → Red z q →\n",
+          "    bsize p < bsize r → bsize q < bsize r → p = q\n",
+          "\n",
+          "theorem syncContactsOfNoDistinct\n",
+          "    {z x y r : Closed} (nd : NoDistinctSmallerContacts z x y r)\n",
+          "    (h : ∃ p q, Red x p ∧ Red z p ∧ Red y q ∧ Red z q ∧\n",
+          "      bsize p < bsize r ∧ bsize q < bsize r) :\n",
+          "    ∃ t, Red x t ∧ Red y t ∧ bsize t < bsize r := by\n",
+          "  obtain ⟨p,q,hxp,hzp,hyq,hzq,lp,lq⟩ := h\n",
+          "  have e := nd p q hxp hzp hyq hzq lp lq\n",
+          "  exact ⟨p,hxp,e ▸ hyq,lp⟩\n",
+          "\n",
+          "#print axioms syncContactsOfNoDistinct\n"
+        ]
+      ]
+    ]
+  ],
+  "EraseBoth": [
+    "",
+    [
+      [
+        0,
+        0,
+        [
+          "import FrontierResearch.Canonical\n",
+          "import FrontierResearch.Probes\n",
+          "\n",
+          "namespace FrontierResearch.W34BothHeads\n",
+          "open T Factor Recurrence WeakHead\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "def erase (k : Closed) : Closed := lam (ren some k)\n",
+          "\n",
+          "theorem eraseStep (k x : Closed) : Beta (erase k ·ₗ x) k := by\n",
+          "  unfold erase\n",
+          "  apply Beta.trans Beta.root\n",
+          "  rw [cancel]\n",
+          "  exact .refl\n",
+          "\n",
+          "theorem eraseCommon (k x y : Closed) : Beta (erase k ·ₗ x) (erase k ·ₗ y) := by\n",
+          "  exact (eraseStep k x).trans (eraseStep k y).symm\n",
+          "\n",
+          "theorem sourcesDifferent : ¬ Beta omegaTerm I :=\n",
+          "  FrontierResearch.Probes.omegaNotI\n",
+          "\n",
+          "end FrontierResearch.W34BothHeads\n"
+        ]
+      ]
+    ]
+  ],
+  "TwinRead": [
+    "Twin21",
+    [
+      [
+        3113,
+        3113,
+        [
+          "set_option pp.explicit true\n",
+          "set_option pp.universes true\n",
+          "#print FrontierResearch.Twin.mustCollapse\n",
+          "#print FrontierResearch.Twin.otherwiseInfinite\n",
+          "#check FrontierResearch.Flexible.OnlyOneAt\n",
+          "#check FrontierResearch.Twin.kernel\n",
+          "#check FrontierResearch.Twin.nonAnchor\n"
+        ]
+      ]
+    ]
+  ],
+  "OnlyAt": [
+    "Twin21",
+    [
+      [
+        3113,
+        3113,
+        [
+          "namespace FrontierResearch.TwinAudit\n",
+          "open T Factor Recurrence FixedTraces Shorten WeakHead Bohm FreshLink\n",
+          "open FrontierResearch.CurryRow (Chooses sel)\n",
+          "open FrontierResearch.Twin\n",
+          "local infixl:70 \" ·ₗ \" => T.app\n",
+          "set_option autoImplicit false\n",
+          "\n",
+          "/- The finite anchor supplied by Flexible.finite is arbitrary.  This replay\n",
+          "   makes the middle argument explicit and checks that kernel supplies all\n",
+          "   three fixed applications needed by OnlyOneAt. -/\n",
+          "theorem arbitraryOneAt {h z k x y : Closed} (d : Chooses h)\n",
+          "    (c : Flexible.OnlyOneAt (sel h z) k) :\n",
+          "    Beta (supplier h z ·ₗ x) (supplier h z ·ₗ y) := by\n",
+          "  exact\n",
+          "    (c (supplier h z) x (kernel d z k I).1 (kernel d z x I).1).symm.trans\n",
+          "      (c (supplier h z) y (kernel d z k I).1 (kernel d z y I).1)\n",
+          "\n",
+          "#print axioms arbitraryOneAt\n",
+          "end FrontierResearch.TwinAudit\n"
+        ]
+      ]
+    ]
+  ]
+}

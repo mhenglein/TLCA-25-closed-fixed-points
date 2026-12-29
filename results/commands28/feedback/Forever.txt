@@ -1,0 +1,25 @@
+'Feedback.fixedTail' depends on axioms: [propext, Quot.sound]
+'Feedback.projected' depends on axioms: [propext, Quot.sound]
+'Feedback.candidateEquation' depends on axioms: [propext, Quot.sound]
+'Feedback.candidateIff' depends on axioms: [propext, Quot.sound]
+'Feedback.fixedShape' depends on axioms: [propext, Quot.sound]
+'Feedback.fixedProjectionInjective' depends on axioms: [propext, Quot.sound]
+'Feedback.nonemptyProjection' depends on axioms: [propext, Quot.sound]
+'Feedback.projectionControl' depends on axioms: [propext, Quot.sound]
+'Permanent.lasts' depends on axioms: [propext, Quot.sound]
+'Permanent.permanent' depends on axioms: [propext, Quot.sound]
+'Permanent.forReader' depends on axioms: [propext, Quot.sound]
+'Permanent.atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:332:27: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.220 = ?m.220
+of sort `Prop` but is expected to have type
+  Closed
+of sort `Type 1` in the application
+  ih rfl
+<stdin>:388:32: error(lean.unknownIdentifier): Unknown identifier `Spectrum.fixedCongr`
+<stdin>:391:9: error(lean.unknownIdentifier): Unknown identifier `Spectrum.fixedCongr`
+'Permanent.limits' depends on axioms: [propext, sorryAx, Quot.sound]
+'Permanent.feedback' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Permanent.missed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

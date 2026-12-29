@@ -1,0 +1,6 @@
+T collision, path [()]
+T collision, path [(), (0, 1)]
+PASS four fixed self-applications and their first unfoldings
+chain separate [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+chain merged [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+finite ground congruences 16 separated 2 comparisons 10000

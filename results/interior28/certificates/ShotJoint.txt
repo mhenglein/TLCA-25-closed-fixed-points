@@ -1,0 +1,72 @@
+'FrontierResearch.P28Slot.pick' depends on axioms: [propext, Quot.sound]
+<stdin>:259:6: error: Type mismatch
+  Trace.active
+has type
+  Trace ?m.41 ?m.43 ?m.44 ?m.45 (var ?m.43) (FiniteTemplates.Guard.guard ?m.41 ·ₗ ?m.46).lam
+but is expected to have type
+  Trace i none none none (var j✝) (FiniteTemplates.Guard.guard i ·ₗ ren (Option.map Empty.elim) u).lam
+'FrontierResearch.P28Free.expose' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Free.peel' depends on axioms: [propext, sorryAx, Quot.sound]
+'FrontierResearch.P28Rise.grow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.goDev' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.cofinal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.tagStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.offset' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.noReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.defaultClear' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.closedTail' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.sameClosed' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.playRed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.stamps' does not depend on any axioms
+'FrontierResearch.P28Rise.Clash.half' does not depend on any axioms
+'FrontierResearch.P28Rise.Fuel.next' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Display.fuel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.transfer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.inherits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Clash.closed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.emits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.backward' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.phase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.block' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Near.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.Shot.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Shot.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Shot.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.bagClosed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.P28Rise.laterShot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Earlier.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Earlier.print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.Earlier.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.everySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.provided' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1542:54: error: Type mismatch
+  fun x x_1 x_2 x_3 a b => P28Slot.pick a b
+has type
+  ∀ (x : Red (L c x✝) r✝) (x_1 : Red (L c y✝) r✝) (x_2 : ?m.17 x x_1) (x_3 : ?m.18 x x_1 x_2)
+    (a : Red (L (?m.20 x x_1 x_2 x_3) (?m.21 x x_1 x_2 x_3)) (?m.22 x x_1 x_2 x_3)),
+    Red (L (?m.20 x x_1 x_2 x_3) (?m.23 x x_1 x_2 x_3 a)) (?m.22 x x_1 x_2 x_3) →
+      ∃ w z,
+        (w = ?m.23 x x_1 x_2 x_3 a ∨
+            ∃ j,
+              j ≤ nodes (?m.22 x x_1 x_2 x_3) ∧
+                (w = entry (?m.20 x x_1 x_2 x_3) j ∨ w = twice (?m.20 x x_1 x_2 x_3) j)) ∧
+          Red (?m.21 x x_1 x_2 x_3) z ∧ Red w z ∧ nodes z < nodes (?m.22 x x_1 x_2 x_3)
+but is expected to have type
+  Red (L c x✝) r✝ →
+    Red (L c y✝) r✝ →
+      ∃ w z, (w = y✝ ∨ ∃ j, j ≤ nodes r✝ ∧ (w = entry c j ∨ w = twice c j)) ∧ Red x✝ z ∧ Red w z ∧ nodes z < nodes r✝
+the following variables have been introduced by the implicit lambda feature
+  A✝ : Type
+  x✝ : T A✝
+  y✝ : T A✝
+  r✝ : T A✝
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+'FrontierResearch.P28Rise.principal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FrontierResearch.P28Rise.noPositive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

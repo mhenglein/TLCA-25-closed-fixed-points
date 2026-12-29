@@ -1,0 +1,822 @@
+{
+  "TagWords": [
+    "ListsPrescribe2",
+    [
+      [
+        0,
+        2,
+        [
+          "import FrontierResearch.Injective\n",
+          "import FrontierResearch.Probes\n"
+        ]
+      ],
+      [
+        3,
+        8,
+        []
+      ],
+      [
+        9,
+        932,
+        []
+      ],
+      [
+        1253,
+        1745,
+        []
+      ]
+    ]
+  ],
+  "TagRun": [
+    "TagWords",
+    [
+      [
+        255,
+        324,
+        []
+      ]
+    ]
+  ],
+  "TagTie2": [
+    "TagRun",
+    [
+      [
+        191,
+        255,
+        []
+      ]
+    ]
+  ],
+  "TagTie": [
+    "TagTie2",
+    [
+      [
+        143,
+        144,
+        [
+          "  rw [sub,subBox,cancel,cancel]\n"
+        ]
+      ]
+    ]
+  ],
+  "TagBlocks": [
+    "TagTie2",
+    [
+      [
+        126,
+        191,
+        []
+      ]
+    ]
+  ],
+  "TagCore2": [
+    "TagBlocks",
+    [
+      [
+        71,
+        126,
+        []
+      ]
+    ]
+  ],
+  "TagCore": [
+    "TagCore2",
+    [
+      [
+        47,
+        48,
+        [
+          "  | last _ h ih => exact .last (ih a) h\n"
+        ]
+      ]
+    ]
+  ],
+  "SpinIdentity": [
+    "ListsPrescribe2",
+    [
+      [
+        0,
+        4,
+        []
+      ],
+      [
+        932,
+        1745,
+        []
+      ]
+    ]
+  ],
+  "SpinWords": [
+    "SpinIdentity",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        8,
+        550,
+        []
+      ],
+      [
+        850,
+        927,
+        []
+      ]
+    ]
+  ],
+  "SpinRun": [
+    "SpinWords",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        235,
+        307,
+        []
+      ]
+    ]
+  ],
+  "SpinNest2": [
+    "SpinRun",
+    [
+      [
+        139,
+        234,
+        []
+      ]
+    ]
+  ],
+  "SpinNest": [
+    "SpinNest2",
+    [
+      [
+        123,
+        124,
+        [
+          "theorem descend (a : Zero t) (b : Zero u) (l : Red (nest k t) z) (r : Red (nest k u) z) :\n"
+        ]
+      ]
+    ]
+  ],
+  "SpinLoop": [
+    "SpinNest2",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        69,
+        139,
+        []
+      ]
+    ]
+  ],
+  "TestAll2": [
+    "ListsPrescribe2",
+    [
+      [
+        0,
+        4,
+        []
+      ],
+      [
+        1362,
+        1745,
+        []
+      ]
+    ]
+  ],
+  "TestAll": [
+    "TestAll2",
+    [
+      [
+        1345,
+        1346,
+        [
+          "    (∀ x y u v, Zero x →\n"
+        ]
+      ]
+    ]
+  ],
+  "TestAgree": [
+    "TestAll2",
+    [
+      [
+        0,
+        1,
+        [
+          "import FrontierResearch.Injective\n",
+          "import FrontierResearch.Probes\n"
+        ]
+      ],
+      [
+        2,
+        4,
+        []
+      ],
+      [
+        5,
+        1249,
+        []
+      ],
+      [
+        1314,
+        1358,
+        []
+      ]
+    ]
+  ],
+  "ListsPrescribe": [
+    "ListsPrescribe2",
+    [
+      [
+        1719,
+        1720,
+        [
+          "    exact (agree (fromPrinter da)).trans (or_congr_right (fun _ => P28Agreement.compare dc))\n"
+        ]
+      ],
+      [
+        1721,
+        1722,
+        [
+          "  refine (P28Loop.agreement (P28Loop.printed db)).trans (or_congr_right (fun _ => ?_))\n"
+        ]
+      ]
+    ]
+  ],
+  "ListsThree": [
+    "ListsPrescribe2",
+    [
+      [
+        1660,
+        1744,
+        []
+      ]
+    ]
+  ],
+  "ListsDots": [
+    "ListsThree",
+    [
+      [
+        4,
+        5,
+        [
+          "import FrontierResearch.Injective\n",
+          "import FrontierResearch.Probes\n"
+        ]
+      ],
+      [
+        6,
+        8,
+        []
+      ],
+      [
+        9,
+        932,
+        []
+      ],
+      [
+        1254,
+        1363,
+        []
+      ],
+      [
+        1598,
+        1660,
+        []
+      ]
+    ]
+  ],
+  "ListsWalk2": [
+    "ListsDots",
+    [
+      [
+        498,
+        565,
+        []
+      ]
+    ]
+  ],
+  "ListsWalk": [
+    "ListsWalk2",
+    [
+      [
+        469,
+        470,
+        [
+          "    Beta (term (hop g x a)) (box (term (l a)) (code (term g) (term x) (term (r a)))) :=\n"
+        ]
+      ],
+      [
+        491,
+        492,
+        [
+          "    obtain ⟨a,b,e⟩ := ih v\n"
+        ]
+      ]
+    ]
+  ],
+  "Lists2": [
+    "ListsWalk2",
+    [
+      [
+        3,
+        329,
+        []
+      ],
+      [
+        443,
+        498,
+        []
+      ]
+    ]
+  ],
+  "Lists": [
+    "Lists2",
+    [
+      [
+        78,
+        117,
+        []
+      ]
+    ]
+  ],
+  "TripAll": [
+    "TripAll2",
+    [
+      [
+        220,
+        221,
+        [
+          "def left : Closed := lam (var none ·ₗ ident)\n"
+        ]
+      ]
+    ]
+  ],
+  "TripFix": [
+    "TripAll2",
+    [
+      [
+        189,
+        260,
+        []
+      ]
+    ]
+  ],
+  "Tripdirectpair": [
+    "TripFix",
+    [
+      [
+        0,
+        2,
+        []
+      ],
+      [
+        5,
+        95,
+        []
+      ],
+      [
+        97,
+        98,
+        [
+          "open T Factor Bohm\n"
+        ]
+      ],
+      [
+        154,
+        190,
+        []
+      ]
+    ]
+  ],
+  "Tripresidual": [
+    "Tripdirectpair",
+    [
+      [
+        3,
+        4,
+        [
+          "namespace FrontierResearch.CounterexampleResidual\n"
+        ]
+      ],
+      [
+        5,
+        6,
+        [
+          "open T Factor Generator Bohm\n"
+        ]
+      ],
+      [
+        17,
+        20,
+        []
+      ],
+      [
+        21,
+        25,
+        [
+          "def next (r : Closed) : Closed :=\n",
+          "  lam (lam ((ren Empty.elim r) ·ₗ var (some none)))\n"
+        ]
+      ],
+      [
+        26,
+        30,
+        [
+          "def NoOmega {A : Type} (m : T A) : Prop := ¬ Part omega m\n"
+        ]
+      ],
+      [
+        31,
+        37,
+        [
+          "theorem noOmega_var {A : Type} (x : A) : NoOmega (var x) := by\n",
+          "  intro h\n",
+          "  cases h\n"
+        ]
+      ],
+      [
+        38,
+        46,
+        [
+          "theorem noOmega_ren {A B : Type} {m : T A} (h : NoOmega m) (f : A → B) :\n",
+          "    NoOmega (ren f m) := by\n",
+          "  intro q\n",
+          "  obtain ⟨_,rfl,u⟩ := h\n",
+          "  exact h (by exact u)\n"
+        ]
+      ],
+      [
+        47,
+        50,
+        [
+          "theorem noOmega_sub {A B : Type} {m : T A} {s : A → T B}\n",
+          "    (hm : NoOmega m) (hs : ∀ x, NoOmega (s x)) :\n",
+          "    NoOmega (sub s m) := by\n",
+          "  intro q\n",
+          "  induction m generalizing B with\n",
+          "  | var x => exact hs x q\n",
+          "  | app l r ihl ihr =>\n",
+          "    cases q with\n",
+          "    | here => exact hm (by exact .here)\n",
+          "    | left q => exact ihl (by intro z; exact hm (.left z)) q\n",
+          "    | right q => exact ihr (by intro z; exact hm (.right z)) q\n",
+          "    | under q => exact hm (.under q)\n",
+          "  | lam body ih =>\n",
+          "    cases q with\n",
+          "    | here => exact hm (.here)\n",
+          "    | left q => exact hm (.left q)\n",
+          "    | right q => exact hm (.right q)\n",
+          "    | under q =>\n",
+          "      apply ih\n",
+          "      · intro z\n",
+          "        cases z with\n",
+          "        | none => exact noOmega_var _\n",
+          "        | some x =>\n",
+          "          exact noOmega_ren (hs x) some q\n"
+        ]
+      ],
+      [
+        51,
+        52,
+        [
+          "theorem noOmega_par {A : Type} {m n : T A} (hm : NoOmega m) (p : Par m n) :\n",
+          "    NoOmega n := by\n",
+          "  induction p with\n",
+          "  | var => exact hm\n",
+          "  | app l r ihl ihr =>\n",
+          "    intro q\n",
+          "    cases q with\n",
+          "    | here => exact hm (.here)\n",
+          "    | left q => exact ihl (by intro z; exact hm (.left z)) q\n",
+          "    | right q => exact ihr (by intro z; exact hm (.right z)) q\n",
+          "    | under q => exact hm (.under q)\n",
+          "  | lam p ih =>\n",
+          "    intro q\n",
+          "    cases q with\n",
+          "    | here => exact hm (.here)\n",
+          "    | left q => exact hm (.left q)\n",
+          "    | right q => exact hm (.right q)\n",
+          "    | under q => exact ih (by intro z; exact hm (.under z)) q\n",
+          "  | root l r ihl ihr =>\n",
+          "    intro q\n",
+          "    have hb : NoOmega (lam (by exact _)) := by\n",
+          "      intro z\n",
+          "      exact hm (.under z)\n",
+          "    sorry\n"
+        ]
+      ],
+      [
+        53,
+        60,
+        [
+          "theorem noOmega_a : NoOmega a := by\n",
+          "  intro h\n",
+          "  cases h with\n",
+          "  | here => rfl\n",
+          "  | left h => cases h\n",
+          "  | right h => cases h\n",
+          "  | under h => cases h\n"
+        ]
+      ],
+      [
+        61,
+        62,
+        [
+          "theorem a_reduct_noOmega {q : Closed} (h : Red a q) : NoOmega q := by\n",
+          "  induction h with\n",
+          "  | refl => exact noOmega_a\n",
+          "  | step p _ ih => exact ih (noOmega_par (by exact noOmega_a) p)\n",
+          "\n",
+          "end FrontierResearch.CounterexampleResidual\n"
+        ]
+      ]
+    ]
+  ],
+  "Triptower": [
+    "TripFix",
+    [
+      [
+        0,
+        2,
+        []
+      ],
+      [
+        94,
+        190,
+        []
+      ]
+    ]
+  ],
+  "Tripparttest": [
+    "Triptower",
+    [
+      [
+        2,
+        2,
+        [
+          "namespace FrontierResearch.PartTest\n",
+          "open T Factor Generator\n",
+          "def omega : Closed := Factor.omegaTerm\n",
+          "theorem noVar {A : Type} (x : A) : ¬ Part omega (var x) := by\n",
+          "  intro h\n",
+          "  cases h\n"
+        ]
+      ],
+      [
+        3,
+        32,
+        [
+          "theorem noLam {A : Type} {m : T (Option A)} (h : ¬ Part omega m) :\n",
+          "    ¬ Part omega (lam m) := by\n"
+        ]
+      ],
+      [
+        34,
+        45,
+        [
+          "  | under q => exact h q\n"
+        ]
+      ],
+      [
+        46,
+        68,
+        [
+          "theorem noApp {A : Type} {m n : T A} (hm : ¬ Part omega m) (hn : ¬ Part omega n) :\n",
+          "    ¬ Part omega (T.app m n) := by\n",
+          "  intro q\n",
+          "  cases q with\n",
+          "  | here =>\n",
+          "    exact hm (by exact Part.here)\n",
+          "  | left q => exact hm q\n",
+          "  | right q => exact hn q\n"
+        ]
+      ],
+      [
+        69,
+        92,
+        [
+          "end FrontierResearch.PartTest\n"
+        ]
+      ]
+    ]
+  ],
+  "TripcounterexampleTheta": [
+    "Triptower",
+    [
+      [
+        0,
+        1,
+        []
+      ],
+      [
+        3,
+        5,
+        [
+          "namespace FrontierResearch.CounterexampleTheta\n",
+          "\n",
+          "open T\n"
+        ]
+      ],
+      [
+        7,
+        8,
+        [
+          "def cin (m : Closed) {A : Type} : T A := ren Empty.elim m\n"
+        ]
+      ],
+      [
+        9,
+        12,
+        [
+          "/- Curry's one-argument absorber. -/\n",
+          "def d : Closed := lam (lam (var (some none) ·ₗ var (some none)))\n",
+          "def a : Closed := d ·ₗ d\n",
+          "def a1 : Closed := lam (cin a : T (Option Empty))\n"
+        ]
+      ],
+      [
+        13,
+        15,
+        [
+          "theorem a_head : Beta a a1 := by\n",
+          "  unfold a a1 d cin\n",
+          "  apply Beta.trans Beta.root\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        16,
+        19,
+        [
+          "theorem a_absorbs (u : Closed) : Beta (a ·ₗ u) a := by\n",
+          "  have h : Beta (a ·ₗ u) (a1 ·ₗ u) := Beta.app a_head .refl\n",
+          "  exact h.trans (Beta.root.trans (by exact .refl))\n"
+        ]
+      ],
+      [
+        20,
+        30,
+        [
+          "/- Turing's one-argument absorber. -/\n",
+          "def k : Closed := lam (lam (var (some none)))\n",
+          "def q : Closed :=\n",
+          "  lam (lam (var none ·ₗ (var (some none) ·ₗ var (some none) ·ₗ var none)))\n",
+          "def theta : Closed := q ·ₗ q\n",
+          "def b : Closed := theta ·ₗ k\n",
+          "def b1 : Closed := lam (ren some b)\n"
+        ]
+      ],
+      [
+        31,
+        45,
+        [
+          "theorem theta_head :\n",
+          "    Beta theta (lam (var none ·ₗ (ren some theta ·ₗ var none))) := by\n",
+          "  unfold theta q\n",
+          "  apply Beta.trans Beta.root\n",
+          "  exact .refl\n"
+        ]
+      ],
+      [
+        46,
+        68,
+        [
+          "theorem b_head : Beta b (k ·ₗ b) := by\n",
+          "  have h : Beta (theta ·ₗ k)\n",
+          "      ((lam (var none ·ₗ (ren some theta ·ₗ var none))) ·ₗ k) :=\n",
+          "    Beta.app theta_head .refl\n",
+          "  exact h.trans Beta.root\n"
+        ]
+      ],
+      [
+        69,
+        73,
+        [
+          "theorem b_lambda : Beta b b1 := by\n",
+          "  exact b_head.trans (Beta.root.trans (by exact .refl))\n"
+        ]
+      ],
+      [
+        74,
+        76,
+        [
+          "theorem b_absorbs (u : Closed) : Beta (b ·ₗ u) b := by\n",
+          "  have h : Beta (b ·ₗ u) (b1 ·ₗ u) := Beta.app b_lambda .refl\n",
+          "  exact h.trans (Beta.root.trans (by exact .refl))\n"
+        ]
+      ],
+      [
+        77,
+        92,
+        [
+          "end FrontierResearch.CounterexampleTheta\n"
+        ]
+      ]
+    ]
+  ],
+  "TripRoot": [
+    "TripRootVerified",
+    [
+      [
+        7,
+        8,
+        [
+          "namespace FrontierResearch.WaitLiftRootCheck\n"
+        ]
+      ],
+      [
+        9,
+        13,
+        [
+          "open T Factor BohmSeed Generator\n",
+          "open FrontierResearch.OpenLabels.Wait\n"
+        ]
+      ],
+      [
+        16,
+        17,
+        [
+          "/- A constant operator fixes its returned zero, but is not the identity. -/\n",
+          "theorem const_fixes (q : Closed) : Fixed (const q) q := by\n",
+          "  exact constApply q q\n",
+          "\n",
+          "theorem const_not_ident_of_zero {q : Closed} (hq : Zero q) :\n",
+          "    ¬ Beta (const q) ident := by\n",
+          "  intro e\n",
+          "  have eapp : Beta (const q ·ₗ ident) (ident ·ₗ ident) :=\n",
+          "    Beta.app e .refl\n",
+          "  have left : Beta (const q ·ₗ ident) q := constApply q ident\n",
+          "  have right : Beta (ident ·ₗ ident) ident := identFixed ident\n",
+          "  have qid : Beta q ident := left.symm.trans (eapp.trans right)\n",
+          "  obtain ⟨z, l, r⟩ := churchRosser.mp qid\n",
+          "  have zident : z = ident := Rigid.eq (normalRigid (m := ident) rfl) r\n",
+          "  rw [zident] at l\n",
+          "  exact hq (var none) l\n",
+          "\n",
+          "/- The proposed one-anchor implication fails for any available closed zero. -/\n",
+          "theorem one_anchor_does_not_decide {q : Closed} (hq : Zero q) :\n",
+          "    Fixed (const q) q ∧ ¬ Beta (const q) ident :=\n",
+          "  ⟨const_fixes q, const_not_ident_of_zero hq⟩\n",
+          "\n",
+          "/- The actual R from the proposed construction has the required zero property. -/\n",
+          "namespace ActualR\n",
+          "\n",
+          "open WeakHead (Head Path)\n",
+          "\n"
+        ]
+      ],
+      [
+        43,
+        44,
+        [
+          "theorem zero (x : Closed) : Zero (loop x) := by\n"
+        ]
+      ],
+      [
+        48,
+        51,
+        [
+          "theorem read {x y : Closed} (q : Beta (loop x) (loop y)) : Beta x y := by\n",
+          "  obtain ⟨_, l, r⟩ := churchRosser.mp q\n",
+          "  obtain ⟨_, _, rfl, _, a⟩ := openLoop l\n",
+          "  obtain ⟨_, _, e, _, b⟩ := openLoop r\n",
+          "  cases e\n",
+          "  exact a.sound.trans b.sound.symm\n"
+        ]
+      ],
+      [
+        52,
+        58,
+        [
+          "theorem actual_one_anchor (x : Closed) :\n",
+          "    Fixed (const (loop x)) (loop x) ∧ ¬ Beta (const (loop x)) ident :=\n",
+          "  one_anchor_does_not_decide (zero x)\n"
+        ]
+      ],
+      [
+        59,
+        64,
+        [
+          "end ActualR\n"
+        ]
+      ],
+      [
+        65,
+        89,
+        [
+          "end FrontierResearch.WaitLiftRootCheck\n"
+        ]
+      ]
+    ]
+  ]
+}

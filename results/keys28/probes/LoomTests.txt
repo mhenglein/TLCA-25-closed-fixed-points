@@ -1,0 +1,67 @@
+'FrontierResearch.K28.liftComparison' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.apart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.pendingBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.argApart' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Ink.pulls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Edit.mates' depends on axioms: [propext]
+'FrontierResearch.K28.Passage.trees' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.seeList' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Passage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.inspect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.fieldAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.guardedExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.exactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.infiniteLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.uniqueH' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Installed.localInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Installed.returnsExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.installed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.existsReader' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Loom.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Loom.mainResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Rotor.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.K28.Make.firstOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.baseOp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.atOp' depends on axioms: [propext, Quot.sound]
+<stdin>:1856:31: error: Application type mismatch: The argument
+  memory (selfRun a)
+has type
+  T Empty
+of sort `Type 1` but is expected to have type
+  D
+of sort `Type` in the application
+  pick r (memory (selfRun a))
+<stdin>:1859:27: error: Type mismatch
+  memory (selfRun a)
+has type
+  T Empty
+of sort `Type 1` but is expected to have type
+  D
+of sort `Type`
+<stdin>:1860:29: error: Application type mismatch: The argument
+  output a (trial a m)
+has type
+  D
+of sort `Type` but is expected to have type
+  Closed
+of sort `Type 1` in the application
+  Joint (rows (selfRun a)) (output a (trial a m))
+<stdin>:1880:14: error: Application type mismatch: The argument
+  output a (trial a (EnumData.decode (EnumData.word k)))
+has type
+  D
+of sort `Type` but is expected to have type
+  T ?m.3
+of sort `Type 1` in the application
+  Beta (output a (trial a (EnumData.decode (EnumData.word k))))
+'FrontierResearch.K28.Make.trialsBuild' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.examIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.K28.Make.hits' depends on axioms: [propext, sorryAx, Quot.sound]

@@ -1,0 +1,31 @@
+'FrontierResearch.CrossSeed.solves' depends on axioms: [propext, Quot.sound]
+<stdin>:98:20: error: don't know how to synthesize implicit argument `n`
+  @normalRigid Empty (arm k i) (normArm k i) ?m.125
+context:
+k : Closed
+i : Nat
+z : OpenLabels.Wait.Zero k
+step : WeakHead.Head (value k i) (op k i ·ₗ value k i)
+p✝ q✝ : T Empty
+a : WeakHead.Below (arm k i) p✝
+b : Red (arm k i) q✝
+p : Red (value k i) (p✝ ·ₗ q✝)
+⊢ T Empty
+<stdin>:98:11: error: failed to infer `have` declaration type
+<stdin>:115:12: error: Function expected at
+  compare ?m.321 ?m.322
+but this term has type
+  Ordering
+
+Note: Expected a function because this term is being applied to the argument
+  f
+<stdin>:115:22: error: Application type mismatch: The argument
+  e
+has type
+  Red (value k i) w
+of sort `Prop` but is expected to have type
+  ?m.319
+of sort `Type ?u.25` in the application
+  compare ?m.321 e
+<stdin>:116:0: error: unused `termination_by`, function is not recursive
+'FrontierResearch.CrossSeed.inject' depends on axioms: [propext, sorryAx, Quot.sound]

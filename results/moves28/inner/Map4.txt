@@ -1,0 +1,3 @@
+'FrontierResearch.W31.SyntaxMap4.omegaLiftInert' does not depend on any axioms
+'FrontierResearch.W31.SyntaxMap4.shellNotIdent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.W31.SyntaxMap4.pointOutside' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,7 @@
+'AtCommand.down' depends on axioms: [propext, Quot.sound]
+'AtCommand.onto' depends on axioms: [propext, Quot.sound]
+'AtCommand.one' depends on axioms: [propext, Quot.sound]
+'AtCommand.joint' depends on axioms: [propext, Quot.sound]
+'AtCommand.existsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtCommand.many' depends on axioms: [propext, Classical.choice, Quot.sound]

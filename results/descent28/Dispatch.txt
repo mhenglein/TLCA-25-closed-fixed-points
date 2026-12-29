@@ -1,0 +1,2 @@
+'S28Dispatch.compareSuccessful' depends on axioms: [propext, Quot.sound]
+'S28Dispatch.failureWait' does not depend on any axioms

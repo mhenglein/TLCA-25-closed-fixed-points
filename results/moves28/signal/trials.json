@@ -1,0 +1,125 @@
+{
+  "Third10": [
+    "Third11",
+    [
+      [
+        5782,
+        5783,
+        [
+          "decreasing_by trace_state; simp_all only [bsize,bsizeRen]; omega\n"
+        ]
+      ],
+      [
+        5809,
+        5839,
+        []
+      ]
+    ]
+  ],
+  "Third9": [
+    "Third10",
+    [
+      [
+        5773,
+        5774,
+        [
+          "      have d := normalRigid (baseNormal t)\n"
+        ]
+      ],
+      [
+        5782,
+        5783,
+        [
+          "decreasing_by simp only [bsize,bsizeRen]; omega\n"
+        ]
+      ]
+    ]
+  ],
+  "Third8": [
+    "Third9",
+    [
+      [
+        5740,
+        5809,
+        []
+      ]
+    ]
+  ],
+  "Third7": [
+    "Third8",
+    [
+      [
+        5668,
+        5740,
+        []
+      ]
+    ]
+  ],
+  "Third6": [
+    "Third7",
+    [
+      [
+        5596,
+        5597,
+        [
+          "  cases (normalRigid k).eq r\n"
+        ]
+      ],
+      [
+        5622,
+        5668,
+        []
+      ]
+    ]
+  ],
+  "Third5": [
+    "Third6",
+    [
+      [
+        5562,
+        5622,
+        []
+      ]
+    ]
+  ],
+  "Third4": [
+    "Third5",
+    [
+      [
+        5434,
+        5562,
+        []
+      ]
+    ]
+  ],
+  "Third3": [
+    "Third4",
+    [
+      [
+        5367,
+        5434,
+        []
+      ]
+    ]
+  ],
+  "Third2": [
+    "Third3",
+    [
+      [
+        5303,
+        5367,
+        []
+      ]
+    ]
+  ],
+  "Third1": [
+    "Third2",
+    [
+      [
+        5241,
+        5303,
+        []
+      ]
+    ]
+  ]
+}

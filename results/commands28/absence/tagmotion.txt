@@ -1,0 +1,4 @@
+PASS administrative prefix lands back at the original call
+PASS two nested expansions have one full parallel development
+PASS 9 tags, 89 descendant pairs, 72 unequal pairs
+PASS 267 first-step sets and decoder paths, 20 to 36 double-binder contractions

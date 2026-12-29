@@ -1,0 +1,2 @@
+<stdin>:24:2: error(lean.unknownIdentifier): Unknown identifier `subRed`
+'FrontierResearch.P28Action.expose' depends on axioms: [propext, sorryAx, Quot.sound]

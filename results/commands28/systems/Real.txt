@@ -1,0 +1,5 @@
+'J28.rowsOfSeparator' depends on axioms: [propext, Quot.sound]
+'J28.equalRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28.noBoolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J28.dispatchClosed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+<stdin>:26:14: error: Tactic `rfl` failed: The left-hand side
+  up (up (plug M)) (Option.map some none)
+is not definitionally equal to the right-hand side
+  ren some (up (plug M) none)
+
+case none
+z : T (Option (Option Empty))
+M : Closed
+⊢ up (up (plug M)) (Option.map some none) = ren some (up (plug M) none)
+<stdin>:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun x => up (up (plug M)) (Option.map some x)
+in the target expression
+  sub (fun x => up (up (plug M)) (some x)) z = sub (fun x => ren some (up (plug M) x)) z
+
+z : T (Option (Option Empty))
+M : Closed
+e : (fun x => up (up (plug M)) (Option.map some x)) = fun x => ren some (up (plug M) x)
+⊢ sub (fun x => up (up (plug M)) (some x)) z = sub (fun x => ren some (up (plug M) x)) z
+<stdin>:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sub ?s (ren ?r ?m)
+in the target expression
+  sub (plug M) (ren some (body c)).lam.lam = (ren some (item c 0 M)).lam.lam
+
+c : Data
+M : Closed
+⊢ sub (plug M) (ren some (body c)).lam.lam = (ren some (item c 0 M)).lam.lam

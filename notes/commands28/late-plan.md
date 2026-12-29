@@ -1,0 +1,14 @@
+# Can a finite initial segment supply every difficult endpoint?
+
+28 December 2026 · [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8155044644) · [Finite cover](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8155353832) · [Spelling test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8155534617) · [Indices](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8155682440) · [Findings](late.md)
+
+Start from [the single-tag theorem](absence.md) at 6b26b131d9a5691b5e32f4a1de611b71e79f39bc. Work with either actual C021 head, all closed tags, and the specified semantic gate. Suppose the total fixed count is finite. Must a difficult fixed endpoint occur past any bound, with either a fixed tag or the tag allowed to change?
+
+## First tests and pivots
+
+1. A fixed endpoint whose free descendants all remain hard might just be one term. Test the assumption that such endpoints must give later addresses. Also test a change to the list starting at a later index. In the actual implication the classifier and the tag gate must remain the same. A bound on a different walk would need a transfer.
+2. With the tag allowed to change, take the negation. A finite list now supplies every tag. Pigeonhole alone will fail on two disjoint sets of tags. Examine whether each selected redex has a searchable specialization test even with arbitrarily many enclosing binders. Try to avoid a whole finite prefix by one closed map. The target is a quantifier restriction that rules out finite explanations distributed over proper sets.
+3. Is the resulting single universal step impossible in a real fixedness diagram? Place an administrative expansion under permanent binders. The first falsifier for the proposed example is a join which can ignore the expanded marker. Check the first stage even when its head is pending. A hard spelling with no route from a raw endpoint is insufficient.
+4. Force a forward reduction from an actual raw spelling. Change the data to put a clean marker at level zero and on every right. Try assigning an arbitrary infinite computable set of positive levels to expanded markers. Demand a proof for every fixed class, exact printed syntax, no false hard tags on the remaining rows and a route to actual closed program text.
+
+Stop at a result, a concrete obstruction or five unresolved probes at the same premise. Preserve the failed arguments alongside the alternatives. Count the implications for literal endpoints separately from the total number of classes. The [T3 multiplicity result](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8155453252) deals with whole literal copies on another operator. Its negative result does not transfer to potential simultaneous specialization under open names.
