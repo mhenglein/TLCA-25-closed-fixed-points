@@ -1,0 +1,62 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.infinitely' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.exactInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.innerList' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:914:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  bsize (fan ?n ?a)
+in the target expression
+  bsize (fan n (var none)).lam = 3 + 5 * n
+
+n : Nat
+⊢ bsize (fan n (var none)).lam = 3 + 5 * n
+<stdin>:929:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  3 + n * 5 + 5
+in the target expression
+  3 + n * (3 + 5 * n + 3 + 2) = 3 + 8 * n + 5 * n * n
+
+n : Nat
+hnn5 : n * (n * 5) = 5 * n * n
+hinner : 3 + n * 5 + 5 = n * 5 + 8
+⊢ 3 + n * (3 + 5 * n + 3 + 2) = 3 + 8 * n + 5 * n * n
+<stdin>:954:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  n * (n * 10)
+in the target expression
+  3 + (n * 12 + n * (10 * n)) = 3 + 12 * n + 10 * n * n
+
+n : Nat
+hnn10 : n * (n * 10) = 10 * n * n
+hinner : 7 + 10 * n + 5 = 12 + 10 * n
+⊢ 3 + (n * 12 + n * (10 * n)) = 3 + 12 * n + 10 * n * n
+<stdin>:987:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  n * (n * (n * 5))
+in the target expression
+  3 + (n * (8 * n) + n * (5 * n * n) + n * 8) = 3 + 8 * n + 8 * n * n + 5 * n * n * n
+
+n : Nat
+hnn5 : n * (n * 5) = 5 * n * n
+h5n : n * (5 * n) = 5 * n * n
+hn8 : n * 8 = 8 * n
+hinner : 3 + 8 * n + 5 * n * n + 5 = 8 * n + 5 * n * n + 8
+hnnn5 : n * (n * (n * 5)) = 5 * n * n * n
+hnn8 : n * (8 * n) = 8 * n * n
+⊢ 3 + (n * (8 * n) + n * (5 * n * n) + n * 8) = 3 + 8 * n + 8 * n * n + 5 * n * n * n
