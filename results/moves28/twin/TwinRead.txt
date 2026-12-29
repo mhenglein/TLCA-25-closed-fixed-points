@@ -1,0 +1,364 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.infinitely' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.exactInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.innerList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.CurryRow.criterion' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.pullAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.currOk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.currWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.common' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.uniqueRow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.selected' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.intersection' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.mainPin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.picks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.choiceCongr' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.clearEndpoint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.pairNeI' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.peelLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.pieces' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.halfRead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.deepHalf' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.split' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.away' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.different' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.courierAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.couriers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.many' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.CurryRow.selectors' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.Keep.liftRed' depends on axioms: [propext]
+'FrontierResearch.Cloak.liftOne' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.liftPacket' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.signalSwap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.blocked' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.opens' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.streamStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.beginStream' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.isTall' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.mustPass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.noEarly' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.noSpread' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.checkRun' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.anchorChoice' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.anchorFixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.witnessFixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.stopId' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.pieces' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.earlyOnly' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.mixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.clearEndpoint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.peelLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.readRows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.compareLate' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.denyEarly' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.compareResidual' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.split' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.uniqueTag' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.away' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.different' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.courierAt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.couriers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.many' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cloak.every' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Can.move' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Possible.back' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Clash.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.disjoint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Paint.subst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.Paint.lift' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.unOne' does not depend on any axioms
+'FrontierResearch.Twin.Paint.trace' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.liftHead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.nextCall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.fromStream' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.fully' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.subjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.shadeLive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.shadePaint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.leftOff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.rawFixed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.cuts' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Twin.sameLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.exactFibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.nonAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.mustCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Twin.otherwiseInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem FrontierResearch.Twin.mustCollapse : ∀ {z h : FrontierResearch.Closed},
+  FrontierResearch.CurryRow.Chooses h →
+    Not (FrontierResearch.Infinite (FrontierResearch.CurryRow.sel h z)) →
+      ∀ (x : FrontierResearch.Closed), @FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z :=
+fun {z h} d e x =>
+  @Exists.casesOn.{2} FrontierResearch.Closed
+    (fun z_1 => FrontierResearch.Flexible.OnlyOneAt (FrontierResearch.CurryRow.sel h z) z_1)
+    (fun x_1 => @FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z)
+    (@FrontierResearch.Flexible.finite (FrontierResearch.CurryRow.sel h z) e) fun k c =>
+    have b := fun x y =>
+      @FrontierResearch.Beta.trans Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+        (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k)
+        (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) y)
+        (@FrontierResearch.Beta.symm Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k)
+          (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+          (c (FrontierResearch.Twin.supplier h z) x
+            (@And.left
+              (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k))
+              (And
+                (Iff
+                  (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k)
+                    (@FrontierResearch.FreshLink.fresh Empty z))
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z k) z))
+                (Iff
+                  (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k)
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty)))
+                  (Or (@FrontierResearch.Beta Empty k (@FrontierResearch.Factor.I Empty))
+                    (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z k) z)
+                      (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                        z)))))
+              (@FrontierResearch.Twin.kernel h d z k (@FrontierResearch.Factor.I Empty)))
+            (@And.left
+              (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x))
+              (And
+                (Iff
+                  (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+                    (@FrontierResearch.FreshLink.fresh Empty z))
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z))
+                (Iff
+                  (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty)))
+                  (Or (@FrontierResearch.Beta Empty x (@FrontierResearch.Factor.I Empty))
+                    (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z)
+                      (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                        z)))))
+              (@FrontierResearch.Twin.kernel h d z x (@FrontierResearch.Factor.I Empty)))))
+        (c (FrontierResearch.Twin.supplier h z) y
+          (@And.left
+            (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+              (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k))
+            (And
+              (Iff
+                (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k)
+                  (@FrontierResearch.FreshLink.fresh Empty z))
+                (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z k) z))
+              (Iff
+                (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) k)
+                  (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                    (@FrontierResearch.Factor.I Empty)))
+                (Or (@FrontierResearch.Beta Empty k (@FrontierResearch.Factor.I Empty))
+                  (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z k) z)
+                    (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                      z)))))
+            (@FrontierResearch.Twin.kernel h d z k (@FrontierResearch.Factor.I Empty)))
+          (@And.left
+            (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+              (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) y))
+            (And
+              (Iff
+                (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) y)
+                  (@FrontierResearch.FreshLink.fresh Empty z))
+                (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z y) z))
+              (Iff
+                (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) y)
+                  (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                    (@FrontierResearch.Factor.I Empty)))
+                (Or (@FrontierResearch.Beta Empty y (@FrontierResearch.Factor.I Empty))
+                  (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z y) z)
+                    (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                      z)))))
+            (@FrontierResearch.Twin.kernel h d z y (@FrontierResearch.Factor.I Empty))));
+    have f :=
+      @Or.casesOn
+        (@FrontierResearch.Beta Empty (@FrontierResearch.Factor.I Empty) (@FrontierResearch.FreshLink.o Empty))
+        (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+          (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.FreshLink.o Empty)) z))
+        (fun x => @FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+        (@Iff.mp
+          (@FrontierResearch.Beta Empty
+            (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+            (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.FreshLink.o Empty)))
+          (Or (@FrontierResearch.Beta Empty (@FrontierResearch.Factor.I Empty) (@FrontierResearch.FreshLink.o Empty))
+            (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+              (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.FreshLink.o Empty)) z)))
+          (@And.right
+            (Iff
+              (@FrontierResearch.Beta Empty
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+                (@FrontierResearch.FreshLink.fresh Empty z))
+              (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z))
+            (Iff
+              (@FrontierResearch.Beta Empty
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                  (@FrontierResearch.FreshLink.o Empty)))
+              (Or
+                (@FrontierResearch.Beta Empty (@FrontierResearch.Factor.I Empty) (@FrontierResearch.FreshLink.o Empty))
+                (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.FreshLink.o Empty))
+                    z))))
+            (@And.right
+              (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty)))
+              (And
+                (Iff
+                  (@FrontierResearch.Beta Empty
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty))
+                    (@FrontierResearch.FreshLink.fresh Empty z))
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z))
+                (Iff
+                  (@FrontierResearch.Beta Empty
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty))
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.FreshLink.o Empty)))
+                  (Or
+                    (@FrontierResearch.Beta Empty (@FrontierResearch.Factor.I Empty)
+                      (@FrontierResearch.FreshLink.o Empty))
+                    (And
+                      (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                        z)
+                      (@FrontierResearch.Beta Empty
+                        (FrontierResearch.Twin.raw h z (@FrontierResearch.FreshLink.o Empty)) z)))))
+              (@FrontierResearch.Twin.kernel h d z (@FrontierResearch.Factor.I Empty)
+                (@FrontierResearch.FreshLink.o Empty))))
+          (b (@FrontierResearch.Factor.I Empty) (@FrontierResearch.FreshLink.o Empty)))
+        (fun q =>
+          @False.elim.{0}
+            (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+            (FrontierResearch.CurryRow.Iapart q))
+        fun q =>
+        @And.left (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+          (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.FreshLink.o Empty)) z) q;
+    @Iff.mp
+      (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+        (@FrontierResearch.FreshLink.fresh Empty z))
+      (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z)
+      (@And.left
+        (Iff
+          (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+            (@FrontierResearch.FreshLink.fresh Empty z))
+          (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z))
+        (Iff
+          (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+            (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty)))
+          (Or (@FrontierResearch.Beta Empty x (@FrontierResearch.Factor.I Empty))
+            (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z)
+              (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z))))
+        (@And.right
+          (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+            (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x))
+          (And
+            (Iff
+              (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+                (@FrontierResearch.FreshLink.fresh Empty z))
+              (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z))
+            (Iff
+              (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty)))
+              (Or (@FrontierResearch.Beta Empty x (@FrontierResearch.Factor.I Empty))
+                (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z)
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                    z)))))
+          (@FrontierResearch.Twin.kernel h d z x (@FrontierResearch.Factor.I Empty))))
+      (@FrontierResearch.Beta.trans Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+        (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+        (@FrontierResearch.FreshLink.fresh Empty z) (b x (@FrontierResearch.Factor.I Empty))
+        (@Iff.mpr
+          (@FrontierResearch.Beta Empty
+            (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+            (@FrontierResearch.FreshLink.fresh Empty z))
+          (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+          (@And.left
+            (Iff
+              (@FrontierResearch.Beta Empty
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+                (@FrontierResearch.FreshLink.fresh Empty z))
+              (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z))
+            (Iff
+              (@FrontierResearch.Beta Empty
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty))
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty)))
+              (Or (@FrontierResearch.Beta Empty (@FrontierResearch.Factor.I Empty) (@FrontierResearch.Factor.I Empty))
+                (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z)
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z))))
+            (@And.right
+              (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+                (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) (@FrontierResearch.Factor.I Empty)))
+              (And
+                (Iff
+                  (@FrontierResearch.Beta Empty
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty))
+                    (@FrontierResearch.FreshLink.fresh Empty z))
+                  (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty)) z))
+                (Iff
+                  (@FrontierResearch.Beta Empty
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty))
+                    (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z)
+                      (@FrontierResearch.Factor.I Empty)))
+                  (Or
+                    (@FrontierResearch.Beta Empty (@FrontierResearch.Factor.I Empty) (@FrontierResearch.Factor.I Empty))
+                    (And
+                      (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                        z)
+                      (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z (@FrontierResearch.Factor.I Empty))
+                        z)))))
+              (@FrontierResearch.Twin.kernel h d z (@FrontierResearch.Factor.I Empty)
+                (@FrontierResearch.Factor.I Empty))))
+          f))
+theorem FrontierResearch.Twin.otherwiseInfinite : ∀ {z x h : FrontierResearch.Closed},
+  FrontierResearch.CurryRow.Chooses h →
+    Not (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z) →
+      FrontierResearch.Infinite (FrontierResearch.CurryRow.sel h z) :=
+fun {z x h} d j =>
+  @Classical.byContradiction (FrontierResearch.Infinite (FrontierResearch.CurryRow.sel h z)) fun e =>
+    j (@FrontierResearch.Twin.mustCollapse z h d e x)
+FrontierResearch.Flexible.OnlyOneAt (F z : FrontierResearch.Closed) : Prop
+FrontierResearch.Twin.kernel {h : FrontierResearch.Closed} (d : FrontierResearch.CurryRow.Chooses h)
+  (z x y : FrontierResearch.Closed) :
+  And
+    (FrontierResearch.Fixed (FrontierResearch.CurryRow.sel h z)
+      (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x))
+    (And
+      (Iff
+        (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+          (@FrontierResearch.FreshLink.fresh Empty z))
+        (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z))
+      (Iff
+        (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) x)
+          (@FrontierResearch.T.app Empty (FrontierResearch.Twin.supplier h z) y))
+        (Or (@FrontierResearch.Beta Empty x y)
+          (And (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z x) z)
+            (@FrontierResearch.Beta Empty (FrontierResearch.Twin.raw h z y) z)))))
+FrontierResearch.Twin.nonAnchor {z h : FrontierResearch.Closed} (d : FrontierResearch.CurryRow.Chooses h)
+  (u :
+    Not
+      (@FrontierResearch.Beta Empty (@FrontierResearch.T.app Empty h (@FrontierResearch.FreshLink.fresh Empty z)) z)) :
+  FrontierResearch.Infinite (FrontierResearch.CurryRow.sel h z)

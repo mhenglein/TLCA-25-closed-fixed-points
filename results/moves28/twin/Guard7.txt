@@ -1,0 +1,48 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.infinitely' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.exactInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.innerList' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:813:18: error: Dependent elimination failed: Failed to solve equation
+  ren some N✝¹ = ren some N✝
+<stdin>:800:64: error: unsolved goals
+case refl.refl.refl.pending.pending
+z b c x y : Closed
+body : T (Option Empty)
+lb : Red (item (paper z b) 0 x) body
+l : Red (Shell.L (paper z b) x) body.lam
+g : Red (Shell.L (paper z c) y) body.lam
+gb : Red (item (paper z c) 0 y) body
+N : T Empty
+U t : T (Option Empty)
+tl : Travel (paper z b) 0 x (gAt (paper z b) 0) N U
+tail1 : Red U t
+N' : T Empty
+U' : T (Option Empty)
+tr : Travel (paper z c) 0 y (gAt (paper z c) 0) N' U'
+tail2 : Red U' t
+b✝ : T (Option (Option Empty))
+a✝¹ : Red (stage (paper z b) 0 (entry (paper z b) 0) (item (paper z b) (0 + 1) N ·ₗ free)) (ren closeName b✝)
+eq1 eq2 : body = b✝.lam ·ₗ t
+eqvt : b✝.lam ·ₗ t = b✝.lam ·ₗ t
+a✝ : Red (stage (paper z c) 0 (entry (paper z c) 0) (item (paper z c) (0 + 1) N' ·ₗ free)) (ren closeName b✝)
+⊢ True

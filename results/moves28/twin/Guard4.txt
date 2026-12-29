@@ -1,0 +1,63 @@
+'FrontierResearch.FreshLink.twoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.closedTwoListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.sameListLook' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.Loom.pairPrint' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.wrapKernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.kernel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.loopWrap' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.more' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.give' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.atISize' depends on axioms: [propext]
+'FrontierResearch.FreshLink.readAnchor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.mismatch' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.cut' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.rightLiteral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.noFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.reflect' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.witnesses' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.infinitely' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedSeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.exactInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.fixedInner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.FreshLink.innerList' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:804:59: error: Application type mismatch: The argument
+  l
+has type
+  Red (Shell.L (paper z b) x) body.lam
+but is expected to have type
+  Red (stage ?m.115 ?m.116 ?m.117 ?m.118) ?m.119
+in the application
+  stageCases l
+<stdin>:805:63: error: Application type mismatch: The argument
+  g
+has type
+  Red (Stage.item (paper z c) 0 y) body
+but is expected to have type
+  Red (stage ?m.172 ?m.173 ?m.174 ?m.175) ?m.176
+in the application
+  stageCases g
+<stdin>:799:64: error: unsolved goals
+case refl
+z b c x y : Closed
+body : T (Option Empty)
+l✝ : Red (Stage.item (paper z b) 0 x) body
+l : Red (Shell.L (paper z b) x) body.lam
+g✝ : Red (Shell.L (paper z c) y) body.lam
+g : Red (Stage.item (paper z c) 0 y) body
+N : Closed
+U : Body
+v t : T (Option Empty)
+tl : Travel ?m.115 ?m.116 ?m.117 ?m.118 N U
+eq1 : ?m.241 = v ·ₗ t
+view1 : View ?m.115 ?m.116 N v
+tail1 : Red U t
+N' : Closed
+U' : Body
+v' t' : T (Option Empty)
+tr : Travel ?m.172 ?m.173 ?m.174 ?m.175 N' U'
+eq2 : ?m.241 = v' ·ₗ t'
+view2 : View ?m.172 ?m.173 N' v'
+tail2 : Red U' t'
+⊢ True
