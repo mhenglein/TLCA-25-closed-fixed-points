@@ -1,0 +1,13 @@
+PASS 53 records, two reconstructed inputs and both duplicated outputs
+MATCH monoid/slots.py
+MATCH split-copies/adverse.py
+MATCH erasure/tables.py
+MATCH erasure-restoration/adverse.py
+MATCH monoid/Test.lean
+MATCH monoid/Bridge.lean
+MATCH split-copies/Replay.lean
+MATCH tolerance-rows/Test.lean
+MATCH erasure/Test.lean
+EXPECTED FAILURE erasure-restoration/attempt1.lean
+MATCH erasure-restoration/Scope.lean
+MATCH unit-witness/Check.lean
