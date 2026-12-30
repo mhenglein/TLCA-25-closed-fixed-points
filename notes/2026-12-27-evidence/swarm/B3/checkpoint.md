@@ -1,0 +1,3 @@
+# B3 | S26-2040 | attempt 1
+
+Can a cheap initial child crossing two levels in one split and a delayed key proof yield a merger P =β b(K) for the sealed B at p = 9? Verify the pin and hashes, calibrate both literal arms and the index on the p = 8 control, then reconstruct the padded terms, trace the selected occurrence and test the actual encoding, index and gate. Try a K alias and an off-key separately. First falsifier is a legal two-level crossing which still wins the indexed comparison. Remove any premise that a chosen approving certificate is minimal or already proves merger. Require the actual program to reach a shared reduct on both sides, or isolate just the failed lemma. Bounded misses are UNKNOWN. No restriction of the full closed β-fixed set and no η.

@@ -1,0 +1,54 @@
+# Twenty requirements on what the contributing subterms can do
+
+H27-0524 · 27 December 2026. A local theorem for ordinary lambda terms, then a conditional refinement of the [positive cycle](../../20261227-0324/central/graph.md), [seventeen windows](../../20261227-0324/central/phase.md) and [common depth](../../20261227-0423/central/depths.md). No assumption about a canonical output address. No alteration to the gate. This is a different use of the same shift of attention from a nested trace to the term at the source. It does not equate any node of the walk with either direct host from [the diagonal](direct.md).
+
+## Local theorem
+
+Label the nodes of any finite lambda term by distinct integers and carry the ordered words through an arbitrary finite beta reduction, with lifts and substitutions as in padded-minimum §3. Choose an original site z and take its subterm s. Treat variables bound only outside it as free. A route is read from the outside of a final word in towards z, one R or A for each result or argument bracket enclosing z. If at **any** later node any route to z ends in A followed by k copies of R, there is a simultaneous capture-free closing substitution σ and a list of exactly k closed arguments such that
+
+    sσ a₁ … aₖ →* λv.m       with v occurring free in m.
+
+k=0 includes the empty argument list. This requires actual forward reduction to one abstraction which uses its variable, even if some later work could erase the use. It gives no uniform σ or arguments across sites, routes or different values of k. This imposes semantic conditions even at positions admitted by the earlier test on closed zero ancestors. For instance λx.Ω x passes k=0. After its first supply the zero operator blocks every further arity. I passes all k by supplying copies of I. A closed zero itself passes none. A lambda whose binder is never used need not satisfy this at k=0 even though it has a lambda head.
+
+Proof. Call a path to a term a shot of length k if it consists of k successive calls interspersed with the Trace operations of [direct](direct.md). Begin with s. A call requires reaching an actual lambda and using it as operator of one beta step. For each node t in the current term maintain two invariants.
+
+1. An occurrence under exactly k outer result brackets and nothing else gives a shot of length k to t.
+2. An occurrence ending in A then k result brackets gives a shot of length k to an abstraction whose binder is used.
+
+Initially only the empty route at z requires a witness. Lifting, prefixing, and substitutions at external variables extend the current shot. At a replaced variable the prefixes of that variable and of the lifted operand both reach the new root, and the interiors of the inserted operand carry their own witnesses. In a contraction, old application routes extend by an internal beta. A new R enclosing an all-R route on the immediate operator is exactly one more call. The innermost A of a new required pattern is an actual insertion of the operand at an occurrence of the variable, certifying use. Formally the substitution induction requires the new A assertion only if the body contains that variable at the current depth. An already enclosed A keeps its earlier witness. These cases prove both assertions by induction under arbitrary contexts.
+
+Choose any closed interpretation at the witnessed lambda. Proceed backwards through the shot. Each Trace can be closed by changing the earlier environment, each call adds exactly one closed argument in the current environment. Reduction of the accumulated operator lifts through its applications. An actual use of the innermost binder of the final lambda survives because interpreting an external index under a lambda shifts it past the new variable. The Lean conclusion uses the existing project's Red on T Empty and checks the occurrence as hit none on the body using Option binders. This is a statement about one actual assigned subterm on a beta reduction, without a grid hypothesis.
+
+[Arity.lean](../../../lean/hourly/20261227-0524/central/Arity.md) checks both inductive invariants, the interpretation of shots and the margins. [Meaning.lean](../../../lean/hourly/20261227-0524/central/Meaning.md) composes them into Supply.exposed. Its Tracked initial premise holds by unique numbering, with Trace.refl at the distinguished subterm and the implication vacuous elsewhere. Flat means that no initial wrap contains z. Its occurrence premise is the negation of universal absence. See also the simpler [Firing.lean](../../../lean/hourly/20261227-0524/central/Firing.md) where any occurrence under a bracket implies a closed instance with a lambda reduct.
+
+## Restricting the graph at each phase
+
+Use the H27-0423 premises throughout. Keep the same common depth, B=2^floor(n/2), b=floor(i/2), W=2nB and Nmax=2n³. At a qualifying fresh U position we now require the above closed-instance test for k determined by the phase of the **beginning** of the alpha suffix. The test is semantic. For safe exclusions remove only options proved impossible. In particular do not treat termination of a finite search as a decision procedure.
+
+Repeat the exact finite walk with its stopping threshold raised from p+q+1 to p+q+8, continuing only when the full length exceeds the latter. At each step the prefix f before the alpha suffix a has length > q+8. It contains the initial R and then the beginning of a periodic stream on X=ARRRRRAA, Y=ARRARRAA. Since both words end in A and contain at most five consecutive R, f ends in A followed by k result brackets, with k determined by the offset of the next letter in this stream. The factorization in Reset.actualStep gives Via on the very word obtained by the fresh horizontal script from U (and also on its directly extended final field word). That actual reduction satisfies Supply.exposed. No unrestricted spelling of a beta-equivalent print is substituted here. All responses on the other labeling remain available. Thus each step uses a qualifying site at this phase. Moreover any direct original x letter in either labeling of such a site must also satisfy the same condition by concatenating its direct route with f in the corresponding x script.
+
+The old depth deletion and potential proof is unchanged except for the threshold. In detail the lower bound on total walk weight is now at least 8(b−W)−p−q−8 since a*≥j+b−W and there are at most j−1 steps. This exceeds Nmax+nB(Nmax+p) by RepeatExit.spineAllowance for n≥47 and the unchanged record bounds. So for any period of m≤n blocks and any policy the phase-restricted graph must have a positive cycle. Choose frequent sites as before, deleting at most nB visits on the walk. All earlier hypotheses about the simultaneous common depth and actual retention remain necessary. Frequency here is on the physical site. We do not need occurrences at every additional depth to meet the same phase.
+
+## Twenty different pairs at p=9
+
+Choose a longest matching beta response at each phase. In the previous rounded argument take any residue s modulo eight. A gain of more than eight on the rounded length requires a step consuming nine and replacing zero, with the remaining stream length congruent to s modulo eight. Each gain contributes at most eight units of surplus. Including the possible loss of seven in rounding and using at most j−1 edges, the number of such steps is at least floor((8(b−W)−9−q−8)/8)>nB. See Supply.windowRoom. Consequently a frequent site z must realize the nine-letter alpha window starting at that offset, have **no** top-level beta bracket of its first kind, and meet the closing test at the indicated argument length k. Call that a qualifying pair (window,k).
+
+* For each of X and Y repeated separately, all eight offsets are forced. For offsets 0 through 7 the counts are X = 0,0,1,2,3,4,5,0 and Y = 0,0,1,2,0,1,2,0.
+* For XY repeated the residue can start in either half. At each of the following four offsets at least one entry of the row is forced.
+
+| Offset | XY | YX |
+|---|---|---|
+|3|RRRAAARRA, 2|ARRAAARRR, 2|
+|4|RRAAARRAR, 3|RRAAARRRR, 0|
+|5|RAAARRARR, 4|RAAARRRRR, 1|
+|6|AAARRARRA, 5|AAARRRRRA, 2|
+
+Those eight entries are distinct from each other and from the sixteen pure entries. The old test looking only at strings saw a new demand just at offset 3. Checking the first conjecture that only this row was new **failed** in [the first enumeration](../../../../../results/dec27/hourly/20261227-0524/central/observations.md#out-15). The next three offsets repeat pure strings but with the other argument length. This raises the requirement to at least twenty distinct pairs out of twenty-four. [Windows.lean](../../../lean/hourly/20261227-0524/central/Windows.md) checks distinctness for all choices and the count under these obligations. [arity.py](../../../../../experiments/dec27/hourly/20261227-0524/central/arity.py) independently enumerates the offsets and directly counts the preceding R run on all periodic streams of one through eight blocks. No inference of twenty different sites, twenty trials, a new bound on p, or a contradiction follows.
+
+## What this leaves
+
+This gives roles, not an exclusion of all terms. A rich subterm can accept several arities. The previous delayed example's seed is on the left B binder inside the closed P, not on the zero root, so a simple zero-root test alone cannot dismiss that seed. No general equivalence of the long-walk sites and the newly identified direct hosts has been established. A useful next test is to force or refute simultaneous constraints from both labelings and the same closed terms in a single projected application. Avoid a further recount of untyped phases.
+
+## Audit of the new cutoff
+
+Following [the audit](../directcheck/arity.md), use a **new run** of the walk at p+q+8. The earlier threshold is used only in one-step lemmas requiring a weaker lower bound. [Cut.lean](../../../lean/hourly/20261227-0524/central/Cut.md) checks this restriction, the contradiction for Run at the new cut, Nine.frequency8 and Nine.compulsory at cut 9+q+8, and both offset possibilities for every hit. No appeal to a completed walk with a different cut. For a fixed s, use the longest matching response policy. At a hit take f from Reset.actualStep on that very step. Since the response is empty, the new length is |f|. Nine.offsets gives (|f|−1) mod 8 = s and (|f|−1) mod 16 equal to s or s+8. At most nB visits are exceptional in the whole run, while there are more than nB hits at that s. Therefore at least one such hit is from the retained sites. Repeat the argument separately for each residue s=3,4,5,6 in the XY run. The two possible offsets force exactly the corresponding row of the table, independently of all other choices. This step uses all four residues, not the single disjunction established in the earlier seventeen-string test.

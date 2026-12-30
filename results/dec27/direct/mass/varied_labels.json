@@ -1,0 +1,380 @@
+{
+  "none": {
+    "sites": [],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 9
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 19
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 88
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 177
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 720
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1441
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 5776
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 11553
+        }
+      }
+    ]
+  },
+  "B0:010011010001": {
+    "sites": [
+      "010011010001"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 10
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 21
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 96
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 193
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 784
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1569
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 6288
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 12577
+        }
+      }
+    ]
+  },
+  "B1:0100110110": {
+    "sites": [
+      "0100110110"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 9
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 19
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 88
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 177
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 720
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1441
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 5776
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 11553
+        }
+      }
+    ]
+  },
+  "B2:0100110111": {
+    "sites": [
+      "0100110111"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 9
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 19
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 88
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 177
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 720
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1441
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 5776
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 11553
+        }
+      }
+    ]
+  },
+  "B3:10": {
+    "sites": [
+      "10"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 9
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 19
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 88
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 177
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 720
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1441
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 5776
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 11553
+        }
+      }
+    ]
+  },
+  "B4:11": {
+    "sites": [
+      "11"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 9
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 19
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 88
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 177
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 720
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1441
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 5776
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 11553
+        }
+      }
+    ]
+  },
+  "all": {
+    "sites": [
+      "010011010001",
+      "0100110110",
+      "0100110111",
+      "10",
+      "11"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 19,
+          "brackets": 10
+        },
+        "BM": {
+          "letters": 39,
+          "brackets": 21
+        }
+      },
+      {
+        "P": {
+          "letters": 177,
+          "brackets": 96
+        },
+        "BM": {
+          "letters": 355,
+          "brackets": 193
+        }
+      },
+      {
+        "P": {
+          "letters": 1441,
+          "brackets": 784
+        },
+        "BM": {
+          "letters": 2883,
+          "brackets": 1569
+        }
+      },
+      {
+        "P": {
+          "letters": 11553,
+          "brackets": 6288
+        },
+        "BM": {
+          "letters": 23107,
+          "brackets": 12577
+        }
+      }
+    ]
+  },
+  "letter-B0": {
+    "sites": [
+      "010011010001"
+    ],
+    "rows": [
+      {
+        "P": {
+          "letters": 20,
+          "brackets": 9
+        },
+        "BM": {
+          "letters": 41,
+          "brackets": 19
+        }
+      },
+      {
+        "P": {
+          "letters": 185,
+          "brackets": 88
+        },
+        "BM": {
+          "letters": 371,
+          "brackets": 177
+        }
+      },
+      {
+        "P": {
+          "letters": 1505,
+          "brackets": 720
+        },
+        "BM": {
+          "letters": 3011,
+          "brackets": 1441
+        }
+      },
+      {
+        "P": {
+          "letters": 12065,
+          "brackets": 5776
+        },
+        "BM": {
+          "letters": 24131,
+          "brackets": 11553
+        }
+      }
+    ]
+  }
+}

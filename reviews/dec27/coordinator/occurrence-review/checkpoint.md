@@ -1,0 +1,3 @@
+# R4 independent occurrence review
+
+For the single installed five/three list with v^g wrappers, does the one-occurrence hypothesis yield an injection away from the named classes and approvals? Does admitting all proofs with the submitted left path avoiding letter operands force singleton coverage, including S? First attack the latter by delaying each banned operand through the intended reduction, checking copying, erasure and under-binder steps. For the former test duplication or an early print inside a partial list before assuming permanence or tag separation. Record the blind verdict before descent.md. Then verify the height, cofinality, actual obstruction for each word, complete coverage and exact assumptions without changing the list or assuming separation.

@@ -1,0 +1,3 @@
+# R4 independent path review
+
+Does advancing the literal two-word state preserve every old reading backwards in all closed contexts, and do the pre-header steps exclude these spellings from a minimizing trial? First attack the G X₀ to W arm by instantiating the last unary supplies with B, especially singleton control, one letter and empty suffix. Inspect the literal projection expansion and initial driver. Check directions, height, saturation and applications to other spellings. Record the blind result before report.md, then replay Lean against the pinned compiled tree and test a risk independently.

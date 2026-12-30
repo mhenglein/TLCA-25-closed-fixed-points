@@ -1,0 +1,10 @@
+# TLCA 25 · 27 December 2026 · 00:17 London cycle
+
+Q001 open. [H27-0017 claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8107323630) and [technical result and release](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8107731493) at main 2d6fe3160a8816a06a16f183d0a870122a509a89. Local work only, no repository paths held or changed. No integration, build, publication, or clean-checkout reproduction.
+
+## Result
+
+1. [Proof and exact controls](joint/report.md) · [Lean for the coupled test](../../lean/hourly/20261227-0017/joint/Combined.md) · [Lean for the three operands](../../lean/hourly/20261227-0017/joint/Head.md). A first switch needs an asymmetric deficit at one actual node of U. In nine rounds a full fork must be inside an A entry on one side at a node with no outer A on the other. The new test sees a failure missed by *every* periodic test of the preceding round.
+2. A closed 19-step construction meets even the simultaneous fork demands on one repeated selection. An approval at a key equal to K exists by a computability argument. No actual on-key spelling is given. The construction cannot minimize and its left operator cannot turn into B. It definitively ends the attempt to use multiplicity and nesting alone.
+3. For any term reaching an Ω field, Lean checked there is one literal Ω application reaching every such endpoint. At a positive-height minimum a loss of shortest reading is unavoidable specifically in the middle operand. Under the inherited assumptions at least one actual selected opening of the bottom can be traced through that middle projection.
+4. The [relay specialist](relay/report.md) confirmed five layers pay all mixed periodic path demands. The [fork specialist](fork/report.md) checked same-origin transfer locally. A third referee independently confirmed the 19 head steps and two internal paths. The referee's proposed stronger conclusion that no finite reading exists omits the print alternative and is excluded from our claim. See the review caveat in the report. All three reviews released.

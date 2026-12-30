@@ -1,0 +1,3 @@
+# R4 two-audit | 27 December 2026 | first independent test
+
+Do the two diagonal identities force equal iteration lengths, exactly the proposed forms of G up to beta, and infinitely many closed fixed classes? First try a head acquired by supplying the guarded abstraction, including zero and mixed exponents, then challenge recovery of its argument beneath a lambda without eta. Trace open heads and residuals using both disjoint observations, identify where injectivity is needed, check the converse and construct an infinite separated family, or isolate the failed implication and a counterexample. Include an adverse weaker hypothesis. Do not infer a general spectrum result.

@@ -1,0 +1,4 @@
+Sun Dec 27 08:03:29 UTC 2026
+# C0/parameter-review | blind checkpoint
+
+Does the proposed open θ(z)=z T_c carrier preserve an earlier key at bounded cost and/or force a merger independent of every total computable padding? Check the first operand by reduction and a direct adverse control, actual open fixed equations, the closed carrier correspondence, the link at arbitrary depth, timing and self-index, the second binding, and which reset identities imply a uniform bound on arbitrary trees. First try to defeat persistence by contracting or erasing an earlier key under an enclosing lambda before a later choice, and try a tree with many equal choices before the final official update. Remove any requirement that only intended inputs solve the equation, that a semantic classification is decidable, or that a check of two isolated examples automatically generalizes.

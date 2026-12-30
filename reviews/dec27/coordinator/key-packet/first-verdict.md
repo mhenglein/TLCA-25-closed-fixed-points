@@ -1,0 +1,2 @@
+# Key packet | blind first verdict
+Plan only (068a7b64a4a2ece8228a9c83e5c2810b86206947aee52a4a5d937bcb40dc6930). Plausible against a fresh unedited packet if the right arm can be advanced by protected delivery and the same literal key is retained. An edit versus itself is an immediate zero-price join, so the two-reads claim must distinguish edited opposites. The original incoming token could also intervene. Unfinished tails and the relation between missing approvals and absence of coverage are the main risks. No verdict yet on the proposed exact wording.

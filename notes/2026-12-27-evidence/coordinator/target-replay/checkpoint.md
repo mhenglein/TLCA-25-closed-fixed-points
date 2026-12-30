@@ -1,0 +1,2 @@
+# Endpoint charge replay
+For arbitrary open X →* Y, can all charges at a fixed site be fused while preserving the literal endpoint and the enclosing substitutions? First try a charged whole redex whose operand is later needed to expose another whole redex. Pull the path to the unsupplied body and test arity and the final argument. Then audit factorization, simultaneous child budgets and the actual old-reading ancestor count. Read back the Lean interfaces and replay bounded syntax checks. No claims from bounded misses.

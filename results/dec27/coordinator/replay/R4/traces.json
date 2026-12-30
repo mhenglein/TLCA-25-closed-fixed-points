@@ -1,0 +1,764 @@
+{
+  "heads": [
+    {
+      "dst": "8c67a9fa48c2f28be2b6f1c60dd63a8f15a8d801a9a9370ef3cc968e50b37bf4",
+      "marks": [
+        ""
+      ],
+      "src": "e874e5aa86edeabfb48e2e3a6d18d124f7e633a9001fa7b974072b1ee695a25b"
+    },
+    {
+      "dst": "3895330b20862cbdc0acf21f68507cb08387bc59485ed4a783c30b213e39c275",
+      "marks": [
+        "LLLL"
+      ],
+      "src": "8c67a9fa48c2f28be2b6f1c60dd63a8f15a8d801a9a9370ef3cc968e50b37bf4"
+    }
+  ],
+  "key": [
+    {
+      "dst": "4f7aec9c2a7e4e2ee24bc5cc4f58fd29680ed5ff95bb6474d6ec19b166dbbd8e",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "4ff563df944fe086a81558c70e94ed8c257320a0eb0bccbc19ecb1a70bdcc10e"
+    },
+    {
+      "dst": "5d4af033cb58dffd373ac1cdf07827a6e046f5427c1a3f6e6027c49beaa5eb79",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "4f7aec9c2a7e4e2ee24bc5cc4f58fd29680ed5ff95bb6474d6ec19b166dbbd8e"
+    },
+    {
+      "dst": "4fc1f69fae42680bb4a98de7de315564072eac631afa30a57316eb05f11d6fe2",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "5d4af033cb58dffd373ac1cdf07827a6e046f5427c1a3f6e6027c49beaa5eb79"
+    },
+    {
+      "dst": "e0baae51466772b1d0209354f5f7bf732d203fa49a6bb03888c31bb96450a180",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "4fc1f69fae42680bb4a98de7de315564072eac631afa30a57316eb05f11d6fe2"
+    },
+    {
+      "dst": "6b1bfc049c11358db77e9d1928ddc44934b16ced267354f5cedb797fbe392cde",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "e0baae51466772b1d0209354f5f7bf732d203fa49a6bb03888c31bb96450a180"
+    },
+    {
+      "dst": "aa2239ad80a6b074135563e67245974dc3d017baeef04d695b5ee857cd8c9ab2",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "6b1bfc049c11358db77e9d1928ddc44934b16ced267354f5cedb797fbe392cde"
+    },
+    {
+      "dst": "f2e83093b182bf02d3d3309d19dd37c206540bdcb31dd6f346b7049e25996e27",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "aa2239ad80a6b074135563e67245974dc3d017baeef04d695b5ee857cd8c9ab2"
+    },
+    {
+      "dst": "5ea5c568fa87d17c5041a02fc3b8dbef1b6425be79b7936bbb380b673f058961",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "f2e83093b182bf02d3d3309d19dd37c206540bdcb31dd6f346b7049e25996e27"
+    },
+    {
+      "dst": "ad49e4323c665a01491cfedd139e73ca93f810acf664a632c6eeadd36787114e",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "5ea5c568fa87d17c5041a02fc3b8dbef1b6425be79b7936bbb380b673f058961"
+    },
+    {
+      "dst": "76cd8f9e6107d895aa93511881533b0919ff49bf475be21326e34f5e41c6428d",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "ad49e4323c665a01491cfedd139e73ca93f810acf664a632c6eeadd36787114e"
+    },
+    {
+      "dst": "2864d57fa9014bd711098c462f07d8d05e252695b22f15182099237fd592fcf7",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "76cd8f9e6107d895aa93511881533b0919ff49bf475be21326e34f5e41c6428d"
+    },
+    {
+      "dst": "f30730b104ac7a9a854ee497cde6531a9df3489b666777babc3e7dae5268ec42",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "2864d57fa9014bd711098c462f07d8d05e252695b22f15182099237fd592fcf7"
+    },
+    {
+      "dst": "bbbe6fc556e00260d9de8a662c752d6fe1e2973b5575f54ea22731522cf04cf2",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "f30730b104ac7a9a854ee497cde6531a9df3489b666777babc3e7dae5268ec42"
+    },
+    {
+      "dst": "5bd77e39b4a8a095791074923664c91e4d0f60ed1f451a28e8d92ed13cab8f57",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "bbbe6fc556e00260d9de8a662c752d6fe1e2973b5575f54ea22731522cf04cf2"
+    },
+    {
+      "dst": "25877498fb2f8457f596ed49d3c8f1c88c0d8586eac621285b0b20c133a2e478",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "5bd77e39b4a8a095791074923664c91e4d0f60ed1f451a28e8d92ed13cab8f57"
+    },
+    {
+      "dst": "2c769ba103ff970b62c0667a9d5a86fa12fd3e9dfbdbdcd0e2fea91ccb7daa8f",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "25877498fb2f8457f596ed49d3c8f1c88c0d8586eac621285b0b20c133a2e478"
+    },
+    {
+      "dst": "ebe4a0b180700eb40088fa3f6e3a57f6e64a808857d375a1b137297221303156",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "2c769ba103ff970b62c0667a9d5a86fa12fd3e9dfbdbdcd0e2fea91ccb7daa8f"
+    },
+    {
+      "dst": "7d2673015f3f1fefe3630239d8d8dfc502c0975012ee3f1638cdf4444184a831",
+      "marks": [
+        "LLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "ebe4a0b180700eb40088fa3f6e3a57f6e64a808857d375a1b137297221303156"
+    },
+    {
+      "dst": "fad0976232081d32ba92a17db8d4623d2eb56f08d5138b4591eff0a3ee0225a3",
+      "marks": [
+        "LLLLLLLLLLLLLLLLL"
+      ],
+      "src": "7d2673015f3f1fefe3630239d8d8dfc502c0975012ee3f1638cdf4444184a831"
+    },
+    {
+      "dst": "87bb75e674711b185c7e25bcbc9598b203bf9fa80f8ecda454cdc4af59915564",
+      "marks": [
+        "LLLLLLLLLLLLLLLL"
+      ],
+      "src": "fad0976232081d32ba92a17db8d4623d2eb56f08d5138b4591eff0a3ee0225a3"
+    },
+    {
+      "dst": "4cc3239d8cf11db0395f55c4093f245b1ae5bf7a5d86d64c3e470206623c9503",
+      "marks": [
+        "LLLLLLLLLLLLLLL"
+      ],
+      "src": "87bb75e674711b185c7e25bcbc9598b203bf9fa80f8ecda454cdc4af59915564"
+    },
+    {
+      "dst": "988dd91e271d2dc4d1e5975cf68460330486a53f5f114ce786689da3af4492ef",
+      "marks": [
+        "LLLLLLLLLLLLLL"
+      ],
+      "src": "4cc3239d8cf11db0395f55c4093f245b1ae5bf7a5d86d64c3e470206623c9503"
+    },
+    {
+      "dst": "1479140878dcafd5f9c7854a09cf41aba47d350905e2d968fd0dae35841a0b05",
+      "marks": [
+        "LLLLLLLLLLLLL"
+      ],
+      "src": "988dd91e271d2dc4d1e5975cf68460330486a53f5f114ce786689da3af4492ef"
+    },
+    {
+      "dst": "66a16e3d871104a52554529c6306dd872916a1bb60942f140371cdf93e0a4bd1",
+      "marks": [
+        "LLLLLLLLLLLL"
+      ],
+      "src": "1479140878dcafd5f9c7854a09cf41aba47d350905e2d968fd0dae35841a0b05"
+    },
+    {
+      "dst": "1e0e3faa29ec58b3dc29da489b639d4050731eea5788d500604a0a0fc4df1950",
+      "marks": [
+        "LLLLLLLLLLL"
+      ],
+      "src": "66a16e3d871104a52554529c6306dd872916a1bb60942f140371cdf93e0a4bd1"
+    },
+    {
+      "dst": "f8292cdb16c2d491da9220488db16db25470c5b2dd3b99b8a9b0d748a108adbd",
+      "marks": [
+        "LLLLLLLLLL"
+      ],
+      "src": "1e0e3faa29ec58b3dc29da489b639d4050731eea5788d500604a0a0fc4df1950"
+    },
+    {
+      "dst": "834d7b8bb95eb12a8521c6d3a3e28476504bca28a731212be68cca2ad0719eb2",
+      "marks": [
+        "LLLLLLLLL"
+      ],
+      "src": "f8292cdb16c2d491da9220488db16db25470c5b2dd3b99b8a9b0d748a108adbd"
+    },
+    {
+      "dst": "63870e88d91c56f1e440c57a6e0a824ba046509cef572c99194c500eea7421ef",
+      "marks": [
+        "LLLLLLLL"
+      ],
+      "src": "834d7b8bb95eb12a8521c6d3a3e28476504bca28a731212be68cca2ad0719eb2"
+    },
+    {
+      "dst": "1df57dcdc5bfa0515f671d7393901b5b1a9dab23a1f506eb9ca0081e5a77adeb",
+      "marks": [
+        "LLLLLLL"
+      ],
+      "src": "63870e88d91c56f1e440c57a6e0a824ba046509cef572c99194c500eea7421ef"
+    },
+    {
+      "dst": "59d7f3378936e564654a8980fe17aa37a454e6538bfe3d5e4a98137c422471fe",
+      "marks": [
+        "LLLLLL"
+      ],
+      "src": "1df57dcdc5bfa0515f671d7393901b5b1a9dab23a1f506eb9ca0081e5a77adeb"
+    },
+    {
+      "dst": "02ce0f73f48bcd1ae6108a1e44f580685a3cc825df1cbfe3ae6f2fd02892204b",
+      "marks": [
+        "LLLLL"
+      ],
+      "src": "59d7f3378936e564654a8980fe17aa37a454e6538bfe3d5e4a98137c422471fe"
+    },
+    {
+      "dst": "f2302270073c09efbff7936ac57ad080a4a1c4a1df7368c00a86d2d79c1fd8a0",
+      "marks": [
+        "LLLL"
+      ],
+      "src": "02ce0f73f48bcd1ae6108a1e44f580685a3cc825df1cbfe3ae6f2fd02892204b"
+    },
+    {
+      "dst": "6bb384e6a3844d13c00ef671dcf0ff918bdee0513d4a83e99ec94940a8464528",
+      "marks": [
+        "LLL"
+      ],
+      "src": "f2302270073c09efbff7936ac57ad080a4a1c4a1df7368c00a86d2d79c1fd8a0"
+    },
+    {
+      "dst": "c4c93e448ba7f90bd1e10a069c38ce1c1166b142ae3cfb65b0713dc57876b009",
+      "marks": [
+        "LL"
+      ],
+      "src": "6bb384e6a3844d13c00ef671dcf0ff918bdee0513d4a83e99ec94940a8464528"
+    },
+    {
+      "dst": "9e348d5754ce7537be74e2fe81963318e1ffde9bd01d93ca0eda1d8d8c13d1a2",
+      "marks": [
+        "L"
+      ],
+      "src": "c4c93e448ba7f90bd1e10a069c38ce1c1166b142ae3cfb65b0713dc57876b009"
+    },
+    {
+      "dst": "6c7e07e6d4a8ada7925ee04bc2c7c553e3fefe5fed558f2a93cdec7ffc55a340",
+      "marks": [
+        ""
+      ],
+      "src": "9e348d5754ce7537be74e2fe81963318e1ffde9bd01d93ca0eda1d8d8c13d1a2"
+    }
+  ],
+  "left": [
+    {
+      "dst": "0b1571034a1e0a11f91e2c490c3fc149c825f7ea503c6cf23bd1cbc4922cf57d",
+      "marks": [
+        "LLLLLLLL"
+      ],
+      "src": "6307f2c75489ffdcdd9fe185b062d91c942fb67b2140b23d0e2821bb1dd6c81f"
+    },
+    {
+      "dst": "b8caf2d468b6830b2a484a6d851adbb0595fa9203cf929309d5c16533b66ba52",
+      "marks": [
+        "LLLLLLL"
+      ],
+      "src": "0b1571034a1e0a11f91e2c490c3fc149c825f7ea503c6cf23bd1cbc4922cf57d"
+    },
+    {
+      "dst": "ca99e0b8153a2991f91774dabaf8adc0bc402423c5e25ec910c9b6d39604ff81",
+      "marks": [
+        "LLLLLL"
+      ],
+      "src": "b8caf2d468b6830b2a484a6d851adbb0595fa9203cf929309d5c16533b66ba52"
+    },
+    {
+      "dst": "88130a485828943818d54e94adc8ae54e5caf2a42c3fa228603399f5b64e3114",
+      "marks": [
+        "LLLLL"
+      ],
+      "src": "ca99e0b8153a2991f91774dabaf8adc0bc402423c5e25ec910c9b6d39604ff81"
+    },
+    {
+      "dst": "7860bb2e9120bb4523e49432154d067c84e002f69a241e7591ed8ef130886c4f",
+      "marks": [
+        "LLLL",
+        "LLLLLbbbbLLL",
+        "LLLLLbbbbLRLLLLLLLLLLLLLLLLLLbbbbbbbbbbbbbbbbbbbL",
+        "LLLLLbbbbLRLLLLLLLLLLLLLLLLLLbbbbbbbbbbbbbbbbbbbRL",
+        "LLLLLbbbbRbL",
+        "LLLLLbbbbRbLRL",
+        "LLLLLbbbbRbLRLRL",
+        "LLLLLbbbbRbLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbLRRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbLRRbbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbRbbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRLRLRRbRbbRbbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbLRRbbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbRbbL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRLRbbbbbRLRRRbRbbRbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbLRRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbLRRbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbRbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRLRLRRbRbbRbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbLRRbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbRbbL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbRbbLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRLRRbbbbbRLRRRbRbbRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbLRRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbRbbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRLRRbRbbRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRLRRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbLRRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbRbbLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbRbbLRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbLRRRbRbbRbbL",
+        "LLLLLbbbbRbLRLRLRRbbbRL",
+        "LLLLLbbbbRbLRLRLRRbbbRLRL",
+        "LLLLLbbbbRbLRLRLRRbbbRLRLRL",
+        "LLLLLbbbbRbLRLRRbL",
+        "LLLLLbbbbRbLRLRRbLRL",
+        "LLLLLbbbbRbLRLRRbLRRbbL",
+        "LLLLLbbbbRbLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbLRLRRbLRRbbRL",
+        "LLLLLbbbbRbLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbLRLRRbRbbL",
+        "LLLLLbbbbRbLRLRRbRbbLRL",
+        "LLLLLbbbbRbLRRL",
+        "LLLLLbbbbRbLRRRbL",
+        "LLLLLbbbbRbLRRRbLRL",
+        "LLLLLbbbbRbLRRRbLRRLLLLLLLLLLLLLLLLLLbbbbbbbbbbbbbbbbbbbL",
+        "LLLLLbbbbRbLRRRbLRRLLLLLLLLLLLLLLLLLLbbbbbbbbbbbbbbbbbbbRL",
+        "LLLLLbbbbRbRL",
+        "LLLLLbbbbRbRLRL",
+        "LLLLLbbbbRbRLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbLRRbbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbLRRbbRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbRbbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbRbbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbRbbLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRLRRbRbbRbbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRLRRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbLRRbbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbLRRbbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbLRRbbRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbLRRbbRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbRbbL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbRbbLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbRbbLRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbLRRRbRbbRbbL",
+        "LLLLLbbbbRbRLRLRLRbbbRL",
+        "LLLLLbbbbRbRLRLRLRbbbRLRL",
+        "LLLLLbbbbRbRLRLRLRbbbRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbL",
+        "LLLLLbbbbRbRLRLRRbbbbbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbLRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbLRLRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbLRRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbLRRbbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbLRRbbRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbRbbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbRbbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbRbbLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRLRLRRbRbbRbbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbLRRbbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbLRRbbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbLRRbbRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbLRRbbRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbRbbL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbRbbLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbRbbLRLRL",
+        "LLLLLbbbbRbRLRLRRbbbbbRLRRRbRbbRbbL",
+        "LLLLLbbbbRbRLRRbbbL",
+        "LLLLLbbbbRbRLRRbbbLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbLRRbbL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbLRRbbLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbLRRbbRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbLRRbbRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbRbbL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbRbbLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbRbbLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRLRLRRbRbbRbbL",
+        "LLLLLbbbbRbRLRRbbbLRLRRL",
+        "LLLLLbbbbRbRLRRbbbLRRL",
+        "LLLLLbbbbRbRLRRbbbLRRLRL",
+        "LLLLLbbbbRbRLRRbbbLRRLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbL",
+        "LLLLLbbbbRbRLRRbbbLRRRbLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbLRRbbL",
+        "LLLLLbbbbRbRLRRbbbLRRRbLRRbbLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbLRRbbRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbLRRbbRLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbRbbL",
+        "LLLLLbbbbRbRLRRbbbLRRRbRbbLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbRbbLRLRL",
+        "LLLLLbbbbRbRLRRbbbLRRRbRbbRbbL",
+        "LLLLLbbbbRbRLRRbbbRL",
+        "LLLLLbbbbRbRLRRbbbRLRL",
+        "LLLLLbbbbRbRLRRbbbRLRLRL",
+        "LLLLLbbbbRbRRbL",
+        "LLLLLbbbbRbRRbLRL",
+        "LLLLLbbbbRbRRbLRRbbL",
+        "LLLLLbbbbRbRRbLRRbbLRL",
+        "LLLLLbbbbRbRRbLRRbbLRLRL",
+        "LLLLLbbbbRbRRbLRRbbRL",
+        "LLLLLbbbbRbRRbLRRbbRLRL",
+        "LLLLLbbbbRbRRbRbbL",
+        "LLLLLbbbbRbRRbRbbLRL"
+      ],
+      "src": "88130a485828943818d54e94adc8ae54e5caf2a42c3fa228603399f5b64e3114"
+    },
+    {
+      "dst": "735b573c60f548a7a292f3dcfe380faed57616b58bb20022386824095cac3219",
+      "marks": [
+        "LLL"
+      ],
+      "src": "7860bb2e9120bb4523e49432154d067c84e002f69a241e7591ed8ef130886c4f"
+    },
+    {
+      "dst": "60072b9a660e8295d52124cfee902545288863c84af3ff53c1a5ec6f74e6fe97",
+      "marks": [
+        "LL",
+        "LLLbbRbLRRbR"
+      ],
+      "src": "735b573c60f548a7a292f3dcfe380faed57616b58bb20022386824095cac3219"
+    },
+    {
+      "dst": "4c71855276bab056e39b58e3fd6dca2f731bb785de6afb609d14e794b4ee4b59",
+      "marks": [
+        "L",
+        "LLbRbLRRbRLLLL"
+      ],
+      "src": "60072b9a660e8295d52124cfee902545288863c84af3ff53c1a5ec6f74e6fe97"
+    }
+  ],
+  "right": [
+    {
+      "dst": "9836507680855d17da9ebfcc1ef3e0487eecd99d60b2b5f7c2f2e862c212d643",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLLLLLLLL"
+      ],
+      "src": "3491e28beb262bfb2aff01e38b43e58017eb8522907e7cc46c568010269b330c"
+    },
+    {
+      "dst": "3c30597ab3e81ef6a0ff4396126786bdef4e6dd32b76e00e67163f6b664c7d1b",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLLLLLLL"
+      ],
+      "src": "9836507680855d17da9ebfcc1ef3e0487eecd99d60b2b5f7c2f2e862c212d643"
+    },
+    {
+      "dst": "a30617b3d3d823e17f3a8e78df526acefe0b2c3e14a420a126a473931f463929",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLLLLLL"
+      ],
+      "src": "3c30597ab3e81ef6a0ff4396126786bdef4e6dd32b76e00e67163f6b664c7d1b"
+    },
+    {
+      "dst": "966877262c7c823a373b8997e1a2f0cd0201a272aa5ccfa1295e8b653f7118e7",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLLLLL"
+      ],
+      "src": "a30617b3d3d823e17f3a8e78df526acefe0b2c3e14a420a126a473931f463929"
+    },
+    {
+      "dst": "c1b15ed26157594877f81caca5f0bbe2f4e4c78c95ea3e854943a426a9dd8c2a",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLLLL"
+      ],
+      "src": "966877262c7c823a373b8997e1a2f0cd0201a272aa5ccfa1295e8b653f7118e7"
+    },
+    {
+      "dst": "49dedc35eeac3d88da83d4ce18057cefcd086e0135b6c2a4996c137a11882d00",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLLL"
+      ],
+      "src": "c1b15ed26157594877f81caca5f0bbe2f4e4c78c95ea3e854943a426a9dd8c2a"
+    },
+    {
+      "dst": "e85575249baee58787d254d5d4a5dc2bca9f7365354e724a2d217d7eb8abd28e",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLLL"
+      ],
+      "src": "49dedc35eeac3d88da83d4ce18057cefcd086e0135b6c2a4996c137a11882d00"
+    },
+    {
+      "dst": "4c5c1754b1929fd1ba90f9662883a55e14fb1de928825df7674381d32af0f46f",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLLL"
+      ],
+      "src": "e85575249baee58787d254d5d4a5dc2bca9f7365354e724a2d217d7eb8abd28e"
+    },
+    {
+      "dst": "f410a701a9cabe3f06169b85829040f152ef880c1ba8feb767953a9206a753f5",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLLL"
+      ],
+      "src": "4c5c1754b1929fd1ba90f9662883a55e14fb1de928825df7674381d32af0f46f"
+    },
+    {
+      "dst": "b37d775e4b0e27b396d39d410576fd3ce6910e349423779caaeb2bd36d499689",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLLL"
+      ],
+      "src": "f410a701a9cabe3f06169b85829040f152ef880c1ba8feb767953a9206a753f5"
+    },
+    {
+      "dst": "a5cc0ba506e582e3d943e54a4104e691b13101314c2204340d88122cddaf4968",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLLL"
+      ],
+      "src": "b37d775e4b0e27b396d39d410576fd3ce6910e349423779caaeb2bd36d499689"
+    },
+    {
+      "dst": "1001749cc569efb027039fefd1521f1a48fae5f7ee8e546c003e3f7bbc25364f",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLLL"
+      ],
+      "src": "a5cc0ba506e582e3d943e54a4104e691b13101314c2204340d88122cddaf4968"
+    },
+    {
+      "dst": "e889a1a0f6dbbda35186f0669a16485406e3a84c6a67191920cfa91f97a83372",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLLL"
+      ],
+      "src": "1001749cc569efb027039fefd1521f1a48fae5f7ee8e546c003e3f7bbc25364f"
+    },
+    {
+      "dst": "9f5a9367ad1ef3b8beabc16c81cc20f3a16d85ced1ea3a0d532f063a18fdf936",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLLL"
+      ],
+      "src": "e889a1a0f6dbbda35186f0669a16485406e3a84c6a67191920cfa91f97a83372"
+    },
+    {
+      "dst": "2f34bde9f4bd87af3fb01424475ed167e235b0558d0acde853e419671a28e819",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLLL"
+      ],
+      "src": "9f5a9367ad1ef3b8beabc16c81cc20f3a16d85ced1ea3a0d532f063a18fdf936"
+    },
+    {
+      "dst": "122e67b85e6608dead91b4a99c8d3e75169b697ce0378059ae6ed075580b016c",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRLL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRLL"
+      ],
+      "src": "2f34bde9f4bd87af3fb01424475ed167e235b0558d0acde853e419671a28e819"
+    },
+    {
+      "dst": "7174f3896bb1f2bec66132403658d1c9bf105b787172c7ab1ebd5eec688297fb",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLRL",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRRL"
+      ],
+      "src": "122e67b85e6608dead91b4a99c8d3e75169b697ce0378059ae6ed075580b016c"
+    },
+    {
+      "dst": "4c71855276bab056e39b58e3fd6dca2f731bb785de6afb609d14e794b4ee4b59",
+      "marks": [
+        "LLRLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbLRLLLLLLLLLLLLLLLLLL",
+        "LRbLRRbRLLLLLLRbbbbbLR",
+        "LRbLRRbRLLLLLLRbbbbbRbLRRRbLRR"
+      ],
+      "src": "7174f3896bb1f2bec66132403658d1c9bf105b787172c7ab1ebd5eec688297fb"
+    }
+  ]
+}

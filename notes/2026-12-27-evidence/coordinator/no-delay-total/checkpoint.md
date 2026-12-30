@@ -1,0 +1,2 @@
+# no-delay-total
+Can one certify every literal offer and compute each diagonal table without using its own output? Try a stalled raw under a pending binder at the first queried stage, with a special endpoint containing the program itself. Verify finite candidates, exact projection budgets and closedness. Trace the dependencies through syntax construction, certification, table and output by induction. Check ordinary and special exclusion on arbitrary inputs. Stop at this implication, a decisive obstruction or five failed attempts. No other review.

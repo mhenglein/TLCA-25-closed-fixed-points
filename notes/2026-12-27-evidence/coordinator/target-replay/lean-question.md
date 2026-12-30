@@ -1,0 +1,1 @@
+Does the supplied proof preserve literal targets for all open reductions, and what is encoded about the chosen occurrence? Can the focused cost also pay for the sibling of the first P in [P,P] →* [P,H^n P]? Read back the signatures and prove the sibling lower bound separately in the same stdin run.

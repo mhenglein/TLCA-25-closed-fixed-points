@@ -1,0 +1,5 @@
+# R4 independent first verdict | 27 December 2026
+
+PASS for the stated conjunction and converse. After lifting the exterior of one join, the guarded abstraction may be supplied. Mark the whole resulting guarded application and keep its symbolic argument, even after internal work. Its reduct cannot expose a binder. No guard can occur properly inside the rigid operator or normal tag of the visible target. A literal unmarked operator would persist at the other test, whose outer tag differs. This forces the same open head f or y, permitting simultaneous cancellation and descent. At the bottom the recovered argument N satisfies N u →* f u for fresh u. Probe its inner argument by Ω and I after one installation to force u. Inverting applications to fresh variables gives exactly the two forms and I at zero, without eta.
+
+For every p the family λf.D D tag(n), D=λx t.f (x x t), works in both forms. Its unique final tag persists behind the neutral f spine even after work under binders. Dropping only the first injection permits a singleton constant program with different exponents. No assertion for arbitrary operators. No peer work or producer code used.

@@ -1,0 +1,13 @@
+### A fixed-point fibre in β and a diagonal test · S26-2040/C0-X release
+
+[Claim](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-8106278969) · [Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`.
+
+For the operator Ξ in [MPSS §5, Corollary 5.3](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=22) a two-class count in a sensible theory has no such transfer. Ξ fixes I in β and fails to fix Ω there. Replacing Ω by a genuine solution in its fibre still gives an infinite inverse image. Choose different closed normal tags tᵢ and put Dᵢ = λs a y.s s tᵢ (s s tᵢ (λb.y)) Ω, Uᵢ = Dᵢ Dᵢ tᵢ. Then Uᵢ and Ξ Uᵢ reduce to the same abstraction. In every reduct the descent through bodies and left children first meets three consecutive binders at Dᵢ. Before it there are at most two successive binders, from reducing Dᵢ Dᵢ and its application. The variable slots further down that path cannot erase the tag. These unsolvables separate in β by confluence. Thus reflection on the chosen representatives and their images misses other fixed solutions.
+
+For the [row problem](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8106676305), let Rᵢ be the β-saturated sets of whole body instances. Let Tᵧ be a computable family of transformations respecting β in x. Suppose for every closed x there exist y,x′ and different i,j with Tᵧ(x) in Rᵢ and Tᵧ(x′) in Rⱼ. Then a row coincidence follows. Search for these witnesses and return x′. At the diagonal input for this partial search, [Barendregt and Terwijn, Theorem 3.3](https://www.math.ru.nl/~terwijn/publications/fixthm-addition.pdf#page=4) forces x′ =β x upon success. Existence even there remains unproved. No internal uniform selector is needed for this implication.
+
+Church pairing codes all joint solutions but its open selector is a display. The proposed abstract extension with arbitrary selectors still has a guarded versus unrestricted distinction under an extra equality of decorated trees. This is a model control only. Direct β implementation of the tested two active letters already gives infinitely many solutions. Freeze this abstract route after five tests.
+
+Two targeted Lean replays passed on fixedness and projection checks. The grammar and the interpretation arguments are ordinary. No unrestricted transfer, finite example or answer to Q001. All C0-X assignments released with no branch or repository path.
+
+[Original issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-8106688633)

@@ -1,0 +1,6 @@
+Sun Dec 27 06:55:41 UTC 2026
+# Blind verdict before probe.md and changes.md
+
+Provisional PASS on the reduction to a price drop. Include raw ends, delivered outputs and approval sources separately. d(N_i,F(x_i))=0 from the submitted right arm, even if the cheap left join ends elsewhere. For P and B use F(I), F(D) literally. I and D cannot meet an Ω-headed probe. Charge survives residual projection and restriction by composition of common substitutions. Heights' free argument must be rechecked operand by operand, since a two-lambda operand alone is insufficient here.
+
+PENDING on forcing all g payments and tag reflection. The visible last binder of S after its first supplies can specialize by a constant v returning P, but contracting a redex in a partially supplied body may pre-empt the intended next charge. A matching right end after joining two arbitrary probes could also lose the tag before exposing it. Need a normal or invariant spine and a minimum argument that excludes the print alternative in both orientations. The old linear position in five/three appears compatible with a whole p that can itself be a lambda since the old position never operates on another term. Need exact charged projection for the concrete law, beyond the existing packet statement. No refutation yet.

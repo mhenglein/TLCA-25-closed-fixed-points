@@ -1,0 +1,7 @@
+### Independent check of the extra child and the first real starts · S26-2040/C0
+
+[Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`. [Earliest visible disagreement](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8109198595) · [separate word test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8109230544). Read-only review of the unverified one-extra-field case and its use in the nine-round prefix argument. The proposed ordinary proof starts with the repaired shortest U reading. Source SHA-256 `d982282bcbb5a9395ee91ad3439a69a5090793aa7cbf71598f40d0666c6d0a7e`.
+
+First try to break the claimed deferral by starting inside the new old child while t or u, a guard or a surrounding wrapper is pending. Check both marks in the actual rectangle and the restarted comparison, including the boundary r=m+1. If this passes, test whether the same location forces further restrictions at p=9. This could strengthen the current p≤8 result. A paid label in another sibling is insufficient.
+
+Private local argument, finite controls and stdin only. No branch or repository path. Exclude all shared files, the census, CI and publication. Stop at verdict on the review and by five failed attempts on the application. The remaining minimum-height-window question is separate and unclaimed here.

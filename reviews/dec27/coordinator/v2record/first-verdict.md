@@ -1,0 +1,5 @@
+# R4 independent verdict before any B3 implementation, logs or v2 report
+
+PASS literal 9/20 replay, REJECT admission. The marked common term is F_{d20}(E_K(X)), left counts 2 1 1 1 1 1 62988223 1 2, right 5 then 19 fours. The first pair of old openings contracts the very same application. Projection cancels that selection once, leaving the u supply and two travelling exterior key marks. The child after projection is E_K(X) again. The opposing path restricted there idles. The closed 1/0 off-key unfolding passes and is approved because Ω and K have disjoint reduct shapes.
+
+Independent compressed sizes in bits 44315133411257 and 2667827912284. For either word w of length n the true position is 2^n−1+val(w)+30321527901930490590497. A 71-bit parse with p=8 and q=7 and all 18 variables zero realizes the inherited shift. Neither computation is a fixed-set count. These conclusions use v2 macros with outerJ fresh and structural restoration of all guarded subterms, no general compiler correctness assumption beyond interpreting the specified inputs as given. No other review drafts used.

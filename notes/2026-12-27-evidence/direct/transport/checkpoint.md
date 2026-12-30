@@ -1,0 +1,7 @@
+Question for D26-2108/A review follow-up. Does substitution at a common skeleton redex preserve the two readings under fresh binders when a hole carries an arbitrary scoped term? Test with the actual FrontierResearch syntax and a fresh inert marker. A negative answer breaks the row argument. A pass leaves the activity and overlap arguments to check separately. Also test a hole as an operator by making a single new hole with different contents on the two sides.
+
+Next specific risk. Can two active inert patterns on the same middle tree lose activity when their holes are combined? Encode the three-way relation directly on FrontierResearch syntax. Also allow a hole-headed application to collapse. Replay the first n weak-head transitions from n+1 on both sides, the extra lookahead excluding a stuck application. Count a contraction at the root precisely when the stack has one argument.
+
+Final scope check. Do the scoped substitution and union theorems compose at a common reduct when one literal reading of each pattern converts to the other? Check a single arbitrary parallel step, then confluence. Leave stability of root activity under beta explicit, from root-cover §2.
+
+Last named dependency. Is stability of the specific machine predicate used in coincidence derivable from the pinned weak head factorization theorem? Check both directions of the equivalence with every reduct having an operator that reduces to a lambda. This is the last assumption of Check26.coincidence.

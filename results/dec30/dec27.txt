@@ -1,0 +1,16 @@
+PASS 1483 records in 1023 distinct files
+Record counts {'code': 141, 'data': 15, 'lean': 281, 'log': 579, 'text': 467}
+EXPECTED FAILURE swarm/LB/check.py original decoder mismatch
+MATCH swarm/LB/check_v2.py b53d68a3d3760d4414a2a5ceb389359ad91b2192bf8b076a5ee8db70b7b39950
+MATCH swarm/B3/recheck-v2.py 56a7c6cd4d08857e54fbc5bbd3912770cf273d23678e0c87cd7e10ef384ef47b
+MATCH coordinator/no-delay/controls.py f930dc37cf5c6c6677156de83c400e8130f7947ac18f8b25f0c1689a9bb3e4e1
+MATCH hourly/20261227-0728/central/replay.py af770e8e933b7fa4d82a993aa046b78910b90ed0755de40d065b45812ca98b67
+MATCH hourly/20261227-0728/central/carry.py af67ebce6710b3f169e08d9f06af006df0c50fa53ba0a6a66633cb49f5acdfe2
+MATCH hourly/20261227-0828/central/check.py bc6be922e0b65dac3c81d83b299fd4bf2c5e84d3a486e3b1566d266bcec765d3
+MATCH hourly/20261227-0828/central/raw.py acc5dad9c7d0e31bdcc554f58b639f18e43fe6365abb8f9e426f8b7521ba26c0
+MATCH hourly/20261227-0828/central/extra.py e401e0aa06e7b5aa24d94e0ef50f0b6e646a2236dc3f05a9ae119741c8fe2d24
+MATCH hourly/20261227-0828/foldtrace/scott_fold.py 409773e1d75c06c0949a986fb7a98976ca28726f43d9471a612f7c26139969f5
+MATCH hourly/20261227-0828/pendingindex/decorated_pending_index.py 43556c12614606a1508d9942110846875a7432a081993a3b2ce1dbe6b7ccc43c
+MATCH hourly/20261227-0828/central/stdin.lean c00f31824cc8a8551c2d5898bbe25bb9f8f3db179601a59589a57447beedf32d hourly/20261227-0828/central/stdin.log
+MATCH coordinator/no-delay/Single.lean 6725c2df20542376b81a6a8e73c6c23ed5303f5952930729977d720f78a3d313 coordinator/no-delay/Single.lean.log
+MATCH coordinator/no-delay/Diagonal.lean ae55779fc220a29e16e1aea7e346e1a497ad5812005da0267ce27e5a70952e13 coordinator/no-delay/Diagonal.lean.log

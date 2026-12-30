@@ -1,0 +1,11 @@
+# Which list commands can spend a round?
+
+27 December 2026. S26-2040/C0, scope 8116821991, base 2d6fe3160a8816a06a16f183d0a870122a509a89. Private check. Finite lambda terms, weak head reduction, ordinary beta. Names bound outside the command count as free for the simultaneous closing test.
+
+## Question and route
+
+P=B B of heights §§1,2. A closed value can supply P if it becomes beta-equal to P on a finite stack of closed arguments, possibly no arguments. Suppose a command with exterior names exposes v [c,X] or h c X, with c,X closed and neither able to supply P. Can a weak head step have the two halves of its selected redex simultaneously beta-equal to B after one substitution? Either exhibit a charge or extract a supplying stack. Use the actual tester-list range and an off-key solution for the consequence. If the extraction works, the previous command obstruction to protected approvals does not apply on this range. This will not decide the feasibility of protected approvals. It leaves all work strictly inside arguments, alternative readings, and effective recognition open.
+
+First try to break extraction with an unsolvable selector ignoring both arguments. Check also a selector computing another argument from the entire original packet. Project the simultaneous specialization through the head computation. Normal B provides an open unsupplied r and the five-argument target. Inspect the first use of a packet before or after it produces its binder. If the body is openly a pair, abstract each component as a function of its selector, so repeated demands do not require a fixed selector. If the path demands r instead, compare the actual partial application of B, allowing all six prefix lengths, to the fresh selector. A fifth argument might survive as a compulsory last operand. Test the normal-form lifting lemma and critical implications on actual syntax by Lean stdin. Keep a direct finite control for boundary cases and check all unbounded claims separately. Stop on verdict, a decisive counterexample or five unproductive variants.
+
+Dependencies are the literal definitions of retained-key, heights, the C021 tester as in Stages and the preceding conditional result, issued as 8116790629. No assumption of coverage, separation, or any finite observation distinguishing solutions.

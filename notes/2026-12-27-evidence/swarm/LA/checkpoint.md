@@ -1,0 +1,16 @@
+# LA · S26-2040 · 26 December 2026
+
+Pinned 779e9762f19ac47d5ebc4315a6453ad8c396325a. Question for #149, granting root-cover §6 while R1 audits it. Can any finite list of equations v_i =β λy_1…y_{a_i}.G_i(v,y) have finite total count k ≥ 2? Each a_i independently any finite natural including 0. Only free names are the independent row variables and the local fresh y's. G_i must be root-active openly (no reduct a variable, abstraction or application with zero operator). No restrictions on argument lists, repeated, unapplied, partial or surplus uses, nesting, captures by the indicated binders or erasures. All solutions are tuples of closed β classes, no η, no observation quotient.
+
+Route. Exclude uncovered powers by the granted injection, transfer the fixed set itself, split the dependency graph in dependency-first order. Every partial solution of a dependency-closed part extends by simultaneous recursion. Localize the first finite nonunique component. Minimize row count among all finite nonunique systems, then binder burden. Eliminate nonrecursive rows by substitution. For a proper frozen block test whether closed parametric choices of the other rows preserve at least two actual full solutions. If yes, contradict minimality on the remaining rows. Otherwise isolate the exact failure. This last selection premise must be removed.
+
+A2 target. Check the minimization above (k may decrease) and the two-row obstruction x=A(x,y), y=B(x,y) with both bodies using both variables. A choice s(x)=β B(x,s(x)) is uniform in x. Does some such term meet two distinct full pairs, or what follows from every choice meeting only one? Do not assume solutions of powers are fixed.
+A3 target. Even for a single row of arity a≥1, remove one leading binder while retaining ≥2 and finite total count. First test a=1 with arbitrary uses of v and y under the open root-activity condition. The remaining zero-arity scalar case needs A1 separately.
+
+First falsifiers. Two mutually self-dependent rows, a selector tuple exposing its selector, and a swap with genuine period two. Stop encodings returning to an unrestricted operator. Scalar head visits and products at changing operators do not supply a selector.
+
+## First evidence
+
+Arity a reduces to one, simultaneously for all rows, with exact count. Write P_i(y)=λs.s y₁…yₐ and π_j(p)=p(λy₁…yₐ.y_j). Put D_i(w)=λy₁…yₐ.w_i P_i(y) and U_i(v)=λp.G_i(v,π₁(p),…,πₐ(p)). Then D U =β R openly. U D is unary with open active bodies and inverse fixed maps. At a=0 P_i=I and D_i(w)=w_i I. No η. Thus A3 only needs the single binder, and can leave every zero row unchanged.
+
+In a minimal row-count example n≥2 every proper nonempty block has definable sections solving its equations for all closed complementary inputs. Each section graph meets the full solutions exactly once by minimality on the complement. Disjoint blocks' sections can always be solved simultaneously by tuple recursion, so they all meet the same centre p (use a disjoint singleton to compare two sections on the same block). For any q≠p and any retained proper nonempty block, ANY wiring of omitted rows by terms of the retained variables matching q yields infinitely many retained solutions. Otherwise the unique solution q would meet a retained section by solving its composition with the wiring. See Cut.lean.

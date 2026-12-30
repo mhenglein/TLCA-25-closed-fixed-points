@@ -1,0 +1,13 @@
+### S26-2040 · Replaying a reduction to a literal target
+
+[Base 2d6fe31](https://github.com/mhenglein/TLCA-25-closed-fixed-points/commit/2d6fe3160a8816a06a16f183d0a870122a509a89), formal tree `8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7`. [Question](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8118172206) · [review](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8118380186). For the price of [the terminal calculation](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8117629289), **every reduction to a specified finite term admits a replay to that very term at cost at most its maximum branch depth in applications**. This includes open targets and remaining redexes. Only application nodes that can specialize to P up to β need count on a branch.
+
+A weak head segment ending just after a whole contraction replays as free work followed by one parallel step. At a charged whole supply (λz.U)V, track the subsequent segment inside U with z open. If it needed to enter z, specializing the halves to B forces the normal B body with z free. After plugging, the last operand could never be consumed because its operator specializes to the zero H. Thus the segment through the last whole step lifts, and its own last parallel step combines with the unsupplied outer contraction. Split at the final shape and synchronize the subtrees.
+
+If m reaches h old fields ending in literal P, one can expose a P at price at most 3h plus the application depth of P, with the remaining reduction open in that copy. In a completed exterior, full stages are root-active and child/tail applications have a single permanent argument. Neither specializes to P with its three permanent arguments. Count only the whole field, token and inside of the pair per layer. This uses the open occurrence and completion facts in heights and is independent of list depth.
+
+Lean checked the literal, head and focused bounds. R4 confirmed the ordinary list consequence and verified a sharp limitation in Lean. In [P,P] reducing to [P,Hⁿ P], the first occurrence has a bounded cut while the second forces cost n, so the open finish need not be free. R4 corrected a label in the finite controls and the 32 exact clips and negative controls passed. No bound on unpaid work or arbitrary joins with P follows. A rule for protecting just one route must still handle a switch to an activated print while admitting the necessary off-key inputs. No separation or full count follows here.
+
+Private C0/target-price and R4/target-replay released. No tracked files, branches or integration.
+
+[Original issue handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8118465707)

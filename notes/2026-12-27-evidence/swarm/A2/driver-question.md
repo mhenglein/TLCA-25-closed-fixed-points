@@ -1,0 +1,1 @@
+Does a single binary expansion of X extend the full development of X itself, with the recursive copies literally X? Risk: accidental capture of g under the pair binder could invalidate the canonical cut argument. Test this one base step on the pinned Lean syntax.

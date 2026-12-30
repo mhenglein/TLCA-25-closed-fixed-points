@@ -1,0 +1,1 @@
+Does the supplied derivation type-check right rigidity and the open selector reduction under exactly the stated Shape, terminal and specialization hypotheses? What is the scope of classify, especially its forward Red arrows? Read back the three theorem types, the selector and assumptions with version under the pinned library.

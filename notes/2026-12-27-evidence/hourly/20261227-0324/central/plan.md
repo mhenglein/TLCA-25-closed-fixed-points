@@ -1,0 +1,19 @@
+# A branch in each of two regions
+
+First test a fixed vertical path duplicating a dormant but exactly paid old trajectory into an actual approved front. It must price enough different top-level charges in both regions. If that works, mandatory eligibility of the occupied region becomes the question. Can the two sizes be replaced by a single branch worth of positions in EVERY further reduct? First try β contraction of an enclosing boundary or erasure after the written prefix. For a closed zero no external action can extract an internal word. Check all possible closed zero ancestors of a charged root in the completed marked display. If this succeeds give an exclusion for the dual-growth control, otherwise preserve the counterexample. Verify the marked-origin arithmetic plus the single-branch bound on finite position sets with Lean, and literal controls with independently checked projections. This is complementary to the T3 timing question. No claim to resolve arbitrary q.
+
+## Operational growth
+Can the copy of an operand in one beta-step duplicate a counted position if it already lies inside a closed zero subtree? Project each chosen surviving constructor back to its pre-step node. An affine step costs zero and for k uses only the nodes of the argument outside all closed zeros can cost k−1. Check the distinct-source versus multiplicity arithmetic, and composition with the older fresh-letter proof. The remaining possible case requires uncapped duplication outside closed zeros on both vertical paths.
+
+## Distinguishing growth that can reach the list
+
+Mass and equality are not invertible under the reset (see reset/). Test instead a maximum over the paths down a word to its letters, restricted by the original letters actually available in the list. Thresholds should be independent of syntax size after projection. Use the exact eight-activation pattern and the vertical B₀ square. Falsify first with cheap duplication, then the deposit control on actual bracket costs. Lean checks the transfer recurrence and arithmetic. A finite cycle may be necessary and insufficient. No change to the admission procedure.
+
+## Exact periodic prefixes
+The stronger finite test can work on actual path words rather than their maximum alone. Follow an occurrence of the whole path R + t−1 repetitions from the final list, preserving an arbitrarily chosen periodic sequence of the two eight-letter variants. At each reset replace the α suffix by any compatible β suffix (including an empty path to a top letter). A long string cannot be newly wrapped by a projected B₀ contraction. Thus every such response policy must admit a cycle losing more than eight letters per reset on average. Test exact and perturbed periodic words, rank bounds, loop erasure and diagnostic controls. Do not equate this local necessity with a solution.
+
+## Sharp phase test at p=9
+A positive edge then gains at most one. Can the projection skip a prescribed phase by losing the progress of intervening fast steps? First allow arbitrary negative weights, including responses longer than the original segment. Use adjusted loss modulo eight. Seek a necessary finite pattern on the already submitted A₀ and B₀. Test a mixed period separately. No assumptions about the dates of selected horizontal blocks.
+
+## Referee's concern about the reset
+Check on de Bruijn syntax that a simultaneous replacement of the fresh labels commutes with beta even when labels are duplicated and erased. Then prove the route-factorization step, existence of a matching response and preservation of every route longer than q (including its original letter) under all beta scripts whose emitted brackets have height ≤q. These are the questioned semantic interfaces of the cycle argument. Do not assume the graph dynamics are deterministic or that a route recurs after a single period.

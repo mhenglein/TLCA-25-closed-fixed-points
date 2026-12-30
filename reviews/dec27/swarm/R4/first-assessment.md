@@ -1,0 +1,5 @@
+# First verdict, before consulting reviews/payments.md
+
+PASS for the concrete finite control. Fresh-name source substitution, tracing explicit positions, gives x ⇒⁸ F_d(Y) ⇐¹⁸ F_c(x). Both endpoints have canonical SHA-256 4c71855276bab056e39b58e3fd6dca2f731bb785de6afb609d14e794b4ee4b59. Left mark counts 1 1 1 1 251 1 2 2. Four right marks per round. Every K reduct is an abstraction. The left spine of c starts at 36 and drops by at most one per Par by induction, even with arbitrary internal work. Removing the supplies singly realizes 36+0, so exactly position 0 passes among natural indices for this fixed record. The index is stipulated by the §2 special schedule, never inferred from syntax. No assertion about a padded listing or a fixed set size.
+
+The first draft misaddressed the guarded pair's key (an operator goes through LR, not LL, under j). Replay failed at a non-application. Correcting the source path alone fixed it. Corruptions rejected including the exchange of identical B uses, which alpha comparison alone misses. Lean confirmed the two structural facts and an open-under-binder substitution in a closed term.

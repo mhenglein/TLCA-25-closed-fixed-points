@@ -1,0 +1,58 @@
+{
+ "a4-review-fixed": {
+  "input": "C0/a4-review/fixed.lean",
+  "sha256": "91e23498517ef48b66d1dbba3ac602d792d492e0d10480e1a36950284d2b5498",
+  "code": 0,
+  "output": "0a32202eafdd9536c7bc1a3d3a358b5fee4b1025ce91c9c8b6d96774ebff4fb6",
+  "checked_at": "2026-12-26T23:40:53.644492+00:00"
+ },
+ "a7-one-field": {
+  "input": "C0/a7/one-field.lean",
+  "sha256": "501e414743355a3fa71188045b35d75792f4d1a97bc8502b8fc7cd0651c84dde",
+  "code": 0,
+  "output": "63db25e4ac874fe079e81d0147f11e119c1eb79f1bf824d69cf5eeedd421b4be",
+  "checked_at": "2026-12-26T23:40:54.138594+00:00"
+ },
+ "lineage-control": {
+  "input": "C0/lineage/control.lean",
+  "sha256": "cbfebe07c70de180a0168aee0a301be672ef01858c81781a75884ee04bdea995",
+  "code": 0,
+  "output": "96c2017eb8349be9f324b558469f2cde8359449737a93c4a89a8c1140ad4b014",
+  "checked_at": "2026-12-26T23:40:54.679848+00:00"
+ },
+ "pattern-replay": {
+  "input": "C0/pattern/replay.lean",
+  "sha256": "1afecfc9cbd26d75e6113dac33caf9982f664e58bcd4b75e356146edd1829445",
+  "code": 0,
+  "output": "515eb3dd64cbe4eabda130e9c6004501204b330dbc92e6153519f4693184ebc8",
+  "checked_at": "2026-12-26T23:40:55.684689+00:00"
+ },
+ "v2record-start": {
+  "input": "C0/v2record/start.lean",
+  "sha256": "17e931755decec8fa18dcfc18205c127674809603d230c41399adef7d4f5e31b",
+  "code": 0,
+  "output": "a4895d6916745656e9d6eb936012e4549654234631ba505dec626ec28e49a01f",
+  "checked_at": "2026-12-26T23:40:56.126143+00:00"
+ },
+ "x3-Xi": {
+  "input": "C0/x3/Xi.lean",
+  "sha256": "85036c7af16ec2c92ccb0b66e7d5ac348a3d6cdab0ac72f94d69a229b81e2e23",
+  "code": 0,
+  "output": "88bf1ee81e32e4532ce05d956968253135c4c67dda5bccb19f314e8a76c757bb",
+  "checked_at": "2026-12-26T23:40:56.672125+00:00"
+ },
+ "x6-review-X6": {
+  "input": "C0/x6-review/X6.lean",
+  "sha256": "06da202400a56724e977fd91d5c0eb5f1b121ff08e1b4c71f6ad3e9cf471848a",
+  "code": 0,
+  "output": "cb8e5e94f40b27603a29c34d785220562882cd3e48af127bb3ba7ead96158188",
+  "checked_at": "2026-12-26T23:44:33.167968+00:00"
+ },
+ "mask-transfer-grid": {
+  "input": "C0/mask-transfer/grid.lean",
+  "sha256": "3768d10d321f007b0150234c7a544d9d00275b9f93940b2763d9123bbc03e5ed",
+  "code": 0,
+  "output": "cd72e942ec7422396bfd6ccc8913943bc0e05e72a21c592714350d4b9bc23b35",
+  "checked_at": "2026-12-26T23:58:07.327426+00:00"
+ }
+}

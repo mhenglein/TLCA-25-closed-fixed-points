@@ -1,0 +1,12 @@
+# S26-2040 · Fourth checkpoint
+
+27 December 2026 01:08 UTC, private. Snapshot · [preceding checkpoint](third.md) · hashes. Clean base 2d6fe3160a8816a06a16f183d0a870122a509a89, formal tree 8f4d48b91f4da5365a2565f2001fdf5f5ab30ab7. **The set of possible finite counts above one is still undetermined.**
+
+## A verified obstruction to combining the two tests
+
+Given two differently tagged injective programs A and B and two distinct rigid inputs Zᵣ,Zₛ disjoint from their tags, ask that G Zᵣ A compute some nonnegative number of iterations of A on Zᵣ A. Ask the same of G Zₛ B, allowing a different number. Even these two computations force a common number and exactly two possibilities for G at positive numbers, three at zero. One closed map embeds **all** closed β-classes in the fixed set of every such G. A constant passes either test alone with just one fixed class. See the [result](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/151#issuecomment-8108211288), [ordinary argument](diagonal-two/report.md), [complete Lean proof](../lean/coordinator/diagonal-two/Diagonal.md), [independent derivation](two-audit/report.md) and [fresh replay](../../../results/dec27/coordinator/replay3/observations.md#out-9). No hypothesis that a general G implements those two equations has been proved.
+
+## Scalar and return results
+
+* [The scalar handoff](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/149#issuecomment-8108221566) recovers a conditional infinitude theorem and a separate finite bound on the number of fixed classes admitting two open equations. See the [summary](../related/geometry/scalar/handoff.md), [rank review](rank-check/report.md), [child comparison review](action-check/report.md) and [conditional orbit review](orbit-check/report.md). These are ordinary arguments. The Lean controls in this directory check local lemmas. Orbits needs Brackets as its prefix, so its standalone run failed and the specified concatenation passed. Width, a finite level and access to a suitable open equation are not assured for arbitrary operators.
+* [The separate return test](https://github.com/mhenglein/TLCA-25-closed-fixed-points/issues/150#issuecomment-8107706222) now has an [independent pass](rotation-audit/report.md) including a [named replay](../../../results/dec27/coordinator/replay3/observations.md#out-12). Even return paths with identical labelled prefixes can lead to different target addresses throughout a rotating copy. The example uses a later script conditional on merger. The cost at the true minimum is still open.
