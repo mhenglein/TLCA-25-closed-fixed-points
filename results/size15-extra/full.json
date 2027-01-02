@@ -1,0 +1,164 @@
+{
+  "issue": 190,
+  "size": 15,
+  "unknown_terms": 10485,
+  "flow_refusals_left_by_first_pass": 1297,
+  "flow": {
+    "verdicts": {
+      "INF": 1054,
+      "ONE": 9,
+      "UNKNOWN": 234
+    },
+    "by_need_proof": {
+      "UNKNOWN/INF": 133,
+      "UNKNOWN/ONE": 9,
+      "UNKNOWN/UNKNOWN": 100,
+      "yes/INF": 921,
+      "yes/UNKNOWN": 134
+    },
+    "routes": {
+      "census": {
+        "DICHOTOMY": 48,
+        "INF": 691,
+        "ONE": 9,
+        "UNSETTLED": 549
+      },
+      "template": {
+        "CERT": 879,
+        "NONE": 418
+      },
+      "need": {
+        "-": 766,
+        "BT": 60,
+        "C002": 261,
+        "INJ": 10,
+        "NEED": 142,
+        "WIT": 33,
+        "ZERO": 25
+      },
+      "erasure": {
+        "-": 1297
+      }
+    },
+    "left": 231,
+    "left_with_need_proof": 131,
+    "lemma_o": {
+      "LLLAAA11A2A2L10": "UNKNOWN",
+      "LLLAAA1A2A2L110": "INF",
+      "LLLAAA1L2A2A200": "UNKNOWN",
+      "LLLAAA1L2A2A201": "UNKNOWN"
+    },
+    "left_diagnostics": {
+      "UNKNOWN/fails/-": 95,
+      "UNKNOWN/passes/-": 5,
+      "yes/fails/-": 131
+    }
+  },
+  "others": {
+    "terms": 9188,
+    "verdicts": {
+      "INF": 8574,
+      "ONE": 205,
+      "UNKNOWN": 409
+    },
+    "routes": {
+      "census": {
+        "DICHOTOMY": 146,
+        "INF": 4700,
+        "ONE": 205,
+        "UNSETTLED": 4137
+      },
+      "template": {
+        "CERT": 3876,
+        "NONE": 5312
+      },
+      "need": {
+        "-": 2225,
+        "BT": 362,
+        "C002": 3,
+        "CYCLE": 80,
+        "INJ": 2405,
+        "WIT": 3573,
+        "ZERO": 540
+      },
+      "erasure": {
+        "-": 9070,
+        "join": 118
+      }
+    },
+    "left": 409,
+    "left_diagnostics": {
+      "-": 407,
+      "n=3": 1,
+      "n=5": 1
+    }
+  },
+  "left_total": 640,
+  "sample": {
+    "size": 200,
+    "seed": 190,
+    "verdicts": {
+      "INF": 187,
+      "ONE": 8,
+      "UNKNOWN": 5
+    }
+  },
+  "extra15_tsv_sha256": "1ab90be6b23021505fe6516c08ddad79fb89cf5fa9aa177b6da39931129db823",
+  "conflicts": [],
+  "control14": {
+    "normal_tsv_matches": true,
+    "unknown": 1684,
+    "shards": 32,
+    "shards_matched": 32,
+    "terms": 1684,
+    "verdicts": {
+      "INF": 1594,
+      "ONE": 36,
+      "UNKNOWN": 54
+    }
+  },
+  "mutants": {
+    "template-off": "digest",
+    "need-off": "digest",
+    "census-off": "digest",
+    "digits": "digest",
+    "census-one": "conflict",
+    "byte": "digest"
+  },
+  "timing (machine-dependent, not compared)": {
+    "flow": {
+      "terms": 1297,
+      "core_hours": 0.202,
+      "mean_s": 0.56,
+      "median_s": 0.393,
+      "p99_s": 3.13,
+      "max_s": 7.8
+    },
+    "others": {
+      "terms": 9188,
+      "core_hours": 1.467,
+      "mean_s": 0.575,
+      "median_s": 0.242,
+      "p99_s": 5.75,
+      "max_s": 84.5
+    },
+    "control14": {
+      "terms": 1684,
+      "core_hours": 0.145,
+      "mean_s": 0.31,
+      "median_s": 0.152,
+      "p99_s": 2.08,
+      "max_s": 22.78
+    },
+    "diagnostics": {
+      "terms": 640,
+      "core_hours": 0.446,
+      "mean_s": 2.509,
+      "median_s": 0.39,
+      "p99_s": 59.44,
+      "max_s": 194.14
+    },
+    "wall_seconds": 693268,
+    "jobs": 8
+  }
+}

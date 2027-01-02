@@ -1,0 +1,32 @@
+{
+  "issue": 190,
+  "size": 15,
+  "control14": {
+    "normal_tsv_matches": true,
+    "unknown": 1684,
+    "shards": 4,
+    "shards_matched": 4,
+    "terms": 212,
+    "verdicts": {
+      "INF": 202,
+      "ONE": 3,
+      "UNKNOWN": 7
+    }
+  },
+  "recheck": {
+    "rows": 96,
+    "match": 96
+  },
+  "mutants": {
+    "template-off": "digest",
+    "need-off": "digest",
+    "census-off": "digest",
+    "digits": "digest",
+    "census-one": "conflict",
+    "byte": "digest"
+  },
+  "timing (machine-dependent, not compared)": {
+    "wall_seconds": 58,
+    "jobs": 6
+  }
+}
