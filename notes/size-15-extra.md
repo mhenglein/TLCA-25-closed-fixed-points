@@ -15,10 +15,10 @@ The census is a frozen draft, [3465b8f](https://github.com/mhenglein/TLCA-25-clo
 ## Result
 
 - **Flow refusals.** The first pass leaves 1,297 normal terms of size 15 that the flow check refuses. By Lemma F and Theorem TAG-N, only these can be counterexamples. The tests give INF to 1,054 and ONE to 9, and leave 234. The word route settles three of the 234 by Lemma O, so **231 remain**, 131 with a NEED proof and 100 without.
-- **Where a counterexample can be.** 11 of the 231 have a closed normal fixed point, so the census reports the dichotomy for them: one class or infinitely many, by the published normal-point case ([problem](../research/problem.md)). **220 flow refusals remain** as the only normal terms of size 15 that can be counterexamples, conditionally on the results above. [left-flow.tsv](../results/size15-extra/left-flow.tsv) lists the 231.
+- **Where a counterexample can be.** 11 of the 231 have a closed normal fixed point, so the census reports the dichotomy for them: one class or infinitely many, by the published normal-point case ([problem](../research/problem.md)). So 220 flow refusals remain after the census's tests. The established claims [C033](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/3ea8e0391e570ffb65d716e5a41b263edd00b3f3/research/claims/C033.md) and [C035](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/5f19af5ef73a280099dc0081b883e917a4e69bcd/research/claims/C035.md) on `main` are proved in Lean, independently of these tests. They give infinitely many classes to 7 of the 220 (§5). So **213 flow refusals remain** as the only normal terms of size 15 that can be counterexamples, conditionally on the results above. 118 of them have a NEED proof. [left-flow.tsv](../results/size15-extra/left-flow.tsv) lists the 231.
 - **The other 9,188.** All pass the flow check, so none is a counterexample. The tests give INF to 8,574 and ONE to 205, and leave 409.
 - **In all.** Of the 10,485, the tests settle 9,842 and leave 643 (6.1%), or 640 after the word route. At size 14 they left 54 of 1,684 (3.2%), and only 3 of the 96 flow refusals there.
-- **No conflict.** No term gets opposite answers. No NEED proof meets an erasure join or a reduct of Gⁿ w without w, and no term of Lemma O gets ONE.
+- **No conflict.** No term gets opposite answers. No NEED proof meets an erasure join or a reduct of Gⁿ w without w, and no term of Lemma O gets ONE. C033 and C035 give infinitely many classes to 40 flow refusals. The tests give INF to 33 of them, leave 7 and give ONE to none.
 - **Control.** At size 14 the run reproduces all 32 tables `extra-NN.tsv` of the census byte for byte: INF 1,594, ONE 36 and UNKNOWN 54 on the 1,684 terms.
 - **Cost.** 1.67 core-hours for the tests on all 10,485, 0.57 s per term on average.
 - **Hypotheses of #190.** H1 holds. H2 fails on both counts. H3 holds. H4 fails for the flow refusals; for the flow-passing terms it is not tested (§5).
@@ -132,6 +132,25 @@ All 231 are flow refusals, so the first route is closed for them. 131 of them al
 
 This note records them but counts only the census's verdicts, so that the counts stay comparable with size 14. Whether the other 407 fit the three groups is not tested here. The census reports the dichotomy for 6 of the 409.
 
+**Independent results on `main`.** Two established claims settle flow refusals of size 15 by proofs in Lean that do not depend on the census, NEED or TAG-N:
+
+- [C033](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/3ea8e0391e570ffb65d716e5a41b263edd00b3f3/research/claims/C033.md) gives infinitely many classes to the 16 of the 1,293 that use their first bound variable once ([cases.tsv](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/3ea8e0391e570ffb65d716e5a41b263edd00b3f3/results/size15-transfer/cases.tsv));
+- [C035](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/5f19af5ef73a280099dc0081b883e917a4e69bcd/research/claims/C035.md) gives them to 24 terms with two unary calls ([pairs.tsv](https://github.com/mhenglein/TLCA-25-closed-fixed-points/blob/5f19af5ef73a280099dc0081b883e917a4e69bcd/results/size15-transfer/pairs.tsv)).
+
+Matched by prefix with [flow.tsv](../results/size15-extra/flow.tsv), the tests of this note give INF to 15 of the 16 and to 18 of the 24, and ONE to none. The other 7 are among the 231:
+
+| prefix | operator | NEED proof | claim |
+|---|---|---|---|
+| `LLAA00A1LA0A1L1` | λx y.y y (x (λz.z (y (λu.z)))) | no | C033, row 4 |
+| `LLA0A1LAA11A2L1` | λx y.y (x (λz.y y (x (λu.z)))) | no | C035, row 5 |
+| `LLAA00A0A1LA2L1` | λx y.y y (y (x (λz.x (λu.z)))) | no | C035, row 9 |
+| `LLAA0A1LA20A0L1` | λx y.y (x (λz.x z)) (y (λz.y)) | yes | C035, row 18 |
+| `LLAA0A1LA2L1A00` | λx y.y (x (λz.x (λu.z))) (y y) | yes | C035, row 19 |
+| `LLLA0AA11A2A2L1` | λx y z.z (y y (x (x (λu.z)))) | yes | C035, row 32 |
+| `LLLAA11A0A2A2L1` | λx y z.y y (z (x (x (λu.z)))) | yes | C035, row 38 |
+
+None of the 7 has the dichotomy. So 224 of the 231 remain, and 213 of those have no closed normal fixed point in the census's search: 118 with a NEED proof and 95 without. The five terms where BT passes under need are among the 213. The match is not part of `size15extra.py`; the last two commands at the end reproduce it.
+
 ## 6. Validation
 
 `size15extra.py` prints 5 checks, each PASS or FAIL, and exits 1 if one fails. Its default run takes about 60 seconds of wall time with 6 workers.
@@ -165,11 +184,11 @@ Locally, on Python 3.13.13 under arm64 macOS, `--full --write` passed sources, c
 
 ## 9. Implications and next question
 
-- Conditionally, every normal term of size 15 has one class or infinitely many, except the 220 flow refusals that the census leaves unsettled. 122 of them have a NEED proof, and the flow check, BT under need and every census route fail on them.
-- For those 122, need is not the obstacle, as it was for most terms at size 14. The obstacle is (ii⁺), which the flow check could not certify. By the corollary of tag-need §4, a counterexample among them would have universal reducts: for every closed normal e, some reduct of D D p contains Ω (λz.e).
+- Conditionally, every normal term of size 15 has one class or infinitely many, except the 213 flow refusals that neither the census's tests nor C033 and C035 settle. 118 of them have a NEED proof, and the flow check, BT under need and every census route fail on them.
+- For those 118, need is not the obstacle, as it was for most terms at size 14. The obstacle is (ii⁺), which the flow check could not certify. By the corollary of tag-need §4, a counterexample among them would have universal reducts: for every closed normal e, some reduct of D D p contains Ω (λz.e).
 - At size 14 the tests left 3 flow refusals, and hand proofs settled them. At size 15 they leave 231. The census's tests alone will probably not close larger sizes.
 
-**Next question:** among the 220 flow refusals of size 15 that remain, which have a reduct of D D p with Ω as an operator, so that (ii⁺) really fails, and which does the flow check refuse only for lack of precision? For the 122 with a NEED proof, a finer certificate of (ii⁺) would give infinitely many classes by Theorem TAG-N.2. A reduct with Ω as an operator would put a term in the third case of Theorem TAG-N, where a counterexample would have to be.
+**Next question:** among the 213 flow refusals of size 15 that remain, which have a reduct of D D p with Ω as an operator, so that (ii⁺) really fails, and which does the flow check refuse only for lack of precision? For the 118 with a NEED proof, a finer certificate of (ii⁺) would give infinitely many classes by Theorem TAG-N.2. A reduct with Ω as an operator would put a term in the third case of Theorem TAG-N, where a counterexample would have to be.
 
 ## Commands
 
@@ -178,4 +197,8 @@ python3 experiments/small-census/size15tag.py --full DIR              # the tabl
 python3 experiments/small-census/size15extra.py                       # sources, control on 4 shards, recheck, mutants, digest
 python3 experiments/small-census/size15extra.py --full DIR --jobs 8   # all 32 shards and all 10,485 terms
 grep -v '^#' results/size15-extra/left-flow.tsv | cut -f2,3 | sort | uniq -c
+git show 3ea8e03:results/size15-transfer/cases.tsv 5f19af5:results/size15-transfer/pairs.tsv \
+  | awk -F'\t' 'NR==FNR {if ($2 ~ /^L/) k[$2]; next} ($1 in k) {print $2}' - results/size15-extra/flow.tsv | sort | uniq -c
+git show 3ea8e03:results/size15-transfer/cases.tsv 5f19af5:results/size15-transfer/pairs.tsv \
+  | awk -F'\t' 'NR==FNR {if ($2 ~ /^L/) k[$2]; next} ($1 in k) {print $1, $2, $3}' - results/size15-extra/left-flow.tsv
 ```
